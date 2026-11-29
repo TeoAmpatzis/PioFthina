@@ -1,7 +1,7 @@
 import type { BaseListing, DailyLow, Imported } from '../types';
 import type { CategoryRules } from './categoryRules';
 import type { CategoryConfig } from './categories';
-import { type Filters, type Model, saleOf } from './data';
+import { type Filters, type Model, type SortKey, saleOf } from './data';
 import { defaultFilters, filterModels } from './filtering';
 import { catalogueProducts, type CatalogueProduct } from './catalogueProducts';
 import { recommendedScores } from './ranking';
@@ -111,4 +111,14 @@ export function sortCatalogue<L extends BaseListing>(products: CatalogueRecord<L
       price
     );
   });
+}
+
+/**
+ * The "Biggest drop" sort orders by the Confirmed deal. A category with none (peripherals: our history is under 30 days)
+ * would get the cheapest-first order without a badge, so the option is hidden; an address that already chose it keeps the
+ * option, with a note.
+ */
+export function discountSort(anyDeal: boolean, current: SortKey): 'shown' | 'note' | 'hidden' {
+  if (anyDeal) return 'shown';
+  return current === 'discount' ? 'note' : 'hidden';
 }
