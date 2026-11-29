@@ -120,7 +120,7 @@ describe('historyLow (the marked all-time low; same rule as allTimeLow)', () => 
 });
 
 describe('lowSentence', () => {
-  const own = { price: 423.22, since: '2025-04-22', date: '2025-12-12', source: 'own' as const };
+  const own = { price: 423.22, since: '2025-04-22', ownSince: '2025-04-22', date: '2025-12-12', source: 'own' as const };
   it('own low: day, 5 shops, tracking start', () => {
     expect(lowSentence('en', own, false)).toBe("Lowest price we've recorded: €423.22 (12/12/2025) · from our 5 shops since 22/04/2025");
     expect(lowSentence('el', own, false)).toContain('(12/12/2025) · από τις 5 πηγές μας, από 22/04/2025');
@@ -130,7 +130,7 @@ describe('lowSentence', () => {
     expect(lowSentence('el', own, true)).toMatch(/ · πριν από αυτό το διάγραμμα$/);
   });
   it('Skroutz low: says where it comes from, no day', () => {
-    const sk = { price: 115.43, since: '2024-10-02', date: null, source: 'skroutz' as const };
+    const sk = { price: 115.43, since: '2024-10-02', ownSince: null, date: null, source: 'skroutz' as const };
     expect(lowSentence('en', sk, false)).toBe('Lowest price: €115.43 on Skroutz, before our own tracking began');
     expect(lowSentence('el', sk, false)).toContain('στο Skroutz, πριν ξεκινήσουμε την καταγραφή');
   });
