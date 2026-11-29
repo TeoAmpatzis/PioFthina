@@ -172,3 +172,12 @@ describe('product page strings', () => {
     expect(ago('el', null)).toBe('—');
   });
 });
+
+describe('shownAmount: what the card shows is what "Cheapest" sorts by (QA audit #6)', () => {
+  const l = (price: number, shipping: number | null) => ({ id: 'x', source: 'skroutz', price, shipping, total: shipping == null ? null : price + shipping } as never);
+  it('final price when the offer\'s own shipping is known, else the product price', async () => {
+    const { shownAmount } = await import('../../src/lib/offers');
+    expect(shownAmount(l(100, 20))).toBe(120);
+    expect(shownAmount(l(100, null))).toBe(100);
+  });
+});

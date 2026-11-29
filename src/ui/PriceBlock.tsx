@@ -8,7 +8,7 @@ type Simple = { amount: number; plus: boolean };
 
 /**
  * The big price (decision 10): the final price with "product price · shipping" below it, or the product price with
- * "+ shipping" and the lowest known final price below it. The −N% sits on the product-price line, never on the big price.
+ * "+ shipping". The −N% sits on the product-price line, never on the big price.
  */
 export function PriceBlock({ headline, dealPct, size = 'lg' }: { headline: Headline | Simple; dealPct?: number | null; size?: 'lg' | 'md' }) {
   const lang = useLang();
@@ -16,7 +16,6 @@ export function PriceBlock({ headline, dealPct, size = 'lg' }: { headline: Headl
   const fill = (t: (typeof PRICE)[keyof typeof PRICE], n: number) => tr(lang, t).replace('{price}', p(n));
   const full = 'kind' in headline ? headline : null;
   const total = full?.kind === 'total' ? full : null;
-  const known = full?.kind === 'plus' ? full.knownFrom : null;
   const plus = 'kind' in headline ? headline.kind === 'plus' : headline.plus;
 
   const productLine = total ? fill(PRICE.productPrice, total.price) : null;
@@ -25,7 +24,6 @@ export function PriceBlock({ headline, dealPct, size = 'lg' }: { headline: Headl
   const label = [
     `${p(headline.amount)}, ${total ? tr(lang, PRICE.finalPrice) : plus ? tr(lang, PRICE.plusShipping) : ''}`.replace(/, $/, ''),
     productLine && `${productLine}${deal ? `, ${deal}` : ''}, ${shipLine}`,
-    known != null && fill(PRICE.knownFrom, known),
   ].filter(Boolean).join('; ');
 
   return (
@@ -44,7 +42,6 @@ export function PriceBlock({ headline, dealPct, size = 'lg' }: { headline: Headl
           </>
         )}
         {plus && <span>{tr(lang, PRICE.plusShipping)}</span>}
-        {known != null && <span className="ui-num">{fill(PRICE.knownFrom, known)}</span>}
       </span>
     </div>
   );

@@ -20,13 +20,12 @@ describe('PriceBlock', () => {
     expect(h.indexOf('−12%')).toBeGreaterThan(h.indexOf('product price'));
     expect(label(h)).toContain('final price');
   });
-  it('plus: "+ shipping" text and the known minimum', () => {
-    const h = html({ kind: 'plus', amount: 500, knownFrom: 512, listing });
+  it('plus: "+ shipping" text and nothing about another offer', () => {
+    const h = html({ kind: 'plus', amount: 500, listing });
     expect(visible(h)).toContain('+ shipping');
-    expect(visible(h)).toContain('With known shipping: from');
+    expect(visible(h)).not.toContain('known shipping');
   });
-  it('plus without a known minimum has no such line; free shipping says so', () => {
-    expect(visible(html({ kind: 'plus', amount: 500, knownFrom: null, listing }))).not.toContain('With known');
+  it('free shipping says so', () => {
     expect(visible(html({ kind: 'total', amount: 499, price: 499, shipping: 0, listing }))).toContain('free shipping');
   });
   it('simple shape', () => {
@@ -45,7 +44,7 @@ describe('PriceBlock', () => {
       expect(l).toContain('έκπτωση 12%');
       expect(l).not.toContain('{');
       expect(visible(html({ kind: 'total', amount: 499, price: 499, shipping: 0, listing }))).toContain('δωρεάν μεταφορικά');
-      expect(visible(html({ kind: 'plus', amount: 500, knownFrom: 512, listing }))).toContain('Με γνωστά μεταφορικά: από');
+      expect(visible(html({ kind: 'plus', amount: 500, listing }))).not.toContain('Με γνωστά');
     } finally {
       lang.v = 'en';
     }

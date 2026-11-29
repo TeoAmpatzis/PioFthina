@@ -4,6 +4,7 @@ import type { CategoryConfig } from './categories';
 import { type Filters, type Model, type SortKey, saleOf } from './data';
 import { defaultFilters, filterModels } from './filtering';
 import { catalogueProducts, type CatalogueProduct } from './catalogueProducts';
+import { shownAmount } from './offers';
 import { recommendedScores } from './ranking';
 
 export interface CatalogueRecord<L extends BaseListing> extends CatalogueProduct<L> {
@@ -96,7 +97,7 @@ export function sortCatalogue<L extends BaseListing>(products: CatalogueRecord<L
     return tb ? p.listing.price / tb : Infinity;
   };
   return products.sort((a, b) => {
-    const price = a.listing.price - b.listing.price;
+    const price = shownAmount(a.listing) - shownAmount(b.listing);
     if (f.sort === 'price-asc') return price || a.key.localeCompare(b.key);
     if (f.sort === 'price-desc') return -price || a.key.localeCompare(b.key);
     if (f.sort === 'per-tb') return ratio(a) - ratio(b) || price;

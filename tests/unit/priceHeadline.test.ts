@@ -24,13 +24,14 @@ describe('headlinePrice', () => {
     expect(h).toMatchObject({ kind: 'total', price: 506.02 });
     expect(h!.amount).toBeCloseTo(515.02, 2);
   });
-  it('cheapest has unknown shipping: product price + shipping, lowest known total below', () => {
+  it('cheapest has unknown shipping: product price + shipping, and no figure of another offer', () => {
     const h = headlinePrice([offer(500, null), offer(506.02, 9), offer(512, 0)]);
-    expect(h).toEqual(expect.objectContaining({ kind: 'plus', amount: 500, knownFrom: 512 }));
+    expect(h).toEqual({ kind: 'plus', amount: 500, listing: expect.objectContaining({ price: 500 }) });
   });
-  it('Review Focus 2: no known shipping anywhere: no "with known shipping" line', () => {
-    const h = headlinePrice([offer(500, null), offer(530, null)]);
-    expect(h).toEqual(expect.objectContaining({ kind: 'plus', amount: 500, knownFrom: null }));
+  it('QA audit #6: a 9.51 offer with unknown shipping is never paired with a 33.70 total of another offer', () => {
+    const h = headlinePrice([offer(9.51, null), offer(30, 3.7)]);
+    expect(JSON.stringify(h)).not.toContain('33.7');
+    expect(h).toEqual(expect.objectContaining({ kind: 'plus', amount: 9.51 }));
   });
   it('free shipping counts as known', () => {
     expect(headlinePrice([offer(499, 0)])).toMatchObject({ kind: 'total', amount: 499, shipping: 0 });

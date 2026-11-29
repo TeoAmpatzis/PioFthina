@@ -42,7 +42,6 @@ const mail = `[${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})`;
 const percent = (n: number) => `${Math.round(n * 100)}%`;
 /** A shared text with its placeholder shown as an example value. */
 const example = (t: { el: string; en: string }, key: string, value: string) => ({ el: t.el.replace(key, value), en: t.en.replace(key, value) });
-const knownFrom = example(PRICE.knownFrom, '{price}', 'X €');
 const declared = example(DEAL.declaredHelp, '{source}', 'Skroutz');
 const usualBelow = example(PRODUCT.usualBelow, '{n}', '12');
 const compareSite = { el: 'σύγκριση τιμών', en: 'price comparison' };
@@ -89,8 +88,8 @@ export const HOW_PRICES: InfoPageContent = {
           en: `When we know the shipping of that offer, the big price is the "${PRICE.finalPrice.en}" (product price + shipping). Below it we show the product price and the shipping separately.`,
         },
         {
-          el: `Όταν δεν τα ξέρουμε, δείχνουμε την τιμή προϊόντος με «${PRICE.plusShipping.el}». Από κάτω γράφουμε «${knownFrom.el}»: το χαμηλότερο τελικό κόστος που ξέρουμε σε όλες τις προσφορές.`,
-          en: `When we do not, we show the product price with "${PRICE.plusShipping.en}". Below it we write "${knownFrom.en}": the lowest final cost we know across all the offers.`,
+          el: `Όταν δεν τα ξέρουμε, δείχνουμε την τιμή προϊόντος με «${PRICE.plusShipping.el}». Δεν γράφουμε τίμημα άλλου καταστήματος: κάθε ποσό που βλέπεις ανήκει στην ίδια προσφορά.`,
+          en: `When we do not, we show the product price with "${PRICE.plusShipping.en}". We do not write another shop's total: every amount you see belongs to the same offer.`,
         },
         {
           el: 'Άγνωστα μεταφορικά δεν σημαίνουν δωρεάν. Τα μεταφορικά τα ελέγχουμε για τις φθηνότερες προσφορές κάθε προϊόντος και, όπου δεν τα ξέρουμε, το γράφουμε. Το e-shop.gr δίνει δωρεάν μεταφορικά από 90 €· κάτω από αυτό τα θεωρούμε άγνωστα.',

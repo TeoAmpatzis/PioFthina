@@ -2,6 +2,7 @@ import type { BaseListing, DailyLow, Imported } from '../types';
 import type { CategoryConfig } from './categories';
 import { matchesGroup, type CategoryRules, type ExtraFilter } from './categoryRules';
 import { groupModels, saleOf, type AllTimeLow, type Filters, type Model, type SortKey } from './data';
+import { shownAmount } from './offers';
 import { recommendedScores } from './ranking';
 
 // The category page's filtering: the defaults, the active count, the multi-select values, the filter pass and the sort.
@@ -159,8 +160,8 @@ export function applyFilters<L extends BaseListing>(
   if (opts.sort === false) return models;
   const score = f.sort === 'model' ? recommendedScores(models, cfg.id, cfg.value) : new Map<string, number>();
   const cmp: Record<SortKey, (a: Model<L>, b: Model<L>) => number> = {
-    'price-asc': (a, b) => a.cheapest.price - b.cheapest.price,
-    'price-desc': (a, b) => b.cheapest.price - a.cheapest.price,
+    'price-asc': (a, b) => shownAmount(a.cheapest) - shownAmount(b.cheapest),
+    'price-desc': (a, b) => shownAmount(b.cheapest) - shownAmount(a.cheapest),
     offers: (a, b) => b.listings.length - a.listings.length,
     discount: (a, b) => (b.sale?.pct ?? 0) - (a.sale?.pct ?? 0) || a.cheapest.price - b.cheapest.price,
     // Models without a capacity last; equal €/TB: the cheaper drive first.

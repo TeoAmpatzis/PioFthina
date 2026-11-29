@@ -29,6 +29,12 @@ export function offerTotal(l: BaseListing): number | null {
 }
 
 /**
+ * The amount a price shows as its big number (decision 10): the final price when this offer's own shipping is known, else its product
+ * price ("+ shipping"). The "Cheapest" sorts order by this, so the order matches the figures on the cards (QA audit #6).
+ */
+export const shownAmount = (l: BaseListing): number => offerTotal(l) ?? l.price;
+
+/**
  * The shops table order (decision 10, owner 2026-11-17): product price, then offers with a known total first, then id.
  * Every offer still goes through ownTotal, so a cached total of another offer of the product is unknown here as it is
  * on the category page. The input is not changed.

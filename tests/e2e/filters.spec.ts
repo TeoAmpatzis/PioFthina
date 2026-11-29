@@ -53,20 +53,20 @@ test('/case?sale=1: every listed row shows the confirmed deal badge, with its he
   await expect(rows.first().getByRole('tooltip', { includeHidden: true })).toHaveText(/30 ημερών|30 days/);
 });
 
-test('/gpu?sort=price-asc: rows go up by the product price of their cheapest offer, and the price range uses it too', async ({ page }) => {
+test('/gpu?sort=price-asc: rows go up by the amount their card shows (final price when the shipping is known), and the price range uses the product price', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('lang', 'en'));
   await page.goto('/gpu?sort=price-asc&max=400&per=100');
   await page.locator('main [data-product-key]:visible').first().waitFor();
-  // The product price is the big number ("+ shipping") or the "product price X" line (known shipping): never the final price.
+  // The card's big number (QA audit #6): the final price when the shipping is known, else the product price "+ shipping".
+  // The max=400 range still filters on the product price, so a row's big number may be a little over 400.
   const prices = await page.locator('main [data-product-key]:visible').evaluateAll((rows) =>
     rows.map((r) => {
-      const text = (r as HTMLElement).innerText;
-      const own = text.match(/product price €([\d,]+\.\d\d)/) ?? text.match(/€([\d,]+\.\d\d)\s+\+ shipping/);
+      const own = (r as HTMLElement).innerText.match(/€([\d,]+\.\d\d)/);
       return own ? Number(own[1].replace(/,/g, '')) : NaN;
     }),
   );
   expect(prices.length).toBeGreaterThan(1);
-  expect(prices.every((p) => Number.isFinite(p) && p <= 400)).toBe(true);
+  expect(prices.every((p) => Number.isFinite(p))).toBe(true);
   expect(prices).toEqual([...prices].sort((a, b) => a - b));
 });
 

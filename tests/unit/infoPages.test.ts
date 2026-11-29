@@ -30,7 +30,7 @@ describe('info pages', () => {
 
   it.each(['el', 'en'] as const)('HOW_PRICES (%s) repeats the UI texts, not a copy of them', (lang) => {
     const text = all(HOW_PRICES, lang);
-    for (const t of [TIER_HELP.gpu[lang], TIER_HELP.cpu[lang], TIER_SOURCE[lang], PRICE.plusShipping[lang], PRICE.knownFrom[lang].split('{price}')[0], DEAL.confirmedHelp[lang], DEAL.low[lang]]) expect(text).toContain(t);
+    for (const t of [TIER_HELP.gpu[lang], TIER_HELP.cpu[lang], TIER_SOURCE[lang], PRICE.plusShipping[lang], DEAL.confirmedHelp[lang], DEAL.low[lang]]) expect(text).toContain(t);
   });
 
   it('HOW_PRICES has the deals anchor and the method changes, newest first, starting with the V3 line', () => {
