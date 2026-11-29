@@ -1,6 +1,6 @@
 // The site's one toast (src/lib/toast.ts): one at a time, Undo runs once, it goes away by itself.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { dismissToast, holdToast, releaseToast, showToast, TOAST_MS, undoToast } from '../../src/lib/toast';
+import { dismissToast, holdToast, isTyping, releaseToast, showToast, TOAST_MS, undoToast } from '../../src/lib/toast';
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => {
@@ -57,5 +57,15 @@ describe('toast', () => {
     vi.advanceTimersByTime(TOAST_MS + 1);
     undoToast();
     expect(undo).not.toHaveBeenCalled();
+  });
+});
+
+describe('Ctrl/Cmd+Z stays with the field it is typed in', () => {
+  it.each(['INPUT', 'TEXTAREA', 'SELECT'])('%s', (tagName) => expect(isTyping({ tagName } as unknown as EventTarget)).toBe(true));
+  it('contenteditable', () => expect(isTyping({ tagName: 'DIV', isContentEditable: true } as unknown as EventTarget)).toBe(true));
+  it('a button, the body and nothing are not typing', () => {
+    expect(isTyping({ tagName: 'BUTTON', isContentEditable: false } as unknown as EventTarget)).toBe(false);
+    expect(isTyping({ tagName: 'BODY' } as unknown as EventTarget)).toBe(false);
+    expect(isTyping(null)).toBe(false);
   });
 });

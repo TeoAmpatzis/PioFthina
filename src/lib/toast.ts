@@ -71,3 +71,9 @@ export const useToast = (): ToastMsg | null =>
     () => current,
     () => null,
   );
+
+/** Keyboard focus is in a place where Ctrl/Cmd+Z belongs to the field: input, textarea, select or contenteditable. */
+export const isTyping = (t: EventTarget | null): boolean => {
+  const e = t as { tagName?: string; isContentEditable?: boolean } | null;
+  return !!e && (e.isContentEditable === true || /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName ?? ''));
+};

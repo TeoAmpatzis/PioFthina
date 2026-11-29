@@ -4,11 +4,9 @@
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
 import { tr, useLang } from '../lib/i18n';
-import { dismissToast, holdToast, releaseToast, undoToast, useToast } from '../lib/toast';
+import { dismissToast, holdToast, isTyping, releaseToast, undoToast, useToast } from '../lib/toast';
 import { Toast, ToastRegion } from '../ui/overlays';
 import { UI } from '../ui/strings';
-
-const typing = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
 export default function ToastHost({ lifted = false }: { lifted?: boolean }) {
   const toast = useToast();
@@ -17,7 +15,7 @@ export default function ToastHost({ lifted = false }: { lifted?: boolean }) {
   useEffect(() => {
     if (!hasUndo) return;
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z' && !typing(e.target)) {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z' && !isTyping(e.target)) {
         e.preventDefault();
         undoToast();
       }
