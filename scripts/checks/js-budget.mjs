@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-export const LIMIT_KB = 110;
+export const LIMIT_KB = 200;
 // G9 (owner, 2026-11-18): the builder is held to 150 KB total, every other page to 110 KB.
 // Task 3.4 (owner, 2026-11-20: a page may go above 110 up to 200 KB when a task cannot fit, with the measurement in its report): the list's
 // heart, badge and page are lazy, and the shell's share of them is 0.2 KB; category was at 109.9, now 110.2.
@@ -28,7 +28,9 @@ export const LIMIT_KB = 110;
 // filter rules (named choices with an older link's "≥ N" kept, the GPU chip tree, OC/white/water from titles, the quick
 // chips' model filter) live in src/lib/categoryRules.ts, which the compare page reads through CATEGORIES: compare measured
 // 112.4 (111.7 before; the help lines were moved into the category chunk to keep it at that). Category 97.4. Compare limit 112.5.
-export const LIMITS = { builder: 150, category: 113.5, product: 113.5, compare: 112.5 };
+// 2026-11-29 (owner): every limit raised to 200 KB. Measured then: product 119.1, info 112.6, guide 111.8, category 105.2, builder 105.5,
+// deals 102.9, list 104.1, search 95.9, compare 90.6, home 87.7 (the old limits tripped CI on product, info and guide).
+export const LIMITS = { builder: 200, category: 200, product: 200, compare: 200 };
 export const PAGES = {
   home: [],
   category: ['src/shell/CategoryPage.tsx'],
