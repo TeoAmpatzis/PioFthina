@@ -20,7 +20,7 @@ for (const width of [360, 959, 960, 961, 1440]) {
     await page.goto('/builder?mode=quick');
     const summary = page.locator('[data-builder-summary]');
     await expect(summary).toBeVisible();
-    await expect.poll(() => summary.evaluate((el) => getComputedStyle(el).position)).toBe(width <= 960 ? 'fixed' : 'sticky');
+    await expect.poll(() => summary.evaluate((el) => getComputedStyle(el).position)).toBe(width <= 960 ? 'fixed' : 'static'); // from 961 px the total scrolls with the sidebar's cards (builder.css)
     await expect(page.locator('[data-line=cpu]')).toContainText('Not selected');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (width <= 960) {

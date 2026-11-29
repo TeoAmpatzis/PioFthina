@@ -12,5 +12,8 @@ export default defineConfig({
     // runner core they starve vitest's main thread on GitHub's 4-core runners, and its 60 s RPC to the workers times out
     // ("Timeout calling onTaskUpdate", every CI run since 2026-11-14 15:12). Two workers keep it answering.
     maxWorkers: process.env.CI ? 2 : undefined,
+    // The data tests compute for seconds each, test after test; a worker whose event loop never gets a turn for 60 s
+    // times out its own RPC reply (the same error, 2026-11-29, also with one worker). One macrotask turn after each test fixes it.
+    setupFiles: ['tests/unit/yieldAfterEach.ts'],
   },
 });

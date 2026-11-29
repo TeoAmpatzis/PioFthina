@@ -33,7 +33,7 @@ test('desktop header: Tab order, visible focus on every stop', async ({ page }) 
     await page.keyboard.press('Tab');
     stops.push(await focused(page));
   }
-  // Skip link, logo, Κατηγορίες, search, the text links, the heart (when /list exists), the theme button, the language button, then the page's first control (V4 home: the form's «Ολόκληρο PC»).
+  // Skip link, logo, Κατηγορίες, search, the text links, the heart (when /list exists), the theme button, the language button, then the page's first control (V4 home: the form's chosen use, «Gaming»).
   // V4: the theme button flips dark/light in one click, so its name says the theme and the switch (the test browser's device is light).
   expect(stops.map((s) => s.name)).toEqual([
     '#main',
@@ -44,7 +44,7 @@ test('desktop header: Tab order, visible focus on every stop', async ({ page }) 
     ...(hasPage('list') ? ['Η λίστα μου'] : []),
     'Θέμα: φωτεινό. Άλλαξε σε σκούρο',
     expect.stringMatching(/Switch to English$/),
-    'Ολόκληρο PC',
+    'Gaming', // the home form's use choice is one radio group: its single Tab stop is the chosen value
   ]);
   for (const s of stops) expect(s, s.name).toMatchObject({ outline: true });
 });

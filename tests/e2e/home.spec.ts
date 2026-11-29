@@ -220,6 +220,8 @@ for (const { lang, width, theme } of RUNS) test(`homepage ${lang} ${width}px ${t
   const outside = await page.evaluate(() =>
     [...document.querySelectorAll('.home-page *')]
       .filter((n) => !n.closest('.home-hero-bg'))
+      // a pill strip that scrolls sideways (overflow-x auto) is allowed to hold items past the edge
+      .filter((n) => { for (let p = n.parentElement; p && p !== document.body; p = p.parentElement) if (['auto', 'scroll'].includes(getComputedStyle(p).overflowX)) return false; return true; })
       .map((n) => ({ n, r: n.getBoundingClientRect() }))
       .filter(({ r }) => r.width > 0 && (r.left < -0.5 || r.right > innerWidth + 0.5))
       .map(({ n, r }) => `${n.tagName.toLowerCase()}.${String(n.getAttribute('class')).slice(0, 40)} ${Math.round(r.left)}..${Math.round(r.right)}`)

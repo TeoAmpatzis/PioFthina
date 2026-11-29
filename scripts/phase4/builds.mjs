@@ -20,7 +20,7 @@ const A = {
     storage: P('NV3 1TB', '^Kingston NV3 1TB \\|'),
     case: P('Montech XR', '^Montech XR'),
     // #4: under Recommended a unit without stated efficiency or a known maker is never first (Price sorts by price).
-    psu: P('650W', '650W Gold', { sort: 'price', probe: [{ name: 'psu-recommended', query: '', sort: 'recommended', check: 'psuJunkNotFirst' }, { name: '650w-whole-number', query: '650W', check: 'none', re: '\\d650 ?W' }] }), // #32: 650W never finds 1650W
+    psu: P('650W Gold', '650W Gold', { sort: 'price', probe: [{ name: 'psu-recommended', query: '', sort: 'recommended', check: 'psuJunkNotFirst' }, { name: '650w-whole-number', query: '650W', check: 'none', re: '\\d650 ?W' }] }), // #32: 650W never finds 1650W
     fan: { skip: true },
   },
   expect: { warnings: [] },
@@ -143,7 +143,7 @@ const G = {
     cooler: P('Assassin X 120', 'Assassin X 120', { sort: 'price', fallbackQuery: 'AK400', fallback: 'AK400', probe: [{ name: 'assassin-x120', query: 'Assassin X 120', check: 'someShown' }, { name: 'ak400', query: 'AK400' }] }), // #12: AK400 height recorded
     storage: P('NV3 1TB', '^Kingston NV3 1TB \\|'),
     case: P('XT View', 'Phanteks XT View', { fallbackQuery: 'Phanteks', fallback: 'Phanteks' }),
-    psu: P('650W', '650W Gold', { sort: 'price' }),
+    psu: P('650W Gold', '650W Gold', { sort: 'price' }),
     fan: { skip: true },
   },
   expect: { warnings: [] },

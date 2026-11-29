@@ -32,7 +32,8 @@ for (const cat of CATEGORIES) {
 
     // Tick the first value of the main group.
     // The first value that has listings (a value with none is disabled, e.g. PSU Diamond).
-    await page.locator('aside input[type=checkbox]:not([disabled])').first().check();
+    // A late data render can reset the first click: try again until the box stays ticked.
+    await expect(async () => { await page.locator('aside input[type=checkbox]:not([disabled])').first().check({ timeout: 2000 }); }).toPass();
     await expect.poll(() => count(page)).toBeLessThanOrEqual(total);
     expect(page.url()).toContain('?');
 
