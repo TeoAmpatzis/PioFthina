@@ -21,8 +21,15 @@ def expect(name, got, want):
         print("FAIL", name, "\n   got ", got, "\n   want", want)
 
 
+flaky_seen = []
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path == "/flaky" and not flaky_seen:  # the first request gets no answer at all, like a reset
+            flaky_seen.append(1)
+            self.close_connection = True
+            return
         code = {"/403": 403, "/429": 429, "/503": 503}.get(self.path, 200)
         body = b"<title>Just a moment...</title>" if self.path == "/challenge" else b"ok"
         self.send_response(code)
@@ -64,11 +71,20 @@ th.join()
 expect("the label belongs to the thread that set it", http.stats()["case/snif"], {"requests": 2, "blocked": 2, "errors": 0})
 expect("the first thread's counts are unchanged", http.stats()["case/bestprice"]["requests"], 5)
 
+wait_was = http.CONNECT_WAITS
+http.CONNECT_WAITS = ()  # no retries here: one try, one error
 try:
     s.get("http://127.0.0.1:1/nothing-listens-here", timeout=2)
 except Exception:
     pass
+http.CONNECT_WAITS = wait_was
 expect("a request that never got an answer counts as an error", http.stats()["case/bestprice"]["errors"], 1)
+
+http.CONNECT_WAITS = (0.0, 0.0)
+r = s.get(base + "/flaky")
+expect("a request with no answer is tried again and then succeeds", (r.status_code, r.text, len(flaky_seen)), (200, "ok", 1))
+expect("the failed try counted as an error, both tries as requests", (http.stats()["case/bestprice"]["errors"], http.stats()["case/bestprice"]["requests"]), (2, 8))
+http.CONNECT_WAITS = wait_was
 
 http.set_label(None)
 s.get(base + "/ok")
@@ -80,7 +96,7 @@ expect("responses are returned unchanged (status and body)", (r.status_code, r.t
 line = http.summary("case", {"case/skroutz": 312.4, "case/bestprice": 280.0})
 expect("summary: per label seconds, requests, blocked; slowest first; 'max' and 'sum' of the sources",
        line, "[timing] case: max 312s, sum 592s | case/skroutz 312s 0 req 0 blocked 0 err"
-             " | case/bestprice 280s 6 req 2 blocked 1 err")
+             " | case/bestprice 280s 8 req 2 blocked 2 err")
 
 http.reset_stats()
 expect("reset clears the counts", http.stats(), {})

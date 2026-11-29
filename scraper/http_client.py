@@ -20,6 +20,7 @@ DEBUG_DIR = Path(__file__).parent / "debug"
 debug = False
 
 RETRY_STATUS = {403, 429, 502, 503, 504}
+CONNECT_WAITS = (5.0, 20.0)  # seconds before the 1st and 2nd retry of a request that got no answer at all
 RETRY_WAITS = (20.0, 60.0, 120.0)  # seconds before the 1st, 2nd and 3rd retry
 # Total retry waiting per run (all threads). Blocks cleared within 80 s in practice (14 in one run,
 # 460 s in all); 12 min still fits the slowest run seen (80 min) inside the 90 min timeout.
@@ -131,13 +132,21 @@ def _count(key: str) -> None:
 
 class _CountingSession(requests.Session):
     def request(self, method, url, *args, **kwargs):
-        try:
-            r = super().request(method, url, *args, **kwargs)
-        except Exception:
-            _count("errors")  # no answer (timeout, connection reset…)
-            raise
-        _count("blocked" if _block(r) else "")
-        return r
+        for attempt in range(len(CONNECT_WAITS) + 1):
+            try:
+                r = super().request(method, url, *args, **kwargs)
+            except Exception:
+                _count("errors")  # no answer (timeout, connection reset…)
+                if attempt == len(CONNECT_WAITS):
+                    raise
+                # BestPrice and Snif answered a first request from the runner with "Connection reset by peer" and
+                # stayed down for a whole run (2026-11-29); a fresh connection a few seconds later often gets through.
+                print(f"  no answer ({method} {url[:80]}): retry {attempt + 1} in {CONNECT_WAITS[attempt]:.0f}s")
+                self.cookies.clear()
+                time.sleep(CONNECT_WAITS[attempt])
+                continue
+            _count("blocked" if _block(r) else "")
+            return r
 
 
 def session() -> requests.Session:
