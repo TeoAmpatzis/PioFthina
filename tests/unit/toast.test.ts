@@ -1,6 +1,6 @@
 // The site's one toast (src/lib/toast.ts): one at a time, Undo runs once, it goes away by itself.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { dismissToast, showToast, TOAST_MS, undoToast } from '../../src/lib/toast';
+import { dismissToast, holdToast, releaseToast, showToast, TOAST_MS, undoToast } from '../../src/lib/toast';
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => {
@@ -28,6 +28,32 @@ describe('toast', () => {
   it('it goes away by itself after TOAST_MS, and then Undo does nothing', () => {
     const undo = vi.fn();
     showToast({ el: 'α', en: 'a' }, undo);
+    vi.advanceTimersByTime(TOAST_MS + 1);
+    undoToast();
+    expect(undo).not.toHaveBeenCalled();
+  });
+  it('stays at least 10 s', () => {
+    expect(TOAST_MS).toBeGreaterThanOrEqual(10_000);
+  });
+  it('while the pointer or the focus is on it the time stops; after both leave it has at least 4 s left', () => {
+    const undo = vi.fn();
+    showToast({ el: 'α', en: 'a' }, undo);
+    vi.advanceTimersByTime(TOAST_MS - 1000);
+    holdToast(); // pointer
+    holdToast(); // focus
+    vi.advanceTimersByTime(60_000);
+    releaseToast(); // pointer leaves, the focus is still there
+    vi.advanceTimersByTime(60_000);
+    releaseToast(); // focus leaves
+    vi.advanceTimersByTime(3900);
+    undoToast(); // still there
+    expect(undo).toHaveBeenCalledTimes(1);
+  });
+  it('after both leave it does go away', () => {
+    const undo = vi.fn();
+    showToast({ el: 'α', en: 'a' }, undo);
+    holdToast();
+    releaseToast();
     vi.advanceTimersByTime(TOAST_MS + 1);
     undoToast();
     expect(undo).not.toHaveBeenCalled();

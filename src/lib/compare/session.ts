@@ -1,9 +1,11 @@
 // The comparison state of this browser tab: loaded from localStorage once, saved on every change, kept in sync
 // with other tabs. Pure rules live in ./store; this file only connects them to React and the browser.
 import { useSyncExternalStore } from 'react';
+import { tr, type Text } from '../i18n';
+import { showToast } from '../toast';
 import type { Category } from '../../types';
 import { encodeRef, type CompareRef } from './refs';
-import { addRef, clearGroup, onOtherTabs, readState, removeRef, restoreRef, setActive, writeState, type AddResult, type CompareState } from './store';
+import { addRef, clearGroup, onOtherTabs, readState, removeRef, restoreGroup, restoreRef, setActive, writeState, type AddResult, type CompareState } from './store';
 
 /** Why the last add was refused; the tray shows it for a few seconds. */
 export type Notice = { kind: Exclude<AddResult, 'added' | 'duplicate'>; cat: Category } | null;
@@ -68,6 +70,15 @@ export function compareRemoveWithUndo(ref: CompareRef): () => void {
   return () => commit(restoreRef(state, ref, index));
 }
 export const compareClear = (cat: Category) => commit(clearGroup(state, cat));
+/** Clears the group and says so, with an Undo that brings it back as it was (`name`: the category's name). */
+export function compareClearUndoable(cat: Category, name: Text) {
+  const refs = state.groups[cat] ?? [];
+  commit(clearGroup(state, cat));
+  showToast(
+    { el: `Καθαρίστηκε η σύγκριση: ${tr('el', name)} (${refs.length})`, en: `Comparison cleared: ${tr('en', name)} (${refs.length})` },
+    () => commit(restoreGroup(state, cat, refs)),
+  );
+}
 export const compareActivate = (cat: Category) => commit(setActive(state, cat));
 export const dismissNotice = () => say(null);
 

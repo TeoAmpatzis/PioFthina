@@ -217,7 +217,15 @@ export default function MyListPage() {
     ? rows
     : (onlyFell ? fell : items).slice().sort((a, b) => (order === 'fall' ? cmp(fallPct(b), fallPct(a)) : order === 'cheap' ? cmp(priceOf(a), priceOf(b)) : 0));
   const empty = !shared && items.length === 0 && builds.length === 0 && compares.length === 0;
-  const show = (t: Tab) => tab === 'all' || tab === t;
+  // A tab with nothing in it is not offered (owner 2026-11-29); one that was open and emptied falls back to "All".
+  const tabs = ([
+    { v: 'all', label: tr(lang, PAGE_LIST.all), n: items.length + builds.length + compares.length },
+    { v: 'products', label: tr(lang, PAGE_LIST.products), n: items.length },
+    { v: 'builds', label: tr(lang, PAGE_LIST.builds), n: builds.length },
+    { v: 'compares', label: tr(lang, PAGE_LIST.compares), n: compares.length },
+  ] as { v: Tab; label: string; n: number }[]).filter((t) => t.v === 'all' || t.n > 0);
+  const shownTab: Tab = tabs.some((t) => t.v === tab) ? tab : 'all';
+  const show = (t: Tab) => shownTab === 'all' || shownTab === t;
 
   return (
     <div className="list-page">
@@ -279,15 +287,10 @@ export default function MyListPage() {
             <div className="list-bar">
               <PillTabs
                 label={tr(lang, PAGE_LIST.tabs)}
-                value={tab}
+                value={shownTab}
                 onChange={setTab}
                 className="list-tabs"
-                options={[
-                  { v: 'all', label: tr(lang, PAGE_LIST.all), n: items.length + builds.length + compares.length },
-                  { v: 'products', label: tr(lang, PAGE_LIST.products), n: items.length },
-                  { v: 'builds', label: tr(lang, PAGE_LIST.builds), n: builds.length },
-                  { v: 'compares', label: tr(lang, PAGE_LIST.compares), n: compares.length },
-                ]}
+                options={tabs}
               />
               {show('products') && items.length > 1 && (
                 <label className="list-sort">{tr(lang, PAGE_LIST.sort)}<select className="ui-field" value={order} onChange={(e) => setOrder(e.target.value as Order)}>

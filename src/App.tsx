@@ -263,7 +263,7 @@ export default function App() {
       <Footer sources={site?.sources ?? {}} staleIn={site?.staleIn} />
       <BottomBar current={tab} hidden={summaryBar || priceBar || guideBar || trayVisible} />
       <CompareTray hidden={trayHidden} />
-      <ToastSlot />
+      <ToastSlot lifted={summaryBar || priceBar || guideBar || trayVisible} />
     </div>
   );
 }

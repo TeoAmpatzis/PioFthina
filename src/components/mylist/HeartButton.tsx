@@ -36,24 +36,30 @@ export function HeartButton({ cat, slug, price, name, labels }: { cat: Category;
   );
 }
 
-/** "↓N" on the list's link: how many of the newest items now cost less than when saved. Nothing until known, and for 0. */
+/**
+ * The list's link in the header and the bottom bar: how many products are on the list (nothing when 0), and a separate accent
+ * dot when some of them now cost less than when saved. The spoken text carries both.
+ */
 export function ListBadge({ id }: { id?: string }) {
   const lang = useLang();
   const { items } = useMyList();
   const n = useDrops(items);
+  const count = items.length;
   // The link points at its spoken text only while that text exists.
   useEffect(() => {
-    const a = id && n ? document.getElementById(id)?.closest('a') : null;
+    const a = id && count ? document.getElementById(id)?.closest('a') : null;
     a?.setAttribute('aria-describedby', id!);
     return () => a?.removeAttribute('aria-describedby');
-  }, [id, n]);
-  if (!n) return null;
+  }, [id, count]);
+  if (!count) return null;
+  const said = [tr(lang, LIST.countSr).replace('{n}', String(count)), n ? tr(lang, LIST.dropped).replace('{n}', String(n)) : ''].filter(Boolean).join('. ');
   return (
     <>
-      <span aria-hidden="true" data-list-drops className="ui-num shell-badge">
-        ↓{n}
+      <span aria-hidden="true" data-list-count className="ui-num shell-badge shell-badge--count">
+        {count}
       </span>
-      <span id={id} className="sr-only">{tr(lang, LIST.dropped).replace('{n}', String(n))}</span>
+      {!!n && <span aria-hidden="true" data-list-drops className="shell-dot" />}
+      <span id={id} className="sr-only">{said}</span>
     </>
   );
 }

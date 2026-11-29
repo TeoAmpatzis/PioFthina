@@ -6,7 +6,7 @@ import { Check, Plus, Share2 } from 'lucide-react';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { tr, useLang, type Text } from '../../lib/i18n';
 import { MAX_ITEMS, parseShare, shareSearch, type CompareRef } from '../../lib/compare/refs';
-import { compareClear, useCompare } from '../../lib/compare/session';
+import { compareClearUndoable, useCompare } from '../../lib/compare/session';
 import { CMP } from '../../lib/compare/strings';
 import { useQuery } from '../../lib/router';
 import { CATS } from '../../shell/nav';
@@ -93,7 +93,7 @@ export default function ComparePage() {
               <span className="cmp-act cmp-act--full">{tr(lang, TOP.full)}</span>
             )}
             {!isShare && (
-              <button type="button" className="cmp-act cmp-act--soft tap" onClick={() => compareClear(cat)}>
+              <button type="button" className="cmp-act cmp-act--soft tap" onClick={() => compareClearUndoable(cat, CATS[cat].name)}>
                 {tr(lang, CMP.clear)}
               </button>
             )}

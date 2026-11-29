@@ -181,6 +181,27 @@
   pointer-events: none;
 }
 
+/* The list's count (neutral, inverse text colours) and, apart from it, the dot that says some of its products got cheaper. */
+.shell-badge--count {
+  background: rgb(var(--fg));
+  color: rgb(var(--page));
+}
+.shell-dot {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(var(--drop-tick));
+  box-shadow: 0 0 0 2px rgb(var(--page));
+  pointer-events: none;
+}
+.shell-tab .shell-dot {
+  top: -4px;
+  left: calc(50% - 14px);
+}
+
 /* The gear's popover (NavHdr 75–82) and the settings' small labels (also in the «⋯» sheet). */
 .shell-pop {
   position: absolute;

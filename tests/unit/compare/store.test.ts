@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CompareRef } from '../../../src/lib/compare/refs';
 import {
-  addRef, clearGroup, emptyState, MAX_GROUPS, parseStored, readState, removeRef, replaceRef, restoreRef, setActive, STORAGE_KEY, writeState, type CompareState,
+  addRef, clearGroup, emptyState, MAX_GROUPS, parseStored, readState, removeRef, replaceRef, restoreGroup, restoreRef, setActive, STORAGE_KEY, writeState, type CompareState,
 } from '../../../src/lib/compare/store';
 
 const ref = (cat: CompareRef['cat'], slug: string, id?: string): CompareRef => ({ cat, slug, ...(id ? { selection: { source: 'skroutz' as const, id } } : {}) });
@@ -124,5 +124,24 @@ describe('restoreRef (Undo of a removal)', () => {
     for (const n of ['a', 'b', 'c', 'd']) s = addRef(s, ref('gpu', n)).state;
     expect(restoreRef(s, ref('gpu', 'a'), 0)).toBe(s);
     expect(restoreRef(s, ref('gpu', 'e'), 0)).toBe(s);
+  });
+});
+
+describe('restoreGroup (Undo of the tray Clear)', () => {
+  it('brings the cleared group back whole and active', () => {
+    let s = emptyState();
+    for (const n of ['a', 'b']) s = addRef(s, ref('gpu', n)).state;
+    const refs = s.groups.gpu!;
+    const cleared = clearGroup(s, 'gpu');
+    const back = restoreGroup(cleared, 'gpu', refs);
+    expect(back.groups.gpu!.map((r) => r.slug)).toEqual(['a', 'b']);
+    expect(back.active).toBe('gpu');
+  });
+  it('does nothing when the category has a new group by now', () => {
+    let s = addRef(emptyState(), ref('gpu', 'a')).state;
+    const refs = s.groups.gpu!;
+    s = clearGroup(s, 'gpu');
+    s = addRef(s, ref('gpu', 'z')).state;
+    expect(restoreGroup(s, 'gpu', refs)).toBe(s);
   });
 });

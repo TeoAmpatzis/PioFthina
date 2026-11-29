@@ -410,7 +410,11 @@ function ToPc({ cat, s }: { cat: Category; s: OkState }) {
     const toast = old
       ? { el: fill(P.replaced.el, { p: c.part.name, o: o('el') }), en: fill(P.replaced.en, { p: c.part.name, o: o('en') }) }
       : { el: fill(P.added.el, { p: c.part.name }), en: fill(P.added.en, { p: c.part.name }) };
-    showToast(view ? toast : { el: `${toast.el} ${P.unverified.el}`, en: `${toast.en} ${P.unverified.en}` }, undo);
+    // The offer that went in: the cheapest listing of the part, by its shop (a family adds its cheapest offer's part).
+    const offer = s.entry.listings.filter((l) => c.listings.includes(l.id)).sort((x, y) => x.price - y.price)[0];
+    const from = offer ? { el: ` · από ${SOURCES[offer.source].label}, ${formatPrice(offer.price, 'el')}`, en: ` · from ${SOURCES[offer.source].label}, ${formatPrice(offer.price, 'en')}` } : { el: '', en: '' };
+    const said = { el: toast.el + from.el, en: toast.en + from.en };
+    showToast(view ? said : { el: `${said.el} ${P.unverified.el}`, en: `${said.en} ${P.unverified.en}` }, undo);
     setDone({ text: { el: P.inPc.el.replace('{p}', c.part.name), en: P.inPc.en.replace('{p}', c.part.name) }, ok: true });
   };
   // «Δεν μπαίνει στο PC Builder» is only a note: no check mark, no link.

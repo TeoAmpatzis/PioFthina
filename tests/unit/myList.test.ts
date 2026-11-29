@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { addItems, LIST_MAX, readList, restoreItem, toggleItem } from '../../src/lib/myList';
 import { parseShare, shareSearch } from '../../src/lib/myListShare';
 
@@ -81,5 +81,30 @@ describe('my list share link', () => {
     expect(parseShare('?items=gpu:a&items=gpu:b')).toBeNull();
     expect(parseShare('?items=gpu:a:bd1:skroutz:1')).toBeNull();
     expect(parseShare('?items=')).toBeNull();
+  });
+});
+
+describe('Undo of a removal on the list keeps what was saved', () => {
+  it('the removed product comes back with its own savedPrice and date, at its place, not the price of the day it came back', async () => {
+    vi.resetModules();
+    const data: Record<string, string> = {
+      'pfList:v1': JSON.stringify({ v: 1, items: [
+        { cat: 'gpu', slug: 'a', savedAt: '2026-10-01', savedPrice: 321.5 },
+        { cat: 'gpu', slug: 'b', savedAt: '2026-10-02', savedPrice: 410 },
+        { cat: 'gpu', slug: 'c', savedAt: '2026-10-03', savedPrice: 99 },
+      ] }),
+    };
+    vi.stubGlobal('localStorage', { getItem: (k: string) => data[k] ?? null, setItem: (k: string, v: string) => void (data[k] = v), removeItem: () => {} });
+    const m = await import('../../src/lib/myList');
+    const b = m.currentList()[1];
+    const undo = m.removeWithUndo(b);
+    expect(m.currentList().map((i) => i.slug)).toEqual(['a', 'c']);
+    m.toggleList({ cat: 'gpu', slug: 'd', savedPrice: 1 }); // something else changed in between
+    undo();
+    expect(m.currentList().map((i) => i.slug)).toEqual(['d', 'b', 'a', 'c']); // back at its old index
+    const back = m.currentList().find((i) => i.slug === 'b')!;
+    expect(back).toEqual({ cat: 'gpu', slug: 'b', savedAt: '2026-10-02', savedPrice: 410 });
+    expect(JSON.parse(data['pfList:v1']).items.find((i: { slug: string }) => i.slug === 'b').savedPrice).toBe(410);
+    vi.unstubAllGlobals();
   });
 });

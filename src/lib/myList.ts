@@ -120,7 +120,9 @@ function subscribe(l: () => void) {
 
 export type ToggleResult = 'added' | 'removed' | 'full';
 
-const toggle = (item: Omit<ListItem, 'savedAt'>): ToggleResult => {
+export const currentList = (): ListItem[] => state;
+
+export const toggleList = (item: Omit<ListItem, 'savedAt'>): ToggleResult => {
   const next = toggleItem(state, item, new Date().toISOString().slice(0, 10));
   if (next === state) return 'full';
   const had = state.length > next.length;
@@ -129,7 +131,7 @@ const toggle = (item: Omit<ListItem, 'savedAt'>): ToggleResult => {
 };
 
 /** Removes an item and returns what Undo needs: puts it back where it was. */
-const removeWithUndo = (item: ListItem): (() => void) => {
+export const removeWithUndo = (item: ListItem): (() => void) => {
   const index = state.findIndex((i) => i.cat === item.cat && i.slug === item.slug);
   const gone = state[index];
   if (index >= 0) commit(state.filter((_, k) => k !== index));
@@ -147,5 +149,5 @@ export function useMyList(): {
   add(news: Omit<ListItem, 'savedAt'>[]): void;
 } {
   const items = useSyncExternalStore(subscribe, () => state);
-  return useMemo(() => ({ items, has: (cat, slug) => items.some((i) => i.cat === cat && i.slug === slug), toggle, remove: removeWithUndo, add }), [items]);
+  return useMemo(() => ({ items, has: (cat, slug) => items.some((i) => i.cat === cat && i.slug === slug), toggle: toggleList, remove: removeWithUndo, add }), [items]);
 }

@@ -6,7 +6,8 @@ import { useToast } from '../lib/toast';
 
 const ToastHost = lazy(() => import('./ToastHost'));
 
-export function ToastSlot() {
+/** `lifted`: a full-width bar (compare tray, builder summary, price bar, guide bar) is on screen: the toast goes above it. */
+export function ToastSlot({ lifted = false }: { lifted?: boolean }) {
   const toast = useToast();
   const lang = useLang();
   return (
@@ -16,7 +17,7 @@ export function ToastSlot() {
       </div>
       {toast && (
         <Suspense fallback={null}>
-          <ToastHost />
+          <ToastHost lifted={lifted} />
         </Suspense>
       )}
     </>

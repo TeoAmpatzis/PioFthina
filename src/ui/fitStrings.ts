@@ -14,6 +14,7 @@ export const FIT = {
   nothingToCheck: { el: 'Τίποτα για έλεγχο', en: 'Nothing to check' },
   alone: { el: 'Τίποτα στο build σου δεν ελέγχεται μαζί του.', en: 'Nothing in your build is checked against it.' },
   notFinished: { el: 'Ο έλεγχος συμβατότητας δεν ολοκληρώθηκε.', en: "The compatibility check didn't finish." },
+  checkFit: { el: 'Έλεγξε αν ταιριάζει', en: 'Check fit' },
   why: { el: 'Γιατί;', en: 'Why?' },
   addShort: { el: 'Πρόσθεσε', en: 'Add' },
   replaceShort: { el: 'Αντικατάστησε', en: 'Replace' },

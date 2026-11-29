@@ -10,11 +10,17 @@ export interface ToastMsg {
 }
 
 /** Long enough to read and to reach Undo, short enough not to stay on the next action. */
-export const TOAST_MS = 8000;
+export const TOAST_MS = 10_000;
+/** What is left of the time after the pointer or the focus leaves the toast: never less than this. */
+const MIN_LEFT_MS = 4000;
 
 let current: ToastMsg | null = null;
 let nextId = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
+let shownAt = 0;
+let left = TOAST_MS;
+/** Pointer and focus on the toast (each counts once): the time runs only at 0. */
+let holds = 0;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
@@ -29,8 +35,24 @@ export function dismissToast() {
 export function showToast(text: Text, undo?: () => void) {
   clearTimeout(timer);
   current = { id: ++nextId, text, undo };
+  shownAt = Date.now();
+  left = TOAST_MS;
+  holds = 0;
   timer = setTimeout(dismissToast, TOAST_MS);
   emit();
+}
+
+/** The pointer or the keyboard focus is on the toast: it stays until they leave. */
+export function holdToast() {
+  if (!current || holds++ > 0) return;
+  clearTimeout(timer);
+  left = Math.max(left - (Date.now() - shownAt), MIN_LEFT_MS);
+}
+
+export function releaseToast() {
+  if (!current || holds === 0 || --holds > 0) return;
+  shownAt = Date.now();
+  timer = setTimeout(dismissToast, left);
 }
 
 /** The button: runs the toast's undo once and closes it. */
