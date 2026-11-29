@@ -30,7 +30,7 @@ import type { RowPick } from './ProductList';
 import { useMedia } from '../../lib/useMedia';
 import { afterFirstPaint } from '../../lib/paint';
 import { StatusLine, type SourceTimes } from '../../ui/nav';
-import { CV, HELP, trendSentence } from './strings';
+import { countText, CV, HELP, trendSentence } from './strings';
 
 // The phone filter and sort sheets are their own chunk, requested on the first tap.
 const BottomSheet = lazy(() => import('../BottomSheet'));
@@ -181,7 +181,7 @@ const PLATFORMS = ['AMD', 'Intel'] as const;
 export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setFilters, listings = data.latest.listings, pick }: LayoutProps<L>) {
   const lang = useLang();
   const t = (text: Text) => tr(lang, text);
-  const num = (n: number) => n.toLocaleString(lang === 'el' ? 'el-GR' : 'en-IE');
+  const num = (n: number) => countText(n, lang);
   const [sheet, setSheet] = useState<'filters' | 'sort' | null>(null);
   const sheetOpen = sheet === 'filters';
   const [draft, setDraft] = useState(filters);
