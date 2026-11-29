@@ -84,3 +84,13 @@ describe('"from our N shops since" names our own first day, not the Skroutz impo
     expect(lowSentence('en', { ...low, source: 'own', date: day(10) }, false)).not.toContain(day(500).split('-').reverse().join('/'));
   });
 });
+
+describe('the imported low is not part of the median it is judged against', () => {
+  it('7 trusted points at 1000 plus 7 imported points at the low itself: the low is still judged by the 1000s', () => {
+    const real = own(7, 1000);
+    const lows = Array.from({ length: 7 }, (_, i) => ({ d: day(100 + i), min: 500, i: 1 as const }));
+    const pts = [...lows, ...real];
+    // with the low's own points in the median (7 x 500 + 7 x 1000 -> 750) 500 would pass; without them (1000) it is under 0.65 x 1000? no: 500 < 650
+    expect(trustedImportedLow({ d: 'x', low: 500 }, pts, new Set())?.low).toBeUndefined();
+  });
+});

@@ -19,6 +19,7 @@ export const CV = {
   active: { el: 'Ενεργά φίλτρα:', en: 'Active filters:' },
   quick: { el: 'Οι περισσότερες τιμές:', en: 'Most prices:' },
   sortBy: { el: 'Ταξινόμηση', en: 'Sort' },
+  noDrops: { el: 'Δεν υπάρχουν ακόμη επιβεβαιωμένες πτώσεις: το ιστορικό μας είναι κάτω από 30 ημέρες', en: 'No confirmed drops yet: our history is under 30 days' },
   modelsOf: (x: string, n: string): Text => ({ el: `${x} από ${n} μοντέλα`, en: `${x} of ${n} models` }),
   view: { el: 'Προβολή', en: 'View' },
   cards: { el: 'Κάρτες', en: 'Cards' },

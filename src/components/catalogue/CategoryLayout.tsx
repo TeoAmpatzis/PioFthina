@@ -339,7 +339,12 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
     });
     setSheet('filters');
   };
-  const sorts = SORTS.filter((s) => (s.key !== 'per-tb' || cfg.capacityTb) && (s.key !== 'value' || cfg.value));
+  // "Biggest drop" orders by the Confirmed deal; with none in the category (peripherals: history under 30 days) it would
+  // only be the cheapest-first order without a badge, so it is hidden (kept, with a note, when an address already chose it).
+  const anyDeal = data.latest.listings.some((l) => l.dealPct);
+  const sorts = SORTS.filter((s) => (s.key !== 'per-tb' || cfg.capacityTb) && (s.key !== 'value' || cfg.value) && (s.key !== 'discount' || anyDeal || filters.sort === 'discount')).map((s) =>
+    s.key === 'discount' && !anyDeal ? { ...s, help: CV.noDrops } : s,
+  );
   const sortLabel = t(sorts.find((s) => s.key === filters.sort)?.label ?? T.sortModel);
   const setSort = (sort: SortKey) => setFilters({ ...filters, sort, page: 1 });
   const quickValues = extraValues(filters.extra[quickKey]);

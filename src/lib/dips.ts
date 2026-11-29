@@ -76,7 +76,8 @@ const IMPORTED_LOW_RATIO = DIP_RATIO;
  */
 export function trustedImportedLow(imp: Imported[string] | undefined, points: readonly DailyLow[], bad: ReadonlySet<DailyLow>): { d: string; low?: number; since?: string } | undefined {
   if (typeof imp !== 'object' || imp.low == null) return typeof imp === 'object' ? imp : undefined;
-  const trusted = points.filter((p) => !bad.has(p)).map((p) => p.min).sort((a, b) => a - b);
+  // the low being judged (it is also one of the imported points) is left out of the median it is judged against
+  const trusted = points.filter((p) => !bad.has(p) && p.min !== imp.low).map((p) => p.min).sort((a, b) => a - b);
   const mid = trusted.length >> 1;
   const median = trusted.length % 2 ? trusted[mid] : (trusted[mid - 1] + trusted[mid]) / 2;
   const implausible = trusted.length >= DIP_MIN_POINTS && imp.low < IMPORTED_LOW_RATIO * median;
