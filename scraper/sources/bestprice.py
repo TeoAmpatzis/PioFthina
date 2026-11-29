@@ -68,7 +68,7 @@ def fetch(cat: Category) -> list:
 
 def fetch_slice(s, category: str, label: str, cat: Category, scraped_at: str, seen: dict) -> None:
     """Fetch every page of one category URL into `seen` (id -> listing)."""
-    r = s.get(category)
+    r = http.get(s, category)
     r.raise_for_status()
     http.dump(f"bestprice_{label}_p1.html", r.text)
 
@@ -87,7 +87,7 @@ def fetch_slice(s, category: str, label: str, cat: Category, scraped_at: str, se
         mp = CurlMime()
         mp.addpart(name="fromPagination", data=b"1")
         mp.addpart(name="pg", data=str(page).encode())
-        r = s.post(
+        r = http.post(s,
             category,
             multipart=mp,
             headers={"X-GID": gid, "X-PAGINATION": "true", "X-BP-PAGE": "1", "Referer": category},

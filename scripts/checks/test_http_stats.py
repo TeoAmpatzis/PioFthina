@@ -100,6 +100,62 @@ expect("summary: per label seconds, requests, blocked; slowest first; 'max' and 
 
 http.reset_stats()
 expect("reset clears the counts", http.stats(), {})
+# --- get / post / breaker -------------------------------------------------------------------
+http.RETRY_WAITS = (0.0, 0.0, 0.0)
+http.CONNECT_WAITS = (0.0, 0.0)
+s2 = http.session()
+
+r = http.post(s2, base + "/ok", data={"pg": "2"})
+expect("post goes through the same path and returns the body", (r.status_code, r.text), (200, "ok"))
+
+http._failed_in_a_row.clear()
+for _ in range(2):
+    try:
+        http.get(s2, base + "/403")
+    except Exception:
+        pass
+try:
+    http.get(s2, base + "/ok")
+    got = "no error"
+except http.CircuitOpen:
+    got = "CircuitOpen"
+expect("two blocked requests open the host breaker; the next request fails at once", got, "CircuitOpen")
+
+http._failed_in_a_row.clear()
+for _ in range(2):
+    try:
+        http.get(s2, base + "/403", scope="shipping")
+    except Exception:
+        pass
+expect("a scope keeps its failures away from the plain host", http.get(s2, base + "/ok").text, "ok")
+
+http._failed_in_a_row.clear()
+calls = {"n": 0}
+for _ in range(2):  # connection-level failure (nobody listens), after the session's own retries
+    try:
+        http.get(s2, "http://127.0.0.1:1/x", timeout=2)
+    except http.CircuitOpen:
+        calls["n"] = -1
+    except Exception:
+        calls["n"] += 1
+expect("two connection failures in a row also open that host's breaker",
+       (calls["n"], http._failed_in_a_row.get("127.0.0.1:1")), (2, 2))
+
+http._failed_in_a_row.clear()
+used = []
+orig = http.time.sleep
+http.time.sleep = lambda x: used.append(x)
+http.RETRY_WAITS = (20.0, 60.0, 120.0)
+http._retry_waited = 0.0
+try:
+    http.get(s2, base + "/403", waits=(1.0, 2.0))
+except Exception:
+    pass
+http.time.sleep = orig
+http.RETRY_WAITS = (0.0, 0.0, 0.0)
+expect("`waits` replaces the default 20/60/120 s", used, [1.0, 2.0])
+http._failed_in_a_row.clear()
+
 server.shutdown()
 
 print(f"\n{ok} passed, {bad} failed")

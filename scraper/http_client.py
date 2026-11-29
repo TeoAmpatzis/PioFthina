@@ -2,7 +2,7 @@
 what gets us past Cloudflare (Skroutz) and the TLS reset (BestPrice).
 
 From GitHub Actions runners Skroutz answers single requests with 403 now and then (the next
-request often passes), so Skroutz requests go through `get`, which waits and retries them."""
+request often passes), so every request goes through `get` / `post`, which wait and retry them."""
 
 import os
 import random
@@ -28,9 +28,10 @@ RETRY_CAP = 12 * 60.0
 _retry_waited = 0.0
 _retry_lock = threading.Lock()
 
-# Circuit breaker, per host: after this many requests in a row that stayed blocked even after all their
-# retries, `get` raises at once for that host. A challenged IP is not hammered; the run fails loudly
-# (the nine-category check) and the previous data stays. Any usable response resets the count.
+# Circuit breaker, per host (or per `scope` a caller names): after this many requests in a row that stayed
+# blocked, or got no answer, even after all their retries, `get` / `post` raise `CircuitOpen` at once for that
+# key. A challenged or down host is not hammered; the run fails loudly (the nine-category check) and the
+# previous data stays. Any usable response resets the count.
 BREAKER_FAILURES = 2
 _failed_in_a_row: dict[str, int] = {}
 _breaker_lock = threading.Lock()
@@ -80,14 +81,19 @@ def _is_proxy_error(e: Exception) -> bool:
     return isinstance(e, requests.exceptions.ProxyError) or "SOCKS5" in str(e)
 
 
-def _fetch(s: requests.Session, url: str, **kwargs) -> requests.Response:
-    """s.get, with one reconnect of the proxy tunnel and a second try when the tunnel itself failed."""
+class CircuitOpen(RuntimeError):
+    """The breaker for this host (or scope) is open: stop asking it for the rest of the run."""
+
+
+def _fetch(s: requests.Session, method: str, url: str, **kwargs) -> requests.Response:
+    """s.get / s.post, with one reconnect of the proxy tunnel and a second try when the tunnel itself failed."""
+    call = getattr(s, method)
     try:
-        return s.get(url, **kwargs)
+        return call(url, **kwargs)
     except Exception as e:
         if not _is_proxy_error(e) or not reconnect_proxy():
             raise
-    return s.get(url, **kwargs)
+    return call(url, **kwargs)
 
 
 def _reserve_wait(seconds: float) -> bool:
@@ -179,41 +185,60 @@ def _block(r) -> str | None:
     return None
 
 
-def get(s: requests.Session, url: str, **kwargs) -> requests.Response:
-    """GET that waits and retries a blocked response (403/429/5xx, Cloudflare challenge).
-
-    Cookies are cleared before a retry, so it starts fresh. Raises like `raise_for_status` (or
-    RuntimeError for a challenge page) once the retries or the run's retry allowance run out.
-    """
-    host = urlsplit(url).netloc
+def _request(method: str, s: requests.Session, url: str, scope: str | None, waits: tuple[float, ...] | None,
+             **kwargs) -> requests.Response:
+    key = scope or urlsplit(url).netloc
+    waits = RETRY_WAITS if waits is None else waits
     with _breaker_lock:
-        if _failed_in_a_row.get(host, 0) >= BREAKER_FAILURES:
-            raise RuntimeError(f"circuit open for {host}: {BREAKER_FAILURES} requests in a row stayed blocked")
-    for attempt in range(len(RETRY_WAITS) + 1):
-        r = _fetch(s, url, **kwargs)
+        if _failed_in_a_row.get(key, 0) >= BREAKER_FAILURES:
+            raise CircuitOpen(f"circuit open for {key}: {BREAKER_FAILURES} requests in a row failed")
+    for attempt in range(len(waits) + 1):
+        try:
+            r = _fetch(s, method, url, **kwargs)
+        except Exception:
+            with _breaker_lock:  # no answer even after the session's own retries
+                _failed_in_a_row[key] = _failed_in_a_row.get(key, 0) + 1
+            raise
         why = _block(r)
         if why is None:
             with _breaker_lock:
-                _failed_in_a_row[host] = 0
+                _failed_in_a_row[key] = 0
             r.raise_for_status()
             return r
         detail = f"{why} cf-mitigated={r.headers.get('cf-mitigated', '-')} server={r.headers.get('server', '-')}"
-        if attempt == len(RETRY_WAITS) or not _reserve_wait(RETRY_WAITS[attempt]):
+        if attempt == len(waits) or not _reserve_wait(waits[attempt]):
             print(f"  blocked: {detail} {url[:90]} — giving up (retry wait used: {_retry_waited:.0f}s)")
             break
-        wait = RETRY_WAITS[attempt]
-        print(f"  blocked: {detail} {url[:90]} — retry {attempt + 1} in {wait:.0f}s")
-        s.cookies.clear()
-        time.sleep(wait)
-    with _breaker_lock:  # the retries ran out: one more failure in a row for this host
-        _failed_in_a_row[host] = _failed_in_a_row.get(host, 0) + 1
+        print(f"  blocked: {detail} {url[:90]} — retry {attempt + 1} in {waits[attempt]:.0f}s")
+        if method == "get":  # a POST belongs to the session that gave it its token (BestPrice's X-GID)
+            s.cookies.clear()
+        time.sleep(waits[attempt])
+    with _breaker_lock:  # the retries ran out: one more failure in a row for this key
+        _failed_in_a_row[key] = _failed_in_a_row.get(key, 0) + 1
     if r.status_code >= 400:
         r.raise_for_status()
     raise RuntimeError("Cloudflare challenge")
 
 
-def polite_sleep() -> None:
-    time.sleep(random.uniform(1.2, 2.5))
+def get(s: requests.Session, url: str, scope: str | None = None, waits: tuple[float, ...] | None = None,
+        **kwargs) -> requests.Response:
+    """GET that waits and retries a blocked response (403/429/5xx, Cloudflare challenge).
+
+    Cookies are cleared before a retry. Raises like `raise_for_status` (RuntimeError for a challenge page)
+    once the retries or the run's retry allowance run out. `scope` names the circuit breaker (default: the
+    host) so one kind of request can fail without silencing the host's other requests; `waits` replaces
+    the default 20/60/120 s retry waits. An open breaker raises `CircuitOpen` at once."""
+    return _request("get", s, url, scope, waits, **kwargs)
+
+
+def post(s: requests.Session, url: str, scope: str | None = None, waits: tuple[float, ...] | None = None,
+         **kwargs) -> requests.Response:
+    """POST with the same retry and breaker rules as `get`."""
+    return _request("post", s, url, scope, waits, **kwargs)
+
+
+def polite_sleep(lo: float = 1.2, hi: float = 2.5) -> None:
+    time.sleep(random.uniform(lo, hi))
 
 
 def dump(name: str, html: str) -> None:

@@ -39,9 +39,12 @@ def credentials(s, category_path: str) -> tuple[str, str]:
     global _credentials
     if _credentials:
         return _credentials
-    html = s.get(BASE + category_path).text
+    html = http.get(s, BASE + category_path).text
     for chunk in sorted(set(re.findall(r'(/_next/static/chunks/[^"]+\.js)', html))):
-        js = s.get(BASE + chunk).text
+        try:
+            js = http.get(s, BASE + chunk).text
+        except Exception:  # a chunk that is gone is skipped, as before
+            continue
         if INDEX not in js:
             continue
         app = re.search(r'["\']([A-Z0-9]{10})["\']', js)
@@ -63,7 +66,7 @@ def fetch(cat: Category) -> list:
     def query(**params) -> dict:
         http.polite_sleep()
         body = {"params": urllib.parse.urlencode({"filters": "locale:el_GR", **params})}
-        r = s.post(url, headers=headers, json=body)
+        r = http.post(s, url, headers=headers, json=body)
         r.raise_for_status()
         return r.json()
 

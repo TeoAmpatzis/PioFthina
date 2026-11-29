@@ -12,6 +12,7 @@ import re
 
 from selectolax.parser import HTMLParser
 
+import http_client as http
 import normalize
 
 from .common import alnum
@@ -26,11 +27,14 @@ CODE = re.compile(r"\b(?:ROG-STRIX|ROG-ASTRAL|ROG|TUF|DUAL|PRIME|PROART|ASTRAL|K
 
 def catalogue(s) -> list[dict]:
     out, seen = [], set()
-    for sitemap in SITEMAPS:
-        r = s.get(sitemap, timeout=60)
-        if r.status_code != 200:
-            break
-        for url in re.findall(r"<loc>([^<]+)</loc>", r.text):
+    for i, sitemap in enumerate(SITEMAPS):
+        try:
+            text = http.get(s, sitemap, timeout=60).text
+        except Exception:
+            if i == 0:
+                raise  # the first sitemap must load, else the catalogue is wrong, not just short
+            break  # the numbered sitemaps end somewhere
+        for url in re.findall(r"<loc>([^<]+)</loc>", text):
             if (m := CARD.match(url)) and m.group(1) not in seen:
                 seen.add(m.group(1))
                 out.append({"url": url + "techspec/", "code": m.group(1)})

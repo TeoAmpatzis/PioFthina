@@ -1,7 +1,7 @@
-"""THERMALTAKE cases, CPU coolers and fans (www.thermaltake.com, Magento).
+"""THERMALTAKE cases, CPU coolers and fans (thermaltake.com, Shopify).
 
-Catalogue: https://www.thermaltake.com/pub/pub/sitemaps/sitemap.xml (robots.txt names it), one
-`/<slug>.html` page per variant ("view-380-tg-argb-mid-tower-chassis.html"). Spec table rows are
+Catalogue: https://thermaltake.com/sitemap.xml (index of sitemap_products_N.xml), one
+`/products/<slug>` page per variant ("the-tower-300-micro-tower-chassis"). Spec table rows are
 "label | value":
   case:   Model | View 380 TG ARGB;  FAN SUPPORT | Top: 3 x 120mm, … Right: 3 x 120mm … 2 x 140mm …;
           RADIATOR SUPPORT | Top: 1 x 360mm, 1 x 240mm …;  CLEARANCE | CPU cooler max height: 160mm
@@ -25,13 +25,18 @@ from .common import NO_FANS, alnum, fans, fetch, model_key, number, radiators
 NAME = "thermaltake"
 VERSION = 2  # 2: a cooling-system field saying "None"/"N/A" is stored as no fans ([])
 BRANDS = {"case": {"Thermaltake"}, "cooler": {"Thermaltake"}, "fan": {"Thermaltake"}}
-SITEMAP = "https://www.thermaltake.com/pub/pub/sitemaps/sitemap.xml"
-PRODUCT = re.compile(r"https://www\.thermaltake\.com/([a-z0-9-]+)\.html$", re.I)
+SITEMAP = "https://thermaltake.com/sitemap.xml"  # Shopify: an index of sitemap_products_N.xml (moved from Magento 2026-11)
+PRODUCT = re.compile(r"https://thermaltake\.com/products/([a-z0-9-]+)$", re.I)
 
 
 def catalogue(s) -> list[dict]:
-    xml = fetch(s, SITEMAP)
-    return [{"url": u, "slug": m.group(1)} for u in re.findall(r"<loc>([^<]+)</loc>", xml) if (m := PRODUCT.match(u))]
+    index = fetch(s, SITEMAP)
+    parts = [u.replace("&amp;", "&") for u in re.findall(r"<loc>([^<]+)</loc>", index) if "sitemap_products_" in u]
+    out = []
+    for part in parts:
+        out += [{"url": u, "slug": m.group(1)} for u in re.findall(r"<loc>([^<]+)</loc>", fetch(s, part))
+                if (m := PRODUCT.match(u))]
+    return out
 
 
 def _bare(l: dict) -> str:

@@ -7,6 +7,7 @@ Makers write them like "Top: 3 x 120mm / 2 x 140mm  Front: 3 x 120mm  Rear: 1 x 
 
 import re
 
+import http_client as http
 from categories import CATEGORIES
 
 POSITIONS = [
@@ -33,11 +34,9 @@ FAN_SIZES = {80, 92, 120, 140, 160, 180, 200}
 
 
 def fetch(s, url: str) -> str:
-    """A catalogue file (sitemap); an HTTP error raises, so makers.collect logs "catalogue failed"
-    instead of an empty catalogue (Thermaltake's sitemap answered 404 for a while on 2026-10-02)."""
-    r = s.get(url, timeout=60)
-    r.raise_for_status()
-    return r.text
+    """A catalogue file (sitemap), with the shared retry/backoff; an HTTP error still raises, so
+    makers.collect logs "catalogue failed" instead of an empty catalogue."""
+    return http.get(s, url, timeout=60).text
 
 
 def alnum(text: str) -> str:

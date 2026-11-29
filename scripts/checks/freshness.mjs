@@ -1,16 +1,18 @@
 // Audit 2026-11-10, P2-006: fails when the live site's prices are old, so a stopped scrape is noticed within hours
 // (GitHub emails the owner when a scheduled workflow fails). One request, read only.
-//   node scripts/checks/freshness.mjs [site]      MAX_HOURS (default 30) = oldest allowed source, per category
+//   node scripts/checks/freshness.mjs [site]      MAX_HOURS (optional) = one limit for every source; default Skroutz 30 h, the others 20 h
 const site = process.argv[2] || 'https://gpu-prices-gr.vercel.app';
-const MAX_HOURS = Number(process.env.MAX_HOURS) || 30;
+// Skroutz runs about twice a day (30 h); the other sources about every 12 h in practice (they share a concurrency queue; median gap 11.9 h over 34 runs, 2026-11-29), so one missed run is already stale (20 h).
+const OVERRIDE = Number(process.env.MAX_HOURS) || null;
+export const LIMITS = OVERRIDE ? { default: OVERRIDE, skroutz: OVERRIDE } : { skroutz: 30, default: 20 };
 
-/** The stale sources of a manifest: [category, source, age in hours]. Skroutz runs about twice a day, the rest every 6 h. */
-export function stale(manifest, now, maxHours = MAX_HOURS) {
+/** The stale sources of a manifest: [category, source, age in hours]. */
+export function stale(manifest, now, limits = LIMITS) {
   const out = [];
   for (const [cat, c] of Object.entries(manifest.cats ?? {}))
     for (const [source, s] of Object.entries(c.sources ?? {})) {
       const age = (now - Date.parse(s.updatedAt)) / 36e5;
-      if (!(age <= maxHours)) out.push([cat, source, Math.round(age)]);
+      if (!(age <= (limits[source] ?? limits.default))) out.push([cat, source, Math.round(age)]);
     }
   return out;
 }
@@ -21,7 +23,7 @@ if (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/').replace(/^
   const manifest = await res.json();
   const old = stale(manifest, Date.now());
   if (!Object.keys(manifest.cats ?? {}).length) throw new Error('manifest has no categories');
-  for (const [cat, source, age] of old) console.error(`STALE ${cat}/${source}: ${age} h (limit ${MAX_HOURS} h)`);
-  console.log(old.length ? `${old.length} stale source(s)` : `fresh: every source is under ${MAX_HOURS} h old (built ${manifest.builtAt})`);
+  for (const [cat, source, age] of old) console.error(`STALE ${cat}/${source}: ${age} h (limit ${LIMITS[source] ?? LIMITS.default} h)`);
+  console.log(old.length ? `${old.length} stale source(s)` : `fresh: every source is within its limit (Skroutz ${LIMITS.skroutz} h, others ${LIMITS.default} h) (built ${manifest.builtAt})`);
   process.exit(old.length ? 1 : 0);
 }

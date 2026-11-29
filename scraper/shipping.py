@@ -16,7 +16,6 @@ missing/stale/price-changed entries before fresh ones. Everything else keeps its
 
 import json
 import re
-import traceback
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -30,6 +29,10 @@ from normalize import now_iso
 # sites in parallel), which keeps a whole run under the workflow's 60-minute limit. Four runs a day
 # refresh the most-listed models daily; the long tail of cases/fans/coolers/boards fills in over days.
 BUDGET = {"skroutz": 60, "bestprice": 60}
+# Seconds between two item pages of a source. BestPrice's item pages passed at 5-8 s in the specs job and got
+# 403 after ~20 pages at 1.2-2.5 s here (2026-11-29 runs); 3-5 s is the starting guess, tuned by the trial run.
+PAUSE = {"skroutz": (1.2, 2.5), "bestprice": (3.0, 5.0)}
+SHIPPING_WAITS = (15.0, 45.0)  # shorter than the default: a failed item page must not eat the run's retry allowance
 MAX_AGE = timedelta(hours=36)
 PRICE_DRIFT = 0.01  # a cached total is reused while the listing price has moved less than 1%
 ESHOP_FREE_FROM = 90.0
@@ -66,8 +69,7 @@ def skroutz_offer(s, url: str) -> dict | None:
 
 
 def bestprice_offer(s, url: str) -> dict | None:
-    r = s.get(url)
-    r.raise_for_status()
+    r = http.get(s, url, scope="bestprice-shipping", waits=SHIPPING_WAITS)
     hash_m = re.search(r'"merchantsHash":(\{[^}]*\})', r.text)
     merchants = json.loads(hash_m.group(1)) if hash_m else {}
     best = None
@@ -101,20 +103,18 @@ def _usable(entry: dict | None, listing: dict) -> bool:
 
 def _refresh(source: str, todo: list[dict], cache: dict) -> int:
     s = http.session()
-    done = fails = 0
+    done = 0
     for i, l in enumerate(todo):
         if i:
-            http.polite_sleep()
+            http.polite_sleep(*PAUSE[source])
         try:
             offer = FETCHERS[source](s, l["url"])
-        except Exception:
-            traceback.print_exc()
-            fails += 1
-            if fails >= 3:  # shortcut: 3 in a row = source is down, leave the rest to the next run
-                print(f"  shipping {source}: 3 failures in a row, stopping")
-                break
+        except http.CircuitOpen as e:  # the source is down: the rest waits for the next run
+            print(f"  shipping {source}: {e}, stopping")
+            break
+        except Exception as e:
+            print(f"  shipping {source}: {type(e).__name__}: {str(e)[:100]} ({l['url'][:70]})")
             continue
-        fails = 0
         cache[l["id"]] = {**(offer or {"total": None}), "listingPrice": l["price"], "checked": now_iso()}
         done += 1
     return done

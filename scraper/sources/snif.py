@@ -73,7 +73,7 @@ def fetch(cat: Category) -> list:
         for page in range(1, MAX_PAGES + 1):
             if i or page > 1:
                 http.polite_sleep()
-            r = s.get(f"{BASE}/category/{cid}/" + (f"?page={page}" if page > 1 else ""))
+            r = http.get(s, f"{BASE}/category/{cid}/" + (f"?page={page}" if page > 1 else ""))
             r.raise_for_status()
             http.dump(f"snif_{label}_p{page}.html", r.text)
             listings, ids = parse(r.text, scraped_at, cat)
