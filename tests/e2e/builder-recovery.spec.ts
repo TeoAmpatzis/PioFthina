@@ -18,7 +18,7 @@ test('another tab clearing the saved build before its index arrives wins over th
   await other.evaluate(() => localStorage.setItem('pcBuild', '{}'));
   await other.close();
   release();
-  await page.locator('[data-line=cpu]').getByRole('button', { name: 'Choose', exact: true }).click();
+  await page.locator('[data-line=cpu]').getByRole('button', { name: /^Choose/ }).click();
   await expect(page.getByRole('dialog').locator('li.card').first()).toBeVisible();
   await expect(page.locator('[data-line=cpu] > div').first()).toContainText('—');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('pcBuild') ?? '{}').cpu)).toBeUndefined();
@@ -48,7 +48,7 @@ test('clearing a saved build while a part loads cannot restore that part later',
   release();
   await expect(page.locator('[data-line=cpu]')).toContainText('—');
   // Wait for the response to be processed, then open the picker: the file has loaded, but no part is selected.
-  await page.locator('[data-line=cpu]').getByRole('button', { name: 'Choose', exact: true }).click();
+  await page.locator('[data-line=cpu]').getByRole('button', { name: /^Choose/ }).click();
   await expect(page.getByRole('dialog').locator('li.card').first()).toBeVisible();
   await expect(page.locator('[data-line=cpu]')).not.toContainText(String(row.chip));
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('pcBuild') ?? '{}').cpu)).toBeUndefined();

@@ -45,7 +45,7 @@ export const shopName = (r: ResolvedLine): string =>
 
 export function copyListText(lines: ResolvedLine[], o: { lang: Lang; date: string | null; link: string }): string {
   const t = (x: Text) => tr(o.lang, x);
-  const out = [`BuildDraft.gr · ${t(B.myBuild)}`, ''];
+  const out = [`PioFthina · ${t(B.myBuild)}`, ''];
   for (const r of lines) {
     const cat = t(r.line === 'storage2' ? B.storage2 : STEP_NAME[r.line]);
     const qty = r.quantity > 1 ? `${r.quantity} × ` : '';

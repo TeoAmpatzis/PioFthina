@@ -3,18 +3,43 @@ const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
-  darkMode: 'class',
+  darkMode: ['selector', '[data-theme="dark"]'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['Commissioner', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Play', 'Commissioner', 'system-ui', 'sans-serif'], // .disp: weight 700 only, tracking -0.03em
+      },
+      // Board radii (tokens.css --radius-*): the v3 names (sm/md/lg/xl/2xl/3xl) stay Tailwind's.
+      borderRadius: {
+        badge: 'var(--radius-badge)',
+        tile: 'var(--radius-tile)',
+        card: 'var(--radius-card)',
+        dialog: 'var(--radius-dialog)',
+        '4xl': 'var(--radius-4xl)',
+        '5xl': 'var(--radius-5xl)',
+      },
+      // Board breakpoints (max-width 1279 / 1023 / 767 / 479 / 379): use max-[1279px]: etc. A `screens` entry with { max } objects
+      // would switch off every min-[..]/max-[..] variant (the builder summary relies on min-[961px]:).
+      boxShadow: {
+        float: 'var(--shadow-float)',
+        header: 'var(--shadow-header)',
+        glow: 'var(--shadow-glow)',
+        dialog: 'var(--shadow-dialog)',
+        card: 'var(--card-shadow)',
       },
       // v2 type scale: xs 12, sm 14, base 16, lg 18, 2xl 24 (Tailwind's) + display 32.
       fontSize: {
         display: ['2rem', { lineHeight: '2.5rem', letterSpacing: '-0.02em' }],
+        // Board display scale (Play 700, tracking -0.03em): home h1 74/64, page h1 60, section h2 44, card h2 30, big price 54.
+        'display-xl': ['4.625rem', { lineHeight: '0.98', letterSpacing: '-0.03em' }],
+        'display-l': ['3.75rem', { lineHeight: '0.98', letterSpacing: '-0.03em' }],
+        'display-m': ['2.75rem', { lineHeight: '1', letterSpacing: '-0.03em' }],
+        'display-s': ['1.875rem', { lineHeight: '1.1', letterSpacing: '-0.03em' }],
+        'number-xl': ['3.375rem', { lineHeight: '1', letterSpacing: '-0.03em' }],
       },
       colors: {
-        // Design tokens, defined in src/index.css for light and .dark — no raw palette colours in components.
+        // Design tokens, defined in src/ui/tokens.css for the dark and the light theme — no raw palette colours in components.
         ok: token('ok'),
         warn: token('warn'),
         idle: token('idle'),
@@ -59,8 +84,34 @@ export default {
         'on-brand': token('on-brand'),
         'brand-subtle': token('brand-subtle'),
         'brand-subtle-line': token('brand-subtle-line'),
+        'brand-grad-from': token('brand-grad-from'),
+        'brand-grad-to': token('brand-grad-to'),
+        'photo-ring': token('photo-ring'),
+        // V4 board roles (translucent ones are triplets: use bg-glass/55 or rgb(var(--glass) / var(--glass-a)))
+        h: token('h'),
+        gold: token('gold'),
+        p: token('p'),
+        s: token('s'),
+        tile: token('tile'),
+        'on-ok': token('on-ok'),
+        'drop-tick': token('drop-tick'),
+        glass: token('glass'),
+        'glass-strong': token('glass-strong'),
+        'glass-line': token('glass-line'),
+        field: token('field'),
+        dot: token('dot'),
+        trace: token('trace'),
+        scrim: token('scrim'),
+        'blob-p': token('blob-p'),
+        'blob-s': token('blob-s'),
+        'blob-h': token('blob-h'),
+        'grad-text-from': token('grad-text-from'),
+        'grad-text-to': token('grad-text-to'),
+        'grad-text-h': token('grad-text-h'),
+        heart: token('heart'),
+        drop: token('drop'),
         'danger-solid-hover': token('danger-solid-hover'),
-        brand: Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((n) => [n, token(`brand-${n}`)])),
+        brand: Object.fromEntries([200, 300, 400, 500, 700, 900, 950].map((n) => [n, token(`brand-${n}`)])),
         ...Object.fromEntries(
           ['success', 'warning', 'danger', 'info'].flatMap((m) =>
             ['fg', 'strong', 'bg', 'line', 'solid'].map((r) => [`${m}-${r}`, token(`${m}-${r}`)]),

@@ -1,7 +1,7 @@
-// A product page's shops table (step 4, task 6; docs/redesign-v2.md "Σελίδα προϊόντος" part 2): every offer, lowest
-// total first (lib/offers.sortOffers), with its price, shipping, total (price + shipping), availability (only once a
-// source states it) and when its source was last read (⚠ after 24 h, as the price cell). The first 20 offers, then
-// "Show all N". Phones and tablets (< 1024 px): one card per offer, same order.
+// A product page's shops table (step 4, task 6; V3 Task 3.2): every offer, by product price (lib/offers.sortOffers),
+// columns «Πηγή · Κατάστημα · Τιμή προϊόντος · Μεταφορικά · Τελική · ηλικία τιμής · Δες στο» (availability only once
+// a source states it; the age ⚠ after 24 h, as the price cell). The first 20 offers, then "Show all N". Phones and
+// tablets (< 1024 px): one card per offer, same order.
 import { ChevronDown, Clock, ExternalLink, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Category, Latest, BaseListing } from '../../types';
@@ -14,9 +14,10 @@ import { Button, LinkButton } from '../../ui/Button';
 import { isStale, sellerLine } from '../../ui/PriceCell';
 import { ago, num, plural, UI } from '../../ui/strings';
 import SourceBadge from '../SourceBadge';
-import { SHOP_REL } from './ProductHeader';
+import { SHOP_REL } from '../../ui/SourceButton';
+import { seeOn } from '../../ui/sourceStrings';
 import { encodeOfferChoice, productHref } from '../../lib/productSelection';
-import { PRODUCT } from './productStrings';
+import { MORE } from './productMoreStrings';
 
 /** "—" for an unknown amount, with "Shipping: unknown" (glossary) for the pointer (title) and for screen readers. */
 function Unknown({ lang }: { lang: Lang }) {
@@ -30,7 +31,7 @@ function Unknown({ lang }: { lang: Lang }) {
 }
 
 /** When the offer's source was last read; older than 24 h: warning colour, ⚠ and "may have changed" (as PriceCell). */
-function Checked({ iso, lang, label = false }: { iso: string | null; lang: Lang; label?: boolean }) {
+export function Checked({ iso, lang, label = false }: { iso: string | null; lang: Lang; label?: boolean }) {
   const stale = isStale(iso);
   const Icon = stale ? TriangleAlert : Clock;
   return (
@@ -45,15 +46,21 @@ function Checked({ iso, lang, label = false }: { iso: string | null; lang: Lang;
   );
 }
 
-/** Source badge, the site's own discount, the shop when known, and the shop's title shortened to what differs. */
-function Seller({ l, short, clamp }: { l: BaseListing; short: string; clamp: string }) {
+/** Source badge and the site's own discount (the table's «Πηγή» column; on cards, the first line). */
+function Source({ l }: { l: BaseListing }) {
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1.5">
+      <SourceBadge source={l.source} />
+      {l.drop != null && l.drop >= 5 && <span className="badge badge-sale">−{l.drop}%</span>}
+    </span>
+  );
+}
+
+/** The shop when known, and the shop's title shortened to what differs (the «Κατάστημα» column). */
+function Shop({ l, short, clamp }: { l: BaseListing; short: string; clamp: string }) {
   return (
     <div className="min-w-0">
-      <div className="flex flex-wrap items-center gap-1.5">
-        <SourceBadge source={l.source} />
-        {l.drop != null && l.drop >= 5 && <span className="badge badge-sale">−{l.drop}%</span>}
-        {l.merchant && <span className="font-medium text-fg [overflow-wrap:anywhere]">{l.merchant}</span>}
-      </div>
+      {l.merchant && <div className="font-medium text-fg [overflow-wrap:anywhere]">{l.merchant}</div>}
       <div className={`mt-0.5 text-xs text-muted [overflow-wrap:anywhere] ${clamp}`} title={l.title}>
         {short}
       </div>
@@ -65,7 +72,7 @@ function Seller({ l, short, clamp }: { l: BaseListing; short: string; clamp: str
 function ShopLink({ l, lang, className = '' }: { l: BaseListing; lang: Lang; className?: string }) {
   return (
     <LinkButton variant="secondary" size="sm" icon={ExternalLink} href={l.url} target="_blank" rel={SHOP_REL} className={`tap ${className}`}>
-      {tr(lang, UI.toShop)}
+      {seeOn(lang, l.source)}
       <span className="sr-only">{` (${sellerLine(lang, l.source, l.merchant)}, ${tr(lang, UI.newTab)})`}</span>
     </LinkButton>
   );
@@ -130,7 +137,7 @@ export function OffersTable({
   const iso = (l: BaseListing) => checkedAt(sources, l.source);
   const titleId = selectedSource ? 'selected-source-title' : 'offers-title';
   const link = (l: BaseListing) => alternatives && familySlug ? (
-    <LinkButton variant="secondary" size="sm" href={productHref(cat, familySlug, l)} className="tap">{tr(lang, PRODUCT.view)}</LinkButton>
+    <LinkButton variant="secondary" size="sm" href={productHref(cat, familySlug, l)} className="tap">{tr(lang, MORE.view)}</LinkButton>
   ) : <ShopLink l={l} lang={lang} />;
 
   return (
@@ -138,11 +145,11 @@ export function OffersTable({
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         {/* tabIndex −1: a graphics card's "Pick a card from the shops" (header) moves the focus here. */}
         <h2 id={titleId} tabIndex={-1} className="text-lg font-semibold tracking-tight outline-none">
-          {tr(lang, selectedSource ? PRODUCT.selected : alternatives ? PRODUCT.siblings : UI.shopsTitle)}
+          {tr(lang, selectedSource ? MORE.selected : alternatives ? MORE.siblings : UI.shopsTitle)}
         </h2>
         <span className="ui-num text-sm text-muted">{plural(lang, offers.length, UI.offerForms)}</span>
       </div>
-      {alternatives && <p className="text-sm text-muted">{tr(lang, PRODUCT.siblingsNote)}</p>}
+      {alternatives && <p className="text-sm text-muted">{tr(lang, MORE.siblingsNote)}</p>}
 
       {wide ? (
         <div className="ui-card overflow-x-auto">
@@ -150,16 +157,19 @@ export function OffersTable({
             <thead className="bg-sunken text-xs font-semibold uppercase tracking-wide text-muted">
               <tr>
                 <th scope="col" className="px-4 py-2 text-left">
+                  {tr(lang, MORE.colSource)}
+                </th>
+                <th scope="col" className="px-3 py-2 text-left">
                   {tr(lang, UI.offerShop)}
                 </th>
                 <th scope="col" className="px-3 py-2 text-right">
-                  {tr(lang, UI.price)}
+                  {tr(lang, MORE.colPrice)}
                 </th>
                 <th scope="col" className="px-3 py-2 text-right">
                   {tr(lang, UI.offerShipping)}
                 </th>
                 <th scope="col" className="px-3 py-2 text-right">
-                  {tr(lang, UI.offerTotal)}
+                  {tr(lang, MORE.colTotal)}
                 </th>
                 {avail && (
                   <th scope="col" className="px-3 py-2 text-left">
@@ -167,7 +177,7 @@ export function OffersTable({
                   </th>
                 )}
                 <th scope="col" className="px-3 py-2 text-left">
-                  {tr(lang, UI.offerChecked)}
+                  {tr(lang, MORE.colAge)}
                 </th>
                 <th scope="col" className="px-4 py-2">
                   <span className="sr-only">{tr(lang, UI.openShop)}</span>
@@ -178,7 +188,10 @@ export function OffersTable({
               {shown.map((l, i) => (
                 <tr key={encodeOfferChoice(l)} data-offer {...reveal(i)} className="border-t border-line align-middle hover:bg-hover">
                   <td className="px-4 py-2.5">
-                    <Seller l={l} short={shorts[i]} clamp="line-clamp-1" />
+                    <Source l={l} />
+                  </td>
+                  <td className="px-3 py-2.5">
+                    <Shop l={l} short={shorts[i]} clamp="line-clamp-1" />
                     {fitLine?.(l)}
                   </td>
                   <td data-cell="price" className="whitespace-nowrap px-3 py-2.5 text-right text-fg">{price(l.price)}</td>
@@ -203,15 +216,16 @@ export function OffersTable({
         <ul className="flex flex-col gap-3">
           {shown.map((l, i) => {
             const cells: [string, string, ReactNode, string][] = [
-              ['price', tr(lang, UI.price), price(l.price), 'text-fg'],
+              ['price', tr(lang, MORE.colPrice), price(l.price), 'text-fg'],
               ['shipping', tr(lang, UI.offerShipping), shipping(l), 'text-muted'],
-              ['total', tr(lang, UI.offerTotal), total(l), 'font-semibold text-fg'],
+              ['total', tr(lang, MORE.colTotal), total(l), 'font-semibold text-fg'],
             ];
             const a = availabilityOf(l);
             return (
               <li key={encodeOfferChoice(l)} data-offer {...reveal(i)} className="ui-card flex flex-col gap-3 p-3">
-                <div>
-                  <Seller l={l} short={shorts[i]} clamp="line-clamp-2" />
+                <div className="flex flex-col gap-1">
+                  <Source l={l} />
+                  <Shop l={l} short={shorts[i]} clamp="line-clamp-2" />
                   {fitLine?.(l)}
                 </div>
                 <dl className="grid grid-cols-3 gap-2 text-sm tabular-nums">

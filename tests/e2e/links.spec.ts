@@ -4,7 +4,7 @@
 // focus on the first product.
 import { expect, test, type Page } from '@playwright/test';
 
-const names = (page: Page) => page.locator('main tbody tr a[data-product-link]:visible');
+const names = (page: Page) => page.locator('main [data-product-key] a[data-product-link]:visible');
 
 test('Enter on a row name opens the product page', async ({ page }) => {
   await page.goto('/gpu');
@@ -13,20 +13,21 @@ test('Enter on a row name opens the product page', async ({ page }) => {
   const name = (await first.innerText()).trim();
   await first.focus();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/gpu\/[a-z0-9-]+\?source=.+&offer=.+$/);
+  await expect(page).toHaveURL(/\/gpu\/[a-z0-9-]+$/);
   await expect(page.locator('main h1:visible').first()).toContainText(name.split(' ')[0]);
 });
 
 test('Back returns to the list with its filters, page and scroll', async ({ page }) => {
   await page.goto('/case?sort=price-asc&per=20');
   await expect(names(page).first()).toBeVisible({ timeout: 20_000 });
-  await page.evaluate(() => window.scrollTo(0, 700));
+  // V4 cards are taller: bring the ninth into view first, so the click itself doesn't scroll after the position is read.
+  const row = names(page).nth(8);
+  await row.scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
   const before = await page.evaluate(() => window.scrollY);
   expect(before).toBeGreaterThan(300);
-  const row = names(page).nth(8);
   await row.click();
-  await expect(page).toHaveURL(/\/case\/[a-z0-9-]+\?source=.+&offer=.+$/);
+  await expect(page).toHaveURL(/\/case\/[a-z0-9-]+$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/case\?sort=price-asc&per=20$/);
   await expect(names(page).first()).toBeVisible();
@@ -35,11 +36,11 @@ test('Back returns to the list with its filters, page and scroll', async ({ page
   expect(Math.abs(after - before)).toBeLessThan(60);
 });
 
-test('the catalogue has individual products with no family expansion control', async ({ page }) => {
+test('the catalogue has one row per model, linking to its page, with no family expansion control', async ({ page }) => {
   await page.goto('/gpu');
   await expect(names(page).first()).toBeVisible({ timeout: 20_000 });
-  await expect(names(page).first()).toHaveAttribute('href', /\?source=.+&offer=.+/);
-  await expect(page.locator('main tbody button[aria-expanded]')).toHaveCount(0);
+  await expect(names(page).first()).toHaveAttribute('href', /^\/gpu\/[a-z0-9-]+$/);
+  await expect(page.locator('main [data-product-key] button[aria-expanded]')).toHaveCount(0);
 });
 
 test('a global search result opens the model page', async ({ page }) => {
@@ -71,7 +72,7 @@ test('skip link: first product within 5 key presses after it', async ({ page }) 
     tabs++;
   }
   await expect(skip).toBeFocused();
-  expect(tabs).toBeLessThanOrEqual(12);
+  expect(tabs).toBeLessThanOrEqual(14); // 12 before the list's heart joined the header's Tab stops, 13 before the theme button did
   await expect(skip).toBeVisible(); // drawn while focused
   await page.keyboard.press('Enter');
   let after = 1;
@@ -86,4 +87,18 @@ test('skip link: first product within 5 key presses after it', async ({ page }) 
   }
   await expect(names(page).first()).toBeFocused();
   expect(after).toBeLessThanOrEqual(5);
+});
+
+test('every footer link opens a real page and the footer names the owner', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('lang', 'el'));
+  await page.goto('/about');
+  await page.locator('main h1').waitFor();
+  await expect(page.locator('footer')).toContainText('© 2026 Θεόδωρος Αμπατζής');
+  const hrefs = await page.locator('footer a[href^="/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')!))]);
+  expect(hrefs.length).toBeGreaterThanOrEqual(8);
+  for (const h of hrefs) {
+    await page.goto(h);
+    await expect(page.locator('main h1:visible').first(), h).not.toHaveText('Αυτή η σελίδα δεν υπάρχει');
+    await expect(page.locator('main h1:visible').first(), h).toBeVisible();
+  }
 });

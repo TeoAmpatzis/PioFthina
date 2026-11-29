@@ -2,7 +2,7 @@
 // again (design 2026-11-08 WS4). Old links with the full list keep showing everything.
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES } from '../../src/lib/categories';
-import { activeFilterCount, defaultFilters } from '../../src/lib/data';
+import { activeFilterCount, defaultFilters } from '../../src/lib/filtering';
 import { filterCatalogue } from '../../src/lib/catalogueFilters';
 import { decodeFilters, encodeFilters } from '../../src/lib/filterUrl';
 import type { GpuListing } from '../../src/types';

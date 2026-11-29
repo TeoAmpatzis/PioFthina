@@ -2,7 +2,7 @@
 // (src/lib/builderEngine.ts).
 import { describe, expect, it } from 'vitest';
 import { evaluate, type Finding } from '../../src/engine';
-import { buildStatus, missingSlots, notCheckedYet, optionalSlot, toParts, withoutOptional, type ActiveBuild } from '../../src/lib/builderEngine';
+import { buildStatus, buildVerdict, missingSlots, notCheckedYet, optionalSlot, toParts, withoutOptional, type ActiveBuild } from '../../src/lib/builderEngine';
 import type { Model } from '../../src/lib/data';
 
 /** A builder model: one row carrying its engine fields (as the step files' rows do). */
@@ -85,6 +85,21 @@ describe('buildStatus', () => {
     const ok = buildStatus([f('pass'), f('pass', 'estimate'), f('unknown', 'unknown')], []);
     expect(ok.kind).toBe('ok');
     expect(ok.counts).toMatchObject({ fits: 1, likely: 1, unverified: 1, check: 0, no: 0 });
+  });
+});
+
+describe('buildVerdict (V3 summary badge)', () => {
+  const f = (rule: Finding['rule'], status: Finding['status']): Finding => ({ rule, status, basis: 'stated', parts: ['a', 'b'], message: { el: `${rule}${status}`, en: `${rule}${status}` } });
+  const passes = [f(1, 'pass'), f(2, 'pass'), f(27, 'pass')];
+  it('a whole build whose checks all pass: «Ταιριάζουν»', () => expect(buildVerdict(passes, [])).toEqual({ kind: 'fit', notes: 0 }));
+  it('an unfinished build with no note never says it fits (C8)', () => expect(buildVerdict(passes, ['psu'])).toBeNull());
+  it('one note (advice included, rule 30) counts, whole build or not', () => {
+    expect(buildVerdict([...passes, f(30, 'note')], [])).toEqual({ kind: 'notes', notes: 1 });
+    expect(buildVerdict([...passes, f(30, 'note')], ['psu'])).toEqual({ kind: 'notes', notes: 1 });
+  });
+  it('a "not checked yet" line or no answer yet: no verdict', () => {
+    expect(buildVerdict([...passes, f(7, 'unknown')], [])).toBeNull();
+    expect(buildVerdict(null, [])).toBeNull();
   });
 });
 

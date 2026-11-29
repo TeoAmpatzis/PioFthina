@@ -34,7 +34,7 @@ export interface TitleOptions {
  */
 export const RAM_TITLE: TitleOptions = { phrases: /(?:με\s+)?\b\d+\s+modules?\b|\bmodules?\b|(?:^|\s)με(?=\s|$)/giu };
 
-/** The title options ModelRow uses for a category (the data test builds the same ones). */
+/** The title options the catalogue rows use for a category (the data test builds the same ones). */
 export function titleOptions(cat: string): TitleOptions {
   return cat === 'gpu' ? { known: GPU_WORDS, spec: GPU_SPEC } : cat === 'ram' ? RAM_TITLE : {};
 }

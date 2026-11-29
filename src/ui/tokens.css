@@ -1,60 +1,81 @@
 /*
- * BuildDraft.gr design tokens (v2, Phase 1). Owner's choices 2026-10-05: Indigo palette, dark only.
+ * PioFthina V4 tokens (2026-11-22): the board palette (local/design/canvas-src/project/Main.dc.html renderVals
+ * 573-600; analysis local/design/v4-analysis/D-system-svg.md §3-13). Same role names as V3, board values, plus
+ * the board-only roles (gold --h, glass, field, dot, trace, blobs, tile, scrim, hero/stats backgrounds, --pc-*
+ * illustration colours). Roles that are translucent on the boards are a triplet + a `-a` alpha var
+ * (`rgb(var(--glass) / var(--glass-a))`; Tailwind `bg-glass/55` also works); hero-bg/hero-solid/stats-bg,
+ * card-shadow, shadows and --pc-* are full CSS values (a gradient or rgba), not triplets.
+ *
+ * Light = hybrid (decision 1): board buttons keep dark text (--on-brand #1A0F0B) on the bright p→s gradient
+ * (--brand-grad-from/to = FILLS, both themes); gradient TEXT uses --grad-text-from/to/h, deeper in light so
+ * large text holds 3:1. Dark faint is lifted to >= 4.5:1 on cards (3); form border darker than the board (4).
+ * Light values the boards only have as JPGs were eyedropped (colour histograms of the whole image, canvas via
+ * Playwright; no fixed coordinates: JPEG noise made single pixels useless): accent text ~#C2410C (clusters at
+ * 186-196,64-72,6-28 in Page_privacy_L and HomeB), ok text ~#1C6E48 / board #0A6B42 (28,110,72 in Page_privacy_L),
+ * danger pink text ~#B2124C (178-188,18-58,74-106 in HomeB/Page_privacy_L). Faint light has no clean cluster:
+ * derived from muted, tuned to >= 4.5:1 on cards and hover (owner checks the light pages).
+ *
+ * Breakpoints (max-width, boards): 1279 category hero 1 column + list 264px 1fr; 1023 tablet/phone (bottom bar,
+ * one-column grids); 767 phone (16px gutters, clamp h1/h2); 479 hide hero secondary CTA; 379 hide wordmark,
+ * tighter grids. Tailwind: `lt1280` `lt1024` `lt768` `lt480` `lt380` (tailwind.config.js).
+ *
+ * (V3 text follows.) PioFthina V3 tokens (2026-11-18): ζεστό σκούρο, πορτοκαλί-ροζ gradient. Δύο σετ ρόλων με τα ίδια ονόματα:
+ * σκούρο (`:root, [data-theme='dark']`, το προεπιλεγμένο) και φωτεινό (`[data-theme='light']`, Φάση 6, πύλη G6).
  *
  * Three layers:
- *   1. scales — Indigo brand 50–950, cool-grey neutrals 0–950 (+ one in-between step picked for
- *      contrast), the meaning colours green / orange / red and the sky-blue notes;
- *   2. roles — what the UI uses (surfaces, text, lines, brand, success/warning/danger/info). Only the
- *      dark values exist; a light theme could come back later as a second set of role values only.
- *      v1's components read the same role names, plus the aliases at the end;
+ *   1. scales: warm orange brand, pink (gradient end, the heart), warm neutrals, the meaning colours
+ *      green / orange / red and the sky-blue notes;
+ *   2. roles: what the UI uses (surfaces, text, lines, brand, success/warning/danger/info). Dark values
+ *      here, light values in the [data-theme='light'] block below (the same names). v1's components read
+ *      the same role names, plus the aliases at the end;
  *   3. motion, type and radius.
  *
  * Values are "r g b" triplets so Tailwind's opacity modifiers work (bg-panel/80). Every text/background
  * pair is checked by tests/unit/tokens.test.ts (and shown in the /_preview catalogue).
  */
 
-:root {
+:root,
+[data-theme='dark'] {
   color-scheme: dark;
 
   /* ---------- 1. Scales ---------- */
-  --brand-50: 238 242 255; /* #EEF2FF */
-  --brand-100: 224 231 255; /* #E0E7FF */
-  --brand-200: 199 210 254; /* #C7D2FE */
-  --brand-300: 165 180 252; /* #A5B4FC */
-  --brand-400: 129 140 248; /* #818CF8 */
-  --brand-500: 99 102 241; /* #6366F1 */
-  --brand-600: 79 70 229; /* #4F46E5 */
-  --brand-700: 67 56 202; /* #4338CA */
-  --brand-800: 55 48 163; /* #3730A3 */
-  --brand-900: 49 46 129; /* #312E81 */
-  --brand-950: 30 27 75; /* #1E1B4B */
+  --brand-200: 255 200 172; /* #FFC8AC */
+  --brand-300: 255 168 128; /* #FFA880 */
+  --brand-400: 255 138 85; /* #FF8A55: board accent (links, accent text) */
+  --brand-500: 255 106 43; /* #FF6A2B: board p, gradient start */
+  --brand-700: 168 52 20;
+  --brand-900: 74 28 14;
+  --brand-950: 44 18 10;
+  --pink-500: 255 61 127; /* #FF3D7F: board s, gradient end, the heart */
+  --gold-500: 255 194 75; /* #FFC24B: board h */
 
   --n-0: 255 255 255;
-  --n-50: 249 250 251; /* #F9FAFB */
-  --n-100: 243 244 246; /* #F3F4F6 */
-  --n-200: 229 231 235; /* #E5E7EB */
-  --n-300: 209 213 219; /* #D1D5DB */
-  --n-400: 156 163 175; /* #9CA3AF */
-  --n-500: 107 114 128; /* #6B7280 */
-  --n-600: 75 85 99; /* #4B5563 */
-  --n-700: 55 65 81; /* #374151 */
-  --n-800: 31 41 55; /* #1F2937 */
-  --n-900: 17 24 39; /* #111827 */
-  --n-950: 3 7 18; /* #030712 */
-  --n-faint: 141 148 161; /* #8D94A1: faint text ≥ 4.5:1 on n-800 */
+  --n-50: 255 244 234; /* #FFF4EA: ink */
+  --n-100: 242 235 231;
+  --n-200: 224 207 196; /* #E0CFC4: soft */
+  --n-300: 205 194 188;
+  --n-400: 184 166 156; /* #B8A69C: muted */
+  --n-500: 90 70 60; /* #5A463C: board lineStrong (decorative; form borders use --line-strong) */
+  --n-600: 74 55 47; /* #4A372F: scrollbar thumb, range track */
+  --n-700: 62 48 42;
+  --n-800: 51 37 31; /* #33251F: board line */
+  --n-850: 42 30 26; /* #2A1E1A: board surf2 (hover, menus) */
+  --n-900: 28 19 17; /* #1C1311: cards (board surf) */
+  --n-950: 18 11 9; /* #120B09: page (board bg) */
+  --n-faint: 162 144 134; /* #A29086: faint text, >= 4.5:1 on cards and surf2 (board #8A786E is 4.34:1) */
 
-  --green-300: 134 239 172;
-  --green-400: 74 222 128;
-  --green-900: 20 83 45;
-  --green-950: 5 46 22;
-  --orange-300: 253 186 116;
-  --orange-400: 251 146 60;
-  --orange-900: 124 45 18;
-  --orange-950: 67 20 7;
-  --red-300: 252 165 165;
-  --red-400: 248 113 113;
-  --red-900: 127 29 29;
-  --red-950: 69 10 10;
+  --green-300: 168 248 204;
+  --green-400: 124 240 180; /* #7CF0B4: board okFg, price down */
+  --green-900: 36 90 62;
+  --green-950: 28 46 33; /* board okBg rgba(30,140,90,.22) over a card */
+  --orange-300: 255 214 170;
+  --orange-400: 255 196 138; /* #FFC48A: board warnFg */
+  --orange-900: 120 66 30;
+  --orange-950: 69 41 25; /* board warnBg rgba(255,140,60,.18) over a card */
+  --red-300: 255 176 204; /* the boards have no red: danger = pink */
+  --red-400: 255 138 176; /* #FF8AB0: board pink text */
+  --red-900: 120 40 70;
+  --red-950: 60 25 32;
   --info-300: 125 211 252; /* sky #7DD3FC */
   --info-400: 56 189 248; /* sky #38BDF8 */
   --info-900: 12 74 110;
@@ -65,31 +86,95 @@
   --page: var(--n-950);
   --panel: var(--n-900); /* cards, tables */
   --surface: var(--n-900); /* = panel (v1 name) */
-  --overlay: var(--n-800); /* menus, dialogs, sheets, toasts */
-  --sunken: var(--n-950); /* wells, table headers, inputs */
-  --hover: var(--n-800);
+  --overlay: var(--n-850); /* menus, dialogs, sheets, toasts */
+  --sunken: var(--n-950); /* wells, table headers */
+  --hover: var(--n-800); /* lifted above --overlay (n-850) so menu rows show hover; faint stays 4.8:1 */
+  --tile: 246 238 232; /* #F6EEE8: the white photo tile */
   /* Lines */
   --line: var(--n-800); /* dividers */
   --edge: var(--n-800); /* container and button outlines */
-  --edge-hover: var(--n-700);
-  --line-strong: var(--n-500); /* form controls: ≥ 3:1 */
+  --edge-hover: var(--n-600);
+  --line-strong: 128 108 98; /* form controls: >= 3:1 on page, cards, surf2 (board #5A463C is 2.07:1) */
   /* Text */
   --fg: var(--n-50);
   --fg-soft: var(--n-200);
   --muted: var(--n-400);
   --faint: var(--n-faint);
   /* Brand: links, the PC Builder button, selected items — never a meaning */
+  --p: var(--brand-500);
+  --s: var(--pink-500);
+  --h: var(--gold-500); /* gold: gradient-text end, tick dots, warn dots */
+  --gold: var(--gold-500);
   --accent: var(--brand-400);
-  --brand-solid: var(--brand-400);
-  --brand-solid-hover: var(--brand-300);
-  --brand-solid-active: var(--brand-200);
-  --on-brand: var(--n-950);
+  --p-text: var(--brand-500); /* board pText: orange text on the glass tags */
+  --brand-solid: var(--brand-500);
+  --brand-solid-hover: var(--brand-400);
+  --brand-solid-active: var(--brand-300);
+  --on-brand: 26 15 11; /* #1A0F0B: board onP, dark text on the p→s gradient (both themes) */
+  --on-ok: 14 42 28; /* #0E2A1C: text on the bright ok badge (--drop-tick) */
   --brand-subtle: var(--brand-950);
-  --brand-subtle-line: var(--brand-800);
+  --brand-subtle-line: var(--brand-900);
   --focus: var(--brand-400);
+  /* Form-field outline on hover / focus: colour + opacity (dark: soft, the 2px focus ring is on a dark field) */
+  --field-hover: var(--faint);
+  --field-hover-a: 0.6;
+  --field-focus: var(--accent);
+  --field-focus-a: 0.5;
+  /* Outline of the white product-photo squares (they sit on dark cards, so it is the container outline) */
+  --photo-ring: var(--edge);
+  /* Gradient FILLS (buttons, icon squares, bars, logo): board p→s, the same in both themes, with --on-brand text */
+  --brand-grad-from: var(--brand-500);
+  --brand-grad-to: var(--pink-500);
+  /* Gradient TEXT (.gtext: p 10%, s 60%, h): bright in dark, deeper in light so large text holds 3:1 */
+  --grad-text-from: var(--brand-500);
+  --grad-text-to: var(--pink-500);
+  --grad-text-h: var(--gold-500);
+  --heart: var(--pink-500);
+  --drop: var(--green-400);
+  --drop-tick: 124 240 180; /* #7CF0B4: bright ok (tick dots, ok badge fill), both themes */
+  /* Translucent surfaces: triplet + alpha (rgb(var(--x) / var(--x-a))). Text on them is checked in tokens.test.ts */
+  --glass: 40 26 22; /* header bar, floating tags */
+  --glass-a: 0.55;
+  --glass-strong: 36 24 20; /* compact header, bottom bar, floating tags (.82; .86 header, .94 bottom bar on other boards) */
+  --glass-strong-a: 0.82;
+  --glass-line: 255 220 200; /* hairlines on glass and cards (.06-.25 on the boards, .12 base, .22 ghost button) */
+  --glass-line-a: 0.12;
+  --field: 0 0 0; /* search / input background */
+  --field-a: 0.35;
+  --dot: 255 230 210; /* dot-grid, 26px grid, 1.2px dots */
+  --dot-a: 0.1;
+  --trace: 255 106 43; /* hero circuit traces */
+  --trace-a: 0.35;
+  --blob-p: 255 106 43; /* background blobs, radial-gradient(circle, rgb / a 0%, transparent 62%) */
+  --blob-p-a: 0.38;
+  --blob-s: 255 61 127;
+  --blob-s-a: 0.3;
+  --blob-h: 255 194 75;
+  --blob-h-a: 0.22;
+  --p-glow: 255 106 43; /* hover glow, slider ring */
+  --p-glow-a: 0.55;
+  --scrim: 10 6 5; /* behind dialogs and sheets (.6 report, .72 delete, .62 sheets) */
+  --scrim-a: 0.62;
+  --tick-line: rgb(0 0 0 / 0.15);
+  /* Backgrounds that are not a flat triplet: full CSS values */
+  --hero-bg: #160c0a;
+  --hero-solid: #1e120f;
+  --stats-bg: #1c1311;
+  /* Hero PC illustration (full colours; src/ui/art.tsx reads var(--pc-*)): a dark object in both themes */
+  --pc-case-top: #2a1e1a;
+  --pc-case-side: #1f1613;
+  --pc-case-in: rgb(60 36 30 / 0.55);
+  --pc-case-in2: rgb(25 14 12 / 0.85);
+  --pc-case-line: rgb(255 220 200 / 0.22);
+  --pc-board: #22171a;
+  --pc-board-line: rgb(255 106 43 / 0.35);
+  --pc-gpu: #2b1d19;
+  --pc-blade: #e0cfc4;
+  --pc-shadow: rgb(0 0 0 / 0.55);
+  --pc-trace: rgb(255 106 43 / 0.35);
   /* Meaning: text on page/panel (-fg), badge text (-strong) on its soft background (-bg), border
-     (-line), icons (-solid). Green = compatible / price down, orange = needs action, red = error /
-     price up, light blue = note / estimate. */
+     (-line), icons (-solid). Green = compatible / price down, orange = needs action, pink = error /
+     price up (the boards have no red), light blue = note / estimate. */
   --success-fg: var(--green-400);
   --success-strong: var(--green-300);
   --success-bg: var(--green-950);
@@ -114,7 +199,11 @@
   /* Elevation: borders and lighter surfaces carry it in the dark */
   --shadow-1: none;
   --shadow-2: 0 12px 32px -4px rgb(0 0 0 / 0.5);
-  --card-shadow: var(--shadow-1); /* v1 name */
+  --shadow-float: 0 18px 40px -14px rgb(0 0 0 / 0.7); /* floating bars, header menus */
+  --shadow-header: 0 16px 40px -20px rgb(0 0 0 / 0.55); /* compact header */
+  --shadow-glow: 0 18px 40px -18px rgb(255 106 43 / 0.55); /* card lift, CTA glow */
+  --shadow-dialog: 0 40px 80px -30px rgb(0 0 0 / 0.75);
+  --card-shadow: var(--shadow-1); /* v1 name; the boards' cardShadow (none in dark) */
 
   /* v1's other colour names, mapped to the meanings above (so v1 pages keep working until Phases 3–4
      replace them). Sources are not meanings: their badges are neutral. */
@@ -146,12 +235,142 @@
   --exit: 0.75; /* exits run at 0.75 × the entry duration */
   --ease-out: cubic-bezier(0.2, 0, 0, 1); /* things appearing */
   --ease-in: cubic-bezier(0.4, 0, 1, 1); /* things leaving */
-  --radius-sm: 6px; /* badges */
-  --radius-md: 8px; /* buttons, fields, chips */
-  --radius-lg: 12px; /* cards, menus, dialogs */
+  --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1); /* card lift .25s */
+  --radius-xs: 4px;
+  --radius-sm: 6px; /* badges (v3) */
+  --radius-md: 8px; /* buttons, fields, chips (v3) */
+  --radius-lg: 12px; /* cards, menus, dialogs (v3) */
+  --radius-xl: 16px; /* CTA buttons 54-56px, compact header bar */
+  --radius-2xl: 20px; /* stats, header bar 70px, chips 40px */
+  --radius-3xl: 24px; /* doc sections, delete dialog */
+  --radius-4xl: 28px; /* report dialog, product photo */
+  --radius-5xl: 34px; /* home hero card */
+  --radius-badge: 10px; /* board badges 9-10 */
+  --radius-tile: 18px; /* tiles, side cards, big search */
+  --radius-card: 22px; /* product cards */
+  --radius-dialog: 26px; /* contact card, drawers */
+  --radius-hero: 34px;
   --radius-full: 9999px;
-  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: Commissioner, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: Play, Commissioner, system-ui, sans-serif; /* .disp: 700 only, tracking -0.03em, lh .98 */
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+/*
+ * Light theme (G6, Task 6.1): the same role names, board light values (Main with theme="light" = HomeB): cream
+ * page, white cards, dark-brown text. Selected by data-theme="light" on <html> (src/shell/ThemeRadios.tsx,
+ * src/lib/theme.ts). Every pair of src/ui/contrast.ts passes here too (tests/unit/tokens.test.ts). Hybrid
+ * (decision 1): the button gradient stays the bright board p→s with dark text; only gradient TEXT and the
+ * accent text are deeper (--grad-text-*, --accent #B43808).
+ */
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --page: 255 246 238; /* #FFF6EE */
+  --panel: 255 255 255;
+  --surface: 255 255 255;
+  --overlay: 255 255 255;
+  --sunken: 250 240 232; /* #FAF0E8 */
+  --hover: 255 238 226; /* #FFEEE2: board surf2 */
+  --tile: 248 239 232; /* #F8EFE8 */
+  /* Lines */
+  --line: 242 217 200; /* #F2D9C8 */
+  --edge: 242 217 200;
+  --edge-hover: 222 190 168;
+  --line-strong: 156 128 112; /* form controls: >= 3:1 (board #B08F7C is 2.97:1) */
+  /* Text */
+  --fg: 30 18 13; /* #1E120D */
+  --fg-soft: 79 60 51; /* #4F3C33 */
+  --muted: 96 79 69; /* #604F45: was #6B5A50, 3.8:1 on the hero blobs (pixel check, Phase 5) */
+  --faint: 104 86 76; /* derived (no clean JPG cluster), >= 4.5:1 on cards and hover */
+  /* Brand */
+  --accent: 180 56 8; /* #B43808: was #C2410C, 4.4:1 on the tinted pills (axe on .deals-how, Phase 5) */
+  --p-text: 180 56 8; /* #B43808: board pText #C2410C, deeper for the tinted pills and glass tags */
+  --brand-solid: 255 106 43; /* board p; text on it is --on-brand */
+  --brand-solid-hover: 255 138 85;
+  --brand-solid-active: 255 168 128;
+  --on-brand: 26 15 11; /* #1A0F0B: the board keeps dark text on the gradient in light too */
+  --brand-subtle: 255 240 230;
+  --brand-subtle-line: 255 214 192;
+  --focus: 194 65 12;
+  --brand-grad-from: 255 106 43; /* fills: the bright board gradient */
+  --brand-grad-to: 255 61 127;
+  --grad-text-from: 194 65 12; /* #C2410C */
+  --grad-text-to: 200 20 85; /* #C81455 */
+  --grad-text-h: 168 78 6; /* #A84E06: gold end deepened (board #FFC24B is 1.50:1) */
+  --heart: 219 39 99;
+  --drop: 10 107 66;
+  --on-ok: 14 42 28; /* same as dark: the bright ok badge is the same in both themes */
+  --drop-tick: 124 240 180;
+  /* Meaning */
+  --success-fg: 10 107 66; /* #0A6B42: board okFg */
+  --success-strong: 6 85 51;
+  --success-bg: 221 245 232; /* #DDF5E8 */
+  --success-line: 168 224 194;
+  --success-solid: 22 150 70;
+  --warning-fg: 138 59 0; /* #8A3B00 */
+  --warning-strong: 120 48 0;
+  --warning-bg: 255 233 214; /* #FFE9D6 */
+  --warning-line: 254 200 150;
+  --warning-solid: 217 80 10;
+  --danger-fg: 178 18 76; /* pink text, eyedropped ~ (178-188,18-58,74-106) */
+  --danger-strong: 140 12 60;
+  --danger-bg: 255 240 245;
+  --danger-line: 255 190 212;
+  --danger-solid: 240 45 105; /* deeper than --s (255 61 127) but still >= 4.5:1 with --on-brand */
+  --danger-solid-hover: 255 100 150;
+  --info-fg: 3 105 161;
+  --info-strong: 7 89 133;
+  --info-bg: 240 249 255;
+  --info-line: 186 230 253;
+  --info-solid: 2 132 199;
+  /* Form fields: a firm outline on hover and a full-strength focus ring */
+  --field-hover: var(--muted);
+  --field-hover-a: 1;
+  --field-focus: var(--accent);
+  --field-focus-a: 1;
+  /* White photo squares on white cards: a visible warm outline */
+  --photo-ring: 222 205 193;
+  /* Translucent surfaces */
+  --glass: 255 255 255;
+  --glass-a: 0.55;
+  --glass-strong: 255 255 255;
+  --glass-strong-a: 0.92;
+  --glass-line: 120 50 20;
+  --glass-line-a: 0.14;
+  --field: 255 255 255;
+  --field-a: 0.75;
+  --dot: 160 60 20;
+  --dot-a: 0.16;
+  --blob-p-a: 0.45;
+  --blob-s-a: 0.34;
+  --blob-h-a: 0.5;
+  --p-glow-a: 0.45;
+  --scrim: 40 20 12; /* no light JPG evidence: derived */
+  --scrim-a: 0.5;
+  --tick-line: rgb(255 255 255 / 0.15);
+  --hero-bg: linear-gradient(180deg, #ffe4d2 0%, #ffefe4 55%, #fff6ee 100%);
+  --hero-solid: #ffffff;
+  --stats-bg: linear-gradient(90deg, #ffe3d1, #ffe0ea);
+  /* Hero PC: still a dark object on the cream page */
+  --pc-case-top: #3a2a24;
+  --pc-case-side: #2a1e1a;
+  --pc-case-in: rgb(70 45 38 / 0.92);
+  --pc-case-in2: rgb(32 20 17 / 0.96);
+  --pc-case-line: rgb(255 220 200 / 0.25);
+  --pc-board: #24181a;
+  --pc-board-line: rgb(255 106 43 / 0.4);
+  --pc-gpu: #2e1f1b;
+  --pc-blade: #e9d9ce;
+  --pc-shadow: rgb(80 40 20 / 0.18);
+  /* Elevation: a soft warm shadow carries it in the light */
+  --shadow-1: 0 1px 2px rgb(74 40 20 / 0.06), 0 1px 1px rgb(74 40 20 / 0.04);
+  --shadow-2: 0 12px 32px -4px rgb(74 40 20 / 0.18);
+  --shadow-float: 0 18px 40px -14px rgb(74 40 20 / 0.3);
+  --shadow-header: 0 16px 40px -20px rgb(74 40 20 / 0.25);
+  --shadow-dialog: 0 40px 80px -30px rgb(74 40 20 / 0.4);
+  --card-shadow: 0 1px 2px rgb(120 50 20 / 0.06), 0 12px 30px -18px rgb(120 50 20 / 0.28); /* board cardShadow */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -163,8 +382,9 @@
 }
 
 /*
- * Print: dark text on white (a printed build or list). The only light values on the site; checked by
- * tests/unit/tokens.test.ts like the dark ones.
+ * Print: dark text on white (a printed build or list), whatever theme is on screen. It stays apart from the
+ * light theme (indigo accent and flat white, no brand gradient or shadows differ from the screen's light set);
+ * checked by tests/unit/tokens.test.ts like the others.
  */
 @media print {
   :root {
@@ -184,6 +404,7 @@
     --muted: 75 85 99; /* #4B5563 */
     --faint: 75 85 99;
     --accent: 67 56 202; /* #4338CA */
+    --p-text: 67 56 202;
     --brand-solid: 79 70 229;
     --brand-solid-hover: 67 56 202;
     --brand-solid-active: 55 48 163;
@@ -211,6 +432,13 @@
     --info-line: 186 230 253;
     --info-solid: 2 132 199;
     --focus: 79 70 229;
+    --brand-grad-from: 194 65 12;
+    --brand-grad-to: 190 18 60;
+    --grad-text-from: 194 65 12;
+    --grad-text-to: 190 18 60;
+    --grad-text-h: 154 52 18;
+    --heart: 190 18 60;
+    --drop: 21 128 61;
     --shadow-2: none;
   }
   /* Controls, menus and other on-screen-only parts are left out of the printout. */

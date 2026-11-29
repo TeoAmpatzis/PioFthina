@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { tr, useLang, type Text } from '../lib/i18n';
 import { UI } from './strings';
 
-export type Tone = 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+export type Tone = 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'brand';
 
 // Full class names, so Tailwind keeps them.
 const TONE: Record<Tone, string> = {
@@ -12,6 +12,7 @@ const TONE: Record<Tone, string> = {
   danger: 'ui-badge--danger',
   info: 'ui-badge--info',
   neutral: 'ui-badge--neutral',
+  brand: 'ui-badge--brand',
 };
 
 /** The one small badge shape: soft background, strong text of the same hue, optional icon. */
@@ -46,6 +47,21 @@ export function CompatBadge({ level, word }: { level: CompatLevel; word?: Text }
       {tr(lang, word ?? l.word)}
     </Badge>
   );
+}
+
+/** Board fit states: «Ταιριάζει», «Μάλλον ταιριάζει», «Δεν επιβεβαιώνεται», «Δεν ταιριάζει». */
+export type FitState = 'ok' | 'likely' | 'unknown' | 'no';
+
+const FIT_CLASS: Record<FitState, string> = {
+  ok: 'ui-fit--ok',
+  likely: 'ui-fit--likely',
+  unknown: 'ui-fit--unknown',
+  no: 'ui-fit--no',
+};
+
+/** The board's fit pill: a dot and the caller's word (the word carries the meaning, the colour repeats it). */
+export function FitBadge({ state, children }: { state: FitState; children: ReactNode }) {
+  return <span className={`ui-fit ${FIT_CLASS[state]}`}>{children}</span>;
 }
 
 /** A badge with its reason as visible text under it (never only in a tooltip: UX-35). */

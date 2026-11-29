@@ -1,10 +1,12 @@
-// The site's sections, in one place: names (docs/phase1/glossary.md), icons, the "Εξαρτήματα" menu groups
+// The site's sections, in one place: names (docs/phase1/glossary.md), icons, the menu families and their groups
 // (plan, "Αρχική σελίδα, πλοήγηση και URLs") and the words global search matches categories by.
 // Σύγκριση and Προσφορές are not listed until their pages exist (owner, 2026-10-04; backlog #11, #12).
 import { Box, CircuitBoard, Cpu, Fan, HardDrive, Headphones, MemoryStick, Microchip, Monitor, Mouse, Plug, RectangleHorizontal, Snowflake, Wrench, type LucideIcon } from 'lucide-react';
-import type { Text } from '../lib/i18n';
+import { tr, type Lang, type Text } from '../lib/i18n';
 import { REGISTRY } from '../lib/registry';
 import type { Category } from '../types';
+import type { Crumb } from '../ui/nav';
+import { UI } from '../ui/strings';
 
 export interface Section {
   name: Text;
@@ -34,17 +36,33 @@ export const CATS: Record<Category, Section> = {
 
 export const BUILDER: Section = { name: 'PC Builder', icon: Wrench, words: ['builder', 'συναρμολόγηση', 'build', 'σύνθεση'] };
 
-const ALL_GROUPS: { title: Text; cats: Category[] }[] = [
-  { title: { el: 'Βασικά', en: 'Core parts' }, cats: ['cpu', 'mobo', 'ram', 'gpu', 'storage'] },
-  { title: { el: 'Κουτί, ρεύμα και ψύξη', en: 'Case, power and cooling' }, cats: ['case', 'psu', 'cooler', 'fan'] },
-  { title: { el: 'Περιφερειακά', en: 'Peripherals' }, cats: ['monitor', 'mouse', 'headphones', 'mousepad'] },
+const PERIPHERALS_TITLE: Text = { el: 'Περιφερειακά', en: 'Peripherals' };
+const PARTS_TITLE: Text = { el: 'Εξαρτήματα PC', en: 'PC parts' };
+
+export interface Group { title: Text; cats: Category[] }
+export interface Family { id: 'parts' | 'peripherals'; title: Text; groups: Group[] }
+
+// Families hold groups; a family with one group shows no group title (it would repeat the family's).
+const ALL_FAMILIES: Family[] = [
+  {
+    id: 'parts',
+    title: PARTS_TITLE,
+    groups: [
+      { title: { el: 'Βασικά', en: 'Core parts' }, cats: ['cpu', 'mobo', 'ram', 'gpu', 'storage'] },
+      { title: { el: 'Κουτί, ρεύμα και ψύξη', en: 'Case, power and cooling' }, cats: ['case', 'psu', 'cooler', 'fan'] },
+    ],
+  },
+  { id: 'peripherals', title: PERIPHERALS_TITLE, groups: [{ title: PERIPHERALS_TITLE, cats: ['monitor', 'mouse', 'headphones', 'mousepad'] }] },
 ];
-/** Menu groups of the published categories only: a hidden one (registry `visible: false`) is in no menu. */
-export const GROUPS = ALL_GROUPS.map((g) => ({ ...g, cats: g.cats.filter((c) => REGISTRY[c].visible) })).filter((g) => g.cats.length > 0);
-/** Published PC parts and published peripherals (monitors), for the menus that keep them apart. */
-export const PART_CATS = GROUPS.flatMap((g) => g.cats).filter((c) => REGISTRY[c].domain === 'components');
+/** Menu families of the published categories only: a hidden one (registry `visible: false`) is in no menu. */
+export const FAMILIES: Family[] = ALL_FAMILIES.map((f) => ({
+  ...f,
+  groups: f.groups.map((g) => ({ ...g, cats: g.cats.filter((c) => REGISTRY[c].visible) })).filter((g) => g.cats.length > 0),
+})).filter((f) => f.groups.length > 0);
+export const GROUPS = FAMILIES.flatMap((f) => f.groups);
+export const familyCats = (f: Family) => f.groups.flatMap((g) => g.cats);
+/** Published peripherals, for the home page's own row. */
 export const PERIPHERAL_CATS = GROUPS.flatMap((g) => g.cats).filter((c) => REGISTRY[c].domain === 'peripherals');
-export const PERIPHERALS_TITLE: Text = { el: 'Περιφερειακά', en: 'Peripherals' };
 
 /** Phase 1 links (real URLs; the model pages come in Phase 3, so a model opens its category searched). */
 export const href = {
@@ -58,3 +76,11 @@ export const href = {
   maker: (c: Category, maker: string) =>
     `/${c}?${c === 'gpu' ? 'partner' : 'brand'}=${encodeURIComponent(maker.toLowerCase().replace(/[^\p{L}\p{N}.+×]+/gu, '-'))}`,
 };
+
+/** One breadcrumb format everywhere: Αρχική / Εξαρτήματα PC (Περιφερειακά) / <category> [/ <product>]. */
+export const catCrumbs = (lang: Lang, cat: Category, last?: string): Crumb[] => [
+  { label: tr(lang, UI.home), href: href.home },
+  { label: tr(lang, REGISTRY[cat].domain === 'peripherals' ? PERIPHERALS_TITLE : PARTS_TITLE), href: href.parts },
+  last ? { label: tr(lang, CATS[cat].name), href: href.category(cat) } : { label: tr(lang, CATS[cat].name) },
+  ...(last ? [{ label: last }] : []),
+];

@@ -6,7 +6,7 @@ import { REGISTRY } from './registry';
 
 /** The published categories (registry `visible`), in registry order: v1's ids as URL segments (owner, 2026-10-04), the first nine in v1's order. */
 export const CATEGORY_LIST = (Object.keys(REGISTRY) as Category[]).filter((c) => REGISTRY[c].visible);
-export const INFO_PAGES = ['about', 'contact', 'privacy', 'how-prices'] as const;
+export const INFO_PAGES = ['about', 'contact', 'privacy', 'how-prices', 'terms'] as const;
 export type InfoPage = (typeof INFO_PAGES)[number];
 
 export type Route =
@@ -19,6 +19,12 @@ export type Route =
   /** /compare: the saved comparison, or a shared one (?v=1&cat=…&items=…); shown only while lib/compare/flag is on. */
   | { kind: 'compare' }
   | { kind: 'search' }
+  /** /deals?cat=gpu&min=15: every confirmed and declared deal of the build (components/deals/DealsPage, gates G1 + G4). */
+  | { kind: 'deals' }
+  /** /list: this browser's saved products, or a shared one read-only (?items=gpu:rtx-5070-12gb,…); personal, so `noindex` and not in the sitemap (gates G1 + G2). */
+  | { kind: 'list' }
+  /** /guide?gwhat=pc&guse=gaming&gres=1440p&gbudget=1300&gstep=results: the step-by-step guide (components/guide/GuidePage, gate G1); its answers live only in its g… parameters. */
+  | { kind: 'guide' }
   | { kind: 'info'; page: InfoPage }
   | { kind: 'notFound' };
 
@@ -42,12 +48,15 @@ export function matchRoute(pathname: string): Route {
   if (first === 'parts') return { kind: 'parts' };
   if (first === 'compare') return { kind: 'compare' };
   if (first === 'search') return { kind: 'search' };
+  if (first === 'deals') return { kind: 'deals' };
+  if (first === 'list') return { kind: 'list' };
+  if (first === 'guide') return { kind: 'guide' };
   if (isInfo(first)) return { kind: 'info', page: first };
   return { kind: 'notFound' };
 }
 
 /** First path segments the app serves (vercel.json rewrites exactly these to index.html; the rest is a 404). */
-export const APP_SEGMENTS = [...CATEGORY_LIST, 'builder', 'parts', 'search', 'compare', ...INFO_PAGES];
+export const APP_SEGMENTS = [...CATEGORY_LIST, 'builder', 'parts', 'search', 'compare', 'deals', 'list', 'guide', ...INFO_PAGES];
 
 /**
  * An old v1 link ("/#ram?type=ddr5&cap=32", "/#builder?cpu=…&use=gaming", "/#about") → its new address

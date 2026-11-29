@@ -63,7 +63,7 @@
       "level": "pass"
     }
   ],
-  "why": "Tiers: Ryzen 9 9950X3D = 10, RTX 5060 8 GB at 1080p = 4. At 1080p the CPU may be up to card + 2 = 6; 10 is above, so the same money on the card gives more FPS (note). The CPU is not too weak (27 passes).",
+  "why": "Tiers: Ryzen 9 9950X3D = 10, RTX 5060 8 GB at 1080p = 4. At 1080p the CPU may be up to card + 2 = 6; 10 is above, so the same money on the card would raise the card's tier (note). The CPU is not too weak (27 passes).",
   "capturedFrom": {
     "builtAt": "2026-10-27",
     "files": "public/data/<cat>/latest.json as the build checks it (validated, conflicts G1–G4, makers' tables cpuBox/casePsu), engine fields = src/lib/pick.ts toPart"

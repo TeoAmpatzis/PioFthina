@@ -79,6 +79,8 @@ export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): S
       return [
         spec('Τύπος', 'Type', [word('iface') ?? word('media'), word('formFactor')].filter(Boolean).join(' · ') || null),
         spec('Χωρητικότητα', 'Capacity', number('capacity', ' GB')),
+        // Third, so the list line (first three stated values) shows it whenever a shop states it.
+        spec('TBW', 'TBW', number('tbw', ' TBW')),
         spec('Ανάγνωση', 'Read speed', number('readMBs', ' MB/s'), true),
         spec('€/TB', '€/TB', ratio('capacity', 1000, '€/TB')),
       ];

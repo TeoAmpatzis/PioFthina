@@ -22,12 +22,19 @@ describe('P4-002: hand-edited addresses are bounded', () => {
   it('an absurd page number is dropped, a real one kept', () => {
     expect(filters('page=1000000000').page).toBe(1);
     expect(filters('page=7').page).toBe(7);
+    // V4 R2 numbered pages: page 40 renders one page of rows (the page clamps it to the last one once the list is known)
+    expect(filters('page=40&per=100').page).toBe(40);
+    expect(filters('page=-3').page).toBe(1);
+    expect(filters('page=2.5').page).toBe(1);
+    expect(filters('page=2&per=100').page).toBe(2);
   });
   it('a very long search text is cut', () => {
     expect(filters(`q=${'a'.repeat(20_000)}`).query).toHaveLength(200);
   });
-  it('a very long option value is dropped', () => {
-    expect(filters(`vram=${'9'.repeat(500)}`).extra.vram).toBeUndefined();
+  it('a long multi-select list is kept (own cap), an absurd one dropped', () => {
+    const many = Array.from({ length: 60 }, (_, i) => `v${i}`).join(',');
+    expect(filters(`vram=${many}`).extra.vram).toBe(many);
+    expect(filters(`vram=${'9'.repeat(5000)}`).extra.vram).toBeUndefined();
     expect(filters('vram=16').extra.vram).toBe('16');
   });
 });

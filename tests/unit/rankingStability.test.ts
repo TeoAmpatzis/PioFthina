@@ -2,7 +2,8 @@
 // and a premium card is not buried for its price.
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES } from '../../src/lib/categories';
-import { defaultFilters, saleOf, groupModels } from '../../src/lib/data';
+import { saleOf, groupModels } from '../../src/lib/data';
+import { defaultFilters } from '../../src/lib/filtering';
 import { filterCatalogue, sortCatalogue } from '../../src/lib/catalogueFilters';
 import { DEAL_BOOST, RANKING, recommendedScores } from '../../src/lib/ranking';
 import type { GpuListing } from '../../src/types';

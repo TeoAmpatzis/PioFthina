@@ -1,0 +1,75 @@
+/* Envelope tile (MailArt). Tokens only; hover motion is transform-only and follows the link or card it sits in. */
+.mail-art {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(140deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  box-shadow: 0 6px 18px -6px rgb(var(--brand-grad-to) / 0.7), inset 0 1px 0 rgb(var(--n-0) / 0.35);
+  transition: transform var(--motion-base) var(--ease-lift);
+}
+.mail-art svg {
+  width: 74%;
+  height: 74%;
+  overflow: visible;
+}
+.mail-art--sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+.mail-art--lg {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+}
+.mail-body {
+  fill: rgb(var(--n-0));
+}
+.mail-paper {
+  fill: rgb(var(--n-0) / 0.7);
+}
+.mail-paper-line {
+  fill: none;
+  stroke: rgb(var(--on-brand) / 0.45);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.mail-flap {
+  fill: none;
+  stroke: rgb(var(--brand-grad-to));
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mail-spark {
+  fill: rgb(var(--h));
+  stroke: rgb(var(--n-0) / 0.9);
+  stroke-width: 0.8;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--motion-base) var(--ease-lift);
+}
+.mail-paper,
+.mail-paper-line {
+  transition: transform var(--motion-base) var(--ease-lift);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button, .mail-hover):hover .mail-art,
+  .mail-art:hover {
+    transform: translateY(-2px) rotate(-5deg);
+  }
+  :is(a, button, .mail-hover):hover .mail-paper,
+  :is(a, button, .mail-hover):hover .mail-paper-line,
+  .mail-art:hover .mail-paper,
+  .mail-art:hover .mail-paper-line {
+    transform: translateY(-3px);
+  }
+  :is(a, button, .mail-hover):hover .mail-spark,
+  .mail-art:hover .mail-spark {
+    transform: scale(1.35) rotate(18deg);
+  }
+}

@@ -89,14 +89,14 @@ export function ShellSection({ d, setup }: { d: PreviewData; setup: SearchSetup 
   return (
     <Section id="shell" title={P.sShell} intro={P.shellIntro}>
       <div className="overflow-hidden rounded-xl border border-edge">
-        <Header current="gpu" search={setup} counts={d.counts} />
+        <Header current="gpu" search={setup} prices={d.counts} />
         <div className="bg-page px-4 py-3">
           <Breadcrumbs items={crumbsFor(lang, 'gpu')} />
         </div>
       </div>
       <Spec label={P.menuOpen}>
         <div className="max-w-5xl">
-          <MegaMenu current="gpu" counts={d.counts} />
+          <MegaMenu current="gpu" prices={d.counts} />
         </div>
       </Spec>
       <div className="overflow-hidden rounded-xl border border-edge">
@@ -140,19 +140,19 @@ export function FrameView({ view, d, setup }: { view: string; d: PreviewData; se
   if (view === 'parts') {
     return (
       <>
-        <Header current={null} search={setup} counts={d.counts} />
+        <Header current={null} search={setup} prices={d.counts} />
         <main id="main" className="px-4 py-4">
           <PartsPage current="gpu" counts={d.counts} search={setup} />
         </main>
       </>
     );
   }
-  if (view === 'search') return <Header current="gpu" search={setup} counts={d.counts} phoneSearchOpen phoneSearchQuery="rtx 50" />;
+  if (view === 'search') return <Header current="gpu" search={setup} prices={d.counts} phoneSearchOpen phoneSearchQuery="rtx 50" />;
   if (view === 'builder') {
     const parts = buildParts(d, lang);
     return (
       <>
-        <Header current="builder" search={setup} counts={d.counts} />
+        <Header current="builder" search={setup} prices={d.counts} />
         <main id="main" className="flex flex-col gap-3 px-4 py-4">
           <Breadcrumbs items={[{ label: tr(lang, UI.home), href: href.home }, { label: 'PC Builder' }]} />
           <ul className="ui-card">
@@ -167,7 +167,7 @@ export function FrameView({ view, d, setup }: { view: string; d: PreviewData; se
   }
   return (
     <>
-      <Header current="gpu" search={setup} counts={d.counts} />
+      <Header current="gpu" search={setup} prices={d.counts} />
       {list}
       <Footer sources={d.siteTimes} staleIn={d.staleIn} />
       {view === 'sheet' && (

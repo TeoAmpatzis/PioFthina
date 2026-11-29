@@ -1,11 +1,11 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { encodeRef, shareSearch, type CompareRef } from '../../src/lib/compare/refs';
 import { CMP } from '../../src/lib/compare/strings';
 import { detailFile, listFile, modelChunks, searchFile, type CategoryInput, type ImageLookup } from '../../src/lib/derive';
 import { photoId } from '../../src/lib/images';
 import { modelChunkOf, modelChunkPath } from '../../src/lib/modelData';
-import { encodeOfferChoice } from '../../src/lib/productSelection';
+import { rulesOf } from '../../src/lib/categoryRules';
 import { modelSlug, slugLookup } from '../../src/lib/slug';
 import { UI } from '../../src/ui/strings';
 import type { Latest, MonitorListing, SourceName } from '../../src/types';
@@ -47,6 +47,8 @@ test('monitor product loads without PC-builder UI code', async ({ page }) => {
 test('below-fold product chart loads when scrolled into view', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 600 });
   const fixtures = buildMonitorFixtures();
+  // The chart needs CHART_MIN_DAYS (14) days of history (fewer show «Μαζεύουμε ιστορικό» instead, V4 board ProductAny, and never load the chart chunk): 16 days to 2026-11-10.
+  fixtures.input.history[fixtures.dell.chip] = Array.from({ length: 16 }, (_, i) => ({ d: new Date(Date.UTC(2026, 9, 26 + i)).toISOString().slice(0, 10), min: 239.9 - i, source: 'bestprice' }));
   await setupDeterministicRoutes(page, fixtures, () => null);
   const chartScripts: string[] = [];
   page.on('request', (request) => {
@@ -56,9 +58,9 @@ test('below-fold product chart loads when scrolled into view', async ({ page }) 
   await expect(page.locator('[data-product-header] h1')).toHaveText(fixtures.dell.chip);
   await page.waitForLoadState('networkidle');
   expect(chartScripts).toEqual([]);
-  await page.locator('.product-history-card').scrollIntoViewIfNeeded();
-  await expect(page.locator('.product-history-card svg')).toBeVisible();
-  expect(chartScripts).toHaveLength(1);
+  await page.locator('[data-price-history]').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-price-history] .product-chart-room svg')).toBeVisible();
+  await expect.poll(() => chartScripts.length).toBe(1);
 });
 
 function acceptedListing(id: string, price: number, extra: Partial<MonitorListing> = {}): MonitorListing {
@@ -190,6 +192,13 @@ async function filterDialogRoot(page: Page, width: number) {
   return dialog;
 }
 
+/** V4: filter sections are `section.cv-sec` with a head button; a closed one keeps its body hidden, so open it first. */
+async function tick(root: Locator, text: string) {
+  const option = root.locator('label.catalogue-filter-option', { hasText: text }).first();
+  if (!(await option.isVisible())) await root.locator('section.cv-sec').filter({ has: option }).locator('.cv-sec__head').click();
+  await option.locator('input').check();
+}
+
 async function applyMobileFiltersIfOpen(page: Page, width: number) {
   if (width >= 1024) return;
   const dialog = page.locator('.catalogue-bottom-sheet[role="dialog"]');
@@ -222,30 +231,27 @@ for (const lang of ['el', 'en'] as const) {
         await setupDeterministicRoutes(page, F, () => abortedHash);
         await page.addInitScript((l) => localStorage.setItem('lang', l), lang);
 
-        // 1. Cheapest list contains only accepted monitors; price-asc persists across reload; both table & cards work.
+        // 1. Cheapest list contains only accepted monitors; price-asc persists across reload; both rows & cards work.
         await page.goto('/monitor');
         const rows = page.locator('[data-product-key]:visible');
         await expect(rows).toHaveCount(3, { timeout: 20_000 });
         await expectNoOverflow(page);
 
         if (width >= 1024) {
-          await expect(page.locator('table.catalogue-table')).toBeVisible();
-          await expect(page.locator('ul.catalogue-cards')).toHaveCount(0);
-        } else {
           await expect(page.locator('ul.catalogue-cards')).toBeVisible();
-          await expect(page.locator('table.catalogue-table')).toHaveCount(0);
+          await expect(page.locator('ul.catalogue-rows')).toHaveCount(0);
+        } else {
+          await expect(page.locator('ul.catalogue-rows')).toBeVisible();
+          await expect(page.locator('ul.catalogue-cards')).toHaveCount(0);
         }
 
-        const sort = page.locator('select.catalogue-sort:visible').first();
-        await sort.selectOption('price-asc');
+        // V4: sort chips and the sort sheet (MobList board), no select.
+        await page.getByRole('button', { name: /^(Ταξινόμηση|Sort): / }).click();
+        await page.getByRole('dialog').getByRole('radio', { name: /^(Φθηνότερα|Cheapest)/ }).click();
         await expect(page).toHaveURL(/sort=price-asc/);
         await expect
           .poll(() => rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-product-key'))))
-          .toEqual([
-            encodeOfferChoice(F.samsung),
-            encodeOfferChoice(F.dell),
-            encodeOfferChoice(F.anmite),
-          ]);
+          .toEqual([F.samsung, F.dell, F.anmite].map((l) => rulesOf('monitor').modelKey(l)));
 
         const mainText = await page.locator('main').innerText();
         for (const bad of EXCLUDED_EXAMPLES) {
@@ -258,57 +264,57 @@ for (const lang of ['el', 'en'] as const) {
 
         await page.reload();
         await expect(rows).toHaveCount(3, { timeout: 20_000 });
-        await expect(page.locator('select.catalogue-sort:visible').first()).toHaveValue('price-asc');
+        await expect(page.getByRole('button', { name: /^(Ταξινόμηση|Sort): (Φθηνότερα|Cheapest)$/ })).toBeVisible();
 
         if (width >= 1024) {
           // Verify card view on desktop loads 320w product thumbnails without breaking layout.
-          await page.getByRole('button', { name: UI.catalogueCards[lang] }).click();
+          // V4: the view toggle is a radio pair (Κάρτες / Πίνακας) and cards are the desktop default.
+          await page.getByRole('radio', { name: UI.catalogueCards[lang], exact: true }).click();
           await expect(page.locator('ul.catalogue-cards [data-product-key]')).toHaveCount(3);
           await pollLoadedImages(page, 'ul.catalogue-cards img', 2);
           await expect(page.locator('ul.catalogue-cards svg').first()).toBeVisible();
           await expectNoOverflow(page);
-          await page.getByRole('button', { name: UI.catalogueTable[lang] }).click();
-          await pollLoadedImages(page, 'table.catalogue-table img', 2);
+          await page.getByRole('radio', { name: lang === 'el' ? 'Πίνακας' : 'Table', exact: true }).click();
+          await pollLoadedImages(page, 'ul.catalogue-rows img', 2);
         } else {
-          await pollLoadedImages(page, 'ul.catalogue-cards img', 2);
+          await pollLoadedImages(page, 'ul.catalogue-rows img', 2);
         }
         // Missing image-index entry (Anmite AW03) must never trigger a network image request.
         expect(unexpectedRequests).toEqual([]);
 
         // 2. Diagonal & brand filters narrow accurately, survive reload, and never match unknown size as a real bucket.
         let root = await filterDialogRoot(page, width);
-        const diagonalSection = root.locator('details.catalogue-filter-section').first();
-        await diagonalSection.locator('label.catalogue-filter-option', { hasText: '≤24"' }).locator('input').check();
+        await tick(root, '≤24"');
         await applyMobileFiltersIfOpen(page, width);
         await expect(rows).toHaveCount(1);
-        await expect(rows.first()).toContainText(F.dell.title);
-        await expect(rows.first()).not.toContainText(F.anmite.title);
+        await expect(rows.first()).toContainText(F.dell.chip);
+        await expect(rows.first()).not.toContainText(F.anmite.chip);
         await expectNoOverflow(page);
 
         await page.reload();
         await expect(rows).toHaveCount(1);
-        await expect(rows.first()).toContainText(F.dell.title);
+        await expect(rows.first()).toContainText(F.dell.chip);
 
         // Also check 25–27" bucket excludes both 23.8" Dell and unknown-size Anmite AW03.
         await page.goto('/monitor');
         await expect(rows).toHaveCount(3);
         root = await filterDialogRoot(page, width);
-        await root.locator('details.catalogue-filter-section').first().locator('label.catalogue-filter-option', { hasText: '25–27"' }).locator('input').check();
+        await tick(root, '25–27"');
         await applyMobileFiltersIfOpen(page, width);
         await expect(rows).toHaveCount(1);
-        await expect(rows.first()).toContainText(F.samsung.title);
+        await expect(rows.first()).toContainText(F.samsung.chip);
 
         // Brand filter (Samsung after resetting filters).
         await page.goto('/monitor');
         await expect(rows).toHaveCount(3);
         root = await filterDialogRoot(page, width);
-        await root.locator('label.catalogue-filter-option', { hasText: 'Samsung' }).locator('input').check();
+        await tick(root, 'Samsung');
         await applyMobileFiltersIfOpen(page, width);
         await expect(rows).toHaveCount(1);
-        await expect(rows.first()).toContainText(F.samsung.title);
+        await expect(rows.first()).toContainText(F.samsung.chip);
         await page.reload();
         await expect(rows).toHaveCount(1);
-        await expect(rows.first()).toContainText(F.samsung.title);
+        await expect(rows.first()).toContainText(F.samsung.chip);
 
         // Search in catalogue never returns excluded case screen ES916 or POS 2495L.
         for (const query of ['ES916', '2495L']) {
@@ -330,7 +336,7 @@ for (const lang of ['el', 'en'] as const) {
           await expect(page.locator('header [role="listbox"] [role="option"]', { hasText: 'Dell P2426HEB' })).toBeVisible();
           await headerSearch.fill('');
         } else {
-          await page.locator('header button.ui-btn--icon').first().click();
+          await page.locator('header button.shell-search-field:visible, header button.shell-search-icon:visible').first().click();
           const dialogSearch = page.locator('header dialog[open] input[type="search"]');
           await dialogSearch.fill('ES916');
           await expect(page.locator('header dialog[open] [role="option"]')).toHaveCount(0);
@@ -344,7 +350,8 @@ for (const lang of ['el', 'en'] as const) {
         await expect(rows).toHaveCount(3);
         await rows.nth(1).locator('a[data-product-link]').click();
         const header = page.locator('[data-product-header]');
-        await expect(header.getByRole('heading', { level: 1 })).toHaveText(F.dell.title);
+        // A row is a model (V3): its link opens the model page, named by the model.
+        await expect(header.getByRole('heading', { level: 1 })).toHaveText(F.dell.chip);
         await expect(header).toContainText('23.8"');
         await expect(header).toContainText('1080p');
         await expect(header).toContainText('120');
@@ -363,7 +370,7 @@ for (const lang of ['el', 'en'] as const) {
         await page.goto(`/monitor/${anmiteSlug}`);
         await expect(page.locator('[data-product-header] h1')).toContainText(F.anmite.chip);
         await expect(page.locator('[data-product-header] img')).toHaveCount(0);
-        await expect(page.locator('[data-product-header] .product-hero-photo svg')).toBeVisible();
+        await expect(page.locator('[data-product-header] .product-stage svg').first()).toBeVisible();
 
         // Removed model URL shows "no longer available" with category link, never falling back to another monitor.
         await page.goto(`/monitor/${REMOVED_SLUG}`);
@@ -387,8 +394,8 @@ for (const lang of ['el', 'en'] as const) {
         await expect(page).toHaveURL(/\/compare$/);
         await expect(page.locator('[data-compare-table] thead th')).toHaveCount(3, { timeout: 20_000 });
         await expect(page.locator('[data-compare-row="price:price"]')).toBeVisible();
-        await expect(page.locator('[data-compare-table]')).toContainText(F.samsung.title);
-        await expect(page.locator('[data-compare-table]')).toContainText(F.dell.title);
+        await expect(page.locator('[data-compare-table]')).toContainText(F.samsung.chip);
+        await expect(page.locator('[data-compare-table]')).toContainText(F.dell.chip);
         await expect(page.locator('[data-compare-table]')).toContainText('179');
         await expect(page.locator('[data-compare-table]')).toContainText('229');
         await pollLoadedImages(page, '[data-compare-table] thead img', 2);
@@ -443,14 +450,14 @@ for (const lang of ['el', 'en'] as const) {
         await expect(rows).toHaveCount(3);
         // Samsung remains a loaded image; Dell falls back to icon SVG; Anmite has no photo index entry.
         await pollLoadedImages(page, '[data-product-key]:visible img', 1);
-        await expect(rows.nth(1).locator('.catalogue-product-name img')).toHaveCount(0);
-        await expect(rows.nth(1).locator('.catalogue-product-name span[aria-hidden="true"] svg')).toBeVisible();
+        await expect(rows.nth(1).locator('img')).toHaveCount(0);
+        await expect(rows.nth(1).locator('.cv-art span[aria-hidden="true"] svg')).toBeVisible();
         await expectNoOverflow(page);
 
         await page.goto(`/monitor/${dellSlug}?source=${F.dell.source}&offer=${encodeURIComponent(F.dell.id)}`);
         await expect(page.locator('[data-product-header] h1')).toHaveText(F.dell.title);
         await expect(page.locator('[data-product-header] img')).toHaveCount(0);
-        await expect(page.locator('[data-product-header] .product-hero-photo svg')).toBeVisible();
+        await expect(page.locator('[data-product-header] .product-stage svg').first()).toBeVisible();
         await expectNoOverflow(page);
 
         expect(errors).toEqual([]);

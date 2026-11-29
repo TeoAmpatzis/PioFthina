@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { CATEGORIES, type CategoryConfig } from '../../src/lib/categories';
 import { groupModels, ownTotal } from '../../src/lib/data';
 import type { BaseListing, ModelEntry } from '../../src/types';
+import { headlinePrice } from '../../src/lib/priceHeadline';
 import { ProductHeader } from '../../src/components/product/ProductHeader';
 import { PriceHistory } from '../../src/components/product/PriceHistory';
 import { BuildFitSection } from '../../src/components/product/BuildFit';
@@ -24,17 +25,18 @@ describe('product evidence presentation', () => {
     expect(html).not.toContain('Checked against your build');
   });
   it('names family imagery even when only one selected listing feeds its specifications', () => {
-    const html = renderToStaticMarkup(createElement(ProductHeader, { cfg, model: { ...model, chip: listing.title }, photo: true, cheapest: listing }));
+    const entry = { chip: 'RTX 5070', slug: 'rtx-5070', listings: [listing], history: [], dips: [], imported: null } as unknown as ModelEntry;
+    const html = renderToStaticMarkup(createElement(ProductHeader, { cfg, model: { ...model, chip: listing.title }, entry, photo: true, head: headlinePrice([listing])!, crumbs: null }));
     expect(html).toContain('Family example photo');
     expect(html).toContain('href="https://www.skroutz.gr/s/selected"');
-    expect(html).toContain('Shipping: unknown');
+    expect(html).toContain('+ shipping'); // decision 10: the product price with "+ shipping" when shipping is unknown
     expect(html).not.toContain('free shipping');
   });
 
   it('identifies history and its median as family evidence rather than selected-product prices', () => {
-    const entry = { chip: 'RTX 5070', history: [], imported: null } as unknown as ModelEntry;
-    const html = renderToStaticMarkup(createElement(PriceHistory, { entry }));
-    expect(html).toContain('Family price history');
+    const entry = { chip: 'RTX 5070', listings: [], history: [], imported: null } as unknown as ModelEntry;
+    const html = renderToStaticMarkup(createElement(PriceHistory, { cat: 'gpu', entry }));
+    expect(html).toContain('Price history'); // A2-9 (V4 board title: «Ιστορικό τιμής»)
     expect(html).toContain('not the selected listing');
     expect(html).toContain('without shipping');
     expect(html).toContain('data-range="90"');

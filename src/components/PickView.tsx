@@ -21,7 +21,7 @@ import { Toggle } from '../ui/filters';
 import { PICK } from '../ui/pickStrings';
 import { SkeletonCards } from '../ui/states';
 import { plural, UI } from '../ui/strings';
-import { CategoryLayout, type LayoutProps, type PickSlots } from './CategoryView';
+import { CategoryLayout, type LayoutProps, type PickSlots } from './catalogue/CategoryLayout';
 import type { RowExtra } from './catalogue/ProductList';
 import { SkeletonFilters, SkeletonTable } from './Skeleton';
 import { encodeOfferChoice } from '../lib/productSelection';

@@ -3,15 +3,19 @@
 // "Costs at least X € today" appears as soon as use and budget are set. This screen is the builder's first paint: it
 // loads only the index file (and auto.json once a budget is set), never the parts' code (rule 11).
 
-import { Suspense, lazy, useEffect, useState } from 'react';
-import { Briefcase, Gamepad2, HelpCircle, Info, ListChecks, ListOrdered, Palette, Sparkles } from 'lucide-react';
+import { Suspense, lazy, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { HeroPc } from '../../ui/art';
+import { ArrowRight, Briefcase, Gamepad2, HelpCircle, Info, ListChecks, ListOrdered, Palette, Sparkles } from 'lucide-react';
+import { Breadcrumbs } from '../../ui/nav';
 import type { AutoFile, BuilderIndex } from '../../types';
 import { autoFor, loadAuto } from '../../lib/autoPick';
 import { loadIndex } from '../../lib/builderIndex';
+import { BUDGET_PRESETS, parseBudget } from '../../lib/guide';
 import type { View } from '../../lib/builderView';
 import { readBuild, writeBuild, type StoredBuild, type UseKind } from '../../lib/buildStore';
 import { formatPrice, formatWhole } from '../../lib/format';
 import { tr, useLang, type Text } from '../../lib/i18n';
+import { SOURCE_NAMES } from '../../lib/sources';
 import { afterLargestPaint } from '../../lib/paint';
 import { toUseKey } from '../../lib/useMinimums';
 import type { Res } from '../../engine/data/tiers';
@@ -33,12 +37,9 @@ const USES: { id: UseKind; icon: typeof Gamepad2 }[] = [
   { id: 'unsure', icon: HelpCircle },
 ];
 const RES: Res[] = ['1080p', '1440p', '4k'];
-const BUDGETS = [700, 1000, 1500, 2000];
 
-const pill = (on: boolean) =>
-  `tap inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium ring-1 ring-inset transition ${
-    on ? 'bg-accent/10 text-accent ring-accent dark:ring-accent/30' : 'text-muted ring-line-strong hover:bg-hover hover:text-fg'
-  }`;
+// The board's chips (h40 r12; the chosen one, aria-pressed, inverted in builder.css).
+const pill = 'bld-chip tap';
 
 export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'start'>) => void; onIntent: () => void }) {
   const lang = useLang();
@@ -48,6 +49,7 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
     return { use: b.use ?? null, res: b.res ?? null, budget: b.budget ?? null };
   });
   const [text, setText] = useState(prefs.budget ? String(prefs.budget) : '');
+  const field = useRef<HTMLInputElement>(null);
   const [index, setIndex] = useState<BuilderIndex | null>(null);
   const [auto, setAuto] = useState<AutoFile | null>(null);
   const [autoFailed, setAutoFailed] = useState(false);
@@ -97,8 +99,7 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
   };
   const setBudget = (v: string) => {
     setText(v);
-    const n = Math.round(Number(v.replace(/[^\d]/g, '')));
-    save({ ...prefs, budget: n > 0 ? n : null });
+    save({ ...prefs, budget: parseBudget(v) });
   };
 
   const key = toUseKey(prefs.use, prefs.use === 'gaming' ? prefs.res : null);
@@ -134,8 +135,23 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
   };
 
   return (
-    <div className="builder-start card flex flex-col gap-5 p-4 sm:p-5" onPointerDownCapture={onIntent} onFocusCapture={onIntent}>
-      <div className="builder-start-heading"><span className="badge badge-unverified">PC Builder</span><h1>{t({ el: 'Φτιάξε τον δικό σου υπολογιστή', en: 'Build your own PC' })}</h1><p>{t({ el: 'Διάλεξε χρήση και προϋπολογισμό. Σύγκρινε πραγματικές τιμές και έλεγξε τη συμβατότητα των εξαρτημάτων.', en: 'Choose your use and budget. Compare real prices and check how your parts fit together.' })}</p></div>
+    <div className="bld" onPointerDownCapture={onIntent} onFocusCapture={onIntent}>
+      <span className="ui-blob ui-blob--p bld-blob" aria-hidden="true" />
+      <header className="bld-top">
+        <div className="bld-title">
+          <Breadcrumbs items={[{ label: t(UI.home), href: '/' }, { label: 'PC Builder' }]} />
+          <h1 className="disp">PC <span className="ui-grad-text">Builder</span></h1>
+          <p>{t({ el: `Φτιάξε το PC σου κομμάτι-κομμάτι, με τις χαμηλότερες τιμές από ${SOURCE_NAMES.length} πηγές.`, en: `Build your PC part by part, with the lowest prices from ${SOURCE_NAMES.length} sources.` })}</p>
+        </div>
+      </header>
+      <section className="builder-start bld-start" aria-labelledby="start-title">
+      <div className="bld-start__intro">
+        <div className="bld-start__art" aria-hidden="true"><div className="bld-live__pc" style={{ '--fill': 1 } as CSSProperties}><HeroPc /></div></div>
+        <h2 id="start-title" className="disp">{t({ el: 'Από πού θες να ξεκινήσεις;', en: 'Where do you want to start?' })}</h2>
+        <p>{t({ el: 'Διάλεξε χρήση και budget και φτιάχνουμε ένα PC που αλλάζεις όπως θες, ή ξεκίνα από το μηδέν. Η συμβατότητα ελέγχεται αυτόματα.', en: 'Pick a use and a budget and we build a PC you can change, or start from scratch. Compatibility is checked automatically.' })}</p>
+        <a href="/guide" className="bld-start__guide tap">{t({ el: 'Δεν ξέρεις τι χρειάζεσαι; Ξεκίνα βήμα-βήμα', en: 'Not sure what you need? Start step by step' })} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+      </div>
+      <div className="bld-start__form">
       <fieldset>
         <legend className="mb-2 text-sm font-semibold">{t(B.useQ)}</legend>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -147,13 +163,11 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
                 type="button"
                 aria-pressed={on}
                 onClick={() => save({ ...prefs, use: on ? null : id })}
-                className={`tap flex items-start gap-3 rounded-xl p-3 text-left ring-1 ring-inset transition ${
-                  on ? 'bg-accent/10 ring-accent dark:ring-accent/40' : 'ring-line-strong hover:bg-hover'
-                }`}
+                className="ui-gt bld-use tap"
               >
-                <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${on ? 'text-accent' : 'text-muted'}`} aria-hidden="true" />
+                <span className="bld-slot-icon" data-empty={on ? undefined : ''} aria-hidden="true"><Icon className="h-5 w-5" /></span>
                 <span>
-                  <span className="block font-semibold">{t(USE_TEXT[id].label)}</span>
+                  <span className="block font-extrabold">{t(USE_TEXT[id].label)}</span>
                   <span className="block text-sm text-muted">{t(USE_TEXT[id].desc)}</span>
                 </span>
               </button>
@@ -166,38 +180,46 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
           <legend className="mb-2 text-sm font-semibold">{t(B.resQ)}</legend>
           <div className="flex flex-wrap gap-2">
             {RES.map((r) => (
-              <button key={r} type="button" aria-pressed={(prefs.res ?? '1080p') === r} onClick={() => save({ ...prefs, res: r })} className={pill((prefs.res ?? '1080p') === r)}>
+              <button key={r} type="button" aria-pressed={(prefs.res ?? '1080p') === r} onClick={() => save({ ...prefs, res: r })} className={pill}>
                 {r === '4k' ? '4K' : r}
               </button>
             ))}
           </div>
         </fieldset>
       )}
-      <div>
-        <label htmlFor="budget" className="mb-1 block text-sm font-semibold">
-          {t(B.budgetQ)}
-        </label>
+      <fieldset>
+        <legend className="mb-2 text-sm font-semibold">{t(B.budgetQ)}</legend>
+        {/* The guide's row (owner 2026-11-17): the four amounts, then "2.500 € +", which moves to the free field below. */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="relative">
-            <input
-              id="budget"
-              inputMode="numeric"
-              value={text}
-              onChange={(e) => setBudget(e.target.value)}
-              placeholder="1000"
-              className={`field w-32 py-2 tabular-nums ${lang === 'en' ? 'pl-8 pr-3' : 'pl-3 pr-8'}`}
-            />
-            {/* the sign on the language's side, as in the chips: "€1,000" / "1.000 €" */}
-            <span className={`pointer-events-none absolute ${lang === 'en' ? 'left-3' : 'right-3'} top-1/2 -translate-y-1/2 text-sm text-muted`}>€</span>
-          </div>
-          {BUDGETS.map((b) => (
-            <button key={b} type="button" aria-pressed={prefs.budget === b} onClick={() => setBudget(prefs.budget === b ? '' : String(b))} className={pill(prefs.budget === b)}>
+          {BUDGET_PRESETS.map((b) => (
+            <button key={b} type="button" aria-pressed={prefs.budget === b} onClick={() => setBudget(prefs.budget === b ? '' : String(b))} className={pill}>
               {formatWhole(b, lang)}
             </button>
           ))}
+          <button type="button" onClick={() => field.current?.focus()} className={pill}>
+            {formatWhole(BUDGET_PRESETS[BUDGET_PRESETS.length - 1], lang)} +
+          </button>
+        </div>
+        <div className="mt-3">
+          <label htmlFor="budget" className="mb-1 block text-sm text-muted">
+            {t(B.budgetOther)}
+          </label>
+          <div className="relative w-32">
+            <input
+              id="budget"
+              ref={field}
+              inputMode="numeric"
+              value={text}
+              onChange={(e) => setBudget(e.target.value)}
+              placeholder="1.300"
+              className={`field w-full py-2 tabular-nums ${lang === 'en' ? 'pl-8 pr-3' : 'pl-3 pr-8'}`}
+            />
+            {/* the sign on the language's side, as in the chips: "€1,300" / "1.300 €" */}
+            <span className={`pointer-events-none absolute ${lang === 'en' ? 'left-3' : 'right-3'} top-1/2 -translate-y-1/2 text-sm text-muted`}>€</span>
+          </div>
         </div>
         <p className="mt-1 text-xs text-muted">{t(B.budgetHint)}</p>
-      </div>
+      </fieldset>
 
       {/* "Costs at least X € today" (Review Focus 2) and the range's top, as soon as use and budget are set. */}
       <div aria-live="polite" className="flex flex-col gap-2 empty:hidden">
@@ -227,14 +249,14 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
           type="button"
           disabled={pick?.kind !== 'build'}
           onClick={() => prefs.budget && take(prefs.budget)}
-          className="tap inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-panel hover:bg-accent/90 disabled:cursor-not-allowed disabled:bg-sunken disabled:text-muted"
+          className="ui-btn ui-btn--primary ui-cta bld-act bld-act--cta tap disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Sparkles className="h-4 w-4" aria-hidden="true" /> {t(B.buildForMe)}
         </button>
-        <button type="button" onClick={() => onGo('guided')} className="tap inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-accent ring-1 ring-inset ring-accent/30 hover:bg-accent/10">
+        <button type="button" onClick={() => onGo('guided')} className="bld-act tap">
           <ListOrdered className="h-4 w-4" aria-hidden="true" /> {t(B.stepByStep)}
         </button>
-        <button type="button" onClick={() => onGo('quick')} className="tap inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-accent ring-1 ring-inset ring-accent/30 hover:bg-accent/10">
+        <button type="button" onClick={() => onGo('quick')} className="bld-act tap">
           <ListChecks className="h-4 w-4" aria-hidden="true" /> {t(B.partList)}
         </button>
       </div>
@@ -266,9 +288,11 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
         </Suspense>
       )}
 
+      </div>
+      </section>
       {/* The measurement notice in full, once; the steps and the part list show it on one line (C9). The
           percentages keep their room while the index loads (no layout shift). */}
-      <div className="notice-warn flex gap-2 p-3 text-sm">
+      <div className="bld-notice flex gap-2 p-3 text-sm">
         <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
         <span className="flex flex-col gap-1">
           <span>{t(B.notice)}</span>

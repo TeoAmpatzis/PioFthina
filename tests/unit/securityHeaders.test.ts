@@ -17,7 +17,8 @@ describe('security headers (vercel.json)', () => {
   });
 
   it('the policy lists the hash of every inline script of index.html, and no other', () => {
-    const inline = [...readFileSync('index.html', 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
+    // Browsers hash the script after turning CRLF into LF (HTML parsing), so a CRLF checkout must not change the hash.
+    const inline = [...readFileSync('index.html', 'utf8').replace(/\r\n/g, '\n').matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
     const listed = all['Content-Security-Policy'].match(/'sha256-[^']+'/g) ?? [];
     expect(inline.length).toBeGreaterThan(0);
     expect([...listed].sort()).toEqual([...inline].sort());

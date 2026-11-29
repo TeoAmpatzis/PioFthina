@@ -130,8 +130,8 @@ for (const width of WIDTHS) {
       if (builder && !page.includes('mode=quick')) {
         // Guided: the start screen (a use and a budget), "Step by step" to the CPU cards, then walk every
         // step choosing its first compatible part (Next / Skip) down to the Review.
-        // Budget chips are whole euros with the sign on the language's side: "1.000 €" / "€1,000" (task 14).
-        states.push(['use', async () => { await click('button[aria-pressed="false"]', '/Gaming/'); return click('button[aria-pressed="false"]', '/^(1\\.000\\s€|€1,000)$/'); }]);
+        // Budget chips are whole euros with the sign on the language's side: "1.300 €" / "€1,300" (task 14; Task 3.8 row 900 / 1.300 / 1.800 / 2.500).
+        states.push(['use', async () => { await click('button[aria-pressed="false"]', '/Gaming/'); return click('button[aria-pressed="false"]', '/^(1\\.300\\s€|€1,300)$/'); }]);
         states.push(['cards', async () => { await click('button', '/^\\s*(Βήμα-βήμα|Step by step)\\s*$/'); await sleep(1500); return true; }]);
         // Every step is audited with its part chosen (task 14: start, every step, Review), not only the last one.
         states.push(['walk', async () => {

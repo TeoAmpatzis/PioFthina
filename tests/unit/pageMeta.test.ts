@@ -7,13 +7,13 @@ describe('pageMeta', () => {
   it('a model page names the model, the lowest price and the shop count', () => {
     const m = pageMeta('/gpu/rtx-5060-ti-8gb?x=1#y', 'en', data);
     expect(m.title).toContain('RTX 5060 Ti 8GB');
-    expect(m.title).toContain('BuildDraft.gr');
+    expect(m.title).toContain('PioFthina');
     expect(m.description).toContain('379.90');
     expect(m.description).toContain('4 shops');
     expect(m.canonical).toBe('https://gpu-prices-gr.vercel.app/gpu/rtx-5060-ti-8gb');
   });
   it('home, categories and info pages each differ', () => {
-    const paths = ['/', '/gpu', '/cpu', '/mobo', '/ram', '/storage', '/psu', '/case', '/fan', '/cooler', '/about'];
+    const paths = ['/', '/gpu', '/cpu', '/mobo', '/ram', '/storage', '/psu', '/case', '/fan', '/cooler', '/about', '/how-prices', '/contact', '/privacy', '/terms'];
     for (const lang of ['el', 'en'] as const) {
       const descs = paths.map((p) => pageMeta(p, lang).description);
       expect(new Set(descs).size).toBe(paths.length);

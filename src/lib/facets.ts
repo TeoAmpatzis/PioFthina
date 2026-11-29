@@ -8,7 +8,8 @@
 import type { BaseListing, Category, DailyLow, Imported, ListFile, SourceName } from '../types';
 import type { CategoryRules, ExtraFilter } from './categoryRules';
 import { matchesGroup, rulesOf } from './categoryRules';
-import { decodeList, defaultFilters, type CategoryData, type Filters, type Segment } from './data';
+import { decodeList, type CategoryData, type Filters, type Segment } from './data';
+import { defaultFilters } from './filtering';
 import { SOURCE_NAMES } from './sources';
 import { filterCatalogue } from './catalogueFilters';
 import { encodeOfferChoice } from './productSelection';
@@ -19,6 +20,10 @@ export interface FacetCounts {
   segment: Record<Segment, number>;
   sale: number;
   low: number;
+  /** V4: «Δηλωμένη από το κατάστημα», «Ξέρουμε τα μεταφορικά», «Μόνο με 2+ τιμές». */
+  declared?: number;
+  ship?: number;
+  two?: number;
   /** extra filter key → option value → count */
   extra: Record<string, Record<string, number>>;
 }
@@ -38,9 +43,22 @@ export function facetPasses<L extends BaseListing>(
 ): { counts: FacetCounts; passes: (() => void)[] } {
   const d = defaultFilters(cfg.groups);
   const run = (without: Partial<Filters>) => filterCatalogue(all, { ...f, ...without }, cfg, history, imported);
-  // Each option counts individual qualifying source products, never a sibling's price or specifications.
-  const countOptions = (products: ReturnType<typeof run>, x: ExtraFilter<L>, opts: { value: string }[]) =>
-    Object.fromEntries(opts.map((o) => [o.value, products.filter((p) => x.test(p.listing, o.value)).length]));
+  // Each option counts individual qualifying source products, never a sibling's price or specifications. An exact-match
+  // filter buckets each product once (matchValue) instead of testing every option (a GPU chip list has ~100).
+  // The counts say distinct models (familyKey), as «x από N μοντέλα» does: a model with three offers counts once.
+  const models = (ps: ReturnType<typeof run>) => new Set(ps.map((p) => p.familyKey)).size;
+  const countOptions = (products: ReturnType<typeof run>, x: ExtraFilter<L>, opts: { value: string }[]) => {
+    x.prepare?.(all);
+    if (x.matchValue) {
+      const seen: Record<string, Set<string>> = Object.fromEntries(opts.map((o) => [o.value, new Set<string>()]));
+      for (const p of products) {
+        const v = x.matchValue(p.listing);
+        if (v != null && v in seen) seen[v].add(p.familyKey);
+      }
+      return Object.fromEntries(Object.entries(seen).map(([k, set]) => [k, set.size]));
+    }
+    return Object.fromEntries(opts.map((o) => [o.value, models(products.filter((p) => x.test(p.listing, o.value)))]));
+  };
 
   const counts: FacetCounts = {
     groups: {},
@@ -52,33 +70,42 @@ export function facetPasses<L extends BaseListing>(
   };
   const passes = [
     () => {
-      const models = run({ groups: d.groups });
-      counts.groups = Object.fromEntries(cfg.groups.map((g) => [g, models.filter((m) => matchesGroup(cfg, m.listing, g)).length]));
+      const ps = run({ groups: d.groups });
+      counts.groups = Object.fromEntries(cfg.groups.map((g) => [g, models(ps.filter((m) => matchesGroup(cfg, m.listing, g)))]));
     },
     () => {
-      const models = run({ sources: d.sources });
-      counts.sources = Object.fromEntries(SOURCE_NAMES.map((s) => [s, models.filter((p) => p.listing.source === s).length])) as Record<SourceName, number>;
+      const ps = run({ sources: d.sources });
+      counts.sources = Object.fromEntries(SOURCE_NAMES.map((s) => [s, models(ps.filter((p) => p.listing.source === s))])) as Record<SourceName, number>;
     },
     () => {
-      const models = run({ segment: 'all' });
+      const ps = run({ segment: 'all' });
       const segment: Record<Segment, number> = {
         main: 0,
         pro: 0,
-        all: models.length,
+        all: models(ps),
       };
       for (const s of cfg.segments?.middle ?? []) segment[s.value] = 0;
-      for (const m of models) segment[m.family.segment] = (segment[m.family.segment] ?? 0) + 1;
+      for (const [, m] of new Map(ps.map((p) => [p.familyKey, p]))) segment[m.family.segment] = (segment[m.family.segment] ?? 0) + 1;
       counts.segment = segment;
     },
     () => {
-      counts.sale = run({ saleOnly: true }).length;
+      counts.sale = models(run({ saleOnly: true }));
     },
     () => {
-      counts.low = run({ lowOnly: true }).length;
+      counts.low = models(run({ lowOnly: true }));
     },
-    ...cfg.extraFilters.map((x) => () => {
-      const models = run({ extra: { ...f.extra, [x.key]: '' } });
-      counts.extra[x.key] = countOptions(models, x, options[x.key] ?? []);
+    () => {
+      counts.declared = models(run({ declared: true }));
+    },
+    () => {
+      counts.ship = models(run({ ship: true }));
+    },
+    () => {
+      counts.two = models(run({ two: true }));
+    },
+    // Hidden filters (quick chips' models, older links' series) have no sidebar list to count.
+    ...cfg.extraFilters.filter((x) => !x.hidden).map((x) => () => {
+      counts.extra[x.key] = countOptions(run({ extra: { ...f.extra, [x.key]: '' } }), x, options[x.key] ?? []);
     }),
   ];
   return { counts, passes };

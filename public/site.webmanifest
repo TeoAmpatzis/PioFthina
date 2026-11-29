@@ -1,12 +1,12 @@
 {
-  "name": "BuildDraft.gr",
-  "short_name": "BuildDraft",
+  "name": "PioFthina",
+  "short_name": "PioFthina",
   "description": "Οι χαμηλότερες τιμές hardware στην Ελλάδα",
   "lang": "el",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#030712",
-  "theme_color": "#030712",
+  "background_color": "#1A1210",
+  "theme_color": "#1A1210",
   "icons": [
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },

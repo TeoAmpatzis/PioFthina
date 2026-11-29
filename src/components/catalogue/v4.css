@@ -1,0 +1,998 @@
+/* ======================= V4 category page (Category.dc.html, CategoryAny, MobList boards) ======================= */
+/* Loaded after catalogue.css (ProductList imports both), so these rules win over the V3 ones of the same weight. */
+.cv-lay {
+  grid-template-columns: 296px minmax(0, 1fr);
+  gap: 28px;
+  padding-bottom: 96px;
+}
+.cv-aside {
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--brand-grad-from) / 0.6) transparent;
+  padding-right: 2px;
+}
+/* Help card: 2px gradient border, «?» box, title, one line, gradient button. */
+.cv-help {
+  border: 2px solid transparent;
+  border-radius: 20px;
+  padding: 16px;
+  background:
+    linear-gradient(rgb(var(--panel)), rgb(var(--panel))) padding-box,
+    linear-gradient(120deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)), rgb(var(--gold-500))) border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cv-help__in {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+}
+.cv-help__q {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font: 700 24px var(--font-display);
+}
+.cv-help__title {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 800;
+}
+.cv-help__text {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgb(var(--muted));
+}
+.cv-help__cta {
+  height: 46px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+.cv-help__cta:focus-visible {
+  outline: 2px solid rgb(var(--focus));
+  outline-offset: 2px;
+}
+/* Filter panel */
+.cv-filters__head {
+  padding: 0 4px 8px;
+}
+.cv-filters__title {
+  font: 700 20px var(--font-display);
+}
+.cv-clear {
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgb(var(--accent));
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.cv-clear:disabled {
+  color: rgb(var(--faint));
+  cursor: default;
+}
+.cv-card {
+  border-radius: 20px;
+  padding: 6px 16px;
+}
+.cv-card .catalogue-filter-search {
+  padding: 10px 0;
+}
+.cv-sec {
+  border-top: 1px solid rgb(var(--line));
+  padding: 6px 0 10px;
+}
+.cv-sec h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.cv-sec__head {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15px;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: rgb(var(--fg));
+  cursor: pointer;
+}
+.cv-sec__head > span:first-child {
+  flex: 1;
+}
+.cv-sec__n {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+}
+.cv-sec__chev {
+  flex: none;
+  transition: transform var(--motion-base) var(--ease-out);
+}
+.cv-sec__head[aria-expanded='true'] .cv-sec__chev {
+  transform: rotate(180deg);
+}
+.cv-sec__help {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 17px;
+  color: rgb(var(--muted));
+}
+.cv-sec__body {
+  display: flex;
+  flex-direction: column;
+}
+.cv-sec__body[hidden] {
+  display: none;
+}
+.cv-opt {
+  min-height: 32px;
+  font-size: 14px;
+}
+.cv-opt .catalogue-filter-count {
+  font-size: 12px;
+}
+.cv-more {
+  align-self: flex-start;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgb(var(--accent));
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.cv-tree__head {
+  min-height: 40px;
+  border-radius: 11px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  cursor: pointer;
+  background: rgb(var(--sunken));
+  margin-top: 6px;
+  list-style: none;
+}
+.cv-tree__head::-webkit-details-marker {
+  display: none;
+}
+.cv-tree__head > span:first-child {
+  flex: 1;
+}
+.cv-tree__sub {
+  padding-left: 8px;
+}
+.cv-tree__subhead {
+  margin: 8px 0 2px;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgb(var(--muted));
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* Price: status, histogram (board: 10 bars, 64px), from/to fields. */
+.cv-price {
+  border-top: 0;
+}
+.cv-price__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding-top: 6px;
+}
+.cv-price__head h3 {
+  font-weight: 800;
+}
+.cv-price__head span {
+  font-size: 13px;
+  color: rgb(var(--muted));
+}
+.cv-hist {
+  height: 64px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 4px 0 10px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgb(var(--line));
+}
+.cv-hist__bar {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 3px 3px 1px 1px;
+  background: rgb(var(--fg) / 0.15);
+  cursor: pointer;
+  transform-origin: bottom;
+  transition: transform var(--motion-base) var(--ease-lift);
+}
+.cv-hist__bar:not([data-state='none']):hover {
+  transform: scaleY(1.06);
+}
+.cv-hist__bar[data-state='all'] {
+  background: rgb(var(--brand-grad-from) / 0.55);
+}
+.cv-hist__bar[data-state='none'] {
+  background: rgb(var(--fg) / 0.08);
+  cursor: default;
+}
+.cv-hist__bar[data-state='on'] {
+  background-image: linear-gradient(180deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+}
+.cv-hist__bar:focus-visible {
+  outline: 2px solid rgb(var(--focus));
+  outline-offset: 1px;
+}
+.cv-last {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  border-top: 1px solid rgb(var(--line));
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cv-last > span:first-child {
+  flex: 1;
+}
+.cv-switch {
+  appearance: none;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  border-radius: 11px;
+  background: rgb(var(--line-strong));
+  position: relative;
+  cursor: pointer;
+}
+.cv-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgb(var(--n-50));
+  transition: transform var(--motion-base) var(--ease-lift);
+}
+.cv-switch:checked {
+  background-image: linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+}
+.cv-switch:checked::after {
+  transform: translateX(16px);
+}
+.cv-switch:focus-visible {
+  outline: 2px solid rgb(var(--focus));
+  outline-offset: 2px;
+}
+/* Active pills, quick chips */
+.cv-active,
+.cv-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cv-active__label,
+.cv-quick__label {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgb(var(--muted));
+}
+.cv-pill {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 12px;
+  border-radius: 16px;
+  border: 1px solid rgb(var(--p));
+  background: rgb(var(--p) / 0.14);
+  color: rgb(var(--fg));
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cv-quick__chip {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 19px;
+  border: 1px solid rgb(var(--line));
+  background: transparent;
+  color: rgb(var(--fg));
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cv-quick__chip span {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-left: 4px;
+}
+.cv-quick__chip[aria-pressed='true'] {
+  background: rgb(var(--fg));
+  border-color: rgb(var(--fg));
+  color: rgb(var(--page));
+}
+.cv-quick__chip {
+  transition: transform var(--motion-base) var(--ease-lift), border-color var(--motion-base);
+}
+.cv-quick__chip:hover {
+  transform: translateY(-1px);
+  border-color: rgb(var(--line-strong));
+}
+/* Motherboards: the active platform's sockets, one step in (the GPU tree's second level). */
+.cv-quick--sub {
+  padding-left: 14px;
+  border-left: 2px solid rgb(var(--p) / 0.5);
+}
+/* Toolbar: sort chips, count, view toggle */
+.cv-bar {
+  border-radius: 18px;
+  background: rgb(var(--panel));
+  border: 1px solid rgb(var(--line));
+  padding: 10px 12px;
+}
+.cv-bar__sorts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.cv-bar__label {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgb(var(--muted));
+  margin-right: 4px;
+}
+.cv-sort {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgb(var(--line));
+  background: transparent;
+  color: rgb(var(--fg));
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cv-sort.ui-grad,
+.cv-xbar__btn.ui-grad {
+  background-image: linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  border-color: transparent;
+  color: rgb(var(--on-brand));
+}
+.cv-sort--more {
+  width: 36px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+.cv-bar .catalogue-count {
+  font-size: 14px;
+  color: rgb(var(--fg));
+}
+.cv-view {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.35);
+}
+[data-theme='light'] .cv-view {
+  background: rgb(var(--sunken));
+}
+.cv-view button {
+  width: 40px;
+  height: 34px;
+  border-radius: 9px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: rgb(var(--muted));
+  cursor: pointer;
+}
+.cv-view button[aria-checked='true'] {
+  background: rgb(var(--fg));
+  color: rgb(var(--page));
+}
+/* Cards (board): 3 columns, light photo tile with badges and heart, name, specs, price, compare, CTA. */
+.catalogue-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.catalogue-cards .cv-item:not(.catalogue-item--pick) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'photo' 'main' 'price' 'action' 'cta';
+  gap: 12px;
+  padding: 14px;
+  border-radius: 22px;
+  transition:
+    transform var(--motion-base) var(--ease-lift),
+    border-color var(--motion-base);
+}
+.catalogue-cards .cv-item:not(.catalogue-item--pick):hover {
+  transform: translateY(-4px);
+  border-color: rgb(var(--p) / 0.55);
+  box-shadow: var(--shadow-glow);
+}
+/* The photo tile: a warm glow behind the product, the photo lifts a little on hover (transform only). */
+.cv-item .cv-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120px 90px at 30% 20%, rgb(var(--brand-grad-from) / 0.14), transparent 70%),
+    radial-gradient(120px 90px at 80% 90%, rgb(var(--brand-grad-to) / 0.12), transparent 70%);
+}
+.cv-item .cv-art > img,
+.cv-item .cv-art > span:first-child {
+  position: relative;
+  transition: transform var(--motion-slow, 320ms) var(--ease-lift);
+}
+.catalogue-cards .cv-item:hover .cv-art > img,
+.catalogue-cards .cv-item:hover .cv-art > span:first-child {
+  transform: scale(1.05);
+}
+.cv-cta {
+  transition: transform var(--motion-base) var(--ease-lift);
+}
+.cv-item:hover .cv-cta {
+  background-image: linear-gradient(90deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  color: rgb(var(--on-brand));
+}
+.catalogue-rows .cv-row:not(.catalogue-item--pick) {
+  transition: transform var(--motion-base) var(--ease-lift), border-color var(--motion-base);
+}
+.catalogue-rows .cv-row:not(.catalogue-item--pick):hover {
+  transform: translateX(3px);
+  border-color: rgb(var(--p) / 0.45);
+}
+.cv-item .cv-art {
+  grid-area: photo;
+  justify-self: stretch !important;
+  position: relative;
+  height: 150px;
+  border-radius: 16px;
+  background: rgb(var(--tile));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.cv-item .cv-art > img,
+.cv-item .cv-art > span:first-child {
+  width: 130px !important;
+  height: 130px !important;
+  border: 0;
+  background: transparent;
+}
+.cv-art__n {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  background: rgb(26 15 11 / 0.85);
+  color: #fff4ea;
+  font-size: 12px;
+  font-weight: 800;
+}
+.cv-item .catalogue-badges {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 70px;
+}
+.cv-item .catalogue-action {
+  position: static;
+  flex-direction: row;
+  align-items: stretch;
+}
+.cv-item .catalogue-heart {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgb(26 15 11 / 0.85);
+  color: #fff4ea;
+  display: grid;
+  place-items: center;
+}
+.cv-item .catalogue-action .ui-btn {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  border-radius: 13px;
+}
+.cv-brand {
+  font-size: 12px;
+  font-weight: 800;
+  color: rgb(var(--muted));
+}
+.cv-item .catalogue-main a {
+  font: 700 21px/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.cv-count {
+  font-size: 12px;
+  color: rgb(var(--muted));
+  margin-top: 2px;
+}
+.cv-cta {
+  grid-area: cta;
+  position: relative;
+  z-index: 1;
+  height: 46px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: rgb(var(--fg));
+  color: rgb(var(--page));
+  font-weight: 800;
+  font-size: 15px;
+}
+/* Rows / table: thumb, name, price, 30-day pill, actions. */
+.cv-row .cv-art {
+  grid-area: photo;
+}
+.cv-chg {
+  grid-area: chg;
+  justify-self: start;
+  align-self: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.cv-chg--up {
+  background: rgb(var(--warning-solid) / 0.18);
+  color: rgb(var(--warning-fg));
+}
+.cv-chg--down {
+  background: rgb(var(--success-solid) / 0.22);
+  color: rgb(var(--success-fg));
+}
+.cv-chg--none {
+  color: rgb(var(--faint));
+}
+.catalogue-rows .cv-row:not(.catalogue-item--pick) {
+  grid-template-columns: 56px minmax(0, 1fr) 44px;
+  grid-template-areas: 'photo main action' 'photo price action' 'photo chg action';
+}
+@media (min-width: 1024px) {
+  .catalogue-rows .cv-row:not(.catalogue-item--pick) {
+    grid-template-columns: 56px minmax(0, 1fr) 70px minmax(200px, auto) auto;
+    grid-template-areas: 'photo main chg price action';
+  }
+}
+/* Numbered pages (V4 R2): prev, 1 … 4 5 6 … N, next; the range shown and the page's one note on «—». */
+.cv-foot {
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 0 8px;
+}
+.cv-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cv-pager__list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cv-pager__n,
+.cv-pager__step {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid rgb(var(--line-strong));
+  background: rgb(var(--panel));
+  color: rgb(var(--fg));
+  font-weight: 800;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform var(--motion-base) var(--ease-lift);
+}
+.cv-pager__n:hover,
+.cv-pager__step:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+.cv-pager__n.ui-grad {
+  border-color: transparent;
+  box-shadow: var(--shadow-glow);
+}
+.cv-pager__step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cv-pager__n:focus-visible,
+.cv-pager__step:focus-visible {
+  outline: 2px solid rgb(var(--focus));
+  outline-offset: 2px;
+}
+.cv-pager__gap {
+  color: rgb(var(--faint));
+  padding: 0 2px;
+}
+.cv-pager__of {
+  display: none;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.cv-foot__seen {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.cv-foot__dash {
+  font-size: 12px;
+  color: rgb(var(--faint));
+}
+/* The list's top under the sticky header when a page changes (CategoryLayout goPage). */
+.cv-lay .catalogue-results {
+  scroll-margin-top: 80px;
+}
+@media (max-width: 1023px) {
+  .cv-lay .catalogue-results {
+    scroll-margin-top: 72px;
+  }
+}
+@media (max-width: 639px) {
+  /* Phones: «Σελίδα 3 από 12» between two arrows (no row of numbers to overflow). */
+  .cv-pager__list,
+  .cv-pager__word {
+    display: none;
+  }
+  .cv-pager__of {
+    display: inline;
+  }
+}
+/* Hero (App.tsx .cat-hero, V4 R2): the board's two blobs and the category drawing, out of the flow (CLS 0). */
+.cat-hero {
+  isolation: isolate;
+}
+.cat-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 420px at -6% -40%, rgb(var(--blob-p) / var(--blob-p-a)), transparent 62%),
+    radial-gradient(520px 420px at 104% -30%, rgb(var(--blob-s) / var(--blob-s-a)), transparent 60%);
+}
+.cat-hero > .cv-hero-art {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 28px;
+  width: 150px;
+  height: 150px;
+  margin-top: -75px;
+  pointer-events: none;
+  animation: cv-float 7s var(--ease-out, ease-in-out) infinite alternate;
+}
+/* The drawing sits at the hero's right edge, beside the insight card, never behind the title. */
+@media (min-width: 1440px) {
+  .cat-hero__ins {
+    margin-right: 190px;
+  }
+}
+.cv-hero-art__svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 18px 30px rgb(var(--brand-grad-from) / 0.3));
+}
+@keyframes cv-float {
+  from {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(6px) rotate(2deg);
+  }
+}
+/* 1280–1439: the title column is too narrow for a long Greek name and the drawing side by side; decoration goes. */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .cat-hero > .cv-hero-art {
+    display: none;
+  }
+}
+@media (max-width: 1279px) {
+  .cat-hero > .cv-hero-art {
+    top: 18px;
+    right: 28px;
+    margin-top: 0;
+    width: 120px;
+    height: 120px;
+  }
+}
+@media (max-width: 767px) {
+  .cat-hero > .cv-hero-art {
+    top: 12px;
+    right: 10px;
+    width: 76px;
+    height: 76px;
+    opacity: 0.85;
+  }
+}
+/* Insight card (drawn into the hero's slot). */
+.cv-ins {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 84px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 20px;
+  border: 1px solid rgb(var(--p) / 0.35);
+  background: linear-gradient(110deg, rgb(var(--brand-grad-from) / 0.16), rgb(var(--brand-grad-to) / 0.1));
+}
+.cv-ins__box {
+  height: 76px;
+  border-radius: 14px;
+  background: rgb(var(--page) / 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.cv-ins__box strong {
+  font-size: 24px;
+  color: rgb(var(--gold));
+}
+[data-theme='light'] .cv-ins__box strong,
+[data-theme='light'] .cv-ins__gold {
+  color: rgb(var(--accent));
+}
+.cv-ins__box span {
+  font-size: 12px;
+  color: rgb(var(--muted));
+}
+.cv-ins__text {
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 800;
+}
+.cv-ins__gold {
+  color: rgb(var(--gold));
+}
+.cv-ins__area {
+  fill: rgb(var(--s) / 0.18);
+}
+.cv-ins__line {
+  fill: none;
+  stroke: #ff3d7f;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.cv-ins__dot {
+  fill: rgb(var(--gold));
+}
+/* Phones and tablets (MobList board): sticky bar, sort sheet, 2/3-column cards. */
+.cv-xbar {
+  position: sticky;
+  top: 66px;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr auto;
+  gap: 8px;
+  padding: 8px 0;
+  background: rgb(var(--page) / 0.94);
+  backdrop-filter: blur(10px);
+}
+.cv-xbar__btn {
+  min-height: 44px;
+  border-radius: 13px;
+  border: 1px solid rgb(var(--line-strong));
+  background: rgb(var(--panel));
+  color: rgb(var(--fg));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  min-width: 0;
+  cursor: pointer;
+}
+.cv-xbar__btn.ui-grad {
+  border-color: transparent;
+}
+.cv-xbar__sort span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cv-xbar .cv-view button {
+  width: 38px;
+  height: 36px;
+}
+.cv-sorts {
+  display: flex;
+  flex-direction: column;
+}
+.cv-sorts__row {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--line));
+  color: rgb(var(--fg));
+  cursor: pointer;
+}
+.cv-sorts__row > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cv-sorts__row strong {
+  font-size: 15px;
+}
+.cv-sorts__row small {
+  font-size: 12px;
+  color: rgb(var(--muted));
+}
+.cv-sorts__row[aria-checked='true'] strong {
+  color: rgb(var(--accent));
+}
+.cv-show {
+  width: 100%;
+  min-height: 54px;
+  font-size: 16px;
+}
+.cv-show__sub {
+  text-align: center;
+  font-size: 12px;
+  color: rgb(var(--muted));
+}
+@media (max-width: 1279px) {
+  .cv-lay {
+    grid-template-columns: 264px minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+@media (max-width: 1180px) {
+  .catalogue-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .cv-lay {
+    display: block;
+  }
+  .cv-aside {
+    display: none;
+  }
+  .cv-bar {
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  .catalogue-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cv-active,
+  .cv-quick {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cv-active > *,
+  .cv-quick > * {
+    flex: none;
+  }
+}
+@media (max-width: 767px) {
+  .catalogue-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalogue-cards .cv-item:not(.catalogue-item--pick) {
+    padding: 10px;
+    gap: 8px;
+    border-radius: 18px;
+  }
+  .cv-item .cv-art {
+    height: 120px;
+  }
+  .cv-item .cv-art > img,
+  .cv-item .cv-art > span:first-child {
+    width: 100px !important;
+    height: 100px !important;
+  }
+  .cv-item .catalogue-main a {
+    font-size: 16px;
+  }
+  .cv-item .catalogue-badges {
+    top: 16px;
+    left: 16px;
+    right: 56px;
+  }
+  .cv-item .catalogue-heart {
+    top: 16px;
+    right: 16px;
+  }
+  .cv-cta {
+    height: 40px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalogue-cards .cv-item:not(.catalogue-item--pick):hover,
+  .catalogue-rows .cv-row:not(.catalogue-item--pick):hover,
+  .catalogue-cards .cv-item:hover .cv-art > img,
+  .catalogue-cards .cv-item:hover .cv-art > span:first-child,
+  .cv-quick__chip:hover,
+  .cv-hist__bar:not([data-state='none']):hover,
+  .cv-pager__n:hover,
+  .cv-pager__step:not(:disabled):hover {
+    transform: none;
+  }
+  .cat-hero > .cv-hero-art {
+    animation: none;
+  }
+  .cv-sec__chev,
+  .cv-switch::after {
+    transition: none;
+  }
+}

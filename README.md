@@ -1,4 +1,4 @@
-# BuildDraft.gr (v2.0)
+# PioFthina (v2.0)
 
 <p align="center">
   <strong>Automated PC hardware price aggregation, merchant intelligence, and deterministic hardware compatibility engine for the Greek market.</strong>
@@ -26,7 +26,7 @@
 
 ## ⚡ Overview
 
-**BuildDraft.gr** is an open-source, serverless web platform designed to solve PC building and price tracking for Greek consumers. By aggregating real-time prices from **Skroutz, BestPrice, Shopflix, Snif, and e-shop.gr**, BuildDraft surfaces true market lows, shipping costs, and price history trends across 9 hardware categories.
+**PioFthina** is an open-source, serverless web platform designed to solve PC building and price tracking for Greek consumers. By aggregating real-time prices from **Skroutz, BestPrice, Shopflix, Snif, and e-shop.gr**, PioFthina surfaces true market lows, shipping costs, and price history trends across 9 hardware categories.
 
 Built on an ultra-lean **Static-Edge architecture**, the application requires zero operational database infrastructure. Automated Python workers scrape and normalize merchant data every 6 hours on GitHub Actions, emitting hash-chunked JSON artifacts directly consumed by a high-performance React + TypeScript SPA hosted on Vercel's global edge network.
 
@@ -42,7 +42,7 @@ Built on an ultra-lean **Static-Edge architecture**, the application requires ze
 - **Industrial Compatibility Engine**: 30 deterministic rules validating physical clearances (GPU length, cooler height, case radiator support), electrical demands (GPU TGP, CPU PL2/PPT), and motherboard chipset/BIOS matching.
 - **Stateless Build Sharing & Export**: Compressed URL sharing (`/builder?b=...`), localStorage auto-recovery, and one-click Markdown clipboard export for tech forums, Reddit, and Discord.
 - **Zero-DB Edge Performance**: Critical first load < 100 KB gzip, Progressive Hash Chunks (mod 256), CLS = 0.000, and 95–100 Lighthouse rating on mobile.
-- **Bilingual & Responsive**: Full Greek (EL) and English (EN) localization with a sleek, dark-first design system responsive from 360px smartphones to 4K displays.
+- **Bilingual & Responsive**: Full Greek (EL) and English (EN) localization with a light and dark theme (one-click toggle in the header) built to match the owner's design boards, responsive from 360px smartphones to 4K displays.
 
 ---
 
@@ -50,7 +50,7 @@ Built on an ultra-lean **Static-Edge architecture**, the application requires ze
 
 Version 2.0 is a complete generational leap over v1.0, re-architecting the application from the ground up for speed, reliability, and precision engineering.
 
-| Feature / Metric | BuildDraft v1.0 (Legacy) | BuildDraft v2.0 (Current) |
+| Feature / Metric | v1.0 (Legacy) | v2.0 (Current) |
 | :--- | :--- | :--- |
 | **Hardware Verification** | Basic string matching (socket only) | **30 Deterministic Rules** + official vendor spec matrices (power curves, dimensions, BIOS, lanes). |
 | **PC Assembly Flow** | Rigid linear form | **Dual-Mode**: Guided intent/budget builder + Freeform Part List Workbench. |
@@ -67,7 +67,7 @@ Version 2.0 is a complete generational leap over v1.0, re-architecting the appli
 | Version 1.0 (Legacy Catalog) | Version 2.0 (Modern Catalog) |
 | :---: | :---: |
 | <img src="docs/assets/v1/01-v1-gpu-listings.jpg" width="450" alt="v1 Catalog"/> | <img src="docs/assets/v2/01-v2-guided-builder-setup.jpg" width="450" alt="v2 Catalog"/> |
-| *Dense tables with basic text filtering.* | *Modern dark-first cards, fast facet filtering, and availability badges.* |
+| *Dense tables with basic text filtering.* | *Modern cards in a light or dark theme, fast multi-select facet filtering, and availability badges.* |
 
 #### 2. PC Builder & Guided Recommendations
 | Version 1.0 (Linear Form) | Version 2.0 (Smart Recommendations) |
@@ -87,7 +87,7 @@ Version 2.0 is a complete generational leap over v1.0, re-architecting the appli
 
 ## 🏗️ System Architecture
 
-BuildDraft utilizes a decoupled static-first architecture. It combines automated serverless scraping pipelines with high-speed static edge distribution:
+PioFthina utilizes a decoupled static-first architecture. It combines automated serverless scraping pipelines with high-speed static edge distribution:
 
 ```mermaid
 flowchart TD
@@ -233,10 +233,10 @@ Code distributed under the [PolyForm Noncommercial 1.0.0](LICENSE) license.
 
 - **Non-Commercial Use**: Free for personal use, education, research, and inspection.
 - **Commercial Use**: Commercial deployment or use in revenue-generating services requires prior written permission from the author.
-- **Brand & Identity**: The name *BuildDraft*, logos, and visual marks are protected and may not be used without authorization.
+- **Brand & Identity**: The name *PioFthina*, logos, and visual marks are protected and may not be used without authorization.
 
 ### Data & Trademarks
-All product names, logos, prices, and retailer trademarks (Skroutz, BestPrice, Shopflix, Snif, e-shop.gr) are the property of their respective owners. BuildDraft.gr is an independent aggregator and is not affiliated with or endorsed by any merchant or hardware vendor.
+All product names, logos, prices, and retailer trademarks (Skroutz, BestPrice, Shopflix, Snif, e-shop.gr) are the property of their respective owners. PioFthina is an independent aggregator and is not affiliated with or endorsed by any merchant or hardware vendor.
 
 ---
 

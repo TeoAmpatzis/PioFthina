@@ -3,7 +3,7 @@
 // picker (task 12, shared with the part list), fans as a section of the case step, the summary (Back / Next in its phone bar).
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Check, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Info } from 'lucide-react';
 import type { AutoFile } from '../../types';
 import type { Slot } from '../../lib/builderData';
 import { optionalSlot } from '../../lib/builderEngine';
@@ -15,6 +15,7 @@ import { tr, useLang, type Lang, type Text } from '../../lib/i18n';
 import { GUIDE_STEPS } from '../BuildGuide';
 import Review from './Review';
 import Summary from './SummaryBar';
+import LivePc from './LivePc';
 import Picker from './Picker';
 import FanPlanPanel from './FanPlanPanel';
 import { BUILDER as B, fill } from '../../ui/builderStrings';
@@ -98,7 +99,7 @@ export default function GuidedWalk({ state, header }: { state: BuilderState; hea
         type="button"
         onClick={fn}
         aria-label={label}
-        className={`tap-square grid shrink-0 place-items-center rounded-lg ${dir === 'next' ? 'bg-accent text-panel' : 'text-muted edge hover:bg-hover hover:text-fg dark:ring-0'}`}
+        className={`tap-square grid shrink-0 place-items-center rounded-lg ${dir === 'next' ? 'bg-accent text-panel' : 'bg-sunken text-muted ring-1 ring-inset ring-line hover:bg-hover hover:text-fg'}`}
       >
         <Icon className="h-5 w-5" />
       </button>
@@ -145,8 +146,18 @@ export default function GuidedWalk({ state, header }: { state: BuilderState; hea
                   <ChevronDown className={`hidden h-4 w-4 shrink-0 text-muted sm:block transition-transform duration-150 ${list ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
               </h2>
+              {guide && (
+                <button type="button" aria-expanded={more} aria-label={t(more ? B.less : B.more)} title={t(more ? B.less : B.more)} onClick={() => setMore((v) => !v)} className={`bld-tip tap ${more ? 'is-on' : ''}`}>
+                  <Info className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
               {arrow('next')}
             </div>
+            <ol className="bld-steps" aria-hidden="true">
+              {STEPS.map((s) => (
+                <li key={s} data-done={isDone(s, build) ? '' : undefined} data-current={s === step ? '' : undefined} />
+              ))}
+            </ol>
             {list && (
               <ol id="step-list" aria-label={t(B.steps)} className="mt-2 grid gap-1 sm:grid-cols-3">
                 {STEPS.map((s, i) => (
@@ -170,15 +181,8 @@ export default function GuidedWalk({ state, header }: { state: BuilderState; hea
                 ))}
               </ol>
             )}
-            {/* One line of the buying guide, the rest behind "More" (C10). */}
-            {guide && (
-              <div className="mt-1 flex items-start gap-2 text-sm text-muted">
-                <p className={`min-w-0 flex-1 ${more ? '' : 'line-clamp-1'}`}>{t(guide)}</p>
-                <button type="button" aria-expanded={more} onClick={() => setMore((v) => !v)} className="tap shrink-0 font-medium text-accent hover:underline">
-                  {t(more ? B.less : B.more)}
-                </button>
-              </div>
-            )}
+            {/* The buying guide: only behind the (i) button (it was a line of text on every step). */}
+            {guide && more && <p className="bld-tip-text mt-2 text-sm text-muted">{t(guide)}</p>}
             {opt.why && <p className="mt-1 text-sm font-medium">{t(opt.why)}</p>}
           </div>
 
@@ -192,7 +196,7 @@ export default function GuidedWalk({ state, header }: { state: BuilderState; hea
 
           <div className="flex items-center gap-2 border-t border-line pt-3">
             {back && (
-              <button type="button" onClick={back} className="tap inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-muted edge hover:bg-hover hover:text-fg dark:ring-0">
+              <button type="button" onClick={back} className="tap inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-muted ring-1 ring-inset ring-line hover:bg-hover hover:text-fg">
                 <ChevronLeft className="h-4 w-4" /> {t(G.back)}
               </button>
             )}
@@ -208,7 +212,10 @@ export default function GuidedWalk({ state, header }: { state: BuilderState; hea
           </div>
         </section>
       </div>
-      <Summary state={state} onSlot={(s) => go(stepOf(s) ?? 'cpu')} back={navButton('back', true)} next={navButton('next', true)} />
+      <div className="builder-sidebar">
+        <LivePc state={state} />
+        <Summary state={state} onSlot={(s) => go(stepOf(s) ?? 'cpu')} back={navButton('back', true)} next={navButton('next', true)} />
+      </div>
     </>
   );
 }

@@ -17,19 +17,20 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, st
 import { gzipSync } from 'node:zlib';
 import { dirname, join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
-import type { Category, History, Imported, Latest, Manifest, ModelChunk } from './src/types';
+import type { Category, DealsFile, History, Imported, Latest, Manifest, ModelChunk } from './src/types';
 import { CATEGORIES, CATEGORY_IDS } from './src/lib/categories';
 import { listingKey, suspectListings, type Suspect } from './src/lib/sanity';
 import { withDeals } from './src/lib/deals';
 import { VALIDATION_MODE, validateLatest } from './src/data/validate';
 import { conflicts } from './src/data/validate/conflicts';
 import { compatFiles } from './src/lib/compatBuild';
-import { builderFiles, checkData, detailFile, listFile, manifest, modelChunks, searchFile, withMakerTables, type CategoryInput, type ImageLookup } from './src/lib/derive';
+import { builderFiles, checkData, detailFile, listFile, manifest, modelChunks, searchFile, searchOffersFile, withMakerTables, type CategoryInput, type ImageLookup } from './src/lib/derive';
 import { photoId } from './src/lib/images';
 import { aliasFile, type AliasSource, type SlugOf } from './src/data/modelAliases';
 import { nameSlug } from './src/lib/slug';
 import { modelChunkPath } from './src/lib/modelData';
 import { homeFile } from './src/lib/homeFile';
+import { dealRows } from './src/lib/dealsFile';
 
 const DATA_DIR = join(process.cwd(), 'public', 'data');
 const LIVE_SITE = 'https://gpu-prices-gr.vercel.app';
@@ -177,7 +178,11 @@ export function derive(
   for (const [path, chunk] of Object.entries(compatFiles(latest, builtAt))) files[path] = JSON.stringify(chunk);
   files['data/aliases.json'] = aliasesJson(models, builtAt, readJson<AliasSource>(ALIASES_PATH, {}));
   files['data/search.json'] = JSON.stringify(searchFile(latest, builtAt));
-  files['data/home.json'] = JSON.stringify(homeFile(latest, models, builder.auto, builder.slots, builtAt));
+  files['data/search-offers.json'] = JSON.stringify(searchOffersFile(latest, builtAt));
+  // One deal computation for the deals page and the home page (gate G4).
+  const deals = dealRows(models, builtAt);
+  files['data/deals.json'] = JSON.stringify({ builtAt, rows: deals } satisfies DealsFile);
+  files['data/home.json'] = JSON.stringify(homeFile(latest, models, builder.auto, builder.slots, builtAt, deals));
   const m = manifest(latest, builder.slots, builtAt, history);
   files['data/manifest.json'] = JSON.stringify(m);
   return { files, manifest: m, models };

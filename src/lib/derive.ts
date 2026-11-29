@@ -26,6 +26,7 @@ import type {
   DailyLow,
   FanListing,
   GpuListing,
+  HeadphonesListing,
   History,
   HistoryPoint,
   Imported,
@@ -38,7 +39,10 @@ import type {
   RamListing,
   StorageListing,
 } from '../types';
+import { pickAlternatives, type AltKind } from './alternatives';
 import { autoFiles, type AutoModels } from './autoBuild';
+import { tierOf } from '../engine/data/tiers';
+import { specsOf } from '../ui/specs';
 import { CATEGORIES, CATEGORY_IDS, type CategoryConfig } from './categories';
 import { psuBaseKey, psuRowKey } from './psuProduct';
 import { OTHER, storageType } from './categoryRules';
@@ -60,7 +64,9 @@ import { slotOf, toPart } from './pick';
 import { REGISTRY } from './registry';
 import { modelSlug, nameSlug, slugLookup } from './slug';
 import { popularityRaw, recommendedScores } from './ranking';
-import type { SearchIndexFile, SearchModel } from './search';
+import type { SearchIndexFile, SearchModel, SearchOffersFile } from './search';
+import { SOURCE_NAMES } from './sources';
+import { categoryTrend } from './trend';
 import {
   SLOTS,
   builderRow,
@@ -126,7 +132,7 @@ const shiftDay = (day: string, days: number) => new Date(Date.parse(`${day}T00:0
 
 /**
  * The daily lows the table needs from a model's history, chosen so that `allTimeLow` and the week
- * change (ModelRow) give exactly the same result as with the full history on the build day and the
+ * change (the catalogue rows) give exactly the same result as with the full history on the build day and the
  * day after (builds run every 6 hours): the first point (start of the history), the lowest point
  * before `day`, every point from `day` on, and the points the 7-day comparison can land on.
  */
@@ -209,10 +215,14 @@ export function listFile(cat: Category, input: CategoryInput, builtAt: string, i
       .filter(([k]) => keys.has(k))
       .map(([k, imp]) => [k, withoutSharedLow(imp, bad)]),
   );
+  // V4 trend (src/lib/trend.ts): our own scraped points only, after the same dips and glitches are left out.
+  const own: Record<string, DailyLow[]> = {};
   for (const [k, pts] of Object.entries(input.history)) {
     if (!keys.has(k)) continue;
     const t = trustedHistory(pts as HistoryPoint[], imported[k], bad, days);
-    reduced[k] = reduceHistory(t.untrusted.size ? t.points.filter((p) => !t.untrusted.has(p)) : t.points, day);
+    const trusted = t.untrusted.size ? t.points.filter((p) => !t.untrusted.has(p)) : t.points;
+    reduced[k] = reduceHistory(trusted, day);
+    own[k] = trusted.filter((p) => !p.i);
     if (t.imported !== undefined) imported[k] = t.imported;
   }
   const withPhoto = new Set([...keys].filter((k) => image?.(cat, k)));
@@ -227,6 +237,7 @@ export function listFile(cat: Category, input: CategoryInput, builtAt: string, i
     histBase,
     imported,
     photos: encodePhotos(modelKeys({ hist }), withPhoto),
+    trend: categoryTrend(own, day),
   };
 }
 
@@ -518,6 +529,7 @@ const FAMILY: Partial<Record<Category, (l: BaseListing) => Family | null>> = {
  * maker or brand replace each other.
  */
 const SAME_KIND: Partial<Record<Category, (l: BaseListing) => string>> = {
+  headphones: (l) => String((l as HeadphonesListing).productType),
   ram: (l) => `${(l as RamListing).type} ${(l as RamListing).formFactor}`,
   fan: (l) => String((l as FanListing).size),
   storage: (l) => storageType(l as StorageListing),
@@ -559,12 +571,25 @@ export function sameKind(cat: Category, a: Model<BaseListing>, b: Model<BaseList
   return k != null && k === kind!(b);
 }
 
-/** At most this many alternatives of each kind. */
-export const ALTERNATIVES = 3;
-/** "Same, cheaper" alternatives cost at least this share less than the model now. */
-export const CHEAPER_BY = 0.05;
-/** "Better value" alternatives cost within this share of the model's price. */
-export const VALUE_BAND = 0.1;
+/** Our gaming tier (engine/data/tiers.ts): the "stronger" alternatives' measure; none outside graphics cards and CPUs. */
+function strengthOf(cat: Category, m: Model<BaseListing>): number | null {
+  if (cat === 'gpu') return tierOf('gpu', m.cheapest.chip, '1440p', (m.cheapest as GpuListing).vram)?.tier ?? null;
+  if (cat === 'cpu') return tierOf('cpu', m.cheapest.chip, '1440p')?.tier ?? null;
+  return null;
+}
+
+/** An alternative's short spec line (ui/specs.ts, the first three stated values): one string, or [el, en] when they differ. */
+function altSpec(cat: Category, ls: BaseListing[]): string | [string, string] | undefined {
+  const line = (lang: 'el' | 'en') =>
+    specsOf(cat, ls, lang)
+      .map((x) => x.value)
+      .filter((v): v is string => !!v)
+      .slice(0, 3)
+      .join(' · ');
+  const el = line('el');
+  const en = line('en');
+  return !el ? undefined : el === en ? el : [el, en];
+}
 
 /**
  * The product pages' data of a category (plan step 4, task 4): every current model in the chunk of its slug's lookup
@@ -622,6 +647,8 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
       value: cfg.value?.(m) ?? null,
       rec: recommended.get(m.key) ?? 0,
       cheaperBucket: same, // models in one bucket are the same kind (sameKind)
+      key: m.key,
+      strength: strengthOf(cat, m),
       valueBucket: `${m.segment}\0${kind?.(m.cheapest) ?? ''}`,
     };
   });
@@ -640,37 +667,30 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
   const byKey = (a: Item, b: Item) => (a.m.key < b.m.key ? -1 : a.m.key > b.m.key ? 1 : 0);
   const families = bucketsOf((it) => it.fam?.id ?? null);
   for (const arr of families.values()) arr.sort((a, b) => a.fam!.order - b.fam!.order || a.price - b.price || byKey(a, b));
-  const cheaperBuckets = bucketsOf((it) => it.cheaperBucket);
-  for (const arr of cheaperBuckets.values()) arr.sort((a, b) => b.rec - a.rec || a.price - b.price || byKey(a, b));
-  const valueBuckets = bucketsOf((it) => (it.value == null ? null : it.valueBucket));
-  for (const arr of valueBuckets.values()) arr.sort((a, b) => b.value! - a.value! || a.price - b.price || byKey(a, b));
+  // The alternatives' pool (lib/alternatives.ts): the "same kind" bucket where the category has one (an unknown
+  // socket / size has none), else the same segment and kind.
+  const pools = bucketsOf((it) => (cheaperKind ? it.cheaperBucket : it.valueBucket));
 
-  const alternative = (kind: 'cheaper' | 'value', o: Item): ModelEntry['alternatives'][number] => ({
-    kind,
-    key: o.m.key,
-    slug: o.slug,
-    chip: o.m.chip,
-    price: o.price,
-    img: image?.(cat, o.m.key) != null,
-  });
+  const alternative = (kind: AltKind, o: Item): ModelEntry['alternatives'][number] => {
+    const spec = altSpec(cat, o.m.listings);
+    return {
+      kind,
+      key: o.m.key,
+      slug: o.slug,
+      chip: o.m.chip,
+      price: o.price,
+      img: image?.(cat, o.m.key) != null,
+      ...(o.strength != null ? { tier: o.strength } : {}),
+      ...(spec ? { spec } : {}),
+    };
+  };
 
   const chunks: ModelChunk[] = Array.from({ length: MODEL_CHUNKS }, () => ({ v: 1, builtAt, sources: input.latest.sources, models: {} }));
   for (const it of items) {
     const { m } = it;
-    // The best Recommended ones of the same kind that cost at least 5% less (the bucket is sorted by that score).
-    const cheaper =
-      it.cheaperBucket == null
-        ? []
-        : cheaperBuckets
-            .get(it.cheaperBucket)!
-            .filter((o) => o.price <= it.price * (1 - CHEAPER_BY))
-            .slice(0, ALTERNATIVES);
-    const better =
-      it.value == null
-        ? []
-        : (valueBuckets.get(it.valueBucket) ?? [])
-            .filter((o) => o !== it && o.value! > it.value! && Math.abs(o.price - it.price) <= it.price * VALUE_BAND)
-            .slice(0, ALTERNATIVES);
+    const pool = it.cheaperBucket == null && cheaperKind ? [] : (pools.get(cheaperKind ? it.cheaperBucket! : it.valueBucket) ?? []);
+    const variantKeys = new Set(it.fam ? families.get(it.fam.id)!.map((o) => o.m.key) : []);
+    const alts = pickAlternatives(it, pool, variantKeys);
     const entry: ModelEntry = {
       key: m.key,
       chip: m.chip,
@@ -694,7 +714,8 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
             .map((o) => ({ key: o.m.key, slug: o.slug, label: o.fam!.label, order: o.fam!.order, price: o.price }))
         : [],
       ...(lengthRange(m) ? { lengthEstimate: lengthRange(m)! } : {}),
-      alternatives: [...cheaper.map((o) => alternative('cheaper', o)), ...better.map((o) => alternative('value', o))],
+      ...(it.strength != null ? { tier: it.strength } : {}),
+      alternatives: alts.map((a) => alternative(a.kind, a.item)),
     };
     const k = slugLookup(cat, it.slug); // every spelling of the model finds it (modelData.loadModel)
     chunks[modelChunkOf(k)].models[k] = entry;
@@ -798,6 +819,12 @@ export function checkData(next: Manifest, live: Manifest | null, models?: Partia
   return problems;
 }
 
+/** A category's models of the search, most popular first: the order of both search files. */
+const searchModels = (latest: Latest, cat: Category) =>
+  groupModels(latest.listings, cfgOf(cat))
+    .map((m) => ({ m, pop: popularityRaw(m) }))
+    .sort((a, b) => b.pop - a.pop || a.m.chip.localeCompare(b.m.chip));
+
 /**
  * The global search's index (src/lib/search.ts), loaded only when the search box is used: per category,
  * every model's shown name and exact cheapest price (the same price the lists show), most popular first,
@@ -808,9 +835,7 @@ export function searchFile(all: Partial<Record<Category, Latest>>, builtAt: stri
   for (const cat of CATEGORY_IDS) {
     const latest = all[cat];
     if (!latest || !REGISTRY[cat].visible) continue; // a category built but not published (registry) is not searchable
-    const models = groupModels(latest.listings, cfgOf(cat))
-      .map((m) => ({ m, pop: popularityRaw(m) }))
-      .sort((a, b) => b.pop - a.pop || a.m.chip.localeCompare(b.m.chip));
+    const models = searchModels(latest, cat);
     const maker = (l: BaseListing) => (cat === 'gpu' ? (l as BaseListing & { partner?: string }).partner : l.brand);
     cats[cat] = {
       // The slug only where it differs from the name's own (graphics cards, processors, memory, power supplies,
@@ -821,6 +846,25 @@ export function searchFile(all: Partial<Record<Category, Latest>>, builtAt: stri
       }),
       mk: [...new Set(latest.listings.map(maker).filter((x): x is string => !!x))].sort((a, b) => a.localeCompare(b)),
     };
+  }
+  return { builtAt, cats };
+}
+
+/** The search page's offers (`SearchOffersFile`, src/lib/search.ts): per model of `searchFile`, same order, listings and cheapest price per source. */
+export function searchOffersFile(all: Partial<Record<Category, Latest>>, builtAt: string): SearchOffersFile {
+  const cats: SearchOffersFile['cats'] = {};
+  for (const cat of CATEGORY_IDS) {
+    const latest = all[cat];
+    if (!latest || !REGISTRY[cat].visible) continue;
+    cats[cat] = searchModels(latest, cat).map(({ m }) => {
+      const per = new Map<number, [number, number]>();
+      for (const l of m.listings) {
+        const s = SOURCE_NAMES.indexOf(l.source);
+        const [n, price] = per.get(s) ?? [0, Infinity];
+        per.set(s, [n + 1, Math.min(price, l.price)]);
+      }
+      return [...per].flatMap(([s, [n, price]]) => [s, n, price]);
+    });
   }
   return { builtAt, cats };
 }

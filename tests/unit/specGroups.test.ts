@@ -6,7 +6,7 @@ import { VALIDATION_MODE, validateLatest } from '../../src/data/validate';
 import { CATEGORY_IDS } from '../../src/lib/categories';
 import { candidates, fitContext, slotModels } from '../../src/lib/builderData';
 import { modelChunks, type CategoryInput } from '../../src/lib/derive';
-import { SPEC_GROUP_ORDER, specGroups } from '../../src/ui/specs';
+import { SPEC_GROUP_ORDER, specGroups } from '../../src/ui/specGroups';
 import type { BaseListing, CaseListing, Category, GpuListing, History, Imported, Latest, ModelEntry, StorageListing } from '../../src/types';
 
 const base = { id: 'x:1', source: 'skroutz', title: 't', url: 'u', price: 100, shopCount: 1, scrapedAt: '2026-10-17' } as const;

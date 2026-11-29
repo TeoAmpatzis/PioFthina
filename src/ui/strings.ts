@@ -7,29 +7,16 @@ import { shortAgo } from '../lib/format';
 export const NBSP = String.fromCharCode(0xa0);
 
 export const UI = {
-  catalogueClear: { el: "Καθαρισμός φίλτρων", en: "Clear filters" },
-  catalogueView: { el: "Δες προϊόν", en: "View product" },
   catalogueAdd: { el: 'Στο build', en: 'Add to build' },
-  catalogueModel: { el: "Μοντέλο", en: "Model" },
   cataloguePrice: { el: "Τιμή", en: "Price" },
-  catalogueAction: { el: "Ενέργεια", en: "Action" },
-  catalogueMissing: { el: "Δεν δηλώνεται", en: "Not stated" },
   catalogueProducts: { el: "προϊόντα", en: "products" },
-  catalogueTable: { el: "Πίνακας", en: "Table" },
   catalogueCards: { el: "Κάρτες", en: "Cards" },
   catalogueFrom: { el: "Από", en: "From" },
   catalogueTo: { el: "Έως", en: "To" },
-  catalogueUnknown: {
-    el: "Και όσα δεν έχουν δεδομένα",
-    en: "Include missing data",
-  },
-  catalogueCoverage: { el: "Γνωστό για", en: "Known for" },
   catalogueFamilyLow: {
     el: "Χαμηλό οικογένειας μοντέλου",
     en: "Model-family low",
   },
-  catalogueCancel: { el: "Ακύρωση", en: "Cancel" },
-  catalogueShowing: { el: "Εμφάνιση", en: "Showing" },
 
   // Compatibility (glossary): colour + icon + word
   compatError: { el: 'Ασύμβατο', en: 'Incompatible' },
@@ -53,7 +40,6 @@ export const UI = {
   inStock: { el: 'Άμεσα διαθέσιμο', en: 'In stock' },
 
   unknown: { el: "άγνωστο", en: "unknown" },
-  photoOf: { el: "Φωτογραφία:", en: "Photo:" },
 
   // Filters
   showMore: { el: 'Περισσότερα', en: 'Show more' },
@@ -66,6 +52,13 @@ export const UI = {
   rangeInvalid: { el: 'Το «Από» είναι μεγαλύτερο από το «Έως».', en: '"Min" is higher than "Max".' },
   showMissing: { el: 'Εμφάνιση χωρίς στοιχεία', en: 'Show items without data' },
   knownFor: { el: 'γνωστό για', en: 'known for' },
+
+  // Compatibility (glossary): colour + icon + word
+
+  // Price cell
+
+
+  // Filters
   removeFilter: { el: 'Αφαίρεση φίλτρου', en: 'Remove filter' },
   clearFilters: { el: 'Καθαρισμός φίλτρων', en: 'Clear filters' },
 
@@ -95,6 +88,10 @@ export const UI = {
   next: { el: 'Επόμενη σελίδα', en: 'Next page' },
   perPage: { el: 'Ανά σελίδα', en: 'Per page' },
 
+  // Tables, lists
+
+  // Pagination
+
   // Overlays, states
   close: { el: 'Κλείσιμο', en: 'Close' },
   cancel: { el: 'Άκυρο', en: 'Cancel' },
@@ -108,40 +105,31 @@ export const UI = {
   },
   emptyTitle: { el: 'Κανένα αποτέλεσμα', en: 'No results' },
   emptyText: { el: 'Κανένα προϊόν δεν ταιριάζει με όλα τα φίλτρα.', en: 'No product matches all the filters.' },
-  notFoundTitle: { el: 'Η σελίδα δεν βρέθηκε', en: 'Page not found' },
+  // 404 (Pages board notfound): «Σφάλμα 404», «Αυτή η σελίδα δεν υπάρχει» with the last words in the gradient.
+  notFoundKicker: { el: 'Σφάλμα', en: 'Error' },
+  notFoundA: { el: 'Αυτή η σελίδα ', en: 'This page ' },
+  notFoundB: { el: 'δεν υπάρχει', en: 'does not exist' },
+  goHome: { el: 'Πήγαινε στην αρχική', en: 'Go to the home page' },
   notFoundText: {
     el: 'Ο σύνδεσμος μπορεί να είναι παλιός ή λάθος. Ψάξε ένα προϊόν ή διάλεξε κατηγορία.',
     en: 'The link may be old or wrong. Search for a product or pick a category.',
   },
   goneTitle: { el: 'Αυτό το προϊόν δεν είναι πια διαθέσιμο', en: 'This product is no longer available' },
-  goneText: {
-    el: 'Δεν το βρίσκουμε πια στα καταστήματα που παρακολουθούμε, ή ο σύνδεσμος είναι λάθος.',
-    en: 'We no longer find it in the shops we follow, or the link is wrong.',
-  },
   goneAction: { el: 'Δες την κατηγορία', en: 'See the category' },
   home: { el: 'Αρχική', en: 'Home' },
   breadcrumb: { el: 'Διαδρομή', en: 'Breadcrumb' },
   loading: { el: 'Φόρτωση…', en: 'Loading…' },
-
-  // Product page (step 4): header and the shops table
-  toShop: { el: 'Στο κατάστημα', en: 'To the shop' },
   shopsTitle: { el: 'Τιμές στα καταστήματα', en: 'Prices at the shops' },
   offerShop: { el: 'Κατάστημα', en: 'Shop' },
   offerShipping: { el: 'Μεταφορικά', en: 'Shipping' },
-  offerTotal: { el: 'Σύνολο', en: 'Total' },
   offerAvailability: { el: 'Διαθεσιμότητα', en: 'Availability' },
   offerChecked: { el: 'Ελέγχθηκε', en: 'Checked' },
   showAllOffers: { el: 'Δες και τις {n}', en: 'Show all {n}' },
-  lowestTotal: { el: 'Χαμηλότερη τιμή', en: 'Lowest price' },
-  withShipping: { el: 'με μεταφορικά', en: 'incl. shipping' },
   keySpecs: { el: 'Βασικά χαρακτηριστικά', en: 'Key specs' },
   specYes: { el: 'Ναι', en: 'Yes' },
   noRgb: { el: 'χωρίς RGB', en: 'no RGB' }, // as the fan spec line (ui/specs.ts)
   // Product page: variants, alternatives, full specs, report a mistake
-  variantsTitle: { el: 'Άλλες εκδοχές', en: 'Other versions' },
   alternativesTitle: { el: 'Εναλλακτικές', en: 'Alternatives' },
-  altCheaper: { el: 'Ίδιο, φθηνότερα', en: 'Same, cheaper' },
-  altValue: { el: 'Καλύτερη αξία', en: 'Better value' },
   specsTitle: { el: 'Πλήρη χαρακτηριστικά', en: 'Full specs' },
   specGeneral: { el: 'Γενικά', en: 'General' },
   specDimensions: { el: 'Διαστάσεις', en: 'Dimensions' },
@@ -153,15 +141,6 @@ export const UI = {
   agoForm: { el: 'πριν από {t}', en: '{t} ago' },
   // Price history (product page)
   historyTitle: { el: 'Ιστορικό τιμής', en: 'Price history' },
-  historyRanges: { el: 'Περίοδος', en: 'Period' },
-  range30: { el: '30 ημέρες', en: '30 days' },
-  range90: { el: '90 ημέρες', en: '90 days' },
-  range365: { el: '1 έτος', en: '1 year' },
-  rangeAll: { el: 'Όλο', en: 'All' },
-  medianBelow: { el: 'Η τιμή είναι {n}% κάτω από τη διάμεσο 90 ημερών', en: 'The price is {n}% below the 90-day median' },
-  medianAbove: { el: 'Η τιμή είναι {n}% πάνω από τη διάμεσο 90 ημερών', en: 'The price is {n}% above the 90-day median' },
-  medianEqual: { el: 'Η τιμή είναι ίση με τη διάμεσο 90 ημερών', en: 'The price is equal to the 90-day median' },
-  medianFew: { el: 'Δεν υπάρχει ακόμα αρκετό ιστορικό', en: 'Not enough history yet' },
   // The low's origin: our own record (5 shops) or only Skroutz's own history (its import has no date for the low).
   historyLowOwn: {
     el: 'Χαμηλότερη τιμή που έχουμε καταγράψει: {p} ({d}) · από τις {n} πηγές μας, από {s}',
@@ -180,16 +159,23 @@ export const UI = {
 
   // Status line (sources, not shops: UX-04)
   sources: { el: 'Πηγές', en: 'Sources' },
-  updatedAgo: { el: 'ενημέρωση', en: 'updated' },
   olderThan24: { el: 'παλαιότερη από 24 ώρες', en: 'older than 24 hours' },
   someStale: { el: 'Κάποιες τιμές είναι παλαιότερες από 24 ώρες', en: 'Some prices are older than 24 hours' },
   staleDetails: { el: 'Λεπτομέρειες', en: 'Details' },
   categoryOne: { el: 'κατηγορία', en: 'category' },
   categoryMany: { el: 'κατηγορίες', en: 'categories' },
 
+  // Product page (step 4): header and the shops table
+  // Product page: variants, alternatives, full specs, report a mistake
+  // Price history (product page)
+  // The low's origin: our own record (5 shops) or only Skroutz's own history (its import has no date for the low).
+  // An imported Skroutz daily point ("i": 1) as the low: Skroutz's too, but with its day (owner, 18/10).
+
+  // Status line (sources, not shops: UX-04)
+
   // Search
   search: { el: 'Αναζήτηση', en: 'Search' },
-  searchPlaceholder: { el: 'π.χ. RTX 5070, 990 Pro', en: 'e.g. RTX 5070, 990 Pro' },
+  searchPlaceholder: { el: 'Ψάξε προϊόν, π.χ. RTX 5060', en: 'Search a product, e.g. RTX 5060' },
   searchLabel: { el: 'Αναζήτηση σε όλα τα εξαρτήματα', en: 'Search all parts' },
   searchLoading: { el: 'Φόρτωση αναζήτησης…', en: 'Loading search…' },
   clearSearch: { el: 'Καθαρισμός αναζήτησης', en: 'Clear search' },
@@ -203,12 +189,15 @@ export const UI = {
   skip: { el: 'Μετάβαση στο περιεχόμενο', en: 'Skip to content' },
   parts: { el: 'Εξαρτήματα', en: 'Parts' },
   builder: 'PC Builder',
+  theme: { el: 'Θέμα', en: 'Theme' },
+  themeDark: { el: 'Σκούρο', en: 'Dark' },
+  themeLight: { el: 'Φωτεινό', en: 'Light' },
   language: { el: 'Γλώσσα', en: 'Language' },
   mainMenu: { el: 'Κύριο μενού', en: 'Main menu' },
   back: { el: 'Πίσω', en: 'Back' },
   toEnglish: { el: 'Switch to English', en: 'Αλλαγή σε Ελληνικά' },
   modelForms: { el: ['μοντέλο', 'μοντέλα'], en: ['model', 'models'] } as { el: [string, string]; en: [string, string] },
-  homeLink: { el: 'BuildDraft.gr, αρχική σελίδα', en: 'BuildDraft.gr, home page' },
+  homeLink: { el: 'PioFthina, αρχική σελίδα', en: 'PioFthina, home page' },
   about: { el: 'Σχετικά', en: 'About' },
   contact: { el: 'Επικοινωνία', en: 'Contact' },
   privacy: { el: 'Απόρρητο', en: 'Privacy' },

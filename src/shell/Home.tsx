@@ -1,92 +1,118 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { Wrench } from 'lucide-react';
+import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
+import { ArrowRight, CircleHelp, Gamepad2, House, PcCase, PenLine, RefreshCw } from 'lucide-react';
 import { tr, useLang } from '../lib/i18n';
-import { CATEGORY_LIST } from '../lib/routes';
-import type { Category } from '../types';
-import { Button, LinkButton } from '../ui/Button';
-import { Badge } from '../ui/Badge';
-import { SearchBox, type SearchSetup } from '../ui/SearchBox';
-import { CATS, PERIPHERAL_CATS } from './nav';
-import { useSite } from './site';
-import { SOURCES, SOURCE_NAMES } from '../lib/sources';
-import { formatPrice, shortAgo } from '../lib/format';
+import { formatWhole, timeAgo } from '../lib/format';
 import { afterFirstPaint } from '../lib/paint';
+import { guideHref } from '../lib/guideAddress';
 import { loadHome, type HomeFile } from '../lib/homeData';
+import { Segmented } from '../ui/Segmented';
+import { SOURCES } from '../lib/sources';
+import type { BuilderUseKey, SourceName } from '../types';
+import { NAV } from './navLinks';
 import { HOME_TEXT as H } from './homeTexts';
 import './home.css';
 
-const HomeSections = lazy(() => import('./HomeSections'));
-const POPULAR = ['RTX 5070', 'Ryzen 7 9700X', '990 Pro 1TB', 'DDR5 6000 32GB'];
-const HOME_CATEGORIES: Category[] = ['cpu', 'mobo', 'ram', 'gpu', 'storage', 'case', 'psu', 'cooler', 'fan'];
-/** Published things you plug in (monitors, mice), in the menu's order: their own section, they are not PC parts. */
-const HOME_PERIPHERALS: Category[] = PERIPHERAL_CATS;
-const HOME_SOURCES = ['skroutz', 'bestprice', 'shopflix', 'snif', 'eshop'] as const;
+// Everything but the hero's left column is one lazy chunk, loaded after the first paint (src/lib/paint.ts).
+const sections = () => import('./HomeSections');
+const Stage = lazy(() => sections().then((m) => ({ default: m.HomeStage })));
+const Traces = lazy(() => sections().then((m) => ({ default: m.HomeTraces })));
+const Sections = lazy(() => sections().then((m) => ({ default: m.HomeSections })));
 
-/** Match the settled grid at every breakpoint while the post-paint feed or its view chunk loads. */
-function HomeLoading() {
-  const lang = useLang();
-  const t = (key: keyof typeof H) => tr(lang, H[key]);
-  return <>
-    <section className="home-deals" aria-busy="true"><div className="home-section-heading"><h2>{t('drops')}</h2><span>{t('median')}</span></div><div className="home-deals-panel" /></section>
-    <section className="home-builds" aria-busy="true"><div className="home-section-heading"><h2>{t('builds')}</h2><span>{t('estimates')}</span></div><div className="home-build-grid" aria-hidden="true">{Array.from({ length: 4 }, (_, i) => <div className="home-build" key={i}><span className="home-loading-line" /><span className="home-loading-line" /><span className="home-loading-line" /></div>)}</div><p className="home-preview-note">{t('preview')}</p></section>
-  </>;
+const GUIDE = NAV.find((n) => n.id === 'guide')!.href;
+const USES = [['gaming', Gamepad2], ['everyday', House], ['creating', PenLine], ['unsure', CircleHelp]] as const;
+type Use = (typeof USES)[number][0];
+/** The board's slider (500–3000, step 50) and its five quick amounts. */
+const MIN = 500;
+const MAX = 3000;
+const PRESETS = [700, 1000, 1300, 2000, 3000];
+/** The hero's store dots (decision 12: one colour per source), in the board's order. */
+const DOTS: [SourceName, string][] = [['skroutz', 'S'], ['bestprice', 'B'], ['snif', 'Sn'], ['shopflix', 'Sh'], ['eshop', 'e']];
+
+/** The build the stage shows (Main 648–655): gaming at 1440p from 1.800 €, «Δεν ξέρω» = home under 1.000 €, else gaming 1080p. */
+const stageUse = (use: Use, budget: number): BuilderUseKey =>
+  use === 'everyday' || use === 'creating' ? use : use === 'unsure' ? (budget < 1000 ? 'everyday' : 'gaming-1080p') : budget >= 1800 ? 'gaming-1440p' : 'gaming-1080p';
+
+/** «Βρες μου 3 προτάσεις»: the guide with these answers. «Δεν ξέρω» asks the use; the rest open its results. */
+function findHref(use: Use, budget: number): string {
+  if (use === 'unsure') return guideHref({ what: 'pc', budget }, 'use');
+  return guideHref({ what: 'pc', use, res: use === 'gaming' ? (budget >= 1800 ? '1440p' : '1080p') : undefined, budget }, 'results');
 }
 
 /**
- * The homepage paints its shell before loading the small derived feed. Catalogue, history and builder
- * files remain on their owning pages; category counts refer to source listings.
+ * The home page (Main / HomeB boards). The hero's left column paints with the first script and no data; the stage and
+ * the sections below come with one lazy chunk after the first paint, in rooms of fixed size (CLS 0).
  */
-export function Home({ search }: { counts?: Partial<Record<Category, number>>; search: SearchSetup }) {
+export function Home() {
   const lang = useLang();
   const t = (key: keyof typeof H) => tr(lang, H[key]);
-  const site = useSite();
+  const [use, setUse] = useState<Use>('gaming');
+  const [budget, setBudget] = useState(1300);
+  const [ready, setReady] = useState(false);
   const [data, setData] = useState<HomeFile | null>(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => { const timer = window.setInterval(() => setNow(Date.now()), 60_000); return () => window.clearInterval(timer); }, []);
+  useEffect(() => afterFirstPaint(() => setReady(true)), []);
   useEffect(() => {
     let live = true;
     const cancel = afterFirstPaint(() => loadHome().then((file) => { if (live) { setData(file); setError(false); } }, () => { if (live) setError(true); }));
     return () => { live = false; cancel(); };
   }, [attempt]);
-  const tile = (id: Category) => {
-    const Icon = CATS[id].icon;
-    const record = data?.categories.find((c) => c.id === id);
-    return <li key={id} className="min-w-0 flex"><a href={`/${id}`} className="home-category w-full" data-home-category={id}><span className="home-category-icon"><Icon size={20} aria-hidden="true" /></span><span><strong>{tr(lang, CATS[id].name)}</strong><span className="text-muted">{record ? `${record.count.toLocaleString(lang === 'el' ? 'el-GR' : 'en-IE')} ${t('products')}` : '—'}</span></span><span className="home-category-price"><small>{t('from')}</small><strong>{record?.min != null ? formatPrice(record.min, lang) : '—'}</strong></span></a></li>;
-  };
+  const prices = data?.categories.reduce((n, c) => n + c.count, 0);
+  const fill = `${(((budget - MIN) / (MAX - MIN)) * 100).toFixed(1)}%`;
   return (
     <div className="home-page">
       <section className="home-hero" aria-labelledby="home-intro">
-        <div className="home-hero-copy">
-          <div><h1 id="home-intro">{t('title')}</h1><p>{t('intro')}</p></div>
-          <div className="home-search"><SearchBox setup={search} variant="large" /></div>
-          <div className="home-popular" role="group" aria-label={t('popular')}>{POPULAR.map((q) => <a className="home-query" key={q} href={`/search?q=${encodeURIComponent(q)}`}>{q}</a>)}</div>
-          <div className="home-actions"><LinkButton variant="primary" icon={Wrench} href="/builder">{t('build')}</LinkButton><LinkButton href="#home-builds">{t('ready')}</LinkButton></div>
+        <div className="home-hero-bg" aria-hidden="true">
+          <div className="ui-blob ui-blob--p ui-drift-1" />
+          <div className="ui-blob ui-blob--s ui-drift-2" />
+          <div className="ui-blob ui-blob--h ui-drift-3" />
+          <div className="ui-dots" />
+          {ready && <Suspense fallback={null}><Traces /></Suspense>}
         </div>
-        <aside className="home-freshness">
-          <div className="home-section-heading"><h2>{t('checked')}</h2><span>{SOURCE_NAMES.length} {t('sources')}</span></div>
-          <ul>{HOME_SOURCES.map((source) => {
-            const checkedAt = site?.sources[source]?.updatedAt;
-            const age = checkedAt ? now - Date.parse(checkedAt) : NaN;
-            const fresh = Number.isFinite(age) && age >= 0 && age <= 864e5;
-            return <li key={source}><span>{SOURCES[source].label}</span><div><time dateTime={checkedAt ?? undefined}>{shortAgo(checkedAt, lang)}</time><Badge tone={fresh ? 'success' : 'warning'}>{t(!checkedAt ? 'unknown' : fresh ? 'fresh' : 'stale')}</Badge></div></li>;
-          })}</ul>
-          <p>{t('freshness')}</p>
-        </aside>
+        <div className="home-herogrid">
+          <div className="home-hero-left">
+            <p className="home-live ui-glass">
+              <span className="home-dots" aria-hidden="true">{DOTS.map(([s, d]) => <span key={s} title={SOURCES[s].label}>{d}</span>)}</span>
+              <span className="home-live-text">
+                <span className="num"><span className="disp home-live-n">{prices != null ? prices.toLocaleString(lang === 'el' ? 'el-GR' : 'en-IE') : ''}</span> {t('prices')}</span>
+                <span className="home-live-age"><RefreshCw size={13} strokeWidth={2.6} className="spin slow" aria-hidden="true" />{data ? `${t('updated')} ${timeAgo(data.updatedAt, lang)}` : ' '}</span>
+              </span>
+            </p>
+            <h1 id="home-intro" className="disp">{t('titleA')}<br /><span className="ui-grad-text">{t('titleB')}</span></h1>
+            <p className="home-intro">{t('intro')}</p>
+            <div className="home-form ui-glass">
+              <div className="home-form-head">
+                <span className="home-form-ico" aria-hidden="true"><PcCase size={22} strokeWidth={2} /></span>
+                <span className="disp">{t('formTitle')}</span>
+              </div>
+              <div className="home-field">
+                <span className="home-q" aria-hidden="true">{t('useQ')}</span>
+                <Segmented bare className="home-uses" label={t('useQ')} value={use} onChange={setUse} options={USES.map(([u, Icon]) => ({ v: u, label: <><Icon size={24} strokeWidth={1.9} aria-hidden="true" />{t(u)}</> }))} />
+              </div>
+              <div className="home-field home-budget">
+                <div className="home-budget-head">
+                  <label htmlFor="home-budget" className="home-q">{t('budgetQ')}</label>
+                  <output htmlFor="home-budget" className="disp num">{formatWhole(budget, lang)}</output>
+                </div>
+                <input id="home-budget" type="range" min={MIN} max={MAX} step={50} value={budget} aria-valuetext={formatWhole(budget, lang)} onChange={(e) => setBudget(Number(e.target.value))} style={{ '--fill': fill } as CSSProperties} />
+                <div role="group" aria-label={t('presets')} className="home-presets">
+                  {PRESETS.map((v) => <button key={v} type="button" className="num" aria-pressed={budget === v} onClick={() => setBudget(v)}>{formatWhole(v, lang)}</button>)}
+                </div>
+              </div>
+              <div className="home-actions">
+                <a href={findHref(use, budget)} className="ui-cta ui-grad home-find">{t('find')}<ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" /></a>
+                <a href={GUIDE} className="home-guide">{t('guide')}</a>
+              </div>
+            </div>
+          </div>
+          <div className="home-stage">{ready && <Suspense fallback={null}><Stage use={stageUse(use, budget)} budget={budget} data={data} label={t('stage')} /></Suspense>}</div>
+        </div>
       </section>
-      <section className="home-categories" aria-labelledby="home-categories">
-        <div className="home-section-heading"><h2 id="home-categories">{t('categories')}</h2><a href="/parts">{t('all')}</a></div>
-        <ul className="home-category-grid">{HOME_CATEGORIES.map(tile)}</ul>
-      </section>
-      {HOME_PERIPHERALS.length > 0 && (
-        <section className="home-categories" aria-labelledby="home-peripherals">
-          <div className="home-section-heading"><h2 id="home-peripherals">{t('peripherals')}</h2></div>
-          <ul className="home-category-grid">{HOME_PERIPHERALS.map(tile)}</ul>
-        </section>
-      )}
-      {error ? <div className="home-error" role="alert"><p>{t('loadFailed')}</p><Button onClick={() => { setError(false); setAttempt((n) => n + 1); }}>{t('retry')}</Button></div> : <Suspense fallback={<HomeLoading />}>{data ? <HomeSections data={data} now={now} /> : <HomeLoading />}</Suspense>}
-      <div className="home-method"><span>{SOURCE_NAMES.length} {t('sources')} · {CATEGORY_LIST.length} {t('categories').toLocaleLowerCase(lang === 'el' ? 'el-GR' : 'en-IE')}</span><span>{t('policy')} <a href="/how-prices">{t('method')}</a></span></div>
+      {ready ? (
+        <Suspense fallback={<div className="home-room" />}>
+          <Sections data={data} error={error} retry={() => { setError(false); setAttempt((n) => n + 1); }} />
+        </Suspense>
+      ) : <div className="home-room" />}
     </div>
   );
 }

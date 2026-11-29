@@ -3,9 +3,10 @@ import { Fragment, useId, useState } from 'react';
 import { tr, useLang, type Text } from '../lib/i18n';
 import { shortAgo } from '../lib/format';
 import { SOURCES } from '../lib/sources';
-import type { SourceName } from '../types';
+import type { Category, SourceName } from '../types';
 import { isStale } from './PriceCell';
 import { UI } from './strings';
+import { staleLine } from './stateStrings';
 
 export interface Crumb {
   label: string;
@@ -20,7 +21,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   const lang = useLang();
   return (
     <nav aria-label={tr(lang, UI.breadcrumb)} className="min-w-0">
-      <ol className="flex min-w-0 items-center gap-1 text-sm text-muted">
+      <ol className="flex min-w-0 items-center gap-1 text-sm text-fg-soft">
         {items.map((c, i) => {
           const last = i === items.length - 1;
           const middle = i > 0 && !last && items.length > 2;
@@ -55,6 +56,9 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
+/** Source × category pairs older than 24 h; `cat` is what the category page filters on. */
+export type StaleIn = { source: SourceName; cat: Category; category: Text; updatedAt: string }[];
+
 export interface SourceTimes {
   [source: string]: { updatedAt: string | null; ok?: boolean } | undefined;
 }
@@ -70,7 +74,7 @@ export function StatusLine({
 }: {
   sources: SourceTimes;
   /** Site-wide: source × category pairs older than 24 h. */
-  staleIn?: { source: SourceName; category: Text; updatedAt: string }[];
+  staleIn?: StaleIn;
 }) {
   const lang = useLang();
   const names = (Object.keys(SOURCES) as SourceName[]).filter((s) => sources[s]);
@@ -106,7 +110,7 @@ export function StatusLine({
 }
 
 /** Site-wide stale data (C1): one calm line, the source × category pairs grouped by source behind "Details". */
-function StaleDetails({ staleIn }: { staleIn: { source: SourceName; category: Text; updatedAt: string }[] }) {
+export function StaleDetails({ staleIn, perSource }: { staleIn: StaleIn; /** Category page: one «prices of X are N hours old» sentence per source instead of the generic line + Details. */ perSource?: boolean }) {
   const lang = useLang();
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -134,9 +138,9 @@ function StaleDetails({ staleIn }: { staleIn: { source: SourceName; category: Te
       <p className="flex flex-wrap items-center gap-x-2">
         <span className="inline-flex items-start gap-1.5">
           <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          {tr(lang, UI.someStale)}
+          {perSource ? [...groups].map(([s, g]) => staleLine(lang, SOURCES[s].label, g.oldest)).join(' ') : tr(lang, UI.someStale)}
         </span>
-        <button
+        {!perSource && <button
           type="button"
           aria-expanded={open}
           aria-controls={id}
@@ -144,9 +148,9 @@ function StaleDetails({ staleIn }: { staleIn: { source: SourceName; category: Te
           className="tap inline-flex items-center rounded font-medium underline underline-offset-2 hover:text-fg"
         >
           {tr(lang, UI.staleDetails)}
-        </button>
+        </button>}
       </p>
-      {open && (
+      {open && !perSource && (
         <ul id={id} className="ml-5 flex flex-col gap-0.5">
           {[...groups].map(([s, g]) => (
             <li key={s}>
@@ -158,4 +162,13 @@ function StaleDetails({ staleIn }: { staleIn: { source: SourceName; category: Te
       )}
     </div>
   );
+}
+
+/** The stale pairs of one category. */
+export const staleFor = (staleIn: StaleIn, cat: Category) => staleIn.filter((s) => s.cat === cat);
+
+/** The category page's notice: the footer's StaleDetails, for this category only; nothing when it is fresh. */
+export function StaleNotice({ staleIn, cat }: { staleIn: StaleIn; cat: Category }) {
+  const own = staleFor(staleIn, cat);
+  return own.length > 0 ? <StaleDetails staleIn={own} perSource /> : null;
 }

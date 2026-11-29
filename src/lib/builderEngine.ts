@@ -148,6 +148,18 @@ export function shownFindings(findings: Finding[]): Finding[] {
     .sort((a, b) => order[a.status] - order[b.status]);
 }
 
+/**
+ * The summary's verdict badge (V3): `notes` with their count (advice included) as soon as the checks have answered;
+ * `fit` («Ταιριάζουν») only for a whole build (C8: nothing missing, status ok) with no note and no "not checked yet"
+ * line; null otherwise (checking, or an unfinished build with no note: the summary then says what is missing).
+ */
+export function buildVerdict(findings: Finding[] | null, missing: Slot[]): { kind: 'fit' | 'notes'; notes: number } | null {
+  if (!findings) return null;
+  const notes = shownFindings(findings).length;
+  if (notes > 0) return { kind: 'notes', notes };
+  return buildStatus(findings, missing).kind === 'ok' && !notCheckedYet(findings) ? { kind: 'fit', notes: 0 } : null;
+}
+
 /** Rules 26–30: advice, shown as information whatever their level. */
 export const isAdvice = (f: Finding): boolean => f.rule >= 26;
 

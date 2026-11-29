@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import type { HistoryPoint } from '../types';
 import { formatPrice } from '../lib/data';
 import { SOURCES } from '../lib/sources';
@@ -6,78 +6,36 @@ import { T, tr, useLang } from '../lib/i18n';
 import { chartLine, untrustedPoints } from '../lib/dips';
 import { rangeStart, type HistoryRange } from '../lib/priceSummary';
 
-// Price history as a small hand-drawn SVG step chart (replaced recharts, ~100 KB gzipped). Colours
-// are Tailwind classes on the design tokens (stroke-accent, fill-muted…), so they follow light/dark
-// mode without re-rendering. Tooltip: hover (mouse), tap (touch: stays until a tap elsewhere),
-// arrow keys when the chart has focus (Esc hides it).
+// Price history as a hand-drawn SVG (V4 board Product «Ιστορικό τιμής»): a 1000×300 drawing stretched to its box
+// (strokes stay 2.5 px), gridlines at a quarter, half and three quarters, the area under the line in a fading orange,
+// the line in the orange → pink gradient, the day we started reading every source as a dashed line, the range's
+// lowest and highest day marked with their prices, «start date / today» under it. Tooltip: hover (mouse), tap (touch:
+// stays until a tap elsewhere), arrow keys when the chart has focus (Esc hides it). Colours are tokens (light / dark).
 
-const HEIGHT = 176; // drawing area inside the h-48 card
-const PAD = { top: 10, right: 12, bottom: 22, left: 52 };
+import { dayText } from '../lib/dayText';
+
+const W = 1000;
+const H = 300;
 const DAY = 864e5;
-
 const time = (d: string) => Date.parse(`${d}T00:00:00Z`);
-const fullDate = (d: string) => d.split('-').reverse().join('/');
+const TODAY = { el: 'σήμερα', en: 'today' };
+const HIGHEST = { el: 'Υψηλότερη', en: 'Highest' };
+const CHEAPEST_AT = { el: 'φθηνότερο στο', en: 'cheapest at' };
 
 /**
- * About `count` round tick values covering [lo, hi] (steps of 1, 2 or 5 × 10^n, at least 1 € since
- * the labels are whole euros). An unchanged price gets room above and below, so its line sits mid-chart.
+ * `range`: only the days from `rangeStart` (counted back from the last point) are drawn. `split`: the first day of our
+ * own reading when imported Skroutz days come before it (the dashed line); null = no line.
  */
-function niceTicks(lo: number, hi: number, count = 4): number[] {
-  if (hi - lo < 0.01) {
-    const pad = Math.max(1, Math.abs(hi) * 0.05);
-    lo -= pad;
-    hi += pad;
-  }
-  const raw = (hi - lo) / count;
-  const mag = 10 ** Math.floor(Math.log10(raw));
-  const step = Math.max(1, [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? 10 * mag);
-  const out: number[] = [];
-  for (let v = Math.floor(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(Math.round(v * 100) / 100);
-  if (out[0] > lo) out.unshift(out[0] - step);
-  if (out[out.length - 1] < hi) out.push(out[out.length - 1] + step);
-  return out;
-}
-
-/** Date labels spread over the range; dd/mm, or mm/yy when the history spans more than ~6 months. */
-function dateTicks(t0: number, t1: number, width: number): { t: number; label: string }[] {
-  const n = Math.max(2, Math.min(6, Math.floor(width / 80)));
-  const long = t1 - t0 > 180 * DAY;
-  return Array.from({ length: n }, (_, i) => {
-    const t = t0 + ((t1 - t0) * i) / (n - 1);
-    const [y, m, d] = new Date(t).toISOString().slice(0, 10).split('-');
-    return { t, label: long ? `${m}/${y.slice(2)}` : `${d}/${m}` };
-  });
-}
-
-/**
- * `range` (product page): only the days from `rangeStart` (counted back from the last point) on are drawn; without
- * it, every point (the category page's expanded row). `low` (product page): the all-time low, drawn as a dashed line
- * with its label when it is within reach of the visible prices (else the page states it in words).
- */
-export default function PriceChart({ points, range, low }: { points: HistoryPoint[] | undefined; range?: HistoryRange; low?: number | null }) {
+export default function PriceChart({ points, range, split }: { points: HistoryPoint[] | undefined; range: HistoryRange; split?: string | null }) {
   const lang = useLang();
   const box = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
   const [active, setActive] = useState<number | null>(null);
-
-  const empty = (points?.length ?? 0) < 2; // the box only exists once there is something to draw
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)));
-    ro.observe(el);
-    setWidth(Math.floor(el.getBoundingClientRect().width));
-    return () => ro.disconnect();
-  }, [empty]);
 
   const all = useMemo(() => [...(points ?? [])].sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)), [points]);
   // C6: implausible short dips (and the build's marked import glitches, task 7b) are not part of the line: hollow
-  // markers with a warning in the tooltip.
-  // The arrow keys and taps still reach them (they are real data, only not trusted). Found on the whole history,
-  // so a range never flags differently from All.
+  // markers with a warning in the tooltip. Found on the whole history, so a range never flags differently.
   const dips = useMemo(() => untrustedPoints(all), [all]);
   const data = useMemo(() => {
-    if (!range) return all;
     const from = rangeStart(all, range);
     return all.filter((q) => q.d >= from);
   }, [all, range]);
@@ -92,38 +50,32 @@ export default function PriceChart({ points, range, low }: { points: HistoryPoin
     return () => document.removeEventListener('pointerdown', close);
   }, [active]);
 
-  if (data.length < 2) {
-    return (
-      <div className="flex h-40 items-center justify-center rounded-xl bg-panel px-4 text-center text-sm text-faint ring-1 ring-edge">
-        {tr(lang, T.noHistory)}
-      </div>
-    );
-  }
+  if (data.length < 2) return <div className="product-chart-empty">{tr(lang, T.noHistory)}</div>;
 
   const t0 = time(data[0].d);
   const t1 = Math.max(time(data[data.length - 1].d), t0 + DAY);
-  // The range follows the line only; dip markers are clamped to the bottom edge (tooltip keeps the real price).
   const line = chartLine(data, dips);
   const prices = line.map((p) => p.min);
-  const visibleLow = Math.min(...prices);
-  // The all-time low is drawn when it is the visible low or (within 15%) just under it, which stretches the axis.
-  const showLow = low != null && low <= visibleLow + 0.005 && low >= visibleLow * 0.85;
-  const yTicks = niceTicks(showLow ? Math.min(visibleLow, low) : visibleLow, Math.max(...prices));
-  const yLo = yTicks[0];
-  const yHi = yTicks[yTicks.length - 1];
-  const plotW = Math.max(1, width - PAD.left - PAD.right);
-  const plotH = HEIGHT - PAD.top - PAD.bottom;
-  const x = (t: number) => PAD.left + ((t - t0) / (t1 - t0)) * plotW;
-  const y = (v: number) => PAD.top + (1 - (v - yLo) / (yHi - yLo || 1)) * plotH;
-  const yClamped = (v: number) => Math.min(y(v), PAD.top + plotH);
-
-  // Step after: the price holds until the next day with a different low.
-  let path = `M${x(time(line[0].d))},${y(line[0].min)}`;
-  for (let i = 1; i < line.length; i++) path += `H${x(time(line[i].d))}V${y(line[i].min)}`;
+  const lo = Math.min(...prices);
+  const hi = Math.max(...prices);
+  const pad = (hi - lo) * 0.18 || Math.max(1, hi * 0.05);
+  const y0 = lo - pad;
+  const y1 = hi + pad;
+  const x = (d: string) => ((time(d) - t0) / (t1 - t0)) * W;
+  const y = (v: number) => H - ((v - y0) / (y1 - y0)) * H;
+  const yc = (v: number) => Math.min(y(v), H);
+  const path = line.map((p, i) => `${i ? 'L' : 'M'}${x(p.d).toFixed(1)} ${y(p.min).toFixed(1)}`).join('');
+  const area = `${path}L${x(line[line.length - 1].d).toFixed(1)} ${H}L${x(line[0].d).toFixed(1)} ${H}Z`;
+  const iLo = line.find((p) => p.min === lo)!;
+  const iHi = line.find((p) => p.min === hi)!;
+  const pct = (px: number, py: number) => ({ left: `${px / 10}%`, top: `${(py / H) * 100}%` });
+  // The label slides along its own width as the point moves across, so it never leaves the chart (no sideways scroll at 390).
+  const label = (px: number) => ({ left: `${px / 10}%`, transform: `translateX(-${px / 10}%)` });
+  const showSplit = split != null && split > data[0].d && split <= data[data.length - 1].d;
 
   const nearest = (clientX: number) => {
     const rect = box.current!.getBoundingClientRect();
-    const t = t0 + ((clientX - rect.left - PAD.left) / plotW) * (t1 - t0);
+    const t = t0 + ((clientX - rect.left) / rect.width) * (t1 - t0);
     let best = 0;
     for (let i = 1; i < data.length; i++) if (Math.abs(time(data[i].d) - t) < Math.abs(time(data[best].d) - t)) best = i;
     return best;
@@ -137,92 +89,78 @@ export default function PriceChart({ points, range, low }: { points: HistoryPoin
     } else if (e.key === 'Escape') setActive(null);
   };
 
+  const last = data[data.length - 1].d;
   const p = active != null ? data[active] : null;
-  const px = p ? x(time(p.d)) : 0;
-  const lowest = Math.min(...line.map((q) => q.min));
-  const summary = `${tr(lang, T.dailyLow)}: ${fullDate(data[0].d)}–${fullDate(data[data.length - 1].d)}, ${tr(lang, T.lowest)} ${formatPrice(lowest, lang)}`;
+  const px = p ? x(p.d) : 0;
+  const summary = `${tr(lang, T.dailyLow)}: ${dayText(lang, data[0].d)} – ${dayText(lang, data[data.length - 1].d)}, ${tr(lang, T.lowest)} ${formatPrice(lo, lang)}, ${tr(lang, HIGHEST)} ${formatPrice(hi, lang)}`;
 
   return (
-    <div className="h-48 rounded-xl bg-panel p-2 ring-1 ring-edge">
-      <div
-        ref={box}
-        className="relative h-full touch-pan-y select-none rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        role="img"
-        aria-label={summary}
-        tabIndex={0}
-        onPointerMove={onPointer}
-        onPointerDown={onPointer}
-        onPointerLeave={(e) => e.pointerType === 'mouse' && setActive(null)}
-        onKeyDown={onKey}
-        onBlur={() => setActive(null)}
-      >
-        {width > 0 && (
-          <svg width={width} height={HEIGHT} className="block overflow-visible" aria-hidden="true">
-            {yTicks.map((v) => (
-              <g key={v}>
-                <line x1={PAD.left} x2={PAD.left + plotW} y1={y(v)} y2={y(v)} className="stroke-line" />
-                <text x={PAD.left - 6} y={y(v)} dy="0.32em" textAnchor="end" fontSize={11} className="fill-muted">
-                  {Math.round(v)}€
-                </text>
-              </g>
-            ))}
-            <line x1={PAD.left} x2={PAD.left} y1={PAD.top} y2={PAD.top + plotH} className="stroke-line-strong" />
-            <line x1={PAD.left} x2={PAD.left + plotW} y1={PAD.top + plotH} y2={PAD.top + plotH} className="stroke-line-strong" />
-            {dateTicks(t0, t1, plotW).map(({ t, label }, i, ticks) => (
-              <text
-                key={t}
-                x={x(t)}
-                y={HEIGHT - 6}
-                fontSize={11}
-                textAnchor={i === 0 ? 'start' : i === ticks.length - 1 ? 'end' : 'middle'}
-                className="fill-muted"
-              >
-                {label}
-              </text>
-            ))}
-            {showLow && (
-              <g data-low-line>
-                <line x1={PAD.left} x2={PAD.left + plotW} y1={y(low)} y2={y(low)} strokeDasharray="4 3" className="stroke-ok" />
-                <text x={PAD.left + plotW} y={y(low) - 4} fontSize={11} textAnchor="end" className="fill-ok">
-                  {tr(lang, T.allTimeLow)} {formatPrice(low, lang)}
-                </text>
-              </g>
-            )}
-            <path d={path} fill="none" strokeWidth={2} strokeLinejoin="round" className="stroke-accent" />
-            {data.map((q) =>
-              dips.has(q) ? (
-                <circle key={q.d} cx={x(time(q.d))} cy={yClamped(q.min)} r={3.5} strokeWidth={1.5} className="fill-panel stroke-warn" />
-              ) : null,
-            )}
-            {p && (
-              <g>
-                <line x1={px} x2={px} y1={PAD.top} y2={PAD.top + plotH} strokeDasharray="3 3" className="stroke-faint" />
-                <circle
-                  cx={px}
-                  cy={yClamped(p.min)}
-                  r={4}
-                  strokeWidth={2}
-                  className={dips.has(p) ? 'fill-panel stroke-warn' : 'fill-accent stroke-panel'}
-                />
-              </g>
-            )}
-          </svg>
-        )}
-        {p && (
-          <div
-            className="pointer-events-none absolute top-0 z-10 whitespace-nowrap rounded-lg bg-panel px-2.5 py-1.5 text-xs shadow-md ring-1 ring-edge"
-            // Beside the point, flipped to the left in the right half so it stays inside the card.
-            style={px > width / 2 ? { right: width - px + 10 } : { left: px + 10 }}
+    <div
+      ref={box}
+      className="product-chart"
+      role="group"
+      aria-label={summary}
+      tabIndex={0}
+      onPointerMove={onPointer}
+      onPointerDown={onPointer}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setActive(null)}
+      onKeyDown={onKey}
+      onBlur={() => setActive(null)}
+    >
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true">
+        <defs>
+          <linearGradient id="pc-area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" className="product-chart-a0" />
+            <stop offset="1" className="product-chart-a1" />
+          </linearGradient>
+          <linearGradient id="pc-line" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" className="product-chart-l0" />
+            <stop offset="1" className="product-chart-l1" />
+          </linearGradient>
+        </defs>
+        {[0.25, 0.5, 0.75].map((f) => (
+          <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} className="product-chart-grid" vectorEffect="non-scaling-stroke" />
+        ))}
+        <path d={area} fill="url(#pc-area)" />
+        <path d={path} fill="none" stroke="url(#pc-line)" strokeWidth={2.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        {showSplit && <line data-split x1={x(split!)} x2={x(split!)} y1="0" y2={H} strokeDasharray="4 4" className="product-chart-split" vectorEffect="non-scaling-stroke" />}
+        {p && <line x1={px} x2={px} y1="0" y2={H} className="product-chart-cross" vectorEffect="non-scaling-stroke" />}
+      </svg>
+      {data.map((q) =>
+        dips.has(q) ? <span key={q.d} className="product-chart-dip" style={pct(x(q.d), yc(q.min))} /> : null,
+      )}
+      <span className="product-chart-mark product-chart-mark--lo" style={pct(x(iLo.d), y(lo))} />
+      <span data-low-line className="num product-chart-label product-chart-label--lo" style={{ ...label(x(iLo.d)), top: `calc(${(y(lo) / H) * 100}% + 12px)` }}>
+        {tr(lang, T.lowest)} {formatPrice(lo, lang)}
+      </span>
+      <span className="product-chart-mark product-chart-mark--hi" style={pct(x(iHi.d), y(hi))} />
+      <span className="num product-chart-label product-chart-label--hi" style={{ ...label(x(iHi.d)), top: `calc(${(y(hi) / H) * 100}% - 38px)` }}>
+        {tr(lang, HIGHEST)} {formatPrice(hi, lang)}
+      </span>
+      {/* The point under the pointer or the arrow keys, said once per move (the tooltip itself is visual). */}
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        {p ? `${dayText(lang, p.d)}: ${formatPrice(p.min, lang)}${SOURCES[p.source] ? ` · ${tr(lang, CHEAPEST_AT)} ${SOURCES[p.source].label}` : ''}` : ''}
+      </span>
+      {p && (
+        <>
+          <span className={`product-chart-dot ${dips.has(p) ? 'product-chart-dot--dip' : ''}`} style={pct(px, yc(p.min))} />
+          <span
+            className="product-chart-tip"
+            // Beside the point, flipped to the left in the right part so it stays inside the card.
+            style={{ ...(px > 700 ? { right: `${100 - px / 10 + 2}%` } : { left: `${px / 10 + 2}%` }), top: `${Math.max(0, (yc(p.min) / H) * 100 - 22)}%` }}
           >
-            <div className="text-muted">{fullDate(p.d)}</div>
-            <div className="font-semibold tabular-nums text-fg">
-              {formatPrice(p.min, lang)}
-              {SOURCES[p.source] && <span className="font-normal text-muted"> · {SOURCES[p.source].label}</span>}
-            </div>
-            {dips.has(p) && <div className="mt-0.5 max-w-[14rem] whitespace-normal text-warn-fg">{tr(lang, T.dipHint)}</div>}
-          </div>
-        )}
-      </div>
+            <strong className="num">{formatPrice(p.min, lang)}</strong>
+            <br />
+            {dayText(lang, p.d)}
+            {SOURCES[p.source] && ` · ${tr(lang, CHEAPEST_AT)} ${SOURCES[p.source].label}`}
+            {dips.has(p) && <span className="block max-w-[14rem] whitespace-normal">{tr(lang, T.dipHint)}</span>}
+          </span>
+        </>
+      )}
+      <span data-x-start className="num product-chart-x product-chart-x--start">
+        {dayText(lang, data[0].d)}
+      </span>
+      <span className="num product-chart-x product-chart-x--end">{last === new Date().toISOString().slice(0, 10) ? tr(lang, TODAY) : dayText(lang, last)}</span>
     </div>
   );
 }

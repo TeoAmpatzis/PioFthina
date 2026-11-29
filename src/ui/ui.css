@@ -5,8 +5,10 @@
  * utility class on an element always wins.
  *
  * `data-force="hover focus active"` shows a state without the pointer/keyboard, for the component
- * catalogue (/_preview). Motion rules (plan A4): only transform and opacity animate; colour changes
- * are instant; durations come from --motion-* (0 with "reduce motion").
+ * catalogue (/_preview). Motion rules (plan A4, V4 decision 7): transform and opacity animate, plus
+ * stroke-dashoffset (circuit flow); colour changes are instant; durations come from
+ * --motion-* (0 with "reduce motion"), and every looping board animation and hover lift sits inside
+ * `@media (prefers-reduced-motion: no-preference)` (V4 primitives at the end of the layer).
  */
 
 @layer components {
@@ -17,17 +19,9 @@
     outline-offset: 2px;
   }
 
-  /* Exported shell: flat panel menu, compact phone search and shared field treatment. */
-  .shell-menu {
-    left: 24px;
-    right: 24px;
-    max-width: 880px;
-  }
-  .shell-menu .ui-pop,
+  /* Shell search: its suggestions panel and the phone/tablet search dialog (the rest of the shell: src/shell/shell.css). */
   .header-search .ui-pop {
     background: rgb(var(--panel));
-  }
-  .header-search .ui-pop {
     width: min(640px, calc(100vw - 48px));
   }
   .header-search [role='option'][aria-selected='true'] {
@@ -45,9 +39,6 @@
     padding: 0;
     border: 0;
     overflow-y: auto;
-  }
-  @media (max-width: 700px) {
-    .shell-menu { left: 16px; right: 16px; }
   }
 
   /* ---------- Button ---------- */
@@ -84,17 +75,35 @@
   .ui-btn[data-force~='active'] {
     transform: scale(0.97);
   }
-  .ui-btn--primary {
-    background: rgb(var(--brand-solid));
+  /* Board .grad: the p→s FILL (--brand-grad-*, deep in print) with dark --on-brand text in both themes. */
+  .ui-btn--primary,
+  .ui-grad {
+    background-image: linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
     color: rgb(var(--on-brand));
+  }
+  .ui-btn--primary {
+    font-weight: 800;
   }
   .ui-btn--primary:hover,
   .ui-btn--primary[data-force~='hover'] {
-    background: rgb(var(--brand-solid-hover));
+    filter: brightness(1.06);
   }
   .ui-btn--primary:active,
   .ui-btn--primary[data-force~='active'] {
-    background: rgb(var(--brand-solid-active));
+    filter: brightness(0.94);
+  }
+  /* Board .gtext: TEXT roles (deeper in light so large text holds 3:1), not the button fill. */
+  .ui-grad-text {
+    background: linear-gradient(100deg, rgb(var(--grad-text-from)) 10%, rgb(var(--grad-text-to)) 60%, rgb(var(--grad-text-h)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  @media (forced-colors: active) {
+    .ui-grad-text {
+      color: CanvasText;
+      background: none;
+    }
   }
   .ui-btn--secondary {
     background: rgb(var(--panel));
@@ -206,6 +215,8 @@
   .ui-chip-row {
     display: flex;
     gap: 0.5rem;
+    padding: 4px; /* room for the focus ring: overflow-x clips it */
+    margin: -4px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -252,6 +263,11 @@
     color: rgb(var(--info-strong));
     border-color: rgb(var(--info-line));
   }
+  .ui-badge--brand {
+    background: rgb(var(--brand-subtle));
+    color: rgb(var(--accent));
+    border-color: rgb(var(--brand-subtle-line));
+  }
   .ui-badge--neutral {
     background: rgb(var(--sunken));
     color: rgb(var(--muted));
@@ -292,34 +308,64 @@
     accent-color: rgb(var(--brand-solid));
   }
 
-  /* ---------- Switch ---------- */
+  /* ---------- Switch (board: 38×22 track, 16px knob; off = form-control line, on = the p→s gradient) ---------- */
   .ui-switch {
     position: relative;
     display: inline-flex;
     flex: none;
-    width: 2.25rem;
-    height: 1.25rem;
+    width: 2.375rem;
+    height: 1.375rem;
     border-radius: 9999px;
     background: rgb(var(--line-strong));
     cursor: pointer;
   }
   .ui-switch[data-on='true'] {
-    background: rgb(var(--brand-solid));
+    background-image: linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
   }
   .ui-switch::after {
     content: '';
     position: absolute;
-    top: 2px;
-    left: 2px;
+    top: 3px;
+    left: 3px;
     width: 1rem;
     height: 1rem;
     border-radius: 9999px;
-    background: rgb(var(--n-0));
+    background: rgb(var(--n-50));
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-    transition: transform var(--motion-fast) var(--ease-out);
+    transition: transform var(--motion-base) var(--ease-lift);
   }
   .ui-switch[data-on='true']::after {
     transform: translateX(1rem);
+  }
+  @media (forced-colors: active) {
+    .ui-switch {
+      background: GrayText;
+    }
+    .ui-switch[data-on='true'] {
+      background: Highlight;
+    }
+    .ui-switch::after {
+      background: Canvas;
+    }
+  }
+  /* The board's switch row (compare, offers): the whole row is the role="switch" button, tinted when on. */
+  .ui-switch-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid rgb(var(--edge));
+    border-radius: 0.8125rem;
+    background: rgb(var(--field) / var(--field-a));
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  .ui-switch-row[aria-checked='true'] {
+    background: rgb(var(--p) / 0.14);
+    border-color: rgb(var(--p) / 0.55);
   }
   .ui-switch[data-disabled] {
     opacity: 0.45;
@@ -410,19 +456,19 @@
     line-height: 1rem;
     font-weight: 500;
   }
+  /* Board .sk: a soft light sweep across the placeholder (still under "reduce motion": the sweep waits off-box). */
   .ui-skeleton {
+    position: relative;
+    overflow: hidden;
     border-radius: var(--radius-sm);
     background: rgb(var(--hover));
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .ui-skeleton {
-      animation: ui-pulse 1.6s ease-in-out infinite;
-    }
-  }
-  @keyframes ui-pulse {
-    50% {
-      opacity: 0.5;
-    }
+  .ui-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgb(var(--fg) / 0.07) 50%, transparent 80%);
+    transform: translateX(-100%);
   }
   .ui-mono {
     font-family: var(--font-mono);
@@ -469,6 +515,482 @@
       transform: translateY(8px);
     }
   }
+  .ui-enter-drawer {
+    animation: ui-drawer-in var(--motion-slow) var(--ease-out) both;
+  }
+  @keyframes ui-drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  /* ================= V4 board primitives (2026-11-22; boards local/design/canvas-src/project) ================= */
+
+  /* Type: .disp = board display (Play 700), .num = figures that line up and never wrap. */
+  .disp {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Dialog, bottom sheet, drawer (board radius 26) and the scrim behind them. */
+  .ui-scrim,
+  .ui-dialog::backdrop {
+    background: rgb(var(--scrim) / var(--scrim-a));
+  }
+  .ui-dialog,
+  .ui-sheet,
+  .ui-drawer {
+    border: 1px solid rgb(var(--edge));
+    background: rgb(var(--panel));
+    color: rgb(var(--fg));
+    box-shadow: var(--shadow-dialog);
+  }
+  .ui-dialog {
+    border-radius: var(--radius-dialog);
+  }
+  .ui-sheet {
+    border-bottom: 0;
+    border-radius: var(--radius-dialog) var(--radius-dialog) 0 0;
+  }
+  .ui-sheet__handle {
+    width: 44px;
+    height: 5px;
+    border-radius: 9999px;
+    background: rgb(var(--edge-hover));
+  }
+  .ui-drawer {
+    border-right: 0;
+    border-radius: var(--radius-dialog) 0 0 var(--radius-dialog);
+    background: rgb(var(--page));
+  }
+  @media (max-width: 767px) {
+    .ui-drawer {
+      border-radius: 0;
+    }
+  }
+
+  /* Pill tabs (deal / category filters): 42px pills, the chosen one inverted (ink on page). */
+  .ui-tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 4px; /* room for the focus ring: overflow-x clips it */
+    margin: -4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ui-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .ui-tab {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.625rem;
+    padding: 0 1rem;
+    border: 1.5px solid rgb(var(--line));
+    border-radius: 9999px;
+    background: transparent;
+    color: rgb(var(--fg));
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform var(--motion-fast) var(--ease-out);
+  }
+  .ui-tab:hover,
+  .ui-tab[data-force~='hover'] {
+    border-color: rgb(var(--p));
+  }
+  .ui-tab[aria-pressed='true'],
+  .ui-tab[aria-selected='true'] {
+    background: rgb(var(--fg));
+    border-color: rgb(var(--fg));
+    color: rgb(var(--page));
+  }
+  .ui-tab__n {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.375rem;
+    padding: 0 0.4375rem;
+    border-radius: 9999px;
+    background: rgb(var(--fg) / 0.08);
+    color: rgb(var(--muted));
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .ui-tab[aria-pressed='true'] .ui-tab__n,
+  .ui-tab[aria-selected='true'] .ui-tab__n {
+    background: rgb(var(--page) / 0.14);
+    color: inherit;
+  }
+
+  /* Segmented control (mode toggle, language, theme, min drop): equal options in a sunken well. */
+  .ui-seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid rgb(var(--line));
+    border-radius: var(--radius-xl);
+    background: rgb(var(--field) / var(--field-a));
+  }
+  .ui-seg__opt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    color: rgb(var(--fg-soft));
+    font-size: 0.875rem;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .ui-seg__opt:hover {
+    color: rgb(var(--fg));
+  }
+  .ui-seg__opt[aria-pressed='true'],
+  .ui-seg__opt[aria-checked='true'] {
+    background: rgb(var(--fg));
+    color: rgb(var(--page));
+  }
+
+  /* Tiles (board .gt): 2px edge, orange edge + 3px lift on hover. --grad = gradient border (help card),
+     --feat = the gradient-filled tile (mosaic). Tinted cards: brand (total card), ok, danger (issue banner). */
+  .ui-gt {
+    border: 2px solid rgb(var(--edge));
+    border-radius: var(--radius-tile);
+    background: rgb(var(--panel));
+    transition: transform var(--motion-base) var(--ease-lift);
+  }
+  .ui-gt:hover,
+  .ui-gt[data-force~='hover'] {
+    border-color: rgb(var(--p));
+  }
+  .ui-gt--grad,
+  .ui-gt--grad:hover {
+    border-color: transparent;
+    background:
+      linear-gradient(rgb(var(--panel)), rgb(var(--panel))) padding-box,
+      linear-gradient(120deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)), rgb(var(--h))) border-box;
+  }
+  .ui-gt--feat,
+  .ui-gt--feat:hover {
+    border-color: transparent;
+    background: linear-gradient(140deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+    color: rgb(var(--on-brand));
+  }
+  .ui-tint {
+    border: 1px solid rgb(var(--accent) / 0.35);
+    border-radius: var(--radius-tile);
+    background: linear-gradient(160deg, rgb(var(--p) / 0.16), rgb(var(--panel)) 55%);
+  }
+  .ui-tint--ok {
+    border-color: rgb(var(--success-line));
+    background: rgb(var(--success-bg));
+  }
+  .ui-tint--danger {
+    border-color: rgb(var(--danger-line));
+    background: rgb(var(--danger-bg));
+  }
+
+  /* CTA (board .cta): lifts on hover, a light sheen sweeps across every 3.2 s. Use with ui-btn--primary / ui-grad. */
+  .ui-cta {
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--motion-base) var(--ease-lift);
+  }
+  .ui-cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, rgb(var(--n-0) / 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+  }
+  .ui-cta:disabled::after,
+  .ui-cta[aria-disabled='true']::after {
+    display: none;
+  }
+
+  /* Dashed add-card (empty builder slot, «Πρόσθεσε…»); --quiet = the neutral dashed chip (peripherals, notes). */
+  .ui-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0 1rem;
+    border: 1.5px dashed rgb(var(--accent) / 0.45);
+    border-radius: 0.875rem;
+    background: rgb(var(--p) / 0.06);
+    color: rgb(var(--accent));
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .ui-add:hover,
+  .ui-add[data-force~='hover'] {
+    border-color: rgb(var(--accent));
+    background: rgb(var(--p) / 0.1);
+  }
+  .ui-add--quiet {
+    border-width: 1px;
+    border-color: rgb(var(--edge-hover));
+    background: transparent;
+    color: rgb(var(--fg));
+    font-weight: 700;
+  }
+  .ui-add--quiet:hover,
+  .ui-add--quiet[data-force~='hover'] {
+    border-color: rgb(var(--p));
+    background: transparent;
+  }
+
+  /* Fit pill (builder, product «Ταιριάζει με»): dot + word in the meaning's badge colours (pairs in contrast.ts). */
+  .ui-fit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.5rem;
+    padding: 0 0.5625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .ui-fit::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+  .ui-fit--ok {
+    background: rgb(var(--success-bg));
+    color: rgb(var(--success-strong));
+  }
+  .ui-fit--likely {
+    background: rgb(var(--warning-bg));
+    color: rgb(var(--warning-strong));
+  }
+  .ui-fit--unknown {
+    background: rgb(var(--sunken));
+    color: rgb(var(--muted));
+  }
+  .ui-fit--no {
+    background: rgb(var(--danger-bg));
+    color: rgb(var(--danger-strong));
+  }
+
+  /* Glass (header, bottom bar, floating tags), the hero dot grid and the soft background blobs. */
+  .ui-glass,
+  .ui-glass-strong {
+    border: 1px solid rgb(var(--glass-line) / var(--glass-line-a));
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  .ui-glass {
+    background: rgb(var(--glass) / var(--glass-a));
+  }
+  .ui-glass-strong {
+    background: rgb(var(--glass-strong) / var(--glass-strong-a));
+  }
+  .ui-dots {
+    background-image: radial-gradient(rgb(var(--dot) / var(--dot-a)) 1.2px, transparent 1.2px);
+    background-size: 26px 26px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  }
+  .ui-blob {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ui-blob--p {
+    background: radial-gradient(circle, rgb(var(--blob-p) / var(--blob-p-a)) 0%, transparent 62%);
+  }
+  .ui-blob--s {
+    background: radial-gradient(circle, rgb(var(--blob-s) / var(--blob-s-a)) 0%, transparent 62%);
+  }
+  .ui-blob--h {
+    background: radial-gradient(circle, rgb(var(--blob-h) / var(--blob-h-a)) 0%, transparent 62%);
+  }
+
+  /* Board motion (Main.dc.html 23-73, Builder 38-48). The bare names are the ones src/ui/art.tsx uses.
+     Static parts stay on (a dashed trace stays dashed); only the movement waits for no-preference. */
+  .spin,
+  .ping {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .flow {
+    stroke-dasharray: 4 6;
+  }
+  @media (max-width: 1180px) and (min-width: 1000px) {
+    .pcstage {
+      zoom: 0.74;
+    }
+  }
+  @media (max-width: 767px) {
+    .pcstage {
+      zoom: 0.62;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .float {
+      animation: ui-float 6s ease-in-out infinite;
+    }
+    .float2 {
+      animation: ui-float2 5s ease-in-out infinite;
+    }
+    .spin {
+      animation: ui-spin 2.4s linear infinite;
+    }
+    .spin.slow {
+      animation-duration: 4s;
+    }
+    .pulse {
+      animation: ui-pulse 2.6s ease-in-out infinite;
+    }
+    .blink {
+      animation: ui-blink 1.6s ease-in-out infinite;
+    }
+    .rgb {
+      animation: ui-rgb 3s ease-in-out infinite;
+    }
+    .ping {
+      animation: ui-ping 2s ease-out infinite;
+    }
+    .flow {
+      animation: ui-flow 1.2s linear infinite;
+    }
+    .ui-drift-1 {
+      animation: ui-drift-1 18s ease-in-out infinite alternate;
+    }
+    .ui-drift-2 {
+      animation: ui-drift-2 22s ease-in-out infinite alternate;
+    }
+    .ui-drift-3 {
+      animation: ui-drift-3 26s ease-in-out infinite alternate;
+    }
+    .ui-cta::after {
+      animation: ui-sheen 3.2s ease-in-out infinite;
+    }
+    .ui-skeleton::after {
+      animation: ui-shimmer 1.4s ease-in-out infinite;
+    }
+    /* Sparkline draw-in: the line's clip rectangle grows left to right (a transform, so the stretched,
+       non-scaling stroke ends whole; a pathLength dash ended short there). */
+    .ui-draw {
+      transform-box: fill-box;
+      transform-origin: left;
+      animation: ui-draw 1.8s 0.3s ease-out both;
+    }
+    .ui-cta:hover:not(:disabled),
+    .ui-cta[data-force~='hover'] {
+      transform: translateY(-2px) scale(1.02);
+    }
+    .ui-cta:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .ui-gt:hover,
+    .ui-gt[data-force~='hover'] {
+      transform: translateY(-3px);
+    }
+    .ui-tab:hover,
+    .ui-add:hover {
+      transform: translateY(-1px);
+    }
+  }
+  @keyframes ui-float {
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes ui-float2 {
+    50% {
+      transform: translateX(8px);
+    }
+  }
+  @keyframes ui-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes ui-blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  @keyframes ui-rgb {
+    50% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes ui-ping {
+    from {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+  @keyframes ui-flow {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+  @keyframes ui-drift-1 {
+    to {
+      transform: translate(120px, 80px) scale(1.15);
+    }
+  }
+  @keyframes ui-drift-2 {
+    to {
+      transform: translate(-140px, 60px) scale(0.9);
+    }
+  }
+  @keyframes ui-drift-3 {
+    to {
+      transform: translate(60px, -90px) scale(1.2);
+    }
+  }
+  @keyframes ui-sheen {
+    0%,
+    55% {
+      transform: translateX(-120%);
+    }
+    85%,
+    100% {
+      transform: translateX(120%);
+    }
+  }
+  @keyframes ui-shimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes ui-draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
 
   /* ---------- Touch screens (< 1024 px): 44 px targets, no text under 14 px ---------- */
   @media (max-width: 1023px) {
@@ -481,6 +1003,11 @@
     .ui-btn--icon,
     .ui-btn--sm.ui-btn--icon {
       width: 2.75rem;
+    }
+    .ui-tab,
+    .ui-seg__opt,
+    .ui-switch-row {
+      min-height: 2.75rem;
     }
     .ui-badge {
       min-height: 1.625rem;
@@ -507,3 +1034,76 @@ html[data-switching] *::after {
   animation: none !important;
 }
 
+/* Numbered pages (src/ui/PageNav.tsx): deals, the builder's part picker. */
+.ui-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.ui-pager__list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-pager__n,
+.ui-pager__step {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid rgb(var(--line-strong));
+  background: rgb(var(--panel));
+  color: rgb(var(--fg));
+  font-weight: 800;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.ui-pager__n:hover,
+.ui-pager__step:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+.ui-pager__n.is-current {
+  background: linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  border-color: transparent;
+  color: rgb(var(--on-brand));
+}
+.ui-pager__step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ui-pager__gap {
+  color: rgb(var(--faint));
+  padding: 0 2px;
+}
+.ui-pager__of {
+  display: none;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 639px) {
+  .ui-pager__list,
+  .ui-pager__word {
+    display: none;
+  }
+  .ui-pager__of {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-pager__n:hover,
+  .ui-pager__step:not(:disabled):hover {
+    transform: none;
+  }
+}

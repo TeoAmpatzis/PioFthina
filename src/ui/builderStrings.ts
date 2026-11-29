@@ -1,6 +1,6 @@
 // Text of the PC builder screens, Greek and English. Kept apart from strings.ts (which is in every page's first
 // download) so these load only with the builder code.
-import type { Text } from '../lib/text';
+import type { Forms, Text } from '../lib/text';
 import type { BuilderUseKey } from '../types';
 
 export const BUILDER = {
@@ -15,16 +15,6 @@ export const BUILDER = {
   shopLink: { el: 'Κατάστημα', en: 'Shop' },
   fewerFans: { el: 'Οι επιλεγμένοι ανεμιστήρες είναι λιγότεροι από την πρόταση.', en: 'The chosen fans are fewer than the plan.' },
 
-  /** Credit for the performance tiers (src/engine/data/tiers.ts), shown where the builder shows a tier. */
-  tierCredit: {
-    el: "Επίπεδα απόδοσης: δική μας ομαδοποίηση, με βάση τις κατατάξεις των Tom's Hardware, PC Games Hardware και ComputerBase και τις δοκιμές επεξεργαστών των PC Games Hardware και ComputerBase.",
-    en: "Performance tiers: our own grouping, based on the rankings of Tom's Hardware, PC Games Hardware and ComputerBase and the processor reviews of PC Games Hardware and ComputerBase.",
-  },
-  /** Credit for the Wikipedia spec data used only to give an F/KF processor its twin's tier (tiers.ts, `twin`). */
-  tierTwinCredit: {
-    el: 'Τα χαρακτηριστικά επεξεργαστών F/KF που συγκρίνουμε με το ίδιο μοντέλο χωρίς F προέρχονται από την αγγλική Wikipedia, με άδεια CC BY-SA 4.0.',
-    en: 'The F/KF processor specifications we compare with the same model without the F come from English Wikipedia, under the CC BY-SA 4.0 license.',
-  },
   // The automatic build and the budget (task 10; rendered by tasks 11–13). Placeholders as in strings.ts: the caller
   // replaces {pc} with PC_FOR[use], {x} / {n} / {max} with formatted prices.
   minimum: { el: '{pc} κοστίζει σήμερα τουλάχιστον {x}.', en: '{pc} costs at least {x} today.' },
@@ -38,6 +28,10 @@ export const BUILDER = {
   useQ: { el: 'Για τι θα χρησιμοποιηθεί ο υπολογιστής;', en: 'What is the PC for?' },
   resQ: { el: 'Ανάλυση οθόνης', en: 'Screen resolution' },
   budgetQ: { el: 'Προϋπολογισμός', en: 'Budget' },
+  budgetOther: { el: 'Άλλο ποσό', en: 'Other amount' },
+  // Opens from the guide (V3 Task 3.8): {amount} is the build's budget, else its total; the guide's tier name is not in the address.
+  fromGuide: { el: 'Ήρθες από τον οδηγό: {amount}. Άλλαξε ό,τι θέλεις.', en: 'You came from the guide: {amount}. Change anything you like.' },
+  backToGuide: { el: 'Πίσω στον οδηγό', en: 'Back to the guide' },
   budgetHint: {
     el: 'Δεν κρύβει εξαρτήματα· δείχνει πόσα μένουν και ταξινομεί τις προτάσεις.',
     en: "It never hides parts; it shows what's left and orders the suggestions.",
@@ -51,14 +45,14 @@ export const BUILDER = {
   },
   // What the automatic build is (audit P3-001): said instead of spending the whole budget.
   autoHint: {
-    el: 'Το αυτόματο build δίνει τα χρήματα στην κάρτα γραφικών και στον επεξεργαστή· τα υπόλοιπα εξαρτήματα είναι τα φθηνότερα που ταιριάζουν. Με όσα απομένουν, αναβάθμισε ό,τι θέλεις.',
-    en: 'The automatic build spends on the graphics card and the processor; the other parts are the cheapest that fit. Upgrade any of them with what is left.',
+    el: 'Το αυτόματο build δίνει τα περισσότερα χρήματα στην κάρτα γραφικών και στον επεξεργαστή· τα υπόλοιπα είναι τα φθηνότερα που ταιριάζουν. Ό,τι περισσεύει, το βάζεις όπου θες.',
+    en: 'The automatic build puts most of the money into the graphics card and the processor; the rest are the cheapest parts that fit. Spend what is left wherever you like.',
   },
   autoFailed: { el: 'Το αυτόματο build δεν φορτώθηκε.', en: "The automatic build didn't load." },
   // The measurement notice: full on the start screen, one line in the steps and the part list (C9).
   notice: {
-    el: 'Οι διαστάσεις για τον έλεγχο συμβατότητας συλλέγονται σταδιακά. Όσα δεν έχουν ακόμα στοιχεία εμφανίζονται ως «Χωρίς επιβεβαίωση»· προστίθενται καθημερινά.',
-    en: 'Measurements for the compatibility check are being collected gradually. Parts without them are shown as "Fit not verified"; more are added every day.',
+    el: 'Προσθέτουμε σταδιακά τις διαστάσεις για τον έλεγχο συμβατότητας. Όσα κομμάτια δεν τις έχουν ακόμα δείχνουν «Χωρίς επιβεβαίωση».',
+    en: 'We are adding the measurements for the compatibility check day by day. Parts without them show "Fit not verified".',
   },
   noticeShort: { el: 'Οι διαστάσεις συλλέγονται σταδιακά.', en: 'Measurements are being collected gradually.' },
   known: { el: 'Γνωστές σήμερα:', en: 'Known today:' },
@@ -111,15 +105,14 @@ export const BUILDER = {
   copied: { el: 'Αντιγράφηκε', en: 'Copied' },
   link: { el: 'Σύνδεσμος της σύνθεσης', en: 'Link to this build' },
   linkHint: {
-    el: 'Όποιος τον ανοίξει βλέπει αυτή τη σύνθεση, με τα καταστήματα που διάλεξες· η δική του αποθηκευμένη σύνθεση δεν αλλάζει.',
-    en: 'Anyone who opens it sees this build, with the shops you chose; their own saved build is not changed.',
+    el: 'Όποιος τον ανοίξει βλέπει αυτή τη σύνθεση, με τα καταστήματα που διάλεξες. Η δική του σύνθεση δεν αλλάζει.',
+    en: 'Anyone who opens it sees this build with your chosen shops. Their own build does not change.',
   },
   errors: { el: 'Ασυμβατότητες', en: 'Incompatible' },
   warnings: { el: 'Προς έλεγχο', en: 'To check' },
   notes: { el: 'Σημειώσεις', en: 'Notes' },
   allFit: { el: 'Κανένα πρόβλημα συμβατότητας.', en: 'No compatibility problems.' },
   bios: { el: 'BIOS', en: 'BIOS' },
-  power: { el: 'Κατανάλωση (εκτίμηση)', en: 'Power estimate' },
   powerSum: { el: 'Άθροισμα', en: 'Sum' },
   headroom: { el: '× 1,3 περιθώριο, στρογγυλεμένο προς τα πάνω στα 50 W', en: '× 1.3 headroom, rounded up to 50 W' },
   makerPsu: { el: 'Ο κατασκευαστής της κάρτας ζητά', en: 'The card maker asks for' },
@@ -153,8 +146,40 @@ export const BUILDER = {
     el: 'Τα κομμάτια της «{name}» μένουν αποθηκευμένα· το αυτόματο build ανοίγει ως νέα σύνθεση χωρίς όνομα.',
     en: 'The parts of "{name}" stay saved; the automatic build opens as a new, unnamed build.',
   },
+
+  // V3 part list and summary (Task 3.6)
+  pcTotal: { el: 'Σύνολο PC', en: 'PC total' },
+  verdictFit: { el: 'Ταιριάζουν', en: 'Fit together' },
+  verdictEmpty: { el: 'Άδειο', en: 'Empty' },
+  partsOf: { el: '{n} από {all} κομμάτια', en: '{n} of {all} parts' },
+  plusFans: { el: ' + ανεμιστήρες', en: ' + fans' },
+  fromSources: { el: 'Από: {sources}.', en: 'From: {sources}.' },
+  addParts: { el: 'Πρόσθεσε κομμάτια για να δεις το σύνολο.', en: 'Add parts to see the total.' },
+  savedHere: { el: 'Αποθηκεύεται στη συσκευή σου. Δεν χρειάζεται λογαριασμός.', en: 'Saved on your device. No account needed.' },
+  partsLabel: { el: 'Κομμάτια του PC', en: 'Parts of the PC' },
+  colPart: { el: 'Κομμάτι', en: 'Part' },
+  colChoice: { el: 'Επιλογή', en: 'Choice' },
+  colPrice: { el: 'Χαμηλότερη τιμή', en: 'Lowest price' },
+  required: { el: 'Απαραίτητο', en: 'Required' },
+  optionalPart: { el: 'Προαιρετικό', en: 'Optional' },
+  notSelected: { el: 'Δεν επιλέχθηκε', en: 'Not selected' },
+  change: { el: 'Αλλαγή', en: 'Change' },
+  remove: { el: 'Αφαίρεση', en: 'Remove' },
+  listFoot: { el: 'Τιμές με ΦΠΑ, χωρίς μεταφορικά.', en: 'Prices include VAT, shipping not included.' },
+  tierTitle: { el: 'Πόσο γρήγορα είναι', en: 'How fast it is' },
+  resolution: { el: 'Ανάλυση', en: 'Resolution' },
+  checksTitle: { el: 'Έλεγχος συμβατότητας', en: 'Compatibility check' },
+  powerDraw: { el: 'Κατανάλωση ρεύματος', en: 'Power draw' },
+  buyTitle: { el: 'Πού θα τα αγοράσεις', en: 'Where you buy them' },
+  buyHint: { el: 'Η προσφορά που διάλεξες για κάθε κομμάτι. Άλλαξέ την από το «Άλλο κατάστημα» στη λίστα.', en: 'The offer you chose for each part. Change it with "Other shop" in the list.' },
+  buyNone: { el: 'Διάλεξε κομμάτια για να δεις πού θα τα αγοράσεις.', en: 'Choose parts to see where to buy them.' },
+  buyShip: { el: 'Μεταφορικά: {price}', en: 'Shipping: {price}' },
+  buyShipUnknown: { el: 'Άγνωστα μεταφορικά', en: 'Shipping unknown' },
+  buyFoot: { el: 'Τα μεταφορικά δεν μαζεύονται σε ένα καλάθι. Δες το τελικό κόστος στο κατάστημα.', en: 'Shipping is not combined into one basket. Check the final cost at the shop.' },
 } satisfies Record<string, Text>;
 
+/** Counts in the summary's badge: "1 σημείωση" / "2 σημειώσεις". */
+export const NOTE_FORMS: Forms = { el: ['σημείωση', 'σημειώσεις'], en: ['note', 'notes'] };
 /** The uses on the start screen: name and one line. */
 export const USE_TEXT = {
   gaming: { label: { el: 'Gaming', en: 'Gaming' }, desc: { el: 'Η κάρτα γραφικών παίρνει το μεγαλύτερο μέρος.', en: 'The graphics card takes the biggest share.' } },
@@ -170,7 +195,7 @@ export const USE_TEXT = {
 } satisfies Record<string, { label: Text; desc: Text }>;
 
 /** Fills a string's placeholders: fill('Step {n}/{total}', { n: 2, total: 9 }). */
-export const fill = (s: string, v: Record<string, string | number>): string => s.replace(/\{(\w+)\}/g, (m, k: string) => String(v[k] ?? m));
+export { fill } from '../lib/i18n';
 
 /** "A 1440p gaming PC with 32 GB" per use (the RAM of useMinimums.USE_MINIMUMS), for BUILDER.minimum's {pc}. */
 export const PC_FOR = {

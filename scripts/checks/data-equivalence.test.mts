@@ -25,7 +25,7 @@ const read = (cat: string, f: string, fb: unknown = {}) => {
   }
 };
 
-/** Same as ModelRow.weekChange (not exported there). */
+/** Same as the catalogue rows' week change (src/preview/data.ts weekChange). */
 function weekChange(points: { d: string; min: number }[] | undefined, current: number): number | null {
   if (!points?.length) return null;
   const cutoff = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);

@@ -10,7 +10,8 @@ const SITE_DESC: Record<Lang, string> = {
 };
 
 export type ModelMeta = { name: string; low: number; high?: number; shops: number };
-export type Meta = { title: string; description: string; canonical: string };
+/** `noindex`: a personal page (/list) that crawlers must not keep: staticPages writes the tag, applyMeta sets it. */
+export type Meta = { title: string; description: string; canonical: string; noindex?: boolean };
 
 const eur = (n: number, lang: Lang) => n.toLocaleString(lang === 'el' ? 'el-GR' : 'en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -22,20 +23,21 @@ export function pageMeta(path: string, lang: Lang, data?: ModelMeta): Meta {
   if (route.kind === 'model' && data) {
     const shops = lang === 'el' ? `${data.shops} ${data.shops === 1 ? 'κατάστημα' : 'καταστήματα'}` : `${data.shops} ${data.shops === 1 ? 'shop' : 'shops'}`;
     return {
-      title: `${data.name} — BuildDraft.gr`,
+      title: `${data.name} — PioFthina`,
       description:
         lang === 'el'
-          ? `${data.name}: χαμηλότερη τιμή ${eur(data.low, lang)} € σε ${shops}. Ιστορικό τιμών και σύγκριση στο BuildDraft.gr.`
-          : `${data.name}: lowest price €${eur(data.low, lang)} across ${shops}. Price history and comparison on BuildDraft.gr.`,
+          ? `${data.name}: χαμηλότερη τιμή ${eur(data.low, lang)} € σε ${shops}. Ιστορικό τιμών και σύγκριση στο PioFthina.`
+          : `${data.name}: lowest price €${eur(data.low, lang)} across ${shops}. Price history and comparison on PioFthina.`,
       canonical,
     };
   }
   const page = route.kind === 'category' || route.kind === 'model' ? CAT_PAGE[route.cat] : route.kind === 'info' ? PAGE[route.page] : PAGE[route.kind];
   const title = tr(lang, page.title);
   return {
-    title: route.kind === 'home' ? `BuildDraft.gr — ${title}` : `${title} — BuildDraft.gr`,
+    title: route.kind === 'home' ? `PioFthina — ${title}` : `${title} — PioFthina`,
     description: page.subtitle && route.kind !== 'home' ? tr(lang, page.subtitle) : SITE_DESC[lang],
     canonical,
+    ...(route.kind === 'list' ? { noindex: true } : {}),
   };
 }
 
@@ -67,7 +69,7 @@ export function applyMeta(meta: Meta, ld?: object, noindex = false) {
   document.title = meta.title;
   // A product that is no longer sold answers HTTP 200 on static hosting: tell crawlers not to keep the address.
   document.head.querySelector('meta[name="robots"]')?.remove();
-  if (noindex) document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' }));
+  if (noindex || meta.noindex) document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' }));
   setHead('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' }), 'content', meta.description);
   setHead('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), 'href', meta.canonical);
   document.head.querySelector('script[data-jsonld]')?.remove();

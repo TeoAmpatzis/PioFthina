@@ -2,7 +2,8 @@
 // pick page's default sort is price ascending unless the URL says otherwise.
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, type CategoryConfig } from '../../src/lib/categories';
-import { clearedFilters, defaultFilters, type Filters } from '../../src/lib/data';
+import { type Filters } from '../../src/lib/data';
+import { clearedFilters, defaultFilters } from '../../src/lib/filtering';
 import { decodeFilters, encodeFilters, leavePick } from '../../src/lib/filterUrl';
 import type { BaseListing } from '../../src/types';
 

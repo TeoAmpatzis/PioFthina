@@ -2,11 +2,12 @@
 // offers of one model.
 import { describe, expect, it } from 'vitest';
 import { productSpecs } from '../../src/components/catalogue/specs';
-import { mouseColours, mouseOffers } from '../../src/components/product/MouseColours';
+import { groupField, offerGroups } from '../../src/components/product/offerGroups';
 import { CATEGORIES, type CategoryConfig } from '../../src/lib/categories';
 import { groupModels } from '../../src/lib/data';
 import { keySpecs } from '../../src/components/product/keySpecs';
-import { specGroups, specsOf } from '../../src/ui/specs';
+import { specGroups } from '../../src/ui/specGroups';
+import { specsOf } from '../../src/ui/specs';
 import type { BaseListing, MouseListing } from '../../src/types';
 
 let n = 0;
@@ -64,16 +65,15 @@ describe('mouse colours are offers of one model', () => {
   const unknown = mouse({ colour: null, price: 10 });
   const all = [black, cheapBlack, white, unknown];
 
-  it('one choice per stated colour with its own lowest price; an unknown colour gets no choice', () => {
-    expect(mouseColours(all)).toEqual([{ colour: 'black', price: 25 }, { colour: 'white', price: 35 }]);
-    expect(mouseColours([unknown])).toEqual([]);
-  });
-
-  it('a colour keeps only its offers; All keeps every offer, the unknown ones included', () => {
-    expect(mouseOffers(all, 'white')).toEqual([white]);
-    expect(mouseOffers(all, 'black')).toEqual([black, cheapBlack]);
-    expect(mouseOffers(all, null)).toEqual(all);
-    expect(mouseOffers(all, null)).not.toBe(all);
+  // V4 product page: the offers accordion's rows are the colours (src/components/product/offerGroups.ts), each with only
+  // its offers; an offer without a stated colour gets its own row.
+  it('the offers are grouped by stated colour, in the given order, the unknown colour last', () => {
+    expect(groupField('mouse', all)).toBe('colour');
+    const g = offerGroups('mouse', all);
+    expect(g.map((x) => x.key)).toEqual(['black', 'white', null]);
+    expect(g[0].offers).toEqual([black, cheapBlack]);
+    expect(g[2].offers).toEqual([unknown]);
+    expect(groupField('mouse', [black, cheapBlack])).not.toBe('colour');
   });
 
   it('colours never make another model', () => {

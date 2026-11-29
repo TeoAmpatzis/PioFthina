@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import { addItems, LIST_MAX, readList, toggleItem } from '../../src/lib/myList';
+import { parseShare, shareSearch } from '../../src/lib/myListShare';
+
+const store = (v: string | null) => ({ getItem: () => v });
+
+describe('my list storage', () => {
+  it('missing or broken data is an empty list', () => {
+    expect(readList(store(null))).toEqual([]);
+    expect(readList(store('{oops'))).toEqual([]);
+    expect(readList(store('{"v":2,"items":[]}'))).toEqual([]);
+    expect(readList(undefined)).toEqual([]);
+  });
+  it('reads a v1 list and drops malformed items', () => {
+    const raw = JSON.stringify({ v: 1, items: [{ cat: 'gpu', slug: 'a', savedAt: '2026-11-18', savedPrice: 500 }, { cat: 'gpu' }] });
+    expect(readList(store(raw))).toEqual([{ cat: 'gpu', slug: 'a', savedAt: '2026-11-18', savedPrice: 500 }]);
+  });
+  it('drops unknown categories, repeated products and anything past LIST_MAX', () => {
+    const item = (cat: string, slug: string) => ({ cat, slug, savedAt: '2026-11-18', savedPrice: 1 });
+    const many = Array.from({ length: LIST_MAX + 3 }, (_, i) => item('cpu', `c${i}`));
+    expect(readList(store(JSON.stringify({ v: 1, items: [item('toaster', 'a'), item('gpu', 'a'), item('gpu', 'a')] })))).toEqual([item('gpu', 'a')]);
+    expect(readList(store(JSON.stringify({ v: 1, items: many })))).toHaveLength(LIST_MAX);
+  });
+  it('toggle adds first, removes when present, keeps at most LIST_MAX', () => {
+    const one = toggleItem([], { cat: 'gpu', slug: 'a', savedPrice: 500 }, '2026-11-18');
+    expect(one).toHaveLength(1);
+    expect(toggleItem(one, { cat: 'gpu', slug: 'a', savedPrice: 480 }, '2026-11-19')).toEqual([]);
+    let many = one;
+    for (let i = 0; i < LIST_MAX + 5; i++) many = toggleItem(many, { cat: 'cpu', slug: `c${i}`, savedPrice: 100 }, '2026-11-18');
+    expect(many).toHaveLength(LIST_MAX);
+    expect(many[0].slug).toBe(`c${LIST_MAX + 4}`);
+  });
+  it('addItems only adds: a saved item, or a repeat inside the batch, is skipped and never removed', () => {
+    const saved = toggleItem([], { cat: 'gpu', slug: 'a', savedPrice: 500 }, '2026-11-18');
+    // a shared slug that moved by alias lands on a slug already saved, and two shared slugs land on one model
+    const out = addItems(saved, [{ cat: 'gpu', slug: 'a', savedPrice: 400 }, { cat: 'gpu', slug: 'b', savedPrice: 300 }, { cat: 'gpu', slug: 'b', savedPrice: 300 }, { cat: 'cpu', slug: 'a', savedPrice: 200 }], '2026-11-19');
+    expect(out.map((i) => `${i.cat}/${i.slug}`)).toEqual(['gpu/b', 'cpu/a', 'gpu/a']); // the first of the link first, then the older ones
+    expect(out[2]).toEqual(saved[0]); // untouched: same date, same saved price
+    expect(addItems(saved, [{ cat: 'gpu', slug: 'a', savedPrice: 1 }], '2026-11-19')).toEqual(saved);
+  });
+  it('addItems stops at LIST_MAX without dropping a saved item', () => {
+    let full: ReturnType<typeof toggleItem> = [];
+    for (let i = 0; i < LIST_MAX - 2; i++) full = toggleItem(full, { cat: 'cpu', slug: `c${i}`, savedPrice: 100 }, '2026-11-18');
+    const out = addItems(full, [1, 2, 3, 4].map((n) => ({ cat: 'gpu' as const, slug: `g${n}`, savedPrice: 100 })), '2026-11-19');
+    expect(out).toHaveLength(LIST_MAX);
+    expect(out.slice(0, 2).map((i) => i.slug)).toEqual(['g1', 'g2']);
+    expect(full.every((f) => out.includes(f))).toBe(true);
+    expect(addItems(out, [{ cat: 'gpu', slug: 'g9', savedPrice: 1 }], '2026-11-19')).toEqual(out);
+  });
+});
+
+describe('my list share link', () => {
+  const refs = [{ cat: 'gpu' as const, slug: 'rtx-5070-12gb' }, { cat: 'cpu' as const, slug: 'core-i5-14600k+' }];
+  it('round-trips and keeps the readable form', () => {
+    const q = shareSearch(refs);
+    expect(q.startsWith('?items=gpu:rtx-5070-12gb,cpu:core-i5-14600k')).toBe(true);
+    expect(parseShare(q)).toEqual(refs);
+    expect(shareSearch([])).toBe('');
+  });
+  it('no items is undefined, anything not valid is null', () => {
+    expect(parseShare('')).toBeUndefined();
+    expect(parseShare('?items=toaster:a')).toBeNull();
+    expect(parseShare('?items=gpu:a,gpu:a')).toBeNull();
+    expect(parseShare('?items=gpu:a&items=gpu:b')).toBeNull();
+    expect(parseShare('?items=gpu:a:bd1:skroutz:1')).toBeNull();
+    expect(parseShare('?items=')).toBeNull();
+  });
+});

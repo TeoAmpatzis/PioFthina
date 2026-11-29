@@ -1,1 +1,433 @@
-.info-page{max-width:1032px;margin:0 auto;overflow-wrap:anywhere}.info-page .info-section{scroll-margin-top:100px}.info-page .info-section p,.info-page .info-section ul{max-width:90ch;font-size:14px;line-height:1.75}.info-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:32px}.info-stats>div{padding:16px;display:flex;flex-direction:column;gap:6px}.info-stats strong{font-size:24px}.info-stats span{color:rgb(var(--muted));font-size:14px}.info-with-contents{display:grid;grid-template-columns:250px minmax(0,1fr);gap:38px}.info-contents{border-left:1px solid rgb(var(--line));padding-left:16px;align-self:start;font-size:14px}.info-contents a{display:block;padding:7px 0}.info-contents a:hover{color:rgb(var(--accent))}.info-actions{display:flex;justify-content:flex-end;gap:8px;padding:16px;margin-top:32px;flex-wrap:wrap}.info-mail{margin-bottom:24px;max-width:100%;overflow-wrap:anywhere}.info-page--contact .info-section{padding:20px;background:rgb(var(--panel));border:1px solid rgb(var(--line));border-radius:12px}@media(max-width:767px){.info-with-contents{grid-template-columns:minmax(0,1fr);gap:24px}.info-stats{grid-template-columns:minmax(0,1fr)}.info-contents{position:static}.info-actions{justify-content:flex-start}}
+/* The text pages (About, How prices, Contact, Privacy, Terms), V4 Pages board doc layout. Tokens only, so light follows.
+   The hero band is App.tsx's (src/index.css .info-hero); this file styles what InfoPage adds: the hero's extras, the
+   contents with the side card (sticky beside the text on desktop, a row of links on phones) and one card per section.
+   Text lines stop at 68 characters (tests/e2e/static-pages.spec.ts). */
+
+/* ---- Hero extras (drawn into App's #info-hero-x) ---- */
+.info-meta {
+  font-size: 14px;
+  color: rgb(var(--muted));
+}
+.info-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+.info-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 20px;
+  background: rgb(var(--panel) / 0.8);
+}
+.info-stats strong {
+  font-size: 38px;
+  line-height: 1.05;
+}
+.info-stats span {
+  font-size: 14px;
+  color: rgb(var(--fg-soft));
+}
+.info-contact {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 14px 18px 14px 14px;
+  border-radius: 28px;
+  box-shadow: var(--card-shadow);
+}
+.info-contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(120% 140% at 0% 50%, rgb(var(--p) / 0.22), transparent 60%);
+  pointer-events: none;
+}
+.info-mail {
+  min-width: 0;
+  min-height: 54px;
+  padding-inline: 22px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Layout ---- */
+.info-page {
+  padding-top: 40px;
+  padding-bottom: 80px;
+  overflow-wrap: anywhere;
+}
+.info-with-contents {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.info-aside {
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.info-contents {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.info-contents-title {
+  padding: 0 12px 8px;
+  color: rgb(var(--faint));
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.info-contents a {
+  display: flex;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: rgb(var(--muted));
+  transition: background-color var(--motion-base, 0.15s);
+}
+.info-contents a:hover {
+  background: rgb(var(--hover));
+  color: rgb(var(--fg));
+}
+.info-contents a[aria-current] {
+  background: rgb(var(--p) / 0.14);
+  color: rgb(var(--fg));
+}
+.info-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid rgb(var(--accent) / 0.35);
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgb(var(--p) / 0.16), rgb(var(--panel)));
+}
+.info-side strong {
+  font-size: 15px;
+}
+.info-side span {
+  font-size: 14px;
+  color: rgb(var(--fg-soft));
+}
+.info-side a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: rgb(var(--p-text));
+}
+.info-side a svg {
+  width: 16px;
+  height: 16px;
+}
+.info-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ---- Section card ---- */
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 26px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 24px;
+  background: rgb(var(--panel));
+  box-shadow: var(--card-shadow);
+  scroll-margin-top: 90px;
+}
+.info-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 30px;
+}
+.info-icon {
+  display: grid;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: rgb(var(--p) / 0.14);
+  color: rgb(var(--accent));
+}
+.info-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.info-section p,
+.info-section ul {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgb(var(--fg-soft));
+}
+
+/* Lists with a mark: ✓ ok, ✕ what we do not do, a gold dot for limits. */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.info-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.info-list li > svg,
+.info-list li > span:first-child {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  stroke-width: 3;
+}
+.info-list--ok li > svg {
+  color: rgb(var(--success-fg));
+}
+.info-list--no li > svg {
+  color: rgb(var(--heart));
+}
+.info-list--dot li > span:first-child {
+  display: grid;
+  place-items: center;
+}
+.info-list--dot li > span:first-child::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(var(--gold));
+}
+
+/* Numbered cards (About «Πώς δουλεύει»). */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.info-cards li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 18px;
+  background: rgb(var(--page) / 0.5);
+}
+.info-cards li > :first-child {
+  font-size: 28px;
+  align-self: flex-start;
+}
+.info-cards li > :last-child {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgb(var(--muted));
+}
+
+/* Table (privacy keys, how-prices sources): board rows on a rounded frame. */
+.info-table {
+  width: 100%;
+  border: 1px solid rgb(var(--line));
+  border-radius: 16px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 15px;
+  text-align: left;
+}
+.info-table th {
+  padding: 10px 16px;
+  background: rgb(var(--page) / 0.6);
+  color: rgb(var(--faint));
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.info-table td {
+  padding: 12px 16px;
+  border-top: 1px solid rgb(var(--line));
+  color: rgb(var(--fg-soft));
+  line-height: 1.5;
+  vertical-align: top;
+}
+.info-table td:first-child {
+  width: 190px;
+  color: rgb(var(--fg));
+  font-weight: 700;
+}
+.info-table td:last-child {
+  width: 170px;
+}
+.info-table code {
+  display: inline-block;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* Note (board): tinted box with an info icon. */
+.info-note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 68ch;
+  padding: 14px 16px;
+  border: 1px solid rgb(var(--p) / 0.35);
+  border-radius: 16px;
+  background: rgb(var(--p) / 0.08);
+  font-size: 15px;
+  color: rgb(var(--fg));
+}
+.info-note svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: rgb(var(--accent));
+}
+
+/* «Διάγραψε τα δεδομένα μου» (DeleteMyData) with its note. */
+.info-del {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+/* Board: the open button is a pink outline (the dialog's confirm stays ui-btn--danger). */
+.info-del > .ui-btn {
+  border-color: rgb(var(--danger-fg));
+  background: transparent;
+  color: rgb(var(--danger-fg));
+  font-weight: 800;
+}
+.info-del > span {
+  font-size: 14px;
+  color: rgb(var(--muted));
+}
+
+/* Contact: section cards lift a little, like the home cards; the icon tile takes the brand gradient. */
+.info-page--contact .info-section {
+  transition: transform var(--motion-base) var(--ease-lift), border-color var(--motion-base);
+}
+.info-page--contact .info-section:hover {
+  transform: translateY(-3px);
+  border-color: rgb(var(--p) / 0.55);
+}
+.info-page--contact .info-icon {
+  background: linear-gradient(140deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  color: rgb(var(--on-brand));
+}
+
+@media (max-width: 1023px) {
+  .info-page {
+    padding-top: 20px;
+    padding-bottom: 48px;
+  }
+  .info-with-contents {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .info-aside {
+    position: static;
+  }
+  .info-contents {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .info-contents-title,
+  .info-side {
+    display: none;
+  }
+  .info-contents a {
+    flex: none;
+    border: 1px solid rgb(var(--edge));
+  }
+  .info-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .info-section {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .info-heading {
+    font-size: clamp(24px, 7.2vw, 30px);
+  }
+  .info-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The table stacks: name, then what it keeps, then how long. */
+  .info-table thead {
+    display: none;
+  }
+  .info-table,
+  .info-table tbody,
+  .info-table tr,
+  .info-table td {
+    display: block;
+    width: auto;
+  }
+  .info-table tr + tr {
+    border-top: 1px solid rgb(var(--line));
+  }
+  .info-table td {
+    padding: 4px 14px;
+    border-top: 0;
+  }
+  .info-table td:first-child {
+    width: auto;
+    padding-top: 12px;
+  }
+  .info-table td:last-child {
+    width: auto;
+    padding-bottom: 12px;
+    font-size: 13px;
+    color: rgb(var(--muted));
+  }
+  .info-stats strong {
+    font-size: 30px;
+  }
+  .info-contact {
+    gap: 12px;
+    padding: 10px 12px 10px 10px;
+    border-radius: 22px;
+  }
+  .info-contact .mail-art--lg {
+    width: 56px;
+    height: 56px;
+  }
+  .info-mail {
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+}

@@ -51,6 +51,12 @@ const addButtons = (page: Page) => page.locator('main button:visible').filter({ 
 const onlyCompatible = (page: Page) => page.locator('main aside [role=switch]');
 const am5Build = async (page: Page) => ({ cpu: AM5_CPU, compat: { cpu: { fields: AM5_FIELDS, builtAt: await listBuiltAt(page, 'mobo') } } });
 
+/** V4: the sort is chips and a sort sheet (MobList board), no select; the sheet opens from «Ταξινόμηση: …» at every width. */
+const sortBy = async (page: Page, name: RegExp) => {
+  await page.getByRole('button', { name: /^(Ταξινόμηση|Sort): / }).click();
+  await page.getByRole('dialog').getByRole('radio', { name }).click();
+};
+
 test('AM5 CPU in the build: /mobo?pick=1 hides AM4 boards; switched off they are greyed with the reason', async ({ page }) => {
   const errors = trackErrors(page);
   const requests = trackRequests(page);
@@ -68,14 +74,14 @@ test('AM5 CPU in the build: /mobo?pick=1 hides AM4 boards; switched off they are
   await onlyCompatible(page).click();
   await expect.poll(() => new URL(page.url()).search).toBe('?pick=1&compat=0&q=b550&sock=am4');
   await expect(rows(page).first()).toBeVisible();
-  const first = page.locator('main tbody tr:visible').first();
+  const first = page.locator('main [data-product-key]:visible').first();
   await expect(first).toContainText('Incompatible');
   await expect(first).toContainText(/AM4/);
   await expect(first).toHaveClass(/opacity-50/); // the row is greyed
   await expect(addButtons(page)).toHaveCount(0);
 
   // pick=1 and compat=0 survive a filter change, a sort change and a page change.
-  await page.locator('main select.catalogue-sort').first().selectOption('price-desc');
+  await sortBy(page, /^(Ακριβότερα πρώτα|Dearest first)/);
   await expect.poll(() => new URL(page.url()).searchParams.get('sort')).toBe('price-desc');
   await page.locator('main aside input[type=search]').first().fill('b550 asus');
   await expect.poll(() => new URL(page.url()).searchParams.get('q')).toBe('b550 asus');
@@ -89,7 +95,7 @@ test('"Add to build" saves the board with its fields and opens the builder; Back
   await page.goto('/about');
   await withBuild(page, await am5Build(page), '/mobo?pick=1&q=b650');
   await waitChecked(page);
-  const row = page.locator('main tbody tr:visible').filter({ has: page.getByRole('button', { name: /^(Add to build|Πρόσθεσε στο build)$/ }) }).first();
+  const row = page.locator('main [data-product-key]:visible').filter({ has: page.getByRole('button', { name: /^(Add to build|Πρόσθεσε στο build)$/ }) }).first();
   await expect(row).toBeVisible();
   const name = (await row.locator('a[data-product-link]').innerText()).trim();
   await row.locator('button').filter({ hasText: /^Add to build$/ }).click();
@@ -167,7 +173,7 @@ test('no usable model ever shows "not offered" while the candidates are being bu
     const seen = new Set<string>();
     (window as unknown as { __notOffered: Set<string> }).__notOffered = seen;
     new MutationObserver(() => {
-      for (const tr of document.querySelectorAll('main tbody tr')) {
+      for (const tr of document.querySelectorAll('main [data-product-key]')) {
         if (tr.textContent?.includes('Not offered in the PC Builder')) seen.add(tr.querySelector('a[data-product-link]')?.textContent ?? '');
       }
     }).observe(document, { subtree: true, childList: true, characterData: true });
@@ -178,7 +184,7 @@ test('no usable model ever shows "not offered" while the candidates are being bu
   await expect(addButtons(page).first()).toBeVisible();
   const flashed = await page.evaluate(() => [...(window as unknown as { __notOffered: Set<string> }).__notOffered]);
   const withButton = await page
-    .locator('main tbody tr:visible')
+    .locator('main [data-product-key]:visible')
     .filter({ has: page.getByRole('button', { name: /^Add to build$/ }) })
     .locator('a[data-product-link]')
     .allInnerTexts();
@@ -228,7 +234,7 @@ test('everything hidden: the empty state says how many and turns "Only compatibl
   await expect(rows(page).first()).toBeVisible();
 
   // Clearing the filters leaves the mode alone: still pick mode, still "Only compatible" off.
-  await page.locator('main aside').getByRole('button', { name: /Clear filters/ }).first().click();
+  await page.locator('main aside').getByRole('button', { name: /^(Clear|Καθάρισε) \(\d+\)$/ }).first().click(); // V4 «Καθάρισε (n)»
   await expect.poll(() => new URL(page.url()).search).toBe('?pick=1&compat=0');
   expect(errors).toEqual([]);
 });
@@ -243,7 +249,7 @@ test('/builder, kept open in the background, shows the part a pick page added (w
     dispatchEvent(new PopStateEvent('popstate'));
   });
   await waitChecked(page);
-  const row = page.locator('main tbody tr:visible').filter({ has: page.getByRole('button', { name: /^(Add to build|Πρόσθεσε στο build)$/ }) }).first();
+  const row = page.locator('main [data-product-key]:visible').filter({ has: page.getByRole('button', { name: /^(Add to build|Πρόσθεσε στο build)$/ }) }).first();
   const name = (await row.locator('a[data-product-link]').innerText()).trim();
   await row.locator('button').filter({ hasText: /^Add to build$/ }).click();
   await expect.poll(() => new URL(page.url()).pathname).toBe('/builder');
@@ -271,7 +277,7 @@ test('a phone at 360 px: no sideways scroll, the buttons are at least 44 px tall
   expect((await back.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   // The switch is in the filter sheet.
-  await page.locator('main button[aria-haspopup=dialog]').click();
+  await page.locator('main .catalogue-filter-button').click();
   const sw = page.locator('[role=dialog] [role=switch]');
   await expect(sw).toBeVisible();
   expect((await sw.boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -340,18 +346,18 @@ for (const vp of [
     // "Only compatible" on: something is hidden, and no visible row is greyed.
     await expect(onlyCompatible(page)).toContainText(/Only compatible \(\d[\d,]*\u00a0hidden\)/);
     await expect(rows(page).first()).toBeVisible();
-    await expect(page.locator('main tbody tr.opacity-50:visible')).toHaveCount(0);
+    await expect(page.locator('main [data-product-key].opacity-50:visible')).toHaveCount(0);
     // Off: the hidden cases come back greyed, with the reason (the card is longer than the case allows).
     await onlyCompatible(page).click();
     await expect.poll(() => new URL(page.url()).searchParams.get('compat')).toBe('0');
     await page.locator('main aside input[aria-label]').first().fill('mini');
-    const greyed = page.locator('main tbody tr.opacity-50:visible');
+    const greyed = page.locator('main [data-product-key].opacity-50:visible');
     await expect(greyed.first()).toBeVisible();
     await expect(greyed.first()).toContainText('Incompatible');
     await expect(greyed.first().locator('button').filter({ hasText: /^Add to build$/ })).toHaveCount(0);
     // "Add to build" on a case that fits.
     await onlyCompatible(page).click();
-    const row = page.locator('main tbody tr:visible').filter({ has: page.getByRole('button', { name: /^Add to build$/ }) }).first();
+    const row = page.locator('main [data-product-key]:visible').filter({ has: page.getByRole('button', { name: /^Add to build$/ }) }).first();
     await row.locator('button').filter({ hasText: /^Add to build$/ }).click();
     await expect.poll(() => new URL(page.url()).pathname).toBe('/builder');
     const saved = await savedBuild(page);
@@ -382,7 +388,7 @@ test('/case?pick=1 without Worker support: the main-thread fallback hides the sa
   expect(requests.some((p) => /pick\.worker/.test(p))).toBe(false);
   expect(requests.some((p) => /\/assets\/pickCheck-/.test(p))).toBe(true); // the engine, loaded for the fallback
   expect(await hiddenCount()).toBe(withWorker);
-  await expect(page.locator('main tbody tr.opacity-50:visible')).toHaveCount(0);
+  await expect(page.locator('main [data-product-key].opacity-50:visible')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
@@ -396,7 +402,7 @@ test('a compat chunk that never answers: after the deadline the rows show, nothi
   await expect(status).toHaveText("The compatibility check didn't finish: nothing is hidden.", { timeout: 30_000 }); // PENDING_DEADLINE 15 s
   await expect(rows(page).first()).toBeVisible();
   await expect(addButtons(page).first()).toBeVisible();
-  await expect(page.locator('main tbody tr.opacity-50:visible')).toHaveCount(0);
+  await expect(page.locator('main [data-product-key].opacity-50:visible')).toHaveCount(0);
   await expect(onlyCompatible(page)).toContainText("The check didn't finish");
   expect(errors).toEqual([]);
 });

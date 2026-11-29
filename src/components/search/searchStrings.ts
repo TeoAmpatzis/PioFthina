@@ -1,0 +1,52 @@
+// The search page's texts (V4 Search board). {q} = the query as typed, {n} / {m} = numbers already formatted.
+import type { Text } from '../../lib/i18n';
+import type { Forms } from '../../lib/text';
+
+export const PRICES: Forms = { el: ['τιμή', 'τιμές'], en: ['price', 'prices'] };
+export const MODELS: Forms = { el: ['μοντέλο', 'μοντέλα'], en: ['model', 'models'] };
+
+export const SEARCH = {
+  crumb: { el: 'Αναζήτηση', en: 'Search' },
+  title: { el: 'Αναζήτηση', en: 'Search' },
+  results: { el: 'Αποτελέσματα για «{q}»', en: 'Results for “{q}”' },
+  count: { el: '{offers} από {sources} για {q}', en: '{offers} from {sources} for {q}' },
+  quoted: { el: '«{q}»', en: '“{q}”' },
+  landing: { el: 'Τι ψάχνεις;', en: 'What are you looking for?' },
+  landingText: { el: 'Γράψε ένα μοντέλο στην αναζήτηση πάνω, ή διάλεξε κατηγορία.', en: 'Enter a model in the search box above, or pick a category.' },
+  examples: { el: 'Παραδείγματα αναζήτησης', en: 'Example searches' },
+  scope: { el: 'Κατηγορία αποτελεσμάτων', en: 'Result category' },
+  all: { el: 'Όλα', en: 'All' },
+  best: { el: 'Αυτό ψάχνεις;', en: 'Is this it?' },
+  seeAll: { el: 'Δες όλες τις τιμές', en: 'See all prices' },
+  maybe: { el: 'Μήπως εννοείς', en: 'Did you mean' },
+  from: { el: 'από', en: 'from' },
+  prices: { el: 'Τιμές', en: 'Prices' },
+  pricesOf: { el: 'Τιμές: {name}', en: 'Prices: {name}' },
+  filters: { el: 'Φίλτρα', en: 'Filters' },
+  clear: { el: 'Καθαρισμός', en: 'Clear' },
+  source: { el: 'Πηγή', en: 'Source' },
+  price: { el: 'Τιμή προϊόντος (€)', en: 'Item price (€)' },
+  min: { el: 'Από', en: 'Minimum' },
+  max: { el: 'Έως', en: 'Maximum' },
+  apply: { el: 'Εφαρμογή', en: 'Apply' },
+  sort: { el: 'Ταξινόμηση', en: 'Sort' },
+  relevance: { el: 'Πιο σχετικά', en: 'Most relevant' },
+  priceAsc: { el: 'Τιμή αύξουσα', en: 'Price: low to high' },
+  priceDesc: { el: 'Τιμή φθίνουσα', en: 'Price: high to low' },
+  inCat: { el: 'Μεμονωμένα προϊόντα στην κατηγορία', en: 'Individual products in category' },
+  pages: { el: 'Σελίδες αποτελεσμάτων', en: 'Result pages' },
+  page: { el: 'Σελίδα {n} από {m}', en: 'Page {n} of {m}' },
+  prev: { el: 'Προηγούμενη', en: 'Previous' },
+  next: { el: 'Επόμενη', en: 'Next' },
+  note: { el: 'Αναζητούμε οικογένειες μοντέλων· οι τιμές δεν περιλαμβάνουν μεταφορικά.', en: 'We search model families; prices exclude shipping.' },
+  none: { el: 'Δεν βρήκαμε κάτι για «{q}».', en: "We didn't find anything for “{q}”." },
+  noneText: { el: 'Δοκίμασε λιγότερες λέξεις ή ένα μοντέλο, π.χ. RTX 5060.', en: 'Try fewer words or a model, e.g. RTX 5060.' },
+  fewer: { el: 'Με λιγότερες λέξεις: «{q}»', en: 'With fewer words: “{q}”' },
+  inCategory: { el: 'Ψάξε σε κατηγορία', en: 'Search a category' },
+  allCats: { el: 'Όλες οι κατηγορίες', en: 'All categories' },
+  help: { el: 'Βοηθάει να γράψεις', en: 'Tips' },
+  tipModel: { el: 'Γράψε μόνο το μοντέλο, π.χ. «5090» αντί για «rtx 5090 ti super oc».', en: 'Type only the model, e.g. “5090” instead of “rtx 5090 ti super oc”.' },
+  tipWords: { el: 'Δοκίμασε λιγότερες λέξεις.', en: 'Try fewer words.' },
+  missing: { el: 'Πιστεύεις ότι υπάρχει και δεν το βρίσκουμε;', en: 'Think it exists and we can’t find it?' },
+  tell: { el: 'Πες μας', en: 'Tell us' },
+} satisfies Record<string, Text>;

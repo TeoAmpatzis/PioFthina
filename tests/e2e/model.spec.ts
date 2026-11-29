@@ -1,8 +1,8 @@
 // Model addresses (step 4, task 5): /<cat>/<slug> shows the model, an unknown slug says "no longer available" with a
 // link to the category, a path that isn't /<cat>/<slug> is still the 404 page. (The "moved" alias case needs an alias
 // table entry, which the static build doesn't have: covered in tests/unit/modelAddress.test.ts.)
-// Product page (task 6): header (lowest price, shop link, photo) and the shops table (first 20, "Show all N", ⚠ on
-// prices older than 24 h).
+// Product page (task 6; V4 board Product): header (lowest price, shop link, photo) and the offers accordion (one row per
+// version, the first open, six rows then «Δες και τις υπόλοιπες N», ⚠ on prices older than 24 h).
 // Fit with the saved build (task 8): no build, no section; a verdict against a preset build; add / replace without
 // leaving the page, then /builder restores the part; graphics cards per offer; a stale saved part refreshed first.
 import { expect, test, type Page } from '@playwright/test';
@@ -12,6 +12,8 @@ interface Listing {
   price: number;
   shipping?: number | null;
   total?: number | null;
+  dealPct?: number | null;
+  dealRef?: number | null;
 }
 interface Entry {
   key: string;
@@ -24,8 +26,8 @@ interface Entry {
   imported: { low?: number } | string | null;
 }
 
-/** The shops table shows this many offers before "Show all N" (lib/offers.FIRST_OFFERS). */
-const FIRST = 20;
+/** The offers accordion shows this many versions before «Δες και τις υπόλοιπες N» (OfferAccordion SHOWN). */
+const SHOWN_GROUPS = 6;
 
 /** A real model of the build: the first entry (of the first gpu chunk that has one) that `wanted` accepts. */
 async function aModel(page: Page, wanted: (m: Entry) => boolean = () => true): Promise<Entry> {
@@ -38,17 +40,14 @@ async function aModel(page: Page, wanted: (m: Entry) => boolean = () => true): P
   throw new Error('no such gpu model in any chunk');
 }
 
-/**
- * The lowest amount the page should show, worked out here from the chunk: price + shipping when the offer's own total
- * is known (data.ownTotal: a total within 2% of price + shipping), else the price.
- */
-const lowest = (ls: Listing[]) =>
-  Math.min(
-    ...ls.map((l) =>
-      l.total != null && l.shipping != null && Math.abs(l.total - l.shipping - l.price) <= 0.02 * l.price ? l.price + l.shipping : l.price,
-    ),
-  );
-/** Daily points in the 90 days up to the series' last day, and the days the whole history spans. */
+/** Daily points in the 30 days before the series' last day (the usual price's window), and the days the whole history spans. */
+const in30 = (h: Entry['history']) => {
+  // lib/priceSummary.medianSummary's window: the 30 days before the last point.
+  const last = h.reduce((m, p) => (p.d > m ? p.d : m), '');
+  const from = new Date(Date.parse(`${last}T00:00:00Z`) - 30 * 864e5).toISOString().slice(0, 10);
+  return h.filter((p) => p.d >= from && p.d < last).length;
+};
+const days = (h: Entry['history']) => new Set(h.map((p) => p.d)).size;
 const in90 = (h: Entry['history']) => {
   const last = h.reduce((m, p) => (p.d > m ? p.d : m), '');
   const from = new Date(Date.parse(`${last}T00:00:00Z`) - 89 * 864e5).toISOString().slice(0, 10);
@@ -65,8 +64,7 @@ const lowOf = (m: Entry): { source: 'own' | 'skroutz'; date: string | null } => 
   if (imp != null && (!own || imp < own.min)) return { source: 'skroutz', date: null };
   return { source: own?.i === 1 ? 'skroutz' : 'own', date: own?.d ?? '' };
 };
-const euro = (lang: string, n: number) => new Intl.NumberFormat(lang === 'el' ? 'el-GR' : 'en-IE', { style: 'currency', currency: 'EUR' }).format(n);
-const SHOW_ALL = /^(Δες και τις|Show all) /;
+const MORE_GROUPS = /^(Δες και τις υπόλοιπες|Show the other) \d+$/;
 /** "1.234,56 €" (el) / "€1,234.56" (en) → 1234.56: the last "," or "." before two digits is the decimal mark. */
 const cents = (text: string) => {
   const digits = text.replace(/[^\d.,]/g, '');
@@ -166,51 +164,61 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       const m = await aModel(page, (x) => x.listings.length >= 3);
       await page.goto(`/gpu/${m.slug}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
-      await expect(page).toHaveTitle(`${m.chip} — BuildDraft.gr`);
-      const lang = await page.evaluate(() => document.documentElement.lang);
+      await expect(page).toHaveTitle(`${m.chip} — PioFthina`);
       const header = page.locator('[data-product-header]');
-      await expect(header.locator('[data-lowest]')).toHaveText(euro(lang, lowest(m.listings)));
-      const shop = header.getByRole('link', { name: /^(Στο κατάστημα|To the shop)/ });
+      const shop = header.getByRole('link', { name: /^(Δες στο|See on) / }); // «Δες στο <πηγή>» (A2-8)
       const rel = (await shop.getAttribute('rel')) ?? '';
       expect(rel.split(' ')).toEqual(expect.arrayContaining(['noopener', 'nofollow']));
       expect(await shop.getAttribute('target')).toBe('_blank');
       expect(m.listings.map((l) => l.url)).toContain(await shop.getAttribute('href'));
-      const shown = Math.min(m.listings.length, FIRST);
-      await expect(page.locator('[data-offer]')).toHaveCount(shown);
+      // Every offer is in one version row (data-offers), the first version is open with at least one offer.
+      await expect(page.locator('[data-offers]')).toHaveAttribute('data-offers', String(m.listings.length));
+      await expect(page.locator('[data-offer]').first()).toBeVisible();
       // The first offer is the header's one: same link.
       expect(await page.locator('[data-offer]').first().getByRole('link').getAttribute('href')).toBe(await shop.getAttribute('href'));
-      // Every row adds up: price + shipping = total (to the cent), and a row with unknown shipping has no total.
+      // Every row adds up: price + shipping = total (to the cent); a row with unknown shipping (a quiet «—», R2) shows
+      // the product price «+ μεταφ.» instead of a total.
       const rows = await page.locator('[data-offer]').evaluateAll((els) =>
-        els.map((e) => ['price', 'shipping', 'total'].map((c) => e.querySelector(`[data-cell="${c}"]`)!.textContent ?? '')),
+        els.map((e) => [...['price', 'shipping', 'total'].map((c) => e.querySelector(`[data-cell="${c}"]`)!.textContent ?? ''), e.querySelector('[data-cell="total"][data-unknown]') ? 'u' : '']),
       );
-      for (const [p, s, t] of rows) {
-        if (s.includes('—')) expect(t).toContain('—');
-        else expect(Math.round((cents(p) + cents(s)) * 100) / 100).toBe(cents(t));
+      for (const [p, s, t, u] of rows) {
+        if (u) {
+          expect(s).toContain('—');
+          expect(cents(t)).toBe(cents(p));
+        } else expect(Math.round((cents(p) + cents(s)) * 100) / 100).toBe(cents(t));
       }
-      expect(rows[0][2].includes('—') ? rows[0][0] : rows[0][2]).toBe(await header.locator('[data-lowest]').textContent());
+      // The big price (PriceBlock's amount) is the first row's total, or its product price when shipping is unknown.
+      expect(rows[0][2].includes('—') ? rows[0][0] : rows[0][2]).toBe(await header.locator('[data-lowest] [role=group] > span').first().textContent());
       if (m.photo) expect(await header.locator('img').getAttribute('loading')).toBe('eager'); // the LCP element
       if (size.width < 1024) {
-        await expect(page.locator('table [data-offer]')).toHaveCount(0); // cards on phones
         expect((await shop.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-      } else await expect(page.locator('table [data-offer]')).toHaveCount(shown);
+      }
+      await expect(page.locator('table [data-offer]')).toHaveCount(0); // the board's rows, no table
       expect(await noOverflow(page)).toBe(true);
       expect(errors).toEqual([]);
     });
 
-    test('a long offer list shows 20, then "Show all N" shows every offer and moves focus to the first new one', async ({ page }) => {
-      const m = await aModel(page, (x) => x.listings.length > FIRST);
+    test('versions: six rows, then «Δες και τις υπόλοιπες N» shows the rest; a row opens and closes its offers', async ({ page }) => {
+      const m = await aModel(page, (x) => new Set(x.listings.map((l) => (l as Listing & { partner?: string }).partner ?? '')).size > SHOWN_GROUPS);
       await page.goto(`/gpu/${m.slug}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
-      await expect(page.locator('[data-offer]')).toHaveCount(FIRST);
-      const more = page.getByRole('button', { name: SHOW_ALL });
-      await expect(more).toHaveCount(1);
-      await expect(more).toHaveText(new RegExp(`${m.listings.length}$`));
+      const groups = page.locator('[data-group]');
+      await expect(groups).toHaveCount(SHOWN_GROUPS);
+      const total = Number(await page.locator('[data-groups]').getAttribute('data-groups'));
+      const more = page.getByRole('button', { name: MORE_GROUPS });
+      await expect(more).toHaveText(new RegExp(`${total - SHOWN_GROUPS}$`));
       if (size.width < 1024) expect((await more.boundingBox())!.height).toBeGreaterThanOrEqual(44); // `tap` on touch sizes
       await more.focus();
       await page.keyboard.press('Enter');
-      await expect(page.locator('[data-offer]')).toHaveCount(m.listings.length);
-      await expect(more).toHaveCount(0);
-      await expect(page.locator('[data-offer]').nth(FIRST)).toBeFocused();
+      await expect(groups).toHaveCount(total);
+      // Only the first version is open; the second opens on Enter, with its offers.
+      const second = groups.nth(1).locator('button[aria-expanded]');
+      await expect(second).toHaveAttribute('aria-expanded', 'false');
+      const before = await page.locator('[data-offer]').count();
+      await second.focus();
+      await page.keyboard.press('Enter');
+      await expect(second).toHaveAttribute('aria-expanded', 'true');
+      expect(await page.locator('[data-offer]').count()).toBeGreaterThan(before);
       expect(await noOverflow(page)).toBe(true);
     });
 
@@ -224,10 +232,12 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
       const header = page.locator('[data-product-header]');
       await expect(header.locator('img')).toHaveCount(0);
-      await expect(header.locator('span[aria-hidden="true"] svg').first()).toBeVisible();
+      await expect(header.locator('.product-stage svg').first()).toBeVisible();
       await expect(page.locator('[data-offer]')).toHaveCount(1);
-      await expect(page.getByRole('button', { name: SHOW_ALL })).toHaveCount(0);
-      expect(img).toEqual([]);
+      await expect(page.getByRole('button', { name: MORE_GROUPS })).toHaveCount(0);
+      // The only photos requested are the alternatives' cards (R2), never one for this model.
+      const alts = await page.locator('[data-alternatives] img').evaluateAll((els) => els.map((e) => (e as HTMLImageElement).src));
+      expect(img.filter((u) => !alts.includes(u))).toEqual([]);
       expect(await noOverflow(page)).toBe(true);
     });
 
@@ -238,11 +248,11 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
       const header = page.locator('[data-product-header]');
       await expect(header.locator('img')).toHaveCount(0);
-      await expect(header.locator('span[aria-hidden="true"] svg').first()).toBeVisible();
+      await expect(header.locator('.product-stage svg').first()).toBeVisible();
     });
 
     test('prices read more than 24 h ago are marked', async ({ page }) => {
-      const m = await aModel(page, (x) => x.listings.length >= 2 && x.listings.length <= FIRST);
+      const m = await aModel(page, (x) => x.listings.length >= 2 && x.listings.length <= 20);
       // The chunk as built, with every source last read three days ago.
       const old = new Date(Date.now() - 3 * 86_400_000).toISOString();
       await page.route('**/data/gpu/model/*.json*', async (route) => {
@@ -254,8 +264,9 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       await page.goto(`/gpu/${m.slug}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
       const rows = page.locator('[data-offer]');
-      await expect(rows).toHaveCount(m.listings.length);
-      await expect(page.locator('[data-offer] [data-checked="stale"]')).toHaveCount(m.listings.length);
+      // Every shown offer (the open version's) is marked.
+      await expect(rows.first()).toBeVisible();
+      await expect(page.locator('[data-offer] [data-checked="stale"]')).toHaveCount(await rows.count());
       await expect(rows.first().locator('[data-checked="stale"]')).toContainText(/μπορεί να έχει αλλάξει|may have changed/);
       await expect(rows.first().locator('[data-checked="stale"] svg')).toBeVisible();
       expect(await noOverflow(page)).toBe(true);
@@ -264,27 +275,28 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
     test('price history: the median sentence, and the range buttons change the chart x-axis', async ({ page }) => {
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
-      const m = await aModel(page, (x) => in90(x.history) >= 30 && spanDays(x.history) > 200);
+      const m = await aModel(page, (x) => in30(x.history) >= 10 && in90(x.history) >= 30 && spanDays(x.history) > 200);
       await page.goto(`/gpu/${m.slug}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
       const section = page.locator('[data-price-history]');
-      await expect(section.locator('[data-median]')).toHaveText(/(κάτω από|πάνω από|ίση με) τη διάμεσο 90 ημερών|(below|above|equal to) the 90-day median/);
+      // The 30-day usual price card (V4 board): "now N% above / below", or "at the usual price".
+      await expect(section.locator('[data-median]')).toHaveText(/τώρα είσαι (\d+% (κάτω|πάνω) από τη|στη) συνηθισμένη τιμή|now (\d+% (below|above)|at) the usual price/);
       const ranges = section.locator('[data-range]');
       await expect(ranges).toHaveCount(4);
-      await expect(section.locator('[data-range="90"]')).toHaveAttribute('aria-pressed', 'true'); // default
+      await expect(section.locator('[data-range="365"]')).toHaveAttribute('aria-pressed', 'true'); // default (board: 1 έτος)
       if (size.width < 1024) for (const r of await ranges.all()) expect((await r.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       // The chart's date labels: first one (left edge) per range.
-      const firstLabel = async () => section.locator('svg text').filter({ hasText: /^\d\d\/\d\d(\/\d\d)?$/ }).first().textContent();
+      const firstLabel = async () => section.locator('[data-x-start]').textContent();
       await section.scrollIntoViewIfNeeded();
       await expect(section.locator('svg')).toBeVisible();
-      const l90 = await firstLabel();
+      const l365 = await firstLabel();
       await section.locator('[data-range="30"]').click();
       await expect(section.locator('[data-range="30"]')).toHaveAttribute('aria-pressed', 'true');
-      await expect.poll(firstLabel).not.toBe(l90);
+      await expect.poll(firstLabel).not.toBe(l365);
       const l30 = await firstLabel();
-      await section.locator('[data-range="all"]').focus();
+      await section.locator('[data-range="180"]').focus();
       await page.keyboard.press('Enter'); // keyboard works
-      await expect(section.locator('[data-range="all"]')).toHaveAttribute('aria-pressed', 'true');
+      await expect(section.locator('[data-range="180"]')).toHaveAttribute('aria-pressed', 'true');
       await expect.poll(firstLabel).not.toBe(l30);
       expect(await noOverflow(page)).toBe(true);
       expect(errors).toEqual([]);
@@ -296,8 +308,8 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       const note = page.locator('[data-price-history] [data-all-time-low]');
       await expect(note).toHaveAttribute('data-all-time-low', 'skroutz', { timeout: 20_000 });
       await expect(note).toHaveText(/στο Skroutz, πριν ξεκινήσουμε την καταγραφή|on Skroutz, before our own tracking began/);
-      await page.locator('[data-price-history] [data-range="all"]').click();
-      await expect(note).toHaveText(/Skroutz/); // still said under All, whether or not the line is drawn
+      await page.locator('[data-price-history] [data-range="365"]').click();
+      await expect(note).toHaveText(/Skroutz/); // still said under 1 year, whether or not the line is drawn
       const old = await aModel(page, (x) => {
         const l = lowOf(x);
         const last = x.history.reduce((m, p) => (p.d > m ? p.d : m), '');
@@ -317,9 +329,9 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       const m = await aModel(page, (x) => spanDays(x.history) > 200 && lowOf(x).date !== null);
       await page.goto(`/gpu/${m.slug}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
-      await page.locator('[data-price-history] [data-range="all"]').click();
+      await page.locator('[data-price-history] [data-range="365"]').click();
       // formatPrice: "1.234,56 €" (el) / "€1,234.56" (en), never a rounded "1235€".
-      await expect(page.locator('[data-price-history] [data-low-line] text')).toHaveText(/(\d,\d{2}\s€|€[\d,]+\.\d{2})$/);
+      await expect(page.locator('[data-price-history] [data-low-line]')).toHaveText(/(\d,\d{2}\s€|€[\d,]+\.\d{2})$/);
     });
 
     test('price history: a Skroutz low that 3+ models share (import glitch, task 7b) is not shown; an imported low day says Skroutz', async ({ page }) => {
@@ -337,8 +349,19 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
     });
 
     test('price history: a model with little history says so, no sentence', async ({ page }) => {
-      const m = await aModel(page, (x) => in90(x.history) < 30);
-      await page.goto(`/gpu/${m.slug}`);
+      // Two weeks of days (so the chart shows) but under 10 points in the 30-day window: any category that has one.
+      let hit: { cat: string; m: Entry } | null = null;
+      for (const cat of ['gpu', 'monitor', 'mouse', 'headphones', 'mousepad', 'case']) {
+        try {
+          hit = { cat, m: await anEntry(page, cat, `${cat}-few-30`, (x) => in30(x.history) < 10 && days(x.history) >= 14) };
+          break;
+        } catch {
+          /* none in this category */
+        }
+      }
+      test.skip(!hit, 'no model with 14+ days but under 10 points in 30 days in this build');
+      const { cat, m } = hit!;
+      await page.goto(`/${cat}/${m.slug}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
       await expect(page.locator('[data-price-history] [data-median]')).toHaveText(/Δεν υπάρχει ακόμα αρκετό ιστορικό|Not enough history yet/);
       expect(await noOverflow(page)).toBe(true);
@@ -647,4 +670,123 @@ test.describe('stable model addresses', () => {
     await expect(page).toHaveURL(new RegExp(`/gpu/${m.slug}$`), { timeout: 20_000 });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
   });
+});
+
+// Task 3.2 (V3): the big price is the first row's, the −N% sits with the product price, the sections are in-page
+// anchors, phones get a sticky price bar instead of the tab bar, and a model no source sells says so.
+test.describe('V3 product page', () => {
+  /** The 30-day usual price's percent below, as lib/priceSummary.medianSummary (dips left out, today excluded); null below 10 points. */
+  const belowPct = (m: Entry) => {
+    const line = m.history.filter((p) => !m.dips.includes(p.d)).sort((a, b) => (a.d < b.d ? -1 : 1));
+    if (!line.length) return null;
+    const last = line[line.length - 1];
+    const from = new Date(Date.parse(`${last.d}T00:00:00Z`) - 30 * 864e5).toISOString().slice(0, 10);
+    const w = line.filter((p) => p.d >= from && p.d < last.d).map((p) => p.min).sort((a, b) => a - b);
+    if (w.length < 10) return null;
+    const mid = w.length >> 1;
+    const median = w.length % 2 ? w[mid] : (w[mid - 1] + w[mid]) / 2;
+    return last.min < median ? Math.round(((median - last.min) / median) * 100) : null;
+  };
+  const known = (l: Listing) => l.total != null && l.shipping != null;
+
+  for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { width: 1366, height: 800 }]] as const) {
+    test.describe(`at ${name} px`, () => {
+      test.use({ viewport: size });
+
+      test('(a) the big price is the first row: its final price, or its product price with "+ shipping"', async ({ page }) => {
+        const m = await aModel(page, (x) => x.listings.length >= 3);
+        await withBuild(page, null, `/gpu/${m.slug}`);
+        const big = page.locator('[data-product-header] [data-lowest] [role=group] > span').first();
+        await expect(big).toHaveText(/\d/, { timeout: 20_000 });
+        const first = page.locator('[data-offer]').first();
+        const total = (await first.locator('[data-cell=total]').textContent()) ?? '';
+        const price = (await first.locator('[data-cell=price]').textContent()) ?? '';
+        // Unknown shipping: the row's button carries its product price (board), marked data-unknown.
+        if ((await first.locator('[data-cell=total]').getAttribute('data-unknown')) != null) {
+          expect(cents((await big.textContent())!)).toBe(cents(price));
+          await expect(page.locator('[data-product-header] [data-lowest]')).toContainText(/\+ (μεταφορικά|shipping)/);
+        } else expect(cents((await big.textContent())!)).toBe(cents(total));
+      });
+
+      test('(b) the −N% is on the product-price line, not on the big final price; the usual-price pill names 30 days', async ({ page }) => {
+        const m = await aModel(page, (x) => {
+          const low = Math.min(...x.listings.map((l) => l.price));
+          const pct = belowPct(x);
+          // The −N% is the Confirmed deal's (data.saleOf: the cheapest listing at least 7% under dealRef), not the pill's any-percent.
+          const cheapest = x.listings.filter((l) => l.price === low);
+          return pct != null && pct >= 2 && cheapest.every(known) && cheapest.every((l) => !!l.dealPct && !!l.dealRef && l.price <= l.dealRef * 0.93);
+        });
+        await withBuild(page, null, `/gpu/${m.slug}`);
+        const block = page.locator('[data-product-header] [data-lowest] [role=group]');
+        const pct = block.getByText(/^−\d+%$/);
+        await expect(pct).toHaveCount(1, { timeout: 20_000 });
+        // The badge's line is the product-price line…
+        await expect(pct.locator('xpath=..')).toContainText(/τιμή προϊόντος|product price/);
+        // …and the big amount (the final price) carries no percent.
+        await expect(block.locator('> span').first()).not.toContainText('%');
+        await expect(page.locator('[data-product-header] [data-usual]')).toHaveText(/(κάτω από τη συνηθισμένη τιμή των τελευταίων 30 ημερών|below the usual price of the last 30 days)/);
+      });
+
+      test('(c) the five section links go to their anchors without changing the address', async ({ page }) => {
+        const m = await aModel(page, (x) => x.listings.length >= 2);
+        const builtAt = await manifestBuiltAt(page);
+        await withBuild(page, { cpu: AM5_CPU, compat: { cpu: { fields: AM5_FIELDS, builtAt } } }, `/gpu/${m.slug}`);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
+        const nav = page.locator('nav[data-product-tabs]');
+        await expect(nav).toHaveAttribute('aria-label', /.+/);
+        await expect(nav.getByRole('tab')).toHaveCount(0); // links, not ARIA tabs
+        // The «Ενότητες» bar (V4): five section links; from 1024 px also the name, price and «Στο κατάστημα».
+        const links = nav.locator('a[href^="#"]');
+        await expect(links).toHaveCount(5);
+        expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['#prices', '#history', '#fit', '#specs', '#faq']);
+        for (const id of ['prices', 'history', 'fit', 'specs', 'faq']) {
+          await nav.locator(`a[href="#${id}"]`).click();
+          await expect(page).toHaveURL(new RegExp(`/gpu/${m.slug}#${id}$`));
+          await expect(page.locator(`#${id}`)).toBeInViewport();
+          if (size.width < 1024) expect((await nav.locator(`a[href="#${id}"]`).boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        }
+        expect(new URL(page.url()).pathname).toBe(`/gpu/${m.slug}`);
+      });
+
+      test('(d) phones: the sticky price bar shows, the bottom tab bar does not', async ({ page }) => {
+        const m = await aModel(page, (x) => x.listings.length >= 2);
+        await withBuild(page, null, `/gpu/${m.slug}`);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
+        const bar = page.locator('[data-price-bar]');
+        const tabs = page.locator('nav[aria-label="Main menu"], nav[aria-label="Κύριο μενού"]');
+        if (size.width < 1024) {
+          await expect(bar).toBeVisible();
+          await expect(bar.getByRole('link', { name: /^(Δες στο|See on) / })).toBeVisible();
+          await expect(tabs).toHaveCount(0);
+          // The bar's price is the header's big price.
+          expect(cents((await bar.locator('[data-bar-price]').textContent())!)).toBe(
+            cents((await page.locator('[data-product-header] [data-lowest] [role=group] > span').first().textContent())!),
+          );
+        } else await expect(bar).toBeHidden();
+      });
+
+      test('(e) a product no source sells says it is not on sale', async ({ page }) => {
+        await withBuild(page, null, '/gpu/no-such-card-1234gb');
+        await expect(page.locator('main')).toContainText(/δεν πωλείται|not on sale/, { timeout: 20_000 });
+      });
+
+      test('(f) under two weeks of history: «Μαζεύουμε ιστορικό» with the first date in place of the chart', async ({ page }) => {
+        // Any category (the rule is the same for all): the first one whose build has such a model.
+        let hit: { cat: string; m: Entry } | null = null;
+        for (const cat of ['mousepad', 'headphones', 'mouse', 'monitor', 'gpu']) {
+          try {
+            hit = { cat, m: await anEntry(page, cat, `${cat}-under-14-days`, (x) => x.history.length > 0 && new Set(x.history.map((p) => p.d)).size < 14) };
+            break;
+          } catch {
+            /* none in this category */
+          }
+        }
+        test.skip(!hit, 'no model with under 14 days of history in this build');
+        const { cat, m } = hit!;
+        await withBuild(page, null, `/${cat}/${m.slug}`);
+        const first = m.history.reduce((a, p) => (p.d < a ? p.d : a), m.history[0].d).split('-').reverse().join('/');
+        await expect(page.locator('[data-price-history] [data-collecting]')).toContainText(new RegExp(`(Παρακολουθούμε αυτό το προϊόν από τις|We have been tracking this product since) ${first}`), { timeout: 20_000 });
+      });
+    });
+  }
 });

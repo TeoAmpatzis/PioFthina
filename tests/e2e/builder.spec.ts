@@ -14,8 +14,9 @@ const TEXT = {
   review: { el: 'Σύνοψη', en: 'Review' },
   retry: { el: 'Δοκιμή ξανά', en: 'Try again' },
   // Budget chips in whole euros, the sign on the language's side (task 14, #30).
-  b1500: { el: '1.500 €', en: '€1,500' },
-  b1000: { el: '1.000 €', en: '€1,000' },
+  // Budget row of the guide (Task 4.1 BUDGET_PRESETS): 900 / 1.300 / 1.800 / 2.500 / 2.500 € +.
+  b1800: { el: '1.800 €', en: '€1,800' },
+  b900: { el: '900 €', en: '€900' },
 } as const;
 
 async function fresh(page: Page, lang: Lang, url: string, build?: object) {
@@ -41,7 +42,15 @@ const shortControls = (page: Page) =>
         const r = e.getBoundingClientRect();
         if (r.width === 0 || r.height === 0 || e.closest('[hidden]')) return false;
         if (e.tagName === 'A' && e.closest('p, li') && !e.className.includes('tap')) return false;
-        return r.height < 43.5;
+        if (r.height >= 43.5) return false;
+        // Only a named icon button (TierLabel's «;»: a 24 px circle) may take its touch target from its ::before
+        // (10 px past each side), and only when that target is ≥ 44 px both ways.
+        if (e.tagName !== 'BUTTON' || !e.getAttribute('aria-label')) return true;
+        const b = getComputedStyle(e, '::before');
+        const tall = r.height - 2 * parseFloat(b.top) >= 43.5;
+        const wide = r.width - 2 * parseFloat(b.left) >= 43.5;
+        const inside = r.left + parseFloat(b.left) >= 0 && r.right - parseFloat(b.left) <= innerWidth;
+        return !(b.content !== 'none' && b.position === 'absolute' && tall && wide && inside);
       })
       .map((e) => `${e.tagName} "${(e.textContent ?? e.getAttribute('aria-label') ?? '').trim().slice(0, 30)}" ${Math.round(e.getBoundingClientRect().height)}px`),
   );
@@ -54,11 +63,11 @@ const foldUse = (page: Page) =>
     return card ? card.getBoundingClientRect().top + (bar?.getBoundingClientRect().height ?? 0) : null;
   });
 
-/** Start → gaming, 1500 € → "Build it for me": a real build in the part list (saved in `pcBuild`). */
+/** Start → gaming, 1800 € → "Build it for me": a real build in the part list (saved in `pcBuild`). */
 async function autoBuild(page: Page, lang: Lang) {
   await fresh(page, lang, '/builder');
   await page.getByRole('button', { name: new RegExp(`^${TEXT.gaming[lang]}`) }).click();
-  await page.getByRole('button', { name: TEXT.b1500[lang], exact: true }).click();
+  await page.getByRole('button', { name: TEXT.b1800[lang], exact: true }).click();
   const auto = page.getByRole('button', { name: TEXT.buildForMe[lang] });
   await expect(auto).toBeEnabled({ timeout: 20_000 });
   await auto.click();
@@ -89,7 +98,7 @@ for (const size of [
         page.on('pageerror', (e) => errors.push(e.message));
         await fresh(page, lang, '/builder');
         await page.getByRole('button', { name: new RegExp(`^${TEXT.gaming[lang]}`) }).click();
-        await page.getByRole('button', { name: TEXT.b1500[lang], exact: true }).click();
+        await page.getByRole('button', { name: TEXT.b1800[lang], exact: true }).click();
         // "Costs at least X € today" as soon as use and budget are set.
         await expect(page.locator('[data-minimum]')).toBeVisible({ timeout: 20_000 });
         const auto = page.getByRole('button', { name: TEXT.buildForMe[lang] });
@@ -105,7 +114,7 @@ for (const size of [
         await expect(page.locator('[data-not-loaded]')).toHaveCount(0);
         const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('pcBuild') ?? '{}'));
         expect(saved.use).toBe('gaming');
-        expect(saved.budget).toBe(1500);
+        expect(saved.budget).toBe(1800);
         expect(typeof saved.cpu).toBe('string');
         expect(await noOverflow(page)).toBe(true);
         if (phone) expect(await shortControls(page)).toEqual([]);
@@ -188,7 +197,7 @@ for (const width of [360, 1366]) {
       test.setTimeout(180_000);
       await fresh(page, 'en', '/builder?mode=quick');
       for (const line of ['cpu', 'psu', 'storage', 'storage2', 'case', 'fan']) {
-        await page.locator(`[data-line=${line}]`).getByRole('button', { name: 'Choose', exact: true }).click();
+        await page.locator(`[data-line=${line}]`).getByRole('button', { name: /^Choose/ }).click();
         const dialog = page.getByRole('dialog');
         const picker = dialog.locator(`[data-picker=${line}]`);
         await expect(picker.locator('li.card').first()).toBeVisible({ timeout: 20_000 });
@@ -287,17 +296,17 @@ test.describe('a step file that fails (Review Focus 3)', () => {
   });
 });
 
-test('CPU step pages by card: "Show more" counts the cards left and disappears once all are shown', async ({ page }) => {
+test('CPU step pages by card: numbered pages of 24 cards, the last page holds the rest', async ({ page }) => {
   await fresh(page, 'en', '/builder?step=cpu');
   const cards = page.locator('[data-picker=cpu] [data-card=cpu]');
   await expect(cards.first()).toBeVisible({ timeout: 20_000 });
-  const more = page.locator('[data-picker=cpu]').getByRole('button', { name: /^Show more \(\d+\)$/ });
-  while (await more.count()) {
-    const before = await cards.count();
-    const left = Number((await more.innerText()).match(/\d+/)![0]);
-    await more.click();
-    await expect(cards).toHaveCount(before + Math.min(left, 24));
-  }
+  const nav = page.locator('[data-picker=cpu]').getByRole('navigation', { name: 'Result pages' });
+  await expect(nav).toBeVisible();
+  await expect(nav.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('[data-picker=cpu]').getByRole('button', { name: /^Show more/ })).toHaveCount(0);
+  await nav.getByRole('button', { name: 'Next page' }).click();
+  await expect(nav.getByRole('button', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page');
+  await expect(cards.first()).toBeVisible();
 });
 
 for (const width of [360, 1366]) {
@@ -308,10 +317,10 @@ for (const width of [360, 1366]) {
       await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
       await autoBuild(page, 'en');
       // A second drive, fans × 3 and another shop for the CPU.
-      await page.locator('[data-line=storage2]').getByRole('button', { name: 'Choose', exact: true }).click();
+      await page.locator('[data-line=storage2]').getByRole('button', { name: /^Choose/ }).click();
       await page.getByRole('dialog').getByRole('button', { name: 'Choose', exact: true }).first().click();
       await expect(page.locator('[data-line=storage2] .font-semibold').first()).toBeVisible({ timeout: 20_000 });
-      const fanChoose = page.locator('[data-line=fan]').getByRole('button', { name: 'Choose', exact: true });
+      const fanChoose = page.locator('[data-line=fan]').getByRole('button', { name: /^Choose/ });
       if (await fanChoose.count()) {
         await fanChoose.click();
         await page.getByRole('dialog').locator('[data-picker=fan]').getByRole('button', { name: 'Choose', exact: true }).first().click();
@@ -348,14 +357,14 @@ for (const width of [360, 1366]) {
       expect(q.get('storage2')).toBeTruthy();
       expect(q.get('fanQty')).toBe('3');
       expect(q.get('use')).toBe('gaming');
-      expect(q.get('budget')).toBe('1500');
+      expect(q.get('budget')).toBe('1800');
       expect(q.get('n.cpu')).toBeTruthy();
 
       // Copy list: one line per part, "Category: title — price — shop — URL", total, date, the share link last.
       await page.locator('[data-copy=list]').click();
       const text = await page.evaluate(() => navigator.clipboard.readText());
       const lines = text.split(/\r?\n/); // the Windows clipboard gives CRLF
-      expect(lines[0]).toBe('BuildDraft.gr · My build');
+      expect(lines[0]).toBe('PioFthina · My build');
       for (const name of ['Processor', 'Motherboard', 'Graphics card', 'Storage', 'Second drive', 'Case', 'Power supply']) {
         expect(lines.find((l) => l.startsWith(`${name}: `)), name).toMatch(/ — .+ — .+ — https?:\/\//);
       }
@@ -466,7 +475,7 @@ test('saved builds: save, rename, duplicate, delete with confirmation; open asks
   expect(named.map((b) => b.name)).toEqual(['Gaming B']);
   // "Build it for me" with a named build open: asked, then the named build stays as saved.
   await page.getByRole('button', { name: 'Use and budget' }).click();
-  await page.getByRole('button', { name: TEXT.b1000.en, exact: true }).click();
+  await page.getByRole('button', { name: TEXT.b900.en, exact: true }).click();
   const auto = page.getByRole('button', { name: TEXT.buildForMe.en });
   await expect(auto).toBeEnabled({ timeout: 20_000 });
   // The budget picked just now is an edit of the open build; the automatic build must not change it any further.
@@ -478,7 +487,7 @@ test('saved builds: save, rename, duplicate, delete with confirmation; open asks
   const after = await saved();
   expect(after.active).toBeNull();
   expect(JSON.stringify(Object.values(after.builds as Record<string, { build: unknown }>)[0].build)).toBe(keep);
-  expect((await stored(page)).budget).toBe(1000);
+  expect((await stored(page)).budget).toBe(900);
 });
 test('"Build it for me" stops when the browser refuses to close the open named build, and says so', async ({ page }) => {
   test.setTimeout(120_000);
@@ -535,4 +544,73 @@ test('Copy list waits for the shop links, and says when they failed', async ({ p
   release();
   await expect(page.locator('[data-links=missing]')).toBeVisible({ timeout: 20_000 });
   await expect(list).toBeEnabled();
+});
+
+// ---- Task 3.8: entry from the guide, the free budget field, a part that is no longer sold ----
+const cpuKey = async (page: Page) => {
+  const file = await (await page.request.get('/data/builder/cpu.json')).json();
+  const row = Object.fromEntries(file.cols.map((c: string, i: number) => [c, file.rows[0][i]]));
+  return `${row.chip}|${row.coolerIncluded ?? '?'}`;
+};
+
+test('a build that came from the guide shows the guide bar; from=guide stays in the address; without it no bar', async ({ page }) => {
+  test.setTimeout(120_000);
+  const key = encodeURIComponent(await cpuKey(page));
+  await fresh(page, 'el', `/builder?from=guide&v=2&cpu=${key}&budget=1300`);
+  const bar = page.locator('[data-from-guide]');
+  await expect(bar).toContainText('Ήρθες από τον οδηγό: 1.300 €. Άλλαξε ό,τι θέλεις.', { timeout: 20_000 });
+  await expect(bar.getByRole('link', { name: 'Πίσω στον οδηγό' })).toBeVisible();
+  // viewParams' replaceState (mode switch) removes only mode/step.
+  await page.getByRole('radio', { name: /Βήμα-βήμα/ }).click();
+  await expect.poll(() => new URL(page.url()).searchParams.get('step')).toBe('cpu');
+  expect(new URL(page.url()).searchParams.get('from')).toBe('guide');
+  await page.getByRole('radio', { name: /Λίστα εξαρτημάτων/ }).click();
+  await expect.poll(() => new URL(page.url()).searchParams.get('mode')).toBe('quick');
+  expect(new URL(page.url()).searchParams.get('from')).toBe('guide');
+  // The first edit makes the build the user's own: the share parameters go, from=guide stays, the bar keeps its amount.
+  await page.locator('[data-line=cpu]').getByRole('button', { name: /^Αφαίρεση/ }).click();
+  await expect.poll(() => new URL(page.url()).searchParams.has('cpu')).toBe(false);
+  expect(new URL(page.url()).searchParams.get('from')).toBe('guide');
+  await expect(bar).toContainText('Ήρθες από τον οδηγό: 1.300 €.');
+  // A direct visit (no guide entry in the history) goes to a fresh /guide, and the bar goes with it; from the guide's own button the way back keeps the answers (guide.spec).
+  await bar.getByRole('link', { name: 'Πίσω στον οδηγό' }).click();
+  await expect(page).toHaveURL(/\/guide$/);
+  await expect(page.locator('[data-guide-title]')).toHaveText('Βρες το PC σου βήμα-βήμα'); // bare /guide = the intro (V4 board step 0)
+  await expect(bar).toHaveCount(0);
+  // Without the key: no bar.
+  await fresh(page, 'el', `/builder?v=2&cpu=${key}&budget=1300`);
+  await expect(page.locator('[data-line=cpu]')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('[data-from-guide]')).toHaveCount(0);
+});
+
+test('without a budget in the link the guide bar shows the build total, and the English text', async ({ page }) => {
+  test.setTimeout(120_000);
+  const key = encodeURIComponent(await cpuKey(page));
+  await fresh(page, 'en', `/builder?from=guide&v=2&cpu=${key}`);
+  const bar = page.locator('[data-from-guide]');
+  await expect(bar).toContainText(/You came from the guide: €[\d,]+\. Change anything you like\./, { timeout: 20_000 });
+  await expect(bar.getByRole('link', { name: 'Back to the guide' })).toBeVisible();
+});
+
+test('the budget field reads "1.300" as 1300; "2.500 € +" moves the focus to the field', async ({ page }) => {
+  await fresh(page, 'el', '/builder');
+  const field = page.getByLabel('Άλλο ποσό');
+  await expect(field).toBeVisible();
+  await field.fill('1.300');
+  await expect.poll(async () => (await stored(page)).budget).toBe(1300);
+  await expect(page.getByRole('button', { name: '1.300 €', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await field.fill('1300 €');
+  await expect.poll(async () => (await stored(page)).budget).toBe(1300);
+  await field.fill('1,300');
+  await expect.poll(async () => (await stored(page)).budget).toBe(1300);
+  await page.getByRole('button', { name: '2.500 € +', exact: true }).click();
+  await expect(field).toBeFocused();
+});
+
+test('a saved part the data no longer has shows "no longer sold" in its place, with "Choose another"', async ({ page }) => {
+  await fresh(page, 'el', '/builder?mode=quick', { gpu: 'skroutz:no-such-card' });
+  const row = page.locator('[data-line=gpu]');
+  await expect(row).toContainText('δεν πωλείται', { timeout: 20_000 });
+  await row.getByRole('button', { name: 'Διάλεξε άλλο' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
 });

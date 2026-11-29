@@ -21,7 +21,7 @@ export default function FanPlanPanel({ state, lang }: { state: BuilderState; lan
 export function FanQty({ state, lang }: { state: BuilderState; lang: Lang }) {
   const t = (x: Text) => tr(lang, x);
   const { fanQty, setFanQty } = state;
-  const btn = 'tap-square grid place-items-center rounded-lg p-1.5 text-muted edge hover:bg-hover hover:text-fg disabled:opacity-40 dark:ring-0';
+  const btn = 'tap-square grid place-items-center rounded-lg p-1.5 bg-sunken text-muted ring-1 ring-inset ring-line hover:bg-hover hover:text-fg disabled:opacity-40';
   return (
     <div className="flex items-center gap-2 text-sm">
       <span className="text-muted">{t(B.quantity)}</span>

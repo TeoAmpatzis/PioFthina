@@ -35,11 +35,20 @@ describe('isUnusual (H7, price rule 4)', () => {
 });
 
 describe('sortOffers', () => {
-  it('orders by total (price + shipping when known), then price', () => {
-    const a = offer(100, 10); // 110
-    const b = offer(105, 0); // 105
-    const c = offer(95, 12); // 107
-    expect(sortOffers([a, b, c]).map((o) => o.id)).toEqual([b.id, c.id, a.id]);
+  it('orders by product price', () => {
+    const a = offer(100, 10); // total 110
+    const b = offer(105, 0); // total 105
+    const c = offer(95, 12); // total 107
+    expect(sortOffers([a, b, c]).map((o) => o.id)).toEqual([c.id, a.id, b.id]);
+  });
+
+  it('at the same price, an offer with known shipping comes first; then the id', () => {
+    const unknown = offer(100, null);
+    const known = offer(100, 5);
+    expect(sortOffers([unknown, known]).map((o) => o.id)).toEqual([known.id, unknown.id]);
+    const x = offer(100, 5, { id: 'skroutz:zz' });
+    const y = offer(100, 5, { id: 'bestprice:aa' });
+    expect(sortOffers([x, y]).map((o) => o.id)).toEqual(['bestprice:aa', 'skroutz:zz']);
   });
 
   it('an offer with unknown shipping comes after a known-total offer of the same price', () => {
@@ -65,9 +74,9 @@ describe('sortOffers', () => {
     // The cached best total is 60 € under the listing price: another shop's offer, so not this one's total.
     const wrong = offer(200, 2, { total: 142 });
     const known = offer(199, 2); // 201
-    const sorted = sortOffers([known, wrong]);
-    expect(sorted.map((o) => o.id)).toEqual([wrong.id, known.id]); // 200 (unknown) before 201
-    expect(sorted[0]).toMatchObject({ shipping: null, total: null, merchant: null });
+    const sorted = sortOffers([wrong, known]);
+    expect(sorted.map((o) => o.id)).toEqual([known.id, wrong.id]); // 199 first, by product price
+    expect(sorted[1]).toMatchObject({ shipping: null, total: null, merchant: null });
   });
 
   it('a one-listing model gives that one offer', () => {
@@ -128,15 +137,15 @@ describe('offerTotal: price + shipping, so every row adds up', () => {
     expect(offerTotal(offer(200, 2, { total: 142 }))).toBeNull();
   });
 
-  it('the order follows the shown totals', () => {
+  it('the order is by product price, not by the shown total', () => {
     const a = offer(100, 4, { total: 102 }); // shown 104 (cached 102 is within 2%)
     const b = offer(103, 0); // 103
-    expect(sortOffers([a, b]).map((o) => o.id)).toEqual([b.id, a.id]);
+    expect(sortOffers([b, a]).map((o) => o.id)).toEqual([a.id, b.id]);
   });
 });
 
 describe('product page strings', () => {
-  const keys = ['toShop', 'shopsTitle', 'offerShop', 'offerShipping', 'offerTotal', 'offerAvailability', 'offerChecked', 'noShipping', 'lowestTotal', 'withShipping', 'keySpecs', 'specYes', 'showAllOffers', 'openShop', 'newTab'] as const;
+  const keys = ['shopsTitle', 'offerShop', 'offerShipping', 'offerAvailability', 'offerChecked', 'noShipping', 'keySpecs', 'specYes', 'showAllOffers', 'openShop', 'newTab'] as const;
 
   it.each(keys)('%s has Greek and English text', (k) => {
     const t = UI[k];
@@ -146,8 +155,7 @@ describe('product page strings', () => {
     expect(t.en).not.toMatch(/[α-ωά-ώ]/i);
   });
 
-  it('the shop button reads as the brief says; unknown shipping as the glossary (docs/phase1/glossary.md)', () => {
-    expect(UI.toShop).toEqual({ el: 'Στο κατάστημα', en: 'To the shop' });
+  it('unknown shipping reads as the glossary (docs/phase1/glossary.md); the shop button is «Δες στο <πηγή>» (ui/sourceStrings)', () => {
     expect(UI.noShipping).toEqual({ el: 'Μεταφορικά: άγνωστα', en: 'Shipping: unknown' });
     expect('shippingNotKnown' in UI).toBe(false);
   });

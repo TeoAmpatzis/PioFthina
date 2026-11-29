@@ -11,6 +11,9 @@ export function builderParams(): URLSearchParams {
   return location.pathname === '/builder' ? new URLSearchParams(location.search) : new URLSearchParams();
 }
 
+/** The guide opened this build (`from=guide`; not a share parameter, so it stays when the share parameters go). */
+export const isFromGuide = (p: URLSearchParams): boolean => p.get('from') === 'guide';
+
 /** Replace (not push) the builder's parameters; the page stays "/builder". */
 export function writeBuilderParams(change: (p: URLSearchParams) => void) {
   if (location.pathname !== '/builder') return;

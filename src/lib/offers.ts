@@ -29,10 +29,9 @@ export function offerTotal(l: BaseListing): number | null {
 }
 
 /**
- * The offers in the table's order: by total (offerTotal: price + shipping, when the offer's own shipping is known),
- * else by price; at the same amount an offer with a known total comes first (its shipping is certain), then the lower
- * price, then the id (a stable order). Every offer goes through ownTotal, so a cached total of another offer of the
- * product is unknown here as it is on the category page. The input is not changed.
+ * The shops table order (decision 10, owner 2026-11-17): product price, then offers with a known total first, then id.
+ * Every offer still goes through ownTotal, so a cached total of another offer of the product is unknown here as it is
+ * on the category page. The input is not changed.
  */
 export function sortOffers<L extends BaseListing>(listings: L[]): L[] {
   return listings
@@ -45,11 +44,9 @@ export function sortOffers<L extends BaseListing>(listings: L[]): L[] {
 }
 
 function compareOffers(a: BaseListing, at: number | null, b: BaseListing, bt: number | null): number {
-  const amount = (at ?? a.price) - (bt ?? b.price);
-  if (amount !== 0) return amount;
+  if (a.price !== b.price) return a.price - b.price;
   const known = (at == null ? 1 : 0) - (bt == null ? 1 : 0);
   if (known !== 0) return known;
-  if (a.price !== b.price) return a.price - b.price;
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 }
 

@@ -8,7 +8,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, CATEGORY_IDS, segmentOptions, type CategoryConfig } from '../../src/lib/categories';
 import { matchesGroup } from '../../src/lib/categoryRules';
-import { decodeList, defaultFilters, type CategoryData, type Filters, type Segment } from '../../src/lib/data';
+import { decodeList, type CategoryData, type Filters, type Segment } from '../../src/lib/data';
+import { defaultFilters } from '../../src/lib/filtering';
 import { listFile } from '../../src/lib/derive';
 import { createFacetHandler, facetCounts, type FacetAnswer, type FacetCounts, type FacetRequest } from '../../src/lib/facets';
 import { createFacetsClient, type FacetWorkerLike } from '../../src/lib/facetsClient';
@@ -66,7 +67,9 @@ function referenceCounts<L extends BaseListing>(
 ): FacetCounts {
   const d = defaultFilters(cfg.groups);
   const run = (without: Partial<Filters>) => filterCatalogue(all, { ...f, ...without }, cfg, history, imported);
-  const count = (products: ReturnType<typeof run>, test: (l: L) => boolean) => products.filter((p) => test(p.listing)).length;
+  // Distinct models (familyKey), as «x από N μοντέλα»: a model with three offers counts once.
+  const models = (products: ReturnType<typeof run>) => new Set(products.map((p) => p.familyKey)).size;
+  const count = (products: ReturnType<typeof run>, test: (l: L) => boolean) => models(products.filter((p) => test(p.listing)));
   const groupProducts = run({ groups: d.groups });
   const groups = Object.fromEntries(cfg.groups.map((g) => [g, count(groupProducts, (l) => matchesGroup(cfg, l, g))]));
   const sourceProducts = run({ sources: d.sources });
@@ -75,18 +78,23 @@ function referenceCounts<L extends BaseListing>(
   const segment: Record<Segment, number> = {
     main: 0,
     pro: 0,
-    all: segmentProducts.length,
+    all: models(segmentProducts),
   };
   for (const s of cfg.segments?.middle ?? []) segment[s.value] = 0;
-  for (const p of segmentProducts) segment[p.family.segment] = (segment[p.family.segment] ?? 0) + 1;
-  const sale = run({ saleOnly: true }).length;
-  const low = run({ lowOnly: true }).length;
+  for (const p of new Map(segmentProducts.map((p) => [p.familyKey, p])).values()) segment[p.family.segment] = (segment[p.family.segment] ?? 0) + 1;
+  const sale = models(run({ saleOnly: true }));
+  const low = models(run({ lowOnly: true }));
+  // V4: the «Προσφορές και μεταφορικά» switches; hidden filters (quick chips, older links) have no sidebar list.
+  const declared = models(run({ declared: true }));
+  const ship = models(run({ ship: true }));
+  const two = models(run({ two: true }));
   const extra: FacetCounts['extra'] = {};
-  for (const x of cfg.extraFilters) {
+  for (const x of cfg.extraFilters.filter((x) => !x.hidden)) {
     const products = run({ extra: { ...f.extra, [x.key]: '' } });
+    x.prepare?.(all); // bucket filters learn their buckets on every listing, as facetCounts does (filterModels only when the filter is set)
     extra[x.key] = Object.fromEntries((options[x.key] ?? []).map((o) => [o.value, count(products, (l) => x.test(l, o.value))]));
   }
-  return { groups, sources, segment, sale, low, extra };
+  return { groups, sources, segment, sale, low, declared, ship, two, extra };
 }
 
 /** Seeded PRNG (mulberry32): the same 20 states every run. */
@@ -115,9 +123,15 @@ function randomFilters(r: () => number, cfg: CategoryConfig<BaseListing>, all: B
     if (words.length) f.query = pickOne(words).toLowerCase();
   }
   if (r() < 0.3) f.maxPrice = Math.round(pickOne(all).price * (0.5 + r()));
-  for (const x of cfg.extraFilters) if (r() < 0.25 && options[x.key]?.length) f.extra[x.key] = pickOne(options[x.key]).value;
+  // V4: a multi-choice filter may hold two values ("16gb,12gb": either).
+  for (const x of cfg.extraFilters)
+    if (r() < 0.25 && options[x.key]?.length)
+      f.extra[x.key] = [...new Set([pickOne(options[x.key]).value, ...(!x.single && r() < 0.4 ? [pickOne(options[x.key]).value] : [])])].join(',');
   f.saleOnly = r() < 0.15;
   f.lowOnly = r() < 0.15;
+  f.declared = r() < 0.1;
+  f.ship = r() < 0.1;
+  f.two = r() < 0.1;
   return f;
 }
 
@@ -504,5 +518,18 @@ describe('facetsClient', () => {
       await new Promise((r) => setTimeout(r, 0));
     }
     expect(await second).toEqual(gpuCounts(f2));
+  });
+});
+
+describe('sidebar options', () => {
+  it.each(CATEGORY_IDS)('%s: every filter has unique option values (they are React keys and URL values)', (cat) => {
+    const file = fileOf(cat);
+    if (!file) return;
+    const cfg = cfgOf(cat);
+    const ls = decodeList(file).latest.listings;
+    for (const [key, opts] of Object.entries(optionsOf(cfg, ls))) {
+      const values = opts.map((o: { value: string }) => o.value);
+      expect(values.filter((v: string, i: number) => values.indexOf(v) !== i), `${cat}.${key}`).toEqual([]);
+    }
   });
 });

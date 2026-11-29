@@ -1,0 +1,69 @@
+// Task 5.1: the text pages' content. The rule texts of «Πώς βγαίνουν οι τιμές» are the UI's own constants, and every
+// page has both languages for every string.
+import { describe, expect, it } from 'vitest';
+import { ABOUT, CONTACT, HOW_PRICES, PRIVACY, TERMS, type InfoPageContent } from '../../src/content/pages';
+import { LOW_MIN_DAYS } from '../../src/lib/data';
+import { LOWEST_MIN_DAYS } from '../../src/lib/deals';
+import { TIER_HELP, TIER_SOURCE } from '../../src/lib/tierText';
+import { DEAL } from '../../src/ui/dealStrings';
+import { PRICE } from '../../src/ui/priceStrings';
+
+type Both = { el: string; en: string };
+const pages: Record<string, InfoPageContent> = { ABOUT, HOW_PRICES, CONTACT, PRIVACY, TERMS };
+/** Every text of a section: heading, paragraphs, cards, bullets, table cells and note (V4 blocks). */
+const texts = (s: InfoPageContent['sections'][number]) => [s.heading, ...(s.paragraphs ?? []), ...(s.cards ?? []).flatMap((c) => [c.title, c.text]), ...(s.bullets ?? []), ...(s.table ? [...s.table.head, ...s.table.rows.flat()] : []), ...(s.note ? [s.note] : [])];
+const all = (p: InfoPageContent, lang: 'el' | 'en') => p.sections.flatMap(texts).map((t) => (typeof t === 'string' ? t : t[lang])).join('\n');
+
+describe('info pages', () => {
+  it.each(Object.keys(pages))('%s: every section has a heading, an anchor and text in Greek and English', (name) => {
+    const ids = new Set<string>();
+    for (const s of pages[name].sections) {
+      expect(s.id, `${name} section ${JSON.stringify(s.heading)}`).toBeTruthy();
+      expect(ids.has(s.id!), `${name}: duplicate id ${s.id}`).toBe(false);
+      ids.add(s.id!);
+      for (const t of texts(s)) {
+        expect(typeof t === 'string' ? t : t.el.trim(), name).toBeTruthy();
+        expect(typeof t === 'string' ? t : t.en.trim(), name).toBeTruthy();
+      }
+    }
+  });
+
+  it.each(['el', 'en'] as const)('HOW_PRICES (%s) repeats the UI texts, not a copy of them', (lang) => {
+    const text = all(HOW_PRICES, lang);
+    for (const t of [TIER_HELP.gpu[lang], TIER_HELP.cpu[lang], TIER_SOURCE[lang], PRICE.plusShipping[lang], PRICE.knownFrom[lang].split('{price}')[0], DEAL.confirmedHelp[lang], DEAL.low[lang]]) expect(text).toContain(t);
+  });
+
+  it('HOW_PRICES has the deals anchor and the method changes, newest first, starting with the V3 line', () => {
+    expect(HOW_PRICES.sections.find((s) => s.id === 'deals')).toBeTruthy();
+    const changes = HOW_PRICES.sections.find((s) => s.id === 'changes')!;
+    expect((changes.bullets![0] as Both).el).toBe('2026-11-18: νέα εμφάνιση· η μεγάλη τιμή είναι η φθηνότερη τιμή προϊόντος.');
+    expect((changes.bullets![0] as Both).en).toBe('2026-11-18: new look; the big price is the cheapest product price.');
+    const dates = changes.bullets!.map((b) => (b as Both).el.slice(0, 10));
+    expect([...dates].sort().reverse()).toEqual(dates);
+  });
+
+  it('the two "all-time low" rules wait for the same history, so one number in the text is true for both', () => {
+    expect(LOW_MIN_DAYS).toBe(LOWEST_MIN_DAYS);
+  });
+
+  it('the list/product rule text quotes the constant that rule runs on (data.ts LOW_MIN_DAYS)', () => {
+    const rule = HOW_PRICES.sections.find((s) => s.id === 'lowest')!.paragraphs![1] as Both;
+    expect(rule.el).toContain(`${LOW_MIN_DAYS} ημερών`);
+    expect(rule.en).toContain(`${LOW_MIN_DAYS} days`);
+  });
+
+  it('Terms makes exactly the four points of the brief (el and en)', () => {
+    const el = all(TERMS, 'el');
+    const en = all(TERMS, 'en');
+    for (const s of ['χωρίς εγγύηση', 'στο κατάστημα', 'PolyForm Noncommercial', 'εμπορικά σήματα']) expect(el).toContain(s);
+    for (const s of ['no guarantee', 'at the shop', 'PolyForm Noncommercial', 'trademarks']) expect(en).toContain(s);
+    expect(TERMS.sections.length).toBe(4);
+  });
+
+  it('About: 5 sources named, free without an account, photo removal in 1–2 days, nothing about other sites or 24 hours', () => {
+    const el = all(ABOUT, 'el');
+    for (const s of ['Skroutz', 'BestPrice', 'Snif', 'Shopflix', 'e-shop.gr', 'Δωρεάν, χωρίς λογαριασμό', 'συνήθως μέσα σε 1–2 ημέρες', 'Ιστορικό τιμών ενός χρόνου']) expect(el).toContain(s);
+    for (const s of ['24 ώρες', 'για πάντα', 'διαφημίσεις']) expect(el).not.toContain(s);
+    expect(all(ABOUT, 'en')).toContain('usually within 1–2 days');
+  });
+});

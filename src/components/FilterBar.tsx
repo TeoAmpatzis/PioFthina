@@ -1,12 +1,18 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 import type { BaseListing } from '../types';
-import { clearedFilters, type Filters } from '../lib/data';
+import { type Filters } from '../lib/data';
+import { activeFilterCount, clearedFilters, extraValues } from '../lib/filtering';
 import type { FacetCounts } from '../lib/facets';
+import type { ExtraFilter } from '../lib/categoryRules';
 import { groupName, segmentOptions, type CategoryConfig } from '../lib/categories';
 import { T, tr, useLang, type Text } from '../lib/i18n';
+import { formatPrice } from '../lib/format';
 import { SOURCES, SOURCE_NAMES } from '../lib/sources';
 import { RANGE_FIELDS, RANGE_UNITS } from '../lib/catalogueFilters';
 import { RangeSlider } from './catalogue/RangeSlider';
+import { priceBins } from './catalogue/priceBins';
+import { CV, FILTER_HELP, GROUP_HELP } from './catalogue/strings';
 import { UI } from '../ui/strings';
 
 const DEFAULT_BOUNDS: Record<string, { price: [number, number]; numeric?: [number, number]; step?: number }> = {
@@ -20,51 +26,143 @@ const DEFAULT_BOUNDS: Record<string, { price: [number, number]; numeric?: [numbe
   cooler: { price: [0, 400], numeric: [30, 190], step: 2 },
   'case-fan': { price: [0, 150] },
 };
+/** A list longer than this shows its first rows and «Δες άλλους N» (board). */
+const SHORT = 6;
+
+type Option = { value: string; label: Text; group?: string; sub?: string };
 
 interface Props<L extends BaseListing> {
   cfg: CategoryConfig<L>;
   filters: Filters;
   onChange: (f: Filters) => void;
-  options: Record<string, { value: string; label: Text }[]>;
+  options: Record<string, Option[]>;
   counts?: FacetCounts;
   bare?: boolean;
   top?: ReactNode;
   onSkip?: () => void;
-  coverage?: number;
   bounds?: {
     price?: [number, number];
     numeric?: [number, number];
   };
+  /** Every offer's product price: the price histogram (priceBins). */
+  prices?: number[];
 }
-/** A source-product filter sidebar; sheet edits use the parent's isolated draft. */
-export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onChange, options, counts, bare, top, onSkip, coverage, bounds }: Props<L>) {
+
+/** One folding section (board: 800 title, gradient count of the ticked values, chevron). Folded content stays in the page, hidden. */
+function Section({ title, help, picked, closed, children }: { title: string; help?: string; picked?: number; closed?: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(!closed || (picked ?? 0) > 0);
+  return (
+    <section className="cv-sec">
+      <h3>
+        <button type="button" className="cv-sec__head" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span>{title}</span>
+          {picked ? <span className="cv-sec__n ui-grad" aria-hidden="true">{picked}</span> : null}
+          <ChevronDown size={16} aria-hidden="true" className="cv-sec__chev" />
+        </button>
+      </h3>
+      <div hidden={!open} className="cv-sec__body">
+        {help && <p className="cv-sec__help">{help}</p>}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/** Rows past the first SHORT behind «Δες άλλους N» (kept in the page, hidden). */
+function More({ rows, label, less }: { rows: ReactNode[]; label: (n: number) => string; less: string }) {
+  const [all, setAll] = useState(false);
+  if (rows.length <= SHORT + 1) return <>{rows}</>;
+  return (
+    <>
+      {rows.slice(0, SHORT)}
+      <div hidden={!all}>{rows.slice(SHORT)}</div>
+      <button type="button" className="cv-more" aria-expanded={all} onClick={() => setAll(!all)}>
+        {all ? less : label(rows.length - SHORT)}
+      </button>
+    </>
+  );
+}
+
+/** The category's filter sidebar (V4 board): price histogram, folding multi-choice sections; the phone sheet edits a draft. */
+export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onChange, options, counts, bare, top, onSkip, bounds, prices }: Props<L>) {
   const lang = useLang();
   const t = (x: Text) => tr(lang, x);
   const set = <K extends keyof Filters>(key: K, value: Filters[K]) => onChange({ ...f, [key]: value });
   const toggle = <V,>(values: V[], value: V) => (values.includes(value) ? values.filter((v) => v !== value) : [...values, value]);
   const range = RANGE_FIELDS[cfg.id as keyof typeof RANGE_FIELDS];
   const fallback = DEFAULT_BOUNDS[cfg.id];
-  const check = (label: string, checked: boolean, change: () => void, count?: number, withCount = true) => (
-    <label className="catalogue-filter-option" key={label}>
+  const active = activeFilterCount(f, cfg.groups);
+  const check = (key: string, label: string, checked: boolean, change: () => void, count?: number, withCount = true) => (
+    <label className="catalogue-filter-option cv-opt" key={key}>
       <input type="checkbox" checked={checked} onChange={change} disabled={count === 0 && !checked} />
       <span>{label}</span>
       {withCount && <span className="catalogue-filter-count">{count ?? ''}</span>}
     </label>
   );
-  const section = (label: string, children: ReactNode) => (
-    <details className="catalogue-filter-section" open key={label}>
-      <summary onClick={bare ? (e) => e.preventDefault() : undefined}>{label}</summary>
-      <div className="catalogue-filter-options">{children}</div>
-    </details>
-  );
+  const pickExtra = (x: ExtraFilter<L>, value: string) => {
+    const now = extraValues(f.extra[x.key]);
+    const next = now.includes(value) ? now.filter((v) => v !== value) : x.single ? [value] : [...now, value];
+    set('extra', { ...f.extra, [x.key]: next.join(',') });
+  };
+  const extraRows = (x: ExtraFilter<L>) => {
+    const values = extraValues(f.extra[x.key]);
+    const opts = options[x.key] ?? [];
+    // An older link's value that is no option now ("?vram=16" = ≥ 16GB): ticked, so it can be taken off.
+    const legacy = values.filter((v) => !opts.some((o) => o.value === v)).map((v) => ({ value: v, label: x.legacy?.(v) ?? v }));
+    const row = (o: Option) => check(o.value, t(o.label), values.includes(o.value), () => pickExtra(x, o.value), counts?.extra[x.key]?.[o.value]);
+    if (!opts.some((o) => o.group)) return <More rows={[...legacy, ...opts].map(row)} label={(n) => t(CV.more(n))} less={t(CV.less)} />;
+    // The board's tree: maker heads, then series heads, then the chips.
+    const heads = [...new Set(opts.map((o) => o.group!))];
+    return (
+      <>
+        {legacy.map(row)}
+        {heads.map((g) => {
+          const mine = opts.filter((o) => o.group === g);
+          const n = mine.filter((o) => values.includes(o.value)).length;
+          return (
+            <details
+              className="cv-tree"
+              key={g}
+              // Open at first when it holds a ticked value; after that the reader's own toggling stays (not a controlled `open`).
+              ref={(el) => {
+                if (el && !el.dataset.init) {
+                  el.dataset.init = '1';
+                  el.open = n > 0;
+                }
+              }}
+            >
+              <summary className="cv-tree__head">
+                <span>{groupName(g, lang)}</span>
+                {n > 0 && <span className="cv-sec__n ui-grad">{n}</span>}
+              </summary>
+              {[...new Set(mine.map((o) => o.sub ?? ''))].map((s) => (
+                <div key={s} className="cv-tree__sub">
+                  {s && <p className="cv-tree__subhead">{groupName(s, lang)}</p>}
+                  {mine.filter((o) => (o.sub ?? '') === s).map(row)}
+                </div>
+              ))}
+            </details>
+          );
+        })}
+      </>
+    );
+  };
+  const priceMin = bounds?.price?.[0] ?? fallback?.price[0] ?? 0;
+  const priceMax = bounds?.price?.[1] ?? fallback?.price[1] ?? 2000;
+  const { edges, bars } = priceBins(prices ?? [], priceMin, priceMax);
+  // Square-root heights: one 900-offer bar no longer flattens the rest, and the shape still shows (V4 R2).
+  const peak = Math.sqrt(Math.max(1, ...bars));
+  const anyPrice = f.minPrice == null && f.maxPrice == null;
+  const money = (n: number) => formatPrice(n, lang).replace(/[.,]00(?=\D*$)/, '');
 
   return (
-    <div className={`catalogue-filters ${bare ? 'catalogue-sheet-filters' : ''}`}>
+    <div className={`catalogue-filters cv-filters ${bare ? 'catalogue-sheet-filters' : ''}`}>
       {!bare && (
-        <div className="catalogue-filters-heading">
-          <strong>{t(T.filters)}</strong>
-          <button type="button" className="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => onChange(clearedFilters(f, cfg.groups, false))}>
-            {t(T.reset)}
+        <div className="catalogue-filters-heading cv-filters__head">
+          <strong className="cv-filters__title">{t(T.filters)}</strong>
+          <button type="button" className="cv-clear" disabled={active === 0} onClick={() => onChange(clearedFilters(f, cfg.groups, false))}>
+            {t(CV.clear)}
+            {active > 0 ? ` (${active})` : ''}
           </button>
         </div>
       )}
@@ -74,48 +172,46 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
         </button>
       )}
       {top}
-      <div className="catalogue-filter-card">
+      <div className="catalogue-filter-card cv-card">
         <div className="catalogue-filter-search">
           <input type="search" aria-label={t(T.search)} placeholder={t(cfg.searchPlaceholder)} value={f.query} onChange={(e) => set('query', e.target.value)} />
         </div>
-        {section(
-          t(cfg.groupLabel),
-          cfg.groups.map((g) => check(groupName(g, lang), f.groups.includes(g), () => set('groups', toggle(f.groups, g)), counts?.groups[g])),
-        )}
-        {cfg.extraFilters.map((x) =>
-          section(
-            t(x.label),
-            (options[x.key] ?? []).map((o) =>
-              check(
-                t(o.label),
-                f.extra[x.key] === o.value,
-                () =>
-                  set('extra', {
-                    ...f.extra,
-                    [x.key]: f.extra[x.key] === o.value ? '' : o.value,
-                  }),
-                counts?.extra[x.key]?.[o.value],
-              ),
-            ),
-          ),
-        )}
-        {section(
-          t(T.source),
-          SOURCE_NAMES.map((source) =>
-            check(SOURCES[source].label, f.sources.includes(source), () => set('sources', toggle(f.sources, source)), counts?.sources[source]),
-          ),
-        )}
-        {cfg.segments &&
-          section(
-            t(T.segment),
-            segmentOptions(cfg).map((s) => check(t(s.label), f.segment === s.value, () => set('segment', s.value), counts?.segment[s.value])),
+        <section className="cv-sec cv-price">
+          <div className="cv-price__head">
+            <h3>{t(CV.price)}</h3>
+            <span>{anyPrice ? t(CV.allPrices) : `${f.minPrice != null ? money(f.minPrice) : money(priceMin)} – ${f.maxPrice != null ? money(f.maxPrice) : money(priceMax)}`}</span>
+          </div>
+          {prices && prices.length > 0 && (
+            // A pointer shortcut over the slider (the slider and its two fields are the accessible control): not in the tab order.
+            <div className="cv-hist" aria-hidden="true">
+              {bars.map((n, i) => {
+                const lo = edges[i];
+                const hi = edges[i + 1];
+                // The first bar also holds everything below, the last everything above: they set no lower / upper limit.
+                const first = i === 0;
+                const last = i === bars.length - 1;
+                const bottom = first ? null : lo;
+                const top = last ? null : hi;
+                const on = !anyPrice && (f.minPrice == null || hi > f.minPrice + 0.5) && (f.maxPrice == null || lo < f.maxPrice - 0.5);
+                return (
+                  <button
+                    type="button"
+                    key={i}
+                    tabIndex={-1}
+                    className="cv-hist__bar"
+                    data-state={n === 0 ? 'none' : on ? 'on' : anyPrice ? 'all' : 'off'}
+                    style={{ height: n === 0 ? '3px' : `${Math.max(8, Math.round((100 * Math.sqrt(n)) / peak))}%` }}
+                    title={`${first ? `≤ ${money(hi)}` : last ? `${money(lo)} +` : t(CV.priceBar(money(lo), money(hi)))} · ${t(CV.offers(n))}`}
+                    onClick={() => onChange(f.minPrice === bottom && f.maxPrice === top ? { ...f, minPrice: null, maxPrice: null } : { ...f, minPrice: bottom, maxPrice: top })}
+                  />
+                );
+              })}
+            </div>
           )}
-        {section(
-          t(UI.cataloguePrice),
           <RangeSlider
-            minBound={bounds?.price?.[0] ?? fallback?.price[0] ?? 0}
-            maxBound={bounds?.price?.[1] ?? fallback?.price[1] ?? 2000}
-            step={5}
+            minBound={priceMin}
+            maxBound={priceMax}
+            step={priceMax - priceMin > 500 ? 5 : 1}
             unit="€"
             minValue={f.minPrice}
             maxValue={f.maxPrice}
@@ -124,41 +220,66 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
             maxAriaLabel={t(T.maxPriceLabel)}
             fromPlaceholder={t(UI.catalogueFrom)}
             toPlaceholder={t(UI.catalogueTo)}
-          />,
+          />
+        </section>
+        {/* Motherboards: the main sockets are the pills above the list (platform, then its sockets); the sidebar has the full socket tree. */}
+        {cfg.id !== 'mobo' && (
+          <Section title={t(cfg.groupLabel)} help={GROUP_HELP[cfg.id] && t(GROUP_HELP[cfg.id])} picked={f.groups.length}>
+            {cfg.groups.map((g) => check(g, groupName(g, lang), f.groups.includes(g), () => set('groups', toggle(f.groups, g)), counts?.groups[g]))}
+          </Section>
         )}
-        {range &&
-          section(
-            t(range.label),
-            <>
-              <RangeSlider
-                minBound={bounds?.numeric?.[0] ?? fallback?.numeric?.[0] ?? 0}
-                maxBound={bounds?.numeric?.[1] ?? fallback?.numeric?.[1] ?? 1000}
-                step={fallback?.step ?? 5}
-                unit={RANGE_UNITS[cfg.id] ?? ''}
-                minValue={f.numericMin}
-                maxValue={f.numericMax}
-                onChange={(min, max) => onChange({ ...f, numericMin: min, numericMax: max })}
-                minAriaLabel={`${t(range.label)} ${t(UI.catalogueFrom)}`}
-                maxAriaLabel={`${t(range.label)} ${t(UI.catalogueTo)}`}
-                fromPlaceholder={t(UI.catalogueFrom)}
-                toPlaceholder={t(UI.catalogueTo)}
-              />
-              {coverage != null && (
-                <p className="catalogue-coverage">
-                  {t(UI.catalogueCoverage)} {coverage}%
-                </p>
-              )}
-              {check(t(UI.catalogueUnknown), f.includeUnknown !== false, () => set('includeUnknown', f.includeUnknown === false), undefined, false)}
-            </>,
+        {cfg.extraFilters
+          .filter((x) => !x.hidden)
+          .map((x, i) => (
+            <Section key={x.key} title={t(x.label)} help={FILTER_HELP[cfg.id]?.[x.key] && t(FILTER_HELP[cfg.id][x.key])} picked={extraValues(f.extra[x.key]).length} closed={x.closed || i >= 4}>
+              {extraRows(x)}
+            </Section>
+          ))}
+        {cfg.segments && (
+          // Nothing ticked = all (the default, V4 R2); one choice at a time, a second click on it goes back to all.
+          <Section title={t(T.segment)} closed picked={f.segment === 'all' ? 0 : 1}>
+            {segmentOptions(cfg)
+              .filter((s) => s.value !== 'all')
+              .map((s) => check(s.value, t(s.label), f.segment === s.value, () => set('segment', f.segment === s.value ? 'all' : s.value), counts?.segment[s.value]))}
+          </Section>
+        )}
+        {range && (
+          <Section title={t(range.label)} closed picked={f.numericMin != null || f.numericMax != null ? 1 : 0}>
+            <RangeSlider
+              minBound={bounds?.numeric?.[0] ?? fallback?.numeric?.[0] ?? 0}
+              maxBound={bounds?.numeric?.[1] ?? fallback?.numeric?.[1] ?? 1000}
+              step={fallback?.step ?? 5}
+              unit={RANGE_UNITS[cfg.id] ?? ''}
+              minValue={f.numericMin}
+              maxValue={f.numericMax}
+              onChange={(min, max) => onChange({ ...f, numericMin: min, numericMax: max })}
+              minAriaLabel={`${t(range.label)} ${t(UI.catalogueFrom)}`}
+              maxAriaLabel={`${t(range.label)} ${t(UI.catalogueTo)}`}
+              fromPlaceholder={t(UI.catalogueFrom)}
+              toPlaceholder={t(UI.catalogueTo)}
+            />
+            {/* Unticked by default (V4 R2): ticked = only the parts that state the value (`unknown=0`). */}
+            {check('unknown', t(CV.statedOnly), f.includeUnknown === false, () => set('includeUnknown', f.includeUnknown === false), undefined, false)}
+          </Section>
+        )}
+        <Section title={t(CV.shop)} closed picked={f.sources.length}>
+          {SOURCE_NAMES.map((source) =>
+            check(source, SOURCES[source].label, f.sources.includes(source), () => set('sources', toggle(f.sources, source)), counts?.sources[source]),
           )}
-        {section(
-          t(T.sales),
-          <>
-            {check(t(T.saleOnly), f.saleOnly, () => set('saleOnly', !f.saleOnly), counts?.sale)}
-            {check(t(UI.catalogueFamilyLow), f.lowOnly, () => set('lowOnly', !f.lowOnly), counts?.low)}
-          </>,
-        )}
+        </Section>
+        <Section title={t(CV.dealsShip)} closed picked={[f.declared, f.ship, f.lowOnly, f.two].filter(Boolean).length}>
+          {check('declared', t(CV.declared), !!f.declared, () => set('declared', !f.declared), counts?.declared)}
+          {check('ship', t(CV.ship), !!f.ship, () => set('ship', !f.ship), counts?.ship)}
+          {check('low', t(CV.low), f.lowOnly, () => set('lowOnly', !f.lowOnly), counts?.low)}
+          {check('two', t(CV.two), !!f.two, () => set('two', !f.two), counts?.two)}
+        </Section>
+        <label className="cv-last">
+          <span>{t(CV.confirmedOnly)}</span>
+          {counts?.sale != null && <span className="catalogue-filter-count">{counts.sale}</span>}
+          <input type="checkbox" className="cv-switch" checked={f.saleOnly} onChange={() => set('saleOnly', !f.saleOnly)} />
+        </label>
       </div>
     </div>
   );
 }
+

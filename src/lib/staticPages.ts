@@ -20,13 +20,17 @@ export function withMeta(html: string, meta: Meta): string {
   content('property="og:url"', meta.canonical);
   for (const p of ['property="og:title"', 'name="twitter:title"']) content(p, meta.title);
   for (const p of ['property="og:description"', 'name="twitter:description"']) content(p, meta.description);
+  if (meta.noindex) {
+    if (!html.includes('</head>')) throw new Error('staticPages: index.html has no </head>');
+    html = html.replace('</head>', () => '  <meta name="robots" content="noindex" />\n  </head>');
+  }
   return html;
 }
 
 /** file name in dist → HTML, for every category, fixed page and model (the sitemap's addresses, Greek: the default language). */
 export function staticPages(indexHtml: string, models: Record<string, ModelChunk[]>): Record<string, string> {
   const files: Record<string, string> = {};
-  for (const page of [...CATEGORY_LIST, 'builder', 'parts', ...INFO_PAGES]) files[`${page}/index.html`] = withMeta(indexHtml, pageMeta(`/${page}`, 'el'));
+  for (const page of [...CATEGORY_LIST, 'builder', 'parts', 'deals', 'list', 'guide', ...INFO_PAGES]) files[`${page}/index.html`] = withMeta(indexHtml, pageMeta(`/${page}`, 'el'));
   for (const cat of CATEGORY_LIST) {
     for (const chunk of models[cat] ?? []) {
       for (const e of Object.values(chunk.models)) {

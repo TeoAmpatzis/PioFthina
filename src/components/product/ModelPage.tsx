@@ -1,39 +1,61 @@
 // A model's page, /<cat>/<slug> (step 4): the address handling (task 5: title, breadcrumbs, the moved /
 // no-longer-available / loading states), then the header and the shops table (task 6), price history (task 7), fit
 // with the saved build and add / replace (task 8).
-import { PackageX } from 'lucide-react';
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { ExternalLink } from 'lucide-react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CATEGORIES, type CategoryConfig } from '../../lib/categories';
-import { groupModels, ownTotal } from '../../lib/data';
+import { formatPrice, groupModels, ownTotal } from '../../lib/data';
 import { tr, useLang } from '../../lib/i18n';
 import { applyMeta, pageMeta, productJsonLd } from '../../lib/pageMeta';
 import type { Slot } from '../../lib/slots';
 import { guardMoved, resolveModel, type ModelResolution } from '../../lib/modelData';
 import { checkedAt, sortOffers } from '../../lib/offers';
+import { headlinePrice, type Headline } from '../../lib/priceHeadline';
 import { navigate, onUrlChange } from '../../lib/router';
 import { hasProductSelection, readProductSelection, resolveProductSelection, type ProductSelection } from '../../lib/productSelection';
-import { CATS, href } from '../../shell/nav';
-import { PageTitle } from '../../shell/PageTitle';
-import type { BaseListing, Category, ModelChunk, ModelEntry, MouseListing } from '../../types';
+import { useFlowBar } from '../../shell/flowBar';
+import { CATS, catCrumbs, href } from '../../shell/nav';
+import type { BaseListing, Category, ModelChunk, ModelEntry, SourceName } from '../../types';
 import { LinkButton } from '../../ui/Button';
-import { Breadcrumbs, type Crumb } from '../../ui/nav';
+import { Breadcrumbs, StaleNotice, type Crumb, type StaleIn } from '../../ui/nav';
+import { isStale, sellerLine } from '../../ui/PriceCell';
+import { PRICE } from '../../ui/priceStrings';
+import { SHOP_REL } from '../../ui/SourceButton';
+import { seeOn } from '../../ui/sourceStrings';
 import { ErrorState, SkeletonRows } from '../../ui/states';
 import { UI } from '../../ui/strings';
-import { Alternatives } from './Alternatives';
 import type { ProductFitView } from './fitUi';
-import { OffersTable } from './OffersTable';
-import { PriceHistory } from './PriceHistory';
-import { CompareButton } from '../compare/CompareButton';
-import { MouseColours, mouseOffers } from './MouseColours';
+import { useTrayVisible } from '../compare/CompareTray';
+import { COMPARE_ENABLED } from '../../lib/compare/flag';
+import { isComparable } from '../../lib/compare/refs';
 import { ProductHeader } from './ProductHeader';
-import { ReportError } from './ReportError';
-import { SpecGroups } from './SpecGroups';
+import { PRODUCT } from './productStrings';
 import { Variants } from './Variants';
 import './product.css';
 
 type State = { for: string; res: ModelResolution } | { for: string; error: string } | null;
 
 const ProductWithFit = lazy(() => import('./fitUi').then((m) => ({ default: m.ProductWithFit })));
+// Everything below the header: one lazy chunk (./productMore, G9), requested together with the model's data (the
+// effect below), each section drawn inside its anchor when it arrives.
+const more = () => import('./productMore');
+const OffersTable = lazy(() => more().then((m) => ({ default: m.OffersTable })));
+const OfferGroups = lazy(() => more().then((m) => ({ default: m.OfferGroups })));
+const Faq = lazy(() => more().then((m) => ({ default: m.Faq })));
+const CompareButton = lazy(() =>
+  import('../compare/CompareButton').then((m) => ({
+    default: m.CompareButton,
+  })),
+);
+const HeartButton = lazy(() => import('../mylist/HeartButton').then((m) => ({ default: m.HeartButton })));
+// The two rare states (no longer sold, a selection that no longer exists): their code loads only then.
+const rare = () => import('./RareStates');
+const Gone = lazy(() => rare().then((m) => ({ default: m.Gone })));
+const SelectionUnavailable = lazy(() => rare().then((m) => ({ default: m.SelectionUnavailable })));
+const PriceHistory = lazy(() => more().then((m) => ({ default: m.PriceHistory })));
+const SpecGroups = lazy(() => more().then((m) => ({ default: m.SpecGroups })));
+const Alternatives = lazy(() => more().then((m) => ({ default: m.Alternatives })));
+const ReportError = lazy(() => more().then((m) => ({ default: m.ReportError })));
 
 export default function ModelPage({ cat, slug }: { cat: Category; slug: string }) {
   const lang = useLang();
@@ -48,29 +70,40 @@ export default function ModelPage({ cat, slug }: { cat: Category; slug: string }
 
   useEffect(() => {
     let live = true;
+    void more(); // the sections' code, in parallel with the data
     resolveModel(cat, slug).then(
       (found) => {
         if (!live) return;
         const res = guardMoved(found, slug, left.current);
         // An old address, or another spelling / letter case of the model's (task 13): the canonical one replaces it
         // (no history entry), query string and hash kept.
-        if (res.kind === 'moved') navigate(`/${cat}/${res.slug}${location.search}${location.hash}`, { replace: true });
+        if (res.kind === 'moved')
+          navigate(`/${cat}/${res.slug}${location.search}${location.hash}`, {
+            replace: true,
+          });
         else setState({ for: id, res });
       },
-      (e: unknown) => live && setState({ for: id, error: e instanceof Error ? e.message : String(e) }),
+      (e: unknown) =>
+        live &&
+        setState({
+          for: id,
+          error: e instanceof Error ? e.message : String(e),
+        }),
     );
     return () => {
       live = false;
     };
   }, [cat, slug, id, attempt]);
 
-  const catName = tr(lang, CATS[cat].name);
-  const crumbs = (last: string) => [{ label: tr(lang, UI.home), href: '/' }, { label: catName, href: href.category(cat) }, { label: last }];
+  const crumbs = (last: string) => catCrumbs(lang, cat, last);
   const mine = state && state.for === id ? state : null;
 
   // The tab title names the model once it is known (App leaves model pages' titles to this page); until then, and on
   // the gone / error states, the category's.
-  const name = mine && 'res' in mine && mine.res.kind === 'ok' ? (selection && resolveProductSelection(mine.res.entry.listings, selection)?.title) || mine.res.entry.chip : null;
+  const name =
+    mine && 'res' in mine && mine.res.kind === 'ok'
+      ? (selection && resolveProductSelection(mine.res.entry.listings, selection)?.title) || mine.res.entry.chip
+      : null;
   const listings = mine && 'res' in mine && mine.res.kind === 'ok' ? mine.res.entry.listings : null;
   const gone = !!mine && 'res' in mine && mine.res.kind === 'gone';
   useEffect(() => {
@@ -79,11 +112,25 @@ export default function ModelPage({ cat, slug }: { cat: Category; slug: string }
       return;
     }
     const prices = listings.map((l) => l.price);
-    const data = { name, low: Math.min(...prices), high: Math.max(...prices), shops: new Set(listings.map((l) => l.source)).size };
+    const data = {
+      name,
+      low: Math.min(...prices),
+      high: Math.max(...prices),
+      shops: new Set(listings.map((l) => l.source)).size,
+    };
     const meta = pageMeta(`/${cat}/${slug}`, lang, data);
     applyMeta(meta, productJsonLd(meta, data));
     return () => document.head.querySelector('script[data-jsonld]')?.remove();
   }, [name, listings, cat, slug, lang, gone]);
+  // «Είδες πρόσφατα» (pfRecent:v1): loaded, not imported, so the product page's first download does not grow.
+  const seen = mine && 'res' in mine && mine.res.kind === 'ok' ? mine.res.entry : null;
+  useEffect(() => {
+    if (seen)
+      void import('../../lib/recent').then(
+        (r) => r.recordVisit({ cat, slug: seen.slug, name: seen.chip }),
+        () => undefined,
+      );
+  }, [seen, cat]);
 
   if (!mine) return <SkeletonRows />;
   if ('error' in mine) {
@@ -103,28 +150,43 @@ export default function ModelPage({ cat, slug }: { cat: Category; slug: string }
       return <SkeletonRows />;
     case 'gone':
       return (
-        <div className="flex flex-col items-start gap-4">
-          <PageTitle crumbs={crumbs(slug)} title={UI.goneTitle} subtitle={UI.goneText} />
-          <LinkButton variant="primary" icon={PackageX} href={href.category(cat)}>
-            {tr(lang, UI.goneAction)}
-          </LinkButton>
-        </div>
+        <Suspense fallback={<SkeletonRows />}>
+          <Gone cat={cat} crumbs={crumbs(slug)} />
+        </Suspense>
       );
     case 'ok':
-      if (requested && (!selection || !resolveProductSelection(res.entry.listings, selection))) return (
-        <div className="flex flex-col items-start gap-4" data-selection-unavailable>
-          <PageTitle crumbs={crumbs(res.entry.chip)} title={{ el: 'Η επιλογή προϊόντος δεν είναι διαθέσιμη', en: 'Product selection unavailable' }} subtitle={{ el: 'Η συγκεκριμένη καταχώριση δεν βρέθηκε. Μπορείς να δεις τις διαθέσιμες εναλλακτικές της οικογένειας.', en: 'This listing could not be found. You can view the available family alternatives.' }} />
-          <LinkButton href={`/${cat}/${res.entry.slug}`} variant="secondary">{tr(lang, { el: 'Προβολή οικογένειας προϊόντων', en: 'View product family' })}</LinkButton>
-        </div>
-      );
+      if (requested && (!selection || !resolveProductSelection(res.entry.listings, selection)))
+        return (
+          <Suspense fallback={<SkeletonRows />}>
+            <SelectionUnavailable cat={cat} slug={res.entry.slug} crumbs={crumbs(res.entry.chip)} />
+          </Suspense>
+        );
       return res.entry.parts ? (
         <Suspense fallback={<SkeletonRows />}>
           <ProductWithFit slot={cat as Slot} entry={res.entry} builtAt={res.builtAt} selection={selection ?? undefined}>
-            {(fit) => <Product key={res.entry.key} cat={cat} entry={res.entry} sources={res.sources} crumbs={crumbs(res.entry.chip)} fit={fit} selection={selection ?? undefined} />}
+            {(fit) => (
+              <Product
+                key={res.entry.key}
+                cat={cat}
+                entry={res.entry}
+                sources={res.sources}
+                crumbs={crumbs(res.entry.chip)}
+                fit={fit}
+                selection={selection ?? undefined}
+              />
+            )}
           </ProductWithFit>
         </Suspense>
       ) : (
-        <Product key={res.entry.key} cat={cat} entry={res.entry} sources={res.sources} crumbs={crumbs(res.entry.chip)} fit={null} selection={selection ?? undefined} />
+        <Product
+          key={res.entry.key}
+          cat={cat}
+          entry={res.entry}
+          sources={res.sources}
+          crumbs={crumbs(res.entry.chip)}
+          fit={null}
+          selection={selection ?? undefined}
+        />
       );
     default: {
       const never: never = res;
@@ -133,65 +195,197 @@ export default function ModelPage({ cat, slug }: { cat: Category; slug: string }
   }
 }
 
-type ProductProps = { cat: Category; entry: ModelEntry; sources: ModelChunk['sources']; crumbs: Crumb[]; selection?: ProductSelection };
+type ProductProps = {
+  cat: Category;
+  entry: ModelEntry;
+  sources: ModelChunk['sources'];
+  crumbs: Crumb[];
+  selection?: ProductSelection;
+};
 
-/** The model's page proper: title, header, shops table, price history, fit with the build. */
+/** The model's page proper (V4 board Product): hero, the «Ενότητες» bar, offers, history, fit with the build, specs, FAQ. */
 function Product({ cat, entry, sources, crumbs, fit, selection }: ProductProps & { fit: ProductFitView | null }) {
+  const lang = useLang();
   const cfg = CATEGORIES[cat] as unknown as CategoryConfig<BaseListing>;
   // The model as the category page groups it (same ownTotal, same column values); every listing of the entry is this
   // one model, so the key is the entry's.
   const selected = selection ? resolveProductSelection(entry.listings, selection) : null;
-  const listings = useMemo(() => selected ? [selected] : entry.listings, [entry, selected]);
-  const model = useMemo(() => groupModels(listings.map(ownTotal), { ...cfg, modelKey: () => entry.key })[0], [cfg, entry, listings]);
+  const listings = useMemo(() => (selected ? [selected] : entry.listings), [entry, selected]);
+  const model = useMemo(
+    () =>
+      groupModels(listings.map(ownTotal), {
+        ...cfg,
+        modelKey: () => entry.key,
+      })[0],
+    [cfg, entry, listings],
+  );
   const offers = useMemo(() => sortOffers(entry.listings), [entry]);
-  // Mice: a colour narrows the shops table (the family view only; a selected offer keeps its own presentation).
-  // The state belongs to this model: the page gives each model its own Product (key), so it starts at "all".
-  const [colour, setColour] = useState<string | null>(null);
-  const shown = useMemo(() => mouseOffers(offers as (BaseListing & { colour?: string | null })[], cat === 'mouse' ? colour : null), [offers, cat, colour]);
+  // The big price (decision 10): the offers' first row, or the selected offer.
+  const head = useMemo(() => headlinePrice(selected ? [selected] : offers)!, [selected, offers]);
   const siblings = selected ? offers.filter((l) => l.source !== selected.source || l.id !== selected.id) : [];
+  // The sources of this model's offers last read more than 24 h ago (the category page's notice, for this model).
+  const staleIn: StaleIn = Object.entries(sources).flatMap(([s, v]) =>
+    v.updatedAt && isStale(v.updatedAt) && entry.listings.some((l) => l.source === s)
+      ? [
+          {
+            source: s as SourceName,
+            cat,
+            category: CATS[cat].name,
+            updatedAt: v.updatedAt,
+          },
+        ]
+      : [],
+  );
+  const name = selected?.title ?? entry.chip;
+  const tabs = [
+    ['prices', PRODUCT.tabPrices],
+    ['history', PRODUCT.tabHistory],
+    ...(fit?.show ? [['fit', PRODUCT.tabFit] as const] : []),
+    ['specs', PRODUCT.tabSpecs],
+    ['faq', PRODUCT.tabFaq],
+  ] as const;
   return (
     <div className="product-page">
-      <Breadcrumbs items={selected ? [...crumbs.slice(0, -1), { label: entry.chip, href: `/${cat}/${entry.slug}` }, { label: selected.title }] : crumbs} />
-      <div className="flex flex-col gap-8">
-        <ProductHeader
-          cfg={cfg}
-          model={{ ...model, chip: selected?.title ?? entry.chip }}
-          photo={entry.photo}
-          cheapest={selected ? ownTotal(selected) : offers[0]}
-          action={
-            <>
-              {fit?.header}
-              <CompareButton item={{ cat, slug: entry.slug, ...(selected ? { selection: { source: selected.source, id: selected.id } } : {}) }} name={selected?.title ?? entry.chip} />
-            </>
-          }
-          selected={!!selected}
-          checked={checkedAt(sources, (selected ?? offers[0]).source)}
-          variants={<Variants cat={cat} entry={entry} />}
-        />
-        {cat === 'mouse' && !selected && <MouseColours listings={entry.listings as unknown as MouseListing[]} value={colour} onChange={setColour} />}
-        {selected && <OffersTable cat={cat} chip={entry.chip} offers={[selected]} sources={sources} selectedSource />}
-        {(!selected || siblings.length > 0) &&
-        <OffersTable
-          key={`${entry.key} ${colour ?? ''}`}
-          cat={cat}
-          chip={entry.chip}
-          offers={selected ? siblings : shown}
-          sources={sources}
-          alternatives={!!selected}
-          familySlug={entry.slug}
-          // Graphics cards: the builder picks a card (an offer), so each offer has its verdict and button.
-          fitLine={fit?.offerLine}
-          fitAction={fit?.offerAction}
-        />}
-        <div className={`product-analysis ${fit?.show ? 'product-analysis-with-fit' : ''}`}>
-        <PriceHistory entry={entry} />
-        {/* The check and the section (only with a saved build): a chunk loaded after the first paint. */}
-        {fit?.runner}
+      <ProductHeader
+        cfg={cfg}
+        model={{ ...model, chip: name }}
+        entry={entry}
+        photo={entry.photo}
+        head={head}
+        crumbs={
+          <Breadcrumbs items={selected ? [...crumbs.slice(0, -1), { label: entry.chip, href: `/${cat}/${entry.slug}` }, { label: selected.title }] : crumbs} />
+        }
+        action={
+          fit ? (
+            fit.header
+          ) : (
+            <a href={href.category(cat)} className="ui-btn ui-btn--secondary tap">
+              {tr(lang, PRODUCT.similar)}
+            </a>
+          )
+        }
+        compare={
+          COMPARE_ENABLED && isComparable(cat) ? (
+            <Suspense fallback={<div className="product-cmp-room" />}>
+              <CompareButton
+                item={{
+                  cat,
+                  slug: entry.slug,
+                  ...(selected
+                    ? {
+                        selection: { source: selected.source, id: selected.id },
+                      }
+                    : {}),
+                }}
+                name={name}
+              />
+            </Suspense>
+          ) : undefined
+        }
+        report={
+          <Suspense fallback={<div className="product-report" />}>
+            <ReportError name={name} />
+          </Suspense>
+        }
+        checked={checkedAt(sources, head.listing.source)}
+        variants={<Variants cat={cat} entry={entry} />}
+      />
+      {/* In-page links, not ARIA tabs: every section is on the page, and the address stays the model's. */}
+      <nav aria-label={tr(lang, PRODUCT.tabs)} data-product-tabs className="product-nav">
+        <div className="product-nav-bar">
+          {tabs.map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="tap">
+              {tr(lang, label)}
+            </a>
+          ))}
+          <span className="product-nav-end">
+            <span className="product-nav-name">{name}</span>
+            <span className="disp num product-nav-price">{formatPrice(head.amount, lang)}</span>
+            <a href={head.listing.url} target="_blank" rel="nofollow noopener noreferrer" className="ui-btn ui-btn--primary ui-cta">
+              {tr(lang, PRODUCT.toShop)}
+              <span className="sr-only">{` (${sellerLine(lang, head.listing.source, head.listing.merchant)}, ${tr(lang, UI.newTab)})`}</span>
+            </a>
+          </span>
         </div>
-        <SpecGroups cat={cat} listings={listings} estimate={selected ? undefined : entry.lengthEstimate} />
-        <Alternatives cat={cat} icon={cfg.icon} alternatives={entry.alternatives} />
-        <ReportError name={selected?.title ?? entry.chip} />
+      </nav>
+      <div className="product-wrap product-body">
+        <div id="prices" className="product-section">
+          <Suspense fallback={<div className="product-offers-room" />}>
+            {selected && <OffersTable cat={cat} chip={entry.chip} offers={[selected]} sources={sources} selectedSource />}
+            {selected ? (
+              siblings.length > 0 && <OffersTable cat={cat} chip={entry.chip} offers={siblings} sources={sources} alternatives familySlug={entry.slug} />
+            ) : (
+              <OfferGroups
+                key={entry.key}
+                cat={cat}
+                chip={entry.chip}
+                offers={offers}
+                sources={sources}
+                // Graphics cards: the builder picks a card (an offer), so each offer has its verdict and button.
+                fitLine={fit?.offerLine}
+                fitAction={fit?.offerAction}
+                openAll={!!fit?.show}
+              />
+            )}
+          </Suspense>
+          <StaleNotice staleIn={staleIn} cat={cat} />
+        </div>
+        <div id="history" className="product-section">
+          <Suspense fallback={<div className="product-history-room" />}>
+            <PriceHistory cat={cat} entry={entry} />
+          </Suspense>
+        </div>
+        {/* The check and the section (only with a saved build): a chunk loaded after the first paint. */}
+        <div id={fit?.show ? 'fit' : undefined} className="product-section empty:hidden">
+          {fit?.runner}
+        </div>
+        <div id="specs" className="product-section">
+          <Suspense fallback={null}>
+            <SpecGroups cat={cat} listings={listings} estimate={selected ? undefined : entry.lengthEstimate} />
+          </Suspense>
+        </div>
+        <div id="faq" className="product-section">
+          <Suspense fallback={null}>
+            <Faq cat={cat} entry={entry} />
+          </Suspense>
+        </div>
+        <Suspense fallback={null}>
+          <Alternatives cat={cat} icon={cfg.icon} entry={entry} />
+        </Suspense>
       </div>
+      <PriceBar head={head} heart={<HeartButton cat={cat} slug={entry.slug} price={Math.min(...entry.listings.map((x) => x.price))} name={name} />} />
     </div>
+  );
+}
+
+/**
+ * Phones and tablets (NavMob «price» flow bar): the big price, the list heart and «Δες στο <πηγή>», floating where the
+ * bottom bar sits (src/shell/flowBar.ts: one bar at a time); the compare tray wins while it shows.
+ */
+function PriceBar({ head, heart }: { head: Headline; heart: ReactNode }) {
+  const lang = useLang();
+  useFlowBar('price');
+  const tray = useTrayVisible(false);
+  if (tray) return null;
+  const l = head.listing;
+  return (
+    <>
+      <div aria-hidden="true" className="no-print product-bar-room lg:hidden" />
+      <div data-price-bar className="no-print product-bar lg:hidden">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <span data-bar-price className="disp num product-bar-price">
+            {formatPrice(head.amount, lang)}
+          </span>
+          <span className="truncate text-xs text-muted">{tr(lang, head.kind === 'plus' ? PRICE.plusShipping : PRICE.finalPrice)}</span>
+        </div>
+        <span className="product-bar-heart">
+          <Suspense fallback={null}>{heart}</Suspense>
+        </span>
+        <LinkButton variant="primary" icon={ExternalLink} href={l.url} target="_blank" rel={SHOP_REL} className="ui-cta min-h-12 shrink-0">
+          {seeOn(lang, l.source)}
+          <span className="sr-only">{` (${sellerLine(lang, l.source, l.merchant)}, ${tr(lang, UI.newTab)})`}</span>
+        </LinkButton>
+      </div>
+    </>
   );
 }

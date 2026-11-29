@@ -1,6 +1,7 @@
 import { CircleCheck, Info, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { tr, useLang } from '../lib/i18n';
+import { onBackdrop } from '../lib/backdrop';
+import { tr, useLang, type Text } from '../lib/i18n';
 import { Button } from './Button';
 import { UI } from './strings';
 
@@ -8,13 +9,15 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 
 /**
  * Bottom sheet (phones): slides up (transform only), backdrop fades; Esc, backdrop tap and × close it;
- * focus moves in and returns to the opener. `inline` renders it in place, open, for the catalogue.
+ * focus moves in and returns to the opener. `side="right"` makes it the board's right drawer (min(640px, 100%),
+ * full height: builder picker, filters). `inline` renders it in place, open, for the catalogue.
  */
 export function BottomSheet({
   open,
   title,
   onClose,
   footer,
+  side = 'bottom',
   inline = false,
   children,
 }: {
@@ -22,9 +25,11 @@ export function BottomSheet({
   title: string;
   onClose: () => void;
   footer?: ReactNode;
+  side?: 'bottom' | 'right';
   inline?: boolean;
   children: ReactNode;
 }) {
+  const drawer = side === 'right';
   const lang = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -57,13 +62,17 @@ export function BottomSheet({
       role="dialog"
       aria-modal={inline ? undefined : true}
       aria-labelledby={titleId}
-      className={`ui-pop flex max-h-[85vh] flex-col rounded-b-none ${inline ? '' : 'ui-enter-sheet fixed inset-x-0 bottom-0 z-50'}`}
+      className={`flex flex-col ${drawer ? 'ui-drawer w-[min(640px,100%)]' : 'ui-sheet max-h-[85vh]'} ${
+        inline ? (drawer ? 'h-[28rem]' : '') : drawer ? 'ui-enter-drawer fixed inset-y-0 right-0 z-50' : 'ui-enter-sheet fixed inset-x-0 bottom-0 z-50'
+      }`}
     >
-      <div className="flex justify-center pt-2" aria-hidden="true">
-        <span className="h-1 w-10 rounded-full bg-line-strong" />
-      </div>
-      <div className="flex items-center justify-between gap-3 px-4 py-2">
-        <h2 id={titleId} className="text-lg font-semibold">
+      {!drawer && (
+        <div className="flex justify-center pt-2" aria-hidden="true">
+          <span className="ui-sheet__handle" />
+        </div>
+      )}
+      <div className={`flex items-center justify-between gap-3 px-4 ${drawer ? 'pt-4 pb-2' : 'py-2'}`}>
+        <h2 id={titleId} className="disp text-2xl">
           {title}
         </h2>
         <Button variant="ghost" icon={X} iconOnly onClick={onClose}>
@@ -77,7 +86,7 @@ export function BottomSheet({
   if (inline) return panel;
   return (
     <>
-      <div className="ui-enter-fade fixed inset-0 z-40 bg-fg/40" onClick={onClose} aria-hidden="true" />
+      <div className="ui-scrim ui-enter-fade fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
       {panel}
     </>
   );
@@ -112,7 +121,7 @@ export function Dialog({
   }, [open, inline]);
   const box = (
     <>
-      <h2 id={titleId} className="text-lg font-semibold">
+      <h2 id={titleId} className="disp text-2xl">
         {title}
       </h2>
       <div className="mt-2 text-sm text-muted">{children}</div>
@@ -121,7 +130,7 @@ export function Dialog({
   );
   if (inline) {
     return (
-      <div role="dialog" aria-labelledby={titleId} className="ui-pop w-full max-w-md p-5">
+      <div role="dialog" aria-labelledby={titleId} className="ui-dialog w-full max-w-md p-[22px]">
         {box}
       </div>
     );
@@ -131,8 +140,8 @@ export function Dialog({
       ref={ref}
       aria-labelledby={titleId}
       onClose={onClose}
-      onClick={(e) => e.target === ref.current && onClose()}
-      className="ui-pop ui-enter-pop w-[min(28rem,calc(100vw-2rem))] p-5 text-fg backdrop:bg-fg/40"
+      onClick={(e) => onBackdrop(e, onClose)}
+      className="ui-dialog ui-enter-pop w-[min(28rem,calc(100vw-2rem))] p-[22px]"
     >
       {box}
     </dialog>
@@ -148,6 +157,21 @@ export function Toast({ tone = 'info', text, action }: { tone?: 'info' | 'succes
       <p className="min-w-0 flex-1 text-sm text-fg">{text}</p>
       {action}
     </div>
+  );
+}
+
+/** A toast with a dismiss button, for a region that is already on the page (the compare tray keeps its own, so the message is announced). */
+export function DismissibleToast({ text, onClose }: { text: Text; onClose: () => void }) {
+  const lang = useLang();
+  return (
+    <Toast
+      text={tr(lang, text)}
+      action={
+        <button type="button" className="tap shrink-0" onClick={onClose} aria-label={tr(lang, UI.close)}>
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
+      }
+    />
   );
 }
 

@@ -28,12 +28,11 @@ describe('P2-002: the homepage leaves out implausible drops', () => {
     const other = { ...listing, id: 'two', source: 'bestprice', price: 2 * price } as BaseListing; // confirms the price
     const entry = { key: 'family', slug: 'family', chip: 'Family', listings: [listing, other], history: [] as ModelEntry['history'] } as ModelEntry;
     const chunks = [{ v: 1, builtAt: at, sources: {}, models: { family: entry } }] as ModelChunk[];
-    return homeFile({ gpu: latest }, { gpu: chunks }, auto, {} as BuilderFiles['slots'], at).deals;
+    return homeFile({ gpu: latest }, { gpu: chunks }, auto, {} as BuilderFiles['slots'], at);
   };
-  it(`a ${HOME_MAX_DROP}% drop is listed, a larger one is not`, () => {
-    expect(feed(100 - HOME_MAX_DROP)).toHaveLength(1);
-    expect(feed(100 - HOME_MAX_DROP - 2)).toEqual([]);
-    expect(feed(2)).toEqual([]);
+  it(`a ${HOME_MAX_DROP}% drop is listed, a larger one is not (the category tile reads the listed deals)`, () => {
+    expect(feed(100 - HOME_MAX_DROP).deals).toHaveLength(1);
+    for (const price of [100 - HOME_MAX_DROP - 2, 2]) expect(feed(price).deals).toEqual([]);
   });
 });
 

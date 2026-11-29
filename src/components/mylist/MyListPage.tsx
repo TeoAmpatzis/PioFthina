@@ -1,0 +1,360 @@
+// "My list" (/list, gates G1 + G2; V4 board MyList.dc.html full|move|empty): the products this browser keeps, each with
+// its price today and what it did since it was saved, plus the saved PC builds and the comparison this browser holds.
+// `?items=…` opens someone else's list read-only: nothing is written to this browser until the button is pressed.
+import { Heart, Info, Lock, MonitorSmartphone, Share2, TrendingDown, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { onBackdrop } from '../../lib/backdrop';
+import { CATEGORY_LIST } from '../../lib/routes';
+import { formatPrice } from '../../lib/format';
+import { fill, tr, useLang } from '../../lib/i18n';
+import { productImage } from '../../lib/images';
+import { LIST_MAX, useMyList, type ListItem } from '../../lib/myList';
+import { parseShare, shareSearch } from '../../lib/myListShare';
+import { headlinePrice } from '../../lib/priceHeadline';
+import { navigate, useQuery } from '../../lib/router';
+import { CATS, href } from '../../shell/nav';
+import type { SavedBuild } from '../../lib/savedBuilds';
+import type { Category } from '../../types';
+import { Button } from '../../ui/Button';
+import { Breadcrumbs } from '../../ui/nav';
+import { Photo } from '../../ui/Photo';
+import { PriceBlock } from '../../ui/PriceBlock';
+import { PillTabs } from '../../ui/Segmented';
+import { Sparkline } from '../../ui/Sparkline';
+import { UI } from '../../ui/strings';
+import { PAGE_LIST } from './listPageStrings';
+import { LIST } from './myListStrings';
+import { fall, useEntries, type Loaded } from './useDrops';
+import './mylist.css';
+
+/** Every row, loaded or not, has this much room (a name on two lines, the price block, the change line): CLS 0. */
+const ROW = 'ui-card flex min-h-[9.5rem] items-start gap-3 p-3';
+
+/** Also the home page's "Your list" rows (shell/HomeSections.tsx). */
+export function Row({ item, saved, loaded, onRemove }: { item: Pick<ListItem, 'cat' | 'slug'>; saved?: ListItem; loaded?: Loaded; onRemove?: () => void }) {
+  const lang = useLang();
+  const entry = loaded?.status === 'ok' ? loaded.entry : null;
+  const name = entry?.chip ?? item.slug.replace(/-/g, ' ');
+  const change = saved && loaded?.status === 'ok' ? fall(saved, loaded.price) : null;
+  const diff = fill(tr(lang, (change ?? 0) > 0 ? LIST.down : LIST.up), { price: formatPrice(Math.abs(change ?? 0) / 100, lang) });
+  return (
+    <li className={ROW} data-list-item={`${item.cat}/${item.slug}`}>
+      <Photo image={entry ? productImage(item.cat, entry.key, entry.photo) : null} size="md" icon={CATS[item.cat].icon} alt="" />
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted">{tr(lang, CATS[item.cat].one ?? CATS[item.cat].name)}</span>
+        <a href={href.model(item.cat, entry?.slug ?? item.slug)} className="line-clamp-2 min-h-10 font-semibold leading-5 text-fg [overflow-wrap:anywhere] hover:text-accent">
+          {name}
+        </a>
+        {!loaded && <span className="ui-skeleton h-6 w-24" aria-hidden="true" />}
+        {entry && <PriceBlock headline={headlinePrice(entry.listings)!} size="md" />}
+        {loaded?.status === 'gone' && <span className="text-sm text-muted">{tr(lang, LIST.gone)}</span>}
+        {loaded?.status === 'error' && <span className="text-sm text-danger-fg">{tr(lang, LIST.failed)}</span>}
+        {change != null && (
+          <span data-change={change > 0 ? 'down' : change < 0 ? 'up' : 'same'} className={`ui-num text-sm font-medium ${change > 0 ? 'text-drop' : change < 0 ? 'text-danger-fg' : 'text-muted'}`}>
+            {change === 0 ? tr(lang, LIST.same) : diff}
+          </span>
+        )}
+      </div>
+      {onRemove && (
+        <Button variant="ghost" icon={X} iconOnly className="tap-square shrink-0" title={fill(tr(lang, LIST.removeOf), { name })} aria-label={fill(tr(lang, LIST.removeOf), { name })} onClick={onRemove}>
+          {tr(lang, LIST.removeFrom)}
+        </Button>
+      )}
+    </li>
+  );
+}
+
+/** The page's row (board): photo, name, when and at what price it was saved, the line since then, today's price. */
+function Item({ item, saved, loaded, onRemove }: { item: Pick<ListItem, 'cat' | 'slug'>; saved?: ListItem; loaded?: Loaded; onRemove?: () => void }) {
+  const lang = useLang();
+  const entry = loaded?.status === 'ok' ? loaded.entry : null;
+  const name = entry?.chip ?? item.slug.replace(/-/g, ' ');
+  const change = saved && loaded?.status === 'ok' ? fall(saved, loaded.price) : null;
+  const pct = change && saved ? Math.round((Math.abs(change) / Math.round(saved.savedPrice * 100)) * 100) : 0;
+  const since = saved && loaded?.status === 'ok' ? [saved.savedPrice, ...loaded.entry.history.filter((p) => p.d > saved.savedAt).map((p) => p.min), loaded.price] : null;
+  const date = saved ? new Date(saved.savedAt).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-IE', { day: 'numeric', month: 'short' }) : '';
+  const link = href.model(item.cat, entry?.slug ?? item.slug);
+  return (
+    <li className="ui-gt list-item" data-list-item={`${item.cat}/${item.slug}`}>
+      <span className="list-photo"><Photo image={entry ? productImage(item.cat, entry.key, entry.photo) : null} size="md" icon={CATS[item.cat].icon} alt="" /></span>
+      <span className="list-head">
+        <span className="list-cat">{tr(lang, CATS[item.cat].one ?? CATS[item.cat].name)}</span>
+        <a className="list-name" href={link}>{name}</a>
+        {saved && (
+          <span className="list-saved num">
+            {fill(tr(lang, PAGE_LIST.saved), { date, price: formatPrice(saved.savedPrice, lang) })}
+            {change ? <span className={change > 0 ? 'list-chip list-chip--down' : 'list-chip list-chip--up'}>{tr(lang, change > 0 ? PAGE_LIST.cheaper : PAGE_LIST.dearer)}</span> : null}
+          </span>
+        )}
+      </span>
+      <span className="list-since">
+        {since ? (
+          <Sparkline pts={since} box={[200, 32]} width="100%" height={32} tone={change! > 0 ? 'ok' : change! < 0 ? 'up' : 'muted'} label={fill(tr(lang, PAGE_LIST.spark), { a: formatPrice(saved!.savedPrice, lang), b: formatPrice(loaded!.status === 'ok' ? loaded!.price : 0, lang) })} />
+        ) : <span className="list-spark-room" aria-hidden="true" />}
+        {loaded?.status === 'gone' && <span className="list-note">{tr(lang, LIST.gone)}</span>}
+        {loaded?.status === 'error' && <span className="list-note list-note--bad">{tr(lang, LIST.failed)}</span>}
+        {change != null && (
+          <span data-change={change > 0 ? 'down' : change < 0 ? 'up' : 'same'} className={`num list-change ${change > 0 ? 'list-change--down' : change < 0 ? 'list-change--up' : ''}`}>
+            {change === 0 ? tr(lang, LIST.same) : `${fill(tr(lang, change > 0 ? LIST.down : LIST.up), { price: formatPrice(Math.abs(change) / 100, lang) })} (${pct}%)`}
+          </span>
+        )}
+      </span>
+      <span className="list-price">
+        {!loaded && <span className="ui-skeleton h-6 w-24" aria-hidden="true" />}
+        {entry && <PriceBlock headline={headlinePrice(entry.listings)!} size="md" />}
+        <span className="list-actions">
+          <a className="ui-btn ui-btn--primary ui-cta tap list-cta" href={link} aria-label={fill(tr(lang, PAGE_LIST.pricesOf), { name })}>{tr(lang, PAGE_LIST.prices)}</a>
+          {onRemove && (
+            <Button variant="ghost" icon={X} iconOnly className="tap-square shrink-0" title={fill(tr(lang, LIST.removeOf), { name })} aria-label={fill(tr(lang, LIST.removeOf), { name })} onClick={onRemove}>
+              {tr(lang, LIST.removeFrom)}
+            </Button>
+          )}
+        </span>
+      </span>
+    </li>
+  );
+}
+
+function MoveDialog({ url, onClose }: { url: string; onClose: () => void }) {
+  const lang = useLang();
+  const ref = useRef<HTMLDialogElement>(null);
+  const [copied, setCopied] = useState<'copied' | 'failed' | null>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+  }, []);
+  const copy = () => (navigator.clipboard?.writeText(url) ?? Promise.reject(new Error('no clipboard'))).then(() => setCopied('copied'), () => setCopied('failed'));
+  return (
+    <dialog ref={ref} aria-labelledby="list-move-t" onClose={onClose} onClick={(e) => onBackdrop(e, onClose)} className="ui-dialog ui-enter-pop list-dlg">
+      <div className="list-dlg-head">
+        <h2 id="list-move-t" className="disp">{tr(lang, PAGE_LIST.moveTitle)}</h2>
+        <button type="button" className="ui-btn ui-btn--secondary ui-btn--icon tap-square" aria-label={tr(lang, PAGE_LIST.close)} onClick={() => ref.current?.close()}><X aria-hidden="true" className="h-4 w-4" /></button>
+      </div>
+      <p>{tr(lang, PAGE_LIST.moveText)}</p>
+      <div className="list-dlg-link">
+        <input className="ui-field" readOnly value={url} aria-label={tr(lang, PAGE_LIST.link)} onFocus={(e) => e.currentTarget.select()} />
+        <button type="button" className="ui-btn ui-btn--primary ui-cta tap" onClick={copy}>{tr(lang, PAGE_LIST.copy)}</button>
+      </div>
+      <span role="status" className="list-dlg-status">{copied && tr(lang, copied === 'copied' ? LIST.copied : LIST.copyFailed)}</span>
+      <p className="list-dlg-note"><Lock aria-hidden="true" className="h-4 w-4 shrink-0" />{tr(lang, PAGE_LIST.linkNote)}</p>
+    </dialog>
+  );
+}
+
+type Tab = 'all' | 'products' | 'builds' | 'compares';
+type Order = 'saved' | 'fall' | 'cheap';
+
+export default function MyListPage() {
+  const lang = useLang();
+  const query = useQuery();
+  const { items, has, toggle, add } = useMyList();
+  const shared = useMemo(() => parseShare(query), [query]);
+  const rows: Pick<ListItem, 'cat' | 'slug'>[] = shared ?? items;
+  const get = useEntries(rows);
+  const [copy, setCopy] = useState<'copied' | 'failed' | null>(null);
+  const [moving, setMoving] = useState(false);
+  const [tab, setTab] = useState<Tab>('all');
+  const [order, setOrder] = useState<Order>('saved');
+  const [onlyFell, setOnlyFell] = useState(false);
+  // Read once per visit: the builder and the compare tray write these keys on their own pages.
+  // The saved builds (lib/savedBuilds.ts, key pcBuilds), read here without the builder's store code (+4.6 KB); opening one loads it.
+  const builds = useMemo(() => {
+    if (shared) return [];
+    try {
+      const all: unknown = (JSON.parse(localStorage.getItem('pcBuilds') ?? '{}') as { builds?: unknown }).builds;
+      if (!all || typeof all !== 'object') return [];
+      return (Object.entries(all) as [string, Partial<SavedBuild>][])
+        .filter((e): e is [string, SavedBuild] => typeof e[1]?.name === 'string' && typeof e[1].savedAt === 'string' && typeof e[1].build?.parts === 'object' && e[1].build.parts !== null)
+        .sort((a, b) => b[1].savedAt.localeCompare(a[1].savedAt));
+    } catch {
+      return [];
+    }
+  }, [shared]);
+  const compares = useMemo(() => {
+    if (shared) return [];
+    try {
+      // The compare tray's key (lib/compare/store.ts STORAGE_KEY), read here without its code (refs pull the registry: +10 KB).
+      const groups: unknown = (JSON.parse(localStorage.getItem('bdCompare:v1') ?? '{}') as { groups?: unknown }).groups;
+      if (!groups || typeof groups !== 'object') return [];
+      return (Object.entries(groups) as [Category, unknown][]).filter((e): e is [Category, unknown[]] => CATEGORY_LIST.includes(e[0]) && Array.isArray(e[1]) && e[1].length > 0);
+    } catch {
+      return [];
+    }
+  }, [shared]);
+
+  const shareUrl = `${location.origin}/list${shareSearch(items)}`;
+  const copyLink = () =>
+    (navigator.clipboard?.writeText(shareUrl) ?? Promise.reject(new Error('no clipboard'))).then(
+      () => setCopy('copied'),
+      () => setCopy('failed'),
+    );
+
+  // "Add them to my list": what is not on it yet and still sold, at today's price, up to the room left (the first of the link first).
+  // Counted by the slug the loaded entry has now (an item that moved by alias), never the slug of the link.
+  const loading = (shared ?? []).some((r) => !get(r));
+  const resolved = (shared ?? []).flatMap((r) => {
+    const l = get(r);
+    return l?.status === 'ok' ? [{ cat: r.cat, slug: l.entry.slug, savedPrice: l.price }] : [];
+  });
+  const missing = resolved.filter((r, i) => !has(r.cat, r.slug) && resolved.findIndex((x) => x.cat === r.cat && x.slug === r.slug) === i);
+  const addThem = () => {
+    add(missing);
+    navigate('/list');
+  };
+
+  // What each saved item did since it was saved (cents, > 0 = cheaper); null until it has loaded.
+  const changeOf = (i: ListItem) => { const l = get(i); return l?.status === 'ok' ? fall(i, l.price) : null; };
+  const allLoaded = items.every((i) => get(i));
+  const fell = items.filter((i) => (changeOf(i) ?? 0) > 0);
+  const most = fell.reduce<ListItem | null>((m, i) => (!m || changeOf(i)! / i.savedPrice > changeOf(m)! / m.savedPrice ? i : m), null);
+  const mostName = most ? (() => { const l = get(most); return l?.status === 'ok' ? l.entry.chip : most.slug; })() : '';
+  const priceOf = (i: ListItem) => { const l = get(i); return l?.status === 'ok' ? l.price : Infinity; };
+  // Unloaded or gone items sort last (±Infinity); comparing, not subtracting, so two of them tie instead of giving NaN.
+  const cmp = (x: number, y: number) => (x === y ? 0 : x < y ? -1 : 1);
+  const fallPct = (i: ListItem) => { const c = changeOf(i); return c == null ? -Infinity : c / i.savedPrice; };
+  const shown = shared
+    ? rows
+    : (onlyFell ? fell : items).slice().sort((a, b) => (order === 'fall' ? cmp(fallPct(b), fallPct(a)) : order === 'cheap' ? cmp(priceOf(a), priceOf(b)) : 0));
+  const empty = !shared && items.length === 0 && builds.length === 0 && compares.length === 0;
+  const show = (t: Tab) => tab === 'all' || tab === t;
+
+  return (
+    <div className="list-page">
+      <div className="list-top">
+        <div className="list-intro">
+          <Breadcrumbs items={[{ label: tr(lang, UI.home), href: '/' }, { label: tr(lang, PAGE_LIST.title) }]} />
+          <h1 className="disp list-h1"><Heart aria-hidden="true" className="list-h1-heart" />{tr(lang, PAGE_LIST.title)}</h1>
+          <p className="list-where"><MonitorSmartphone aria-hidden="true" className="h-4 w-4 shrink-0" />{tr(lang, PAGE_LIST.where)}</p>
+        </div>
+        {!shared && items.length > 0 && (
+          <div className="list-top-actions">
+            <button type="button" className="ui-btn ui-btn--primary ui-cta tap" aria-haspopup="dialog" onClick={() => setMoving(true)}><MonitorSmartphone aria-hidden="true" className="h-4 w-4" />{tr(lang, PAGE_LIST.move)}</button>
+            <Button variant="secondary" icon={Share2} className="tap" onClick={copyLink}>{tr(lang, LIST.copy)}</Button>
+            <span role="status" className="list-copy-status">{copy && tr(lang, copy === 'copied' ? LIST.copied : LIST.copyFailed)}</span>
+          </div>
+        )}
+      </div>
+      {moving && <MoveDialog url={shareUrl} onClose={() => setMoving(false)} />}
+
+      {shared === null && <p role="alert" className="list-bad">{tr(lang, LIST.badLink)}</p>}
+      {shared && (
+        <div className="list-shared ui-gt">
+          <p><Info className="h-4 w-4 shrink-0" aria-hidden="true" />{tr(lang, LIST.shared)}</p>
+          <div className="list-shared-actions">
+            <Button variant="primary" icon={Heart} className="tap" disabled={loading || missing.length === 0} onClick={addThem}>{tr(lang, LIST.addThem)}</Button>
+            <a className="ui-btn ui-btn--secondary tap" href="/list">{tr(lang, LIST.mine)}</a>
+            {missing.length > LIST_MAX - items.length && <span className="list-muted">{fill(tr(lang, LIST.full), { n: Math.max(LIST_MAX - items.length, 0) })}</span>}
+          </div>
+        </div>
+      )}
+
+      {!shared && items.length > 0 && (
+        <div className={`list-news${fell.length ? ' list-news--fell' : ''}`} aria-live="polite">
+          <span className="list-news-icon" aria-hidden="true"><TrendingDown className="h-5 w-5" /></span>
+          <span className="list-news-text">
+            <strong>{!allLoaded ? tr(lang, PAGE_LIST.checking) : fell.length === 1 ? tr(lang, PAGE_LIST.fellOne) : fell.length ? fill(tr(lang, PAGE_LIST.fell), { n: fell.length }) : tr(lang, PAGE_LIST.noFall)}</strong>
+            {allLoaded && most && <span>{fill(tr(lang, PAGE_LIST.most), { name: mostName })}</span>}
+          </span>
+          {allLoaded && fell.length > 0 && (
+            <button type="button" className="ui-btn ui-btn--secondary tap list-news-btn" aria-pressed={onlyFell} onClick={() => setOnlyFell(!onlyFell)}>{tr(lang, onlyFell ? PAGE_LIST.showAll : PAGE_LIST.onlyThese)}</button>
+          )}
+        </div>
+      )}
+
+      {empty ? (
+        <section className="list-empty ui-gt" aria-labelledby="list-empty-t">
+          <span className="list-empty-icon" aria-hidden="true"><Heart /></span>
+          <h2 id="list-empty-t" className="disp">{tr(lang, LIST.empty)}</h2>
+          <p>{tr(lang, PAGE_LIST.emptyText)}</p>
+          <div className="list-empty-actions">
+            <a className="ui-btn ui-btn--primary ui-cta tap" href="/deals">{tr(lang, PAGE_LIST.toDeals)}</a>
+            <a className="ui-btn ui-btn--secondary tap" href={href.parts}>{tr(lang, PAGE_LIST.toParts)}</a>
+          </div>
+          <p className="list-muted">{tr(lang, LIST.note)}</p>
+        </section>
+      ) : (
+        <>
+          {!shared && (
+            <div className="list-bar">
+              <PillTabs
+                label={tr(lang, PAGE_LIST.tabs)}
+                value={tab}
+                onChange={setTab}
+                className="list-tabs"
+                options={[
+                  { v: 'all', label: tr(lang, PAGE_LIST.all), n: items.length + builds.length + compares.length },
+                  { v: 'products', label: tr(lang, PAGE_LIST.products), n: items.length },
+                  { v: 'builds', label: tr(lang, PAGE_LIST.builds), n: builds.length },
+                  { v: 'compares', label: tr(lang, PAGE_LIST.compares), n: compares.length },
+                ]}
+              />
+              {show('products') && items.length > 1 && (
+                <label className="list-sort">{tr(lang, PAGE_LIST.sort)}<select className="ui-field" value={order} onChange={(e) => setOrder(e.target.value as Order)}>
+                  <option value="saved">{tr(lang, PAGE_LIST.sortSaved)}</option>
+                  <option value="fall">{tr(lang, PAGE_LIST.sortFall)}</option>
+                  <option value="cheap">{tr(lang, PAGE_LIST.sortCheap)}</option>
+                </select></label>
+              )}
+            </div>
+          )}
+          <div className="list-layout">
+            <div className="list-main">
+              {show('products') && rows.length > 0 && (
+                <section aria-labelledby="list-products-t">
+                  <div className="list-sec-head"><h2 id="list-products-t" className="disp">{tr(lang, PAGE_LIST.products)}</h2>{!shared && <span className="list-muted num">{fill(tr(lang, LIST.count), { n: items.length })}</span>}</div>
+                  <ul className="list-items">
+                    {shown.map((r) => {
+                      const saved = shared ? undefined : items.find((i) => i.cat === r.cat && i.slug === r.slug);
+                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} onRemove={saved ? () => toggle(saved) : undefined} />;
+                    })}
+                  </ul>
+                </section>
+              )}
+              {!shared && items.length === 0 && show('products') && <p className="list-muted list-none">{tr(lang, LIST.empty)}</p>}
+              {show('builds') && builds.length > 0 && (
+                <section aria-labelledby="list-builds-t">
+                  <div className="list-sec-head"><h2 id="list-builds-t" className="disp">{tr(lang, PAGE_LIST.builds)}</h2></div>
+                  <ul className="list-cards">
+                    {builds.map(([id, b]) => {
+                      const slots = Object.keys(b.build.parts) as Category[];
+                      const n = slots.length + (b.build.storage2 ? 1 : 0);
+                      return (
+                        <li key={id} className="ui-gt list-build">
+                          <strong className="list-build-name">{b.name}</strong>
+                          <span className="list-build-icons" aria-hidden="true">{slots.map((s) => { const Icon = CATS[s]?.icon; return Icon ? <span key={s}><Icon /></span> : null; })}</span>
+                          <span className="list-muted">{fill(tr(lang, n === 1 ? PAGE_LIST.part1 : PAGE_LIST.parts), { n })} · {fill(tr(lang, PAGE_LIST.savedOn), { date: new Date(b.savedAt).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-IE', { day: 'numeric', month: 'short' }) })}</span>
+                          <button type="button" className="ui-btn ui-btn--secondary tap list-build-open" aria-label={fill(tr(lang, PAGE_LIST.openBuild), { name: b.name })} onClick={() => void import('../../lib/savedBuilds').then((m) => m.openBuild(id) && navigate('/builder'))}>{tr(lang, PAGE_LIST.open)}</button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
+              {show('compares') && compares.length > 0 && (
+                <section aria-labelledby="list-compares-t">
+                  <div className="list-sec-head"><h2 id="list-compares-t" className="disp">{tr(lang, PAGE_LIST.compares)}</h2></div>
+                  <ul className="list-cards">
+                    {compares.map(([cat, refs]) => (
+                      <li key={cat} className="ui-gt list-compare">
+                        <span><strong>{tr(lang, CATS[cat].name)}</strong><span className="list-muted num">{fill(tr(lang, PAGE_LIST.inCompare), { n: refs.length })}</span></span>
+                        <a className="list-link" href={`/compare?cat=${cat}`}>{tr(lang, PAGE_LIST.openCompare)} →</a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+            {!shared && (
+              <aside className="list-aside">
+                <section className="list-where-card">
+                  <h2>{tr(lang, PAGE_LIST.whereTitle)}</h2>
+                  <p>{tr(lang, LIST.note)}</p>
+                </section>
+              </aside>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

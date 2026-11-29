@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES } from '../../src/lib/categories';
-import { defaultFilters } from '../../src/lib/data';
+import { defaultFilters } from '../../src/lib/filtering';
 import { filterCatalogue, sortCatalogue } from '../../src/lib/catalogueFilters';
 import { facetCounts, shownListings } from '../../src/lib/facets';
 import { decodeFilters, encodeFilters } from '../../src/lib/filterUrl';
@@ -42,11 +42,11 @@ describe('individual catalogue records', () => {
     expect(products.map((p) => p.listing.price)).toEqual([600, 400, 300]);
     expect(products.slice(1, 2)[0].listing.id).toBe('unknown');
   });
-  it('counts listings rather than families and hides only the qualified source product', () => {
+  it('counts distinct models (one per family, as «x από N μοντέλα» does) and hides only the qualified source product', () => {
     const f = defaultFilters(cfg.groups);
     const counts = facetCounts(all, f, cfg, {}, {}, {});
-    expect(counts.groups.NVIDIA).toBe(3);
-    expect(counts.sources.skroutz).toBe(2);
+    expect(counts.groups.NVIDIA).toBe(1); // three listings of one model
+    expect(counts.sources.skroutz).toBe(1);
     expect(shownListings(all, [encodeOfferChoice(all[0])])).toEqual(all.slice(1));
   });
   it('round trips both range endpoints and explicit unknown policy through existing URLs', () => {

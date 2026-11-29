@@ -6,7 +6,8 @@
 import type { BaseListing, Category } from '../types';
 import type { CategoryConfig } from './categories';
 import { groupName } from './categories';
-import { PER_PAGE, defaultFilters, type Filters, type Segment, type SortKey } from './data';
+import { type Filters, type Segment, type SortKey } from './data';
+import { PER_PAGE, defaultFilters } from './filtering';
 import { SOURCE_NAMES } from './sources';
 
 import { slug } from './slug';
@@ -26,7 +27,7 @@ const PARAM_ALIASES: Record<string, string> = {
 };
 export const paramOf = (key: string) => PARAM_ALIASES[key] ?? key;
 
-const SORTS: SortKey[] = ['model', 'price-asc', 'price-desc', 'offers', 'discount', 'per-tb'];
+const SORTS: SortKey[] = ['model', 'price-asc', 'price-desc', 'offers', 'discount', 'per-tb', 'value'];
 const segmentsOf = <L extends BaseListing>(cfg: CategoryConfig<L>): Segment[] => [
   'main',
   ...(cfg.segments?.middle ?? []).map((s) => s.value),
@@ -55,6 +56,9 @@ export function encodeFilters<L extends BaseListing>(f: Filters, cfg: CategoryCo
   for (const x of cfg.extraFilters) if (f.extra[x.key]) p.set(paramOf(x.key), f.extra[x.key]);
   if (f.saleOnly) p.set('sale', '1');
   if (f.lowOnly) p.set('low', '1');
+  if (f.declared) p.set('decl', '1');
+  if (f.ship) p.set('ship', '1');
+  if (f.two) p.set('two', '1');
   if (f.maxPrice != null) p.set('max', String(f.maxPrice));
   if (f.minPrice != null) p.set('min', String(f.minPrice));
   if (f.numericMin != null) p.set('specMin', String(f.numericMin));
@@ -69,7 +73,10 @@ export function encodeFilters<L extends BaseListing>(f: Filters, cfg: CategoryCo
 
 /** Limits for hand-edited addresses: longer text and absurd page numbers are not kept. */
 const MAX_TEXT = 200;
-const MAX_PAGE = 10_000;
+/** A multi-select's comma list ("a,b,c…") has its own, longer cap: it must not be dropped like a long search text. */
+const MAX_EXTRA = 2000;
+/** Numbered pages (V4 R2): a page past the last is clamped by the page once the list is known. */
+const MAX_PAGE = 10000;
 
 export function decodeFilters<L extends BaseListing>(p: URLSearchParams, cfg: CategoryConfig<L>): Filters {
   const pick = p.get('pick') === '1';
@@ -91,10 +98,13 @@ export function decodeFilters<L extends BaseListing>(p: URLSearchParams, cfg: Ca
   if (seg && segmentsOf(cfg).includes(seg)) f.segment = seg;
   for (const x of cfg.extraFilters) {
     const v = p.get(paramOf(x.key));
-    if (v && v.length <= MAX_TEXT) f.extra[x.key] = v;
+    if (v && v.length <= MAX_EXTRA) f.extra[x.key] = v;
   }
   f.saleOnly = p.get('sale') === '1';
   f.lowOnly = p.get('low') === '1';
+  f.declared = p.get('decl') === '1';
+  f.ship = p.get('ship') === '1';
+  f.two = p.get('two') === '1';
   const max = Number(p.get('max'));
   if (p.get('max') && Number.isFinite(max) && max >= 0) f.maxPrice = max;
   for (const [param, key] of [['min', 'minPrice'], ['specMin', 'numericMin'], ['specMax', 'numericMax']] as const) {
@@ -103,11 +113,11 @@ export function decodeFilters<L extends BaseListing>(p: URLSearchParams, cfg: Ca
   }
   if (p.get('unknown') === '0') f.includeUnknown = false;
   const sort = p.get('sort') as SortKey | null;
-  if (sort && SORTS.includes(sort) && (sort !== 'per-tb' || cfg.capacityTb)) f.sort = sort;
-  const page = Number(p.get('page'));
-  if (Number.isInteger(page) && page > 1 && page <= MAX_PAGE) f.page = page;
+  if (sort && SORTS.includes(sort) && (sort !== 'per-tb' || cfg.capacityTb) && (sort !== 'value' || cfg.value)) f.sort = sort;
   const per = Number(p.get('per'));
   if ((PER_PAGE as readonly number[]).includes(per)) f.per = per;
+  const page = Number(p.get('page'));
+  if (Number.isInteger(page) && page > 1 && page <= MAX_PAGE) f.page = page;
   return f;
 }
 
@@ -117,16 +127,26 @@ export function decodeFilters<L extends BaseListing>(p: URLSearchParams, cfg: Ca
  */
 export function leavePick(f: Filters): Filters {
   if (!f.pick) return f;
-  return { ...f, pick: false, compat: true, sort: f.sort === 'price-asc' ? 'model' : f.sort };
+  // The picker's desktop view and price sort are its defaults, not the page's (all models, Recommended).
+  return { ...f, pick: false, compat: true, sort: f.sort === 'price-asc' ? 'model' : f.sort, segment: f.segment === 'main' ? 'all' : f.segment };
 }
 
 /**
  * Replace (not push) the URL with the page + its filters, so filter changes don't fill the history. Only
  * while that category's own page is open; the path doesn't change, so the router isn't told.
  */
-export function writeFiltersToUrl<L extends BaseListing>(cfg: CategoryConfig<L>, f: Filters, page: Category) {
+export function writeFiltersToUrl<L extends BaseListing>(cfg: CategoryConfig<L>, f: Filters, page: Category, push = false) {
   if (location.pathname !== `/${page}`) return;
   const qs = encodeFilters(f, cfg);
   const next = `/${page}${qs ? `?${qs}` : ''}`;
-  if (location.pathname + location.search !== next) history.replaceState(history.state, '', next);
+  if (location.pathname + location.search === next) return;
+  if (!push) return history.replaceState(history.state, '', next);
+  // A page change (numbered pages) is its own history entry, so Back returns to the page before. Both entries carry the
+  // category's mark: Back to a plain "/gpu" then means its defaults (page 1), not "keep the current filters" (useFilterState).
+  const state = history.state && typeof history.state === 'object' ? history.state : {};
+  history.replaceState({ ...state, [FILTER_MARK]: page }, '');
+  history.pushState({ [FILTER_MARK]: page }, '', next);
 }
+
+/** history.state key of the entries the category page wrote itself (see writeFiltersToUrl). */
+export const FILTER_MARK = 'pfFilters';

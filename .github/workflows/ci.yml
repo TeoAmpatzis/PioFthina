@@ -42,6 +42,7 @@ jobs:
       - run: npm run ci:apply-data
         if: github.event_name != 'schedule' && !inputs.live
       - run: npm run check
+      - run: node --test scripts/checks/js-budget.test.mjs && node scripts/checks/js-budget.mjs
 
   e2e:
     runs-on: ubuntu-latest

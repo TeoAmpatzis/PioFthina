@@ -1,7 +1,9 @@
-// Task 7: the product page's price-history summary: the 90-day median sentence and the all-time low it marks.
+// Task 7 (V4: 30-day window, board ranges): the product page's price-history summary and the all-time low it marks.
 import { describe, expect, it } from 'vitest';
 import { allTimeLow, historyLow } from '../../src/lib/data';
-import { MEDIAN_DAYS, MEDIAN_MIN_POINTS, lowSentence, medianSummary, rangeStart } from '../../src/lib/priceSummary';
+import { dealOf, MIN_POINTS, REFERENCE_DAYS } from '../../src/lib/deals';
+import { lowSentence } from '../../src/lib/lowSentence';
+import { MEDIAN_DAYS, MEDIAN_MIN_POINTS, medianSummary, rangeStart } from '../../src/lib/priceSummary';
 
 const DAY = 864e5;
 const day = (end: string, back: number) => new Date(Date.parse(`${end}T00:00:00Z`) - back * DAY).toISOString().slice(0, 10);
@@ -9,47 +11,53 @@ const day = (end: string, back: number) => new Date(Date.parse(`${end}T00:00:00Z
 const series = (prices: number[], end = '2026-10-17') => prices.map((min, i) => ({ d: day(end, prices.length - 1 - i), min, source: 'skroutz' as const }));
 
 describe('medianSummary', () => {
-  it('uses the last 90 days: today 8% under the median', () => {
-    // 59 days at 100, 30 days at 100, today 92: median 100 -> 8% below
-    const pts = series([...Array(89).fill(100), 92]);
+  it('uses the 30 days before today (the deal window): today 8% under the median', () => {
+    const pts = series([...Array(29).fill(100), 92]);
     expect(medianSummary(pts)).toEqual({ kind: 'ok', dir: 'below', pct: 8, median: 100, price: 92 });
   });
 
   it('above, and rounded to an integer', () => {
-    const pts = series([...Array(89).fill(100), 112.6]);
+    const pts = series([...Array(29).fill(100), 112.6]);
     expect(medianSummary(pts)).toMatchObject({ kind: 'ok', dir: 'above', pct: 13 });
   });
 
   it('a rounded 0% is "equal"', () => {
-    const pts = series([...Array(89).fill(100), 100.4]);
+    const pts = series([...Array(29).fill(100), 100.4]);
     expect(medianSummary(pts)).toMatchObject({ kind: 'ok', dir: 'equal', pct: 0 });
   });
 
-  it('median of an even count is the middle pair mean; days older than 90 are ignored', () => {
-    const old = series(Array(40).fill(1000), day('2026-10-17', 100));
-    const recent = series([...Array.from({ length: 29 }, (_, i) => (i % 2 ? 100 : 120)), 55]); // 30 points
+  it('median of an even count is the middle pair mean; today and days older than 30 are not in it', () => {
+    const old = series(Array(40).fill(1000), day('2026-10-17', 40));
+    const recent = series([...Array.from({ length: 30 }, (_, i) => (i % 2 ? 100 : 120)), 55]); // 30 days before today, then today
     const s = medianSummary([...old, ...recent]);
     expect(s).toMatchObject({ kind: 'ok', price: 55 });
     if (s.kind === 'ok') expect(s.median).toBe(110);
   });
 
   it('dips are left out of the median and are never "today"', () => {
-    // 60 steady days at 100 with a 4-day dip at 50 in the middle, today at 100
+    // 60 steady days at 100 with a 4-day dip at 50 near the end, today at 100
     const prices = Array(60).fill(100);
-    for (let i = 28; i < 32; i++) prices[i] = 50;
-    const pts = series(prices);
-    const s = medianSummary(pts);
+    for (let i = 44; i < 48; i++) prices[i] = 50;
+    const s = medianSummary(series(prices));
     expect(s).toMatchObject({ kind: 'ok', median: 100, dir: 'equal' });
   });
 
-  it('exactly the minimum number of daily points in the 90 days still gives a sentence; one fewer does not', () => {
-    expect(MEDIAN_DAYS).toBe(90);
-    expect(medianSummary(series(Array(MEDIAN_MIN_POINTS).fill(100)))).toMatchObject({ kind: 'ok' });
-    expect(medianSummary(series(Array(MEDIAN_MIN_POINTS - 1).fill(100)))).toEqual({ kind: 'few' });
+  it('the same window and minimum as a Confirmed deal (deals.ts)', () => {
+    expect(MEDIAN_DAYS).toBe(REFERENCE_DAYS);
+    expect(MEDIAN_MIN_POINTS).toBe(MIN_POINTS);
+    // the minimum number of earlier daily points still gives a sentence; one fewer does not
+    expect(medianSummary(series(Array(MEDIAN_MIN_POINTS + 1).fill(100)))).toMatchObject({ kind: 'ok' });
+    expect(medianSummary(series(Array(MEDIAN_MIN_POINTS).fill(100)))).toEqual({ kind: 'few' });
   });
 
-  it('points older than 90 days do not count toward the minimum', () => {
-    const pts = [...series(Array(60).fill(100), day('2026-10-17', 120)), ...series(Array(10).fill(100))];
+  it('the percent equals the deal badge percent for the same history and price', () => {
+    const pts = series([...Array(29).fill(100), 85]);
+    const deal = dealOf(pts.slice(0, -1), 85, 1, pts[pts.length - 1].d)!;
+    expect(medianSummary(pts)).toMatchObject({ kind: 'ok', dir: 'below', pct: deal.pct, median: deal.reference });
+  });
+
+  it('points older than 30 days do not count toward the minimum', () => {
+    const pts = [...series(Array(60).fill(100), day('2026-10-17', 40)), ...series(Array(5).fill(100))];
     expect(medianSummary(pts)).toEqual({ kind: 'few' });
   });
 
@@ -59,14 +67,13 @@ describe('medianSummary', () => {
 });
 
 describe('rangeStart', () => {
-  it('counts back from the last point; All starts at the first', () => {
+  it('counts back from the last point, never before the first', () => {
     const pts = series(Array(200).fill(100));
-    // 30 / 90 days = that many daily points, last day included: the same window as the 90-day median
     expect(rangeStart(pts, '30')).toBe(day('2026-10-17', 29));
     expect(rangeStart(pts, '90')).toBe(day('2026-10-17', 89));
-    expect(pts.filter((p) => p.d >= rangeStart(pts, '90'))).toHaveLength(MEDIAN_DAYS);
+    expect(rangeStart(pts, '180')).toBe(day('2026-10-17', 179));
+    expect(pts.filter((p) => p.d >= rangeStart(pts, '90'))).toHaveLength(90);
     expect(rangeStart(pts, '365')).toBe(pts[0].d);
-    expect(rangeStart(pts, 'all')).toBe(pts[0].d);
   });
 });
 

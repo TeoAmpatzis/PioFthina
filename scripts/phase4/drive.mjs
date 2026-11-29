@@ -21,13 +21,13 @@ const LINES = ['cpu', 'mobo', 'ram', 'gpu', 'cooler', 'storage', 'case', 'psu', 
 const L = {
   el: {
     use: { gaming: /^Gaming/, everyday: /^Καθημερινή χρήση/, creating: /^Δημιουργία/ },
-    stepByStep: 'Βήμα-βήμα', partList: 'Λίστα εξαρτημάτων', choose: 'Επιλογή', nextStep: 'Επόμενο βήμα',
-    search: 'Αναζήτηση', fits: 'Χωράει', copyTitle: 'BuildDraft.gr · Η σύνθεσή μου',
+    stepByStep: 'Βήμα-βήμα', partList: 'Λίστα εξαρτημάτων', choose: 'Επιλογή', pickRow: /^(Διάλεξε|Πρόσθεσε) /, nextStep: 'Επόμενο βήμα',
+    search: 'Αναζήτηση', fits: 'Χωράει', copyTitle: 'PioFthina · Η σύνθεσή μου',
   },
   en: {
     use: { gaming: /^Gaming/, everyday: /^Everyday/, creating: /^Creating/ },
-    stepByStep: 'Step by step', partList: 'Part list', choose: 'Choose', nextStep: 'Next step',
-    search: 'Search', fits: 'Fits', copyTitle: 'BuildDraft.gr · My build',
+    stepByStep: 'Step by step', partList: 'Part list', choose: 'Choose', pickRow: /^Choose /, nextStep: 'Next step',
+    search: 'Search', fits: 'Fits', copyTitle: 'PioFthina · My build',
   },
 };
 
@@ -102,7 +102,7 @@ async function probe(page, picker, run, pr, log, shot) {
   if (pr.check === 'firstNot' && texts[0] && new RegExp(pr.re, 'i').test(texts[0])) log.problems.push(`probe ${pr.name}: the first card matches /${pr.re}/: ${texts[0]}`);
   if (pr.check === 'noAtxFits') {
     const atxFits = await picker.locator('li.card').evaluateAll((els) =>
-      els.filter((e) => /· ATX(?! 3\.)/.test(e.innerText.replace(/\n+/g, ' · ')) && e.querySelector('.badge-fits')).map((e) => e.innerText.split('\n')[0]),
+      els.filter((e) => /· ATX(?! 3\.)/.test(e.innerText.replace(/\n+/g, ' · ')) && e.querySelector('[data-fit=fits]')).map((e) => e.innerText.split('\n')[0]),
     );
     out.atxFits = atxFits;
     out.atxShown = texts.filter((t) => /· ATX(?! 3\.)/.test(t)).length;
@@ -169,7 +169,7 @@ async function quick(page, run, log, shot) {
   for (const line of LINES) {
     const part = BUILDS[run.build].parts[line];
     if (part.skip) continue;
-    await page.locator(`[data-line=${line}]`).getByRole('button', { name: L[run.lang].choose, exact: true }).click();
+    await page.locator(`[data-line=${line}]`).getByRole('button', { name: L[run.lang].pickRow }).click();
     const dialog = page.getByRole('dialog');
     const chosen = await pickPart(page, dialog, run, line, log, shot);
     const shotName = await shot(line);
@@ -192,13 +192,13 @@ async function readReview(page) {
         line: li.dataset.reviewLine,
         price: a ? Number(a.dataset.price) : null,
         url: a?.getAttribute('href') ?? null,
-        name: li.querySelector('.font-medium')?.textContent?.trim() ?? null,
+        name: li.querySelector('[data-name]')?.textContent?.trim() ?? null,
         variant: li.querySelector('[data-variant]')?.textContent?.trim() ?? null,
-        label: li.querySelector('.badge')?.className.match(/badge-(fits|likely|unverified|check|no)/)?.[1] ?? null,
+        label: li.querySelector('[data-fit]')?.dataset.fit ?? null,
       };
     }),
-    findings: [...document.querySelectorAll('[data-group] li[data-rule]')].map((li) => ({
-      group: li.closest('[data-group]').dataset.group,
+    findings: [...document.querySelectorAll('li[data-rule][data-group]')].map((li) => ({
+      group: li.dataset.group,
       rule: Number(li.dataset.rule),
       status: li.dataset.status,
       text: li.textContent.trim(),

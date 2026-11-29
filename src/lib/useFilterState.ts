@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { BaseListing } from '../types';
 import type { CategoryConfig } from './categories';
-import { defaultFilters, type Filters } from './data';
-import { decodeFilters, leavePick, parseUrl, writeFiltersToUrl } from './filterUrl';
+import { type Filters } from './data';
+import { defaultFilters } from './filtering';
+import { FILTER_MARK, decodeFilters, leavePick, parseUrl, writeFiltersToUrl } from './filterUrl';
 import { onUrlChange } from './router';
 
 /**
@@ -27,6 +28,8 @@ export function useFilterState<L extends BaseListing>(cfg: CategoryConfig<L>) {
       const { page, params } = parseUrl();
       if (page !== cfg.id || location.pathname !== `/${cfg.id}`) return;
       if (params) setState(decodeFilters(params, cfg));
+      // Back/forward to an entry this page wrote (numbered pages): a plain address there is the defaults.
+      else if ((history.state as Record<string, unknown> | null)?.[FILTER_MARK] === cfg.id) setState(decodeFilters(new URLSearchParams(), cfg));
       else {
         // A plain link never opens pick mode: it ends it, keeping the other filters.
         const plain = leavePick(ref.current);
@@ -39,13 +42,14 @@ export function useFilterState<L extends BaseListing>(cfg: CategoryConfig<L>) {
   }, [cfg]);
 
   const setFilters = useCallback(
-    (next: Filters) => {
+    /** `push`: a new history entry (a page change), so Back returns to the page before. */
+    (next: Filters, push = false) => {
       // Any change other than the page itself starts again at page 1 (the old page may not exist).
       const { page: _old, ...was } = ref.current;
       const { page: _new, ...now } = next;
       const f = JSON.stringify(was) === JSON.stringify(now) ? next : { ...next, page: 1 };
       setState(f);
-      writeFiltersToUrl(cfg, f, cfg.id);
+      writeFiltersToUrl(cfg, f, cfg.id, push);
     },
     [cfg],
   );

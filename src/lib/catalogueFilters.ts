@@ -1,7 +1,8 @@
 import type { BaseListing, DailyLow, Imported } from '../types';
 import type { CategoryRules } from './categoryRules';
 import type { CategoryConfig } from './categories';
-import { defaultFilters, filterModels, type Filters, type Model, saleOf } from './data';
+import { type Filters, type Model, saleOf } from './data';
+import { defaultFilters, filterModels } from './filtering';
 import { catalogueProducts, type CatalogueProduct } from './catalogueProducts';
 import { recommendedScores } from './ranking';
 
@@ -65,22 +66,25 @@ export function filterCatalogue<L extends BaseListing>(
   imported: Imported = {},
 ): CatalogueRecord<L>[] {
   const scores = f.sort === 'model' ? stableScores(all, f, cfg) : null;
-  const families = filterModels(all, { ...f, maxPrice: null, saleOnly: false, lowOnly: false }, cfg, history, imported);
+  // `two` is applied below, after the listing-level filters (price, spec range): two offers that both pass, not two that exist.
+  const families = filterModels(all, { ...f, maxPrice: null, saleOnly: false, lowOnly: false, two: false }, cfg, history, imported);
   if (scores) for (const family of families) family.score = scores.get(family.key);
-  return families.flatMap((family) =>
-    catalogueProducts(cfg.id, [family])
-      .filter(({ listing: l }) => {
-        if ((f.maxPrice != null && l.price > f.maxPrice) || (f.minPrice != null && l.price < f.minPrice)) return false;
-        const v = numericValue(l, cfg.id);
-        if (f.numericMin != null || f.numericMax != null) {
-          if (v == null) {
-            if (f.includeUnknown === false) return false;
-          } else if ((f.numericMin != null && v < f.numericMin) || (f.numericMax != null && v > f.numericMax)) return false;
-        }
-        return (!f.saleOnly || saleOf([l], l) != null) && (!f.lowOnly || (l.lowestSince != null && l.price <= family.cheapest.price + 0.005));
-      })
-      .map((p) => ({ ...p, family })),
-  );
+  return families.flatMap((family) => {
+    const passes = (l: L) => {
+      if ((f.maxPrice != null && l.price > f.maxPrice) || (f.minPrice != null && l.price < f.minPrice)) return false;
+      const v = numericValue(l, cfg.id);
+      if (f.numericMin != null || f.numericMax != null) {
+        if (v == null) {
+          if (f.includeUnknown === false) return false;
+        } else if ((f.numericMin != null && v < f.numericMin) || (f.numericMax != null && v > f.numericMax)) return false;
+      }
+      return (!f.saleOnly || saleOf([l], l) != null) && (!f.lowOnly || (l.lowestSince != null && l.price <= family.cheapest.price + 0.005));
+    };
+    if (f.two && family.listings.filter(passes).length < 2) return [];
+    return catalogueProducts(cfg.id, [family])
+      .filter(({ listing }) => passes(listing))
+      .map((p) => ({ ...p, family }));
+  });
 }
 export function sortCatalogue<L extends BaseListing>(products: CatalogueRecord<L>[], f: Filters, cfg: CategoryConfig<L>): CatalogueRecord<L>[] {
   const families = [...new Map(products.map((p) => [p.familyKey, p.family])).values()];
@@ -96,6 +100,7 @@ export function sortCatalogue<L extends BaseListing>(products: CatalogueRecord<L
     if (f.sort === 'price-asc') return price || a.key.localeCompare(b.key);
     if (f.sort === 'price-desc') return -price || a.key.localeCompare(b.key);
     if (f.sort === 'per-tb') return ratio(a) - ratio(b) || price;
+    if (f.sort === 'value') return (cfg.value?.(b.family) ?? -Infinity) - (cfg.value?.(a.family) ?? -Infinity) || price;
     if (f.sort === 'offers') return (b.listing.shopCount ?? 0) - (a.listing.shopCount ?? 0) || price;
     if (f.sort === 'discount') return (saleOf([b.listing], b.listing)?.pct ?? 0) - (saleOf([a.listing], a.listing)?.pct ?? 0) || price;
     return (

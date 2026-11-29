@@ -9,6 +9,15 @@ import { nameSlug } from './slug';
  */
 export type SearchModel = [string, number] | [string, number, string];
 
+/**
+ * The offers file (search-offers.json), loaded with the index only by the search page: per category, one row per
+ * model of the index (same order), the model's offers per source as flat triples [source number in SOURCE_NAMES, listings, cheapest price].
+ */
+export interface SearchOffersFile {
+  builtAt?: string;
+  cats: Partial<Record<Category, number[][]>>;
+}
+
 /** The index file: per category, models in popularity order, and makers. */
 export interface SearchIndexFile {
   builtAt?: string;
@@ -61,6 +70,8 @@ export interface Hit {
   price: number;
   /** The address segment of the model's page. */
   slug: string;
+  /** Its place in the category's list of the index and of the offers file. */
+  rank: number;
 }
 export interface Group {
   cat: Category;
@@ -100,7 +111,7 @@ export function search(index: PreparedIndex, query: string, perCat = 5): Group[]
     groups.push({
       cat: c.cat,
       total: scored.length,
-      hits: scored.slice(0, perCat).map(({ e }) => ({ name: e.name, price: e.price, slug: e.slug })),
+      hits: scored.slice(0, perCat).map(({ e }) => ({ name: e.name, price: e.price, slug: e.slug, rank: e.rank })),
       makers,
       best: Math.max(scored[0]?.s ?? 0, makers.length ? tokens.length * 3 : 0),
     });

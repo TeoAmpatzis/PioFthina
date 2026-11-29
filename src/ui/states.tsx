@@ -5,14 +5,24 @@ import { Button } from './Button';
 import { UI } from './strings';
 
 /** Empty result: what happened, and one way out (one wording for every reset: UX-17). */
-export function EmptyState({ icon: Icon = SearchX, title, text, action }: { icon?: LucideIcon; title: string; text: string; action?: ReactNode }) {
+export function EmptyState({ icon: Icon = SearchX, title, text, action, compact }: { icon?: LucideIcon; title: string; text?: string; action?: ReactNode; compact?: boolean }) {
+  if (compact) {
+    // Inside a list row: one line of text and its action, no heading.
+    return (
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+        <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <p className="min-w-0 flex-1 basis-48">{title}</p>
+        {action}
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col items-center gap-2 px-4 py-12 text-center">
       <span className="grid h-12 w-12 place-items-center rounded-full bg-sunken text-muted">
         <Icon className="h-6 w-6" aria-hidden="true" />
       </span>
       <h2 className="mt-1 text-base font-semibold text-fg">{title}</h2>
-      <p className="max-w-sm text-sm text-muted">{text}</p>
+      {text && <p className="max-w-sm text-sm text-muted">{text}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   );

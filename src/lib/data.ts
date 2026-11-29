@@ -7,11 +7,10 @@ import type {
   Latest,
   ListFile,
   SourceName,
+  Trend,
 } from '../types';
-import type { CategoryConfig } from './categories';
-import { matchesGroup, type CategoryRules } from './categoryRules';
-import { recommendedScores } from './ranking';
-import { DEAL_THRESHOLD } from './deals';
+import type { CategoryRules } from './categoryRules';
+import { DEAL_THRESHOLD, LOWEST_MIN_DAYS } from './deals';
 import { isDipPrice, untrustedPoints } from './dips';
 import { assertListFormat, decodeHist, decodePhotos, fromColumns, listUrl } from './columns';
 
@@ -26,6 +25,8 @@ export interface CategoryData<L extends BaseListing = BaseListing> {
   builtAt: string;
   /** Keys of the models that have a stored photo; see src/lib/images.ts productImage. */
   photos: Set<string>;
+  /** The category's last 30 days (src/lib/trend.ts); absent in an older list file. */
+  trend?: Trend;
 }
 
 /** Shop links, loaded when a product is first opened (the chart's history comes from the model chunks). */
@@ -73,6 +74,7 @@ export function decodeList(f: ListFile): CategoryData {
     imported: f.imported,
     builtAt: f.builtAt,
     photos: decodePhotos(f),
+    trend: f.trend,
   };
 }
 
@@ -136,8 +138,8 @@ export interface AllTimeLow {
   since: string; // first day of the history it is compared with (YYYY-MM-DD)
 }
 
-/** Needs this much history before "lowest ever" means something. */
-const LOW_MIN_DAYS = 60;
+/** Needs this much history before "lowest ever" means something (one number for both rules: deals.ts). */
+export const LOW_MIN_DAYS = LOWEST_MIN_DAYS;
 
 /**
  * Today's price is at (or under) every earlier daily low: our own history plus the lowest price in
@@ -259,16 +261,10 @@ export function mostCommon<T>(values: (T | null | undefined)[]): T | null {
   return best;
 }
 
-/** 'per-tb': price per terabyte, for categories with `capacityTb` (storage). */
-export type SortKey = 'price-asc' | 'price-desc' | 'model' | 'offers' | 'discount' | 'per-tb';
+/** 'per-tb': price per terabyte, for categories with `capacityTb` (storage). 'value': the category's `value` score (V4 «Αξία για τα λεφτά»). */
+export type SortKey = 'price-asc' | 'price-desc' | 'model' | 'offers' | 'discount' | 'per-tb' | 'value';
 /** 'main' (the default view), 'pro', 'all', or a value from `CategoryConfig.segments.middle`. */
 export type Segment = string;
-
-/** Price per TB of a model's cheapest listing, when its category has a capacity. */
-export function perTb<L extends BaseListing>(m: Model<L>, cfg: CategoryConfig<L>): number | null {
-  const tb = cfg.capacityTb?.(m.cheapest);
-  return tb ? m.cheapest.price / tb : null;
-}
 
 export interface Filters {
   query: string;
@@ -281,10 +277,16 @@ export interface Filters {
   numericMax?: number | null;
   includeUnknown?: boolean;
   sort: SortKey;
-  /** Category-specific filters (`CategoryConfig.extraFilters`) by key; '' or missing = any. */
+  /** Category-specific filters (`CategoryConfig.extraFilters`) by key; '' or missing = any; several values comma-joined (V4: any of them). */
   extra: Record<string, string>;
   saleOnly: boolean;
   lowOnly: boolean;
+  /** V4: offers whose shop marks a price drop (`drop`, «Δηλωμένη από το κατάστημα»); `decl=1`. */
+  declared?: boolean;
+  /** V4: offers whose shipping we know («Ξέρουμε τα μεταφορικά»); `ship=1`. */
+  ship?: boolean;
+  /** V4: models with 2 or more offers («Μόνο με 2+ τιμές»); `two=1`. */
+  two?: boolean;
   /** Pagination (not a filter: not counted, not a chip); any filter change goes back to page 1. */
   page: number;
   per: number;
@@ -292,128 +294,6 @@ export interface Filters {
   pick: boolean;
   /** "Only compatible" in pick mode (`compat=0` = off); always true outside it. */
   compat: boolean;
-}
-
-/** Results per page offered (Modrinth-style); 50 is the default. */
-export const PER_PAGE = [20, 50, 100] as const;
-export const DEFAULT_PER = 50;
-
-/** The defaults; in pick mode the sort is "Price ↑" (step2-plan section 2) and stays in pick mode. */
-export function defaultFilters(_groups: string[], pick = false): Filters {
-  return {
-    query: '',
-    // Empty means "all" (design 2026-11-08 WS4): nothing is ticked at first; ticking narrows to what is ticked.
-    groups: [],
-    sources: [],
-    segment: 'main',
-    maxPrice: null,
-    sort: pick ? 'price-asc' : 'model',
-    extra: {},
-    saleOnly: false,
-    lowOnly: false,
-    page: 1,
-    per: DEFAULT_PER,
-    pick,
-    compat: true,
-  };
-}
-
-/**
- * Every filter back to its default ("Clear filters", "Clear all", the empty state): the results per page,
- * pick mode and "Only compatible" stay (a mode, not a filter: it has no chip), and the sort with `keepSort`.
- */
-export function clearedFilters(f: Filters, groups: string[], keepSort: boolean): Filters {
-  return { ...defaultFilters(groups, f.pick), per: f.per, compat: f.compat, ...(keepSort && { sort: f.sort }) };
-}
-
-/** How many filters differ from the defaults (shown on the phone/tablet "Filters" button). */
-export function activeFilterCount(f: Filters, groups: string[]): number {
-  const d = defaultFilters(groups);
-  return (
-    (f.query.trim() ? 1 : 0) +
-    (f.groups.length !== d.groups.length ? 1 : 0) +
-    (f.sources.length !== d.sources.length ? 1 : 0) +
-    (f.segment !== d.segment ? 1 : 0) +
-    (f.maxPrice != null ? 1 : 0) +
-    (f.minPrice != null ? 1 : 0) +
-    (f.numericMin != null || f.numericMax != null ? 1 : 0) +
-    Object.values(f.extra).filter(Boolean).length +
-    (f.saleOnly ? 1 : 0) +
-    (f.lowOnly ? 1 : 0)
-  );
-}
-
-/**
- * All-time lows already worked out by an earlier pass of the same facet count (facets.ts), by model key and
- * cheapest price: `allTimeLow` depends on nothing else (and today's date), so the passes share them.
- */
-export type LowMemo = Map<string, AllTimeLow | null>;
-
-/** The models the filters let through, unsorted (what the page sorts, and what the facet counts count). */
-export function filterModels<L extends BaseListing>(
-  all: L[],
-  f: Filters,
-  cfg: CategoryRules<L>,
-  _history: Record<string, DailyLow[]> = {},
-  _imported: Imported = {},
-  _lows?: LowMemo,
-): Model<L>[] {
-  const q = f.query.trim().toLowerCase();
-  const listings = all.filter(
-    (l) =>
-      (f.groups.length === 0 || f.groups.some((g) => matchesGroup(cfg, l, g))) &&
-      (f.sources.length === 0 || f.sources.includes(l.source)) &&
-      (!q || cfg.searchText(l).toLowerCase().includes(q)) &&
-      // Per listing, so a model's price is that of a listing that matches (e.g. the CL30 kit).
-      cfg.extraFilters.every((x) => !f.extra[x.key] || x.test(l, f.extra[x.key])),
-  );
-  // "Lowest": decided at build time from the full history (src/lib/deals.ts lowestOf) and carried on the model's listings.
-  const lowOf = (m: Model<L>): AllTimeLow | null => {
-    const since = m.cheapest.lowestSince ?? m.listings.find((l) => l.lowestSince)?.lowestSince;
-    return since ? { since } : null;
-  };
-  const grouped = groupModels(listings, cfg, all).map((m) => ({
-    ...m,
-    sale: saleOf(m.listings, m.cheapest),
-    low: lowOf(m),
-  }));
-  return grouped.filter(
-    (m) =>
-      (!cfg.segments || f.segment === 'all' || f.segment === m.segment) &&
-      (f.maxPrice == null || m.cheapest.price <= f.maxPrice) &&
-      (!f.saleOnly || m.sale != null) &&
-      (!f.lowOnly || m.low != null),
-  );
-}
-
-export function applyFilters<L extends BaseListing>(
-  all: L[],
-  f: Filters,
-  cfg: CategoryConfig<L>,
-  history: Record<string, DailyLow[]> = {},
-  imported: Imported = {},
-  /** Without sorting: only the matching models, not their order. */
-  opts: { sort?: boolean } = {},
-): Model<L>[] {
-  const models = filterModels(all, f, cfg, history, imported);
-  // "Recommended": popularity, modern platform, sensible price and value for money, weighted per
-  // category in src/lib/ranking.ts. Workstation/server models always come after the rest.
-  if (opts.sort === false) return models;
-  const score = f.sort === 'model' ? recommendedScores(models, cfg.id, cfg.value) : new Map<string, number>();
-  const cmp: Record<SortKey, (a: Model<L>, b: Model<L>) => number> = {
-    'price-asc': (a, b) => a.cheapest.price - b.cheapest.price,
-    'price-desc': (a, b) => b.cheapest.price - a.cheapest.price,
-    offers: (a, b) => b.listings.length - a.listings.length,
-    discount: (a, b) => (b.sale?.pct ?? 0) - (a.sale?.pct ?? 0) || a.cheapest.price - b.cheapest.price,
-    // Models without a capacity last; equal €/TB: the cheaper drive first.
-    'per-tb': (a, b) => (perTb(a, cfg) ?? Infinity) - (perTb(b, cfg) ?? Infinity) || a.cheapest.price - b.cheapest.price,
-    model: (a, b) =>
-      Number(a.pro) - Number(b.pro) ||
-      (score.get(b.key) ?? 0) - (score.get(a.key) ?? 0) ||
-      cfg.tierScore(b) - cfg.tierScore(a) ||
-      a.key.localeCompare(b.key),
-  };
-  return models.sort(cmp[f.sort]);
 }
 
 // Prices and ages are formatted in format.ts (small, so the site shell can use it without this module).

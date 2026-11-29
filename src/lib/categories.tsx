@@ -44,7 +44,6 @@ import {
   SIZE,
   storageType,
   STORAGE_RULES,
-  VENDOR,
   type CategoryRules,
 } from './categoryRules';
 import { REGISTRY } from './registry';
@@ -73,7 +72,6 @@ export interface CategoryConfig<L extends BaseListing> extends CategoryRules<L> 
   title: Text;
   subtitle: Text;
   icon: LucideIcon;
-  empty: Text;
   searchPlaceholder: Text;
   groupLabel: Text; // heading above the pills
   /** URL parameter for the pills (e.g. "type" → #ram?type=ddr5,ddr4). */
@@ -110,10 +108,6 @@ const CHEAPEST_FROM: Text = { el: 'Φθηνότερο από', en: 'Cheapest fro
 const TYPE: Text = { el: 'Τύπος', en: 'Type' };
 // Short enough to fit the 17rem sidebar and the builder picker (longer ones end in "…").
 const search = (examples: string): Text => ({ el: `π.χ. ${examples}`, en: `e.g. ${examples}` });
-const noResults = (el: string, en: string): Text => ({
-  el: `Δεν βρέθηκαν ${el} με αυτά τα φίλτρα.`,
-  en: `No ${en} match these filters.`,
-});
 // ---------- GPU ----------
 
 /** Rough "newer/higher tier first" ordering from the model number. */
@@ -135,9 +129,8 @@ export const GPU: CategoryConfig<GpuListing> = {
   title: CAT_PAGE.gpu.title,
   subtitle: CAT_PAGE.gpu.subtitle,
   icon: CircuitBoard,
-  empty: noResults('κάρτες', 'graphics cards'),
   searchPlaceholder: search('5070 Ti, Sapphire'),
-  groupLabel: VENDOR,
+  groupLabel: { el: 'Εταιρεία chip', en: 'Chip maker' },
   groupParam: 'brand',
   groupDot: { NVIDIA: 'bg-idle', AMD: 'bg-idle', Intel: 'bg-idle' },
   tierScore: (m) => gpuChipScore(m.cheapest.chip) * 100 + gpuVram(m),
@@ -179,9 +172,8 @@ export const CPU: CategoryConfig<CpuListing> = {
   title: CAT_PAGE.cpu.title,
   subtitle: CAT_PAGE.cpu.subtitle,
   icon: Cpu,
-  empty: noResults('επεξεργαστές', 'processors'),
   searchPlaceholder: search('9800X3D, 14600K'),
-  groupLabel: VENDOR,
+  groupLabel: { el: 'Εταιρεία', en: 'Maker' },
   groupParam: 'brand',
   groupDot: { AMD: 'bg-idle', Intel: 'bg-idle' },
   tierScore: (m) => cpuTierScore(m.chip),
@@ -207,7 +199,6 @@ export const MOBO: CategoryConfig<MoboListing> = {
   title: CAT_PAGE.mobo.title,
   subtitle: CAT_PAGE.mobo.subtitle,
   icon: Microchip,
-  empty: noResults('μητρικές', 'motherboards'),
   searchPlaceholder: search('B850, Tomahawk'),
   // The four common sockets as quick picks; the full list is the "All sockets" filter below it.
   groupLabel: { el: 'Κύρια socket', en: 'Main sockets' },
@@ -249,9 +240,8 @@ export const RAM: CategoryConfig<RamListing> = {
   title: CAT_PAGE.ram.title,
   subtitle: CAT_PAGE.ram.subtitle,
   icon: MemoryStick,
-  empty: noResults('μνήμες', 'memory kits'),
   searchPlaceholder: search('2x16GB 6000, Fury'),
-  groupLabel: { el: 'Τύπος μνήμης', en: 'Memory type' },
+  groupLabel: { el: 'Τύπος', en: 'Type' },
   groupParam: 'type',
   groupDot: { DDR5: 'bg-idle', DDR4: 'bg-idle', DDR3: 'bg-idle', DDR2: 'bg-idle' },
   // Most-offered kits first (DDR5 32GB 6000 over a lone 384GB kit), then bigger, then faster.
@@ -273,7 +263,6 @@ export const PSU: CategoryConfig<PsuListing> = {
   title: CAT_PAGE.psu.title,
   subtitle: CAT_PAGE.psu.subtitle,
   icon: Plug,
-  empty: noResults('τροφοδοτικά', 'power supplies'),
   searchPlaceholder: search('850W, RM850x'),
   groupLabel: { el: 'Πιστοποίηση', en: 'Efficiency' },
   groupParam: 'eff',
@@ -298,7 +287,6 @@ export const CASE: CategoryConfig<CaseListing> = {
   title: CAT_PAGE.case.title,
   subtitle: CAT_PAGE.case.subtitle,
   icon: Box,
-  empty: noResults('κουτιά', 'cases'),
   searchPlaceholder: search('Lancool 216, H5'),
   groupLabel: SIZE,
   groupParam: 'size',
@@ -325,7 +313,6 @@ export const FAN: CategoryConfig<FanListing> = {
   title: CAT_PAGE.fan.title,
   subtitle: CAT_PAGE.fan.subtitle,
   icon: Fan,
-  empty: noResults('ανεμιστήρες', 'fans'),
   searchPlaceholder: search('P12 Pro, Uni Fan'),
   groupLabel: SIZE,
   groupParam: 'size',
@@ -355,7 +342,6 @@ export const COOLER: CategoryConfig<CoolerListing> = {
   title: CAT_PAGE.cooler.title,
   subtitle: CAT_PAGE.cooler.subtitle,
   icon: Snowflake,
-  empty: noResults('ψύκτρες', 'coolers'),
   searchPlaceholder: search('Peerless Assassin'),
   groupLabel: TYPE,
   groupParam: 'type',
@@ -404,7 +390,6 @@ export const STORAGE: CategoryConfig<StorageListing> = {
   title: CAT_PAGE.storage.title,
   subtitle: CAT_PAGE.storage.subtitle,
   icon: HardDrive,
-  empty: noResults('δίσκοι', 'drives'),
   searchPlaceholder: search('990 Pro, IronWolf'),
   groupLabel: TYPE,
   groupParam: 'type',
@@ -455,7 +440,6 @@ export const MONITOR: CategoryConfig<MonitorListing> = {
   title: CAT_PAGE.monitor.title,
   subtitle: CAT_PAGE.monitor.subtitle,
   icon: Monitor,
-  empty: noResults('οθόνες', 'monitors'),
   searchPlaceholder: search('G50F, AW2725DM'),
   groupLabel: SIZE_GROUP,
   groupParam: 'size',
@@ -478,7 +462,6 @@ export const MOUSE: CategoryConfig<MouseListing> = {
   title: CAT_PAGE.mouse.title,
   subtitle: CAT_PAGE.mouse.subtitle,
   icon: Mouse,
-  empty: noResults('ποντίκια', 'mice'),
   searchPlaceholder: search('M171, MX Master 3S'),
   groupLabel: { el: 'Σύνδεση', en: 'Connection' },
   groupParam: 'connection',
@@ -507,7 +490,6 @@ export const HEADPHONES: CategoryConfig<HeadphonesListing> = {
   title: CAT_PAGE.headphones.title,
   subtitle: CAT_PAGE.headphones.subtitle,
   icon: Headphones,
-  empty: noResults('ακουστικά', 'headphones'),
   searchPlaceholder: search('WH-1000XM5, AirPods Pro'),
   groupLabel: { el: 'Τύπος', en: 'Type' },
   groupParam: 'type',
@@ -540,7 +522,6 @@ export const MOUSEPAD: CategoryConfig<MousepadListing> = {
   title: CAT_PAGE.mousepad.title,
   subtitle: CAT_PAGE.mousepad.subtitle,
   icon: RectangleHorizontal,
-  empty: noResults('mousepads', 'mousepads'),
   searchPlaceholder: search('Gigantus V2, QcK'),
   groupLabel: { el: 'Μέγεθος', en: 'Size' },
   groupParam: 'size',

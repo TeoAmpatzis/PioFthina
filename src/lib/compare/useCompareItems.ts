@@ -5,13 +5,14 @@ import { resolveProductSelection } from '../productSelection';
 import { productImage, type ProductImage } from '../images';
 import { encodeRef, type CompareRef } from './refs';
 import type { CompareItem } from './table';
+import type { ModelEntry } from '../../types';
 
 /** One column of the compare page while and after it loads. */
 export type ItemState =
   | { ref: CompareRef; status: 'loading' }
   | { ref: CompareRef; status: 'gone' }
   | { ref: CompareRef; status: 'error'; message: string }
-  | { ref: CompareRef; status: 'ok'; item: CompareItem; title: string; family: boolean; image: ProductImage | null; href: string };
+  | { ref: CompareRef; status: 'ok'; item: CompareItem; title: string; family: boolean; image: ProductImage | null; href: string; entry: ModelEntry; builtAt: string };
 
 /** Thrown by modelData.requireBuild when a deploy happened between two files of one table. */
 const isBuildChange = (message: string) => message.startsWith('Product data changed');
@@ -54,7 +55,9 @@ export function useCompareItems(refs: CompareRef[]) {
             put({
               ref,
               status: 'ok',
-              item: { ref, listings },
+              item: { ref, listings, entry },
+              entry,
+              builtAt,
               title: exact?.title ?? entry.chip,
               family: !exact,
               image: productImage(ref.cat, entry.key, entry.photo),

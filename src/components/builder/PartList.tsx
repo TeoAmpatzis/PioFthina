@@ -2,7 +2,7 @@
 // drive after the first, the fans with their quantity last; each line with photo, name, specs, price, shop and label,
 // and the step picker shared with the guided walk (task 12) in a sheet. A saved part whose step file failed shows a retry.
 
-import { ExternalLink, RotateCw, X } from 'lucide-react';
+import { ArrowLeftRight, ExternalLink, Plus, RotateCw, X } from 'lucide-react';
 import type { Category, StorageListing } from '../../types';
 import { CATEGORIES } from '../../lib/categories';
 import { formatPrice } from '../../lib/data';
@@ -11,13 +11,16 @@ import { optionalSlot } from '../../lib/builderEngine';
 import { type AnyModel, type BuilderState } from '../../lib/builderState';
 import { ratingOf } from '../../lib/fitLabel';
 import { T, tr, useLang, type Text } from '../../lib/i18n';
+import { STEP_NAME } from '../../lib/wizard';
+import { SOURCES } from '../../lib/sources';
 import ProductPhoto from '../ProductPhoto';
-import SourceBadge from '../SourceBadge';
 import { FitBadge, ShipNote, partImage, specLine } from './parts';
 import FanPlanPanel, { FanQty } from './FanPlanPanel';
 import Picker from './Picker';
 import ShopChoice from './ShopChoice';
 import { BottomSheet } from '../../ui/overlays';
+import { CategoryArt, type ArtCategory } from '../../ui/art';
+import { DataState } from '../../ui/DataState';
 import { UI } from '../../ui/strings';
 import { BUILDER as B } from '../../ui/builderStrings';
 import { lineNotice, lineTitle } from '../../lib/copyList';
@@ -27,13 +30,20 @@ type Line = Slot | 'storage2';
 const LINES: Line[] = SLOTS.flatMap((s): Line[] => (s === 'storage' ? ['storage', 'storage2'] : [s]));
 const slotOf = (l: Line): Slot => (l === 'storage2' ? 'storage' : l);
 
-const S = {
-  choose: { el: 'Επιλογή', en: 'Choose' },
-  change: { el: 'Αλλαγή', en: 'Change' },
-  remove: { el: 'Αφαίρεση', en: 'Remove' },
-  optional: { el: 'προαιρετικό', en: 'optional' },
-  empty: { el: 'Δεν επιλέχθηκε', en: 'Not selected' },
-} satisfies Record<string, Text>;
+/** The board's empty-row call per line (each starts with «Choose» in English: the tests and voice users find it so). */
+const PICK: Record<Line, Text> = {
+  cpu: { el: 'Διάλεξε επεξεργαστή', en: 'Choose a processor' },
+  mobo: { el: 'Διάλεξε μητρική', en: 'Choose a motherboard' },
+  ram: { el: 'Διάλεξε μνήμη', en: 'Choose memory' },
+  gpu: { el: 'Διάλεξε κάρτα γραφικών', en: 'Choose a graphics card' },
+  cooler: { el: 'Διάλεξε ψύκτρα', en: 'Choose a cooler' },
+  storage: { el: 'Διάλεξε δίσκο', en: 'Choose a drive' },
+  storage2: { el: 'Πρόσθεσε δεύτερο δίσκο', en: 'Choose a second drive' },
+  case: { el: 'Διάλεξε κουτί', en: 'Choose a case' },
+  psu: { el: 'Διάλεξε τροφοδοτικό', en: 'Choose a power supply' },
+  fan: { el: 'Πρόσθεσε ανεμιστήρες', en: 'Choose case fans' },
+};
+
 
 /** `openLine`: the line whose picker is open, held by the workbench so Review's missing lines can open it. */
 export default function PartList({ state, openLine, setOpen }: { state: BuilderState; openLine: Line | null; setOpen: (l: Line | null) => void }) {
@@ -45,37 +55,49 @@ export default function PartList({ state, openLine, setOpen }: { state: BuilderS
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <div className="builder-parts card divide-y divide-line">
-        <div className="builder-table-head" aria-hidden="true"><span>{t({ el: 'Εξάρτημα', en: 'Part' })}</span><span>{t({ el: 'Επιλογή', en: 'Selection' })}</span><span>{t({ el: 'Τιμή / κατάστημα', en: 'Price / shop' })}</span><span>{t({ el: 'Ενέργειες', en: 'Actions' })}</span></div>
+      <section className="builder-parts bld-parts" aria-label={t(B.partsLabel)}>
+        <div className="builder-table-head label" aria-hidden="true"><span>{t(B.colPart)}</span><span>{t(B.colChoice)}</span><span>{t(B.colPrice)}</span></div>
         {LINES.map((line) => {
           const slot = slotOf(line);
-          const cfg = CATEGORIES[slot as Category];
-          const Icon = cfg.icon;
+          const Icon = CATEGORIES[slot as Category].icon;
           const m = (line === 'storage2' ? state.storage2 : build[slot]) as AnyModel | undefined;
           const resolved = state.resolvedLines.find((r) => r.line === line);
           const display = resolved?.displayModel ?? (m && resolved ? { ...m, cheapest: resolved.offer } : m);
           const notice = resolved && lineNotice(resolved);
           const isOpen = openLine === line;
           const waiting = line === 'storage2' ? state.pendingStorage2 : state.pending.includes(slot);
+          // A saved part the data no longer has (and not replaced since): shown here in its place (Task 3.8).
+          const gone = !m && !waiting ? state.gone.find((g) => g.line === line) : undefined;
           const qty = slot === 'fan' ? state.fanQty : 1;
+          const optional = line === 'storage2' || slot === 'fan' || optionalSlot(slot, state.optFindings).optional;
+          const name = line === 'storage2' ? t(B.storage2) : t(STEP_NAME[slot]);
           return (
-            <div key={line} className="builder-part p-3 sm:p-4" data-line={line}>
+            <div key={line} className="builder-part" data-line={line} data-empty={m || waiting || gone ? undefined : ''}>
               <div className="builder-part-main grid grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto]">
-                <div className="builder-part-category">{line === 'storage2' ? t(B.storage2) : t(cfg.tab)}{(line === 'storage2' || slot === 'fan' || optionalSlot(slot, state.optFindings).optional) && <span className="block text-xs font-normal text-faint">{t(S.optional)}</span>}</div>
+                <div className="builder-part-category">
+                  <span className="builder-part-icon" aria-hidden="true"><CategoryArt cat={slot as ArtCategory} size={34} /></span>
+                  <span className="min-w-0">
+                    <span className="block">{name}</span>
+                    <span className="block text-xs font-normal text-faint">{t(optional ? B.optionalPart : B.required)}</span>
+                  </span>
+                </div>
                 {display ? (
                   // The chosen part's photo (the shop's own), the category icon if none.
                   <ProductPhoto image={partImage(display)} size="md" icon={Icon} alt={display.chip} />
                 ) : (
-                  <span className={`grid w-14 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent ${waiting ? 'h-14' : 'h-9'}`}>
-                    <Icon className="h-4 w-4" />
-                  </span>
+                  <span className={`w-14 shrink-0 ${waiting ? 'h-14' : ''}`} aria-hidden="true" />
                 )}
                 <div className="builder-part-selection min-w-0">
                   {m ? (
                     <>
-                      <div className="min-h-12 font-semibold [overflow-wrap:anywhere] sm:min-h-6">{resolved && (slot === 'psu' || resolved.requestedOffer) ? lineTitle(resolved, lang) : slot === 'gpu' && resolved?.offer.title ? resolved.offer.title : m.chip}</div>
-                      <div className="min-h-10 text-xs text-muted [overflow-wrap:anywhere] sm:min-h-5">{notice ? <span data-offer-notice={resolved?.status}>{t(notice)}{resolved?.status === 'failed' && <button type="button" onClick={() => void state.loadOffers(line, m).catch(() => {})} className="tap ml-2 text-accent">{t(UI.retry)}</button>}</span> : slot === 'psu' ? null : specLine(slot, display!, lang)}</div>
-                      <div className="mt-1 min-h-12 sm:min-h-8">
+                      <div className="builder-part-name font-semibold [overflow-wrap:anywhere]">{resolved && (slot === 'psu' || resolved.requestedOffer) ? lineTitle(resolved, lang) : slot === 'gpu' && resolved?.offer.title ? resolved.offer.title : m.chip}</div>
+                      {/* The spec line keeps one line (its whole text in the title), so a row never grows when its part arrives (CLS). */}
+                      {notice ? (
+                        <div className="builder-part-spec text-xs text-muted [overflow-wrap:anywhere]"><span data-offer-notice={resolved?.status}>{t(notice)}{resolved?.status === 'failed' && <button type="button" onClick={() => void state.loadOffers(line, m).catch(() => {})} className="tap ml-2 text-accent">{t(UI.retry)}</button>}</span></div>
+                      ) : (
+                        <div className="builder-part-spec truncate text-xs text-muted" title={slot === 'psu' ? undefined : specLine(slot, display!, lang)}>{slot === 'psu' ? null : specLine(slot, display!, lang)}</div>
+                      )}
+                      <div className="builder-part-fit">
                         <FitBadge rating={ratingOf(findings, line === 'storage2' ? `${m.key}#2` : m.key, state.parts)} lang={lang} />
                       </div>
                     </>
@@ -85,73 +107,94 @@ export default function PartList({ state, openLine, setOpen }: { state: BuilderS
                       <RotateCw className="h-4 w-4" aria-hidden="true" /> {t(UI.retry)}
                     </button>
                   ) : waiting ? (
+                    // The same three lines as a chosen part (builder.css keeps their heights): the row doesn't move when it arrives.
                     <div role="status" aria-label={t(T.loading)}>
-                      <div className="ui-skeleton min-h-12 w-full sm:min-h-6" />
-                      <div className="min-h-10 sm:min-h-5" />
-                      <div className="mt-1 min-h-12 sm:min-h-8" />
+                      <div className="builder-part-name ui-skeleton w-full" />
+                      <div className="builder-part-spec" />
+                      <div className="builder-part-fit" />
+                    </div>
+                  ) : gone ? (
+                    <div data-gone-row className="flex flex-col gap-2">
+                      <div className="builder-part-name font-semibold [overflow-wrap:anywhere]">{gone.name ?? gone.key}</div>
+                      <DataState kind="gone" compact onAction={() => setOpen(line)} />
                     </div>
                   ) : (
-                    <div className="text-sm text-faint">— {t(S.empty)}</div>
+                    <div className="text-sm text-faint">— {t(B.notSelected)}</div>
                   )}
                 </div>
-                <div className={`builder-part-purchase col-span-2 flex min-w-0 flex-wrap items-center justify-between gap-2 sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:max-w-72 ${m || waiting ? 'min-h-14' : ''}`}>
+                <div className={`builder-part-purchase col-span-2 flex min-w-0 flex-wrap items-center justify-between gap-2 sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:max-w-72 ${m || waiting || gone ? 'min-h-14' : ''}`}>
                 {display && (!resolved?.requestedOffer || resolved.status === 'chosen') ? (
                   <a
                     href={display?.cheapest.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-price={resolved?.total ?? display.cheapest.price * qty}
-                    className="tap flex min-w-32 flex-1 flex-wrap items-center gap-x-2 gap-y-1"
+                    className="builder-part-price tap flex min-w-32 flex-1 flex-col gap-0.5 hover:underline"
                   >
-                    <span className="font-semibold tabular-nums text-accent">
-                      {qty > 1 && <span className="font-normal text-muted">{qty} × </span>}
+                    <span className="disp num bld-price">
+                      {qty > 1 && <span className="text-sm font-normal text-muted">{qty} × </span>}
                       {formatPrice(display!.cheapest.price, lang)}
                     </span>
-                    <SourceBadge source={display!.cheapest.source} />
+                    <span className="inline-flex items-center gap-1 text-xs text-fg-soft">
+                      {SOURCES[display!.cheapest.source].label}
+                      <ExternalLink className="h-3 w-3 text-faint" aria-hidden="true" />
+                    </span>
                     <ShipNote m={display!} lang={lang} />
-                    <ExternalLink className="h-3.5 w-3.5 text-faint" />
                   </a>
                 ) : waiting ? <div className="ui-skeleton h-11 min-w-32 flex-1" /> : null}
                 <div className="builder-part-actions flex gap-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOpen(isOpen ? null : line);
-                    }}
-                    className="tap rounded-lg px-3 py-1.5 text-sm font-medium text-accent ring-1 ring-inset ring-accent/30 hover:bg-accent/10"
-                  >
-                    {t(m || waiting ? S.change : S.choose)}
-                  </button>
-                  {(m || waiting) && (
+                  {m || waiting ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setOpen(isOpen ? null : line)}
+                        aria-label={t(B.change)}
+                        title={`${t(B.change)} ${name}`}
+                        className="bld-iconbtn tap-square"
+                      >
+                        <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => pick(line, undefined)}
+                        aria-label={`${t(B.remove)} ${name}`}
+                        title={t(B.remove)}
+                        className="bld-iconbtn tap-square"
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </>
+                  ) : gone ? null : (
                     <button
                       type="button"
-                      onClick={() => pick(line, undefined)}
-                      aria-label={`${t(S.remove)} ${line === 'storage2' ? t(B.storage2) : t(cfg.tab)}`}
-                      title={t(S.remove)}
-                      className="tap-square grid place-items-center rounded-lg p-1.5 text-muted edge hover:bg-hover hover:text-fg dark:ring-0"
+                      onClick={() => setOpen(isOpen ? null : line)}
+                      className="builder-part-choose ui-add tap"
                     >
-                      <X className="h-4 w-4" />
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                      {t(PICK[line])}
                     </button>
                   )}
                 </div>
                 </div>
               </div>
 
-              {m ? <ShopChoice key={m.key} state={state} line={line} model={m} lang={lang} /> : waiting ? <div className="h-11" /> : null}
+              {m ? <ShopChoice key={m.key} state={state} line={line} model={m} lang={lang} /> : waiting ? <div className="builder-part-shop-wait" /> : null}
               {line === 'storage' && m && (m.cheapest as StorageListing).media === 'HDD' && <p className="notice-warn p-2 text-sm">{t(B.hddSystem)}</p>}
               {slot === 'fan' && m && !isOpen && (
-                <div className="mt-2">
+                <div className="builder-part-qty">
                   <FanQty state={state} lang={lang} />
                 </div>
               )}
-              {isOpen && <BottomSheet open title={line === 'storage2' ? t(B.storage2) : t(cfg.tab)} onClose={() => setOpen(null)}>
+              {slot === 'fan' && !m && waiting && <div className="builder-part-qty" />}
+              {isOpen && <BottomSheet open side="right" title={name} onClose={() => setOpen(null)}>
                 {slot === 'fan' && <FanPlanPanel state={state} lang={lang} />}
                 <Picker state={state} slot={slot} line={line} lang={lang} onPicked={() => setOpen(null)} />
               </BottomSheet>}
             </div>
           );
         })}
-      </div>
+        <p className="bld-parts__foot">{t(B.listFoot)}</p>
+      </section>
     </div>
   );
 }

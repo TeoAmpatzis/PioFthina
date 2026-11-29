@@ -1,18 +1,30 @@
-import type { Text } from '../../lib/i18n';
+import { tr, type Lang, type Text } from '../../lib/i18n';
 
 export const PRODUCT = {
   photo: { el: 'Ενδεικτική φωτογραφία οικογένειας', en: 'Family example photo' },
-  noPhoto: { el: 'Δεν υπάρχει φωτογραφία οικογένειας', en: 'Family photo unavailable' },
   photoNote: { el: 'Η φωτογραφία αφορά την οικογένεια, όχι επαληθευμένα τη συγκεκριμένη καταχώριση.', en: 'Family image; not a verified photo of this listing.' },
-  history: { el: 'Ιστορικό τιμών οικογένειας', en: 'Family price history' },
-  historyNote: { el: 'Χαμηλότερη τιμή ανά ημέρα στην οικογένεια, χωρίς μεταφορικά. Η διάμεσος 90 ημερών και τα χαμηλά αφορούν την οικογένεια, όχι τη συγκεκριμένη καταχώριση.', en: 'Lowest family price per day, without shipping. The 90-day median and lows describe the family, not the selected listing.' },
-  selected: { el: 'Επιλεγμένη καταχώριση πηγής', en: 'Selected source listing' },
-  siblings: { el: 'Άλλες καταχωρίσεις της οικογένειας', en: 'Other family listings' },
-  siblingsNote: { el: 'Εναλλακτικά προϊόντα της ίδιας οικογένειας. Δεν έχουν επαληθευτεί ως το ίδιο ακριβώς προϊόν.', en: 'Alternative products in this family. These are not verified offers for the same exact product.' },
-  view: { el: 'Προβολή προϊόντος', en: 'View product' },
-  price: { el: 'Τιμή επιλεγμένης καταχώρισης', en: 'Selected listing price' },
+  history: { el: 'Ιστορικό τιμών ενός χρόνου', en: 'One year of price history' },
+  usualBelow: { el: '{n}% κάτω από τη συνηθισμένη τιμή των τελευταίων 30 ημερών', en: '{n}% below the usual price of the last 30 days' },
+  usualAbove: { el: '{n}% πάνω από τη συνηθισμένη τιμή των τελευταίων 30 ημερών', en: '{n}% above the usual price of the last 30 days' },
+  usualEqual: { el: 'Στη συνηθισμένη τιμή των τελευταίων 30 ημερών', en: 'At the usual price of the last 30 days' },
+  usualNew: { el: 'Νέο στη λίστα μας', en: 'New to our list' },
+  lowestFinal: { el: 'Χαμηλότερη τελική τιμή τώρα', en: 'Lowest final price now' },
+  lowestNow: { el: 'Χαμηλότερη τιμή τώρα', en: 'Lowest price now' },
+  makers: { el: '{n} κατασκευαστές', en: '{n} makers' },
+  fromSources: { el: '{p} από {n} πηγές', en: '{p} from {n} sources' },
+  fromSource: { el: '{p} από 1 πηγή', en: '{p} from 1 source' },
+  watch: { el: 'Παρακολούθησε', en: 'Watch' },
+  watching: { el: 'Στη λίστα σου', en: 'In your list' },
+  similar: { el: 'Δες παρόμοια', en: 'See similar' },
+  toShop: { el: 'Στο κατάστημα', en: 'To the shop' },
+  tabs: { el: 'Ενότητες', en: 'Sections' },
+  tabFaq: { el: 'Ερωτήσεις', en: 'Questions' },
+  tabPrices: { el: 'Τιμές', en: 'Prices' },
+  tabHistory: { el: 'Ιστορικό τιμής', en: 'Price history' },
+  tabFit: { el: 'Ταιριάζει με', en: 'Fits with' },
+  tabSpecs: { el: 'Χαρακτηριστικά', en: 'Specs' },
   variants: { el: 'Σχετικές οικογένειες', en: 'Related families' },
-  colours: { el: 'Χρώματα', en: 'Colours' },
-  colourNote: { el: 'Ο πίνακας δείχνει μόνο τις προσφορές αυτού του χρώματος. Το ιστορικό τιμών αφορά όλα τα χρώματα του μοντέλου.', en: 'The table shows only the offers in this colour. The price history covers every colour of the model.' },
-  correction: { el: 'Βρήκες λάθος σε τιμή ή χαρακτηριστικό;', en: 'Found a mistake in a price or a spec?' },
 } satisfies Record<string, Text>;
+
+/** «1 τιμή» / «127 τιμές» (the board's price count). */
+export const pricesText = (lang: Lang, n: number) => `${n.toLocaleString(lang === 'el' ? 'el-GR' : 'en-GB')} ${tr(lang, n === 1 ? { el: 'τιμή', en: 'price' } : { el: 'τιμές', en: 'prices' })}`;

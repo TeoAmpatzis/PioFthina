@@ -1,0 +1,125 @@
+// The home texts that come with the sections chunk (after the first paint). Copy: Main / MainEn boards.
+import type { Text } from '../../lib/i18n';
+import { DEAL_THRESHOLD, REFERENCE_DAYS } from '../../lib/deals';
+import type { BuilderUseKey } from '../../types';
+
+const pct = Math.round(DEAL_THRESHOLD * 100);
+
+export const S = {
+  // hero stage (Main 302–322, 648–668)
+  cpu: { el: 'Επεξεργαστής', en: 'Processor' },
+  ram: { el: 'Μνήμη', en: 'Memory' },
+  gpu: { el: 'Κάρτα γραφικών', en: 'Graphics card' },
+  storage: { el: 'Δίσκος', en: 'Storage' },
+  igpu: { el: 'Γραφικά μέσα στον επεξεργαστή', en: 'Graphics built into the processor' },
+  included: { el: 'περιλαμβάνεται', en: 'included' },
+  under: { el: '{n} κάτω από το budget', en: '{n} under budget' },
+  over: { el: '{n} πάνω', en: '{n} more' },
+  parts: { el: 'Δες τα {n} κομμάτια', en: 'See the {n} parts' },
+  partsAny: { el: 'Δες τα κομμάτια', en: 'See the parts' },
+  tooLow: { el: 'Λίγα για αυτή τη χρήση', en: 'Too little for this use' },
+  raise: { el: 'Ανέβασε το ποσό', en: 'Raise the amount' },
+  // stats (Main 327–336; four tiles with a second line, owner round 2)
+  statsLabel: { el: 'Τα νούμερα του PioFthina', en: 'PioFthina in numbers' },
+  statPrices: { el: 'τιμές που ελέγχουμε κάθε μέρα', en: 'prices we check every day' },
+  statUpdated: { el: 'Ενημέρωση {t}', en: 'Updated {t}' },
+  statModels: { el: 'μοντέλα σε {n} κατηγορίες', en: 'models in {n} categories' },
+  statNew: { el: 'Νέες: {l}', en: 'New: {l}' },
+  statRange: { el: 'από κάρτες γραφικών μέχρι ακουστικά', en: 'from graphics cards to headphones' },
+  statHistory: { el: 'ημερήσιες χαμηλές τιμές στο ιστορικό', en: 'daily lows in our price history' },
+  /** scraper/main.py HISTORY_DAYS: one daily low per model, the last 365 days. */
+  statHistoryP: { el: 'Για κάθε μοντέλο, έως 365 ημέρες πίσω', en: 'For every model, up to 365 days back' },
+  statSources: { el: 'πηγές τιμών σε μία λίστα', en: 'price sources in one list' },
+  // three tools (Main 338–387)
+  toolsA: { el: 'Τρία εργαλεία, ', en: 'Three tools, ' },
+  toolsB: { el: 'μία σελίδα', en: 'one page' },
+  toolsP: {
+    el: 'Σε κάθε προϊόν βλέπεις αν η τιμή είναι καλή, πού κοστίζει λιγότερο και αν ταιριάζει με τα υπόλοιπα κομμάτια.',
+    en: 'On every product you see if the price is good, where it costs least, and whether it fits your other parts.',
+  },
+  history: { el: 'Ιστορικό τιμής', en: 'Price history' },
+  historyP: { el: 'Έως ένας χρόνος τιμών για κάθε προϊόν.', en: 'Up to a year of prices for every product.' },
+  days30: { el: '30 ημέρες', en: '30 days' },
+  allTimeLow: { el: 'Ιστορικά χαμηλή', en: 'All-time low' },
+  final: { el: 'Τελικό κόστος', en: 'Final cost' },
+  finalP: { el: 'Η τελική τιμή με τα μεταφορικά, όπου τα ξέρουμε.', en: 'The final price with shipping, where we know it.' },
+  freeShip: { el: 'δωρεάν μεταφορικά', en: 'free shipping' },
+  plusShip: { el: '+ μεταφορικά {n}', en: '+ shipping {n}' },
+  unknownShip: { el: 'μεταφορικά άγνωστα', en: 'shipping unknown' },
+  compat: { el: 'Συμβατότητα', en: 'Compatibility' },
+  example: { el: 'Παράδειγμα', en: 'Example' },
+  exclShip: { el: 'χωρίς μεταφορικά', en: 'excl. shipping' },
+  buildsNote: { el: 'Τα ποσά είναι χωρίς μεταφορικά.', en: 'Amounts exclude shipping.' },
+  compatP: { el: 'Δεν προτείνουμε ό,τι δεν ταιριάζει.', en: 'We never suggest parts that don’t fit.' },
+  // deals (Main 389–439)
+  dropsA: { el: 'Πέφτουν ', en: 'Falling ' },
+  dropsB: { el: 'τώρα', en: 'now' },
+  dropsP: {
+    el: `Προϊόντα που κοστίζουν τώρα τουλάχιστον ${pct}% λιγότερο από τη συνηθισμένη τιμή των τελευταίων ${REFERENCE_DAYS} ημερών.`,
+    en: `Products that now cost at least ${pct}% less than their usual price of the last ${REFERENCE_DAYS} days.`,
+  },
+  dealFilter: { el: 'Φίλτρο κατηγορίας', en: 'Category filter' },
+  all: { el: 'Όλα', en: 'All' },
+  confirmed: { el: 'Επιβεβαιωμένη', en: 'Confirmed' },
+  usual: { el: `συνηθισμένη τιμή ${REFERENCE_DAYS} ημερών {m} · {n} τιμές`, en: `usual price over ${REFERENCE_DAYS} days {m} · {n} prices` },
+  chart: { el: `{a}: {n}% κάτω από τη συνηθισμένη τιμή ${REFERENCE_DAYS} ημερών`, en: `{a}: {n}% below the usual ${REFERENCE_DAYS}-day price` },
+  seePrices: { el: 'Δες τιμές', en: 'See prices' },
+  // mosaic (Main 441–472)
+  catsA: { el: '{n} κατηγορίες, ', en: '{n} categories, ' },
+  catsB: { el: '{n} τιμές', en: '{n} prices' },
+  allCats: { el: 'Όλες οι κατηγορίες', en: 'All categories' },
+  models: { el: '{n} μοντέλα', en: '{n} models' },
+  upTo: { el: 'έως −{n}%', en: 'up to −{n}%' },
+  isNew: { el: 'Νέα', en: 'New' },
+  buildOwn: { el: 'Φτιάξε το δικό σου PC', en: 'Build your own PC' },
+  buildOwnP: { el: 'Διαλέγεις κομμάτια, εμείς ελέγχουμε τη συμβατότητα.', en: 'You pick the parts, we check compatibility.' },
+  openBuilder: { el: 'Άνοιξε το PC Builder', en: 'Open the PC Builder' },
+  // ready builds (Main 474–494)
+  readyA: { el: 'Έτοιμα builds, ', en: 'Ready-made builds, ' },
+  readyB: { el: 'ένα κλικ', en: 'one click' },
+  noGpu: { el: 'χωρίς κάρτα γραφικών', en: 'no graphics card' },
+  card: { el: 'κάρτα', en: 'card' },
+  video: { el: 'video, 3D', en: 'video, 3D' },
+  openIt: { el: 'Άνοιξέ το στο PC Builder', en: 'Open it in the PC Builder' },
+  unavailable: { el: 'Δεν υπάρχει κατάλληλη αυτόματη πρόταση σε αυτό το budget σήμερα.', en: 'No suitable automatic build at this budget today.' },
+  // my list + recently viewed (Main 496–525)
+  myList: { el: 'Η λίστα μου', en: 'My list' },
+  wholeList: { el: 'Όλη η λίστα', en: 'The whole list' },
+  saved: { el: 'Αποθηκεύτηκε {d} στα {p}', en: 'Saved {d} at {p}' },
+  local: { el: 'Μένει μόνο σε αυτόν τον browser, χωρίς λογαριασμό.', en: 'Stays only in this browser, no account needed.' },
+  recent: { el: 'Είδες πρόσφατα', en: 'Recently viewed' },
+  clear: { el: 'Καθάρισε', en: 'Clear' },
+  // guide banner (Main 527–536)
+  bannerH: { el: 'Δεν ξέρεις από υπολογιστές;', en: 'Don’t know much about computers?' },
+  bannerP: { el: 'Ακολούθησε λίγα απλά βήματα και πάρε 3 έτοιμα PC.', en: 'Follow a few simple steps and get 3 ready PCs.' },
+  bannerCta: { el: 'Ξεκίνα βήμα-βήμα', en: 'Start step by step' },
+  // feed
+  loadFailed: { el: 'Δεν φορτώθηκαν τα στοιχεία της αρχικής.', en: 'Homepage data could not be loaded.' },
+  retry: { el: 'Δοκιμή ξανά', en: 'Try again' },
+} as const satisfies Record<string, Text>;
+
+/** The four uses of the ready builds and the stage (A2-12), in this order; keys are auto.json's (BuilderUseKey). */
+export const USE_NAME = {
+  everyday: { el: 'Σπίτι και γραφείο', en: 'Home and office' },
+  'gaming-1080p': { el: 'Gaming 1080p', en: 'Gaming 1080p' },
+  'gaming-1440p': { el: 'Gaming 1440p', en: 'Gaming 1440p' },
+  creating: { el: 'Δημιουργία και streaming', en: 'Creating and streaming' },
+} satisfies Partial<Record<BuilderUseKey, Text>>;
+
+/** The deal tabs' short names (board: «Κάρτες», «Μνήμες»…), in DEAL_TAB_CATS order. */
+export const TAB_NAME = {
+  gpu: { el: 'Κάρτες', en: 'Cards' },
+  cpu: { el: 'Επεξεργαστές', en: 'Processors' },
+  ram: { el: 'Μνήμες', en: 'Memory' },
+  storage: { el: 'Δίσκοι', en: 'Storage' },
+  cooler: { el: 'Ψύκτρες', en: 'Coolers' },
+} as const satisfies Record<string, Text>;
+
+/** The compatibility card's sample checks (board copy; they name no product and no price). */
+export const CHECKS: [Text, Text, boolean][] = [
+  [{ el: 'Επεξεργαστής και μητρική: socket AM5', en: 'Processor and motherboard: AM5 socket' }, { el: 'ταιριάζει', en: 'fits' }, true],
+  [{ el: 'Μνήμη DDR5 στη μητρική', en: 'DDR5 memory in the motherboard' }, { el: 'ταιριάζει', en: 'fits' }, true],
+  [{ el: 'Μήκος κάρτας 249 mm, κουτί 360 mm', en: 'Card length 249 mm, case 360 mm' }, { el: 'χωράει', en: 'fits' }, true],
+  [{ el: 'Τροφοδοτικό 650 W, χρειάζεται 550 W', en: '650 W power supply, needs 550 W' }, { el: 'αρκεί', en: 'is enough' }, true],
+  [{ el: 'Ύψος ψύκτρας στο κουτί', en: 'Cooler height in the case' }, { el: 'πιθανό', en: 'likely' }, false],
+];

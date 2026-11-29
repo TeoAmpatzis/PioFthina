@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest';
+import { dropEur, filterDeals, parseDealsQuery, dealsQuery } from '../../src/lib/dealsView';
+import type { DealRow } from '../../src/types';
+
+const row = (name: string, pct: number, kind: DealRow['kind'], sources: number, low = false): DealRow => ({
+  cat: 'gpu', slug: name, name, price: 100, pct, kind, low, sources, source: 'skroutz', shops: null, spark: [],
+});
+const rows = [row('a', 8, 'confirmed', 1), row('b', 20, 'declared', 2, true), row('c', 40, 'confirmed', 3)];
+const all = { min: 7, lowOnly: false, twoSources: false, kind: 'all', noPro: true, sort: 'pct' } as const;
+const names = (r: DealRow[]) => r.map((x) => x.name);
+
+describe('deals page filters (filterDeals)', () => {
+  it('drop of at least', () => expect(names(filterDeals(rows, { ...all, min: 15 }))).toEqual(['c', 'b']));
+  it('only from 2+ sources', () => expect(names(filterDeals(rows, { ...all, twoSources: true }))).toEqual(['c', 'b']));
+  it('only all-time lows', () => expect(names(filterDeals(rows, { ...all, lowOnly: true }))).toEqual(['b']));
+  it('confirmed only', () => expect(names(filterDeals(rows, { ...all, kind: 'confirmed' }))).toEqual(['c', 'a']));
+  it('«Χωρίς server» leaves out pro parts, off keeps them', () => {
+    const pro = { ...row('p', 30, 'declared', 1), pro: true };
+    expect(names(filterDeals([...rows, pro], all))).toEqual(['c', 'b', 'a']);
+    expect(names(filterDeals([...rows, pro], { ...all, noPro: false }))).toEqual(['c', 'p', 'b', 'a']);
+  });
+  it('sorts by € drop (usual price for confirmed, the stated % for declared) and by price', () => {
+    const x = { ...row('x', 10, 'confirmed', 1), price: 900, ref: 1000 }; // 100 €
+    const y = { ...row('y', 50, 'declared', 1), price: 150 }; // stated 300 → 150 €
+    expect(dropEur(x)).toBe(100);
+    expect(dropEur(y)).toBe(150);
+    expect(names(filterDeals([x, y], { ...all, sort: 'eur' }))).toEqual(['y', 'x']);
+    expect(names(filterDeals([x, y], { ...all, sort: 'cheap' }))).toEqual(['y', 'x']);
+  });
+  it('biggest drop first, then name', () => {
+    expect(names(filterDeals(rows, all))).toEqual(['c', 'b', 'a']);
+    expect(names(filterDeals([row('z', 10, 'confirmed', 1), row('y', 10, 'confirmed', 1)], all))).toEqual(['y', 'z']);
+  });
+});
+
+describe('deals page address', () => {
+  it('reads valid values and drops the rest', () => {
+    expect(parseDealsQuery('?cat=gpu&min=15&low=1&two=1&kind=declared&pro=1&sort=eur')).toEqual({ cat: 'gpu', min: 15, lowOnly: true, twoSources: true, kind: 'declared', noPro: false, sort: 'eur' });
+    expect(parseDealsQuery('?cat=nope&min=9&kind=x&sort=new')).toEqual({ cat: null, ...all });
+  });
+  it('writes only what differs from the defaults, and round-trips', () => {
+    expect(dealsQuery({ cat: null, ...all })).toBe('/deals');
+    const f = { cat: 'gpu', min: 15, lowOnly: false, twoSources: true, kind: 'confirmed', noPro: false, sort: 'cheap' } as const;
+    expect(dealsQuery(f)).toBe('/deals?cat=gpu&min=15&two=1&kind=confirmed&pro=1&sort=cheap');
+    expect(parseDealsQuery(dealsQuery(f).slice('/deals'.length))).toEqual(f);
+  });
+});

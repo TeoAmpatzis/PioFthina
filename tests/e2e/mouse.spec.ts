@@ -10,7 +10,7 @@ const errors = (page: Page): string[] => {
   page.on('pageerror', (e) => list.push(e.message));
   return list;
 };
-const count = async (page: Page) => Number(((await page.locator('main').innerText()).match(/([\d.,]+)\s+(?:products|προϊόντα)/)?.[1] ?? '').replace(/\D/g, ''));
+const count = async (page: Page) => Number(((await page.locator('main').innerText()).match(/([\d.,]+)\s+(?:of|από)\s+[\d.,]+/)?.[1] ?? '').replace(/\D/g, ''));
 const open = async (page: Page, url: string) => {
   await page.goto(url);
   await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
@@ -75,7 +75,8 @@ test.describe('published mice', () => {
     expect(errs).toEqual([]);
   });
 
-  test('a colour narrows the offers of the same model and address; the keyboard works it', async ({ page }) => {
+  // V4 product page: the colours are the offers accordion's rows (offerGroups), replacing the colour chips.
+  test('each colour is a row of the same model and address, the keyboard opens it', async ({ page }) => {
     // A model with offers in several colours: the colour filter's rows lead to one.
     await open(page, '/mouse?colour=white&connection=wireless&sort=offers&per=50');
     const links = await page.locator(`${rows} a[data-product-link]`).evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).pathname));
@@ -83,23 +84,21 @@ test.describe('published mice', () => {
     for (const path of [...new Set(links)].slice(0, 15)) {
       await page.goto(path);
       await expect(page.locator('[data-offer]').first()).toBeVisible({ timeout: 20_000 });
-      if (await page.locator('[data-mouse-colours]').count()) {
+      if ((await page.locator('[data-group]').count()) >= 2 && (await page.locator('[data-groups]').textContent())?.match(/ίδιο προϊόν, άλλο χρώμα|same product, other colour/)) {
         found = true;
         break;
       }
     }
     test.skip(!found, 'no model with two stated colours among the first rows of today\'s data');
     const address = page.url();
-    const all = await page.locator('[data-offer]').count();
-    const chips = page.locator('[data-mouse-colours] button');
-    await expect(chips.first()).toHaveAttribute('aria-pressed', 'true');
-    await chips.nth(1).focus();
+    const before = await page.locator('[data-offer]').count();
+    const second = page.locator('[data-group]').nth(1).locator('button[aria-expanded]');
+    await expect(second).toHaveAttribute('aria-expanded', 'false');
+    await second.focus();
     await page.keyboard.press('Enter');
-    await expect(chips.nth(1)).toHaveAttribute('aria-pressed', 'true');
-    expect(await page.locator('[data-offer]').count()).toBeLessThanOrEqual(all);
+    await expect(second).toHaveAttribute('aria-expanded', 'true');
+    expect(await page.locator('[data-offer]').count()).toBeGreaterThan(before);
     expect(page.url()).toBe(address);
-    await chips.first().click();
-    await expect(page.locator('[data-offer]')).toHaveCount(all);
   });
 
   test('compare works for mice: add two, the table has two columns, a reload keeps them', async ({ page }) => {

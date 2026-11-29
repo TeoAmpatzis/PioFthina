@@ -38,6 +38,8 @@ function notFoundPage(): Plugin {
 
 export default defineConfig({
   plugins: [react(), dataFiles(), notFoundPage()],
+  // dist/.vite/manifest.json: scripts/checks/js-budget.mjs reads the page chunks from it.
+  build: { manifest: true },
   // The dev server is reachable from other devices only on request (phone testing): DEV_HOST=1 npm run dev.
   server: { port: 5174, host: !!process.env.DEV_HOST, proxy: img },
   // The preview sends the site's security headers (vercel.json), so the browser tests run under the live policy.

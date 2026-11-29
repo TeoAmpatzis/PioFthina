@@ -25,6 +25,12 @@ import {
 import { usePreviewData } from './data';
 import { ColoursSection, LogosSection, TypeSection } from './IdentitySections';
 import { Segmented } from './kit';
+import { DealBadgesSection } from './DealSections';
+import { PriceBlockSection } from './PriceSections';
+import { PrimitivesSection } from './PrimitiveSections';
+import { SourceButtonSection } from './SourceSections';
+import { DataStatesSection } from './StateSections';
+import { TierLabelSection } from './TierSections';
 import { FrameView, NavSection, NotFoundSample, ShellSection, searchSetup } from './ShellSections';
 import { P } from './strings';
 
@@ -45,9 +51,15 @@ const NAV = [
   ['colours', P.sColours],
   ['type', P.sType],
   ['buttons', P.sButtons],
+  ['primitives', { el: 'Στοιχεία V4', en: 'V4 primitives' }],
   ['chips', P.sChips],
   ['compat', P.sCompat],
   ['price', P.sPrice],
+  ['priceblock', { el: 'Μεγάλη τιμή', en: 'Headline price' }],
+  ['tier', { el: 'Επίπεδο απόδοσης', en: 'Performance tier' }],
+  ['source', { el: 'Κουμπί πηγής', en: 'Source button' }],
+  ['badges', { el: 'Σήματα προσφορών', en: 'Deal badges' }],
+  ['datastates', { el: 'Καταστάσεις δεδομένων', en: 'Data states' }],
   ['specs', P.sSpecs],
   ['filters', P.sFilters],
   ['lists', P.sLists],
@@ -81,7 +93,7 @@ export default function Preview() {
   }, [s, lang]);
 
   useEffect(() => {
-    document.title = `${tr(lang, P.pageTitle)} — BuildDraft.gr`;
+    document.title = `${tr(lang, P.pageTitle)} — PioFthina`;
   }, [lang]);
 
   const setup = useMemo(() => (d ? searchSetup(d, notify, lang) : null), [d, lang]);
@@ -118,7 +130,7 @@ export default function Preview() {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-3">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <p className="text-sm font-semibold">
-              BuildDraft.gr · {tr(lang, P.pageTitle)}
+              PioFthina · {tr(lang, P.pageTitle)}
             </p>
             <Segmented
               label={P.language}
@@ -149,6 +161,7 @@ export default function Preview() {
         <ColoursSection />
         <TypeSection />
         <ButtonsSection />
+        <PrimitivesSection />
         {!d || !setup ? (
           <p className="text-sm text-faint">{tr(lang, P.loadingData)}</p>
         ) : (
@@ -156,6 +169,11 @@ export default function Preview() {
             <ChipsSection d={d} />
             <CompatSection d={d} />
             <PriceSection d={d} />
+            <PriceBlockSection />
+            <TierLabelSection />
+            <SourceButtonSection />
+            <DealBadgesSection />
+            <DataStatesSection />
             <SpecsSection d={d} />
             <FiltersSection d={d} />
             <ListsSection d={d} />

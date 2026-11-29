@@ -11,9 +11,8 @@ import { prepare, type PreparedIndex, type SearchIndexFile } from '../lib/search
 import type { BaseListing, Category, DailyLow, SourceName } from '../types';
 import type { PriceInfo } from '../ui/PriceCell';
 import { isStale } from '../ui/PriceCell';
-import type { SourceTimes } from '../ui/nav';
+import type { SourceTimes, StaleIn } from '../ui/nav';
 import { CATS } from '../shell/nav';
-import type { Text } from '../lib/i18n';
 
 export type AnyModel = Model<BaseListing>;
 
@@ -25,7 +24,7 @@ export interface PreviewData {
   index: PreparedIndex;
   sourceTimes: (cat: Category) => SourceTimes;
   siteTimes: SourceTimes;
-  staleIn: { source: SourceName; category: Text; updatedAt: string }[];
+  staleIn: StaleIn;
 }
 
 /** Change vs. the most recent daily low at least 7 days old (as v1's list). */
@@ -90,7 +89,7 @@ export function usePreviewData(): PreviewData | null {
           if (!meta?.updatedAt) continue;
           const prev = siteTimes[s]?.updatedAt;
           if (!prev || meta.updatedAt > prev) siteTimes[s] = { updatedAt: meta.updatedAt };
-          if (isStale(meta.updatedAt)) staleIn.push({ source: s, category: CATS[c].name, updatedAt: meta.updatedAt });
+          if (isStale(meta.updatedAt)) staleIn.push({ source: s, cat: c, category: CATS[c].name, updatedAt: meta.updatedAt });
         }
       }
       setD({

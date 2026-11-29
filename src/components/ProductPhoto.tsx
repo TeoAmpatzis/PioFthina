@@ -35,7 +35,7 @@ export default function ProductPhoto({
   const [failed, setFailed] = useState<string | null>(null);
   const [loaded, setLoaded] = useState<string | null>(null);
   const px = PX[size];
-  const tile = 'shrink-0 rounded-lg ring-1 ring-edge';
+  const tile = 'shrink-0 rounded-lg ring-1 ring-photo-ring';
   if (!image || failed === image.src) {
     return (
       <span
@@ -67,7 +67,7 @@ export default function ProductPhoto({
   return (
     <span className={`relative shrink-0 ${hideOnPhone ? 'hidden sm:block' : 'block'}`} style={{ width: px, height: px }} title={hint}>
       {photo}
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate rounded-b-lg bg-black/70 px-0.5 text-center text-[9px] font-medium leading-4 text-white">{caption}</span>
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate rounded-b-lg bg-black/70 px-0.5 text-center text-xs font-medium leading-4 text-white">{caption}</span>
     </span>
   );
 }

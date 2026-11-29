@@ -32,8 +32,16 @@ test('a fifth product is refused with a message, nothing is dropped', async ({ p
   await page.goto('/gpu');
   await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
   for (let i = 0; i < 5; i++) await add(page, i);
-  await expect(page.locator('[data-compare-notice]')).toContainText('already has 4');
+  await expect(page.getByText('You can compare up to 4 products. Remove one to add another.')).toBeVisible();
   expect(JSON.parse((await stored(page))!).groups.gpu).toHaveLength(4);
+});
+
+test('the fifth-product message is the Greek one in Greek', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('lang', 'el'));
+  await page.goto('/gpu');
+  await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
+  for (let i = 0; i < 5; i++) await add(page, i);
+  await expect(page.getByText('Συγκρίνεις έως 4 προϊόντα. Βγάλε ένα για να προσθέσεις άλλο.')).toBeVisible();
 });
 
 test('the model page has a Compare button that adds the family', async ({ page }) => {
@@ -70,14 +78,88 @@ test('the tray is not shown in the PC builder', async ({ page }) => {
   await expect(page.locator(tray)).toHaveCount(0);
 });
 
-test('phone: /compare has two columns at a time and no sideways page scroll', async ({ page }) => {
+test('phone: /compare scrolls sideways inside the table, first column sticky, page does not scroll', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/gpu');
   await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
-  for (let i = 0; i < 3; i++) await add(page, i);
+  for (let i = 0; i < 4; i++) await add(page, i);
+  await page.locator('[data-compare-open]').click();
+  await expect(page.locator('[data-compare-table] thead th')).toHaveCount(5, { timeout: 20_000 });
+  const box = page.locator('[data-compare-scroll]');
+  expect(await box.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= 360)).toBe(true);
+  expect(await page.locator('[data-compare-table] thead th').first().evaluate((el) => getComputedStyle(el).position)).toBe('sticky');
+  await box.evaluate((el) => (el.scrollLeft = 200));
+  const x = (n: number) => page.locator('[data-compare-table] thead th').nth(n).evaluate((el) => el.getBoundingClientRect().left);
+  expect(Math.abs((await x(0)) - (await box.evaluate((el) => el.getBoundingClientRect().left)))).toBeLessThan(2); // stays in view
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= 360)).toBe(true);
+});
+
+test('no word for "best" on the compare page, in either language', async ({ page }) => {
+  for (const [lang, word] of [['el', /καλύτερ/i], ['en', /\bbest\b/i]] as const) {
+    await page.addInitScript((l) => localStorage.setItem('lang', l), lang);
+    await page.goto('/gpu');
+    await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
+    await page.evaluate(() => localStorage.removeItem('bdCompare:v1'));
+    await page.reload();
+    await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
+    await add(page, 0);
+    await add(page, 1);
+    await page.locator('[data-compare-open]').click();
+    await expect(page.locator('[data-compare-row="price:price"]')).toBeVisible({ timeout: 20_000 });
+    expect(await page.locator('body').innerText()).not.toMatch(word);
+    const badge = page.locator('[data-compare-row="price:price"] [data-lowest-badge]'); // absent on a tie or when the two numbers are not the same kind
+    if (await badge.count()) expect(await badge.innerText()).toBe(lang === 'el' ? 'Χαμηλότερη τιμή' : 'Lowest price');
+  }
+});
+
+test('"Only differences" hides the rows that are the same for every product; "Highlight differences" fades them', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('lang', 'el'));
+  // RAM kits share rows (type, form factor); the GPU table's curated rows often differ in every row.
+  await page.goto('/ram');
+  await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
+  await add(page, 0);
+  await add(page, 1);
   await page.locator('[data-compare-open]').click();
   await expect(page.locator('[data-compare-table] thead th')).toHaveCount(3, { timeout: 20_000 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const same = page.locator('[data-compare-row][data-status="same"]');
+  const differs = page.locator('[data-compare-row][data-status="differs"]');
+  await expect(differs.first()).toBeVisible();
+  const before = await same.count();
+  expect(before).toBeGreaterThan(0);
+  // Board (Compare.dc.html): «Τόνισε τις διαφορές» is on by default and fades equal rows; «Μόνο διαφορές» hides them.
+  const fade = page.getByRole('switch', { name: 'Τόνισε τις διαφορές' });
+  await expect(fade).toHaveAttribute('aria-checked', 'true');
+  const opacity = () => page.locator('[data-compare-row]').evaluateAll((els) => els.map((el) => `${el.getAttribute('data-status')}:${getComputedStyle(el).opacity}`));
+  for (const o of await opacity()) expect(o.startsWith('same:') ? o === 'same:0.55' : o.endsWith(':1')).toBe(true);
+  await fade.click();
+  await expect(fade).toHaveAttribute('aria-checked', 'false');
+  for (const o of await opacity()) expect(o.endsWith(':1')).toBe(true);
+  const toggle = page.getByRole('switch', { name: 'Μόνο διαφορές' });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-checked', 'true');
+  await expect(same).toHaveCount(0);
+  expect(await differs.count()).toBeGreaterThan(0);
+  await toggle.click();
+  await expect(same).toHaveCount(before);
+});
+
+test('the lowest-price badge sits beside the smallest shown price, and the page shows tier rows for cards', async ({ page }) => {
+  await page.goto('/gpu');
+  await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
+  await add(page, 0);
+  await add(page, 1);
+  await page.locator('[data-compare-open]').click();
+  await expect(page.locator('[data-compare-table] thead th')).toHaveCount(3, { timeout: 20_000 });
+  // The badge sits beside the smallest number shown (it is absent on a tie or when the numbers are not the same kind).
+  const cells = await page.locator('[data-compare-row="price:price"] td').evaluateAll((tds) =>
+    tds.map((td) => ({ badge: !!td.querySelector('[data-lowest-badge]'), amount: parseFloat((td.querySelector('[aria-hidden="true"]')?.textContent ?? '').replace(/[^\d.]/g, '')) })),
+  );
+  expect(cells).toHaveLength(2);
+  const marked = cells.filter((c) => c.badge);
+  expect(marked.length).toBeLessThanOrEqual(1);
+  for (const m of marked) expect(cells.every((c) => c === m || m.amount < c.amount)).toBe(true);
+  await expect(page.locator('[data-compare-row^="tier:"]')).toHaveCount(3);
 });
 
 test('works with blocked storage (this tab only)', async ({ page }) => {
@@ -117,13 +199,14 @@ test('keyboard: Enter on a Compare button toggles it; the table is reachable by 
   await expect(button).toHaveAttribute('aria-pressed', 'false');
   await page.keyboard.press('Space');
   await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await add(page, 1); // one product opens the "add a second one" view; the switches come with two
   await page.locator('[data-compare-open]').focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/compare$/);
-  const hide = page.getByRole('button', { name: 'Hide identical' });
+  const hide = page.getByRole('switch', { name: 'Only differences' });
   await hide.focus();
   await page.keyboard.press('Enter');
-  await expect(hide).toHaveAttribute('aria-pressed', 'true');
+  await expect(hide).toHaveAttribute('aria-checked', 'true');
 });
 
 test('saving a shared comparison puts it in the saved group', async ({ page }) => {

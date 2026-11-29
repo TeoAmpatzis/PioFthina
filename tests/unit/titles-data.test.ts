@@ -1,5 +1,5 @@
 // C5 over today's data: no two offers of one model read the same in the expanded row unless their full titles are
-// equal (final review, step 3). Same inputs as ModelRow: the model's listings, its name, the GPU word lists.
+// equal (final review, step 3). Same inputs as the catalogue rows: the model's listings, its name, the GPU word lists.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { VALIDATION_MODE, validateLatest } from '../../src/data/validate';

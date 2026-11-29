@@ -336,6 +336,23 @@ export interface ListFile extends Columns {
    * path is /img/<cat>/<id>, id = images.photoId(cat, key) (served as -96|320.webp); none = category icon.
    */
   photos: string;
+  /** V4 (decision 21): the category's last 30 days from our own daily lows (src/lib/trend.ts); absent in older files. */
+  trend?: Trend;
+}
+
+/** A category's 30-day price trend (src/lib/trend.ts categoryTrend). */
+export interface Trend {
+  /** Median change in percent of the models with a price 30 days ago; null while too few have one. */
+  pct: number | null;
+  up: number;
+  down: number;
+  n: number;
+  /** The median change per day over the 30 days, in percent (empty when `pct` is null). */
+  pts: number[];
+  /** First day of our own history in the category. */
+  since: string | null;
+  /** Model key → its change over the 30 days, whole percent (models that changed by at least 1%). */
+  chg: Record<string, number>;
 }
 
 /** /data/<cat>/detail.json — listing id → shop URL (loaded when a product is opened). */
@@ -459,13 +476,25 @@ export interface ModelEntry {
    * (builder.fitContext, the builder's ESTIMATE rule), shown as an estimate. Absent when the chip has too few cards.
    */
   lengthEstimate?: { min: number; max: number };
+  /** Our gaming tier at 1440p (graphics cards, CPUs; engine/data/tiers.ts), when the chip has one. */
+  tier?: number;
   /**
-   * "cheaper": up to 3 parts of the same kind (derive.sameKind: desktop CPU same socket, board same socket + size,
-   * case same size group, cooler same type + radiator, fan same size) at least 5% cheaper, best Recommended score
-   * first (none for GPU, RAM, drives, PSUs: their variants); then "value": up to 3 of better value (src/lib/value.ts)
-   * within ±10% of the price.
+   * Up to 4 of each kind from the models that can replace this one (lib/alternatives.ts; the pool is derive.sameKind's
+   * bucket where the category has one, else the same segment and kind; its own size variants left out): "cheaper"
+   * (≥5% cheaper, best Recommended first), "similar" (price −5%…+12%, best value first), "stronger" (graphics cards
+   * and CPUs: a higher tier at most 60% dearer, cheapest first). `tier` = its tier, `spec` = its first three stated
+   * specs (ui/specs.ts), one string or [el, en].
    */
-  alternatives: { kind: 'cheaper' | 'value'; key: string; slug: string; chip: string; price: number; img: boolean }[];
+  alternatives: {
+    kind: 'cheaper' | 'similar' | 'stronger';
+    key: string;
+    slug: string;
+    chip: string;
+    price: number;
+    img: boolean;
+    tier?: number;
+    spec?: string | [string, string];
+  }[];
 }
 
 /** /data/<cat>/model/<nnn>.json (256 per category) — the product pages' models, by slug. */
@@ -474,4 +503,35 @@ export interface ModelChunk {
   builtAt: string;
   sources: Latest['sources'];
   models: Record<string, ModelEntry>;
+}
+
+/**
+ * One deal of /data/deals.json (src/lib/dealsFile.ts dealRows, gate G4): `pct` is our 30-day deal (confirmed) or the
+ * cheapest offer's own `drop` (declared); `low` its all-time low; `sources` how many of the 5 sources list the model;
+ * `source`/`shops` the cheapest offer's source and shop count (null for Skroutz); `spark` the daily lows of the last
+ * 30 days, oldest first. V4 (decision 21): `img` the photo ("<cat>/<id>", null without one), `ref` our 30-day usual price
+ * (confirmed rows only, else null), `pro` a workstation, server or NAS part (outside the category's default view).
+ * Optional so a deals.json of an older build still reads.
+ */
+export type DealRow = {
+  cat: Category;
+  slug: string;
+  name: string;
+  price: number;
+  pct: number;
+  kind: 'confirmed' | 'declared';
+  low: boolean;
+  sources: number;
+  source: SourceName;
+  shops: number | null;
+  spark: number[];
+  img?: string | null;
+  ref?: number | null;
+  pro?: boolean;
+};
+
+/** /data/deals.json — every confirmed and declared deal of the build (the deals page). */
+export interface DealsFile {
+  builtAt: string;
+  rows: DealRow[];
 }

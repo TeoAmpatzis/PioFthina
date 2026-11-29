@@ -83,7 +83,6 @@ describe('modelChunkOf', () => {
 });
 
 /** Categories without a "cheaper" list (their variants cover the other sizes; a chip's cheaper cards are its offers; monitors, mice, headphones and mousepads have no "same kind" rule yet). */
-const NO_CHEAPER: Category[] = ['gpu', 'ram', 'storage', 'psu', 'monitor', 'mouse', 'headphones', 'mousepad'];
 /** Most common non-null value (first seen wins a tie, as data.mostCommon). */
 function mode<T>(vs: (T | null | undefined)[]): T | null {
   const n = new Map<T, number>();
@@ -237,8 +236,7 @@ describe('model chunks over today\'s data', () => {
       else expect(withVariants).toBe(0);
     });
 
-    it(`${cat}: alternatives — up to 3 cheaper of the same kind (≥5% less, Recommended order), up to 3 of better value within ±10%`, () => {
-      const value = cfgOf(cat).value;
+    it(`${cat}: alternatives (R2) — up to 4 cheaper / similar / stronger, from the same kind, never its own variants`, () => {
       // The Recommended score as the category page computes it: from what its list file gives (reduced history,
       // imported lows without dips).
       const page = decodeList(listFile(cat, input, BUILT));
@@ -247,42 +245,47 @@ describe('model chunks over today\'s data', () => {
         sale: saleOf(m.listings, m.cheapest),
         low: allTimeLow(page.history[m.key], page.imported[m.key], m.cheapest.price),
       }));
-      const rec = recommendedScores(scored, cat, value);
+      const rec = recommendedScores(scored, cat, cfgOf(cat).value);
       for (const e of entries) {
         const m = byKey.get(e.key)!;
-        const cheaper = e.alternatives.filter((a) => a.kind === 'cheaper');
-        const better = e.alternatives.filter((a) => a.kind === 'value');
-        expect(cheaper.length).toBeLessThanOrEqual(3);
-        expect(better.length).toBeLessThanOrEqual(3);
+        const p = m.cheapest.price;
+        const of = (k: string) => e.alternatives.filter((a) => a.kind === k);
+        for (const k of ['cheaper', 'similar', 'stronger']) expect(of(k).length).toBeLessThanOrEqual(4);
+        expect(new Set(e.alternatives.map((a) => a.key)).size).toBe(e.alternatives.length);
+        const variants = new Set(e.variants.map((v) => v.key));
         for (const a of e.alternatives) {
           const o = byKey.get(a.key)!;
           expect(a.key).not.toBe(e.key);
+          expect(variants.has(a.key)).toBe(false);
           expect(a.slug).toBe(modelSlug(cat, o));
           expect(a.chip).toBe(o.chip);
           expect(a.price).toBe(o.cheapest.price);
           expect(a.img).toBe(image(cat, a.key) != null);
+          // The owner's "same kind" where the category has one (every kind of alternative), else the same segment.
+          if (SAME_KIND_TEST[cat]) {
+            const kind = SAME_KIND_TEST[cat]!(m);
+            expect(kind).not.toBeNull();
+            expect(SAME_KIND_TEST[cat]!(o)).toBe(kind);
+            expect(sameKind(cat, m, o)).toBe(true);
+            if (cat === 'cpu') expect(o.pro || m.pro).toBe(false);
+          } else expect(o.segment).toBe(m.segment);
         }
-        if (NO_CHEAPER.includes(cat)) expect(cheaper).toEqual([]);
-        for (const a of cheaper) {
-          const o = byKey.get(a.key)!;
-          const kind = SAME_KIND_TEST[cat]!(m);
-          expect(kind).not.toBeNull();
-          expect(SAME_KIND_TEST[cat]!(o)).toBe(kind);
-          expect(sameKind(cat, m, o)).toBe(true);
-          if (cat === 'cpu') expect(o.pro || m.pro).toBe(false);
-          expect(a.price).toBeLessThanOrEqual(m.cheapest.price * 0.95 + 1e-9);
-        }
+        for (const a of of('cheaper')) expect(a.price).toBeLessThanOrEqual(p * 0.95 + 1e-9);
+        const cheaper = of('cheaper');
         for (let i = 1; i < cheaper.length; i++) expect(rec.get(cheaper[i - 1].key)!).toBeGreaterThanOrEqual(rec.get(cheaper[i].key)!);
-        if (!value) expect(better).toEqual([]);
-        for (const a of better) {
-          const o = byKey.get(a.key)!;
-          expect(o.segment).toBe(m.segment);
-          expect(Math.abs(a.price - m.cheapest.price)).toBeLessThanOrEqual(m.cheapest.price * 0.1 + 1e-9);
-          expect(value!(o)!).toBeGreaterThan(value!(m)!);
+        for (const a of of('similar')) {
+          expect(a.price).toBeGreaterThan(p * 0.95 - 1e-9);
+          expect(a.price).toBeLessThanOrEqual(p * 1.12 + 1e-9);
+        }
+        if (cat !== 'gpu' && cat !== 'cpu') expect(of('stronger')).toEqual([]);
+        for (const a of of('stronger')) {
+          expect(e.tier).toBeDefined();
+          expect(a.tier!).toBeGreaterThan(e.tier!);
+          expect(a.price).toBeLessThanOrEqual(p * 1.6 + 1e-9);
         }
       }
-      if (!NO_CHEAPER.includes(cat)) expect(entries.some((e) => e.alternatives.some((a) => a.kind === 'cheaper'))).toBe(true);
-      if (value) expect(entries.some((e) => e.alternatives.some((a) => a.kind === 'value'))).toBe(true);
+      expect(entries.some((e) => e.alternatives.length >= 6)).toBe(true);
+      if (cat === 'gpu' || cat === 'cpu') expect(entries.some((e) => e.alternatives.some((a) => a.kind === 'stronger'))).toBe(true);
     });
 
     it(`${cat}: largest chunk ≤ 40 KiB gzip`, () => {
@@ -300,22 +303,22 @@ describe('"Other" cases (owner, 17/10)', () => {
   // Owner: "'Other' cases: no cheaper list (size unknown, so 'same kind' can't be checked)."
   const cases = chunks.case!.flatMap((c) => Object.values(c.models));
   const stated = (e: (typeof cases)[number]) => e.listings.some((l) => (l as BaseListing & { size: string }).size !== 'Άλλο');
-  it('a case whose listings state no size has no cheaper list', () => {
+  it('a case whose listings state no size has no alternatives', () => {
     const other = cases.filter((e) => !stated(e));
     expect(other.length).toBeGreaterThan(0);
-    for (const e of other) expect(e.alternatives.filter((a) => a.kind === 'cheaper')).toEqual([]);
+    for (const e of other) expect(e.alternatives).toEqual([]);
   });
-  it('no case is offered as a cheaper alternative from an "Other" model', () => {
+  it('no case is offered as an alternative from an "Other" model', () => {
     const byKey = new Map(cases.map((e) => [e.key, e]));
-    for (const e of cases) for (const a of e.alternatives) if (a.kind === 'cheaper') expect(stated(byKey.get(a.key)!)).toBe(true);
+    for (const e of cases) for (const a of e.alternatives) expect(stated(byKey.get(a.key)!)).toBe(true);
   });
 });
 
 describe('reviewer examples (fix round 1)', () => {
   const all = (cat: Category) => chunks[cat]!.flatMap((c) => Object.values(c.models));
   const entry = (cat: Category, chip: string) => all(cat).find((e) => e.chip === chip)!;
-  it('9800X3D: the cheaper list is desktop AM5 only (no AM4 Ryzen 5 PRO 4655G)', () => {
-    const cheaper = entry('cpu', 'Ryzen 7 9800X3D').alternatives.filter((a) => a.kind === 'cheaper');
+  it('9800X3D: the alternatives are desktop AM5 only (no AM4 Ryzen 5 PRO 4655G)', () => {
+    const cheaper = entry('cpu', 'Ryzen 7 9800X3D').alternatives;
     expect(cheaper.length).toBeGreaterThan(0);
     expect(cheaper.map((a) => a.chip)).not.toContain('Ryzen 5 PRO 4655G');
     const cpus = new Map(all('cpu').map((e) => [e.key, e]));
@@ -329,7 +332,7 @@ describe('reviewer examples (fix round 1)', () => {
     // its cheaper list holds Full Towers only.
     const main = all('case').find((e) => e.key === 'lianlio11dynamicevoxl')!;
     const cases = new Map(all('case').map((e) => [e.key, e]));
-    const cheaper = main.alternatives.filter((a) => a.kind === 'cheaper');
+    const cheaper = main.alternatives;
     expect(cheaper.length).toBeGreaterThan(0);
     for (const a of cheaper) expect(SAME_KIND_TEST.case!({ ...cases.get(a.key)!, cheapest: cases.get(a.key)!.listings[0], pro: false, group: '' })).toBe('Full Tower');
   });

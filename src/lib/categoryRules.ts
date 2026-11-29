@@ -29,14 +29,25 @@ import { NO, YES, type Text } from './text';
 export interface ExtraFilter<L extends BaseListing> {
   key: string; // key in Filters.extra
   label: Text;
-  /** Choices besides "any", in display order. */
-  options: (listings: L[]) => { value: string; label: Text }[];
+  /** Choices besides "any", in display order. `group`/`sub`: headings the sidebar nests them under (GPU: brand, series). */
+  options: (listings: L[]) => { value: string; label: Text; group?: string; sub?: string }[];
+  /** One value; `Filters.extra[key]` may hold several, comma-joined (V4: any of them matches, see data.ts `extraValues`). */
   test: (l: L, value: string) => boolean;
+  /** Not in the sidebar: still read from addresses (older links) and shown as an active filter (quick chips, legacy). */
+  hidden?: boolean;
+  /** The section starts folded. */
+  closed?: boolean;
+  /** Thresholds: one choice at a time (a second tick replaces the first). */
+  single?: boolean;
+  /** The label of a value that is not one of the options (an older link's "≥ N"), or null. */
+  legacy?: (value: string) => Text | null;
   /**
    * Exact-match filters (`oneOf`): the one option value a listing matches (`test(l, v)` ⇔ `matchValue(l) === v`),
    * so the facet counts bucket a model's listings once instead of testing every option (163 makers × 2,600 cases).
    */
   matchValue?: (l: L) => string | null;
+  /** Called with the listings about to be filtered or counted, before `test` (a bucket filter learns its buckets). */
+  prepare?: (listings: L[]) => void;
 }
 
 /** What filtering and counting read of a category (the rest of `CategoryConfig` is display and sorting). */
@@ -102,17 +113,28 @@ export const MEMORY: Text = { el: 'Μνήμη', en: 'Memory' };
 
 type Value = string | number | null | undefined;
 
-/** Distinct values of `get` seen at least `minCount` times: most common first, or ascending. */
-function distinct<L>(listings: L[], get: (l: L) => Value, order: 'count' | 'asc', minCount = 1): (string | number)[] {
+/**
+ * Distinct values of `get` seen at least `minCount` times: most common first, or ascending. `merge` maps spellings of one
+ * value to one key ("Ram"/"RAM"): their counts add up before `minCount` applies, and the commonest spelling stands for them.
+ */
+function distinct<L>(listings: L[], get: (l: L) => Value, order: 'count' | 'asc', minCount = 1, merge?: (v: string | number) => string): (string | number)[] {
   const counts = new Map<string | number, number>();
   for (const l of listings) {
     const v = get(l);
     if (v != null && v !== '') counts.set(v, (counts.get(v) ?? 0) + 1);
   }
-  const values = [...counts.keys()].filter((v) => counts.get(v)! >= minCount);
-  return order === 'asc'
-    ? values.sort((a, b) => Number(a) - Number(b))
-    : values.sort((a, b) => counts.get(b)! - counts.get(a)!);
+  const groups = new Map<string | number, { v: string | number; n: number; top: number }>();
+  for (const [v, c] of counts) {
+    const k = merge ? merge(v) : v;
+    const g = groups.get(k);
+    if (!g) groups.set(k, { v, n: c, top: c });
+    else {
+      g.n += c;
+      if (c > g.top) Object.assign(g, { v, top: c });
+    }
+  }
+  const kept = [...groups.values()].filter((g) => g.n >= minCount);
+  return order === 'asc' ? kept.sort((x, y) => Number(x.v) - Number(y.v)).map((g) => g.v) : kept.sort((x, y) => y.n - x.n).map((g) => g.v);
 }
 
 interface OneOfOptions {
@@ -135,9 +157,11 @@ function oneOf<L extends BaseListing>(key: string, label: Text, get: (l: L) => V
     key,
     label,
     options: (ls) => {
-      const values = (o.fixed ?? distinct(ls, get, o.order ?? 'count', o.minCount)).map(String);
+      const values = (o.fixed ?? distinct(ls, get, o.order ?? 'count', o.minCount, (v) => slug(String(v)))).map(String);
       if (o.rank) values.sort((a, b) => o.rank!(a) - o.rank!(b));
-      return values.map((v) => ({ value: slug(v), label: o.fmt ? o.fmt(v) : v }));
+      // "Ram" and "RAM" (shops spell a maker two ways) are one slug, so one option: `distinct` merged them before minCount,
+      // and the commonest spelling labels it (a fixed or ranked list is deduped here, first spelling wins).
+      return values.filter((v, i) => values.findIndex((x) => slug(x) === slug(v)) === i).map((v) => ({ value: slug(v), label: o.fmt ? o.fmt(v) : v }));
     },
     test: (l, v) => matchValue(l) === v,
     matchValue,
@@ -155,12 +179,55 @@ function threshold<L extends BaseListing>(
   return {
     key,
     label,
+    single: true,
     options: (ls) =>
       (o.fixed ?? (distinct(ls, get, 'asc', o.minCount) as number[])).map((v) => ({ value: String(v), label: fmt(v) })),
     test: (l, v) => {
       const x = get(l);
       return x != null && (o.max ? x <= Number(v) : x >= Number(v));
     },
+  };
+}
+
+/**
+ * V4 boards' named choices over a number: each value seen (most listings first), plus "up to `le`" and "over `gt`" ends.
+ * Values carry a unit ("16gb", "le4", "gt16"), so a plain number keeps its older meaning: a link from before V4
+ * ("?vram=16") still means "≥ 16" (`max`: "≤"), labelled by `legacyFmt`.
+ */
+function exact<L extends BaseListing>(
+  key: string,
+  label: Text,
+  get: (l: L) => number | null | undefined,
+  o: { unit: string; fmt: (v: number) => Text; le?: { at: number; label: Text }; gt?: { at: number; label: Text }; legacyFmt: (v: number) => Text; minCount?: number; max?: boolean },
+): ExtraFilter<L> {
+  const unit = new RegExp(`^(\\d+)${o.unit}$`);
+  const middle = (v: number) => (!o.le || v > o.le.at) && (!o.gt || v <= o.gt.at);
+  const keptOf = (ls: L[]) => (distinct(ls, get, 'count', o.minCount) as number[]).filter(middle);
+  let kept: number[] = [];
+  // A rare in-between value (under `minCount`) joins the nearest named choice (the commoner one on a tie), so the choices add up
+  // to every listing. Without `prepare` (a bare `test`) a value is its own bucket.
+  const fold = (x: number) => (kept.length && middle(x) && !kept.includes(x) ? kept.reduce((b, v) => (Math.abs(v - x) < Math.abs(b - x) ? v : b)) : x);
+  return {
+    key,
+    label,
+    options: (ls) => [
+      ...keptOf(ls).map((v) => ({ value: `${v}${o.unit}`, label: o.fmt(v) })),
+      ...(o.le ? [{ value: `le${o.le.at}`, label: o.le.label }] : []),
+      ...(o.gt ? [{ value: `gt${o.gt.at}`, label: o.gt.label }] : []),
+    ],
+    prepare: (ls) => {
+      kept = keptOf(ls);
+    },
+    test: (l, v) => {
+      const x = get(l);
+      if (x == null) return false;
+      let m;
+      if ((m = unit.exec(v))) return fold(x) === Number(m[1]);
+      if (o.le && v === `le${o.le.at}`) return x <= o.le.at;
+      if (o.gt && v === `gt${o.gt.at}`) return x > o.gt.at;
+      return /^\d+$/.test(v) && (o.max ? x <= Number(v) : x >= Number(v));
+    },
+    legacy: (v) => (/^\d+$/.test(v) ? o.legacyFmt(Number(v)) : null),
   };
 }
 
@@ -184,6 +251,13 @@ const atLeastLabel = (label: Text): Text =>
 
 export const GPU_WORKSTATION = /^(RTX PRO |RTX A\d|T\d|RTX \d{4} (Ada|\(Pro\)))/;
 
+const GPU_BRANDS = ['NVIDIA', 'AMD', 'Intel'];
+/** Newest series first in the chip tree: "RTX 50" > "RTX 40"…, workstation and other last. */
+const seriesRank = (s: string) => {
+  const m = s.match(/(\d+)/);
+  return s === 'Workstation' || s === OTHER ? -1 : s.startsWith('Arc') ? (s.endsWith('B') ? 2 : 1) : m ? (s.startsWith('RX') ? Number(m[1]) / 100 : Number(m[1])) : 0;
+};
+
 /** "RTX 50", "GTX 16", "RX 9000", "Arc B". */
 function gpuSeries(chip: string): string {
   let m;
@@ -193,6 +267,14 @@ function gpuSeries(chip: string): string {
   if ((m = chip.match(/^Arc ([AB])/))) return `Arc ${m[1]}`;
   return OTHER;
 }
+
+/** Board «Χαρακτηριστικά»: only what a shop's title says (OC, white, water cooling); nothing is guessed. */
+const GPU_TAGS: { value: string; label: Text; re: RegExp }[] = [
+  { value: 'oc', label: { el: 'Εργοστασιακό overclock (OC)', en: 'Factory overclock (OC)' }, re: /\bOC\b|\bO\d{1,2}G\b/i },
+  { value: 'white', label: { el: 'Λευκή', en: 'White' }, re: /\bwhite\b|λευκ/i },
+  { value: 'water', label: { el: 'Με υδρόψυξη', en: 'Water cooled' }, re: /\bwater\s?force\b|\bwaterblock\b|\bliquid\b|\bhydro\b|\bAIO\b/i },
+];
+const GPU_PSU = [450, 550, 650, 750, 850];
 
 export const GPU_RULES: CategoryRules<GpuListing> = {
   id: 'gpu',
@@ -204,10 +286,45 @@ export const GPU_RULES: CategoryRules<GpuListing> = {
   isPro: (l) => GPU_WORKSTATION.test(l.chip),
   searchText: (l) => `${l.chip} ${l.title} ${l.partner}`,
   extraFilters: [
-    threshold('vram', atLeastLabel('VRAM'), (l) => l.vram, (v) => `≥ ${v}GB`),
-    oneOf('memType', { el: 'Τύπος μνήμης', en: 'Memory type' }, (l) => l.memType),
-    oneOf('series', SERIES, (l) => gpuSeries(l.chip), { fmt: (v) => GROUP_NAMES[v] ?? v }),
+    {
+      ...oneOf<GpuListing>('chip', { el: 'Μοντέλο κάρτας', en: 'Card model' }, (l) => l.chip),
+      // Brand, then series (newest first), then the chips from the slowest up, as the board's tree.
+      options: (ls) => {
+        const seen = new Map<string, GpuListing>();
+        for (const l of ls) if (!seen.has(l.chip)) seen.set(l.chip, l);
+        const num = (c: string) => Number(c.match(/\d+/)?.[0] ?? 0);
+        return [...seen.values()]
+          .map((l) => ({ value: slug(l.chip), label: l.chip, group: l.brand as string, sub: gpuSeries(l.chip) }))
+          .sort((a, b) => GPU_BRANDS.indexOf(a.group) - GPU_BRANDS.indexOf(b.group) || seriesRank(b.sub) - seriesRank(a.sub) || num(a.label) - num(b.label) || a.label.localeCompare(b.label));
+      },
+    },
+    exact('vram', { el: 'Μνήμη κάρτας (VRAM)', en: 'Card memory (VRAM)' }, (l) => l.vram, {
+      unit: 'gb',
+      fmt: (v) => `${v}GB`,
+      le: { at: 4, label: { el: '4GB ή λιγότερο', en: '4GB or less' } },
+      legacyFmt: (v) => `≥ ${v}GB`,
+    }),
+    oneOf<GpuListing>('memType', { el: 'Τύπος μνήμης', en: 'Memory type' }, (l) => l.memType),
+    {
+      key: 'psu',
+      label: { el: 'Τροφοδοτικό που έχεις', en: 'Power supply you have' },
+      single: true, // one power supply
+      options: () => [
+        ...GPU_PSU.map((w) => ({ value: `${w}w`, label: `${w} W` })),
+        { value: '1000w', label: { el: '1000 W και πάνω', en: '1000 W and up' } },
+      ],
+      // The maker's stated minimum only: a card without one matches no choice.
+      test: (l, v) => l.minPsu != null && l.minPsu <= Number(v.replace('w', '')),
+    },
     oneOf('partner', { el: 'Κατασκευαστής κάρτας', en: 'Card maker' }, (l) => l.partner),
+    {
+      key: 'tag',
+      label: { el: 'Χαρακτηριστικά', en: 'Features' },
+      options: () => GPU_TAGS.map(({ value, label }) => ({ value, label })),
+      test: (l, v) => GPU_TAGS.find((t) => t.value === v)?.re.test(l.title) ?? false,
+    },
+    // Before V4 a sidebar filter; the chip tree's series headings replaced it. Older links still work.
+    { ...oneOf<GpuListing>('series', SERIES, (l) => gpuSeries(l.chip), { fmt: (v) => GROUP_NAMES[v] ?? v }), hidden: true },
   ],
 };
 
@@ -231,24 +348,28 @@ export const CPU_RULES: CategoryRules<CpuListing> = {
   isPro: (l) => /^(EPYC|Threadripper|Xeon)/.test(l.chip),
   searchText: (l) => `${l.chip} ${l.title} ${l.socket ?? ''}`,
   extraFilters: [
-    oneOf('socket', 'Socket', (l) => l.socket, { rank: socketRank }),
-    threshold('cores', atLeastLabel({ el: 'Πυρήνες', en: 'Cores' }), (l) => l.cores, (v) => ({
-      el: `≥ ${v} πυρήνες`,
-      en: `≥ ${v} cores`,
-    })),
-    oneOf('series', SERIES, (l) => cpuSeries(l.chip), { fmt: (v) => GROUP_NAMES[v] ?? v }),
-    yesNo('igpu', { el: 'Ενσωματωμένα γραφικά', en: 'Integrated graphics' }, (l) => l.igpu),
-    oneOf('packaging', { el: 'Συσκευασία', en: 'Packaging' }, (l) => l.packaging, {
-      fixed: ['Box', 'Tray'],
-      fmt: (v) => (v === 'Box' ? { el: 'Box (σε κουτί)', en: 'Box (retail)' } : { el: 'Tray (χωρίς κουτί)', en: 'Tray (OEM)' }),
+    oneOf<CpuListing>('socket', 'Socket', (l) => l.socket, { rank: socketRank }),
+    exact('cores', { el: 'Πυρήνες', en: 'Cores' }, (l) => l.cores, {
+      unit: 'core',
+      fmt: (v) => ({ el: `${v} πυρήνες`, en: `${v} cores` }),
+      le: { at: 4, label: { el: 'έως 4', en: 'up to 4' } },
+      gt: { at: 16, label: { el: 'πάνω από 16', en: 'over 16' } },
+      legacyFmt: (v) => ({ el: `≥ ${v} πυρήνες`, en: `≥ ${v} cores` }),
     }),
+    yesNo<CpuListing>('igpu', { el: 'Γραφικά μέσα στον επεξεργαστή', en: 'Graphics in the processor' }, (l) => l.igpu),
+    oneOf<CpuListing>('packaging', { el: 'Συσκευασία', en: 'Packaging' }, (l) => l.packaging, {
+        fixed: ['Tray', 'Box'],
+        fmt: (v) => (v === 'Box' ? { el: 'Box (κουτί)', en: 'Box (retail)' } : { el: 'Tray (χωρίς κουτί)', en: 'Tray (OEM)' }),
+      }),
+    // Not on the V4 board; older links still work.
+    { ...oneOf<CpuListing>('series', SERIES, (l) => cpuSeries(l.chip), { fmt: (v) => GROUP_NAMES[v] ?? v }), hidden: true },
   ],
 };
 
 // ---------- Motherboards ----------
 // Like cases, a board is its own model (vendor + board name); pills are the CPU socket.
 
-const moboPlatform = (socket: string | null) =>
+export const moboPlatform = (socket: string | null) =>
   !socket ? null : /^LGA/.test(socket) ? 'Intel' : /^(AM|s?TR|SP|sWRX)/i.test(socket) ? 'AMD' : null;
 const DESKTOP_SOCKETS = /^(AM5|AM4|AM3\+?|LGA(1851|1700|1200|1151|1150|1155))$/;
 export const MOBO_SOCKETS = ['AM5', 'AM4', 'LGA1851', 'LGA1700'];
@@ -267,14 +388,18 @@ export const MOBO_RULES: CategoryRules<MoboListing> = {
   isPro: (l) => !DESKTOP_SOCKETS.test(l.socket ?? '') || !l.chipset || /^[WC]/.test(l.chipset),
   searchText: (l) => `${l.chip} ${l.title} ${l.chipset ?? ''} ${l.socket ?? ''} ${l.formFactor}`,
   extraFilters: [
-    oneOf('platform', { el: 'Πλατφόρμα', en: 'Platform' }, (l) => moboPlatform(l.socket), { fixed: ['AMD', 'Intel'] }),
-    oneOf('socket', { el: 'Όλα τα socket', en: 'All sockets' }, (l) => l.socket, { rank: socketRank }),
-    oneOf('chipset', 'Chipset', (l) => l.chipset),
-    oneOf('formFactor', SIZE, (l) => l.formFactor, { fixed: BOARD_SIZES }),
-    oneOf('memory', MEMORY, (l) => l.memory, { fixed: ['DDR5', 'DDR4'] }),
-    oneOf('ramSlots', { el: 'Υποδοχές RAM', en: 'RAM slots' }, (l) => l.ramSlots, { order: 'asc' }),
-    yesNo('wifi', 'WiFi', (l) => l.wifi),
     vendorFilter(),
+    // V4 R2: every socket under its platform (the GPU chip tree's heads); the platform and main-socket pills sit above the list.
+    ((x) => ({ ...x, options: (ls: MoboListing[]) => x.options(ls).map((o) => ({ ...o, group: moboPlatform(String(o.label)) ?? OTHER })) }))(
+      oneOf<MoboListing>('socket', 'Socket', (l) => l.socket, { rank: socketRank }),
+    ),
+    oneOf<MoboListing>('chipset', 'Chipset', (l) => l.chipset),
+    oneOf<MoboListing>('formFactor', SIZE, (l) => l.formFactor, { fixed: BOARD_SIZES }),
+    oneOf<MoboListing>('memory', MEMORY, (l) => l.memory, { fixed: ['DDR5', 'DDR4'] }),
+    yesNo('wifi', 'WiFi', (l) => l.wifi),
+    // The platform pills above the list (CategoryLayout); hidden from the sidebar, older links still work.
+    { ...oneOf<MoboListing>('platform', { el: 'Πλατφόρμα', en: 'Platform' }, (l) => moboPlatform(l.socket), { fixed: ['AMD', 'Intel'] }), hidden: true },
+    { ...oneOf<MoboListing>('ramSlots', { el: 'Υποδοχές RAM', en: 'RAM slots' }, (l) => l.ramSlots, { order: 'asc' }), closed: true },
   ],
 };
 
@@ -290,14 +415,23 @@ export const RAM_RULES: CategoryRules<RamListing> = {
   isPro: (l) => l.formFactor !== 'Desktop',
   searchText: (l) => `${l.chip} ${l.modules}x${l.capacity / l.modules}GB ${l.title} ${l.brand}`,
   extraFilters: [
-    threshold('capacity', atLeastLabel({ el: 'Χωρητικότητα', en: 'Capacity' }), (l) => l.capacity, (v) => `≥ ${v}GB`, {
-      fixed: [4, 8, 16, 32, 48, 64, 96, 128, 192, 256],
+    exact('capacity', { el: 'Χωρητικότητα', en: 'Capacity' }, (l) => l.capacity, {
+      unit: 'gb',
+      fmt: (v) => `${v}GB`,
+      legacyFmt: (v) => `≥ ${v}GB`,
     }),
     // Speeds seen on at least 10 listings, so odd one-offs don't flood the list.
-    threshold('speed', atLeastLabel({ el: 'Ταχύτητα', en: 'Speed' }), (l) => l.speed, (v) => `≥ ${v}MHz`, { minCount: 10 }),
-    oneOf('modules', { el: 'Τεμάχια στο σετ', en: 'Sticks in kit' }, (l) => l.modules, {
+    exact('speed', { el: 'Ταχύτητα', en: 'Speed' }, (l) => l.speed, {
+      unit: 'mhz',
+      fmt: (v) => `${v} MHz`,
+      le: { at: 2666, label: { el: 'έως 2666 MHz', en: 'up to 2666 MHz' } },
+      gt: { at: 6000, label: { el: 'πάνω από 6000 MHz', en: 'over 6000 MHz' } },
+      legacyFmt: (v) => `≥ ${v}MHz`,
+      minCount: 10,
+    }),
+    oneOf('modules', { el: 'Κομμάτια', en: 'Sticks' }, (l) => l.modules, {
       order: 'asc',
-      fmt: (v) => ({ el: `${v} ${Number(v) === 1 ? 'τεμάχιο' : 'τεμάχια'}`, en: `${v} × stick` }),
+      fmt: (v) => ({ el: `${v} ${Number(v) === 1 ? 'τεμάχιο' : 'τεμάχια'}`, en: `${v} ${Number(v) === 1 ? 'stick' : 'sticks'}` }),
     }),
     threshold('cas', { el: 'Καθυστέρηση CL (το πολύ)', en: 'Latency (at most)' }, (l) => l.cas, (v) => `≤ CL${v}`, {
       max: true,
@@ -325,10 +459,15 @@ export const PSU_RULES: CategoryRules<PsuListing> = {
   isPro: (l) => l.formFactor !== 'ATX',
   searchText: (l) => `${l.chip} ${l.title} ${l.brand} ${l.formFactor}`,
   extraFilters: [
-    threshold('watts', atLeastLabel({ el: 'Ισχύς', en: 'Wattage' }), (l) => l.watts, (v) => `≥ ${v}W`, {
-      fixed: [300, 400, 450, 500, 550, 600, 650, 700, 750, 850, 1000, 1200, 1300, 1500, 1600],
+    exact('watts', { el: 'Ισχύς', en: 'Wattage' }, (l) => l.watts, {
+      unit: 'w',
+      fmt: (v) => `${v} W`,
+      le: { at: 450, label: { el: 'έως 450 W', en: 'up to 450 W' } },
+      gt: { at: 1000, label: { el: 'πάνω από 1000 W', en: 'over 1000 W' } },
+      legacyFmt: (v) => `≥ ${v}W`,
+      minCount: 5,
     }),
-    oneOf('modular', { el: 'Αρθρωτά καλώδια', en: 'Modular' }, (l) => l.modular, { fixed: ['Full', 'Semi', 'Non'], fmt: (v) => MODULAR_LABEL[v] }),
+    oneOf<PsuListing>('modular', { el: 'Καλώδια', en: 'Cables' }, (l) => l.modular, { fixed: ['Full', 'Semi', 'Non'], fmt: (v) => MODULAR_LABEL[v] }),
     vendorFilter(),
   ],
 };
@@ -437,6 +576,16 @@ const CAPACITY_BUCKETS: { value: string; label: string; min: number; max: number
 
 const CAPACITY: Text = { el: 'Χωρητικότητα', en: 'Capacity' };
 
+/** TBW choices (V4 R2), about one per capacity class (250GB ≈ 150, 1TB ≈ 600, 2TB ≈ 1200 TBW); only a stated TBW matches. */
+export const TBW_BUCKETS: { value: string; label: string; max: number }[] = [
+  { value: 'le150', label: '≤ 150 TBW', max: 150 },
+  { value: '151-400', label: '151–400 TBW', max: 400 },
+  { value: '401-800', label: '401–800 TBW', max: 800 },
+  { value: '801-1600', label: '801–1600 TBW', max: 1600 },
+  { value: 'gt1600', label: '> 1600 TBW', max: Infinity },
+];
+export const tbwBucket = (tbw: number | null | undefined) => (tbw != null && tbw > 0 ? TBW_BUCKETS.find((b) => tbw <= b.max)!.value : null);
+
 export const STORAGE_RULES: CategoryRules<StorageListing> = {
   id: 'storage',
   groups: ['NVMe', 'SATA SSD', 'SAS SSD', 'HDD'],
@@ -472,6 +621,13 @@ export const STORAGE_RULES: CategoryRules<StorageListing> = {
       // Only what is stated: an SSD whose DRAM isn't known matches neither.
       test: (l, v) => (v === 'yes' ? l.dram === true : l.dram === false),
     },
+    {
+      key: 'tbw',
+      label: { el: 'Αντοχή εγγραφών (TBW)', en: 'Write endurance (TBW)' },
+      options: () => TBW_BUCKETS.map(({ value, label }) => ({ value, label })),
+      test: (l, v) => tbwBucket(l.tbw) === v,
+      matchValue: (l) => tbwBucket(l.tbw),
+    },
     vendorFilter(),
   ],
 };
@@ -484,7 +640,6 @@ const monitorGroup = (l: MonitorListing) =>
 // Resolution by pixel height (the name shops use); a height not listed here is "Other" (e.g. 1024p, 768p).
 const MONITOR_RES: Record<number, string> = { 1080: 'FHD', 1200: 'WUXGA', 1440: 'QHD', 1600: 'WQXGA', 2160: '4K', 2880: '5K' };
 const monitorRes = (l: MonitorListing) => (l.height == null ? null : (MONITOR_RES[l.height] ?? 'Other'));
-const MONITOR_HZ = [60, 75, 100, 120, 144, 165, 240];
 
 export const MONITOR_RULES: CategoryRules<MonitorListing> = {
   id: 'monitor',
@@ -501,7 +656,14 @@ export const MONITOR_RULES: CategoryRules<MonitorListing> = {
       fixed: [...Object.values(MONITOR_RES), 'Other'],
       fmt: (v) => (v === 'Other' ? GROUP_NAMES[OTHER] : v),
     }),
-    threshold('hz', atLeastLabel({ el: 'Ρυθμός ανανέωσης', en: 'Refresh rate' }), (l) => l.hz, (v) => `≥ ${v} Hz`, { fixed: MONITOR_HZ }),
+    exact('hz', { el: 'Συχνότητα', en: 'Refresh rate' }, (l) => l.hz, {
+      unit: 'hz',
+      fmt: (v) => `${v} Hz`,
+      le: { at: 75, label: { el: 'έως 75 Hz', en: 'up to 75 Hz' } },
+      gt: { at: 240, label: { el: 'πάνω από 240 Hz', en: 'over 240 Hz' } },
+      legacyFmt: (v) => `≥ ${v} Hz`,
+      minCount: 3,
+    }),
     oneOf('panel', { el: 'Τύπος πάνελ', en: 'Panel type' }, (l) => l.panel, { fixed: ['IPS', 'VA', 'TN', 'OLED'] }),
   ],
 };
@@ -654,6 +816,16 @@ export const MOUSEPAD_RULES: CategoryRules<MousepadListing> = {
     oneOf('colour', { el: 'Χρώμα', en: 'Colour' }, (l) => l.colour, { minCount: 5, fmt: mouseColourName }),
   ],
 };
+
+/** The quick chips' filter («Οι περισσότερες τιμές»): models by key; not in the sidebar (GPU uses its chip facet). */
+const modelFilter = <L extends BaseListing>(key: (l: L) => string): ExtraFilter<L> => ({
+  ...oneOf<L>('model', { el: 'Μοντέλο', en: 'Model' }, key),
+  // The model's name for its active-filter chip: one per key, as the first listing names it.
+  options: (ls) => [...new Map(ls.map((l) => [slug(key(l)), l.chip] as const).reverse()).entries()].map(([value, label]) => ({ value, label })),
+  hidden: true,
+});
+for (const r of [CPU_RULES, MOBO_RULES, RAM_RULES, PSU_RULES, CASE_RULES, FAN_RULES, COOLER_RULES, STORAGE_RULES, MONITOR_RULES, MOUSE_RULES, HEADPHONES_RULES, MOUSEPAD_RULES] as unknown as CategoryRules<BaseListing>[])
+  r.extraFilters.push(modelFilter(r.modelKey));
 
 export const RULES = {
   gpu: GPU_RULES, cpu: CPU_RULES, mobo: MOBO_RULES, ram: RAM_RULES, storage: STORAGE_RULES, psu: PSU_RULES,

@@ -1,56 +1,309 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { tr, useLang } from '../../lib/i18n';
+// The search page (/search, V4 boards Search.dc.html landing|results|none and S_D_results.dc.html): model families that
+// match the query, with their price and offer counts per the chosen sources; the filters live in the address
+// (/search?q=rtx&cat=gpu&source=skroutz&min=100&sort=price-asc&page=2). The query is typed in the header's search box.
+import { ArrowRight, Search as SearchIcon } from 'lucide-react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { formatPrice } from '../../lib/format';
+import { fill, tr, useLang } from '../../lib/i18n';
+import { loadManifest } from '../../lib/manifest';
 import { navigate, useQuery } from '../../lib/router';
-import { parseSearch, searchResults, searchUrl } from '../../lib/searchResults';
-import type { PreparedIndex } from '../../lib/search';
-import { loadSearchIndex } from '../../shell/site';
-import { CATS, href } from '../../shell/nav';
 import { CATEGORY_LIST } from '../../lib/routes';
+import type { PreparedIndex, SearchOffersFile } from '../../lib/search';
+import { parseSearch, searchResults, searchUrl, type Row, type SearchState } from '../../lib/searchResults';
+import { SOURCES, SOURCE_NAMES } from '../../lib/sources';
+import { plural } from '../../lib/text';
+import { CATS, href } from '../../shell/nav';
+import { loadSearchIndex } from '../../shell/site';
+import type { Category, Manifest } from '../../types';
+import { CheckList } from '../../ui/filters';
+import { Breadcrumbs } from '../../ui/nav';
+import { PriceBlock } from '../../ui/PriceBlock';
+import { PillTabs } from '../../ui/Segmented';
+import { ErrorState, SkeletonRows } from '../../ui/states';
+import { UI } from '../../ui/strings';
+import { MODELS, PRICES, SEARCH } from './searchStrings';
 import './search.css';
+
+// Lazy as in the catalogue: the tier line keeps its height (search.css) until the label's own chunk arrives (CLS 0).
+const TierLabel = lazy(() => import('../../ui/TierLabel').then((m) => ({ default: m.TierLabel })));
+
+/** Queries, not data: each finds models in today's index. */
+const EXAMPLES = ['rtx 5060', 'ryzen 7 9800x3d', '32gb ddr5', 'rx 9070 xt', '1tb nvme', '750w gold', 'b650'];
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The offers per model and source (/data/search-offers.json): only this page needs them, so the shell never loads them. */
+let offersPromise: Promise<SearchOffersFile> | null = null;
+function loadSearchOffers(): Promise<SearchOffersFile> {
+  if (!offersPromise) {
+    offersPromise = loadManifest()
+      .then((m) => fetch(`/data/search-offers.json?v=${encodeURIComponent(m.builtAt)}`))
+      .then((r) => {
+        if (!r.ok) throw new Error(`/data/search-offers.json: HTTP ${r.status}`);
+        return r.json() as Promise<SearchOffersFile>;
+      });
+    offersPromise.catch(() => (offersPromise = null));
+  }
+  return offersPromise;
+}
+
+/** The query's words marked in a name («Zotac GeForce <mark>RTX</mark> <mark>5060</mark>…»). */
+function Marked({ name, q }: { name: string; q: string }) {
+  const words = q.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1);
+  if (!words.length) return <>{name}</>;
+  const parts = name.split(new RegExp(`(${words.map(escape).join('|')})`, 'giu'));
+  return <>{parts.map((p, i) => (i % 2 ? <mark key={i} className="search-mark">{p}</mark> : p))}</>;
+}
+
+function Tile({ cat, big }: { cat: Category; big?: boolean }) {
+  const Icon = CATS[cat].icon;
+  return <span className={big ? 'search-tile search-tile--big' : 'search-tile'} aria-hidden="true"><Icon strokeWidth={1.5} /></span>;
+}
+
+function Landing({ manifest }: { manifest: Manifest | null }) {
+  const lang = useLang();
+  return (
+    <div className="search-landing">
+      <h2 className="search-label">{tr(lang, SEARCH.examples)}</h2>
+      <ul className="search-examples">
+        {EXAMPLES.map((q) => <li key={q}><a className="search-chip tap" href={searchUrl({ q, sort: 'relevance', page: 1 })}><SearchIcon aria-hidden="true" />{q}</a></li>)}
+      </ul>
+      <ul className="search-cats">
+        {CATEGORY_LIST.map((cat) => {
+          const Icon = CATS[cat].icon;
+          const n = manifest?.cats[cat]?.listings;
+          return (
+            <li key={cat}>
+              <a className="search-cat ui-gt" href={href.category(cat)}>
+                <Icon aria-hidden="true" className="search-cat-icon" />
+                <span className="search-cat-name">{tr(lang, CATS[cat].name)}</span>
+                <span className="search-cat-n num">{n != null ? plural(lang, n, PRICES) : ' '}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** A strong match: every word of the query is in the name (a prefix, a part, or the whole model name). Only then is the first hit offered as «Αυτό ψάχνεις;». */
+const isStrong = (name: string, q: string) => {
+  const words = q.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const lower = name.toLowerCase();
+  return words.length > 0 && words.every((w) => lower.includes(w));
+};
+
+/** «Αυτό ψάχνεις;» = the first result, «Μήπως εννοείς» = the next two (relevance order, first page). */
+function Best({ rows }: { rows: Row[] }) {
+  const lang = useLang();
+  const [top, ...rest] = rows;
+  return (
+    <>
+      <div className="search-best ui-tint">
+        <Tile cat={top.cat} big />
+        <div className="search-best-text">
+          <span className="search-kicker">{tr(lang, SEARCH.best)}</span>
+          <a className="search-best-name disp" href={href.model(top.cat, top.slug)}>{top.name}</a>
+          <span className="search-meta">{tr(lang, CATS[top.cat].one ?? CATS[top.cat].name)} · {plural(lang, top.offers, PRICES)} {tr(lang, UI.from)} {plural(lang, top.sources, UI.sourceForms)}</span>
+        </div>
+        <div className="search-best-price">
+          <span className="search-from">{tr(lang, SEARCH.from)}</span>
+          <strong className="disp num ui-grad-text">{formatPrice(top.price, lang)}</strong>
+          <a className="ui-btn ui-btn--primary ui-cta tap" href={href.model(top.cat, top.slug)}>{tr(lang, SEARCH.seeAll)}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
+        </div>
+      </div>
+      {rest.length > 0 && (
+        <ul className="search-maybe">
+          {rest.slice(0, 2).map((r) => (
+            <li key={`${r.cat}-${r.slug}`}>
+              <a className="ui-gt" href={href.model(r.cat, r.slug)}>
+                <span className="search-maybe-text"><span className="search-from">{tr(lang, SEARCH.maybe)}</span><strong>{r.name}</strong><span className="search-meta num">{plural(lang, r.offers, PRICES)}</span></span>
+                <span className="search-maybe-price"><span className="search-from">{tr(lang, SEARCH.from)}</span><strong className="num">{formatPrice(r.price, lang)}</strong></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+function None({ state, filtered, clearUrl, nearest }: { state: SearchState; filtered: boolean; clearUrl: string; nearest: { q: string; rows: Row[] } | null }) {
+  const lang = useLang();
+  const cats = [...new Set(nearest?.rows.map((r) => r.cat))];
+  return (
+    <div className="search-none">
+      <div className="search-none-main">
+        <h2 className="disp">{state.q ? fill(tr(lang, SEARCH.none), { q: state.q }) : tr(lang, SEARCH.landingText)}</h2>
+        <p>{tr(lang, SEARCH.noneText)}</p>
+        {filtered && <a className="ui-btn ui-btn--primary ui-cta tap self-start" href={clearUrl}>{tr(lang, UI.clearFilters)}</a>}
+        {nearest && (
+          <>
+            <h3 className="search-label">{fill(tr(lang, SEARCH.fewer), { q: nearest.q })}</h3>
+            <ul className="search-near">
+              {nearest.rows.map((r) => (
+                <li key={`${r.cat}-${r.slug}`}>
+                  <a className="ui-gt" href={href.model(r.cat, r.slug)}>
+                    <Tile cat={r.cat} />
+                    <span className="search-maybe-text"><strong>{r.name}</strong><span className="search-meta num">{plural(lang, r.offers, PRICES)}</span></span>
+                    <span className="search-maybe-price"><span className="search-from">{tr(lang, SEARCH.from)}</span><strong className="num">{formatPrice(r.price, lang)}</strong></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+      <div className="search-none-side">
+        <section className="ui-gt search-box">
+          <h3>{tr(lang, SEARCH.inCategory)}</h3>
+          <div className="search-box-links">
+            {cats.map((c) => {
+              const Icon = CATS[c].icon;
+              return <a key={c} className="search-box-link tap" href={href.category(c)}><Icon aria-hidden="true" />{tr(lang, CATS[c].name)}</a>;
+            })}
+            <a className="search-box-link tap" href={href.parts}><SearchIcon aria-hidden="true" />{tr(lang, SEARCH.allCats)}</a>
+          </div>
+        </section>
+        <section className="ui-gt search-box">
+          <h3>{tr(lang, SEARCH.help)}</h3>
+          <ul className="search-tips"><li>{tr(lang, SEARCH.tipModel)}</li><li>{tr(lang, SEARCH.tipWords)}</li></ul>
+        </section>
+        <div className="search-box search-tell">
+          <span>{tr(lang, SEARCH.missing)}</span>
+          <a className="ui-btn ui-btn--secondary tap" href="/contact">{tr(lang, SEARCH.tell)}</a>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function SearchPage() {
   const lang = useLang();
   const heading = useRef<HTMLHeadingElement>(null);
   const query = useQuery();
   const state = useMemo(() => parseSearch(query), [query]);
-  const [index, setIndex] = useState<PreparedIndex | null>(null);
+  const [data, setData] = useState<{ index: PreparedIndex; offers: SearchOffersFile } | null>(null);
+  const [manifest, setManifest] = useState<Manifest | null>(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const text = (el: string, en: string) => tr(lang, { el, en });
+  const hasQ = !!state.q;
   useEffect(() => {
     let alive = true;
-    loadSearchIndex().then((value) => { if (alive) { setIndex(value); setError(false); } }, () => { if (alive) setError(true); });
+    if (!hasQ) {
+      loadManifest().then((m) => alive && setManifest(m), () => {});
+      return () => { alive = false; };
+    }
+    Promise.all([loadSearchIndex(), loadSearchOffers()]).then(([index, offers]) => { if (alive) { setData({ index, offers }); setError(false); } }, () => { if (alive) setError(true); });
     return () => { alive = false; };
-  }, [attempt]);
-  const result = index ? searchResults(index, state) : null;
-  useEffect(() => { document.title = `${state.q ? `${state.q} — ` : ''}${tr(lang, { el: 'Αναζήτηση', en: 'Search' })} — BuildDraft.gr`; }, [state.q, lang]);
-  const update = (patch: Partial<typeof state>) => navigate(searchUrl({ ...state, ...patch, page: 1 }));
-  return <section className="search-page">
-    <nav aria-label={text('Διαδρομή', 'Breadcrumb')} className="text-sm text-muted"><a href="/" className="text-accent underline">{text('Αρχική', 'Home')}</a> / {text('Αναζήτηση', 'Search')}</nav>
-    <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold outline-none [overflow-wrap:anywhere]">{state.q ? text(`Αποτελέσματα για «${state.q}»`, `Results for “${state.q}”`) : text('Αναζήτηση εξαρτημάτων', 'Search PC parts')}</h1>
-    <p className="text-sm text-muted">{text('Αναζήτηση οικογενειών μοντέλων. Για μεμονωμένα προϊόντα, άνοιξε μια κατηγορία. Οι τιμές δεν περιλαμβάνουν μεταφορικά.', 'Search model families. Browse a category for individual products. Prices exclude shipping.')}</p>
-    <form key={query} className="search-query" onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget); update({ q: String(data.get('q') ?? '').trim() }); heading.current?.focus(); }}>
-      <input className="ui-field" aria-label={text('Αναζήτηση', 'Search')} name="q" defaultValue={state.q} maxLength={500} type="search" placeholder="RTX 5070, 990 Pro 1TB…" />
-      <button className="ui-btn ui-btn--primary" type="submit">{text('Αναζήτηση', 'Search')}</button>
-    </form>
-    <div className="search-layout">
-      <aside className="search-filters ui-card">
-        <div className="flex justify-between gap-3"><h2 className="font-semibold">{text('Φίλτρα', 'Filters')}</h2><a className="text-accent text-sm underline" href={searchUrl({ q: state.q, sort: 'relevance', page: 1 })}>{text('Καθαρισμός', 'Clear')}</a></div>
-        <label className="flex flex-col gap-2 text-sm">{text('Κατηγορία', 'Category')}<select className="ui-field" value={state.cat ?? ''} onChange={(e) => update({ cat: e.target.value as typeof state.cat || undefined })}><option value="">{text('Όλες οι κατηγορίες', 'All categories')}</option>{CATEGORY_LIST.map((cat) => <option key={cat} value={cat}>{tr(lang, CATS[cat].name)} ({result?.counts[cat] ?? 0})</option>)}</select></label>
-        <form key={`prices-${query}`} className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); const d = new FormData(e.currentTarget); const p = new URLSearchParams({ min: String(d.get('min')), max: String(d.get('max')) }); const bounds = parseSearch(`?${p}`); update({ min: bounds.min, max: bounds.max }); heading.current?.focus(); }}>
-          <h3 className="text-sm font-semibold">{text('Τιμή προϊόντος (€)', 'Item price (€)')}</h3>
-          <div className="search-bounds">{(['min', 'max'] as const).map((key) => <label key={key} className="text-xs text-muted">{key === 'min' ? text('Από', 'Minimum') : text('Έως', 'Maximum')}<input className="ui-field mt-1" name={key} type="number" min="0" step="0.01" defaultValue={state[key] ?? ''} /></label>)}</div>
-          <button className="ui-btn ui-btn--secondary" type="submit">{text('Εφαρμογή', 'Apply')}</button>
-        </form>
-      </aside>
-      <div className="min-w-0">
-        <div className="search-toolbar"><p role="status" className="text-sm font-semibold">{result ? text(`${result.total} οικογένειες μοντέλων`, `${result.total} model families`) : text('Φόρτωση…', 'Loading…')}</p><label className="text-sm">{text('Ταξινόμηση', 'Sort')}<select className="ui-field ml-2" value={state.sort} onChange={(e) => update({ sort: e.target.value as typeof state.sort })}><option value="relevance">{text('Συνάφεια', 'Relevance')}</option><option value="price-asc">{text('Τιμή αύξουσα', 'Price: low to high')}</option><option value="price-desc">{text('Τιμή φθίνουσα', 'Price: high to low')}</option></select></label></div>
-        {error ? <div role="alert" className="ui-card p-6"><p>{text('Δεν φορτώθηκε η αναζήτηση.', 'Search could not load.')}</p><button className="ui-btn ui-btn--secondary mt-3" onClick={() => { setError(false); setAttempt(attempt + 1); }}>{text('Δοκίμασε ξανά', 'Retry')}</button></div> : !result ? <div aria-busy="true" className="ui-card p-8">{text('Φόρτωση οικογενειών μοντέλων…', 'Loading model families…')}</div> : !result.total ? <div className="ui-card p-8"><h2 className="font-semibold">{state.q ? text('Δεν βρέθηκαν αποτελέσματα', 'No results found') : text('Γράψε ένα μοντέλο για αναζήτηση', 'Enter a model to search')}</h2><p className="mt-2 text-muted">{text('Δοκίμασε λιγότερες λέξεις ή καθάρισε τα φίλτρα.', 'Try fewer words or clear the filters.')}</p><a href="/parts" className="mt-4 inline-block text-accent">{text('Περιήγηση κατηγοριών', 'Browse categories')}</a></div> : <>
-          <ul className="search-results ui-card">{result.hits.map((hit) => { const Icon = CATS[hit.cat].icon; return <li key={`${hit.cat}-${hit.slug}`}><Icon aria-hidden="true" className="search-result-icon" /><div className="min-w-0"><a className="font-semibold hover:text-accent" href={href.model(hit.cat, hit.slug)}>{hit.name}</a><p className="text-xs text-muted mt-1">{tr(lang, CATS[hit.cat].name)} · {text('Οικογένεια μοντέλων', 'Model family')}</p><a className="text-xs text-accent underline" href={href.category(hit.cat)}>{text('Μεμονωμένα προϊόντα στην κατηγορία', 'Individual products in category')}</a></div><p className="search-result-price"><span className="block text-xs text-muted">{text('Από', 'From')}</span>{formatPrice(hit.price, lang)}</p></li>; })}</ul>
-          <nav aria-label={text('Σελίδες αποτελεσμάτων', 'Result pages')} className="search-pagination"><span className="text-sm text-muted">{text(`Σελίδα ${result.page} από ${result.pages}`, `Page ${result.page} of ${result.pages}`)}</span><div className="flex gap-2">{result.page > 1 && <a className="ui-btn ui-btn--secondary" href={searchUrl({ ...state, page: result.page - 1 })}>{text('Προηγούμενη', 'Previous')}</a>}{result.page < result.pages && <a className="ui-btn ui-btn--secondary" href={searchUrl({ ...state, page: result.page + 1 })}>{text('Επόμενη', 'Next')}</a>}</div></nav>
-        </>}
+  }, [attempt, hasQ]);
+  const result = useMemo(() => (data && state.q ? searchResults(data.index, state, data.offers) : null), [data, state]);
+  useEffect(() => { document.title = `${state.q ? `${state.q} — ` : ''}${tr(lang, SEARCH.title)} — PioFthina`; }, [state.q, lang]);
+  const update = (patch: Partial<SearchState>) => navigate(searchUrl({ ...state, ...patch, page: 1 }));
+  const clearUrl = searchUrl({ q: state.q, sort: 'relevance', page: 1 });
+  const filtered = !!(state.cat || state.sources || state.min != null || state.max != null);
+  /** No result and no filter: the same query with its last words dropped, until something matches. */
+  const nearest = useMemo(() => {
+    if (!data || !result || result.total || filtered) return null;
+    const words = state.q.split(/\s+/);
+    for (let n = words.length - 1; n > 0; n--) {
+      const q = words.slice(0, n).join(' ');
+      const r = searchResults(data.index, { q, sort: 'relevance', page: 1 }, data.offers);
+      if (r.total) return { q, rows: r.hits.slice(0, 3) };
+    }
+    return null;
+  }, [data, result, filtered, state.q]);
+  // The best-match card, only for a strong first hit (page 1, relevance order); that hit is not listed again below it.
+  const best = result && result.page === 1 && state.sort === 'relevance' && result.hits[0] && isStrong(result.hits[0].name, state.q) ? result.hits.slice(0, 3) : null;
+  const groups = result ? result.hits.filter((h) => h !== best?.[0]).reduce<Row[][]>((acc, hit) => { if (acc.at(-1)?.[0].cat === hit.cat) acc.at(-1)!.push(hit); else acc.push([hit]); return acc; }, []) : [];
+  const counts = result?.counts ?? {};
+  const scopeCats = CATEGORY_LIST.filter((c) => counts[c] || c === state.cat);
+  const quoted = fill(tr(lang, SEARCH.quoted), { q: state.q });
+  const crumbs = <Breadcrumbs items={[{ label: tr(lang, UI.home), href: '/' }, { label: tr(lang, SEARCH.crumb) }]} />;
+
+  if (!state.q) {
+    return (
+      <section className="search-page">
+        {crumbs}
+        <h1 ref={heading} tabIndex={-1} className="disp search-h1">{tr(lang, SEARCH.landing)}</h1>
+        <p className="search-sub">{tr(lang, SEARCH.landingText)}</p>
+        <Landing manifest={manifest} />
+      </section>
+    );
+  }
+
+  const modelsTotal = Object.values(counts).reduce((n, c) => n + (c ?? 0), 0);
+  return (
+    <section className="search-page">
+      {crumbs}
+      <h1 ref={heading} tabIndex={-1} className="disp search-h1">{fill(tr(lang, SEARCH.results), { q: state.q })}</h1>
+      <p className="search-sub num">{result ? `${plural(lang, modelsTotal, MODELS)} · ${tr(lang, SEARCH.note)}` : ' '}</p>
+      <PillTabs
+        label={tr(lang, SEARCH.scope)}
+        value={state.cat ?? 'all'}
+        onChange={(v) => update({ cat: v === 'all' ? undefined : v })}
+        className="search-scope"
+        options={[{ v: 'all' as const, label: tr(lang, SEARCH.all), n: result ? modelsTotal.toLocaleString(lang) : undefined }, ...scopeCats.map((c) => ({ v: c, label: tr(lang, CATS[c].name), n: (counts[c] ?? 0).toLocaleString(lang) }))]}
+      />
+      <div className="search-layout">
+        <aside className="search-filters ui-gt" aria-label={tr(lang, SEARCH.filters)}>
+          <div className="search-filters-head"><h2>{tr(lang, SEARCH.filters)}</h2><a className="tap search-clear" href={clearUrl}>{tr(lang, SEARCH.clear)}</a></div>
+          <div className="search-sources">{result && <CheckList
+            title={tr(lang, SEARCH.source)}
+            options={SOURCE_NAMES.map((s) => ({ value: s, label: SOURCES[s].label, count: result.sourceCounts[s] ?? 0 }))}
+            selected={new Set(state.sources)}
+            onToggle={(s) => { const on = new Set<string>(state.sources); if (!on.delete(s)) on.add(s); update({ sources: on.size ? SOURCE_NAMES.filter((n) => on.has(n)) : undefined }); }}
+          />}</div>
+          <form key={`prices-${query}`} className="search-price" onSubmit={(e) => { e.preventDefault(); const d = new FormData(e.currentTarget); const bounds = parseSearch(`?${new URLSearchParams({ min: String(d.get('min')), max: String(d.get('max')) })}`); update({ min: bounds.min, max: bounds.max }); heading.current?.focus(); }}>
+            <h3>{tr(lang, SEARCH.price)}</h3>
+            <div className="search-bounds">{(['min', 'max'] as const).map((key) => <label key={key}>{tr(lang, SEARCH[key])}<input className="ui-field" name={key} type="number" min="0" step="0.01" defaultValue={state[key] ?? ''} /></label>)}</div>
+            <button className="ui-btn ui-btn--secondary tap" type="submit">{tr(lang, SEARCH.apply)}</button>
+          </form>
+        </aside>
+        <div className="search-main">
+          {error ? <div className="ui-gt"><ErrorState onRetry={() => { setError(false); setAttempt(attempt + 1); }} /></div>
+            : !result ? <div aria-busy="true" className="ui-gt"><SkeletonRows rows={6} /></div>
+            : !result.total ? <None state={state} filtered={filtered} clearUrl={clearUrl} nearest={nearest} />
+            : <>
+              {best && <Best rows={best} />}
+              <div className="search-toolbar">
+                <p role="status" className="num">{fill(tr(lang, SEARCH.count), { offers: plural(lang, result.offers, PRICES), sources: plural(lang, result.sources, UI.sourceForms), q: quoted })}</p>
+                <label>{tr(lang, SEARCH.sort)}<select className="ui-field" value={state.sort} onChange={(e) => update({ sort: e.target.value as SearchState['sort'] })}>
+                  <option value="relevance">{tr(lang, SEARCH.relevance)}</option>
+                  <option value="price-asc">{tr(lang, SEARCH.priceAsc)}</option>
+                  <option value="price-desc">{tr(lang, SEARCH.priceDesc)}</option>
+                </select></label>
+              </div>
+              {groups.map((rows) => {
+                const cat = rows[0].cat;
+                return (
+                  <section key={cat} className="search-group" aria-label={tr(lang, CATS[cat].name)}>
+                    <div className="search-group-head"><h2>{tr(lang, CATS[cat].name)} <span className="num">· {plural(lang, counts[cat] ?? rows.length, MODELS)}</span></h2><a className="tap search-clear" href={href.category(cat)}>{tr(lang, SEARCH.inCat)}</a></div>
+                    <ul className="search-results">{rows.map((hit) => (
+                      <li key={`${hit.cat}-${hit.slug}`} className="ui-gt">
+                        <Tile cat={hit.cat} />
+                        <div className="min-w-0">
+                          <a className="search-result-name" href={href.model(hit.cat, hit.slug)}><Marked name={hit.name} q={state.q} /></a>
+                          <p className="search-meta num">{plural(lang, hit.offers, PRICES)} {tr(lang, UI.from)} {plural(lang, hit.sources, UI.sourceForms)}</p>
+                          {hit.cat === 'gpu' && <span className="search-tier"><Suspense fallback={null}><TierLabel kind="gpu" chip={hit.name.replace(/ \d+GB$/, '')} res="1440p" vram={Number(/-(\d+)gb$/.exec(hit.slug)?.[1]) || undefined} /></Suspense></span>}
+                        </div>
+                        <div className="search-result-price"><PriceBlock headline={{ amount: hit.price, plus: true }} size="md" /></div>
+                        <a className="ui-btn ui-btn--primary ui-cta tap search-cta" href={href.model(hit.cat, hit.slug)} aria-label={fill(tr(lang, SEARCH.pricesOf), { name: hit.name })}>{tr(lang, SEARCH.prices)}</a>
+                      </li>
+                    ))}</ul>
+                  </section>
+                );
+              })}
+              {result.pages > 1 && (
+                <nav aria-label={tr(lang, SEARCH.pages)} className="search-pagination">
+                  <span className="num">{fill(tr(lang, SEARCH.page), { n: result.page, m: result.pages })}</span>
+                  <div>{result.page > 1 && <a className="ui-btn ui-btn--secondary tap" href={searchUrl({ ...state, page: result.page - 1 })}>{tr(lang, SEARCH.prev)}</a>}{result.page < result.pages && <a className="ui-btn ui-btn--secondary tap" href={searchUrl({ ...state, page: result.page + 1 })}>{tr(lang, SEARCH.next)}</a>}</div>
+                </nav>
+              )}
+            </>}
+        </div>
       </div>
-    </div>
-  </section>;
+    </section>
+  );
 }

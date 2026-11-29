@@ -1,39 +1,48 @@
 <!doctype html>
-<html lang="el" class="dark">
+<html lang="el">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Inter is self-hosted (src/index.css @font-face); the two subsets every page uses load early. -->
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-greek.woff2" as="font" type="font/woff2" crossorigin />
-    <title>BuildDraft.gr — Οι χαμηλότερες τιμές hardware στην Ελλάδα</title>
+    <!-- Commissioner (text) and Play 700 (titles) are self-hosted (src/index.css @font-face); the subsets every page uses load early. -->
+    <link rel="preload" href="/fonts/commissioner-5.3.0-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/commissioner-5.3.0-greek.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/play-5.3.0-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/play-5.3.0-700-greek.woff2" as="font" type="font/woff2" crossorigin />
+    <title>PioFthina — Οι χαμηλότερες τιμές hardware στην Ελλάδα</title>
     <meta name="description" content="Σύγκριση τιμών για κάρτες γραφικών, επεξεργαστές, μητρικές, μνήμες RAM, SSD και σκληρούς δίσκους, τροφοδοτικά, κουτιά και ψύξη από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr, με ιστορικό τιμών και συναρμολόγηση PC." />
-    <meta name="theme-color" content="#030712" />
+    <meta name="theme-color" content="#120B09" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFF6EE" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <!-- Link previews (Facebook, Viber, Messenger, X…). Absolute URLs: the site's current address. -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="BuildDraft.gr" />
+    <meta property="og:site_name" content="PioFthina" />
     <meta property="og:locale" content="el_GR" />
     <meta property="og:url" content="https://gpu-prices-gr.vercel.app/" />
-    <meta property="og:title" content="BuildDraft.gr — Οι χαμηλότερες τιμές hardware στην Ελλάδα" />
+    <meta property="og:title" content="PioFthina — Οι χαμηλότερες τιμές hardware στην Ελλάδα" />
     <meta property="og:description" content="Σύγκριση τιμών hardware από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr, με ιστορικό τιμών, προσφορές και συναρμολόγηση PC." />
     <meta property="og:image" content="https://gpu-prices-gr.vercel.app/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="BuildDraft.gr — Οι χαμηλότερες τιμές hardware στην Ελλάδα" />
+    <meta property="og:image:alt" content="PioFthina — Οι χαμηλότερες τιμές hardware στην Ελλάδα" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BuildDraft.gr — Οι χαμηλότερες τιμές hardware στην Ελλάδα" />
+    <meta name="twitter:title" content="PioFthina — Οι χαμηλότερες τιμές hardware στην Ελλάδα" />
     <meta name="twitter:description" content="Σύγκριση τιμών hardware από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr, με ιστορικό τιμών, προσφορές και συναρμολόγηση PC." />
     <meta name="twitter:image" content="https://gpu-prices-gr.vercel.app/og.png" />
     <script>
-      // Set the language before first paint (see src/lib/i18n.ts). The site is dark only (class="dark").
+      // Set the language and the theme before first paint (see src/lib/i18n.ts, src/lib/theme.ts). A stored dark or light wins,
+      // else the device decides; without data-theme the page is dark.
       try {
         var l = localStorage.getItem('lang');
         document.documentElement.lang =
           l === 'en' || l === 'el' ? l : /^el\b/i.test(navigator.language || '') ? 'el' : 'en';
+      } catch (e) {}
+      try {
+        var t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       } catch (e) {}
     </script>
   </head>

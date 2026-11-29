@@ -1,14 +1,21 @@
-import { House, Wrench } from 'lucide-react';
+import { ChevronDown, House, LayoutGrid, Wrench } from 'lucide-react';
+import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { tr, useLang, type Text } from '../lib/i18n';
-import type { Category, SourceName } from '../types';
+import type { Category } from '../types';
 import { LinkButton } from '../ui/Button';
-import { StatusLine, type SourceTimes } from '../ui/nav';
+import { StatusLine, type SourceTimes, type StaleIn } from '../ui/nav';
 import { SearchBox, type SearchSetup } from '../ui/SearchBox';
 import { UI, plural } from '../ui/strings';
+import { Wordmark } from '../ui/logos';
 import { LangSwitch } from './controls';
 import type { Current } from './MegaMenu';
-import { CATS, GROUPS, href } from './nav';
-import { SHELL } from './texts';
+import { OWNER_NAME } from '../lib/site';
+import { REGISTRY } from '../lib/registry';
+import { COMPARE_ENABLED } from '../lib/compare/flag';
+import { CMP } from '../lib/compare/strings';
+import { CATS, FAMILIES, GROUPS, familyCats, href, type Family } from './nav';
+import { NAV, has } from './navLinks';
+import { PAGE, SHELL } from './texts';
 
 /** Category tiles: icon, name, model count; the current one is marked. Used by /parts, the home and 404. */
 export function Tiles({ current, counts, cats }: { current?: Current; counts?: Partial<Record<Category, number>>; cats: Category[] }) {
@@ -43,22 +50,51 @@ export function Tiles({ current, counts, cats }: { current?: Current; counts?: P
   );
 }
 
-/** /parts — the "Εξαρτήματα" menu as a page (phones); also holds the language switch there. */
+/**
+ * /parts, «Όλες οι κατηγορίες»: every family with its groups of tiles; also holds the language switch (phones).
+ * Below 640 px the families come first and a tap opens that family's tiles below it, on the same address.
+ */
 export function PartsPage({ current, counts, search }: { current?: Current; counts?: Partial<Record<Category, number>>; search: SearchSetup }) {
   const lang = useLang();
+  const [open, setOpen] = useState<Family['id'] | null>(null);
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">{tr(lang, UI.parts)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{tr(lang, SHELL.allCategories)}</h1>
         <LangSwitch wide />
       </div>
       <SearchBox setup={search} variant="large" />
-      {GROUPS.map((g) => (
-        <section key={tr('en', g.title)} className="flex flex-col gap-2">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-faint">{tr(lang, g.title)}</h2>
-          <Tiles current={current} counts={counts} cats={g.cats} />
-        </section>
-      ))}
+      {FAMILIES.map((f) => {
+        const n = familyCats(f).length;
+        return (
+          <div key={f.id} className="flex flex-col gap-3">
+            <h2 className="sm:hidden">
+              <button
+                type="button"
+                aria-expanded={open === f.id}
+                aria-controls={`family-${f.id}`}
+                onClick={() => setOpen(open === f.id ? null : f.id)}
+                className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-edge bg-panel px-4 text-left shadow-[var(--shadow-1)] hover:bg-hover"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block text-base font-semibold">{tr(lang, f.title)}</span>
+                  <span className="ui-num block text-xs text-muted">{n} {tr(lang, n === 1 ? UI.categoryOne : UI.categoryMany)}</span>
+                </span>
+                <ChevronDown className={`h-5 w-5 shrink-0 text-muted ${open === f.id ? 'rotate-180' : ''}`} aria-hidden="true" />
+              </button>
+            </h2>
+            <section id={`family-${f.id}`} className={`${open === f.id ? 'flex' : 'hidden sm:flex'} flex-col gap-3`}>
+              <h2 className="hidden text-lg font-semibold tracking-tight sm:block">{tr(lang, f.title)}</h2>
+              {f.groups.map((g) => (
+                <div key={tr('en', g.title)} className="flex flex-col gap-2">
+                  {f.groups.length > 1 && <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{tr(lang, g.title)}</h3>}
+                  <Tiles current={current} counts={counts} cats={g.cats} />
+                </div>
+              ))}
+            </section>
+          </div>
+        );
+      })}
       <LinkButton variant="primary" icon={Wrench} href={href.builder} className="w-full sm:w-auto sm:self-start">
         PC Builder
       </LinkButton>
@@ -66,53 +102,100 @@ export function PartsPage({ current, counts, search }: { current?: Current; coun
   );
 }
 
-/** 404 (UX-08: v1 showed graphics cards for any unknown address): search, the categories, home. */
+// The 404 tag drawing (Pages board): its own small chunk, in a box of fixed size (CLS 0); offline it is simply left out.
+const NotFoundArt = lazy(() =>
+  import('../ui/art').then(
+    (m) => ({ default: () => <m.ErrorArt kind="notfound" /> as ReactNode }),
+    () => ({ default: () => null as ReactNode }),
+  ),
+);
+
+/**
+ * 404 (UX-08; V4 Pages board «notfound»): kicker «Σφάλμα 404», the title with its last words in the gradient, the
+ * sentence, search, «Πήγαινε στην αρχική» / «Όλες οι κατηγορίες» / PC Builder, the category chips; the tag drawing
+ * beside it on desktop. Kept to one screen with the footer at 1440×1100 (design-layout.spec). The board's «Μήπως
+ * έψαχνες» product row is left out: the 404 has no product data.
+ */
 export function NotFoundPage({ search }: { counts?: Partial<Record<Category, number>>; search: SearchSetup }) {
   const lang = useLang();
   return (
-    <div className="mx-auto flex max-w-[672px] flex-col items-center gap-5 pb-14 pt-10 text-center sm:pt-14">
-      <p className="ui-mono text-[56px] font-semibold leading-[60px] text-accent">404</p>
-      <h1 className="text-2xl font-semibold tracking-tight">{tr(lang, UI.notFoundTitle)}</h1>
-      <p className="max-w-[480px] text-sm leading-5 text-muted">{tr(lang, UI.notFoundText)}</p>
-      <div className="w-full max-w-[480px] text-left"><SearchBox setup={search} variant="large" /></div>
-      <nav aria-label={tr(lang, UI.categories)} className="flex max-w-[560px] flex-wrap justify-center gap-2">
-        {GROUPS.flatMap((g) => g.cats).map((cat) => <a key={cat} className="ui-chip text-accent" href={href.category(cat)}>{tr(lang, CATS[cat].name)}</a>)}
-      </nav>
-      <div className="flex flex-wrap justify-center gap-2">
-        <LinkButton variant="secondary" icon={House} href={href.home}>{tr(lang, UI.home)}</LinkButton>
-        <LinkButton variant="primary" icon={Wrench} href={href.builder}>PC Builder</LinkButton>
+    <div className="nf">
+      <div className="nf__bg" aria-hidden="true"><div className="ui-blob ui-blob--p" /><div className="ui-blob ui-blob--s" /><div className="ui-dots" /></div>
+      <div className="nf__in">
+        <div className="nf__text">
+          <p className="nf__kicker"><span className="nf__dot" aria-hidden="true" />{tr(lang, UI.notFoundKicker)} 404</p>
+          <h1 className="disp nf__h1">{tr(lang, UI.notFoundA)}<span className="ui-grad-text">{tr(lang, UI.notFoundB)}</span></h1>
+          <p className="nf__lead">{tr(lang, UI.notFoundText)}</p>
+          <div className="nf__search"><SearchBox setup={search} variant="large" /></div>
+          <div className="nf__actions">
+            <LinkButton variant="primary" icon={House} className="tap ui-cta" href={href.home}>{tr(lang, UI.goHome)}</LinkButton>
+            <LinkButton variant="secondary" icon={LayoutGrid} className="tap" href={href.parts}>{tr(lang, SHELL.allCategories)}</LinkButton>
+            <LinkButton variant="secondary" icon={Wrench} className="tap" href={href.builder}>PC Builder</LinkButton>
+          </div>
+          <p className="nf__chips-title" aria-hidden="true">{tr(lang, UI.categories)}</p>
+          <nav aria-label={tr(lang, UI.categories)} className="nf__chips">
+            {GROUPS.flatMap((g) => g.cats).map((cat) => <a key={cat} className="ui-chip" href={href.category(cat)}>{tr(lang, CATS[cat].name)}</a>)}
+          </nav>
+        </div>
+        {/* The drawing's «404» is the page's only text that is exactly «404» (model/mouse specs look for it), so the kicker keeps «Σφάλμα 404» as one text. */}
+        <div className="nf__art" aria-hidden="true">
+          <Suspense fallback={null}><NotFoundArt /></Suspense>
+        </div>
       </div>
     </div>
   );
 }
 
-/** Footer: text pages, the site-wide status line, the language switch (phones), "© 2026 BuildDraft.gr". */
-export function Footer({ sources, staleIn }: { sources: SourceTimes; staleIn?: { source: SourceName; category: Text; updatedAt: string }[] }) {
+/**
+ * Footer (V4, Main 538–554, A §3): the name in the display face with the tagline, three link columns (tools,
+ * categories, the site's pages: soft text, no underline), then a bottom row with the licence line (decision 15: the
+ * owner's name, not the board's «PioFthina.gr»), the sources' update times (D9: the status card moved here, its
+ * stale-source warning kept) and «Οι τιμές έχουν ΦΠΑ». The language switch is in the header and the «⋯» sheet.
+ * Links exist only when their page does (navLinks.ts).
+ */
+export function Footer({ sources, staleIn }: { sources: SourceTimes; staleIn?: StaleIn }) {
   const lang = useLang();
+  const nav = (id: 'guide' | 'deals') => NAV.find((n) => n.id === id)!;
+  const tools: { label: Text; href: string }[] = [
+    { label: { el: 'PC Builder', en: 'PC Builder' }, href: href.builder },
+    { label: SHELL.sheetGuide, href: nav('guide').href },
+    ...(COMPARE_ENABLED ? [{ label: CMP.trayLabel, href: '/compare' }] : []),
+    ...(nav('deals').enabled ? [{ label: nav('deals').label, href: nav('deals').href }] : []),
+  ];
+  const cats = (['gpu', 'cpu', 'monitor'] as const).filter((c) => REGISTRY[c].visible).map((c) => ({ label: CATS[c].name, href: href.category(c) }));
+  const site: { label: Text; href: string }[] = [
+    { label: UI.about, href: '/about' },
+    { label: PAGE['how-prices'].title, href: '/how-prices' },
+    { label: UI.contact, href: '/contact' },
+    { label: UI.privacy, href: '/privacy' },
+    ...(has('terms') ? [{ label: SHELL.terms, href: '/terms' }] : []),
+  ];
+  const column = (title: Text, links: { label: Text; href: string }[]) => (
+    <nav aria-label={tr(lang, title)} className="shell-foot__col">
+      <h2>{tr(lang, title)}</h2>
+      <ul>
+        {links.map((l) => <li key={l.href}><a href={l.href}>{tr(lang, l.label)}</a></li>)}
+      </ul>
+    </nav>
+  );
   return (
-    <>
-      <div className="site-container mb-8 mt-4">
-        <div className="ui-card flex flex-col gap-2 px-5 py-4">
+    <footer className="shell-foot">
+      <div className="shell-foot__grid">
+        <div className="shell-foot__brand">
+          <Wordmark className="shell-foot__logo" />
+          <p>{tr(lang, SHELL.footerTagline)}</p>
+        </div>
+        {column(SHELL.footerTools, tools)}
+        {column(SHELL.categories, [...cats, { label: SHELL.allCategories, href: href.parts }])}
+        {column(SHELL.footerSite, site)}
+      </div>
+      <div className="shell-foot__bottom">
+        <p>© 2026 {tr(lang, OWNER_NAME)} · {tr(lang, UI.notAffiliated)}</p>
+        <div className="shell-foot__status">
           <StatusLine sources={sources} staleIn={staleIn} />
-          <p className="text-xs text-faint">{tr(lang, UI.notAffiliated)}</p>
+          <p>{tr(lang, SHELL.pricesIncludeVat)}</p>
         </div>
       </div>
-      <footer className="border-t border-line bg-panel">
-        <div className="site-container flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5 text-sm">
-          <p className="text-muted">© 2026 BuildDraft.gr</p>
-          <nav aria-label={tr(lang, SHELL.information)} className="flex flex-wrap gap-x-4 gap-y-1">
-            <a href="/how-prices" className="tap inline-flex items-center rounded text-accent underline hover:text-fg">{tr(lang, { el: 'Πώς βγάζουμε τις τιμές', en: 'How prices work' })}</a>
-            {(['about', 'contact', 'privacy'] as const).map((p) => (
-              <a key={p} href={`/${p}`} className="tap inline-flex items-center rounded text-accent underline hover:text-fg">
-                {tr(lang, p === 'privacy' ? SHELL.privacy : UI[p])}
-              </a>
-            ))}
-          </nav>
-          <div className="sm:hidden">
-            <LangSwitch wide />
-          </div>
-        </div>
-      </footer>
-    </>
+    </footer>
   );
 }

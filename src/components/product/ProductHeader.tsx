@@ -1,116 +1,205 @@
-// A product page's header (step 4, task 6; docs/redesign-v2.md "Σελίδα προϊόντος" part 1): photo, the key specs
-// (./keySpecs: the category table's spec columns, in the table's order, filled from the spec line when fewer than
-// four, storage from its spec line alone; never a price), the lowest price and the cheapest offer's shop link. The name is the page's <h1> (ModelPage).
-// "Add to build" (task 8) is the page's (BuildFit.HeaderFit), passed in as `action`; "Compare" is v2.1 (backlog #12).
-import { ExternalLink } from 'lucide-react';
-import type { ReactNode } from 'react';
+// A product page's hero (V4 boards Product / ProductAny / Prod_psu, Phase 3B): the crumbs, then two columns — the photo
+// stage (the model's photo, or the category's art from src/ui/art.tsx when it has none, decision 10) and the main
+// column: maker / price-count badges, the name (Play, gradient on the model part), the tier lines (graphics cards:
+// three resolutions, processors: one; never fps), the key specs as chips, the size variants, then the price card:
+// deal badges, the big price (decision 10: lib/priceHeadline + ui/PriceBlock; the −N% only on the product-price line),
+// the 30-day pill (lib/priceSummary, the Confirmed deal's window), «Δες στο <πηγή>», the list heart with its words,
+// "Add to build" (`action`) and the compare switch (`compare`); the "found a mistake?" line under the card.
+import { lazy, Suspense, useMemo, type ReactNode } from 'react';
 import type { CategoryConfig } from '../../lib/categories';
-import { formatPrice, saleOf, type Model } from '../../lib/data';
+import { allTimeLow, saleOf, type Model } from '../../lib/data';
 import { isExamplePhoto } from '../../lib/examplePhoto';
 import { T, tr, useLang } from '../../lib/i18n';
 import { productImage } from '../../lib/images';
-import { offerTotal } from '../../lib/offers';
-import type { BaseListing } from '../../types';
-import { LinkButton } from '../../ui/Button';
+import type { Headline } from '../../lib/priceHeadline';
+import { MEDIAN_DAYS, medianSummary } from '../../lib/priceSummary';
+import type { BaseListing, GpuListing, ModelEntry } from '../../types';
+import { DealBadge } from '../../ui/DealBadges';
+import { badgeFor } from '../../ui/dealStrings';
+import { PriceBlock } from '../../ui/PriceBlock';
 import { sellerLine } from '../../ui/PriceCell';
+import { SourceButton } from '../../ui/SourceButton';
 import { UI } from '../../ui/strings';
 import ProductPhoto from '../ProductPhoto';
-import SourceBadge from '../SourceBadge';
 import { keySpecs } from './keySpecs';
-import { PRODUCT } from './productStrings';
-import { ago } from '../../ui/strings';
+import { PRODUCT, pricesText } from './productStrings';
 
-/** A shop link: new tab, no opener, no referrer (as the category page's offer links), not followed by search engines. */
-export const SHOP_REL = 'nofollow noopener noreferrer';
+// Lazy as on the category page (its own chunk, with the tier tables): each line keeps its room until it arrives (CLS 0).
+const TierLabel = lazy(() => import('../../ui/TierLabel').then((m) => ({ default: m.TierLabel })));
+const HeartButton = lazy(() => import('../mylist/HeartButton').then((m) => ({ default: m.HeartButton })));
+// The art is the fallback picture (no photo): its own chunk, inside a stage whose size is fixed.
+const CategoryArt = lazy(() => import('../../ui/art').then((m) => ({ default: m.CategoryArt })));
+const GPU_RES = ['1080p', '1440p', '4k'] as const;
+/** Categories whose name is a spec (chip, kit, wattage): the whole name carries the gradient; others keep the maker plain. */
+const SPEC_NAMES = new Set(['gpu', 'cpu', 'ram', 'psu']);
 
 export function ProductHeader({
   cfg,
   model,
+  entry,
   photo,
-  cheapest,
+  head,
+  crumbs,
   action,
-  selected = false,
+  compare,
+  report,
   variants,
   checked,
 }: {
   cfg: CategoryConfig<BaseListing>;
   model: Model<BaseListing>;
-  /** The model has a stored photo (ModelEntry.photo): without one no photo is requested, the category icon shows. */
+  /** The model's history (the 30-day pill, the all-time low). */
+  entry: ModelEntry;
+  /** The model has a stored photo (ModelEntry.photo): without one no photo is requested, the category art shows. */
   photo: boolean;
-  /** The first offer of the shops table (lowest total, else price: lib/offers.sortOffers). */
-  cheapest: BaseListing;
-  /** "Add to build" (task 8, BuildFit.HeaderFit), next to the shop link; none for a category that is no builder slot. */
+  /** The big price and its offer (lib/priceHeadline: the offers' first row). */
+  head: Headline;
+  crumbs: ReactNode;
+  /** "Add to build" (BuildFit.HeaderFit), or the peripherals' "see similar". */
   action?: ReactNode;
-  selected?: boolean;
+  compare?: ReactNode;
+  report?: ReactNode;
   variants?: ReactNode;
   checked?: string | null;
 }) {
   const lang = useLang();
+  const cat = cfg.id;
   const specs = keySpecs(cfg, model, lang);
-  const sale = saleOf(model.listings, model.cheapest);
   const example = isExamplePhoto(cfg, model);
-  const total = offerTotal(cheapest); // price + shipping, as on every row of the table
-  const seller = sellerLine(lang, cheapest.source, cheapest.merchant);
+  const l = head.listing;
+  const sale = saleOf(model.listings, model.cheapest);
+  const low = useMemo(() => allTimeLow(entry.history.filter((p) => !entry.dips.includes(p.d)), entry.imported ?? undefined, l.price), [entry, l.price]);
+  const badges = badgeFor({ confirmed: sale != null, declared: (l.drop ?? 0) > 0, low: low != null });
+  // The tier lines only when the chip has a tier (R2: no «δεν έχουμε επίπεδο» lines in the hero).
+  const kind = cat === 'gpu' || cat === 'cpu' ? cat : null;
+  const tier = entry.tier != null ? kind : null;
+  // The 30-day pill: the Confirmed deal's own reference when the build marked one (the badge and the pill say the same
+  // number), else the history's (same window, lib/priceSummary).
+  const usual = useMemo(() => {
+    const s = medianSummary(entry.history, model.cheapest);
+    return s.kind === 'ok' ? s : null;
+  }, [entry, model]);
+  // «New in our list» only when the history really is young (under 30 days); an older model that just lacks 10 daily prices
+  // in the window gets no pill rather than a false "new".
+  const young = useMemo(() => {
+    const d = entry.history.map((p) => p.d).sort();
+    return d.length === 0 || Date.parse(d[d.length - 1]) - Date.parse(d[0]) < MEDIAN_DAYS * 864e5;
+  }, [entry]);
+  const pill = usual == null ? 'new' : usual.dir === 'equal' ? 'eq' : usual.dir === 'below' ? 'down' : 'up';
+  const pillText = usual == null ? PRODUCT.usualNew : pill === 'eq' ? PRODUCT.usualEqual : usual.dir === 'below' ? PRODUCT.usualBelow : PRODUCT.usualAbove;
+  // Makers: card makers for graphics cards, else the listings' brand (a spec model such as a PSU has many).
+  const makers = new Set(entry.listings.map((x) => (cat === 'gpu' ? (x as GpuListing).partner : x.brand)).filter(Boolean)).size;
+  const sources = new Set(entry.listings.map((x) => x.source)).size;
+  const brand = kind ? model.cheapest.brand : null;
+  const makerBadge = [brand, makers > 1 ? tr(lang, PRODUCT.makers).replace('{n}', String(makers)) : brand ? null : model.cheapest.brand].filter(Boolean).join(' · ');
+  const name = model.chip;
+  const cut = SPEC_NAMES.has(cat) ? 0 : name.indexOf(' ') + 1;
 
   return (
     <section data-product-header className="product-hero">
-      <div className="product-hero-photo">
-        {/* The page's largest element (its LCP): loaded at once, not lazily as in the lists. */}
-        <ProductPhoto
-          image={productImage(cfg.id, model.key, photo)}
-          size="lg"
-          icon={cfg.icon}
-          alt={tr(lang, PRODUCT.photo)}
-          hint={tr(lang, PRODUCT.photoNote)}
-          eager
-        />
-        <p className="mt-2 text-xs text-faint">{tr(lang, photo ? PRODUCT.photo : PRODUCT.noPhoto)}</p>
-        {example && <span className="sr-only">{tr(lang, T.examplePhoto)}</span>}
+      <div className="product-hero-bg" aria-hidden="true">
+        <div className="ui-blob ui-blob--p" />
+        <div className="ui-blob ui-blob--s" />
+        <div className="ui-dots" />
       </div>
-
-      <div className="product-hero-main">
-        <h1 className="text-2xl font-semibold leading-8 tracking-tight [overflow-wrap:anywhere]">{model.chip}</h1>
-        {specs.length > 0 && (
-          <dl aria-label={tr(lang, UI.keySpecs)} className="product-spec-chips">
-            {specs.map((s) => (
-              <div key={s.key} data-spec className="min-w-0">
-                <dt className="text-muted">{s.label}</dt>
-                <dd className="ui-num font-semibold text-fg [overflow-wrap:anywhere]">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-
-        <div className="flex flex-wrap items-center gap-3">
-          <LinkButton variant="primary" icon={ExternalLink} href={cheapest.url} target="_blank" rel={SHOP_REL} className="tap">
-            {tr(lang, UI.toShop)}
-            <span className="sr-only">{` (${seller}, ${tr(lang, UI.newTab)})`}</span>
-          </LinkButton>
-          {action}
-        </div>
-        {variants}
-      </div>
-        <div className="product-price-card ui-card">
-          <span className="text-sm text-muted">{tr(lang, selected ? PRODUCT.price : UI.lowestTotal)}</span>
-          <div className="flex flex-wrap items-center gap-2">
-            {sale && (
-              <span className="badge badge-sale" title={`${tr(lang, T.saleBy)}${sale.reference != null ? `: ${formatPrice(sale.reference, lang)}` : ''}`}>
-                −{sale.pct}%
-              </span>
-            )}
-            <span data-lowest className="ui-num text-[32px] font-bold leading-10 tracking-tight text-fg">
-              {formatPrice(total ?? cheapest.price, lang)}
+      <div className="product-wrap product-hero-in">
+        {crumbs}
+        <div className="product-herogrid">
+          <div className="product-stage" data-photo={photo || undefined} data-cat={cat}>
+            {/* The art: the picture without a photo or when it fails (product.css hides it while a photo shows). */}
+            <span aria-hidden="true" className="product-stage-art">
+              <Suspense fallback={null}>
+                <CategoryArt cat={cat} size={300} className="float" />
+              </Suspense>
             </span>
+            {photo && (
+              // The page's largest element (its LCP): loaded at once, not lazily as in the lists.
+              <ProductPhoto image={productImage(cat, model.key, photo)} size="lg" icon={cfg.icon} alt={tr(lang, PRODUCT.photo)} hint={tr(lang, PRODUCT.photoNote)} eager />
+            )}
+            {photo && <span className="product-stage-pill">{tr(lang, PRODUCT.photo)}</span>}
+            {example && <span className="sr-only">{tr(lang, T.examplePhoto)}</span>}
           </div>
-          <span className={`text-sm ${total != null ? 'text-muted' : 'text-faint'}`}>
-            {tr(lang, total != null ? UI.withShipping : UI.noShipping)}
-          </span>
-          <span className="flex flex-wrap items-center gap-1.5 text-sm text-fg-soft">
-            <SourceBadge source={cheapest.source} />
-            <span className="[overflow-wrap:anywhere]">{seller}</span>
-          </span>
-          <span className="text-xs text-muted">{tr(lang, UI.offerChecked)} {ago(lang, checked ?? null)}</span>
+
+          <div className="product-hero-main">
+            <div className="product-titles">
+              <span className="product-badges">
+                {makerBadge && <span className="product-badge">{makerBadge}</span>}
+                <span className="product-badge product-badge--n num">{pricesText(lang, entry.listings.length)}</span>
+              </span>
+              <h1 className="disp product-h1">
+                {name.slice(0, cut)}
+                <span className="ui-grad-text">{name.slice(cut)}</span>
+              </h1>
+              {tier && (
+                <ul data-tiers className="product-tiers">
+                  {(tier === 'gpu' ? GPU_RES : (['1440p'] as const)).map((res) => (
+                    <li key={res}>
+                      <Suspense fallback={null}>
+                        <TierLabel kind={tier} chip={model.cheapest.chip} res={res} vram={tier === 'gpu' ? (model.cheapest as GpuListing).vram : undefined} />
+                      </Suspense>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            {specs.length > 0 && (
+              <dl aria-label={tr(lang, UI.keySpecs)} className="product-keys">
+                {specs.map((s) => (
+                  <div key={s.key} data-spec>
+                    <dt>{s.label}</dt>
+                    <dd className="num">{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {variants}
+
+            <div className="product-price-card">
+              {badges.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {badges.map((b) =>
+                    b === 'confirmed' ? <DealBadge key={b} kind={b} pct={sale!.pct} /> : b === 'declared' ? <DealBadge key={b} kind={b} pct={l.drop!} source={l.source} /> : <DealBadge key={b} kind={b} />,
+                  )}
+                </div>
+              )}
+              <div className="product-price-top">
+                <div className="product-price-main">
+                  <span className="product-price-label">{tr(lang, head.kind === 'total' ? PRODUCT.lowestFinal : PRODUCT.lowestNow)}</span>
+                  <div data-lowest>
+                    <PriceBlock headline={head} dealPct={sale?.pct ?? null} size="lg" />
+                  </div>
+                  <span className="product-seller">
+                    <span className="pdot" data-src={l.source} aria-hidden="true" />
+                    {sellerLine(lang, l.source, l.merchant)}
+                  </span>
+                </div>
+                <div className="product-price-side">
+                  {(usual != null || young) && (
+                    <span data-usual className={`product-pill product-pill--${pill} num`}>
+                      {tr(lang, pillText).replace('{n}', String(usual?.pct ?? ''))}
+                    </span>
+                  )}
+                  <span className="num product-count">{tr(lang, sources === 1 ? PRODUCT.fromSource : PRODUCT.fromSources).replace('{p}', pricesText(lang, entry.listings.length)).replace('{n}', String(sources))}</span>
+                </div>
+              </div>
+              <div className="product-cta">
+                <SourceButton listing={l} url={l.url} checked={checked ?? null} primary />
+              </div>
+              <div className="product-actions">
+                {/* "My list": lazy (its own small chunk), its room kept from the first paint so nothing moves. */}
+                <span data-heart-slot className="product-heart">
+                  <Suspense fallback={null}>
+                    <HeartButton cat={cat} slug={entry.slug} price={Math.min(...entry.listings.map((x) => x.price))} name={model.chip} labels={[PRODUCT.watch, PRODUCT.watching]} />
+                  </Suspense>
+                </span>
+                {action}
+              </div>
+              {compare && <div className="product-cmp">{compare}</div>}
+            </div>
+            {report}
+          </div>
         </div>
+      </div>
     </section>
   );
 }

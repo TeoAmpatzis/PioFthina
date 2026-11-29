@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Check, Loader2, Search } from 'lucide-react';
 import type { AutoFile, BaseListing, CaseListing, Category, CpuListing, FanListing, StorageListing } from '../../types';
 import { CATEGORIES } from '../../lib/categories';
@@ -21,6 +21,7 @@ import PartCard from './PartCard';
 import CpuCard from './CpuCard';
 import { ErrorState } from '../../ui/states';
 import { BUILDER as B } from '../../ui/builderStrings';
+import { PageNav } from '../../ui/PageNav';
 const PAGE = 24;
 const HIDDEN: Forms = { el: ['ασύμβατο κρυμμένο', 'ασύμβατα κρυμμένα'], en: ['incompatible hidden', 'incompatible hidden'] };
 const SHOWN: Forms = { el: ['εμφανίζεται', 'εμφανίζονται'], en: ['shown', 'shown'] };
@@ -31,7 +32,6 @@ const G = {
   withinBudget: { el: 'Εντός προϋπολογισμού', en: 'Within budget' },
   airflowType: { el: 'Ροής αέρα', en: 'Airflow' },
   pressureType: { el: 'Στατικής πίεσης', en: 'Static pressure' },
-  showMore: { el: 'Περισσότερα', en: 'Show more' },
   none: { el: 'Κανένα προϊόν με αυτά τα φίλτρα.', en: 'No parts match these filters.' },
 } satisfies Record<string, Text>;
 
@@ -45,8 +45,8 @@ function Chip({ on, onClick, children, title }: { on: boolean; onClick: () => vo
       onClick={onClick}
       className={`tap inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-medium ring-1 ring-inset transition ${
         on
-          ? 'bg-accent/10 text-accent ring-accent dark:ring-accent/30'
-          : 'text-muted ring-line-strong hover:bg-hover hover:text-fg hover:ring-muted dark:hover:ring-line-strong'
+          ? 'bg-accent/10 text-accent ring-accent/30'
+          : 'text-muted ring-line-strong hover:bg-hover hover:text-fg hover:ring-line-strong'
       }`}
     >
       {on && <Check className="h-3.5 w-3.5" />}
@@ -162,11 +162,18 @@ export default function Picker({ slot, state, auto = null, lang, line = slot, on
   }, [rated, order, query, onlyCompatible, verifiedOnly, withinBudget, left, cfg, extraVersion, slot, line, sort, sizes, fanType, picked, state.fanQty, current]);
   // Back to one page when the filters change.
   const filterKey = JSON.stringify([query, sort, onlyCompatible, verifiedOnly, withinBudget, sizes, fanType, picked]);
-  const [paged, setPaged] = useState({ key: filterKey, n: PAGE });
-  const limit = paged.key === filterKey ? paged.n : PAGE;
+  const [paged, setPaged] = useState({ key: filterKey, page: 1 });
+  const cardsTop = useRef<HTMLDivElement>(null);
   // CPUs are paged by card (one chip, its versions inside), not by version.
   const cpuGroups = useMemo(() => (slot === 'cpu' ? cpuCards(shown.map((r) => r.m) as Model<CpuListing>[]) : null), [slot, shown]);
   const cardCount = cpuGroups ? cpuGroups.length : shown.length;
+  const pages = Math.max(1, Math.ceil(cardCount / PAGE));
+  const page = Math.min(paged.key === filterKey ? paged.page : 1, pages);
+  const from = (page - 1) * PAGE;
+  const goPage = (p: number) => {
+    setPaged({ key: filterKey, page: p });
+    cardsTop.current?.scrollIntoView({ block: 'start' });
+  };
 
   const chosen = (line === 'storage2' ? state.storage2 : build[slot]) as AnyModel | undefined;
   const pick = (m: AnyModel | undefined) => {
@@ -243,22 +250,17 @@ export default function Picker({ slot, state, auto = null, lang, line = slot, on
               {t(k === 'airflow' ? G.airflowType : G.pressureType)}
             </Chip>
           ))}
-        <span className={`shrink-0 whitespace-nowrap text-sm text-muted ${loading ? 'invisible' : ''}`}>
+        <span className={`shrink-0 whitespace-nowrap text-sm text-muted ${loading ? 'invisible' : ''}`} title={onlyCompatible && hidden > 0 ? plural(lang, hidden, HIDDEN) : undefined}>
           {plural(lang, shown.length, SHOWN)}
-          {onlyCompatible && hidden > 0 && (
-            <>
-              {' '}
-              · {plural(lang, hidden, HIDDEN)}
-            </>
-          )}
         </span>
       </div>
 
       {/* Below the toolbar: it arrives with the cards and pushes nothing that is already on screen. */}
       {reason && !loading && (
-        <p className="notice-warn p-2.5 text-sm">
-          {t(LABEL_TEXT.unverified)}: {t(reason)}
-        </p>
+        <details className="bld-reason text-sm">
+          <summary className="tap">{t(LABEL_TEXT.unverified)}</summary>
+          <p>{t(reason)}</p>
+        </details>
       )}
       {failed ? (
         // The step's file failed (Review Focus 3): a retry here; the other steps and the summary keep working.
@@ -276,20 +278,13 @@ export default function Picker({ slot, state, auto = null, lang, line = slot, on
         <div className="p-3 text-sm text-muted">{t(G.none)}</div>
       ) : (
         <>
+          <div ref={cardsTop} className="scroll-mt-24" />
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {cpuGroups ? cpuGroups.slice(0, limit).map((group) => (
+            {cpuGroups ? cpuGroups.slice(from, from + PAGE).map((group) => (
               <CpuCard key={group.chip} chip={group.chip}>{group.versions.map((m) => renderCard(shown.find((r) => r.m.key === m.key)!))}</CpuCard>
-            )) : shown.slice(0, limit).map(renderCard)}
+            )) : shown.slice(from, from + PAGE).map(renderCard)}
           </ul>
-          {cardCount > limit && (
-            <button
-              type="button"
-              onClick={() => setPaged({ key: filterKey, n: limit + PAGE })}
-              className="tap mx-auto rounded-lg px-4 py-2 text-sm font-medium text-accent ring-1 ring-inset ring-accent/30 hover:bg-accent/10"
-            >
-              {t(G.showMore)} ({cardCount - limit})
-            </button>
-          )}
+          <PageNav page={page} pages={pages} onPage={goPage} />
         </>
       )}
     </div>

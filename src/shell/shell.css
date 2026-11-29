@@ -1,0 +1,1098 @@
+/*
+ * V4 shell (boards: Main 185–197 header, 538–555 footer + bottom bar; NavHdr tablet header; NavMob phone header and
+ * sheets; Cats mega menu). Colours come from the tokens only (src/ui/tokens.css), so light follows by itself.
+ * Breakpoints: 1279 / 1100 (theme + EL ⇄ gear) / 1023 / 767 / 379. Motion: transform only, off under reduced motion
+ * (the --motion-* durations are 0 there).
+ */
+
+/* ---------- Header ---------- */
+.shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  /* The bar: at most 1376 px, centred (Main: 32 px from a 1440 window, the content 24 px further in), at least 8 px from the window. */
+  padding: 8px max(8px, calc((100% - 1376px) / 2)) 0;
+}
+/* Home: the bar floats over the hero and takes no room of its own (Main: margin-bottom -66px). */
+.shell-header--float {
+  height: 66px;
+  margin-bottom: -66px;
+}
+.shell-header--float ~ .site-main {
+  padding-top: calc(66px + 1rem);
+}
+.shell-wrap {
+  position: relative;
+  max-width: 1376px;
+  margin: 0 auto;
+}
+.shell-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 58px;
+  padding: 0 8px 0 14px;
+  border: 1px solid rgb(var(--glass-line) / var(--glass-line-a));
+  border-radius: 16px;
+  background: rgb(var(--glass-strong) / var(--glass-strong-a));
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-header);
+}
+.shell-logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  border-radius: 8px;
+  color: rgb(var(--fg));
+}
+.shell-logo__mark {
+  font-size: 21px;
+}
+
+/* Κατηγορίες ▾ (open: orange edge, tint and text; the chevron turns). */
+.shell-cat {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px 0 14px;
+  border: 1px solid rgb(var(--glass-line) / var(--glass-line-a));
+  border-radius: 12px;
+  background: rgb(var(--panel));
+  color: rgb(var(--fg));
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.shell-cat:hover,
+.shell-cat[aria-expanded='true'] {
+  border-color: rgb(var(--p));
+}
+.shell-cat[aria-expanded='true'] {
+  background: rgb(var(--p) / 0.14);
+  color: rgb(var(--accent));
+}
+.shell-cat__chev {
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+.shell-cat[aria-expanded='true'] .shell-cat__chev {
+  transform: rotate(180deg);
+}
+
+/* Search: the box fills the room (desktop); tablet = an icon, phone = a field; both open the search panel. */
+.shell-search {
+  flex: 1;
+  min-width: 0;
+}
+.shell-search .ui-field {
+  min-height: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgb(var(--field) / var(--field-a));
+  font-size: 15px;
+}
+.shell-search-field {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgb(var(--line-strong));
+  border-radius: 13px;
+  background: rgb(var(--field) / var(--field-a));
+  color: rgb(var(--muted));
+  font-size: 15px;
+  text-align: left;
+  cursor: text;
+}
+
+/* Οδηγός · PC Builder · Προσφορές (current page: orange on a light tint). */
+.shell-links {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.shell-link {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 11px;
+  border-radius: 12px;
+  color: rgb(var(--fg));
+  font-weight: 700;
+  white-space: nowrap;
+}
+.shell-link:hover {
+  color: rgb(var(--accent));
+}
+.shell-link[aria-current='page'] {
+  background: rgb(var(--p) / 0.1);
+  color: rgb(var(--accent));
+  font-weight: 800;
+}
+
+/* Square buttons: ♥, theme, EL/EN, gear, ⋯. */
+.shell-ib {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(var(--glass-line) / var(--glass-line-a));
+  border-radius: 12px;
+  background: rgb(var(--panel));
+  color: rgb(var(--fg));
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.shell-ib:hover,
+.shell-ib[aria-expanded='true'] {
+  border-color: rgb(var(--p));
+}
+.shell-heart {
+  color: rgb(var(--heart));
+}
+.shell-heart[aria-current='page'] {
+  border: 1.5px solid rgb(var(--heart));
+  background: rgb(var(--heart) / 0.14);
+}
+/* "↓N" of the list (components/mylist/HeartButton.tsx ListBadge): solid mint, dark text, in both themes. */
+.shell-badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  display: flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: rgb(var(--drop-tick));
+  color: rgb(var(--on-ok));
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The gear's popover (NavHdr 75–82) and the settings' small labels (also in the «⋯» sheet). */
+.shell-pop {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 40;
+  width: 300px;
+  padding: 10px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 18px;
+  background: rgb(var(--panel));
+  box-shadow: var(--shadow-dialog);
+}
+.shell-lbl {
+  display: block;
+  padding: 10px 6px 6px;
+  color: rgb(var(--muted));
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shell-search-icon,
+.shell-narrow,
+.shell-more {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .shell-wide {
+    display: none;
+  }
+  .shell-narrow {
+    display: block;
+  }
+  .shell-link {
+    padding: 0 8px;
+  }
+}
+/* Tablet (H_T / NavHdr w=t): 62 px bar, 44 px touch controls, the search as an icon. */
+@media (max-width: 1023px) {
+  .shell-header--float {
+    height: 70px;
+    margin-bottom: -70px;
+  }
+  .shell-header--float ~ .site-main {
+    padding-top: calc(70px + 1rem);
+  }
+  .shell-bar {
+    gap: 6px;
+    height: 62px;
+  }
+  .shell-logo__mark {
+    font-size: 22px;
+  }
+  .shell-cat,
+  .shell-link {
+    height: 44px;
+  }
+  /* 8 px (board 10) so the bar holds its Greek links at 768 px. */
+  .shell-link {
+    padding: 0 8px;
+  }
+  .shell-ib {
+    width: 44px;
+    height: 44px;
+  }
+  .shell-search {
+    display: none;
+  }
+  .shell-search-icon {
+    display: grid;
+  }
+  /* The icon sits where the field was: the links and buttons keep to the right. */
+  .shell-search-icon {
+    margin-right: auto;
+  }
+}
+/* Phone (NavMob): a flat 64 px bar; symbol (+ name from 380 px) · search field · ⋯. The bottom bar has the rest. */
+@media (max-width: 767px) {
+  .shell-header {
+    padding: 0;
+  }
+  .shell-header--float {
+    height: 64px;
+    margin-bottom: -64px;
+  }
+  .shell-header--float ~ .site-main {
+    padding-top: calc(64px + 1rem);
+  }
+  .shell-bar {
+    gap: 8px;
+    height: 64px;
+    padding: 10px 12px;
+    border-width: 0 0 1px;
+    border-color: rgb(var(--line));
+    border-radius: 0;
+    background: rgb(var(--page) / 0.92);
+    box-shadow: none;
+  }
+  .shell-logo__mark {
+    font-size: 20px;
+  }
+  .shell-cat,
+  .shell-links,
+  .shell-heart,
+  .shell-search-icon,
+  .shell-narrow {
+    display: none;
+  }
+  .shell-search-field {
+    display: flex;
+  }
+  .shell-more {
+    display: grid;
+    border-radius: 13px;
+  }
+}
+@media (max-width: 379px) {
+  .shell-logo__mark {
+    font-size: 17.2px; /* the symbol alone in a 34 px box (MARK.symbol 1.98 em) */
+  }
+  .shell-logo__mark > svg:last-child {
+    display: none;
+  }
+}
+
+/* ---------- Mega menu (Cats view=mega) ---------- */
+.shell-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgb(var(--scrim) / 0.55);
+}
+.shell-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  margin-top: 8px;
+}
+.shell-mega {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 270px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--glass-line) / var(--glass-line-a));
+  border-radius: 22px;
+  background: rgb(var(--panel));
+  box-shadow: var(--shadow-dialog);
+}
+.shell-mega__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-right: 1px solid rgb(var(--line));
+  background: rgb(var(--page));
+}
+.shell-mega__find {
+  position: relative;
+  margin-bottom: 6px;
+}
+.shell-mega__find input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 36px;
+  border: 1px solid rgb(var(--line-strong));
+  border-radius: 12px;
+  background: rgb(var(--field) / var(--field-a));
+  color: rgb(var(--fg));
+  font-size: 14px;
+}
+.shell-mega__group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: rgb(var(--fg-soft));
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+.shell-mega__group:hover {
+  background: rgb(var(--p) / 0.07);
+}
+.shell-mega__group[aria-pressed='true'] {
+  background: rgb(var(--panel));
+  color: rgb(var(--accent));
+  box-shadow: inset 3px 0 0 rgb(var(--p));
+}
+.shell-mega__all,
+.shell-mega__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgb(var(--accent));
+  font-weight: 800;
+}
+.shell-mega__all {
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 13px;
+}
+.shell-mega__more {
+  font-size: 14px;
+}
+.shell-mega__main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 18px;
+  background: radial-gradient(120% 90% at 100% 0%, rgb(var(--blob-p) / var(--blob-p-a)), transparent 55%);
+}
+.shell-mega__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.shell-mega__head strong {
+  font-size: 18px;
+}
+.shell-mega__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+/* Glass cards like the home page's tiles; the lift is transform-only (reduced motion keeps them still). */
+.shell-mega__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgb(var(--glass-line) / var(--glass-line-a));
+  border-radius: 16px;
+  background: rgb(var(--glass) / var(--glass-a));
+  transition: transform var(--motion-base) var(--ease-lift);
+}
+.shell-mega__row:hover,
+.shell-mega__row:focus-within {
+  border-color: rgb(var(--p) / 0.6);
+  box-shadow: 0 16px 34px -20px rgb(var(--p-glow) / var(--p-glow-a));
+}
+.shell-mega__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  border-radius: 8px;
+}
+.shell-mega__item svg {
+  transition: transform 0.4s var(--ease-lift);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell-mega__row:hover {
+    transform: translateY(-3px);
+  }
+  .shell-mega__row:hover .shell-mega__tile svg {
+    transform: scale(1.08) rotate(-3deg);
+  }
+}
+/* «Νέα» and «έως −N%» from home.json: on the card's corner, so the row keeps its size when they arrive. */
+.shell-mega__badges {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  display: flex;
+  gap: 4px;
+}
+.shell-mega__drop,
+.shell-mega__new {
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.shell-mega__drop {
+  background: rgb(var(--success-bg));
+  color: rgb(var(--success-fg));
+}
+.shell-mega__new {
+  background: rgb(var(--h));
+  color: rgb(var(--on-brand)); /* #1A0F0B in both themes: dark text on the gold, as the home tiles' «Νέα» pill */
+}
+.shell-mega__item:hover .shell-mega__name,
+.shell-mega__item[aria-current='page'] .shell-mega__name {
+  color: rgb(var(--accent));
+}
+.shell-mega__tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgb(var(--p) / 0.12);
+  color: rgb(var(--accent));
+}
+.shell-mega__tile--art {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgb(var(--tile));
+}
+/* The GPU card and the tools wear the gradient, as the home mosaic's GPU tile (the shorthand above resets the image). */
+.shell-mega__tile.ui-grad {
+  background-image: linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  color: rgb(var(--on-brand));
+}
+.shell-mega__name {
+  overflow: hidden;
+  font-size: 15px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.shell-mega__item:has(.shell-mega__badges) .shell-mega__name {
+  padding-right: 82px;
+}
+.shell-mega__meta {
+  overflow: hidden;
+  color: rgb(var(--muted));
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.shell-mega__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  padding-left: 64px;
+  font-size: 13px;
+}
+.shell-mega__quick a {
+  color: rgb(var(--muted));
+}
+.shell-mega__quick a:hover {
+  color: rgb(var(--accent));
+}
+.shell-mega__promo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-left: 1px solid rgb(var(--line));
+  background: linear-gradient(170deg, rgb(var(--p) / 0.1), transparent 60%);
+}
+.shell-promo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 2px solid rgb(var(--edge));
+  border-radius: 18px;
+  background: rgb(var(--page));
+  transition: transform var(--motion-base) var(--ease-lift);
+}
+.shell-promo:hover {
+  border-color: rgb(var(--p));
+}
+.shell-promo__kick {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.shell-promo strong {
+  font-size: 16px;
+}
+.shell-promo__text {
+  color: rgb(var(--muted));
+  font-size: 13px;
+}
+/* The featured card (MegaMenu Featured): a real deal from home.json, else the home's demo product. */
+.shell-feat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 270px;
+}
+.shell-feat--room {
+  border-radius: 18px;
+  background: rgb(var(--glass) / var(--glass-a));
+}
+.shell-feat__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--glass-line) / var(--glass-line-a));
+  border-radius: 18px;
+  background: rgb(var(--glass-strong) / var(--glass-strong-a));
+  box-shadow: 0 18px 40px -22px rgb(var(--p-glow) / var(--p-glow-a));
+  transition: transform var(--motion-base) var(--ease-lift);
+}
+.shell-feat__card:hover {
+  border-color: rgb(var(--p));
+}
+.shell-feat__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0 6px;
+}
+.shell-feat__img {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  background: rgb(var(--tile));
+}
+.shell-feat__img img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+.shell-feat__drop {
+  padding: 6px 10px;
+  border-radius: 12px;
+  color: rgb(var(--on-brand));
+  font-size: 22px;
+  line-height: 1;
+}
+.shell-feat__cat {
+  color: rgb(var(--muted));
+  font-size: 12px;
+  font-weight: 700;
+}
+.shell-feat__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.shell-feat__price {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+  line-height: 1.15;
+}
+.shell-feat__price .disp {
+  font-size: 26px;
+  color: rgb(var(--p-text));
+}
+.shell-feat__price small {
+  color: rgb(var(--muted));
+  font-size: 12px;
+}
+.shell-feat__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 4px;
+  color: rgb(var(--accent));
+  font-size: 13px;
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell-promo:hover,
+  .shell-feat__card:hover {
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 1279px) {
+  .shell-mega {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  /* The promo column becomes a row under both columns: the featured card first, then the two tools. */
+  .shell-mega__promo {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+    padding: 12px 18px;
+    border-left: 0;
+    border-top: 1px solid rgb(var(--line));
+  }
+  /* The featured card lies down: picture left, text right, the percent on its corner. */
+  .shell-feat {
+    min-height: 0;
+  }
+  .shell-feat--room {
+    min-height: 128px;
+  }
+  .shell-feat__card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
+  }
+  .shell-feat__card > .shell-promo__kick {
+    grid-column: 1 / -1;
+  }
+  .shell-feat__top {
+    grid-row: 2 / span 3;
+    margin: 0;
+  }
+  .shell-feat__img {
+    width: 64px;
+    height: 64px;
+  }
+  .shell-feat__img img,
+  .shell-feat__img svg {
+    width: 54px;
+    height: 54px;
+  }
+  .shell-feat__drop {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 16px;
+  }
+  .shell-feat__price {
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .shell-feat__price .disp {
+    font-size: 22px;
+  }
+  /* «Εξαρτήματα PC» keeps one line in the 210 px column. */
+  .shell-mega__group {
+    gap: 8px;
+    padding: 0 10px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 1023px) {
+  .shell-mega {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: calc(100vh - 170px);
+    overflow-y: auto;
+  }
+  .shell-mega__groups {
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid rgb(var(--line));
+  }
+  .shell-mega__groups > * {
+    flex: none;
+  }
+  .shell-mega__groups > .flex-1 {
+    display: none;
+  }
+  .shell-mega__find {
+    width: 200px;
+    margin: 0;
+  }
+  .shell-mega__group,
+  .shell-mega__find input {
+    height: 44px;
+  }
+  .shell-mega__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shell-mega__promo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shell-mega__promo > .shell-feat {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Bottom bar (< 1024 px; Main .bnav, NavMob b) ---------- */
+.shell-tabs-room {
+  height: calc(84px + env(safe-area-inset-bottom));
+}
+.shell-tabs {
+  position: fixed;
+  right: 8px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  left: 8px;
+  z-index: 20;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  height: 64px;
+  padding: 0 4px;
+  border: 1px solid rgb(var(--glass-line) / var(--glass-line-a));
+  border-radius: 20px;
+  background: rgb(var(--glass-strong) / 0.94);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-float);
+}
+.shell-tab {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: rgb(var(--muted));
+  font-size: 12px; /* board 11 px; the 12 px floor (decision 8) */
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.shell-tab > .truncate {
+  max-width: 100%;
+}
+/* data-on: the «Φτιάξε PC» button is on a build page but opens a sheet, so it isn't aria-current. */
+.shell-tab[aria-current='page'],
+.shell-tab[data-on] {
+  color: rgb(var(--fg));
+}
+.shell-tab[aria-current='page'] svg,
+.shell-tab[data-on] svg {
+  color: rgb(var(--p));
+}
+.shell-tab .shell-badge {
+  top: -6px;
+  right: auto;
+  left: calc(50% + 6px);
+  height: 17px;
+  padding: 0 5px;
+}
+/* Under 380 px five 12 px labels need the room: «Κατηγορίες» stays whole at 320 px. */
+@media (max-width: 379px) {
+  .shell-tabs {
+    right: 4px;
+    left: 4px;
+    padding: 0;
+  }
+  .shell-tab {
+    letter-spacing: -0.05em;
+  }
+}
+@media (min-width: 1024px) {
+  .shell-tabs,
+  .shell-tabs-room {
+    display: none;
+  }
+}
+
+/* ---------- Sheets (NavMob «⋯» and «Φτιάξε PC») ---------- */
+.shell-mi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.shell-mi:hover {
+  background: rgb(var(--fg) / 0.06);
+}
+.shell-mi--info {
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ui-sheet .shell-lbl {
+  padding: 12px 14px 4px;
+}
+.ui-sheet .ui-seg {
+  margin: 0 6px;
+}
+.shell-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 18px;
+  background: rgb(var(--panel));
+}
+.shell-choice:hover {
+  border-color: rgb(var(--p));
+}
+.shell-choice--lead {
+  border-color: rgb(var(--accent) / 0.45);
+}
+.shell-choice strong {
+  font-size: 17px;
+}
+.shell-choice span {
+  color: rgb(var(--muted));
+  font-size: 14px;
+}
+
+/* ---------- Footer (Main 538–554) ---------- */
+.shell-foot {
+  border-top: 1px solid rgb(var(--line));
+  background: rgb(var(--panel));
+}
+.shell-foot__grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 48px 32px 28px;
+}
+.shell-foot__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.shell-foot__logo {
+  align-self: flex-start;
+  font-size: 27px;
+  color: rgb(var(--fg));
+}
+.shell-foot__brand p {
+  max-width: 24em;
+  color: rgb(var(--fg-soft));
+  font-size: 15px;
+}
+.shell-foot__col,
+.shell-foot__col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shell-foot__col h2 {
+  font-size: 16px;
+  font-weight: 800;
+}
+.shell-foot__col a {
+  color: rgb(var(--fg-soft));
+}
+.shell-foot__col a:hover {
+  color: rgb(var(--accent));
+}
+.shell-foot__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 18px 32px 30px;
+  border-top: 1px solid rgb(var(--line));
+  color: rgb(var(--muted));
+  font-size: 13px;
+}
+.shell-foot__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.shell-foot__status .text-sm {
+  font-size: 13px;
+}
+/* Touch: 44 px link targets (the gap is in the target). */
+@media (max-width: 1023px) {
+  .shell-foot__col ul {
+    gap: 0;
+  }
+  .shell-foot__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+@media (max-width: 767px) {
+  .shell-foot__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 36px 16px 20px;
+  }
+  .shell-foot__brand {
+    grid-column: 1 / -1;
+  }
+  .shell-foot__bottom {
+    padding: 18px 16px 24px;
+  }
+}
+
+/* ---------- 404 (pages.tsx NotFoundPage; Pages board «notfound») ---------- */
+/* Full bleed like the board: the 404 paints with the first script, so main is wide from the first frame (CLS 0). */
+main.site-main:has(> .nf) {
+  max-width: none;
+  padding: 0;
+}
+.nf {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.nf__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.nf__bg .ui-blob--p { width: 820px; height: 820px; left: -260px; top: -320px; }
+.nf__bg .ui-blob--s { width: 760px; height: 760px; right: -260px; top: 80px; opacity: 0.6; }
+.nf__bg .ui-dots { position: absolute; inset: 0; }
+.nf__in {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 48px;
+  align-items: center;
+}
+.nf__text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+}
+.nf__kicker {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgb(var(--warning-line));
+  border-radius: 16px;
+  background: rgb(var(--warning-bg));
+  color: rgb(var(--warning-strong));
+  font-size: 14px;
+  font-weight: 800;
+}
+.nf__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(var(--gold));
+}
+.nf__h1 {
+  font-size: 64px;
+}
+.nf__lead {
+  max-width: 32em;
+  font-size: 19px;
+  line-height: 1.55;
+  color: rgb(var(--fg-soft));
+}
+.nf__search {
+  max-width: 620px;
+}
+.nf__actions,
+.nf__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.nf__actions .ui-btn {
+  min-height: 52px;
+  padding-inline: 20px;
+  border-radius: 16px;
+  font-weight: 800;
+}
+.nf__chips {
+  gap: 8px;
+}
+.nf__chips-title {
+  margin-top: 6px;
+  margin-bottom: -6px;
+  color: rgb(var(--faint));
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nf__art {
+  display: grid;
+  width: min(100%, 420px);
+  aspect-ratio: 420 / 380;
+  margin-inline: auto;
+  place-items: center;
+  background: radial-gradient(circle, rgb(var(--blob-p) / 0.22), transparent 62%);
+}
+@media (max-width: 1023px) {
+  .nf__in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .nf__art {
+    width: min(100%, 320px);
+  }
+}
+@media (max-width: 767px) {
+  .nf__in {
+    padding: 24px 16px 40px;
+  }
+  .nf__h1 {
+    font-size: clamp(30px, 9.4vw, 40px);
+    line-height: 1.02;
+  }
+  .nf__lead {
+    font-size: 16px;
+  }
+}

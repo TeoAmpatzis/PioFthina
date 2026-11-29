@@ -49,11 +49,11 @@ export const S = {
 
 // Written out in full so Tailwind keeps the classes (index.css).
 const FIT_CLASS: Record<Label, string> = {
-  fits: 'badge badge-fits',
-  likely: 'badge badge-likely',
-  unverified: 'badge badge-unverified',
-  check: 'badge badge-check',
-  no: 'badge badge-no',
+  fits: 'ui-fit ui-fit--ok',
+  likely: 'ui-fit ui-fit--likely',
+  unverified: 'ui-fit ui-fit--unknown',
+  check: 'ui-fit ui-fit--likely',
+  no: 'ui-fit ui-fit--no',
 };
 
 /** A part's fit label against the parts already chosen, naming the other part when not "fits" (#19); nothing when there was nothing to check. */
@@ -64,7 +64,7 @@ export function FitBadge({ rating, lang }: { rating: Rating; lang: Lang }) {
   // sticking out at 360 px (task 14 layout audit).
   return (
     <span className="inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5" title={why || undefined}>
-      <span className={FIT_CLASS[rating.fit]}>{tr(lang, LABEL_TEXT[rating.fit])}</span>
+      <span className={FIT_CLASS[rating.fit]} data-fit={rating.fit}>{tr(lang, LABEL_TEXT[rating.fit])}</span>
       {rating.fit !== 'fits' && rating.other && <span className="text-xs text-muted">· {tr(lang, STEP_SHORT[rating.other])}</span>}
     </span>
   );

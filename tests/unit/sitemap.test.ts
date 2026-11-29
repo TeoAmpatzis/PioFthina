@@ -12,6 +12,12 @@ describe('sitemaps', () => {
     expect(out['sitemap-gpu.xml'].match(/<url>/g)).toHaveLength(3);
     expect(out['sitemap-cpu.xml']).toContain('/cpu/ryzen-5-7600');
     expect(out['sitemap-pages.xml']).toContain('<loc>https://gpu-prices-gr.vercel.app/</loc>');
+    expect(out['sitemap-pages.xml']).toContain('<loc>https://gpu-prices-gr.vercel.app/deals</loc>');
+    expect(out['sitemap-pages.xml']).toContain('<loc>https://gpu-prices-gr.vercel.app/guide</loc>');
+    expect(out['sitemap-pages.xml']).toContain('<loc>https://gpu-prices-gr.vercel.app/terms</loc>');
+  });
+  it('leaves out /list: it is personal and noindex', () => {
+    for (const f of Object.values(out)) expect(f).not.toContain('<loc>https://gpu-prices-gr.vercel.app/list</loc>');
   });
   it('lists /compare only while comparison is switched on', () => {
     expect(out['sitemap-pages.xml'].includes('/compare</loc>')).toBe(COMPARE_DEFAULT || process.env.VITE_COMPARE === '1');

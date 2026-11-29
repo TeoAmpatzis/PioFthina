@@ -19,14 +19,14 @@ export const P = {
   // Identity
   sLogos: { el: 'Λογότυπο', en: 'Logo' },
   logosIntro: {
-    el: 'Το wordmark (Build έντονο, Draft λεπτό, chip στη θέση της τελείας) στο χρώμα του κειμένου, και το σύμβολό του (το B με την τελεία-chip) στο χρώμα του brand για favicon και εικονίδια εφαρμογής.',
-    en: 'The wordmark (Build bold, Draft light, a chip as the dot) in the text colour, and its symbol (the B with the chip dot) in the brand colour for the favicon and app icons.',
+    el: 'Το σύμβολο (ένα στρογγυλεμένο «P» στο gradient πορτοκαλί → κοραλλί → ροζ) και το όνομα σε Plus Jakarta Sans: το «Pio» στο χρώμα του κειμένου, το «Fthina» στο gradient. Το ίδιο σύμβολο σε σκούρο πλακίδιο στο favicon και στα εικονίδια εφαρμογής.',
+    en: 'The symbol (a rounded «P» in the orange → coral → pink gradient) and the name in Plus Jakarta Sans: «Pio» in the text colour, «Fthina» in the gradient. The same symbol on a dark tile in the favicon and the app icons.',
   },
-  inHeader: { el: 'Wordmark: κεφαλίδα (22 px), 32 px, 48 px', en: 'Wordmark: header (22 px), 32 px, 48 px' },
+  inHeader: { el: 'Wordmark: κεφαλίδα (21 px), 32 px, 48 px', en: 'Wordmark: header (21 px), 32 px, 48 px' },
   sizes: { el: 'Σύμβολο: 16, 32, 48 px', en: 'Symbol: 16, 32, 48 px' },
   symbolNote: {
-    el: 'Κάτω από 20 px το σύμβολο σχεδιάζεται απλούστερο (παχύτερο B, η τελεία χωρίς ακίδες), ώστε να διαβάζεται στα 16 px.',
-    en: 'Below 20 px the symbol is drawn simpler (a thicker B, the dot without pins) so it reads at 16 px.',
+    el: 'Τα χρώματα του gradient είναι η παλέτα του λογότυπου (#FF8A00, #FF4D6D, #E91E63), ίδια σε σκούρο και φωτεινό θέμα.',
+    en: 'The gradient colours are the logo palette (#FF8A00, #FF4D6D, #E91E63), the same in the dark and the light theme.',
   },
   tab: { el: 'Favicon σε φωτεινή και σκούρα καρτέλα browser', en: 'Favicon in a light and a dark browser tab' },
   social: { el: 'Εικόνα κοινοποίησης 1200 × 630 (public/og.png)', en: 'Social image 1200 × 630 (public/og.png)' },
@@ -38,8 +38,8 @@ export const P = {
 
   sColours: { el: 'Χρώματα', en: 'Colours' },
   coloursIntro: {
-    el: 'Indigo, μόνο σκούρο θέμα. Το brand δεν είναι πράσινο: πράσινο, πορτοκαλί, κόκκινο και γαλάζιο σημαίνουν μόνο συμβατότητα και τιμή. Ο πίνακας αντίθεσης υπολογίζεται ζωντανά από τα tokens.',
-    en: 'Indigo, dark only. The brand is not green: green, orange, red and light blue only mean compatibility and price. The contrast table is computed live from the tokens.',
+    el: 'Indigo, σκούρο και φωτεινό θέμα. Το brand δεν είναι πράσινο: πράσινο, πορτοκαλί, κόκκινο και γαλάζιο σημαίνουν μόνο συμβατότητα και τιμή. Ο πίνακας αντίθεσης υπολογίζεται ζωντανά από τα tokens.',
+    en: 'Indigo, dark and light. The brand is not green: green, orange, red and light blue only mean compatibility and price. The contrast table is computed live from the tokens.',
   },
   brandScale: { el: 'Κλίμακα brand', en: 'Brand scale' },
   neutralScale: { el: 'Ουδέτερα', en: 'Neutrals' },
@@ -63,8 +63,8 @@ export const P = {
 
   sType: { el: 'Τυπογραφία και κίνηση', en: 'Type and motion' },
   typeIntro: {
-    el: 'Inter για όλο το UI με αριθμούς ίδιου πλάτους σε τιμές και specs· JetBrains Mono μόνο για κωδικούς. Έξι μεγέθη. Κίνηση μόνο σε transform και opacity· με «λιγότερη κίνηση» όλα γίνονται αμέσως.',
-    en: 'Inter for the whole UI with tabular figures in prices and specs; JetBrains Mono for codes only. Six sizes. Motion only on transform and opacity; with "reduce motion" everything is instant.',
+    el: 'Commissioner για όλο το UI με αριθμούς ίδιου πλάτους σε τιμές και specs, Play για τίτλους και μεγάλους αριθμούς· JetBrains Mono μόνο για κωδικούς. Κίνηση μόνο σε transform και opacity· με «λιγότερη κίνηση» όλα γίνονται αμέσως.',
+    en: 'Commissioner for the whole UI with tabular figures in prices and specs, Play for headings and big numbers; JetBrains Mono for codes only. Motion only on transform and opacity; with "reduce motion" everything is instant.',
   },
   sample: { el: 'Κάρτες γραφικών από 189,90 € — RTX 5070 12GB', en: 'Graphics cards from €189.90 — RTX 5070 12GB' },
   codes: { el: 'Κωδικοί', en: 'Codes' },

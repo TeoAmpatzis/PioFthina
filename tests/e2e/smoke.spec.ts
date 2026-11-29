@@ -27,7 +27,7 @@ for (const cat of CATEGORIES) {
   });
 }
 
-test('individual product details open from the list', async ({ page }) => {
+test('a model page opens from the list', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('/gpu');
   await rows(page).first().waitFor({ timeout: 20_000 });
@@ -35,7 +35,7 @@ test('individual product details open from the list', async ({ page }) => {
   await expect(page.locator('main h1:visible').first()).toBeVisible({
     timeout: 10_000,
   });
-  await expect(page).toHaveURL(/source=.+&offer=.+/);
+  await expect(page).toHaveURL(/\/gpu\/[a-z0-9-]+$/);
   expect(errors).toEqual([]);
 });
 
@@ -53,7 +53,7 @@ test('quick list builder opens a picker', async ({ page }) => {
   await page.goto('/builder?mode=quick');
   const choose = page
     .locator('main button')
-    .filter({ hasText: /^(Επιλογή|Choose)$/ })
+    .filter({ hasText: /^(Διάλεξε|Choose)/ })
     .first();
   await choose.click({ timeout: 20_000 });
   await expect(page.locator('main li.card').first()).toBeVisible({
@@ -73,20 +73,24 @@ for (const pageId of ['about', 'contact', 'privacy', 'how-prices']) {
   });
 }
 
-test('home shows search, PC Builder and the category tiles', async ({ page }) => {
+test('home shows search, the guide and the category tiles', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('/');
-  await expect(page.locator('main input[role=combobox]')).toBeVisible();
-  await expect(page.locator('main a[href="/builder"]')).toBeVisible();
+  await expect(page.locator('header input[role=combobox]:visible')).toBeVisible(); // V4: the search is the header's (the board has none in the hero)
+  await expect(page.locator('main a[href="/guide"]').first()).toBeVisible(); // «Οδηγός βήμα-βήμα» in the hero form
   await expect(page.locator('main [data-home-category]')).toHaveCount(CATEGORIES.length);
   expect(errors).toEqual([]);
 });
 
-test('sort control options are readable', async ({ page }) => {
+// V4: the sort is chips and a sort sheet (no select): the sheet's choices must be readable on the sheet's own background.
+for (const scheme of ['dark', 'light'] as const) test(`sort control options are readable (${scheme} theme)`, async ({ page }) => {
+  await page.emulateMedia({ colorScheme: scheme });
   await page.goto('/gpu');
-  const colours = await page.locator('select.catalogue-sort').first().evaluate((select) => {
-    const option = select.querySelector('option')!;
-    const s = getComputedStyle(option);
+  await page.getByRole('button', { name: /^(Ταξινόμηση|Sort): / }).click();
+  const colours = await page.getByRole('dialog').getByRole('radio').first().evaluate((row) => {
+    let back: Element | null = row;
+    while (back && /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(back).backgroundColor)) back = back.parentElement;
+    const s = { color: getComputedStyle(row.querySelector('strong')!).color, backgroundColor: back ? getComputedStyle(back).backgroundColor : 'rgb(0, 0, 0)' };
     const lum = (css: string) => {
       const [r, g, b] = (css.match(/\d+(\.\d+)?/g) ?? ['0', '0', '0']).slice(0, 3).map(Number).map((v) => {
         const c = v / 255;
@@ -97,9 +101,10 @@ test('sort control options are readable', async ({ page }) => {
     const [a, b] = [lum(s.backgroundColor), lum(s.color)].sort((x, y) => y - x);
     return { bg: s.backgroundColor, fg: s.color, ratio: (a + 0.05) / (b + 0.05) };
   });
-  // Opaque: a transparent option lets the browser paint its own white pop-up behind light text.
+  // An opaque background behind the choices (the sheet's own).
   expect(colours.bg).toMatch(/^rgb\(/);
-  expect(colours.bg).not.toBe('rgb(255, 255, 255)');
+  // In dark the sheet is never white; in the light theme it is.
+  if (scheme === 'dark') expect(colours.bg).not.toBe('rgb(255, 255, 255)');
   expect(colours.ratio).toBeGreaterThanOrEqual(4.5);
 });
 
@@ -112,7 +117,7 @@ test('product title links are at least 24px tall on a phone', async ({ page }) =
 
 test('an unknown address shows the 404 page', async ({ page }) => {
   await page.goto('/gpus');
-  await expect(page.locator('main h1')).toHaveText(/Η σελίδα δεν βρέθηκε|Page not found/);
+  await expect(page.locator('main h1')).toHaveText(/Αυτή η σελίδα δεν υπάρχει|This page does not exist/);
   await expect(page).toHaveTitle(/Η σελίδα δεν βρέθηκε|Page not found/);
 });
 

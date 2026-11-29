@@ -12,7 +12,7 @@ const PX = { sm: 40, md: 56, lg: 160 } as const;
 export function Photo({ image, size, icon: Icon, alt }: { image: ProductImage | null; size: keyof typeof PX; icon: LucideIcon; alt: string }) {
   const [state, setState] = useState<{ src: string; s: 'ok' | 'failed' } | null>(null);
   const px = PX[size];
-  const tile = 'shrink-0 rounded-lg border border-edge';
+  const tile = 'shrink-0 rounded-lg border border-photo-ring';
   if (!image || (state?.src === image.src && state.s === 'failed')) {
     return (
       <span style={{ width: px, height: px }} className={`${tile} grid place-items-center bg-sunken text-faint`} aria-hidden="true">

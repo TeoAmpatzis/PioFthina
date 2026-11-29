@@ -54,13 +54,14 @@ export default function PartCard({
   const Icon = CATEGORIES[slot as Category].icon;
   return (
     <li
-      className={`card flex flex-col gap-2 p-3 ${clash ? 'opacity-60' : ''} ${chosen ? 'ring-2 ring-accent dark:ring-accent' : ''}`}
+      className={`card bld-pk flex flex-col gap-2 p-3 ${clash ? 'opacity-60' : ''}`}
+      data-chosen={chosen || undefined}
       aria-disabled={clash || undefined}
     >
       <div className="flex gap-3">
         <ProductPhoto image={display ? partImage(display) : null} size="md" icon={Icon} alt="" />
         <div className="min-w-0 flex-1">
-          <div className="line-clamp-2 font-medium [overflow-wrap:anywhere]">{resolved ? lineTitle(resolved, lang) : m.chip}</div>
+          <div className="line-clamp-2 font-extrabold [overflow-wrap:anywhere]">{resolved ? lineTitle(resolved, lang) : m.chip}</div>
           <div className="mt-0.5 text-xs text-muted [overflow-wrap:anywhere]">{notice ? <span data-offer-notice={resolved?.status}>{t(notice)}</span> : display && (slot === 'psu' ? <PsuCard m={display} lang={lang} /> : specLine(slot, display, lang))}</div>
         </div>
       </div>
@@ -74,7 +75,7 @@ export default function PartCard({
       )}
       {rating.fit && rating.fit !== 'fits' && reasons[0] && <p className="line-clamp-3 text-xs text-muted">{reasons.map((r) => t(r)).join(' ')}</p>}
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
-        {display && <><span className="font-semibold tabular-nums">{formatPrice(display.cheapest.price, lang)}</span>
+        {display && <><span className="disp num text-xl">{formatPrice(display.cheapest.price, lang)}</span>
         <SourceBadge source={display.cheapest.source} />
         <ShipNote m={display} lang={lang} /></>}
         {chosen ? (
@@ -91,7 +92,7 @@ export default function PartCard({
             type="button"
             disabled={clash}
             onClick={onChoose}
-            className="tap ml-auto rounded-lg px-3 py-1.5 text-sm font-medium text-accent ring-1 ring-inset ring-accent/30 hover:bg-accent/10 disabled:cursor-not-allowed disabled:text-muted disabled:ring-line-strong disabled:hover:bg-transparent"
+            className="ui-btn ui-btn--primary ui-btn--sm tap ml-auto"
           >
             {t(G.choose)}
           </button>

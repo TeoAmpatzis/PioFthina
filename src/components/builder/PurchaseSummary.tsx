@@ -2,22 +2,27 @@ import type { BuilderState } from '../../lib/builderState';
 import { lineTitle, shopName } from '../../lib/copyList';
 import { formatPrice } from '../../lib/format';
 import { tr, type Lang } from '../../lib/i18n';
+import { SourceButton } from '../../ui/SourceButton';
+import { BUILDER as B, fill } from '../../ui/builderStrings';
 
 /** Shipping belongs to the exact selected offer. Never infer a combined shop basket from source listings. */
 export default function PurchaseSummary({ state, lang }: { state: BuilderState; lang: Lang }) {
   const t = (x: { el: string; en: string }) => tr(lang, x);
   const lines = state.resolvedLines.filter((r) => r.displayModel !== null);
-  return <section className="card builder-purchase" data-purchase-summary>
-    <h2 className="font-semibold">{t({ el: 'Πώς θα τα αγοράσεις', en: 'How you will buy it' })}</h2>
-    <p className="text-xs text-muted">{t({ el: 'Οι επιλεγμένες προσφορές ανά εξάρτημα. Αλλαγή από «Άλλο κατάστημα» στη λίστα.', en: 'Selected offers per part. Use “Other shop” in the list to change an offer.' })}</p>
+  // Folded (V4 board: the total card's source line says where; the per-part shop buttons open from here).
+  return <details className="bld-card builder-purchase" data-purchase-summary>
+    <summary className="tap"><h2>{t(B.buyTitle)}</h2></summary>
+    <p className="text-xs text-muted">{t(B.buyHint)}</p>
     <ul className="divide-y divide-line">
-      {lines.map((r) => <li key={r.line} className="py-3 text-sm">
+      {lines.map((r) => <li key={r.line} className="flex flex-col gap-2 py-3 text-sm">
         <p className="font-medium [overflow-wrap:anywhere]">{lineTitle(r, lang)}</p>
-        <div className="mt-1 flex flex-wrap justify-between gap-2"><span className="text-muted">{shopName(r)}</span><span className="font-mono">{formatPrice(r.total, lang)}</span></div>
-        <p className="mt-1 text-xs text-muted">{r.offer.ship != null ? `${t({ el: 'Μεταφορικά προσφοράς', en: 'Offer shipping' })}: ${formatPrice(r.offer.ship, lang)}` : t({ el: 'Άγνωστα μεταφορικά', en: 'Shipping unknown' })}</p>
+        <div className="flex flex-wrap justify-between gap-2"><span className="text-muted">{shopName(r)}</span><span className="ui-num font-semibold">{formatPrice(r.total, lang)}</span></div>
+        <p className="text-xs text-muted">{r.offer.ship != null ? fill(t(B.buyShip), { price: formatPrice(r.offer.ship, lang) }) : t(B.buyShipUnknown)}</p>
+        {/* The link waits for the steps' extra file (shop URLs): a disabled button of the same size meanwhile (CLS 0). */}
+        <SourceButton listing={r.offer} url={r.offer.url || null} checked={state.builtAt} />
       </li>)}
     </ul>
-    {!lines.length && <p className="text-sm text-muted">{t({ el: 'Επίλεξε εξαρτήματα για να δεις τις προσφορές.', en: 'Choose parts to see purchase offers.' })}</p>}
-    <p className="border-t border-line pt-3 text-xs text-muted">{t({ el: 'Τα μεταφορικά δεν αθροίζονται σε κοινό καλάθι. Επιβεβαίωσε το τελικό κόστος στο κατάστημα.', en: 'Shipping is not combined into a shared basket. Confirm the final cost at the shop.' })}</p>
-  </section>;
+    {!lines.length && <p className="text-sm text-muted">{t(B.buyNone)}</p>}
+    <p className="border-t border-line pt-3 text-xs text-muted">{t(B.buyFoot)}</p>
+  </details>;
 }

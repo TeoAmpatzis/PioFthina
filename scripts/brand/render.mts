@@ -1,39 +1,39 @@
 // Renders every brand file from the logo's own shapes (src/ui/logos.tsx), with Playwright (no Python).
-//   npx tsx scripts/brand/render.mts
-// public/: favicon.svg (adapts to light and dark browser tabs), favicon-32.png, apple-touch-icon.png
-// (180, square: iOS rounds it), icon-512.png, og.png (1200 × 630 social image).
+//   npx tsx scripts/brand/render.mts [--icons]
+//   no flag: everything; --icons: only the favicons and app icons.
+// public/: favicon.svg (the sheet's favicon: gradient symbol on a dark rounded tile, light and dark tabs alike),
+// favicon-32.png, apple-touch-icon.png (180, square: iOS rounds it), icon-512.png, og.png (1200 × 630 social image).
 // public/brand/: versions for use outside the site (README, social profiles): the wordmark on light and
-// on dark backgrounds (PNG, 2×), the symbol on light and on dark (SVG + 512 px PNG).
+// on dark backgrounds (PNG, 2×), the symbol on light and on dark (SVG + 512 px PNG), and the sheet's monochrome
+// versions in white (symbol-mono SVG + PNG, wordmark-mono PNG on the dark page).
+// Logo of the owner's brand sheet (2026-11-29, local/design/brand/new-logo-sheet.png): traced symbol + the word in
+// Plus Jakarta Sans outlines (logos.tsx WORD); the og text is Commissioner (self-hosted in public/fonts, SIL OFL).
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
-import { SYMBOL, faviconSvg } from '../../src/ui/logos';
+import { BRAND, MARK, WORD, faviconSvg, symbolSvg } from '../../src/ui/logos';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const PUBLIC = join(ROOT, 'public');
-const BRAND = join(PUBLIC, 'brand');
-mkdirSync(BRAND, { recursive: true });
+const BRAND_DIR = join(PUBLIC, 'brand');
+mkdirSync(BRAND_DIR, { recursive: true });
 
-// Colours (src/ui/tokens.css): brand-600 on light, brand-400 on dark, brand-500 where one PNG must work on both.
-const C = { brand600: '#4F46E5', brand500: '#6366F1', brand400: '#818CF8', page: '#030712', ink: '#111827', snow: '#F9FAFB' };
+// Page colours (src/ui/tokens.css): the dark page #120B09, ink on dark #FFF4EA; on light the sheet's ink #1A1210.
+const C = { page: '#120B09', ink: '#FFF4EA', inkLight: BRAND.ink };
 
-const symbolSvg = (color: string, size?: number, small = false) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"${size ? ` width="${size}" height="${size}"` : ''}><g style="color:${color}">` +
-  `<path d="${SYMBOL.b}" fill="none" stroke="currentColor" stroke-width="${small ? 4 : 3.4}" stroke-linejoin="round"/>` +
-  `<path d="${SYMBOL.dot}" fill="currentColor"/>` +
-  (small ? '' : `<path d="${SYMBOL.dotPins}" fill="none" stroke="currentColor" stroke-width="1.4"/>`) +
-  `</g></svg>`;
-
-const chipDot = `<svg viewBox="0 0 10 10" style="display:inline-block;width:.42em;height:.42em;margin:0 .05em;vertical-align:-.02em"><rect x="1.9" y="1.9" width="6.2" height="6.2" rx=".7" fill="currentColor"/><path d="M3.6 0v1.9M6.4 0v1.9M3.6 8.1V10M6.4 8.1V10M0 3.6h1.9M0 6.4h1.9M8.1 3.6H10M8.1 6.4H10" stroke="currentColor" stroke-width="1"/></svg>`;
-const wordmark = `<span class="wm"><b>Build</b><span style="font-weight:300">Draft</span>${chipDot}<span style="font-weight:500">gr</span></span>`;
+/** The wordmark at `px` font size, «Pio» in `color` (the site's lockup, logos.tsx MARK); `mono`: all of it in `color`. */
+const wordmark = (px: number, color: string, mono = false) =>
+  `<span style="display:inline-flex;align-items:center;gap:${MARK.gap * px}px;color:${color}">${symbolSvg(Math.round(MARK.symbol * px), mono ? color : undefined)}` +
+  `<svg viewBox="${WORD.box}" style="width:${MARK.wordW * px}px;height:${MARK.wordH * px}px"><linearGradient id="w"><stop stop-color="${BRAND.orange}"/>` +
+  `<stop offset=".5" stop-color="${BRAND.coral}"/><stop offset="1" stop-color="${BRAND.pink}"/></linearGradient>` +
+  `<path d="${WORD.pio}" fill="currentColor"/><path d="${WORD.fthina}" fill="${mono ? 'currentColor' : 'url(#w)'}"/></svg></span>`;
 
 const fonts = ['latin', 'greek']
-  .map((s) => `@font-face{font-family:Inter;font-weight:100 900;src:url(${pathToFileURL(join(PUBLIC, 'fonts', `inter-${s}.woff2`)).href}) format('woff2')}`)
+  .map((s) => `@font-face{font-family:Commissioner;font-weight:100 900;src:url(${pathToFileURL(join(PUBLIC, 'fonts', `commissioner-5.3.0-${s}.woff2`)).href}) format('woff2')}`)
   .join('');
-const page = (body: string, css = '') =>
-  `<!doctype html><meta charset="utf-8"><style>${fonts}html,body{margin:0}body{font-family:Inter,sans-serif}.wm{white-space:nowrap;letter-spacing:-.02em;line-height:1}.wm b{font-weight:700}${css}</style>${body}`;
+const page = (body: string, css = '') => `<!doctype html><meta charset="utf-8"><style>${fonts}html,body{margin:0}body{font-family:Commissioner,sans-serif}${css}</style>${body}`;
 
 const tmp = join(tmpdir(), `brand-${process.pid}`);
 mkdirSync(tmp, { recursive: true });
@@ -50,20 +50,26 @@ async function shot(name: string, html: string, width: number, height: number, t
   console.log('wrote', name.replace(ROOT, '').replace(/\\/g, '/'));
 }
 
-// Favicons and app icons.
-writeFileSync(join(PUBLIC, 'favicon.svg'), faviconSvg(C.brand600, C.brand400) + '\n');
+// Favicons and app icons: the sheet's dark rounded tile; the app icons are full squares (iOS / Android round them).
+const favicon = faviconSvg();
+writeFileSync(join(PUBLIC, 'favicon.svg'), favicon + '\n');
 console.log('wrote /public/favicon.svg');
-await shot(join(PUBLIC, 'favicon-32.png'), page(symbolSvg(C.brand500, 32, true)), 32, 32, true);
-const appIcon = (s: number) => page(`<div style="width:${s}px;height:${s}px;background:${C.page};display:grid;place-items:center">${symbolSvg(C.brand400, Math.round(s * 0.62))}</div>`);
+await shot(join(PUBLIC, 'favicon-32.png'), page(favicon.replace('<svg ', '<svg width="32" height="32" ')), 32, 32, true);
+const appIcon = (s: number) => page(`<div style="width:${s}px;height:${s}px;background:${BRAND.ink};display:grid;place-items:center">${symbolSvg(Math.round(s * 0.72))}</div>`);
 await shot(join(PUBLIC, 'apple-touch-icon.png'), appIcon(180), 180, 180);
 await shot(join(PUBLIC, 'icon-512.png'), appIcon(512), 512, 512);
+if (process.argv.includes('--icons')) {
+  await browser.close();
+  rmSync(tmp, { recursive: true, force: true });
+  process.exit(0);
+}
 
-// Social image, as in the catalogue: the wordmark in white on the brand colour.
+// Social image: the wordmark on the dark page with the sheet's warm glow, the site's line below it.
 await shot(
   join(PUBLIC, 'og.png'),
   page(
-    `<div class="og"><div class="wm" style="font-size:104px">${wordmark}</div><p class="t">Τιμές εξαρτημάτων PC στην Ελλάδα · PC Builder</p><p class="f">5 πηγές τιμών · 9 κατηγορίες · ενημέρωση κάθε 6 ώρες</p></div>`,
-    `.og{width:1200px;height:630px;box-sizing:border-box;padding:0 96px;display:flex;flex-direction:column;justify-content:center;gap:32px;color:#fff;background-color:${C.brand600};background-image:linear-gradient(to right,rgb(255 255 255/.12) 2px,transparent 2px),linear-gradient(to bottom,rgb(255 255 255/.12) 2px,transparent 2px);background-size:48px 48px}.og p{margin:0}.t{font-size:40px;font-weight:500;line-height:1.2}.f{font-size:30px}`,
+    `<div class="og">${wordmark(96, C.ink)}<p class="t">Τιμές εξαρτημάτων PC στην Ελλάδα · PC Builder</p><p class="f">Σύγκρινε τιμές από 5 ελληνικές πηγές τιμών.</p></div>`,
+    `.og{width:1200px;height:630px;box-sizing:border-box;padding:0 96px;display:flex;flex-direction:column;justify-content:center;gap:28px;color:${C.ink};background:radial-gradient(900px 600px at 0% 0%,rgba(255,138,0,.26),transparent 62%),radial-gradient(700px 500px at 100% 100%,rgba(233,30,99,.22),transparent 62%),${C.page}}.og p{margin:0}.t{font-size:44px;font-weight:700;line-height:1.2}.f{font-size:30px;color:#E0CFC4}`,
   ),
   1200,
   630,
@@ -71,17 +77,19 @@ await shot(
 
 // Versions for outside the site.
 for (const [name, fg, bg] of [
-  ['wordmark-on-light', C.ink, '#FFFFFF'],
-  ['wordmark-on-dark', C.snow, C.page],
+  ['wordmark-on-light', C.inkLight, '#FFFFFF'],
+  ['wordmark-on-dark', C.ink, C.page],
 ] as const) {
-  await shot(join(BRAND, `${name}.png`), page(`<div style="width:1200px;height:300px;display:grid;place-items:center;background:${bg};color:${fg}"><div class="wm" style="font-size:150px">${wordmark}</div></div>`), 1200, 300);
+  await shot(join(BRAND_DIR, `${name}.png`), page(`<div style="width:1200px;height:300px;display:grid;place-items:center;background:${bg}">${wordmark(120, fg)}</div>`), 1200, 300);
 }
-for (const [name, color] of [
-  ['symbol-on-light', C.brand600],
-  ['symbol-on-dark', C.brand400],
+await shot(join(BRAND_DIR, 'wordmark-mono.png'), page(`<div style="width:1200px;height:300px;display:grid;place-items:center;background:${C.page}">${wordmark(120, '#FFFFFF', true)}</div>`), 1200, 300);
+for (const [name, fill] of [
+  ['symbol-on-light', undefined],
+  ['symbol-on-dark', undefined],
+  ['symbol-mono', '#FFFFFF'],
 ] as const) {
-  writeFileSync(join(BRAND, `${name}.svg`), symbolSvg(color) + '\n');
-  await shot(join(BRAND, `${name}.png`), page(symbolSvg(color, 512)), 512, 512, true);
+  writeFileSync(join(BRAND_DIR, `${name}.svg`), symbolSvg(undefined, fill) + '\n');
+  await shot(join(BRAND_DIR, `${name}.png`), page(symbolSvg(512, fill)), 512, 512, true);
 }
 await browser.close();
 rmSync(tmp, { recursive: true, force: true });

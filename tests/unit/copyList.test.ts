@@ -64,7 +64,7 @@ describe('Copy list names the variant and the PSU maker + model (#27, task 12 re
   it('header, total, date and share link', () => {
     const lines = [resolveLine('case', xr, 1), resolveLine('psu', psu, 1)];
     const text = copyListText(lines, opts).split('\n');
-    expect(text[0]).toBe('BuildDraft.gr · My build');
+    expect(text[0]).toBe('PioFthina · My build');
     expect(text).toContain(`Total: ${eur(198)}`);
     expect(text.some((l) => l.includes('01/11/2026'))).toBe(true);
     expect(text[text.length - 1]).toBe(opts.link);

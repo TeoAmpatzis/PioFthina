@@ -1,4 +1,4 @@
-/* v2 design system: tokens (dark only, Indigo) and the ui-* components (src/ui). */
+/* Design system: tokens (dark and light role sets, src/ui/tokens.css) and the ui-* components (src/ui). */
 @import './ui/tokens.css';
 @import './ui/ui.css';
 
@@ -7,44 +7,80 @@
 @tailwind utilities;
 
 /*
- * Inter (variable, weights 100-900), self-hosted from public/fonts (SIL OFL, public/fonts/OFL.txt;
- * files from @fontsource-variable/inter 5.3.0). Same subsets and ranges Google Fonts served: the
- * browser downloads a file only when the page uses a character in its range. Latin and Greek are
- * preloaded in index.html, so text appears without waiting for a third-party stylesheet.
+ * Commissioner (variable, wght 100-900) and Play (400, 700): fontsource 5.3.0 woff2, SIL OFL (OFL-Commissioner.txt, OFL-Play.txt).
+ * No greek-ext subset exists for either family. Rename the files if they ever change (immutable cache).
  */
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Commissioner';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url('/fonts/inter-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/fonts/commissioner-5.3.0-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Commissioner';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url('/fonts/inter-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url('/fonts/commissioner-5.3.0-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Commissioner';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url('/fonts/inter-greek.woff2') format('woff2');
+  src: url('/fonts/commissioner-5.3.0-greek.woff2') format('woff2');
   unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
 }
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Play';
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url('/fonts/inter-greek-ext.woff2') format('woff2');
-  unicode-range: U+1F00-1FFF;
+  font-weight: 400;
+  src: url('/fonts/play-5.3.0-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Play';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/play-5.3.0-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Play';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/play-5.3.0-400-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Play';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/play-5.3.0-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Play';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/play-5.3.0-700-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Play';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/play-5.3.0-700-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
 }
 
 /*
@@ -87,48 +123,26 @@ select optgroup {
   /* Inputs and selects keep the darker --line-strong outline (WCAG 3:1 for form controls). Hover and focus
      outlines change instantly (plan A4 rule 2: only transform and opacity animate). */
   .field {
-    @apply rounded-lg bg-sunken text-sm text-fg ring-1 ring-inset ring-line-strong placeholder:text-faint hover:ring-muted focus:outline-none focus:ring-2 focus:ring-accent dark:hover:ring-faint/60 dark:focus:ring-accent/50;
+    @apply rounded-lg bg-sunken text-sm text-fg ring-1 ring-inset ring-line-strong placeholder:text-faint hover:ring-[color:rgb(var(--field-hover)/var(--field-hover-a))] focus:outline-none focus:ring-2 focus:ring-[color:rgb(var(--field-focus)/var(--field-focus-a))];
   }
   /* Bordered button outline in light mode (cards, toggles, popover buttons); dark keeps its look via the tokens. */
   .edge {
     @apply ring-1 ring-inset ring-edge hover:ring-edge-hover;
   }
   .label {
-    @apply text-[11px] font-semibold uppercase tracking-wider text-faint;
+    @apply text-xs font-semibold uppercase tracking-wider text-faint;
   }
   /* One shape for every small badge; colours are soft solid tokens (bg-*-bg + text-*-fg). */
   .badge {
-    @apply inline-flex h-5 shrink-0 items-center whitespace-nowrap rounded-md px-1.5 text-[11px] font-semibold leading-none;
+    @apply inline-flex h-5 shrink-0 items-center whitespace-nowrap rounded-md px-1.5 text-xs font-semibold leading-none;
   }
   .badge-sale {
     @apply bg-sale-bg text-sale-fg;
-  }
-  .badge-low {
-    @apply bg-low-bg text-low-fg;
-  }
-  /* PC builder fit labels: fits (measured), likely fits (estimate), fit not verified (no data). */
-  .badge-fits {
-    @apply bg-low-bg text-low-fg;
-  }
-  .badge-likely {
-    @apply bg-info-bg text-info-strong;
-  }
-  .badge-unverified {
-    @apply bg-info-bg text-info-strong;
-  }
-  .badge-check {
-    @apply bg-warning-bg text-warning-strong;
-  }
-  .badge-no {
-    @apply bg-danger-bg text-danger-strong;
   }
   /* Inline notices: warning (builder) and error (failed load). */
   /* Information (shared build, data still being collected): the light-blue note, not orange "act now". */
   .notice-warn {
     @apply rounded-xl bg-info-bg text-info-strong;
-  }
-  .notice-danger {
-    @apply rounded-lg bg-danger-bg text-danger-fg;
   }
   /* Loading placeholder bar (see Skeleton.tsx); pulses only when motion is allowed. */
   .skeleton {
@@ -150,25 +164,57 @@ body {
 /* Shared design-export frame, including its padding in the maximum width. */
 .site-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1376px;
   margin-inline: auto;
   padding-inline: 24px;
 }
 .site-shell {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-height: 100vh;
   min-height: 100dvh;
   flex-direction: column;
 }
+/* The live backdrop of every page but the home (which has its own hero): three drifting colour blobs and the dot grid,
+   fixed to the viewport behind the content, so it costs no layout and never scrolls. */
+.site-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.site-ambient > .ui-blob:nth-child(1) {
+  width: 760px;
+  height: 760px;
+  left: -220px;
+  top: -260px;
+}
+.site-ambient > .ui-blob:nth-child(2) {
+  width: 820px;
+  height: 820px;
+  right: -260px;
+  top: 10%;
+}
+.site-ambient > .ui-blob:nth-child(3) {
+  width: 700px;
+  height: 700px;
+  left: 30%;
+  bottom: -340px;
+}
+.site-ambient > .ui-dots {
+  position: absolute;
+  inset: 0;
+}
+@media print {
+  .site-ambient {
+    display: none;
+  }
+}
 .site-main {
   flex: 1 0 auto;
   min-width: 0;
-}
-@media (min-width: 1700px) {
-  .site-container { max-width: 1560px; }
-}
-@media (min-width: 2200px) {
-  .site-container { max-width: 1840px; }
 }
 @media (max-width: 700px) {
   .site-container { padding-inline: 16px; }
@@ -209,4 +255,156 @@ body {
 }
 @keyframes sheetUp {
   from { transform: translateY(100%); }
+}
+
+/* V4 text pages (App.tsx, Pages board doc layout): main goes full width so the hero band reaches the window edges; the
+   hero's content and everything under it keep the board's 1200 px frame. Painted with the first script, so the full
+   bleed is there from the first frame (CLS 0). InfoPage (lazy, components/info.css) fills #info-hero-x. */
+main.site-main:has(> .info-wrap) {
+  max-width: none;
+  padding: 0;
+}
+.info-wrap {
+  overflow-x: clip;
+}
+.info-wrap > :not(.info-hero) {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+.info-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--hero-bg);
+  border-bottom: 1px solid rgb(var(--line));
+}
+.info-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.info-hero__bg .ui-blob {
+  width: 700px;
+  height: 700px;
+  left: -200px;
+  top: -380px;
+}
+.info-hero__bg .ui-dots {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.info-hero__in {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 28px 32px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.info-hero__in > :first-child {
+  margin-bottom: 0;
+  gap: 14px;
+}
+.info-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.info-hero h1 + p {
+  max-width: 40em;
+  font-size: 19px;
+  line-height: 1.55;
+  color: rgb(var(--fg-soft));
+}
+#info-hero-x:empty {
+  display: none;
+}
+@media (max-width: 767px) {
+  .info-wrap > :not(.info-hero),
+  .info-hero__in {
+    padding-inline: 16px;
+  }
+  .info-hero__in {
+    padding-top: 18px;
+    padding-bottom: 28px;
+  }
+  .info-hero h1 {
+    font-size: clamp(30px, 9.4vw, 40px);
+    line-height: 1.02;
+  }
+  .info-hero h1 + p {
+    font-size: 16px;
+  }
+}
+
+/* V4 category hero (App.tsx, Category board): title + count line, and the insight card's room (CategoryLayout draws it). */
+.cat-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 560px;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 26px 32px;
+  border-radius: var(--radius-hero, 28px);
+  background: var(--hero-bg);
+  border: 1px solid rgb(var(--line));
+  overflow: hidden;
+}
+.cat-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(var(--dot) / var(--dot-a, 0.08)) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+}
+.cat-hero > * {
+  position: relative;
+}
+.cat-hero > :first-child {
+  margin-bottom: 0;
+}
+.cat-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.cat-hero h1 + p {
+  font-size: 16px;
+  line-height: 24px;
+}
+/* The card is 98px (76px box + padding + border): the same room before it arrives (CLS 0). */
+.cat-hero__ins {
+  min-height: 98px;
+}
+@media (max-width: 1279px) {
+  .cat-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 1023px) {
+  .cat-hero {
+    padding: 18px 16px;
+    margin-bottom: 12px;
+  }
+  .cat-hero h1 {
+    font-size: 36px;
+  }
+  .cat-hero h1 + p {
+    font-size: 14px;
+  }
+  /* Phones: the card is not drawn (CategoryLayout), so it keeps no room. */
+  .cat-hero__ins {
+    display: none;
+  }
 }

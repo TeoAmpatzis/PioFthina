@@ -81,7 +81,7 @@ export function rule30(b: Build, ctx: Context): Finding[] {
   if (t.c <= hi) return []; // within the band: rule 27 already says it suits
   const at = label(res), est = estimateNote(t.g, res);
   return [finding(30, 'note', t.g.borrowed ? 'estimate' : 'stated', keys(cpu, gpu),
-    msg(`Ο επεξεργαστής (επίπεδο ${t.c}) είναι πολύ πάνω από την κάρτα (επίπεδο ${t.g.tier}) στα ${at}: τα ίδια χρήματα στην κάρτα θα έδιναν περισσότερα FPS.${est.el}`,
-      `The CPU (tier ${t.c}) is well above the card (tier ${t.g.tier}) at ${at}: the same money spent on the card would give more FPS.${est.en}`),
+    msg(`Ο επεξεργαστής (επίπεδο ${t.c}) είναι πολύ πάνω από την κάρτα (επίπεδο ${t.g.tier}) στα ${at}: τα ίδια χρήματα στην κάρτα θα ανέβαζαν το επίπεδο της κάρτας.${est.el}`,
+      `The CPU (tier ${t.c}) is well above the card (tier ${t.g.tier}) at ${at}: the same money spent on the card would raise the card's tier.${est.en}`),
     msg('Σκέψου φθηνότερο επεξεργαστή και πιο γρήγορη κάρτα.', 'Consider a cheaper CPU and a faster card.'))];
 }

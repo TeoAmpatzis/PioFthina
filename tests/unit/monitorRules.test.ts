@@ -1,3 +1,4 @@
+import { tr } from '../../src/lib/i18n';
 import { describe, expect, it } from 'vitest';
 import { MONITOR_RULES, OTHER } from '../../src/lib/categoryRules';
 import type { MonitorListing } from '../../src/types';
@@ -12,7 +13,9 @@ const filter = (key: string) => MONITOR_RULES.extraFilters.find((f) => f.key ===
 
 describe('monitor launch filters (title-derived values only)', () => {
   it('offers brand, resolution, refresh rate and panel, in that order', () => {
-    expect(MONITOR_RULES.extraFilters.map((f) => f.key)).toEqual(['brand', 'res', 'hz', 'panel']);
+    // `model`: the hidden quick-chip filter (V4), not in the sidebar.
+    expect(MONITOR_RULES.extraFilters.map((f) => f.key)).toEqual(['brand', 'res', 'hz', 'panel', 'model']);
+    expect(MONITOR_RULES.extraFilters.filter((f) => f.hidden).map((f) => f.key)).toEqual(['model']);
   });
 
   it('groups by diagonal with the boundaries at 24.5, 27.5 and 32.5 inches', () => {
@@ -32,9 +35,16 @@ describe('monitor launch filters (title-derived values only)', () => {
     expect(hit(null)).toEqual([]);
   });
 
-  it('refresh rate: "at least" thresholds, an unknown rate is excluded', () => {
+  it('refresh rate: named choices (V4 board), an older "at least" link still works, an unknown rate is excluded', () => {
     const hz = filter('hz');
-    expect(hz.options([]).map((o) => o.value)).toEqual(['60', '75', '100', '120', '144', '165', '240']);
+    const seen = [144, 144, 144, 165, 165, 165, 60, 60, 60, 360, 360, 360, 100].map((v) => l({ hz: v }));
+    // Seen on 3+ listings, most first; ≤ 75 and > 240 folded into the two ends.
+    expect(hz.options(seen).map((o) => o.value)).toEqual(['144hz', '165hz', 'le75', 'gt240']);
+    expect(hz.test(l({ hz: 165 }), '165hz')).toBe(true);
+    expect(hz.test(l({ hz: 144 }), '165hz')).toBe(false);
+    expect(hz.test(l({ hz: 60 }), 'le75')).toBe(true);
+    expect(hz.test(l({ hz: 360 }), 'gt240')).toBe(true);
+    expect(tr('en', hz.legacy!('144')!)).toBe('≥ 144 Hz');
     expect(hz.test(l({ hz: 165 }), '144')).toBe(true);
     expect(hz.test(l({ hz: 144 }), '144')).toBe(true);
     expect(hz.test(l({ hz: 120 }), '144')).toBe(false);

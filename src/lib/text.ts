@@ -20,5 +20,8 @@ export function plural(lang: Lang, n: number, forms: Forms): string {
 const RULES: Record<Lang, Intl.PluralRules> = { el: new Intl.PluralRules('el'), en: new Intl.PluralRules('en') };
 const NUM: Record<Lang, Intl.NumberFormat> = { el: new Intl.NumberFormat('el-GR'), en: new Intl.NumberFormat('en-IE') };
 
+/** Fills a string's placeholders: fill('Step {n}/{total}', { n: 2, total: 9 }); an unknown one stays as written. */
+export const fill = (s: string, v: Record<string, string | number>): string => s.replace(/\{(\w+)\}/g, (m, k: string) => String(v[k] ?? m));
+
 export const YES = { el: 'Ναι', en: 'Yes' };
 export const NO = { el: 'Όχι', en: 'No' };

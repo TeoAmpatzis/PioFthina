@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { specGroups } from '../../src/ui/specs';
+import { specGroups } from '../../src/ui/specGroups';
 import type { MonitorListing } from '../../src/types';
 
 const base = {

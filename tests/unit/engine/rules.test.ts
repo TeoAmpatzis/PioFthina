@@ -715,7 +715,9 @@ describe('rules 27–30: CPU and card balance for gaming (advice: never an error
     const parts = [c('Ryzen 9 9950X3D', 16), card('RTX 5060', 8)];
     const f = at(30, parts, g('1080p'))!;
     expect([f.status, f.basis]).toEqual(['note', 'stated']);
-    expect(f.message.en).toMatch(/more FPS/);
+    expect(f.message.en).toMatch(/would raise the card's tier/);
+    expect(f.message.el).toMatch(/θα ανέβαζαν το επίπεδο της κάρτας/);
+    expect(`${f.message.el} ${f.message.en}`).not.toMatch(/fps/i);
     // in the band → 30 says nothing
     expect(status(30, [c('Core i5-12400F', 6), card('RTX 5060', 8)], g('1080p'))).toBe('none');
     // 4K max = card + 1: 9950X3D (10) + RTX 5060 (4K 2) → note

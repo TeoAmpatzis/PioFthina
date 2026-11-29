@@ -28,7 +28,7 @@ for (const lang of ['en', 'el']) {
       await expect(siblings).toContainText(listings[0].title);
       await expect(siblings).not.toContainText(listings[1].title);
       await expect(siblings.locator('a[href*="source=skroutz"]')).toHaveCount(1);
-      await expect(page.locator('[data-price-history]')).toContainText(lang === 'en' ? 'Family price history' : 'Ιστορικό τιμών οικογένειας');
+      await expect(page.locator('[data-price-history]')).toContainText(lang === 'en' ? 'Price history' : 'Ιστορικό τιμής'); // V4 board title
       await page.locator('[data-range="30"]').click();
       await expect(page.locator('[data-range="30"]')).toHaveAttribute('aria-pressed', 'true');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

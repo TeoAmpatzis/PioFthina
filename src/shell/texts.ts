@@ -1,12 +1,16 @@
 // Page titles and subtitles the shell shows, the categories' included. Greek in the "εσύ" register
 // (docs/phase1/glossary.md).
 import type { Text } from '../lib/i18n';
+import { SOURCE_NAMES } from '../lib/sources';
 import type { InfoPage } from '../lib/routes';
 import type { Category } from '../types';
 
-export const PAGE: Record<'home' | 'builder' | 'parts' | 'search' | 'compare' | 'notFound' | InfoPage, { title: Text; subtitle?: Text }> = {
+export const PAGE: Record<'home' | 'builder' | 'parts' | 'search' | 'compare' | 'deals' | 'list' | 'guide' | 'notFound' | InfoPage, { title: Text; /** The page's h1 when it differs from the title in menus and tabs (About: «Τι είναι το PioFthina»). */ heading?: Text; subtitle?: Text }> = {
   search: { title: { el: 'Αναζήτηση', en: 'Search' } },
-  'how-prices': { title: { el: 'Πώς βγάζουμε τις τιμές', en: 'How prices work' } },
+  'how-prices': {
+    title: { el: 'Πώς βγαίνουν οι τιμές', en: 'How prices work' },
+    subtitle: { el: 'Από πού έρχεται κάθε αριθμός που βλέπεις, πόσο φρέσκος είναι και πότε λέμε ότι κάτι είναι «προσφορά».', en: 'Where every number you see comes from, how fresh it is and when we call something a "deal".' },
+  },
   home: {
     title: { el: 'Τιμές εξαρτημάτων PC στην Ελλάδα', en: 'PC part prices in Greece' },
     subtitle: {
@@ -26,10 +30,23 @@ export const PAGE: Record<'home' | 'builder' | 'parts' | 'search' | 'compare' | 
     title: { el: 'Σύγκριση προϊόντων', en: 'Compare products' },
     subtitle: { el: 'Δες τα χαρακτηριστικά και τις τιμές δίπλα δίπλα. Μέχρι 4 προϊόντα της ίδιας κατηγορίας.', en: 'See specs and prices side by side. Up to 4 products of the same category.' },
   },
+  deals: {
+    title: { el: 'Προσφορές τώρα', en: 'Deals now' },
+    subtitle: { el: `Τιμές κάτω από τη συνηθισμένη, από ${SOURCE_NAMES.length} πηγές.`, en: `Prices below the usual, from ${SOURCE_NAMES.length} sources.` },
+  },
+  list: { title: { el: 'Η λίστα μου', en: 'My list' } },
+  guide: {
+    title: { el: 'Οδηγός βήμα-βήμα', en: 'Step-by-step guide' },
+    subtitle: { el: 'Λίγες ερωτήσεις, έως τρία PC μέσα στο budget σου.', en: 'A few questions, up to three PCs within your budget.' },
+  },
   notFound: { title: { el: 'Η σελίδα δεν βρέθηκε', en: 'Page not found' } },
   about: {
     title: { el: 'Σχετικά', en: 'About' },
-    subtitle: { el: 'Τι είναι το BuildDraft.gr και από πού έρχονται οι τιμές.', en: 'What BuildDraft.gr is and where the prices come from.' },
+    heading: { el: 'Τι είναι το PioFthina', en: 'What PioFthina is' },
+    subtitle: {
+      el: 'Ένα δωρεάν site που βρίσκει πού πουλιέται πιο φθηνά κάθε κομμάτι υπολογιστή στην Ελλάδα, και σε βοηθά να φτιάξεις PC με κομμάτια που ταιριάζουν μεταξύ τους.',
+      en: 'A free site that finds where every computer part is cheapest in Greece, and helps you build a PC from parts that fit together.',
+    },
   },
   contact: {
     title: { el: 'Επικοινωνία', en: 'Contact' },
@@ -39,14 +56,50 @@ export const PAGE: Record<'home' | 'builder' | 'parts' | 'search' | 'compare' | 
     title: { el: 'Πολιτική απορρήτου', en: 'Privacy policy' },
     subtitle: { el: 'Ποια δεδομένα επεξεργάζονται και ποια είναι τα δικαιώματά σου.', en: 'What data is processed and what your rights are.' },
   },
+  terms: {
+    title: { el: 'Όροι χρήσης', en: 'Terms of use' },
+    subtitle: { el: 'Λίγοι, απλοί όροι για τη χρήση του PioFthina.', en: 'A few plain terms for using PioFthina.' },
+  },
 };
 
 export const SHELL = {
   information: { el: 'Πληροφορίες', en: 'Information' },
   allCategories: { el: 'Όλες οι κατηγορίες', en: 'All categories' },
-  priceSources: { el: 'Τιμές από τις διαθέσιμες πηγές της ελληνικής αγοράς', en: 'Prices from available Greek market sources' },
-  privacy: { el: 'Πολιτική απορρήτου', en: 'Privacy policy' },
-  languageSelected: { el: 'Ελληνικά, επιλεγμένη γλώσσα', en: 'English, selected language' },
+  categories: { el: 'Κατηγορίες', en: 'Categories' },
+  // Category menu and /parts (Task 1.6).
+  findCategory: { el: 'Βρες κατηγορία', en: 'Find a category' },
+  noCategory: { el: 'Καμία κατηγορία με αυτές τις λέξεις', en: 'No category matches these words' },
+  // Phone bottom bar and the «⋯» sheet (Task 1.4).
+  tabHome: { el: 'Αρχική', en: 'Home' },
+  tabBuild: { el: 'Φτιάξε PC', en: 'Build a PC' },
+  tabDeals: { el: 'Προσφορές', en: 'Deals' },
+  tabList: { el: 'Η λίστα μου', en: 'My list' },
+  more: { el: 'Περισσότερα', en: 'More' },
+  /** The header's «⋯» button (NavHdr/Main): names what the sheet holds. */
+  moreButton: { el: 'Περισσότερα: θέμα, γλώσσα, σύγκριση, σελίδες', en: 'More: theme, language, comparison, pages' },
+  sheetGuide: PAGE.guide.title,
+  // V4 (NavMob «Φτιάξε PC» sheet). The board says «3 προτάσεις»: the guide gives up to three.
+  sheetGuideText: { el: 'Λίγες ερωτήσεις, έως 3 προτάσεις μέσα στο budget σου.', en: 'A few questions, up to 3 suggestions within your budget.' },
+  sheetBuilder: { el: 'PC Builder', en: 'PC Builder' },
+  sheetBuilderText: { el: 'Διαλέγεις κομμάτια μόνος σου.', en: 'You pick the parts yourself.' },
+  /** «Το τρέχον build σου: {n} από 8.» */
+  sheetBuildProgress: { el: 'Το τρέχον build σου: {n} από {of}.', en: 'Your current build: {n} of {of}.' },
+  /** The ⋯ sheet's compare row: «2 από 4». */
+  compareCount: { el: '{n} από {of}', en: '{n} of {of}' },
+  // V4 header (NavHdr, Main): the desktop theme button flips dark/light; ≤1100 px the gear holds the 3-way choice.
+  themeToLight: { el: 'Θέμα: σκούρο. Άλλαξε σε φωτεινό', en: 'Theme: dark. Switch to light' },
+  themeToDark: { el: 'Θέμα: φωτεινό. Άλλαξε σε σκούρο', en: 'Theme: light. Switch to dark' },
+  themeDevice: { el: 'Συσκευή', en: 'Device' },
+  settings: { el: 'Ρυθμίσεις: θέμα και γλώσσα', en: 'Settings: theme and language' },
+  settingsTitle: { el: 'Ρυθμίσεις', en: 'Settings' },
+  searchShort: { el: 'Ψάξε προϊόν', en: 'Search products' },
+  terms: PAGE.terms.title,
+  // Footer (Task 1.5).
+  footerTagline: { el: 'Σύγκρινε τιμές υπολογιστών και περιφερειακών από 5 ελληνικές πηγές τιμών.', en: 'Compare prices of PC parts and peripherals from 5 Greek price sources.' },
+  footerTools: { el: 'Εργαλεία', en: 'Tools' },
+  footerSite: { el: 'PioFthina', en: 'PioFthina' },
+  pricesIncludeVat: { el: 'Οι τιμές έχουν ΦΠΑ', en: 'Prices include VAT' },
+  reportError: { el: 'Ανάφερε λάθος', en: 'Report a mistake' },
 };
 
 /**
@@ -60,6 +113,19 @@ const subtitle = (el: string, en: string): Text => ({
   el: `Οι χαμηλότερες τιμές ${el} στην Ελλάδα, από ${sources}.`,
   en: `The lowest ${en} prices in Greece, from ${sourcesEn}.`,
 });
+
+/**
+ * Under a category's title (V4): «91 μοντέλα · 1.703 τιμές από 5 πηγές»; its line is kept (no-break space) until the manifest's count
+ * arrives. `sources` = this category's sources the manifest has read (not all five by default); no number, no «τιμές».
+ */
+export const catLine = (n: number | undefined, prices?: number, sources?: number): Text => {
+  if (n == null) return { el: ' ', en: ' ' };
+  const from = sources ? { el: `από ${sources} ${sources === 1 ? 'πηγή' : 'πηγές'}`, en: `from ${sources} ${sources === 1 ? 'source' : 'sources'}` } : null;
+  return {
+    el: [`${n.toLocaleString('el-GR')} μοντέλα`, prices ? `${prices.toLocaleString('el-GR')} τιμές${from ? ' ' + from.el : ''}` : from?.el].filter(Boolean).join(' · '),
+    en: [`${n.toLocaleString('en-IE')} models`, prices ? `${prices.toLocaleString('en-IE')} prices${from ? ' ' + from.en : ''}` : from?.en].filter(Boolean).join(' · '),
+  };
+};
 
 export const CAT_PAGE: Record<Category, { title: Text; subtitle: Text }> = {
   gpu: {

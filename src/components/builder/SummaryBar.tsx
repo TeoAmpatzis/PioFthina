@@ -1,19 +1,22 @@
 // The builder's summary bar: total (fans × their quantity, the second drive; parts whose price hasn't loaded are named,
-// never counted as 0), budget bar, recommended PSU, status (missing parts first, then errors and warnings), notes (and
-// the chosen parts in guided mode). Wide screens: a sticky card beside the steps. Phones and tablets (< lg): a bar fixed
+// never counted as 0) with "+ shipping", "N of 8 parts", the verdict badge (V3: "N notes" linking to the compatibility
+// check, «Ταιριάζουν» only when there is no note at all), budget bar, recommended PSU, what is missing (and in guided
+// mode the notes and the chosen parts). Wide screens: a sticky card beside the steps. Phones and tablets (< lg): a bar fixed
 // to the bottom of the screen with the total (and Back / Next in guided mode); the details open from it.
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AlertTriangle, CheckCircle2, ChevronUp, Info } from 'lucide-react';
+import { AlertTriangle, Check, ChevronUp, Info } from 'lucide-react';
 import { formatPrice } from '../../lib/data';
 import { formatWhole } from '../../lib/format';
 import { STEP_SHORT } from '../../lib/wizard';
 import { SLOTS, type Slot } from '../../lib/builderData';
-import { ENGINE_TEXT, MISSING, buildStatus, isAdvice, missingSlots, notCheckedYet, shownFindings } from '../../lib/builderEngine';
+import { ENGINE_TEXT, MISSING, buildVerdict, isAdvice, missingSlots, notCheckedYet, shownFindings } from '../../lib/builderEngine';
 import type { AnyModel, BuilderState } from '../../lib/builderState';
 import { T, plural, tr, useLang, type Forms, type Text } from '../../lib/i18n';
-import { BUILDER as B, fill } from '../../ui/builderStrings';
+import { BUILDER as B, NOTE_FORMS, fill } from '../../ui/builderStrings';
+import { SOURCES } from '../../lib/sources';
 import { lineNotice } from '../../lib/copyList';
+import { useFlowBar } from '../../shell/flowBar';
 
 const S = {
   total: { el: 'Σύνολο', en: 'Total' },
@@ -21,27 +24,18 @@ const S = {
   clear: { el: 'Καθαρισμός', en: 'Clear build' },
   summary: { el: 'Η σύνθεσή σου', en: 'Your build' },
   details: { el: 'Λεπτομέρειες', en: 'Details' },
-  priceNote: {
-    el: 'Επιλεγμένη προσφορά ανά προϊόν· το σύνολο δεν περιλαμβάνει μεταφορικά. Τα γνωστά μεταφορικά εμφανίζονται ανά προϊόν.',
-    en: 'Selected offer per product; total excludes shipping. Known shipping is shown per product.',
-  },
   budget: { el: 'Προϋπολογισμός', en: 'Budget' },
-  allFit: { el: 'Όλα ταιριάζουν', en: 'Everything fits' },
   missing: { el: 'Λείπουν', en: 'Missing' },
+  noShip: { el: 'Χωρίς μεταφορικά.', en: 'Shipping not included.' },
   shared: {
-    el: 'Βλέπεις μια σύνθεση από σύνδεσμο. Η δική σου αποθηκευμένη σύνθεση μένει ως έχει μέχρι να αλλάξεις κάτι εδώ.',
-    en: "You're viewing a build from a link. Your own saved build stays as it is until you change something here.",
+    el: 'Βλέπεις μια σύνθεση από σύνδεσμο. Η δική σου μένει όπως ήταν μέχρι να αλλάξεις κάτι εδώ.',
+    en: 'You are viewing a build from a link. Your own build stays as it was until you change something here.',
   },
 } satisfies Record<string, Text>;
 
-/** Counts in the summary, with the right singular/plural form (UX-47: no more "1 ασύμβατα"). */
+/** The mobile bar's count, with the right singular/plural form (UX-47). */
 const N = {
   parts: { el: ['εξάρτημα', 'εξαρτήματα'], en: ['part', 'parts'] },
-  fits: { el: ['χωράει', 'χωράνε'], en: ['fits', 'fit'] },
-  likely: { el: ['πιθανότατα', 'πιθανότατα'], en: ['likely', 'likely'] },
-  unverified: { el: ['χωρίς επιβεβαίωση', 'χωρίς επιβεβαίωση'], en: ['not verified', 'not verified'] },
-  check: { el: ['προς έλεγχο', 'προς έλεγχο'], en: ['to check', 'to check'] },
-  clash: { el: ['ασύμβατο', 'ασύμβατα'], en: ['incompatible', 'incompatible'] },
 } satisfies Record<string, Forms>;
 
 interface Props {
@@ -57,6 +51,7 @@ export default function Summary({ state, onSlot, back, next }: Props) {
   const lang = useLang();
   const t = (x: Text) => tr(lang, x);
   const [open, setOpen] = useState(false);
+  useFlowBar('summary');
   const summary = useRef<HTMLElement>(null);
   useEffect(() => {
     const node = summary.current;
@@ -82,54 +77,46 @@ export default function Summary({ state, onSlot, back, next }: Props) {
   const tdp = build.cpu?.cheapest.tdp;
   // A saved part whose file is loading or failed is named as not loaded (below), not as missing.
   const missing = missingSlots(build, state.optFindings).filter((s) => !state.pending.includes(s));
-  const status = buildStatus(state.findings, missing);
-  const { counts } = status;
   const shownNotes = shownFindings(findings);
   const notChecked = notCheckedYet(findings);
   const errors = missing.length + findings.filter((f) => f.status === 'error' && !isAdvice(f)).length;
   const left = prefs.budget != null ? prefs.budget - total : null;
-  const countLine = (
-    [
-      [counts.fits, N.fits],
-      [counts.likely, N.likely],
-      [counts.unverified, N.unverified],
-      [counts.check, N.check],
-      [counts.no, N.clash],
-    ] as const
-  )
-    .filter(([n]) => n > 0)
-    .map(([n, forms]) => plural(lang, n, forms))
-    .join(' · ');
+  const core = SLOTS.filter((s) => s !== 'fan');
+  const sources = [...new Set(state.resolvedLines.filter((r) => r.displayModel).map((r) => SOURCES[r.offer.source].label))];
 
-  // C8: an unfinished build says what is missing (neutral), never "everything fits".
-  const statusLine = (
-    <div className="flex items-start gap-2 text-sm">
-      {status.kind === 'error' || status.kind === 'warning' ? (
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
-      ) : status.kind === 'ok' ? (
-        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ok" />
-      ) : (
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-faint" />
-      )}
+  // The verdict badge (buildVerdict): «N σημειώσεις» once the checks answered; «Ταιριάζουν» only for a whole build
+  // (C8) with no note and no "not checked yet" line; nothing while checking, while a saved part is gone, or for an
+  // unfinished build with no note (then "N of 8 parts" and "Missing: …" say where it stands).
+  const notesText = plural(lang, shownNotes.length, NOTE_FORMS);
+  const v = checking || state.gone.length > 0 ? null : buildVerdict(state.findings, missing);
+  const verdict = chosen.length === 0 && waiting.length === 0 ? (
+    <span className="ui-badge ui-badge--neutral" data-builder-verdict>{t(B.verdictEmpty)}</span>
+  ) : !v ? null : v.kind === 'notes' ? (
+    onSlot ? (
+      <span className="ui-badge ui-badge--warning" data-builder-verdict>{notesText}</span>
+    ) : (
+      // An in-page anchor (the router leaves it to the browser); on phones it also folds the bar's details away.
+      <a href="#builder-checks" onClick={() => setOpen(false)} className="tap ui-badge ui-badge--warning hover:underline" data-builder-verdict>{notesText}</a>
+    )
+  ) : (
+    <span className="ui-badge ui-badge--success" data-builder-verdict><Check aria-hidden="true" />{t(B.verdictFit)}</span>
+  );
+
+  // What is missing (neutral), and the checks' own state while they load or when they failed.
+  // On desktop, while the overlay covers the summary (`checking`), a lone "Checking…" takes no room: it goes when the
+  // checks answer, and the box it sizes must not shrink then (CLS).
+  const statusLine = (missing.length > 0 || state.findings === null) && (
+    <div className={`flex items-start gap-2 text-sm text-muted ${checking && missing.length === 0 ? 'min-[961px]:hidden' : ''}`}>
+      <Info className="mt-0.5 h-4 w-4 shrink-0 text-faint" />
       <span>
-        {status.kind === 'missing' && (
-          <>
-            {t(S.missing)}: {missing.map((s) => t(STEP_SHORT[s])).join(', ')}
-            {(countLine || state.findings === null) && ' · '}
-          </>
-        )}
-        {/* No findings yet: checking, or the engine failed to load (never "everything fits"). */}
-        {state.findings === null
-          ? t(state.engineFailed ? ENGINE_TEXT.unavailable : ENGINE_TEXT.checking)
-          : status.kind === 'ok' && counts.likely + counts.unverified + counts.check + counts.no === 0
-            ? t(S.allFit)
-            : countLine}
+        {missing.length > 0 && <>{t(S.missing)}: {missing.map((s) => t(STEP_SHORT[s])).join(', ')}{state.findings === null && ' · '}</>}
+        {state.findings === null && t(state.engineFailed ? ENGINE_TEXT.unavailable : ENGINE_TEXT.checking)}
       </span>
     </div>
   );
 
   return (
-    <aside ref={summary} data-builder-summary className="builder-summary fixed inset-x-0 bottom-0 z-30 flex flex-col gap-3 rounded-t-2xl bg-panel px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-4px_20px_rgb(0_0_0/0.12)] ring-1 ring-edge min-[961px]:card min-[961px]:sticky min-[961px]:top-4 min-[961px]:inset-auto min-[961px]:z-auto min-[961px]:p-4">
+    <aside ref={summary} data-builder-summary className="builder-summary bld-total fixed z-30 flex flex-col gap-3 min-[961px]:sticky min-[961px]:top-24 min-[961px]:z-auto">
       {/* Keep the desktop summary still while restored parts/checks arrive. Intermediate
           missing/fit findings are not a verdict on the whole saved build. Clear stays usable. */}
       {checking && (
@@ -155,7 +142,7 @@ export default function Summary({ state, onSlot, back, next }: Props) {
             <span className="truncate text-xs text-muted">
               {t(S.total)} · {plural(lang, chosen.length, N.parts)}
             </span>
-            <span className="text-xl font-semibold tabular-nums text-accent">
+            <span className="disp num ui-grad-text text-2xl">
               {formatPrice(total, lang)}
               {notLoaded && ' + …'}
             </span>
@@ -173,29 +160,32 @@ export default function Summary({ state, onSlot, back, next }: Props) {
       <div
         className={`${open ? 'flex' : 'hidden'} ${checking ? 'min-[961px]:invisible' : ''} max-h-[60vh] flex-col gap-3 overflow-y-auto border-t border-line pt-3 min-[961px]:flex min-[961px]:max-h-none min-[961px]:overflow-visible min-[961px]:border-0 min-[961px]:pt-0`}
       >
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold">{t(S.summary)}</span>
-          {(chosen.length > 0 || waiting.length > 0) && (
-            <button type="button" onClick={state.clear} className="tap text-sm text-muted hover:text-fg">
-              {t(S.clear)}
-            </button>
-          )}
+        <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
+          <span className="bld-total__label">{t(B.pcTotal)}</span>
+          {verdict}
         </div>
         {shared && <div className="notice-warn p-2.5 text-xs">{t(S.shared)}</div>}
-        <div>
-          <div className="hidden text-xs text-muted min-[961px]:block">
-            {t(S.total)} · {plural(lang, chosen.length, N.parts)}
+        <div className="flex flex-col gap-1.5">
+          <div className="hidden flex-col gap-1.5 min-[961px]:flex">
+            <span key={total} className="disp num ui-grad-text bld-total__sum">{formatPrice(total, lang)}</span>
+            <span className="text-sm text-fg-soft">
+              {fill(t(B.partsOf), { n: core.filter((s) => build[s]).length, all: core.length })}
+              {build.fan && t(B.plusFans)}
+            </span>
           </div>
-          <div className="hidden text-3xl font-semibold tabular-nums text-accent min-[961px]:block">
-            {formatPrice(total, lang)}
-            {notLoaded && ' + …'}
-          </div>
+          {/* On desktop the overlay says it (notLoaded implies `checking`); here it would only size the box. */}
           {notLoaded && (
-            <div className="mt-1 text-sm font-medium text-warn" data-not-loaded>
+            <div className="text-sm font-medium text-warn min-[961px]:hidden" data-not-loaded>
               {notLoaded}
             </div>
           )}
-          <div className="mt-1 text-xs text-faint">{t(S.priceNote)}</div>
+          <div className="text-sm text-muted min-[961px]:hidden">
+            {fill(t(B.partsOf), { n: core.filter((s) => build[s]).length, all: core.length })}
+            {build.fan && t(B.plusFans)}
+          </div>
+          <div className="text-[13px] text-fg-soft">
+            {chosen.length === 0 ? t(B.addParts) : <>{sources.length > 0 && `${fill(t(B.fromSources), { sources: sources.join(', ') })} `}{t(S.noShip)}</>}
+          </div>
         </div>
         {left != null && prefs.budget != null && (
           <div className="text-sm">
@@ -207,26 +197,32 @@ export default function Summary({ state, onSlot, back, next }: Props) {
                 {fill(t(left < 0 ? B.over : B.left), { x: formatPrice(Math.abs(left), lang) })}
               </span>
             </div>
-            <div className="mt-1 h-2 overflow-hidden rounded-full bg-sunken ring-1 ring-inset ring-line" aria-hidden="true">
+            <div className="bld-meter mt-1.5" aria-hidden="true">
               <div
-                className={`h-full rounded-full ${left < 0 ? 'bg-up' : 'bg-accent'}`}
+                className={`bld-meter__fill ${left < 0 ? 'bld-meter__fill--over' : ''}`}
                 style={{ width: `${Math.min(100, (100 * total) / prefs.budget)}%` }}
               />
             </div>
           </div>
         )}
-        {(watts != null || tdp) && (
-          <div className="text-sm">
-            {watts != null && (
-              <>
+        {/* Two lines (PSU, TDP), both kept while the checks load, so the box keeps its height when they arrive. */}
+        {(watts != null || tdp || checking) && (
+          <div className="flex flex-col text-sm">
+            {watts != null ? (
+              <span>
                 <span className="text-muted">{t(S.psuNeeded)}: </span>
                 <span className="font-semibold">≥ {watts} W</span>
-              </>
-            )}
-            {tdp ? <span className="text-muted">{watts != null ? ' · ' : ''}CPU TDP {tdp} W</span> : null}
+              </span>
+            ) : checking && <span className="text-muted">{t(S.psuNeeded)}: …</span>}
+            {tdp ? <span className="text-muted">CPU TDP {tdp} W</span> : checking && <span aria-hidden="true">&nbsp;</span>}
           </div>
         )}
         {statusLine}
+        {(chosen.length > 0 || waiting.length > 0) && (
+          <button type="button" onClick={state.clear} className="tap self-start text-sm text-muted hover:text-fg hover:underline">
+            {t(S.clear)}
+          </button>
+        )}
         {onSlot && (
           <ul className="flex flex-col border-t border-line pt-2 text-sm">
             {SLOTS.map((s) => {
@@ -252,7 +248,8 @@ export default function Summary({ state, onSlot, back, next }: Props) {
             })}
           </ul>
         )}
-        <ul className="flex flex-col gap-2 border-t border-line pt-3 text-sm">
+        {/* Guided mode lists the notes here; the part list has the compatibility check under it (the badge links there). */}
+        {onSlot && <ul className="flex flex-col gap-2 border-t border-line pt-3 text-sm">
           {/* A saved or shared part the data no longer has: named, never dropped silently (finding #22). */}
           {state.gone.map((g) => (
             <li key={`gone-${g.line}`} className="flex gap-2 text-fg" data-gone-part={g.line}>
@@ -285,7 +282,7 @@ export default function Summary({ state, onSlot, back, next }: Props) {
               <span>{t(notChecked)}</span>
             </li>
           )}
-        </ul>
+        </ul>}
       </div>
     </aside>
   );

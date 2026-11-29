@@ -15,8 +15,10 @@ export const REFERENCE_DAYS = 30;
 export const MIN_POINTS = 10;
 /** Distinct shops that must list the model today (1: the history audit shows a single shop's deals are as reliable). */
 export const MIN_SHOPS = 1;
-/** History needed before "lowest" means something (as before: src/lib/data.ts LOW_MIN_DAYS). */
-const LOWEST_MIN_DAYS = 60;
+/** History needed before "lowest" means something (src/lib/data.ts LOW_MIN_DAYS is this value). */
+export const LOWEST_MIN_DAYS = 60;
+/** A drop above this is far more often a wrong listing than a real price (a single listing has no peers for the suspect-price check); the home page and the deals page list none (src/lib/dealsFile.ts). */
+export const HOME_MAX_DROP = 50;
 
 export interface Deal {
   /** Whole percent under the reference, e.g. 10. */

@@ -77,8 +77,8 @@ export function stepReason(verdicts: Map<string, Verdict>): Text | null {
 
 /** Labels shown on parts (written in full so Tailwind keeps the classes). */
 export const LABEL_TEXT: Record<Label, Text> = {
-  fits: { el: 'Χωράει', en: 'Fits' },
-  likely: { el: 'Πιθανότατα χωράει', en: 'Likely fits' },
+  fits: { el: 'Ταιριάζει', en: 'Fits' },
+  likely: { el: 'Πιθανότατα ταιριάζει', en: 'Likely fits' },
   unverified: { el: 'Χωρίς επιβεβαίωση', en: 'Fit not verified' },
   check: { el: 'Έλεγξε', en: 'Check' },
   no: { el: 'Ασύμβατο', en: 'Incompatible' },

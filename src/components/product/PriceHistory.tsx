@@ -1,20 +1,30 @@
-// A product page's price history (step 4, task 7; docs/redesign-v2.md "Σελίδα προϊόντος" part 3): the chart with
-// 30 days / 90 days / 1 year / All, the all-time low marked, and one sentence against the 90-day median.
-// The chart is PriceChart (lazy, shared with the category page's expanded row); the low is data.historyLow (the
-// category page's allTimeLow rule); the sentence is lib/priceSummary.
+// A product page's price history (V4 board Product «Ιστορικό τιμής»): a card with the four ranges (1 year default)
+// and the chart (PriceChart: area, gradient line, the day all 5 sources start as a dashed line, low / high marks), and
+// beside it four figures: today, the 30-day usual price (lib/priceSummary, the Confirmed-deal window), the lowest and
+// highest daily low we hold (dips and import glitches left out, src/lib/dips.ts). Under 14 days of history (board
+// ProductAny): «Μαζεύουμε ιστορικό» with the date and the list heart instead. The all-time low sentence stays under
+// the chart (data.historyLow: the category page's allTimeLow rule, with where the record comes from).
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { historyLow } from '../../lib/data';
+import { formatPrice, historyLow } from '../../lib/data';
+import { untrustedPoints } from '../../lib/dips';
 import { tr, useLang, type Text } from '../../lib/i18n';
-import { DEFAULT_RANGE, lowSentence, medianSummary, RANGES, rangeStart, type HistoryRange } from '../../lib/priceSummary';
-import type { ModelEntry } from '../../types';
-import { UI } from '../../ui/strings';
+import { lowSentence } from '../../lib/lowSentence';
+import { DEFAULT_RANGE, medianSummary, RANGES, rangeStart, type HistoryRange } from '../../lib/priceSummary';
+import { SOURCES } from '../../lib/sources';
+import type { Category, ModelEntry } from '../../types';
+import { dayText } from '../../lib/dayText';
+import { MORE } from './productMoreStrings';
 import { PRODUCT } from './productStrings';
 
 const PriceChart = lazy(() => import('../PriceChart'));
+const HeartButton = lazy(() => import('../mylist/HeartButton').then((m) => ({ default: m.HeartButton })));
 
-const LABEL: Record<HistoryRange, Text> = { '30': UI.range30, '90': UI.range90, '365': UI.range365, all: UI.rangeAll };
+const LABEL: Record<HistoryRange, Text> = { '365': MORE.range365, '180': MORE.range180, '90': MORE.range90, '30': MORE.range30 };
+/** Days of history before the chart shows (board ProductAny: «μόλις έχουμε 2 εβδομάδες τιμές»). */
+export const CHART_MIN_DAYS = 14;
+const DAY = 864e5;
 
-export function PriceHistory({ entry }: { entry: ModelEntry }) {
+export function PriceHistory({ cat, entry }: { cat: Category; entry: ModelEntry }) {
   const lang = useLang();
   const titleId = useId();
   const [range, setRange] = useState<HistoryRange>(DEFAULT_RANGE);
@@ -37,61 +47,123 @@ export function PriceHistory({ entry }: { entry: ModelEntry }) {
     return () => observer.disconnect();
   }, []);
   const low = useMemo(() => historyLow(entry.history, entry.imported ?? undefined), [entry]);
-  const summary = useMemo(() => medianSummary(entry.history), [entry]);
+  const summary = useMemo(() => medianSummary(entry.history, entry.listings[0]), [entry]);
+  const h = entry.history;
+  const days = useMemo(() => new Set(h.map((p) => p.d)).size, [h]);
+  const first = h.length ? h.reduce((m, p) => (p.d < m ? p.d : m), h[0].d) : null;
+  // The figures: trusted daily lows only, in date order.
+  const line = useMemo(() => {
+    const dips = untrustedPoints(h);
+    return h.filter((p) => !dips.has(p)).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+  }, [h]);
+  // The day we started reading all 5 sources: the first own point after imported Skroutz ones.
+  const split = useMemo(() => {
+    const sorted = [...h].sort((a, b) => (a.d < b.d ? -1 : 1));
+    const own = sorted.find((p) => !p.i);
+    return own && sorted[0].i ? own.d : null;
+  }, [h]);
 
-  // Where the record comes from; a dated low (ours or a Skroutz day) older than the drawn range says so, so text and
-  // chart never contradict.
-  const lowText = low && lowSentence(lang, low, low.date != null && low.date < rangeStart(entry.history, range));
+  const lowText = low && lowSentence(lang, low, low.date != null && low.date < rangeStart(h, range));
+  const collecting = h.length > 0 && days < CHART_MIN_DAYS;
+  const price = (n: number) => formatPrice(n, lang);
 
-  const sentence =
+  const usual =
     summary.kind === 'few'
-      ? tr(lang, UI.medianFew)
-      : tr(lang, summary.dir === 'below' ? UI.medianBelow : summary.dir === 'above' ? UI.medianAbove : UI.medianEqual).replace('{n}', String(summary.pct));
+      ? tr(lang, MORE.medianFew)
+      : tr(lang, summary.dir === 'below' ? MORE.nowBelow : summary.dir === 'above' ? MORE.nowAbove : MORE.nowEqual).replace('{n}', String(summary.pct));
+
+  const stats = (() => {
+    if (!line.length) return [];
+    const last = line[line.length - 1];
+    const lo = line.reduce((a, b) => (b.min < a.min ? b : a));
+    const hi = line.reduce((a, b) => (b.min > a.min ? b : a));
+    const today = new Date().toISOString().slice(0, 10);
+    // "Of the year" only when the held history spans one; else "since <first day>".
+    const year = Date.parse(last.d) - Date.parse(line[0].d) >= 330 * DAY;
+    const since = (t: Text) => tr(lang, t).replace('{d}', dayText(lang, line[0].d));
+    const at = (p: typeof last) => `${dayText(lang, p.d)} · ${SOURCES[p.source]?.label ?? p.source}`;
+    return [
+      { k: tr(lang, last.d === today ? MORE.statToday : MORE.statLast), v: price(last.min), d: last.d === today ? tr(lang, MORE.atSource).replace('{s}', SOURCES[last.source]?.label ?? last.source) : at(last), tone: 'fg' },
+      { k: tr(lang, MORE.statUsual), v: summary.kind === 'ok' ? price(summary.median) : null, d: usual, tone: 'warn', median: true },
+      { k: year ? tr(lang, MORE.statLowYear) : since(MORE.statLowSince), v: price(lo.min), d: at(lo), tone: 'ok' },
+      { k: year ? tr(lang, MORE.statHighYear) : since(MORE.statHighSince), v: price(hi.min), d: at(hi), tone: 'warn' },
+    ];
+  })();
 
   return (
-    <section aria-labelledby={titleId} className="product-history flex min-w-0 flex-col gap-3" data-price-history>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <h2 id={titleId} className="text-lg font-semibold tracking-tight">
-          {tr(lang, PRODUCT.history)}
-        </h2>
-        <div role="group" aria-label={tr(lang, UI.historyRanges)} className="flex gap-0.5 rounded-lg bg-hover p-0.5 ring-1 ring-inset ring-edge">
-          {RANGES.map((r) => (
-            <button
-              key={r}
-              type="button"
-              aria-pressed={range === r}
-              data-range={r}
-              onClick={() => {
-                setRange(r);
-                setChartReady(true);
-              }}
-              className={`tap rounded-md px-3 py-1 text-sm font-medium transition ${
-                range === r ? 'bg-panel text-fg shadow-sm ring-1 ring-accent' : 'text-muted hover:text-fg'
-              }`}
-            >
-              {tr(lang, LABEL[r])}
-            </button>
+    <section aria-labelledby={titleId} className="product-history" data-price-history data-collecting-days={collecting ? days : undefined}>
+      <div className="product-card product-history-main">
+        <div className="product-sec-head">
+          <h2 id={titleId} className="disp product-h2">
+            {tr(lang, MORE.historyTitle)}
+          </h2>
+          {!collecting && (
+            <div role="group" aria-label={tr(lang, MORE.historyRanges)} className="product-ranges">
+              {RANGES.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  aria-pressed={range === r}
+                  data-range={r}
+                  className="tap"
+                  onClick={() => {
+                    setRange(r);
+                    setChartReady(true);
+                  }}
+                >
+                  {tr(lang, LABEL[r])}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div ref={chart} className="product-chart-room">
+          {collecting ? (
+            <div data-collecting className="product-collecting">
+              <strong className="disp">{tr(lang, MORE.collectingTitle)}</strong>
+              <span>
+                {tr(lang, MORE.collecting)
+                  .replace('{d}', first!.split('-').reverse().join('/'))
+                  .replace('{n}', String(days))}
+              </span>
+              <span className="product-collecting-watch">
+                <Suspense fallback={<span className="product-heart-room" />}>
+                  <HeartButton cat={cat} slug={entry.slug} price={line.length ? line[line.length - 1].min : 0} name={entry.chip} labels={[PRODUCT.watch, PRODUCT.watching]} />
+                </Suspense>
+                <span className="text-xs text-muted">{tr(lang, MORE.watchNote)}</span>
+              </span>
+            </div>
+          ) : chartReady ? (
+            <Suspense fallback={<div className="product-chart" />}>
+              <PriceChart points={h} range={range} split={split} />
+            </Suspense>
+          ) : (
+            <div className="product-chart" />
+          )}
+        </div>
+        {!collecting && split && <p className="product-note">{tr(lang, MORE.splitNote)}</p>}
+        {low && (
+          <p data-all-time-low={low.source} className="product-note">
+            {lowText}
+          </p>
+        )}
+        <p className="product-note">
+          {entry.chip}: {tr(lang, MORE.historyNote)}
+        </p>
+      </div>
+      {!collecting && (
+        <div className="product-stats">
+          {stats.map((s) => (
+            <div key={s.k} className="product-stat" data-tone={s.tone}>
+              <span className="product-stat-k">{s.k}</span>
+              {s.v && <span className="disp num product-stat-v">{s.v}</span>}
+              <span className="product-stat-d" data-median={s.median || undefined}>
+                {s.d}
+              </span>
+            </div>
           ))}
         </div>
-      </div>
-      <div className="product-history-card ui-card">
-      <p data-median className="text-sm font-medium text-fg">
-        {sentence}
-      </p>
-      <div ref={chart}>
-        {chartReady ? (
-          <Suspense fallback={<div className="h-48 rounded-xl bg-panel ring-1 ring-edge" />}>
-            <PriceChart points={entry.history} range={range} low={low?.price ?? null} />
-          </Suspense>
-        ) : <div className="h-48 rounded-xl bg-panel ring-1 ring-edge" />}
-      </div>
-      {low && (
-        <p data-all-time-low={low.source} className="text-sm text-muted">
-          {lowText}
-        </p>
       )}
-      <p className="text-sm text-muted">{entry.chip}: {tr(lang, PRODUCT.historyNote)}</p>
-      </div>
     </section>
   );
 }

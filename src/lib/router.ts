@@ -27,10 +27,10 @@ export const notifyUrl = emit;
 /** Subscribe to every URL change (back/forward, navigate, notifyUrl). */
 export const onUrlChange = subscribe;
 
-/** Go to an address in the site; a new page starts at the top (back/forward keep their place). */
-export function navigate(to: string, { replace = false }: { replace?: boolean } = {}) {
+/** Go to an address in the site; a new page starts at the top (back/forward keep their place). `state` rides in the new history entry. */
+export function navigate(to: string, { replace = false, state = null }: { replace?: boolean; state?: unknown } = {}) {
   if (to === location.pathname + location.search + location.hash) return;
-  history[replace ? 'replaceState' : 'pushState'](null, '', to);
+  history[replace ? 'replaceState' : 'pushState'](state, '', to);
   emit();
   if (!replace) window.scrollTo(0, 0);
 }

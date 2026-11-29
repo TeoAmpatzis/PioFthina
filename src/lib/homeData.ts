@@ -1,33 +1,64 @@
-import type { Category, SourceName } from '../types';
+import type { Res } from '../engine/data/tiers';
+import type { BuilderUseKey, Category, SourceName } from '../types';
 import type { Slot } from './slots';
 
 export interface HomeDeal {
   href: string;
+  cat: Category;
   name: string;
-  source: SourceName;
   date: string;
   checkedAt: string;
   price: number;
   median: number;
   percent: number;
+  /** Trusted daily lows in the 30 days before today (the deal rule's reference window, deals.ts). */
+  n: number;
+  /** The 30-day line: daily lows up to today, oldest first, in cents-rounded euros (at most 30). */
+  pts: number[];
+  /** Photo path "<cat>/<id>" (images.storedImage), null for the category drawing. */
+  img: string | null;
 }
 export interface HomeBuild {
-  budget: number;
-  resolution: '1080p' | '1440p' | '4k';
+  /** G3: one ready build per use (src/lib/homeFile.ts READY), not four gaming budgets. */
+  use: BuilderUseKey;
   available: boolean;
   parts: Partial<Record<Slot, string>>;
-  labels: Partial<Record<Slot, string>>;
-  fanQty: number;
+  /** The card's one-line summary, e.g. ["Ryzen 5 9600X", "RTX 5060 8GB", "16GB DDR5", "1TB"]. */
+  short: string[];
+  /** Gaming builds: the card whose tier the tag shows (TierLabel); null for the other uses. */
+  tier: { chip: string; vram?: number; res: Res } | null;
+  /** The parts' prices added up, without shipping (the page says so). */
   total: number | null;
-  /** Additional shipping; null if any selected line does not state its shipping. */
-  shipping: number | null;
   href: string;
+}
+/** «Τρία εργαλεία»: one real product (decision 16), its 30-day line and its cheapest offer per source. */
+export interface HomeDemo {
+  href: string;
+  name: string;
+  price: number;
+  /** The cheapest listing's day and check time: `low` is shown only while dealIsFresh holds. */
+  date: string;
+  checkedAt: string;
+  /** All-time low today (lowestOf, as the list's badge). */
+  low: boolean;
+  pts: number[];
+  /** Up to four sources in the shops table's order; shipping null = not known. */
+  offers: { source: SourceName; price: number; shipping: number | null }[];
 }
 export interface HomeFile {
   builtAt: string;
-  categories: { id: Category; count: number; min: number | null }[];
+  /** The oldest update among the sources that supply listings (the hero's «Ενημέρωση πριν από …»): never fresher than the data. */
+  updatedAt: string;
+  /**
+   * count: listings (prices); models: models; isNew: published less than NEW_DAYS ago (registry `since`). A tile's
+   * «έως −N%» is read from `deals` (the category's best one is always listed), so the freshness check applies to it.
+   */
+  categories: { id: Category; count: number; models: number; isNew: boolean }[];
   deals: HomeDeal[];
   builds: HomeBuild[];
+  /** Short names of the auto.json keys (the hero stage's tags; the builder link's names). */
+  keyLabels: Record<string, string>;
+  demo: HomeDemo | null;
 }
 
 /** Rechecked when rendering: an old generated file must not retain a fresh discount claim. */

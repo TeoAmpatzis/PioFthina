@@ -12,8 +12,7 @@ import { Section, Spec, hex, hue, useTokens } from './kit';
 
 /**
  * A browser tab with the favicon at its real 16 px. The tab bar is a picture of the browser, so it uses the
- * browser's own colours, not the site's; the icon is the light- or dark-tab version of /favicon.svg (which
- * switches by itself with the browser's theme).
+ * browser's own colours, not the site's; the icon is /favicon.svg (the symbol on its dark tile, the same in both tabs).
  */
 function Tab({ dark }: { dark: boolean }) {
   const lang = useLang();
@@ -22,8 +21,8 @@ function Tab({ dark }: { dark: boolean }) {
     <div className="overflow-hidden rounded-lg border border-edge" style={{ background: c.bar }}>
       <div className="flex items-end gap-1 px-2 pt-2">
         <div className="flex min-w-0 max-w-64 flex-1 items-center gap-2 rounded-t-md px-3 py-2 text-xs" style={{ background: c.tab, color: c.text }}>
-          <img src={dark ? '/brand/symbol-on-dark.svg' : '/brand/symbol-on-light.svg'} width={16} height={16} alt="" />
-          <span className="truncate">{tr(lang, CATS.gpu.name)} — BuildDraft.gr</span>
+          <img src="/favicon.svg" width={16} height={16} alt="" />
+          <span className="truncate">{tr(lang, CATS.gpu.name)} — PioFthina</span>
         </div>
       </div>
       <div className="px-3 py-1.5 text-xs" style={{ background: c.tab, color: c.url }}>
@@ -36,7 +35,7 @@ function Tab({ dark }: { dark: boolean }) {
 /** A fixed-colour tile for the outside-the-site images (white, or the dark page). */
 function Swatch({ light, children }: { light: boolean; children: ReactNode }) {
   return (
-    <div className="flex items-center justify-center rounded-lg border border-edge p-4" style={{ background: light ? '#FFFFFF' : '#030712' }}>
+    <div className="flex items-center justify-center rounded-lg border border-edge p-4" style={{ background: light ? '#FFFFFF' : '#140D0B' }}>
       {children}
     </div>
   );
@@ -49,7 +48,7 @@ export function LogosSection() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Spec label={P.inHeader} className="ui-card p-4">
           <div className="flex flex-col gap-4">
-            <Wordmark className="text-[1.375rem] text-fg" />
+            <Wordmark className="text-[21px] text-fg" />
             <Wordmark className="text-[2rem] text-fg" />
             <Wordmark className="text-[3rem] text-fg" />
           </div>
@@ -78,10 +77,10 @@ export function LogosSection() {
       <Spec label={P.outside} className="ui-card p-4">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Swatch light>
-            <img src="/brand/wordmark-on-light.png" width={300} height={75} alt="BuildDraft.gr" className="h-auto w-full max-w-72" />
+            <img src="/brand/wordmark-on-light.png" width={300} height={75} alt="PioFthina" className="h-auto w-full max-w-72" />
           </Swatch>
           <Swatch light={false}>
-            <img src="/brand/wordmark-on-dark.png" width={300} height={75} alt="BuildDraft.gr" className="h-auto w-full max-w-72" />
+            <img src="/brand/wordmark-on-dark.png" width={300} height={75} alt="PioFthina" className="h-auto w-full max-w-72" />
           </Swatch>
           <Swatch light>
             <img src="/brand/symbol-on-light.svg" width={72} height={72} alt="" />
@@ -96,7 +95,7 @@ export function LogosSection() {
   );
 }
 
-const SCALE = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+const SCALE = [200, 300, 400, 500, 700, 900, 950];
 const NEUTRAL = [0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 const ROLE_NAMES = [...new Set(PAIRS.flatMap((p) => [p.fg, p.bg]))];
 

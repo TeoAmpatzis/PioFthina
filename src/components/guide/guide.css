@@ -1,0 +1,772 @@
+/* The step-by-step guide (/guide, GuidePage.tsx), V4 board Guide.dc.html. Tokens only (src/ui/tokens.css), so light
+   follows by itself. Breakpoints as the board: 1023 (tiles 2/3 columns, preview in one column) / 767 (phone: fixed
+   bar, 2-column tiles) / 379. The preview card keeps its height whatever arrives with the data (CLS 0). */
+
+/* The page cancels main's padding (py-4 sm:py-5, site-container 24/16 px) instead of restyling main: main's own box
+   then never moves when the page replaces the loading skeleton (a main:has() full bleed measured CLS 0.022 at 1440). */
+.guide-page {
+  margin: -16px -24px 0;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  min-height: 100%;
+}
+.guide-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.guide-blob {
+  width: 900px;
+  height: 900px;
+  left: 50%;
+  top: -520px;
+  margin-left: -450px;
+  opacity: 0.63; /* board .24 over the token's .38 */
+}
+.guide-dots {
+  position: absolute;
+  inset: 0;
+  /* Board: fades downwards; the side fade hides the column's edge on screens wider than main (1376 px). */
+  -webkit-mask-image: linear-gradient(#000 20%, transparent 75%), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(#000 20%, transparent 75%), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+@media (min-width: 640px) {
+  .guide-page {
+    margin-top: -20px;
+  }
+}
+@media (max-width: 700px) {
+  .guide-page {
+    margin-inline: -16px;
+  }
+}
+
+/* Header (board L203–218): sticky glass bar, inner 1100 px. */
+.guide-top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 8px 32px 0;
+}
+.guide-top__bar {
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 16px;
+  padding: 0 10px 0 14px;
+}
+.guide-logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  border-radius: 10px;
+  color: rgb(var(--fg));
+}
+.guide-top__title {
+  flex: none;
+  font-weight: 800;
+  color: rgb(var(--muted));
+  white-space: nowrap;
+}
+.guide-prog {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.guide-prog__track {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(var(--glass-line) / 0.1);
+  overflow: hidden;
+}
+.guide-prog__track > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  transition: width 0.35s var(--ease-lift);
+}
+.guide-prog__n {
+  font-size: 14px;
+  font-weight: 800;
+}
+.guide-close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgb(var(--glass-line) / 0.14);
+  border-radius: 12px;
+  background: rgb(var(--panel));
+  font-weight: 700;
+  transition: border-color var(--motion-fast);
+}
+.guide-close:hover {
+  border-color: rgb(var(--p));
+}
+
+/* Content column (board: max 920, padding 36/32/64, gap 22). */
+.guide-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 36px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.guide-intro,
+.guide-q {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Intro (board step 0). */
+.guide-intro {
+  align-items: center;
+  gap: 18px;
+  padding-top: 18px;
+  text-align: center;
+}
+.guide-free {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  background: rgb(var(--p) / 0.14);
+  color: rgb(var(--p-text));
+  font-size: 14px;
+  font-weight: 800;
+}
+/* Light only: the tint over the hero blob measured 4.3:1 for the pill's text, an opaque pill measures above 4.5. */
+[data-theme='light'] .guide-free {
+  background: rgb(var(--brand-subtle));
+}
+.guide-intro__h {
+  margin: 0;
+  max-width: 12em;
+  font-size: 64px;
+}
+.guide-intro__lead {
+  margin: 0;
+  max-width: 34em;
+  font-size: 19px;
+  color: rgb(var(--fg-soft));
+}
+.guide-intro__cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.guide-start,
+.guide-ghost {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  border-radius: 18px;
+  font-weight: 800;
+}
+.guide-start {
+  padding: 0 30px;
+  font-size: 18px;
+}
+.guide-ghost {
+  padding: 0 22px;
+  border: 1.5px solid rgb(var(--glass-line) / 0.22);
+  transition: border-color var(--motion-fast);
+}
+.guide-ghost:hover {
+  border-color: rgb(var(--p));
+}
+.guide-feats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.guide-feat {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 20px;
+  background: rgb(var(--panel) / 0.8);
+  box-shadow: var(--card-shadow);
+}
+.guide-feat__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: rgb(var(--p) / 0.14);
+  color: rgb(var(--p-text));
+}
+.guide-feat__d {
+  font-size: 14px;
+  color: rgb(var(--muted));
+}
+
+/* A question (board quiz frame L244–343). */
+.guide-qhead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.guide-kicker {
+  font-size: 14px;
+  font-weight: 800;
+  color: rgb(var(--p-text));
+}
+.guide-h1 {
+  margin: 0;
+  max-width: 15em;
+  font-size: 48px;
+}
+.guide-sub {
+  margin: 0;
+  max-width: 34em;
+  font-size: 17px;
+  color: rgb(var(--fg-soft));
+}
+
+/* Option tiles (board .gt): whole-tile radios, icon tile, check disc at the top right. */
+.guide-tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 12px;
+}
+.guide-tile,
+.guide-btile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 22px;
+  text-align: center;
+  cursor: pointer;
+}
+.guide-tile {
+  gap: 10px;
+  min-height: 168px;
+  padding: 22px 14px 18px;
+}
+.guide-tile__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.guide-tile:has(:checked),
+.guide-btile:has(:checked) {
+  border-color: rgb(var(--p));
+  background: rgb(var(--p) / 0.12);
+}
+.guide-tile:has(:focus-visible),
+.guide-btile:has(:focus-visible) {
+  outline: 2px solid rgb(var(--focus));
+  outline-offset: 3px;
+}
+.guide-tile__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: rgb(var(--p) / 0.12);
+  color: rgb(var(--p-text));
+}
+.guide-tile:has(:checked) .guide-tile__icon {
+  background: linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  color: rgb(var(--on-brand));
+}
+.guide-tile__t {
+  font-size: 18px;
+  line-height: 1.2;
+}
+.guide-tile__d {
+  font-size: 14px;
+  line-height: 1.35;
+  color: rgb(var(--muted));
+}
+.guide-tick {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  color: rgb(var(--on-brand));
+}
+.guide-tile:has(:checked) .guide-tick {
+  display: grid;
+}
+
+/* Budget (board .gbud): 4 amounts + «2.500 € +» in one row of five, the free amount under it. */
+.guide-budget {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.guide-bud {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.guide-bud__group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.guide-btile {
+  justify-content: center;
+  min-height: 58px;
+  padding: 16px 10px;
+  border-radius: 18px;
+}
+.guide-btile .disp {
+  font-size: 22px;
+}
+.guide-other {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  font-size: 14px;
+  color: rgb(var(--muted));
+}
+
+/* Preview (board .gprev): what the strongest build has. min-height = the tallest content, so nothing moves. */
+.guide-prev {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 22px;
+  min-height: 320px;
+  padding: 20px;
+  border: 1px solid rgb(var(--accent) / 0.35);
+  border-radius: 24px;
+  background: linear-gradient(150deg, rgb(var(--p) / 0.14), rgb(var(--panel)) 60%);
+}
+.guide-prev--use {
+  min-height: 240px; /* home/creating: no tier lines (measured 215 px) */
+}
+.guide-prev--msg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  text-align: center;
+  color: rgb(var(--fg-soft));
+}
+.guide-prev--msg p {
+  margin: 0;
+  max-width: 36em;
+}
+.guide-prev__l,
+.guide-prev__r {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.guide-prev__l {
+  gap: 12px;
+}
+.guide-eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+.guide-prev__part {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.guide-prev__ph {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+.guide-prev__lab {
+  font-size: 13px;
+  color: rgb(var(--muted));
+}
+.guide-prev__name {
+  overflow: hidden;
+  font-size: 18px;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.guide-prev__sk {
+  display: block;
+  width: 10em;
+  height: 1.3em;
+  border-radius: 6px;
+}
+.guide-prev__sk--sum {
+  width: 5em;
+  height: 30px;
+}
+.guide-prev__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(var(--line));
+  font-size: 14px;
+  color: rgb(var(--muted));
+}
+.guide-prev__sum {
+  font-size: 30px;
+  line-height: 30px;
+  color: rgb(var(--fg));
+}
+.guide-prev__note {
+  font-size: 13px;
+  color: rgb(var(--faint));
+}
+.guide-prev__tier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.guide-ticks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+.guide-ticks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.guide-ticks svg {
+  flex: none;
+  color: rgb(var(--ok));
+}
+.guide-prev__src {
+  font-size: 12px;
+  color: rgb(var(--faint));
+}
+
+/* Back / skip / Next (board .gnav); phones: fixed bar (board .mact). */
+.guide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.guide-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 20px;
+  border: 1.5px solid rgb(var(--glass-line) / 0.22);
+  border-radius: 16px;
+  background: transparent;
+  font-weight: 800;
+  transition: border-color var(--motion-fast);
+}
+.guide-back:hover {
+  border-color: rgb(var(--p));
+}
+.guide-skip {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: rgb(var(--muted));
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.guide-skip:hover {
+  color: rgb(var(--fg));
+}
+.guide-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.guide-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.guide-spacer {
+  display: none;
+}
+
+/* Answer chips (board L337): «Χρήση: Gaming ✎», back to that step. */
+.guide-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 17px;
+  background: rgb(var(--panel) / 0.8);
+  font-size: 13px;
+  transition: border-color var(--motion-fast);
+}
+.guide-chip:hover {
+  border-color: rgb(var(--p));
+}
+.guide-chip__k {
+  color: rgb(var(--muted));
+}
+.guide-chip svg {
+  color: rgb(var(--p-text));
+}
+
+/* Results (not on the board): the guide's look on the site's page. */
+.guide-rtitle {
+  margin: 0;
+  font-size: 44px;
+}
+.guide-results .guide-chips {
+  justify-content: flex-start;
+}
+.guide-card {
+  padding: 20px;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius-card);
+  background: rgb(var(--panel));
+  box-shadow: var(--card-shadow);
+}
+.guide-card--top {
+  border-color: rgb(var(--accent) / 0.35);
+  background: linear-gradient(150deg, rgb(var(--p) / 0.12), rgb(var(--panel)) 55%);
+}
+.guide-card__name {
+  font-size: 18px;
+  font-weight: 800;
+}
+.guide-card__cta {
+  min-height: 48px;
+  border-radius: 14px;
+}
+.guide-card-skeleton {
+  min-height: 220px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .guide-close,
+  .guide-ghost,
+  .guide-back,
+  .guide-chip {
+    transition-property: transform, border-color;
+  }
+  .guide-ghost:hover,
+  .guide-back:hover,
+  .guide-chip:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .guide-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-tile {
+    min-height: 150px;
+  }
+  .guide-prev,
+  .guide-prev--msg {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 500px; /* measured 475 px (gaming) */
+  }
+  .guide-prev--use {
+    min-height: 410px; /* measured 385 px */
+  }
+}
+
+@media (max-width: 767px) {
+  .guide-top {
+    padding: 8px 10px 0;
+  }
+  .guide-top__bar {
+    gap: 8px;
+    padding: 0 6px 0 10px;
+  }
+  .guide-top__title {
+    display: none;
+  }
+  .guide-close {
+    justify-content: center;
+    width: 40px;
+    padding: 0;
+  }
+  .guide-close__t {
+    display: none;
+  }
+  .guide-wrap {
+    padding: 22px 16px 28px;
+    gap: 18px;
+  }
+  .guide-intro__h,
+  .guide-h1,
+  .guide-rtitle {
+    font-size: clamp(30px, 9.4vw, 40px);
+    line-height: 1.02;
+  }
+  .guide-intro__lead {
+    font-size: 17px;
+  }
+  .guide-start,
+  .guide-ghost {
+    width: 100%;
+    justify-content: center;
+  }
+  .guide-feats {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 6px;
+  }
+  .guide-tiles {
+    gap: 10px;
+  }
+  .guide-tile {
+    min-height: 132px;
+    padding: 16px 10px 14px;
+    gap: 8px;
+  }
+  .guide-tile__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+  }
+  .guide-tile__t {
+    font-size: 16px;
+  }
+  .guide-bud {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide-bud__group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-prev {
+    gap: 18px;
+    padding: 16px;
+    border-radius: 20px;
+    min-height: 540px; /* measured 518 px at 320 (900 €, 1080p, el) */
+  }
+  .guide-prev--msg {
+    min-height: 540px;
+  }
+  .guide-prev--use {
+    min-height: 440px; /* measured 416 px at 320 (everyday, 900 €) */
+  }
+  /* The bar: skip on its own line, then a 52 px back icon and the full-width CTA. */
+  .guide-nav {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-areas: 'skip skip' 'back next';
+    gap: 6px 10px;
+    padding: 6px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgb(var(--line));
+    background: rgb(var(--page) / 0.94);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .guide-back {
+    grid-area: back;
+    justify-content: center;
+    width: 52px;
+    padding: 0;
+    background: rgb(var(--panel));
+  }
+  .guide-back__t {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .guide-skip {
+    grid-area: skip;
+    justify-self: center;
+    min-height: 44px;
+  }
+  .guide-next {
+    grid-area: next;
+  }
+  .guide-spacer {
+    display: block;
+    height: calc(78px + env(safe-area-inset-bottom));
+  }
+  .guide-spacer--skip {
+    height: calc(124px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 379px) {
+  .guide-tile__d {
+    display: none;
+  }
+  .guide-tile {
+    min-height: 110px;
+  }
+}

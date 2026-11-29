@@ -1,48 +1,167 @@
-// Text of the About, Contact and Privacy pages, in Greek and English (rendered by InfoPage.tsx).
+// Text of the About, How prices, Contact, Privacy and Terms pages, in Greek and English (rendered by InfoPage.tsx).
 // Paragraphs may contain [links](https://…) and **bold**; everything else is plain text.
+// The rules «Πώς βγαίνουν οι τιμές» explains are never retyped here: the UI's own texts and numbers are imported, so the page and
+// the screens cannot disagree (tests/unit/infoPages.test.ts, tests/e2e/static-pages.spec.ts).
 
-import type { Text } from '../lib/i18n';
+import { Bug, Database, Gauge, Heart, History, Info, Link as LinkIcon, Mail, Monitor, Receipt, Scale, Server, ShieldCheck, ShoppingCart, Tag, TrendingDown, TriangleAlert, User, X, type LucideIcon } from 'lucide-react';
+import { PRODUCT } from '../components/product/productStrings';
+import { DEAL_THRESHOLD, HOME_MAX_DROP, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, REFERENCE_DAYS } from '../lib/deals';
+import type { Lang, Text } from '../lib/i18n';
+import { MEDIAN_DAYS, MEDIAN_MIN_POINTS } from '../lib/priceSummary';
 import { CONTACT_EMAIL, OWNER_LOCATION, OWNER_NAME, PRIVACY_UPDATED, REPO_URL } from '../lib/site';
+import { TIER_HELP, TIER_SOURCE } from '../lib/tierText';
+import { DEAL, DEAL_NAME } from '../ui/dealStrings';
+import { PRICE } from '../ui/priceStrings';
+import { PAGE } from '../shell/texts';
 
+/** Pages board (V4) blocks, drawn in this order: paragraphs, cards, bullets, table, note. */
 export interface InfoSection {
+  /** The section's anchor (/how-prices#deals) and its link in the contents. */
+  id: string;
+  icon?: LucideIcon;
   heading: Text;
   paragraphs?: Text[];
+  /** Numbered cards (About «Πώς δουλεύει»): `k` is the big number. */
+  cards?: { k: string; title: Text; text: Text }[];
   bullets?: Text[];
+  /** The bullets' mark: ✓ (default), ✕ for what we do not do, a dot for limits. */
+  mark?: 'ok' | 'no' | 'dot';
+  /** A small table: one heading per column, rows of cells. */
+  table?: { head: Text[]; rows: Text[][] };
+  /** A tinted box with an info icon under the text. */
+  note?: Text;
 }
 
 export interface InfoPageContent {
   sections: InfoSection[];
-  /** Small print under the last section, e.g. "Last updated". */
-  footnote?: Text;
+  /** The card under the contents on desktop (board side card): title, line and a link. */
+  side?: { title: Text; text: Text; link: Text; href: string };
 }
 
 const mail = `[${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})`;
-const updated = PRIVACY_UPDATED.split('-').reverse().join('/');
+const percent = (n: number) => `${Math.round(n * 100)}%`;
+/** A shared text with its placeholder shown as an example value. */
+const example = (t: { el: string; en: string }, key: string, value: string) => ({ el: t.el.replace(key, value), en: t.en.replace(key, value) });
+const knownFrom = example(PRICE.knownFrom, '{price}', 'X €');
+const declared = example(DEAL.declaredHelp, '{source}', 'Skroutz');
+const usualBelow = example(PRODUCT.usualBelow, '{n}', '12');
+const compareSite = { el: 'σύγκριση τιμών', en: 'price comparison' };
+const every6 = { el: 'κάθε 6 ώρες', en: 'every 6 hours' };
+const keep = { el: 'μέχρι να το σβήσεις', en: 'until you delete it' };
+const contactSide = (title: Text, text: Text, link: Text) => ({ title, text, link, href: '/contact' });
 
 export const HOW_PRICES: InfoPageContent = {
   sections: [
-    { heading: { el: 'Πηγές και οικογένειες μοντέλων', en: 'Sources and model families' }, paragraphs: [{ el: 'Διαβάζουμε δημόσιες σελίδες από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr. Οι εγγραφές πηγών εμφανίζονται χωριστά. Μια οικογένεια μοντέλων μπορεί να περιλαμβάνει διαφορετικές εκδόσεις· παρόμοια ονόματα δεν αποδεικνύουν ίδιο προϊόν.', en: 'We read public pages from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr. Source listings remain separate. A model family can include different variants; similar names do not prove an exact product match.' }] },
-    { heading: { el: 'Τιμή και μεταφορικά', en: 'Price and shipping' }, paragraphs: [{ el: 'Η τιμή προϊόντος δεν περιλαμβάνει μεταφορικά. Όπου γνωρίζουμε μεταφορικά, η συνολική τιμή εμφανίζεται χωριστά. Άγνωστα μεταφορικά δεν σημαίνουν δωρεάν. Έλεγξε τελικό ποσό και διαθεσιμότητα στην πηγή πριν αγοράσεις.', en: 'Item price excludes shipping. When shipping is known, the total is shown separately. Unknown shipping does not mean free shipping. Check the final amount and availability at the source before buying.' }] },
-    { heading: { el: 'Ενημέρωση τιμών', en: 'Price updates' }, paragraphs: [{ el: 'Η συλλογή προγραμματίζεται κάθε 6 ώρες. Αποτυχημένη συλλογή μπορεί να αφήσει παλιότερα στοιχεία. Δες τις πραγματικές ώρες ενημέρωσης των πηγών και τις προειδοποιήσεις στο site.', en: 'Collection is scheduled every 6 hours. A failed collection can leave older data. Check the actual source update times and warnings on the site.' }] },
-    { heading: { el: 'Ιστορικό και πτώσεις', en: 'History and price drops' }, paragraphs: [{ el: 'Το ιστορικό αφορά οικογένειες μοντέλων, όχι απαραίτητα συγκεκριμένο προϊόν. Οι πτώσεις στην αρχική συγκρίνονται με τη διάμεση τιμή 90 ημερών, χωρίς μεταφορικά, μόνο με επαρκή πρόσφατα στοιχεία.', en: 'History describes model families, not necessarily one exact product. Homepage drops compare against the 90-day median item price, excluding shipping, only with sufficient recent data.' }] },
-    { heading: { el: 'Χαρακτηριστικά και συμβατότητα', en: 'Specifications and compatibility' }, paragraphs: [{ el: 'Χαρακτηριστικά προέρχονται από πηγές και κατασκευαστές. Όσα λείπουν παραμένουν άγνωστα. Ο builder διακρίνει επιβεβαιωμένη συμβατότητα, εκτιμήσεις, μη επαληθευμένα στοιχεία και ασυμβατότητα. Η κατανάλωση είναι εκτίμηση.', en: 'Specifications come from sources and manufacturers. Missing values remain unknown. The builder distinguishes verified fit, estimates, unverified data and incompatibility. Power usage is an estimate.' }] },
-    { heading: { el: 'Ανεξαρτησία και διορθώσεις', en: 'Independence and corrections' }, paragraphs: [{ el: `Οι σύνδεσμοι δεν είναι affiliate. Δεν χρηματοδοτούμαστε από τις πηγές. Για λάθος τιμή ή χαρακτηριστικό, στείλε τους συνδέσμους προϊόντος και πηγής στο ${mail}.`, en: `Links are not affiliate links. We are not funded by the sources. For an incorrect price or specification, send the product and source links to ${mail}.` }] },
-  ],
-};
-
-export const ABOUT: InfoPageContent = {
-  sections: [
     {
-      heading: { el: 'Τι είναι το BuildDraft.gr', en: 'What BuildDraft.gr is' },
+      id: 'sources',
+      icon: Database,
+      heading: { el: 'Οι 5 πηγές μας', en: 'Our 5 sources' },
       paragraphs: [
         {
-          el: 'Το BuildDraft.gr συγκεντρώνει τις τιμές εξαρτημάτων υπολογιστή από ελληνικά καταστήματα και sites σύγκρισης τιμών. Για κάθε προϊόν δείχνει τη χαμηλότερη τιμή, την τιμή με τα μεταφορικά όπου είναι γνωστή, τις προσφορές και την εξέλιξη της τιμής στον χρόνο.',
-          en: 'BuildDraft.gr collects the prices of computer parts from Greek shops and price-comparison sites. For each product it shows the lowest price, the price including shipping where it is known, current sales and how the price has changed over time.',
+          el: 'Διαβάζουμε τις δημόσιες σελίδες αυτών των sites. Κάθε γραμμή στις τιμές δείχνει τη φθηνότερη τιμή που έχει η πηγή για το προϊόν και, όπου η πηγή το δίνει, πόσα καταστήματα το πουλάνε εκεί.',
+          en: 'We read the public pages of these sites. Each line in the prices shows the cheapest price the source has for the product and, where the source gives it, how many shops sell it there.',
+        },
+      ],
+      table: {
+        head: [{ el: 'Πηγή', en: 'Source' }, { el: 'Τι είναι', en: 'What it is' }, { el: 'Ενημέρωση', en: 'Updated' }],
+        rows: [
+          ['[Skroutz](https://www.skroutz.gr)', compareSite, { el: '2 φορές τη μέρα', en: 'twice a day' }],
+          ['[BestPrice](https://www.bestprice.gr)', compareSite, every6],
+          ['[Snif](https://www.snif.gr)', compareSite, every6],
+          ['[Shopflix](https://shopflix.gr)', 'marketplace', every6],
+          ['[e-shop.gr](https://www.e-shop.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
+        ].map((r) => r.map((c) => (typeof c === 'string' ? { el: c, en: c } : c))),
+      },
+    },
+    {
+      id: 'big-price',
+      icon: Receipt,
+      heading: { el: 'Η μεγάλη τιμή', en: 'The big price' },
+      paragraphs: [
+        {
+          el: 'Η μεγάλη τιμή είναι η τιμή προϊόντος της φθηνότερης προσφοράς. Οι τιμές έχουν ΦΠΑ. Ο πίνακας των τιμών ταξινομείται με την τιμή προϊόντος, ώστε η πρώτη γραμμή να συμφωνεί πάντα με τη μεγάλη τιμή.',
+          en: 'The big price is the product price of the cheapest offer. Prices include VAT. The table of prices is sorted by product price, so its first row always agrees with the big price.',
+        },
+      ],
+      bullets: [
+        {
+          el: `Όταν ξέρουμε τα μεταφορικά αυτής της προσφοράς, η μεγάλη τιμή είναι η «${PRICE.finalPrice.el}» (τιμή προϊόντος + μεταφορικά). Από κάτω γράφουμε χωριστά την τιμή προϊόντος και τα μεταφορικά.`,
+          en: `When we know the shipping of that offer, the big price is the "${PRICE.finalPrice.en}" (product price + shipping). Below it we show the product price and the shipping separately.`,
         },
         {
-          el: 'Περιλαμβάνει και εργαλείο συναρμολόγησης υπολογιστή, που ελέγχει τη συμβατότητα των εξαρτημάτων με βάση τα χαρακτηριστικά που δηλώνουν τα καταστήματα.',
-          en: 'It also includes a PC builder that checks whether parts fit together, based on the specifications the shops list.',
+          el: `Όταν δεν τα ξέρουμε, δείχνουμε την τιμή προϊόντος με «${PRICE.plusShipping.el}». Από κάτω γράφουμε «${knownFrom.el}»: το χαμηλότερο τελικό κόστος που ξέρουμε σε όλες τις προσφορές.`,
+          en: `When we do not, we show the product price with "${PRICE.plusShipping.en}". Below it we write "${knownFrom.en}": the lowest final cost we know across all the offers.`,
         },
+        {
+          el: 'Άγνωστα μεταφορικά δεν σημαίνουν δωρεάν. Τα μεταφορικά τα ελέγχουμε για τις φθηνότερες προσφορές κάθε προϊόντος και, όπου δεν τα ξέρουμε, το γράφουμε. Το e-shop.gr δίνει δωρεάν μεταφορικά από 90 €· κάτω από αυτό τα θεωρούμε άγνωστα.',
+          en: 'Unknown shipping does not mean free. We check shipping for the cheapest offers of each product and, where we do not know it, we say so. e-shop.gr gives free shipping from €90; below that we treat it as unknown.',
+        },
+        { el: 'Πριν αγοράσεις, έλεγξε το τελικό ποσό και τη διαθεσιμότητα στο κατάστημα.', en: 'Before you buy, check the final amount and availability at the shop.' },
+      ],
+    },
+    {
+      id: 'usual',
+      icon: TrendingDown,
+      heading: { el: 'Συνηθισμένη τιμή', en: 'Usual price' },
+      paragraphs: [
+        {
+          el: `Στη σελίδα προϊόντος συγκρίνουμε την τιμή με τη συνηθισμένη τιμή των τελευταίων ${MEDIAN_DAYS} ημερών: τη διάμεσο των ημερήσιων χαμηλότερων τιμών, χωρίς μεταφορικά και χωρίς τιμές που είναι προφανή λάθη των πηγών. Αν έχουμε λιγότερες από ${MEDIAN_MIN_POINTS} ημέρες στοιχείων, δεν λέμε τίποτα. Παράδειγμα: «${usualBelow.el}».`,
+          en: `On the product page we compare the price with the usual price of the last ${MEDIAN_DAYS} days: the median of the daily lowest prices, without shipping and without prices that are obvious mistakes of the sources. With fewer than ${MEDIAN_MIN_POINTS} days of data we say nothing. Example: "${usualBelow.en}".`,
+        },
+        {
+          el: 'Το ιστορικό αφορά οικογένειες μοντέλων, όχι απαραίτητα ένα συγκεκριμένο προϊόν.',
+          en: 'The history describes model families, not necessarily one exact product.',
+        },
+      ],
+    },
+    {
+      id: 'deals',
+      icon: Tag,
+      heading: { el: 'Προσφορές', en: 'Deals' },
+      paragraphs: [
+        {
+          el: 'Μια προσφορά βγαίνει από το ιστορικό τιμών που κρατάμε, όχι από τις ετικέτες των καταστημάτων. Υπάρχουν δύο σήματα:',
+          en: 'A deal comes from the price history we keep, not from the shops\' own labels. There are two badges:',
+        },
+      ],
+      bullets: [
+        {
+          el: `**${DEAL_NAME.confirmed.el}**: ${DEAL.confirmedHelp.el} Συγκεκριμένα, η τιμή είναι τουλάχιστον ${percent(DEAL_THRESHOLD)} κάτω από τη διάμεσο των ημερήσιων χαμηλότερων τιμών των ${REFERENCE_DAYS} προηγούμενων ημερών (χωρίς τη σημερινή) και έχουμε τουλάχιστον ${MIN_POINTS} ημέρες στοιχείων σε αυτό το διάστημα.`,
+          en: `**${DEAL_NAME.confirmed.en}**: ${DEAL.confirmedHelp.en} Specifically, the price is at least ${percent(DEAL_THRESHOLD)} below the median of the daily lowest prices of the previous ${REFERENCE_DAYS} days (not counting today) and we have at least ${MIN_POINTS} days of data in that window.`,
+        },
+        {
+          el: `**${DEAL_NAME.declared.el}**: δείχνουμε την έκπτωση που δείχνει η ίδια η πηγή στη φθηνότερη προσφορά του προϊόντος. Παράδειγμα: «${declared.el}» Αν ισχύουν και τα δύο, δείχνουμε την «${DEAL_NAME.confirmed.el}».`,
+          en: `**${DEAL_NAME.declared.en}**: we show the discount the source itself shows on the product's cheapest offer. Example: "${declared.en}" If both apply, we show "${DEAL_NAME.confirmed.en}".`,
+        },
+        {
+          el: `Στην αρχική και στη σελίδα «Προσφορές» δεν δείχνουμε πτώση πάνω από ${HOME_MAX_DROP}%: συνήθως είναι λάθος καταχώριση. Μια «${DEAL_NAME.confirmed.el}» μπαίνει εκεί μόνο όταν είναι εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS) και τη στηρίζει δεύτερη προσφορά (η επόμενη φθηνότερη τιμή δεν είναι πάνω από το διπλάσιο).`,
+          en: `On the home page and the Deals page we do not show a drop above ${HOME_MAX_DROP}%: it is usually a wrong listing. A "${DEAL_NAME.confirmed.en}" deal appears there only when it is a part of the category's default view (not workstation, server or NAS) and a second offer backs it up (the next cheapest price is not more than double).`,
+        },
+      ],
+    },
+    {
+      id: 'lowest',
+      icon: History,
+      heading: DEAL.low,
+      paragraphs: [
+        {
+          el: `Δύο κανόνες, ανάλογα με τη σελίδα. Στη σελίδα «Προσφορές» και στην αρχική η ετικέτα «${DEAL.low.el}» σημαίνει ότι η τιμή είναι χαμηλότερη από κάθε προηγούμενη τιμή που ξέρουμε (τη δική μας και, όπου υπάρχει, του Skroutz για το μοντέλο), τουλάχιστον ${percent(LOWEST_MARGIN)} κάτω από τη συνηθισμένη τιμή των ${REFERENCE_DAYS} ημερών, και ότι έχουμε ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών.`,
+          en: `Two rules, depending on the page. On the Deals page and the home page the "${DEAL.low.en}" label means the price is lower than every earlier price we know (ours and, where there is one, Skroutz's for the model), at least ${percent(LOWEST_MARGIN)} below the usual price of ${REFERENCE_DAYS} days, and that we have at least ${LOWEST_MIN_DAYS} days of history.`,
+        },
+        {
+          el: `Στις λίστες κατηγοριών και στη σελίδα προϊόντος ο κανόνας είναι πιο απλός: η σημερινή τιμή είναι ίση ή χαμηλότερη από κάθε προηγούμενη ημερήσια χαμηλή, με ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών, χωρίς το περιθώριο του ${percent(LOWEST_MARGIN)}.`,
+          en: `In the category lists and on the product page the rule is simpler: today's price is equal to or lower than every earlier daily low, with at least ${LOWEST_MIN_DAYS} days of history, without the ${percent(LOWEST_MARGIN)} margin.`,
+        },
+      ],
+    },
+    {
+      id: 'tier',
+      icon: Gauge,
+      heading: { el: 'Επίπεδο', en: 'Tier' },
+      paragraphs: [
+        TIER_HELP.gpu,
+        TIER_HELP.cpu,
+        TIER_SOURCE,
         {
           el: "Τα επίπεδα απόδοσης (1–10) επεξεργαστών και καρτών γραφικών είναι δική μας ομαδοποίηση, με βάση τις δημοσιευμένες κατατάξεις των Tom's Hardware ([επεξεργαστές](https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html), [κάρτες γραφικών](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html)), PC Games Hardware ([επεξεργαστές](https://www.pcgameshardware.de/CPU-CPU-154106/Tests/Rangliste-Bestenliste-1143392/2/), [κάρτες γραφικών](https://www.pcgameshardware.de/Grafikkarten-Grafikkarte-97980/Specials/Rangliste-GPU-Grafikchip-Benchmark-1174201/)) και ComputerBase ([επεξεργαστές](https://www.computerbase.de/artikel/prozessoren/rangliste.89909/), [κάρτες γραφικών](https://www.computerbase.de/artikel/grafikkarten/rangliste.2487/)), και, για επεξεργαστές που λείπουν από αυτές, τις δοκιμές μεμονωμένων επεξεργαστών των PC Games Hardware και ComputerBase. Ένας επεξεργαστής F ή KF παίρνει το επίπεδο του ίδιου μοντέλου χωρίς F μόνο όταν οι πίνακες χαρακτηριστικών της αγγλικής Wikipedia ([Intel Core](https://en.wikipedia.org/wiki/List_of_Intel_Core_processors), [Arrow Lake](https://en.wikipedia.org/wiki/Arrow_Lake_(microprocessor))) δείχνουν ίδιους πυρήνες, νήματα, συχνότητες και cache· τα στοιχεία αυτά της Wikipedia διατίθενται με την άδεια [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
           en: "The performance tiers (1–10) of processors and graphics cards are our own grouping, based on the published rankings of Tom's Hardware ([processors](https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html), [graphics cards](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html)), PC Games Hardware ([processors](https://www.pcgameshardware.de/CPU-CPU-154106/Tests/Rangliste-Bestenliste-1143392/2/), [graphics cards](https://www.pcgameshardware.de/Grafikkarten-Grafikkarte-97980/Specials/Rangliste-GPU-Grafikchip-Benchmark-1174201/)) and ComputerBase ([processors](https://www.computerbase.de/artikel/prozessoren/rangliste.89909/), [graphics cards](https://www.computerbase.de/artikel/grafikkarten/rangliste.2487/)), and, for processors those rankings lack, on single-processor reviews by PC Games Hardware and ComputerBase. An F or KF processor takes the tier of the same model without the F only when English Wikipedia's specification tables ([Intel Core](https://en.wikipedia.org/wiki/List_of_Intel_Core_processors), [Arrow Lake](https://en.wikipedia.org/wiki/Arrow_Lake_(microprocessor))) show the same cores, threads, clock speeds and cache; that Wikipedia data is available under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.",
@@ -50,73 +169,152 @@ export const ABOUT: InfoPageContent = {
       ],
     },
     {
-      heading: { el: 'Από πού έρχονται οι τιμές', en: 'Where the prices come from' },
-      paragraphs: [
-        {
-          el: 'Οι τιμές συλλέγονται από τις δημόσιες σελίδες των παρακάτω sites:',
-          en: 'Prices are collected from the public pages of these sites:',
-        },
-      ],
+      id: 'limits',
+      icon: TriangleAlert,
+      heading: { el: 'Τι δεν μπορούμε να εγγυηθούμε', en: 'What we cannot guarantee' },
+      mark: 'dot',
       bullets: [
         {
-          el: '[Skroutz](https://www.skroutz.gr) — σύγκριση τιμών',
-          en: '[Skroutz](https://www.skroutz.gr) — price comparison',
+          el: 'Η τιμή μπορεί να άλλαξε από την τελευταία ενημέρωση, και μια αποτυχημένη συλλογή μπορεί να αφήσει παλιότερα στοιχεία. Η τελική τιμή είναι αυτή του καταστήματος. Οι ώρες ενημέρωσης κάθε πηγής φαίνονται στο κάτω μέρος κάθε σελίδας.',
+          en: 'The price may have changed since the last update, and a failed collection can leave older data. The final price is the shop\'s. The update times of each source are shown at the bottom of every page.',
+        },
+        { el: 'Δεν ξέρουμε πάντα αν ένα προϊόν είναι διαθέσιμο αμέσως.', en: 'We do not always know whether a product is available right away.' },
+        {
+          el: `Μια οικογένεια μοντέλων μπορεί να έχει διαφορετικές εκδόσεις· παρόμοια ονόματα δεν αποδεικνύουν ότι είναι το ίδιο προϊόν. Αν δεις δύο προϊόντα ενωμένα λάθος, πες μας: ${mail}.`,
+          en: `A model family can include different variants; similar names do not prove an exact product match. If you see two products joined by mistake, tell us: ${mail}.`,
         },
         {
-          el: '[BestPrice](https://www.bestprice.gr) — σύγκριση τιμών',
-          en: '[BestPrice](https://www.bestprice.gr) — price comparison',
+          el: 'Τα χαρακτηριστικά προέρχονται από τις πηγές και τους κατασκευαστές· όσα λείπουν μένουν άγνωστα. Ο builder ξεχωρίζει την επιβεβαιωμένη συμβατότητα, τις εκτιμήσεις, τα μη επαληθευμένα στοιχεία και την ασυμβατότητα. Η κατανάλωση είναι εκτίμηση.',
+          en: 'Specifications come from the sources and manufacturers; missing values remain unknown. The builder distinguishes verified fit, estimates, unverified data and incompatibility. Power usage is an estimate.',
         },
-        { el: '[Snif](https://www.snif.gr) — σύγκριση τιμών', en: '[Snif](https://www.snif.gr) — price comparison' },
-        { el: '[Shopflix](https://shopflix.gr) — marketplace', en: '[Shopflix](https://shopflix.gr) — marketplace' },
-        { el: '[e-shop.gr](https://www.e-shop.gr) — κατάστημα', en: '[e-shop.gr](https://www.e-shop.gr) — shop' },
       ],
     },
     {
-      heading: { el: 'Κάθε πόσο ενημερώνονται', en: 'How often they update' },
+      id: 'changes',
+      icon: Info,
+      heading: { el: 'Αλλαγές μεθόδου', en: 'Method changes' },
       paragraphs: [
         {
-          el: 'Οι τιμές ενημερώνονται αυτόματα **κάθε 6 ώρες**. Το ιστορικό τιμών συμπληρώνεται καθημερινά, και τα χαρακτηριστικά που χρειάζεται η συναρμολόγηση (π.χ. μήκος κάρτας γραφικών) προστίθενται σταδιακά.',
-          en: 'Prices update automatically **every 6 hours**. Price history is extended daily, and the specifications the PC builder needs (such as graphics card length) are added gradually.',
+          el: 'Όταν αλλάζει ο τρόπος που βγαίνει μια τιμή ή ένα σήμα (όριο προσφοράς, κανόνας συμβατότητας), το γράφουμε εδώ με ημερομηνία. Η πιο πρόσφατη αλλαγή είναι πρώτη.',
+          en: 'When the way a price or a badge is worked out changes (the deal threshold, a compatibility rule), we write it here with its date. The newest change is first.',
+        },
+      ],
+      mark: 'dot',
+      bullets: [{ el: '2026-11-18: νέα εμφάνιση· η μεγάλη τιμή είναι η φθηνότερη τιμή προϊόντος.', en: '2026-11-18: new look; the big price is the cheapest product price.' }],
+    },
+  ],
+  side: contactSide(
+    { el: 'Είδες λάθος τιμή;', en: 'Seen a wrong price?' },
+    { el: 'Τα καταστήματα αλλάζουν τιμές συνέχεια. Πες μας και το ελέγχουμε.', en: 'Shops change prices all the time. Tell us and we will check it.' },
+    { el: 'Γράψε μας', en: 'Write to us' },
+  ),
+};
+
+export const ABOUT: InfoPageContent = {
+  sections: [
+    {
+      id: 'what',
+      icon: Info,
+      heading: { el: 'Τι κάνει', en: 'What it does' },
+      paragraphs: [
+        {
+          el: 'Το PioFthina συγκεντρώνει τις τιμές εξαρτημάτων υπολογιστή και περιφερειακών από ελληνικά καταστήματα και sites σύγκρισης τιμών. Για κάθε προϊόν δείχνει τη φθηνότερη τιμή, τα μεταφορικά όπου τα ξέρουμε, τις προσφορές και πώς άλλαξε η τιμή στον χρόνο.',
+          en: 'PioFthina collects the prices of computer parts and peripherals from Greek shops and price-comparison sites. For each product it shows the cheapest price, the shipping where we know it, the deals and how the price has changed over time.',
         },
         {
-          el: 'Οι τιμές είναι ενδεικτικές και μπορεί να έχουν αλλάξει από την τελευταία ενημέρωση. Πριν από κάθε αγορά, έλεγξε την τιμή και τη διαθεσιμότητα στο κατάστημα.',
-          en: 'Prices are indicative and may have changed since the last update. Before buying, check the price and availability in the shop.',
+          el: 'Περιλαμβάνει και εργαλείο συναρμολόγησης υπολογιστή, που ελέγχει τη συμβατότητα των εξαρτημάτων με βάση τα χαρακτηριστικά που δηλώνουν τα καταστήματα.',
+          en: 'It also includes a PC builder that checks whether parts fit together, based on the specifications the shops list.',
         },
       ],
     },
     {
+      id: 'how',
+      icon: Database,
+      heading: { el: 'Πώς δουλεύει', en: 'How it works' },
+      cards: [
+        {
+          k: '1',
+          title: { el: 'Μαζεύουμε τιμές', en: 'We collect prices' },
+          text: {
+            el: 'Κάθε λίγες ώρες διαβάζουμε τις δημόσιες λίστες τιμών από 5 πηγές: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Snif](https://www.snif.gr), [Shopflix](https://shopflix.gr) και [e-shop.gr](https://www.e-shop.gr).',
+            en: 'Every few hours we read the public price lists of 5 sources: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Snif](https://www.snif.gr), [Shopflix](https://shopflix.gr) and [e-shop.gr](https://www.e-shop.gr).',
+          },
+        },
+        {
+          k: '2',
+          title: { el: 'Ενώνουμε τα ίδια προϊόντα', en: 'We join the same products' },
+          text: { el: 'Η ίδια κάρτα έχει άλλο όνομα σε κάθε κατάστημα. Τα ενώνουμε σε ένα.', en: 'The same card has a different name in every shop. We join them into one.' },
+        },
+        {
+          k: '3',
+          title: { el: 'Σου δείχνουμε τη φθηνότερη', en: 'We show you the cheapest' },
+          text: { el: 'Με τα μεταφορικά όπου τα ξέρουμε. Δες [πώς βγαίνουν οι τιμές](/how-prices).', en: 'With the shipping where we know it. See [how prices work](/how-prices).' },
+        },
+      ],
+    },
+    {
+      id: 'promises',
+      icon: Heart,
+      heading: { el: 'Τι υποσχόμαστε', en: 'What we promise' },
+      bullets: [
+        { el: '**Δωρεάν, χωρίς λογαριασμό.** Δεν χρειάζεται εγγραφή και δεν ζητάμε στοιχεία.', en: '**Free, no account.** There is no sign-up and we ask for no details.' },
+        { el: `**${PRODUCT.history.el}.** Σε κάθε προϊόν βλέπεις πώς άλλαξε η τιμή του.`, en: `**${PRODUCT.history.en}.** On every product you see how its price changed.` },
+        {
+          el: '**Καμία προμήθεια από καταστήματα.** Οι σύνδεσμοι προς τα καταστήματα δεν είναι διαφημιστικοί (affiliate) και η σειρά των τιμών δεν πληρώνεται.',
+          en: '**No commission from shops.** Links to shops are not affiliate links and the order of prices is not paid for.',
+        },
+        {
+          el: '**Λέμε καθαρά όταν δεν ξέρουμε κάτι.** Για παράδειγμα, άγνωστα μεταφορικά δεν γράφονται ως μηδέν.',
+          en: '**We say plainly when we do not know something.** For example, unknown shipping is never written as zero.',
+        },
+      ],
+    },
+    {
+      id: 'independence',
+      icon: ShieldCheck,
       heading: { el: 'Ανεξαρτησία', en: 'Independence' },
       paragraphs: [
         {
-          el: 'Το BuildDraft.gr **δεν συνδέεται** με τα Skroutz, BestPrice, Snif, Shopflix και e-shop.gr, ούτε με κάποιον κατασκευαστή ή κατάστημα, και δεν χρηματοδοτείται από αυτούς. Οι σύνδεσμοι προς τα καταστήματα δεν είναι διαφημιστικοί (affiliate). Τα εμπορικά σήματα ανήκουν στους κατόχους τους.',
-          en: 'BuildDraft.gr is **not affiliated** with Skroutz, BestPrice, Snif, Shopflix or e-shop.gr, nor with any manufacturer or shop, and is not funded by them. Links to shops are not affiliate links. Trademarks belong to their owners.',
+          el: 'Το PioFthina **δεν συνδέεται** με τα Skroutz, BestPrice, Snif, Shopflix και e-shop.gr, ούτε με κάποιον κατασκευαστή ή κατάστημα, και δεν χρηματοδοτείται από αυτούς. Τα εμπορικά σήματα ανήκουν στους κατόχους τους.',
+          en: 'PioFthina is **not affiliated** with Skroutz, BestPrice, Snif, Shopflix or e-shop.gr, nor with any manufacturer or shop, and is not funded by them. Trademarks belong to their owners.',
         },
       ],
     },
     {
-      heading: { el: 'Φωτογραφίες προϊόντων', en: 'Product photos' },
+      id: 'photos',
+      icon: Monitor,
+      heading: { el: 'Φωτογραφίες και ονόματα', en: 'Photos and names' },
       paragraphs: [
         {
-          el: `Οι φωτογραφίες των προϊόντων προέρχονται από τις σελίδες των BestPrice, Shopflix, Skroutz και Snif. Ανήκουν στους κατόχους τους (κατασκευαστές και καταστήματα) και αφαιρούνται κατόπιν αιτήματος: γράψε στο ${mail}.`,
-          en: `Product photos come from the pages of BestPrice, Shopflix, Skroutz and Snif. They belong to their respective owners (manufacturers and shops) and are removed on request: write to ${mail}.`,
+          el: `Οι φωτογραφίες των προϊόντων προέρχονται από τις σελίδες των BestPrice, Shopflix, Skroutz και Snif. Ανήκουν στους κατόχους τους (κατασκευαστές και καταστήματα). Αν θέλεις να αφαιρέσουμε μια φωτογραφία, γράψε στο ${mail}· συνήθως μέσα σε 1–2 ημέρες.`,
+          en: `Product photos come from the pages of BestPrice, Shopflix, Skroutz and Snif. They belong to their owners (manufacturers and shops). If you want a photo removed, write to ${mail}; usually within 1–2 days.`,
         },
       ],
     },
     {
+      id: 'who',
+      icon: User,
       heading: { el: 'Ποιος το φτιάχνει', en: 'Who makes it' },
       paragraphs: [
         {
-          el: `Το BuildDraft.gr είναι μη κερδοσκοπικό έργο. Δημιουργός: ${OWNER_NAME.el}. Ο κώδικας είναι διαθέσιμος στο [GitHub](${REPO_URL}) με την άδεια PolyForm Noncommercial 1.0.0.`,
-          en: `BuildDraft.gr is a non-profit project by ${OWNER_NAME.en}. The code is available on [GitHub](${REPO_URL}) under the PolyForm Noncommercial 1.0.0 license.`,
+          el: `Το PioFthina είναι μη κερδοσκοπικό έργο. Δημιουργός: ${OWNER_NAME.el}. Ο κώδικας είναι διαθέσιμος στο [GitHub](${REPO_URL}) με την άδεια PolyForm Noncommercial 1.0.0.`,
+          en: `PioFthina is a non-profit project by ${OWNER_NAME.en}. The code is available on [GitHub](${REPO_URL}) under the PolyForm Noncommercial 1.0.0 license.`,
         },
       ],
     },
   ],
+  side: contactSide(
+    { el: 'Βρήκες λάθος;', en: 'Found a mistake?' },
+    { el: 'Κάθε σελίδα προϊόντος έχει σύνδεσμο για να μας το πεις.', en: 'Every product page has a link to tell us.' },
+    { el: 'Γράψε μας', en: 'Write to us' },
+  ),
 };
 
 export const CONTACT: InfoPageContent = {
   sections: [
     {
+      id: 'email',
+      icon: Mail,
       heading: { el: 'Email', en: 'Email' },
       paragraphs: [
         {
@@ -126,6 +324,8 @@ export const CONTACT: InfoPageContent = {
       ],
     },
     {
+      id: 'topics',
+      icon: Info,
       heading: { el: 'Τι μπορείς να μας στείλεις', en: 'What you can write about' },
       bullets: [
         {
@@ -144,6 +344,8 @@ export const CONTACT: InfoPageContent = {
       ],
     },
     {
+      id: 'bugs',
+      icon: Bug,
       heading: { el: 'Σφάλματα στο site', en: 'Bugs on the site' },
       paragraphs: [
         {
@@ -158,58 +360,86 @@ export const CONTACT: InfoPageContent = {
 export const PRIVACY: InfoPageContent = {
   sections: [
     {
+      id: 'controller',
+      icon: User,
       heading: { el: 'Υπεύθυνος επεξεργασίας', en: 'Data controller' },
       paragraphs: [
         {
-          el: `Υπεύθυνος για την επεξεργασία δεδομένων στο BuildDraft.gr είναι ο ${OWNER_NAME.el} (${OWNER_LOCATION.el}). Επικοινωνία: ${mail}.`,
-          en: `The data controller for BuildDraft.gr is ${OWNER_NAME.en} (${OWNER_LOCATION.en}). Contact: ${mail}.`,
+          el: `Υπεύθυνος για την επεξεργασία δεδομένων στο PioFthina είναι ο ${OWNER_NAME.el} (${OWNER_LOCATION.el}). Επικοινωνία: ${mail}.`,
+          en: `The data controller for PioFthina is ${OWNER_NAME.en} (${OWNER_LOCATION.en}). Contact: ${mail}.`,
         },
       ],
     },
     {
-      heading: { el: 'Τι δεδομένα συλλέγονται', en: 'What data is collected' },
+      id: 'data',
+      icon: X,
+      heading: { el: 'Τι δεν μαζεύουμε', en: 'What we do not collect' },
+      mark: 'no',
+      bullets: [
+        { el: 'Δεν έχουμε λογαριασμούς χρηστών ή κωδικούς.', en: 'We have no user accounts or passwords.' },
+        { el: 'Δεν έχουμε φόρμες: η επικοινωνία γίνεται από το δικό σου email.', en: 'We have no forms: you write to us from your own email.' },
+        { el: 'Δεν βάζουμε cookies, ούτε για στατιστικά ούτε για διαφημίσεις.', en: 'We set no cookies, neither for statistics nor for advertising.' },
+        { el: 'Δεν χρησιμοποιούμε Google Analytics, Facebook Pixel ή κάτι παρόμοιο.', en: 'We use no Google Analytics, Facebook Pixel or anything like them.' },
+        { el: 'Δεν ζητάμε όνομα, email ή τοποθεσία και δεν πουλάμε στοιχεία σε κανέναν.', en: 'We ask for no name, email or location, and we sell no data to anyone.' },
+      ],
+    },
+    {
+      id: 'hosting',
+      icon: Server,
+      heading: { el: 'Φιλοξενία', en: 'Hosting' },
       paragraphs: [
         {
-          el: 'Το BuildDraft.gr **δεν έχει λογαριασμούς, φόρμες ή cookies** και δεν συλλέγει στοιχεία όπως όνομα, email ή τοποθεσία. Δεν χρησιμοποιούνται cookies παρακολούθησης ή διαφήμισης.',
-          en: 'BuildDraft.gr **has no accounts, forms or cookies** and does not collect details such as your name, email or location. No tracking or advertising cookies are used.',
-        },
-        {
-          el: 'Κατά την επίσκεψη, ορισμένα τεχνικά στοιχεία επεξεργάζεται η εταιρεία φιλοξενίας, που είναι απαραίτητη για τη λειτουργία του site. Η γραμματοσειρά και όλα τα αρχεία φορτώνονται από τον ίδιο διακομιστή, όχι από τρίτους:',
-          en: 'When you visit, some technical data is processed by the hosting company, which the site needs in order to work. The font and all other files load from the same server, not from third parties:',
+          el: '**Φιλοξενία (Vercel Inc.)**: κατά την επίσκεψη ο διακομιστής καταγράφει τη διεύθυνση IP, τον τύπο του browser, την ώρα και τη σελίδα που ζητήθηκε, για την παράδοση της σελίδας και την ασφάλεια. Η Vercel μπορεί να επεξεργάζεται δεδομένα εκτός ΕΕ, με τις εγγυήσεις του EU-US Data Privacy Framework ή των τυποποιημένων συμβατικών ρητρών. Νομική βάση: έννομο συμφέρον (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ).',
+          en: '**Hosting (Vercel Inc.)**: when you visit, the server logs your IP address, browser type, time and requested page to deliver the page and keep it secure. Vercel may process data outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Legal basis: legitimate interest (Art. 6(1)(f) GDPR).',
         },
       ],
-      bullets: [
-        {
-          el: '**Φιλοξενία (Vercel Inc.)**: ο διακομιστής καταγράφει τη διεύθυνση IP, τον τύπο του browser, την ώρα και τη σελίδα που ζητήθηκε, για την παράδοση της σελίδας και την ασφάλεια. Η Vercel μπορεί να επεξεργάζεται δεδομένα εκτός ΕΕ, με τις εγγυήσεις του EU-US Data Privacy Framework ή των τυποποιημένων συμβατικών ρητρών. Νομική βάση: έννομο συμφέρον (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ).',
-          en: '**Hosting (Vercel Inc.)**: the server logs your IP address, browser type, time and requested page to deliver the page and keep it secure. Vercel may process data outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Legal basis: legitimate interest (Art. 6(1)(f) GDPR).',
-        },
-      ],
+      note: {
+        el: 'Οι γραμματοσειρές, οι φωτογραφίες και όλα τα αρχεία φορτώνονται από τη διεύθυνση του site, όχι από τρίτους (Google, καταστήματα). Έτσι δεν βλέπουν εκείνοι τι κοιτάς.',
+        en: 'The fonts, the photos and every other file load from the site’s own address, not from third parties (Google, shops). So they do not see what you look at.',
+      },
     },
     {
+      id: 'browser',
+      icon: Monitor,
       heading: { el: 'Τι αποθηκεύεται στον browser σου', en: 'What is stored in your browser' },
       paragraphs: [
         {
-          el: 'Το site αποθηκεύει τις επιλογές σου στον browser (localStorage), ώστε να τις θυμάται την επόμενη φορά. Τα στοιχεία αυτά **μένουν στη συσκευή σου** και δεν στέλνονται πουθενά:',
-          en: 'The site keeps your choices in your browser (localStorage) so it remembers them next time. They **stay on your device** and are not sent anywhere:',
+          el: 'Το site αποθηκεύει τις επιλογές σου και τα προϊόντα που άνοιξες στον browser (localStorage), ώστε να τα θυμάται την επόμενη φορά. Τα στοιχεία αυτά **μένουν στη συσκευή σου** και δεν στέλνονται πουθενά:',
+          en: 'The site keeps your choices and the products you opened in your browser (localStorage) so it remembers them next time. They **stay on your device** and are not sent anywhere:',
         },
       ],
-      bullets: [
-        { el: '`lang`: ελληνικά ή αγγλικά.', en: '`lang`: Greek or English.' },
-        {
-          el: '`pcBuild`: τα εξαρτήματα που έχεις διαλέξει στο PC Builder, με τα τεχνικά στοιχεία συμβατότητας (π.χ. socket, μέγεθος, διαστάσεις). Επίσης ο δεύτερος δίσκος, η ποσότητα ανεμιστήρων, τα καταστήματα που διάλεξες, και η χρήση, η ανάλυση και ο προϋπολογισμός, αν τα όρισες. Ο σύνδεσμος κοινοποίησης μιας σύνθεσης περιέχει μόνο τα εξαρτήματα με τα ονόματά τους, τον δεύτερο δίσκο, την ποσότητα ανεμιστήρων, τα καταστήματα που διάλεξες, τη χρήση, την ανάλυση και τον προϋπολογισμό, στη διεύθυνση της σελίδας (π.χ. `/builder?v=2&cpu=…`)· όπως κάθε διεύθυνση που ανοίγεις, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel).',
-          en: "`pcBuild`: the parts you picked in the PC Builder, with technical details such as socket, size and dimensions. Also the second drive, the number of fans, the shops you chose, and the use, resolution and budget, if you set them. A build's share link holds only the parts with their names, the second drive, the number of fans, the shops you chose, the use, the resolution and the budget, in the page address (e.g. `/builder?v=2&cpu=…`); like any address you open, it appears in the hosting provider's logs (Vercel).",
-        },
-        {
-          el: '`pcBuilds`: οι συνθέσεις που αποθηκεύεις με όνομα (έως 30): για καθεμία το όνομα, τα εξαρτήματα όπως στο `pcBuild` και η ώρα της τελευταίας αλλαγής, και ποια είναι ανοιχτή. Μένουν μόνο στον browser σου· σβήνονται αν καθαρίσεις τα δεδομένα του site στον browser.',
-          en: "`pcBuilds`: the builds you save under a name (up to 30): for each, its name, the parts as in `pcBuild` and the time of the last change, and which one is open. They stay only in your browser; clearing the site's data in your browser deletes them.",
-        },
-        {
-          el: '`bdCompare:v1`: τα προϊόντα που πρόσθεσες στη σύγκριση (έως 4 ανά κατηγορία, σε έως 3 κατηγορίες) και ποια κατηγορία είναι ανοιχτή· μόνο τα ονόματα-διευθύνσεις των προϊόντων, όχι τιμές. Μένουν μόνο στον browser σου· σβήνονται αν καθαρίσεις τα δεδομένα του site στον browser. Ο σύνδεσμος κοινοποίησης μιας σύγκρισης περιέχει μόνο αυτές τις διευθύνσεις προϊόντων, στη διεύθυνση της σελίδας (`/compare?v=1&cat=…&items=…`)· όπως κάθε διεύθυνση που ανοίγεις, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel).',
-          en: "`bdCompare:v1`: the products you added to the comparison (up to 4 per category, in up to 3 categories) and which category is open: only the products' page addresses, not prices. They stay only in your browser; clearing the site's data in your browser deletes them. A comparison's share link holds only those product addresses, in the page address (`/compare?v=1&cat=…&items=…`); like any address you open, it appears in the hosting provider's logs (Vercel).",
-        },
-      ],
+      // One row per STORED_KEYS key, the key in backticks (tests/unit/myData.test.ts reads this file).
+      table: {
+        head: [{ el: 'Τι', en: 'What' }, { el: 'Τι κρατά', en: 'What it keeps' }, { el: 'Πόσο', en: 'How long' }],
+        rows: [
+          [{ el: 'Γλώσσα `lang`', en: 'Language `lang`' }, { el: 'Ελληνικά ή αγγλικά.', en: 'Greek or English.' }, keep],
+          [{ el: 'Θέμα `theme`', en: 'Theme `theme`' }, { el: 'Το θέμα που διάλεξες: σκούρο, φωτεινό ή όπως η συσκευή σου.', en: 'The theme you chose: dark, light or the same as your device.' }, keep],
+          [{ el: 'Τρέχον build `pcBuild`', en: 'Current build `pcBuild`' }, {
+          el: 'Τα εξαρτήματα που έχεις διαλέξει στο PC Builder, με τα τεχνικά στοιχεία συμβατότητας (π.χ. socket, μέγεθος, διαστάσεις). Επίσης ο δεύτερος δίσκος, η ποσότητα ανεμιστήρων, τα καταστήματα που διάλεξες, και η χρήση, η ανάλυση και ο προϋπολογισμός, αν τα όρισες. Ο σύνδεσμος κοινοποίησης μιας σύνθεσης περιέχει μόνο τα εξαρτήματα με τα ονόματά τους, τον δεύτερο δίσκο, την ποσότητα ανεμιστήρων, τα καταστήματα που διάλεξες, τη χρήση, την ανάλυση και τον προϋπολογισμό, στη διεύθυνση της σελίδας (π.χ. `/builder?v=2&cpu=…`)· όπως κάθε διεύθυνση που ανοίγεις, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel).',
+          en: "The parts you picked in the PC Builder, with technical details such as socket, size and dimensions. Also the second drive, the number of fans, the shops you chose, and the use, resolution and budget, if you set them. A build's share link holds only the parts with their names, the second drive, the number of fans, the shops you chose, the use, the resolution and the budget, in the page address (e.g. `/builder?v=2&cpu=…`); like any address you open, it appears in the hosting provider's logs (Vercel).",
+          }, keep],
+          [{ el: 'Αποθηκευμένα builds `pcBuilds`', en: 'Saved builds `pcBuilds`' }, {
+          el: 'Οι συνθέσεις που αποθηκεύεις με όνομα (έως 30): για καθεμία το όνομα, τα εξαρτήματα όπως στο `pcBuild` και η ώρα της τελευταίας αλλαγής, και ποια είναι ανοιχτή. Μένουν μόνο στον browser σου· σβήνονται αν καθαρίσεις τα δεδομένα του site στον browser.',
+          en: "The builds you save under a name (up to 30): for each, its name, the parts as in `pcBuild` and the time of the last change, and which one is open. They stay only in your browser; clearing the site's data in your browser deletes them.",
+          }, keep],
+          [{ el: 'Σύγκριση `bdCompare:v1`', en: 'Comparison `bdCompare:v1`' }, {
+          el: 'Τα προϊόντα που πρόσθεσες στη σύγκριση (έως 4 ανά κατηγορία, σε έως 3 κατηγορίες) και ποια κατηγορία είναι ανοιχτή· μόνο τα ονόματα-διευθύνσεις των προϊόντων, όχι τιμές. Μένουν μόνο στον browser σου· σβήνονται αν καθαρίσεις τα δεδομένα του site στον browser. Ο σύνδεσμος κοινοποίησης μιας σύγκρισης περιέχει μόνο αυτές τις διευθύνσεις προϊόντων, στη διεύθυνση της σελίδας (`/compare?v=1&cat=…&items=…`)· όπως κάθε διεύθυνση που ανοίγεις, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel).',
+          en: "The products you added to the comparison (up to 4 per category, in up to 3 categories) and which category is open: only the products' page addresses, not prices. They stay only in your browser; clearing the site's data in your browser deletes them. A comparison's share link holds only those product addresses, in the page address (`/compare?v=1&cat=…&items=…`); like any address you open, it appears in the hosting provider's logs (Vercel).",
+          }, keep],
+          [{ el: 'Η λίστα μου `pfList:v1`', en: 'My list `pfList:v1`' }, {
+          el: 'Η λίστα «Η λίστα μου» (έως 50 προϊόντα): για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), η ημερομηνία που το αποθήκευσες και η χαμηλότερη τιμή του εκείνη τη μέρα, ώστε να δείχνουμε πόσο άλλαξε από τότε. Μένει μόνο στον browser σου· σβήνεται αν καθαρίσεις τα δεδομένα του site στον browser. Ο σύνδεσμος κοινοποίησης της λίστας περιέχει μόνο τις διευθύνσεις των προϊόντων, στη διεύθυνση της σελίδας (`/list?items=…`)· όπως κάθε διεύθυνση που ανοίγεις, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel). Όποιος ανοίξει τον σύνδεσμο βλέπει τη λίστα μόνο για ανάγνωση και τίποτα δεν αποθηκεύεται στον browser του αν δεν πατήσει «Πρόσθεσέ τα στη λίστα μου».',
+          en: "The products behind \"My list\" (up to 50): for each, its page address (category and address name), the date you saved it and its lowest price that day, so we can show how much it changed since. It stays only in your browser; clearing the site's data in your browser deletes it. The list's share link holds only the products' addresses, in the page address (`/list?items=…`); like any address you open, it appears in the hosting provider's logs (Vercel). Whoever opens the link sees the list read-only, and nothing is saved in their browser unless they press \"Add them to my list\".",
+          }, keep],
+          [{ el: 'Είδες πρόσφατα `pfRecent:v1`', en: 'Recently viewed `pfRecent:v1`' }, {
+          el: '«Είδες πρόσφατα» στην αρχική: τα τελευταία 8 προϊόντα που άνοιξες, για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), το όνομά του και η ημερομηνία· όχι τιμές. Μένει μόνο στον browser σου· το κουμπί «Καθάρισε» στην αρχική το σβήνει, όπως και το καθάρισμα των δεδομένων του site στον browser.',
+          en: '"Recently viewed" on the home page: the last 8 products you opened, for each its page address (category and address name), its name and the date; no prices. It stays only in your browser; the "Clear" button on the home page deletes it, as does clearing the site\'s data in your browser.',
+          }, keep],
+        ],
+      },
     },
     {
+      id: 'statistics',
+      icon: Gauge,
       heading: { el: 'Στατιστικά επισκεψιμότητας', en: 'Visitor statistics' },
       paragraphs: [
         {
@@ -219,15 +449,19 @@ export const PRIVACY: InfoPageContent = {
       ],
     },
     {
-      heading: { el: 'Σύνδεσμοι προς καταστήματα', en: 'Links to shops' },
+      id: 'links',
+      icon: LinkIcon,
+      heading: { el: 'Σύνδεσμοι προς πηγές και καταστήματα', en: 'Links to sources and shops' },
       paragraphs: [
         {
-          el: 'Οι σύνδεσμοι οδηγούν σε sites τρίτων (Skroutz, BestPrice, Snif, Shopflix, e-shop.gr), που έχουν τις δικές τους πολιτικές απορρήτου και cookies.',
-          en: 'Links lead to third-party sites (Skroutz, BestPrice, Snif, Shopflix, e-shop.gr), which have their own privacy and cookie policies.',
+          el: 'Οι σύνδεσμοι οδηγούν σε sites τρίτων (Skroutz, BestPrice, Snif, Shopflix, e-shop.gr), που έχουν τις δικές τους πολιτικές απορρήτου και cookies. Δεν παίρνουμε προμήθεια και δεν προσθέτουμε κωδικούς παρακολούθησης στους συνδέσμους.',
+          en: 'Links lead to third-party sites (Skroutz, BestPrice, Snif, Shopflix, e-shop.gr), which have their own privacy and cookie policies. We take no commission and add no tracking codes to the links.',
         },
       ],
     },
     {
+      id: 'rights',
+      icon: ShieldCheck,
       heading: { el: 'Τα δικαιώματά σου', en: 'Your rights' },
       paragraphs: [
         {
@@ -250,23 +484,85 @@ export const PRIVACY: InfoPageContent = {
       ],
     },
     {
+      id: 'exercise',
+      icon: Mail,
       heading: { el: 'Άσκηση δικαιωμάτων', en: 'Using your rights' },
       paragraphs: [
         {
-          el: `Επειδή το BuildDraft.gr δεν κρατά προσωπικά σου δεδομένα, τα περισσότερα αιτήματα αφορούν τα αρχεία καταγραφής της φιλοξενίας. Στείλε το αίτημά σου στο ${mail} και θα απαντήσουμε μέσα σε έναν μήνα. Τα στοιχεία που είναι αποθηκευμένα στον browser σου τα διαγράφεις εσύ, καθαρίζοντας τα δεδομένα του site από τις ρυθμίσεις του browser.`,
-          en: `Because BuildDraft.gr keeps no personal data about you, most requests concern the hosting logs. Send your request to ${mail} and we will reply within one month. You can delete what is stored in your browser yourself by clearing the site's data in your browser settings.`,
+          el: `Επειδή το PioFthina δεν κρατά προσωπικά σου δεδομένα, τα περισσότερα αιτήματα αφορούν τα αρχεία καταγραφής της φιλοξενίας. Στείλε το αίτημά σου στο ${mail} και θα απαντήσουμε μέσα σε έναν μήνα. Τα στοιχεία που είναι αποθηκευμένα στον browser σου τα διαγράφεις εσύ, καθαρίζοντας τα δεδομένα του site από τις ρυθμίσεις του browser.`,
+          en: `Because PioFthina keeps no personal data about you, most requests concern the hosting logs. Send your request to ${mail} and we will reply within one month. You can delete what is stored in your browser yourself by clearing the site's data in your browser settings.`,
         },
       ],
     },
     {
+      id: 'changes',
+      icon: History,
       heading: { el: 'Αλλαγές στην πολιτική', en: 'Changes to this policy' },
       paragraphs: [
         {
-          el: 'Αν η πολιτική αλλάξει, η νέα εκδοχή θα δημοσιεύεται εδώ με νέα ημερομηνία.',
-          en: 'If this policy changes, the new version will be published here with a new date.',
+          el: 'Αν η πολιτική αλλάξει, η νέα εκδοχή θα δημοσιεύεται εδώ, με νέα ημερομηνία στην κορυφή της σελίδας.',
+          en: 'If this policy changes, the new version will be published here, with a new date at the top of the page.',
         },
       ],
     },
   ],
-  footnote: { el: `Τελευταία ενημέρωση: ${updated}`, en: `Last updated: ${updated}` },
+  side: contactSide(
+    { el: 'Έχεις ερώτηση;', en: 'Have a question?' },
+    { el: 'Γράψε μας για ό,τι αφορά τα δεδομένα σου.', en: 'Write to us about anything to do with your data.' },
+    PAGE.contact.title,
+  ),
+};
+
+/** The privacy page's hero line (board meta): the date of this text and who is responsible for it. */
+export const PRIVACY_META = (lang: Lang) =>
+  `${lang === 'el' ? 'Τελευταία ενημέρωση' : 'Last updated'}: ${new Date(PRIVACY_UPDATED).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} · ${lang === 'el' ? 'Υπεύθυνος' : 'Controller'}: ${OWNER_NAME[lang]}`;
+
+/** Terms of use (G1). Short on purpose: the four points of the brief and nothing more; the owner approves the wording. */
+export const TERMS: InfoPageContent = {
+  sections: [
+    {
+      id: 'prices',
+      icon: Tag,
+      heading: { el: 'Οι τιμές', en: 'Prices' },
+      paragraphs: [
+        {
+          el: 'Οι τιμές και τα στοιχεία που δείχνουμε είναι ενδεικτικά και δίνονται χωρίς εγγύηση: μπορεί να έχουν αλλάξει από την τελευταία ενημέρωση ή να περιέχουν λάθη. Δες [πώς βγαίνουν οι τιμές](/how-prices).',
+          en: 'The prices and details we show are indicative and given with no guarantee: they may have changed since the last update or contain mistakes. See [how prices work](/how-prices).',
+        },
+      ],
+    },
+    {
+      id: 'purchase',
+      icon: ShoppingCart,
+      heading: { el: 'Η αγορά', en: 'Buying' },
+      paragraphs: [
+        {
+          el: 'Δεν πουλάμε προϊόντα. Η αγορά γίνεται στο κατάστημα, με την τιμή και τους όρους του καταστήματος. Πριν αγοράσεις, έλεγξε την τιμή, τα μεταφορικά και τη διαθεσιμότητα στο κατάστημα.',
+          en: 'We do not sell products. The purchase happens at the shop, at the shop’s own price and on its own terms. Before you buy, check the price, the shipping and the availability at the shop.',
+        },
+      ],
+    },
+    {
+      id: 'license',
+      icon: Scale,
+      heading: { el: 'Άδεια του κώδικα', en: 'Code license' },
+      paragraphs: [
+        {
+          el: `Ο κώδικας του PioFthina είναι διαθέσιμος στο [GitHub](${REPO_URL}) με την άδεια PolyForm Noncommercial 1.0.0: μπορείς να τον διαβάσεις και να τον χρησιμοποιήσεις για μη εμπορικούς σκοπούς. Για εμπορική χρήση χρειάζεται η άδεια του δημιουργού.`,
+          en: `The PioFthina code is available on [GitHub](${REPO_URL}) under the PolyForm Noncommercial 1.0.0 license: you may read it and use it for non-commercial purposes. Commercial use needs the creator's permission.`,
+        },
+      ],
+    },
+    {
+      id: 'trademarks',
+      icon: ShieldCheck,
+      heading: { el: 'Εμπορικά σήματα', en: 'Trademarks' },
+      paragraphs: [
+        {
+          el: 'Τα ονόματα, τα εμπορικά σήματα και οι φωτογραφίες των προϊόντων ανήκουν στους κατόχους τους. Το PioFthina δεν συνδέεται με κανένα κατάστημα, πηγή τιμών ή κατασκευαστή.',
+          en: 'Names, trademarks and product photos belong to their owners. PioFthina is not affiliated with any shop, price source or manufacturer.',
+        },
+      ],
+    },
+  ],
 };

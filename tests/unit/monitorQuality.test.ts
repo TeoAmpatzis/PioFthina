@@ -12,7 +12,7 @@ import { slotOf } from '../../src/lib/pick';
 import { REGISTRY } from '../../src/lib/registry';
 import { SLOTS } from '../../src/lib/slots';
 import { modelSlug, slugLookup } from '../../src/lib/slug';
-import { specGroups } from '../../src/ui/specs';
+import { specGroups } from '../../src/ui/specGroups';
 import type { Category, Latest, MonitorListing, SourceName } from '../../src/types';
 
 interface CorpusRow {

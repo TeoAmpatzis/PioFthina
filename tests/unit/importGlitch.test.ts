@@ -18,7 +18,7 @@ import {
   untrustedPoints,
   withoutSharedLow,
 } from '../../src/lib/dips';
-import { lowSentence } from '../../src/lib/priceSummary';
+import { lowSentence } from '../../src/lib/lowSentence';
 import type { Category, HistoryPoint, History, Imported, Latest, ModelEntry } from '../../src/types';
 
 const read = <T>(cat: string, f: string, fb: T): T => {
