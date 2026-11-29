@@ -1,7 +1,7 @@
 // Tests for named saved builds (task 8, answer 12): localStorage `pcBuilds`, the active one mirrored to `pcBuild`.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readBuild, setPart, writeBuild } from '../../src/lib/buildStore';
-import { MAX_BUILDS, NOT_STORED_TEXT, closeActive, duplicateBuild, openBuild, readSavedBuilds, removeBuild, renameBuild, saveBuildAs } from '../../src/lib/savedBuilds';
+import { MAX_BUILDS, NOT_STORED_TEXT, closeActive, duplicateBuild, onSavedChange, openBuild, readSavedBuilds, removeBuild, renameBuild, saveBuildAs, setActive } from '../../src/lib/savedBuilds';
 
 function stubStorage(initial: Record<string, string> = {}) {
   const data = { ...initial };
@@ -123,5 +123,39 @@ describe('named builds', () => {
     expect(() => setPart('cpu', { key: 'a' })).not.toThrow();
     expect(openBuild('nope')).toBe(false);
     expect(renameBuild('nope', 'x')).toBe(false);
+  });
+});
+
+describe('builder title follows the open saved build', () => {
+  it('every change of pcBuilds is announced: save, delete, detach, reopen', () => {
+    writeBuild({ parts: { cpu: { key: 'a' } } });
+    const seen = vi.fn();
+    const stop = onSavedChange(seen);
+    const id = idOf(saveBuildAs('Gaming'));
+    removeBuild(id);
+    expect(seen).toHaveBeenCalledTimes(2);
+    expect(readSavedBuilds().active).toBeNull();
+    stop();
+    renameBuild(idOf(saveBuildAs('B')), 'C');
+    expect(seen).toHaveBeenCalledTimes(2);
+  });
+  it('New PC: detached first, so the empty build never overwrites the saved one; Undo reopens it', () => {
+    writeBuild({ parts: { cpu: { key: 'a' } } });
+    const id = idOf(saveBuildAs('Gaming'));
+    closeActive();
+    writeBuild({ parts: {} });
+    expect(readSavedBuilds().builds[id].build.parts).toEqual({ cpu: { key: 'a' } });
+    expect(setActive(id)).toBe(true);
+    writeBuild({ parts: { cpu: { key: 'a' } } });
+    expect(readSavedBuilds().active).toBe(id);
+    expect(setActive('gone')).toBe(false);
+  });
+  it('Undo of New PC after the saved build was deleted: setActive ignores the missing id', () => {
+    writeBuild({ parts: { cpu: { key: 'a' } } });
+    const id = idOf(saveBuildAs('Gaming'));
+    closeActive();
+    removeBuild(id);
+    expect(setActive(id)).toBe(false);
+    expect(readSavedBuilds()).toEqual({ v: 1, active: null, builds: {} });
   });
 });
