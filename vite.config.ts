@@ -18,8 +18,9 @@ const vercel = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url)
 const securityHeaders = Object.fromEntries((vercel.headers.find((h) => h.source === '/(.*)')?.headers ?? []).map((h) => [h.key, h.value]));
 
 /**
- * Real URLs: the host answers unknown addresses with 404.html (vercel.json rewrites only the app's own
- * addresses to index.html), so 404.html is the app itself, which then shows its 404 page.
+ * Real URLs: the host answers unknown addresses with 404.html (vercel.json rewrites only the app's own top-level
+ * addresses to index.html; every product has its own file), so 404.html is the app itself, which then moves an old
+ * renamed product address to its new one or shows its 404 / "gone" page, with the status 404.
  */
 function notFoundPage(): Plugin {
   let outDir = 'dist';

@@ -75,13 +75,16 @@ describe('old v1 links redirect with every parameter', () => {
 
 describe('vercel.json serves exactly the app\'s addresses', () => {
   const vercel = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')) as { rewrites: { source: string; destination: string }[] };
-  // The two shapes used: "/:name(a|b)" and "/:name(a|b)/:slug".
+  // The shape used: "/:name(a|b)".
   const toRegex = (source: string) =>
     new RegExp(`^${source.replace(/:\w+\(([^)]+)\)/g, '($1)').replace(/:\w+\*/g, '.*').replace(/:\w+/g, '[^/]+')}$`);
   const app = vercel.rewrites.filter((r) => r.destination === '/index.html').map((r) => toRegex(r.source));
   const served = (path: string) => path === '/' || app.some((re) => re.test(path));
   it.each(APP_SEGMENTS.map((s) => `/${s}`))('%s', (path) => expect(served(path)).toBe(true));
-  it.each(CATEGORY_LIST.map((c) => `/${c}/some-model`))('%s', (path) => expect(served(path)).toBe(true));
+  // Product addresses are files (dist/<cat>/<slug>/index.html, src/lib/staticPages.ts), so a rewrite is not needed for them
+  // and would answer a slug that does not exist with 200 (a soft 404, QA audit finding 3): they fall to 404.html (status 404,
+  // the app itself, which moves an old renamed slug to its new address and shows the "gone" page for the rest).
+  it.each(CATEGORY_LIST.map((c) => `/${c}/some-model`))('%s is left to the host (404.html when no file)', (path) => expect(served(path)).toBe(false));
   it.each(['/gpus', '/_preview', '/builder/x', '/data/x', '/gpu/a/b'])('%s is a 404', (path) => expect(served(path)).toBe(false));
   it('keeps v2 deploys switched off', () => expect(JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')).git.deploymentEnabled.v2).toBe(false));
 });
