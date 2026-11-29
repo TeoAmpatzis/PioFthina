@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Category } from '../../types';
 import { encodeRef, type CompareRef } from './refs';
-import { addRef, clearGroup, onOtherTabs, readState, removeRef, setActive, writeState, type AddResult, type CompareState } from './store';
+import { addRef, clearGroup, onOtherTabs, readState, removeRef, restoreRef, setActive, writeState, type AddResult, type CompareState } from './store';
 
 /** Why the last add was refused; the tray shows it for a few seconds. */
 export type Notice = { kind: Exclude<AddResult, 'added' | 'duplicate'>; cat: Category } | null;
@@ -61,6 +61,12 @@ export function compareAdd(ref: CompareRef): AddResult {
   return result;
 }
 export const compareRemove = (ref: CompareRef) => commit(removeRef(state, ref));
+/** Removes the product; the returned function puts it back at its place (the toast's Undo). */
+export function compareRemoveWithUndo(ref: CompareRef): () => void {
+  const index = state.groups[ref.cat]?.findIndex((r) => encodeRef(r) === encodeRef(ref)) ?? -1;
+  commit(removeRef(state, ref));
+  return () => commit(restoreRef(state, ref, index));
+}
 export const compareClear = (cat: Category) => commit(clearGroup(state, cat));
 export const compareActivate = (cat: Category) => commit(setActive(state, cat));
 export const dismissNotice = () => say(null);

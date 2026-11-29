@@ -6,9 +6,10 @@
 // build" (key, engine fields, data date), and the page stays where it is: a confirmation with a link to the builder.
 import { ArrowDown } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { addToBuild, candidateForSelection, cpuVersion, fitCandidates, fitView, mainCandidate, slotAction, withVersion, type FitState } from '../../lib/buildFit';
+import { addWithUndo, candidateForSelection, cpuVersion, fitCandidates, fitView, mainCandidate, slotAction, withVersion, type FitState } from '../../lib/buildFit';
 import type { ProductSelection } from '../../lib/productSelection';
 import { tr, useLang, type Text } from '../../lib/i18n';
+import { showToast } from '../../lib/toast';
 import type { Slot } from '../../lib/slots';
 import { useBuildCheck } from '../../lib/useBuildCheck';
 import { CATS } from '../../shell/nav';
@@ -37,7 +38,13 @@ export function useModelFit(slot: Slot, entry: ModelEntry, builtAt: string, sele
       if (c?.key !== key) return;
       if (!c?.offered) return;
       const name = slot === 'cpu' ? withVersion(c.part.name, key) : c.part.name;
-      setAdded({ key, replaced: addToBuild(slot, c, builtAt, chosen) !== null, name });
+      const { replaced, undo } = addWithUndo(slot, c, builtAt, chosen);
+      // A replacement changes a part the visitor chose before: said on screen, with Undo (QA audit finding 4).
+      if (replaced) {
+        const say = (l: 'el' | 'en') => FIT.replacedNamed[l].replace('{name}', typeof name === 'string' ? name : name[l]);
+        showToast({ el: say('el'), en: say('en') }, undo);
+      }
+      setAdded({ key, replaced: replaced !== null, name });
     },
     [cands, slot, builtAt, selection, entry],
   );

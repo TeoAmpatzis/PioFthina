@@ -13,7 +13,7 @@ export const PRODUCT = {
   makers: { el: '{n} κατασκευαστές', en: '{n} makers' },
   fromSources: { el: '{p} από {n} πηγές', en: '{p} from {n} sources' },
   fromSource: { el: '{p} από 1 πηγή', en: '{p} from 1 source' },
-  watch: { el: 'Παρακολούθησε', en: 'Watch' },
+  watch: { el: 'Στη λίστα μου', en: 'Save to my list' },
   watching: { el: 'Στη λίστα σου', en: 'In your list' },
   similar: { el: 'Δες παρόμοια', en: 'See similar' },
   toShop: { el: 'Στο κατάστημα', en: 'To the shop' },

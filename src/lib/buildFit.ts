@@ -187,6 +187,15 @@ export function addToBuild(slot: Slot, cand: FitCandidate, builtAt: string, sele
   return before && changed ? before : null;
 }
 
+/** `addToBuild` and what puts the build's slot back as it was (the toast's Undo). */
+export function addWithUndo(slot: Slot, cand: FitCandidate, builtAt: string, selection?: ProductSelection): { replaced: StoredPart | null; undo: () => void } {
+  const before = readBuild();
+  const part = before.parts[slot];
+  const offer = before.offers?.[slot];
+  const replaced = addToBuild(slot, cand, builtAt, selection);
+  return { replaced, undo: () => setPart(slot, part ?? null, offer) };
+}
+
 /** The saved build has at least one part (the product page shows its fit section only then). */
 export const hasParts = (b: StoredBuild): boolean => Object.keys(b.parts).length > 0;
 

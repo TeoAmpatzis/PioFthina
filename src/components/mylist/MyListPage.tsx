@@ -9,6 +9,7 @@ import { formatPrice } from '../../lib/format';
 import { fill, tr, useLang } from '../../lib/i18n';
 import { productImage } from '../../lib/images';
 import { LIST_MAX, useMyList, type ListItem } from '../../lib/myList';
+import { showToast } from '../../lib/toast';
 import { parseShare, shareSearch } from '../../lib/myListShare';
 import { headlinePrice } from '../../lib/priceHeadline';
 import { navigate, useQuery } from '../../lib/router';
@@ -147,7 +148,7 @@ type Order = 'saved' | 'fall' | 'cheap';
 export default function MyListPage() {
   const lang = useLang();
   const query = useQuery();
-  const { items, has, toggle, add } = useMyList();
+  const { items, has, remove, add } = useMyList();
   const shared = useMemo(() => parseShare(query), [query]);
   const rows: Pick<ListItem, 'cat' | 'slug'>[] = shared ?? items;
   const get = useEntries(rows);
@@ -305,7 +306,7 @@ export default function MyListPage() {
                   <ul className="list-items">
                     {shown.map((r) => {
                       const saved = shared ? undefined : items.find((i) => i.cat === r.cat && i.slug === r.slug);
-                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} onRemove={saved ? () => toggle(saved) : undefined} />;
+                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} onRemove={saved ? () => { const l = get(r); const name = l?.status === 'ok' ? l.entry.chip : r.slug.replace(/-/g, ' '); showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved)); } : undefined} />;
                     })}
                   </ul>
                 </section>

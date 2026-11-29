@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addItems, LIST_MAX, readList, toggleItem } from '../../src/lib/myList';
+import { addItems, LIST_MAX, readList, restoreItem, toggleItem } from '../../src/lib/myList';
 import { parseShare, shareSearch } from '../../src/lib/myListShare';
 
 const store = (v: string | null) => ({ getItem: () => v });
@@ -21,14 +21,31 @@ describe('my list storage', () => {
     expect(readList(store(JSON.stringify({ v: 1, items: [item('toaster', 'a'), item('gpu', 'a'), item('gpu', 'a')] })))).toEqual([item('gpu', 'a')]);
     expect(readList(store(JSON.stringify({ v: 1, items: many })))).toHaveLength(LIST_MAX);
   });
-  it('toggle adds first, removes when present, keeps at most LIST_MAX', () => {
+  it('the 51st heart is refused, never a silent eviction: the full list comes back as the same array', () => {
+    let full: ReturnType<typeof toggleItem> = [];
+    for (let i = 0; i < LIST_MAX; i++) full = toggleItem(full, { cat: 'cpu', slug: `c${i}`, savedPrice: 100 }, '2026-11-18');
+    expect(full).toHaveLength(LIST_MAX);
+    expect(toggleItem(full, { cat: 'cpu', slug: 'one-more', savedPrice: 100 }, '2026-11-19')).toBe(full);
+    // a product already on the full list can still be taken off
+    expect(toggleItem(full, { cat: 'cpu', slug: 'c3', savedPrice: 100 }, '2026-11-19')).toHaveLength(LIST_MAX - 1);
+  });
+  it('restoreItem (Undo) puts a removed item back at its place, and only once', () => {
+    let l: ReturnType<typeof toggleItem> = [];
+    for (const s of ['a', 'b', 'c']) l = toggleItem(l, { cat: 'cpu', slug: s, savedPrice: 100 }, '2026-11-18'); // c, b, a
+    const b = l[1];
+    const without = l.filter((i) => i !== b);
+    expect(restoreItem(without, b, 1).map((i) => i.slug)).toEqual(['c', 'b', 'a']);
+    expect(restoreItem(l, b, 1)).toBe(l);
+    expect(restoreItem(without, b, 99).map((i) => i.slug)).toEqual(['c', 'a', 'b']);
+  });
+  it('toggle adds first, removes when present, never goes past LIST_MAX', () => {
     const one = toggleItem([], { cat: 'gpu', slug: 'a', savedPrice: 500 }, '2026-11-18');
     expect(one).toHaveLength(1);
     expect(toggleItem(one, { cat: 'gpu', slug: 'a', savedPrice: 480 }, '2026-11-19')).toEqual([]);
     let many = one;
     for (let i = 0; i < LIST_MAX + 5; i++) many = toggleItem(many, { cat: 'cpu', slug: `c${i}`, savedPrice: 100 }, '2026-11-18');
     expect(many).toHaveLength(LIST_MAX);
-    expect(many[0].slug).toBe(`c${LIST_MAX + 4}`);
+    expect(many[0].slug).toBe(`c${LIST_MAX - 2}`); // the later ones were refused
   });
   it('addItems only adds: a saved item, or a repeat inside the batch, is skipped and never removed', () => {
     const saved = toggleItem([], { cat: 'gpu', slug: 'a', savedPrice: 500 }, '2026-11-18');

@@ -50,11 +50,22 @@ export function readList(storage?: Pick<Storage, 'getItem'>): ListItem[] {
   }
 }
 
-/** In the list → out; else in, first, and the oldest fall off beyond LIST_MAX. */
+/**
+ * In the list → out; else in, first. A full list is returned unchanged (the same array): nothing is ever pushed out
+ * silently (owner 2026-11-29), the caller says the list is full.
+ */
 export function toggleItem(items: ListItem[], item: Omit<ListItem, 'savedAt'>, now: string): ListItem[] {
   const same = (i: Pick<ListItem, 'cat' | 'slug'>) => i.cat === item.cat && i.slug === item.slug;
   if (items.some(same)) return items.filter((i) => !same(i));
-  return [{ cat: item.cat, slug: item.slug, savedAt: now, savedPrice: item.savedPrice }, ...items].slice(0, LIST_MAX);
+  if (items.length >= LIST_MAX) return items;
+  return [{ cat: item.cat, slug: item.slug, savedAt: now, savedPrice: item.savedPrice }, ...items];
+}
+
+/** Puts a removed item back at its old place (Undo); nothing when it is back already or the list is full. */
+export function restoreItem(items: ListItem[], item: ListItem, index: number): ListItem[] {
+  if (items.length >= LIST_MAX || items.some((i) => i.cat === item.cat && i.slug === item.slug)) return items;
+  const at = Math.min(Math.max(index, 0), items.length);
+  return [...items.slice(0, at), item, ...items.slice(at)];
 }
 
 /** Add only: items already on the list and repeats inside `news` are skipped (never removed), the first of `news` ends up first, and only the room left is used so no saved item falls off. */
@@ -107,16 +118,34 @@ function subscribe(l: () => void) {
   };
 }
 
-const toggle = (item: Omit<ListItem, 'savedAt'>) => commit(toggleItem(state, item, new Date().toISOString().slice(0, 10)));
+export type ToggleResult = 'added' | 'removed' | 'full';
+
+const toggle = (item: Omit<ListItem, 'savedAt'>): ToggleResult => {
+  const next = toggleItem(state, item, new Date().toISOString().slice(0, 10));
+  if (next === state) return 'full';
+  const had = state.length > next.length;
+  commit(next);
+  return had ? 'removed' : 'added';
+};
+
+/** Removes an item and returns what Undo needs: puts it back where it was. */
+const removeWithUndo = (item: ListItem): (() => void) => {
+  const index = state.findIndex((i) => i.cat === item.cat && i.slug === item.slug);
+  const gone = state[index];
+  if (index >= 0) commit(state.filter((_, k) => k !== index));
+  return () => commit(restoreItem(state, gone ?? item, Math.max(index, 0)));
+};
 
 const add = (news: Omit<ListItem, 'savedAt'>[]) => commit(addItems(state, news, new Date().toISOString().slice(0, 10)));
 
 export function useMyList(): {
   items: ListItem[];
   has(cat: Category, slug: string): boolean;
-  toggle(item: Omit<ListItem, 'savedAt'>): void;
+  toggle(item: Omit<ListItem, 'savedAt'>): ToggleResult;
+  /** Removes `item`; the returned function puts it back at its place. */
+  remove(item: ListItem): () => void;
   add(news: Omit<ListItem, 'savedAt'>[]): void;
 } {
   const items = useSyncExternalStore(subscribe, () => state);
-  return useMemo(() => ({ items, has: (cat, slug) => items.some((i) => i.cat === cat && i.slug === slug), toggle, add }), [items]);
+  return useMemo(() => ({ items, has: (cat, slug) => items.some((i) => i.cat === cat && i.slug === slug), toggle, remove: removeWithUndo, add }), [items]);
 }

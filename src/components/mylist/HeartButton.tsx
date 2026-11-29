@@ -4,13 +4,14 @@ import { Heart } from 'lucide-react';
 import { useEffect } from 'react';
 import { tr, useLang, type Text } from '../../lib/i18n';
 import { useMyList } from '../../lib/myList';
+import { showToast } from '../../lib/toast';
 import type { Category } from '../../types';
 import { LIST } from './myListStrings';
 import { useDrops } from './useDrops';
 
 /**
  * `price` is the model's cheapest product price now (no shipping): what the list compares later prices with.
- * `labels` (product page, V4 board): visible words for off / on («Παρακολούθησε» / «Στη λίστα σου») beside the heart.
+ * `labels` (product page, V4 board): visible words for off / on («Στη λίστα μου» / «Στη λίστα σου») beside the heart.
  */
 export function HeartButton({ cat, slug, price, name, labels }: { cat: Category; slug: string; price: number; name: string; labels?: [Text, Text] }) {
   const lang = useLang();
@@ -24,7 +25,9 @@ export function HeartButton({ cat, slug, price, name, labels }: { cat: Category;
       title={label}
       data-heart={`${cat}/${slug}`}
       className={labels ? 'ui-btn ui-btn--secondary tap' : `ui-btn ui-btn--ghost ui-btn--icon tap-square h-11 w-11 ${on ? 'text-heart' : ''}`}
-      onClick={() => toggle({ cat, slug, savedPrice: price })}
+      onClick={() => {
+        if (toggle({ cat, slug, savedPrice: price }) === 'full') showToast(LIST.heartFull);
+      }}
     >
       <Heart className={`h-5 w-5 ${labels ? 'text-heart' : ''}`} fill={on ? 'currentColor' : 'none'} aria-hidden="true" />
       {labels && <span>{tr(lang, labels[on ? 1 : 0])}</span>}

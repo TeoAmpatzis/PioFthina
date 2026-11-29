@@ -167,3 +167,29 @@ test('a full list loads at most 12 model chunks outside /list, and every item on
   await expect(page.locator('[data-list-item]').getByText('Δεν πουλιέται πια')).toHaveCount(50, { timeout: 30_000 });
   console.log(`model chunks: home ${home.size}; the whole run with /list ${new Set(seen).size}`);
 });
+
+test('Remove on the list is undoable from the toast, and Undo puts the product back at its place', async ({ page }) => {
+  const slug = await firstGpu(page);
+  await seed(page, [{ cat: 'gpu', slug, savedPrice: 100 }, ...fake(2)]);
+  await page.goto('/list');
+  await expect(page.locator('[data-list-item]')).toHaveCount(3);
+  await page.locator(`[data-list-item="gpu/${slug}"]`).getByRole('button', { name: /^Αφαίρεση από τη λίστα/ }).click();
+  await expect(page.locator('[data-list-item]')).toHaveCount(2);
+  await page.locator('[data-toast-undo]').click();
+  await expect(page.locator('[data-list-item]')).toHaveCount(3);
+  expect(JSON.parse((await stored(page))!).items[0]).toMatchObject({ slug });
+});
+
+test('the 51st heart is refused with a message and nothing is pushed out', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const slug = await firstGpu(page);
+  await seed(page, fake(50));
+  await page.goto(`/gpu/${slug}`);
+  const heart = page.locator('[data-heart-slot] button');
+  await heart.click();
+  await expect(heart).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.ui-pop').getByText('Η λίστα σου έχει ήδη 50 προϊόντα. Αφαίρεσε ένα για να προσθέσεις άλλο.')).toBeVisible();
+  const items = JSON.parse((await stored(page))!).items;
+  expect(items).toHaveLength(50);
+  expect(items.some((i: { slug: string }) => i.slug === slug)).toBe(false);
+});

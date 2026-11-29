@@ -176,9 +176,9 @@ export function DismissibleToast({ text, onClose }: { text: Text; onClose: () =>
 }
 
 /** Where toasts appear; screen readers announce them politely. */
-export function ToastRegion({ children }: { children: ReactNode }) {
+export function ToastRegion({ children, className = '', silent = false }: { children: ReactNode; className?: string; silent?: boolean }) {
   return (
-    <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 [&>*]:pointer-events-auto">
+    <div {...(silent ? {} : { role: 'status', 'aria-live': 'polite' as const })} className={`pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 [&>*]:pointer-events-auto ${className}`}>
       {children}
     </div>
   );

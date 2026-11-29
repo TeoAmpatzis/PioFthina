@@ -42,6 +42,15 @@ export function removeRef(s: CompareState, ref: CompareRef): CompareState {
   return withGroups(groups, s.active);
 }
 
+/** Undo of a removal: the product goes back to its old place (when the group still has room for it). */
+export function restoreRef(s: CompareState, ref: CompareRef, index: number): CompareState {
+  const { state: next, result } = addRef(s, ref);
+  if (result !== 'added') return s;
+  const group = (next.groups[ref.cat] ?? []).slice(0, -1);
+  group.splice(Math.min(Math.max(index, 0), group.length), 0, ref);
+  return { ...next, groups: { ...next.groups, [ref.cat]: group } };
+}
+
 export function clearGroup(s: CompareState, cat: Category): CompareState {
   if (!s.groups[cat]) return s;
   const groups = { ...s.groups };
