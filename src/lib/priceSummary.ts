@@ -1,4 +1,5 @@
 import type { DailyLow } from '../types';
+import { CONFIRMED_MIN_DAYS, daysBetween, ownSince } from './deals';
 import { untrustedPoints } from './dips';
 
 // The product page's price history: the chart ranges (V4 board Product: 1 year / 6 months / 3 months / 1 month) and the
@@ -30,7 +31,7 @@ export function rangeStart(points: readonly DailyLow[], range: HistoryRange): st
 }
 
 export type MedianSummary =
-  | { kind: 'few' }
+  | { kind: 'few'; /** first day we scraped it ourselves and the days since, when there are any */ since?: string; days?: number }
   | { kind: 'ok'; dir: 'below' | 'above' | 'equal'; pct: number; median: number; price: number };
 
 /**
@@ -41,7 +42,7 @@ export type MedianSummary =
  * rounded 0 is "equal" (the one rule). With `cheapest` carrying a `dealRef`, that reference and price win: the product
  * page's pill, stat card and FAQ all call this with the page's cheapest listing.
  */
-export function medianSummary(points: readonly DailyLow[], cheapest?: { price: number; dealRef?: number | null }): MedianSummary {
+export function medianSummary(points: readonly (DailyLow & { i?: 1 })[], cheapest?: { price: number; dealRef?: number | null }): MedianSummary {
   // A Confirmed deal's own reference (the build marked it) is the usual price: the badge, the pill and the stat card say one number.
   const ref = cheapest?.dealRef;
   if (cheapest && ref != null && ref > 0) {
@@ -52,6 +53,10 @@ export function medianSummary(points: readonly DailyLow[], cheapest?: { price: n
   const line = points.filter((p) => !dips.has(p)).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
   if (!line.length) return { kind: 'few' };
   const price = line[line.length - 1];
+  // Same rule as a Confirmed deal (deals.ts dealOf): the usual price is said only once we have followed the model ourselves for 30 days.
+  const since = ownSince(line);
+  const days = since ? daysBetween(since, price.d) : undefined;
+  if (since == null || days! < CONFIRMED_MIN_DAYS) return { kind: 'few', since: since ?? undefined, days };
   const from = back(price.d, MEDIAN_DAYS); // deals.ts reference(): [today − 30 days, today)
   const window = line.filter((p) => p.d >= from && p.d < price.d).map((p) => p.min);
   if (window.length < MEDIAN_MIN_POINTS) return { kind: 'few' };

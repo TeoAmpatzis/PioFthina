@@ -12,17 +12,17 @@ const series = (prices: number[], end = '2026-10-17') => prices.map((min, i) => 
 
 describe('medianSummary', () => {
   it('uses the 30 days before today (the deal window): today 8% under the median', () => {
-    const pts = series([...Array(29).fill(100), 92]);
+    const pts = series([...Array(30).fill(100), 92]);
     expect(medianSummary(pts)).toEqual({ kind: 'ok', dir: 'below', pct: 8, median: 100, price: 92 });
   });
 
   it('above, and rounded to an integer', () => {
-    const pts = series([...Array(29).fill(100), 112.6]);
+    const pts = series([...Array(30).fill(100), 112.6]);
     expect(medianSummary(pts)).toMatchObject({ kind: 'ok', dir: 'above', pct: 13 });
   });
 
   it('a rounded 0% is "equal"', () => {
-    const pts = series([...Array(29).fill(100), 100.4]);
+    const pts = series([...Array(30).fill(100), 100.4]);
     expect(medianSummary(pts)).toMatchObject({ kind: 'ok', dir: 'equal', pct: 0 });
   });
 
@@ -46,19 +46,28 @@ describe('medianSummary', () => {
     expect(MEDIAN_DAYS).toBe(REFERENCE_DAYS);
     expect(MEDIAN_MIN_POINTS).toBe(MIN_POINTS);
     // the minimum number of earlier daily points still gives a sentence; one fewer does not
-    expect(medianSummary(series(Array(MEDIAN_MIN_POINTS + 1).fill(100)))).toMatchObject({ kind: 'ok' });
-    expect(medianSummary(series(Array(MEDIAN_MIN_POINTS).fill(100)))).toEqual({ kind: 'few' });
+    // (a first point of our own 40 days back: the 30-day rule is met, only the number of points in the window is tested)
+    const followed = (n: number) => [...series([100], day('2026-10-17', 40)), ...series(Array(n).fill(100))];
+    expect(medianSummary(followed(MEDIAN_MIN_POINTS + 1))).toMatchObject({ kind: 'ok' });
+    expect(medianSummary(followed(MEDIAN_MIN_POINTS))).toMatchObject({ kind: 'few' });
   });
 
   it('the percent equals the deal badge percent for the same history and price', () => {
-    const pts = series([...Array(29).fill(100), 85]);
-    const deal = dealOf(pts.slice(0, -1), 85, 1, pts[pts.length - 1].d)!;
+    const pts = series([...Array(30).fill(100), 85]);
+    const deal = dealOf(pts.slice(0, -1), 85, 2, pts[pts.length - 1].d)!;
     expect(medianSummary(pts)).toMatchObject({ kind: 'ok', dir: 'below', pct: deal.pct, median: deal.reference });
   });
 
   it('points older than 30 days do not count toward the minimum', () => {
     const pts = [...series(Array(60).fill(100), day('2026-10-17', 40)), ...series(Array(5).fill(100))];
-    expect(medianSummary(pts)).toEqual({ kind: 'few' });
+    expect(medianSummary(pts)).toMatchObject({ kind: 'few' });
+  });
+
+  it('under 30 days of our own record the usual price is not said: since when we track it is (owner 2026-11-29)', () => {
+    const imported = Array.from({ length: 60 }, (_, i) => ({ d: day('2026-10-17', 80 - i), min: 100, source: 'skroutz' as const, i: 1 as const }));
+    const own = series(Array(12).fill(100));
+    expect(medianSummary([...imported, ...own])).toEqual({ kind: 'few', since: own[0].d, days: 11 });
+    expect(medianSummary(own)).toEqual({ kind: 'few', since: own[0].d, days: 11 });
   });
 
   it('no points: few', () => {

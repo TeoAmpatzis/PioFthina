@@ -1,24 +1,31 @@
 // Deals from price history (design 2026-11-08 WS2). The site used to copy the shops' own discount badges, which were
 // right about a third of the time (a price flat for 30 days with a "-37%" badge, a wrong price counted as a sale).
 // A deal is decided from our own daily lows instead, the way PriceSpy and Keepa do (a reference from history, not a label):
-//   deal    price is at least DEAL_THRESHOLD under the median of the daily lows of the REFERENCE_DAYS days before today
+//   deal    price is at least DEAL_THRESHOLD under the median of the daily lows of the REFERENCE_DAYS days before today,
+//           and at most MAX_DROP under it, with offers from MIN_SHOPS sources, and our own record is REFERENCE_DAYS old
 //   lowest  price is strictly under every earlier low (our own and Skroutz's imported one) and at least LOWEST_MARGIN under that reference
 // Pure functions: `today` is a parameter, so build and tests agree.
 
 import type { DailyLow, Imported } from '../types';
-import { isDipPrice, untrustedPoints } from './dips';
+import { trustedImportedLow, untrustedPoints } from './dips';
 
 export const DEAL_THRESHOLD = 0.07;
 export const LOWEST_MARGIN = 0.03;
 export const REFERENCE_DAYS = 30;
 /** Daily lows needed in the window before a reference means anything. */
 export const MIN_POINTS = 10;
-/** Distinct shops that must list the model today (1: the history audit shows a single shop's deals are as reliable). */
-export const MIN_SHOPS = 1;
+/** Distinct shops that must list the model today (owner 2026-11-29: a deal one source states alone is not Confirmed). */
+export const MIN_SHOPS = 2;
+/** Days between the first point we scraped ourselves and today before a deal is Confirmed (owner 2026-11-29). */
+export const CONFIRMED_MIN_DAYS = REFERENCE_DAYS;
 /** History needed before "lowest" means something (src/lib/data.ts LOW_MIN_DAYS is this value). */
 export const LOWEST_MIN_DAYS = 60;
-/** A drop above this is far more often a wrong listing than a real price (a single listing has no peers for the suspect-price check); the home page and the deals page list none (src/lib/dealsFile.ts). */
-export const HOME_MAX_DROP = 50;
+/**
+ * A drop above this is far more often a wrong listing than a real price (a single listing has no peers for the suspect-price check).
+ * `dealOf` hides it (never clamps it to this value), so no badge, sort or page shows one; exactly this much still shows.
+ */
+export const MAX_DROP = 50;
+export const HOME_MAX_DROP = MAX_DROP;
 
 export interface Deal {
   /** Whole percent under the reference, e.g. 10. */
@@ -33,7 +40,7 @@ export interface Lowest {
   since: string;
 }
 
-type Point = DailyLow & { g?: 1 };
+type Point = DailyLow & { g?: 1; i?: 1 };
 
 const DAY = 864e5;
 const median = (values: number[]) => {
@@ -51,10 +58,27 @@ function reference(points: Point[] | undefined, today: string): number | null {
   return inWindow.length >= MIN_POINTS ? median(inWindow) : null;
 }
 
+/**
+ * The first day we scraped the model ourselves (a point without the import mark `i`), or null. Skroutz's imported days are
+ * one source at a higher level than our 5-shop minimum, so they say nothing about how long we have followed the price.
+ */
+export function ownSince(points: readonly { d: string; i?: 1 }[] | undefined): string | null {
+  let first: string | null = null;
+  for (const p of points ?? []) if (!p.i && (first == null || p.d < first)) first = p.d;
+  return first;
+}
+
+/** Whole days from `since` to `today`. */
+export const daysBetween = (since: string, today: string) => Math.round((Date.parse(today) - Date.parse(since)) / DAY);
+
+/** The one Confirmed rule: every badge, sort, page and file reads the deal this decides (withDeals marks the listings). */
 export function dealOf(points: Point[] | undefined, price: number, shops: number, today: string): Deal | null {
   if (shops < MIN_SHOPS) return null;
+  const since = ownSince(points);
+  if (since == null || daysBetween(since, today) < CONFIRMED_MIN_DAYS) return null;
   const ref = reference(points, today);
   if (ref == null || ref <= 0 || price > ref * (1 - DEAL_THRESHOLD)) return null;
+  if (price < ref * (1 - MAX_DROP / 100)) return null; // hidden, not clamped: a bigger drop is a wrong listing
   return { pct: Math.round((1 - price / ref) * 100), reference: ref, days: REFERENCE_DAYS };
 }
 
@@ -63,8 +87,7 @@ export function lowestOf(points: Point[] | undefined, imp: Imported[string] | un
   if (ref == null || price > ref * (1 - LOWEST_MARGIN)) return null;
   const bad = untrustedPoints(points ?? []);
   const past = (points ?? []).filter((p) => p.d < today && !bad.has(p));
-  let importedLow = typeof imp === 'object' ? imp : undefined;
-  if (importedLow?.low != null && isDipPrice(importedLow.low, bad)) importedLow = { ...importedLow, low: undefined };
+  const importedLow = trustedImportedLow(imp, points ?? [], bad);
   const since = [past[0]?.d, importedLow?.since].filter((d): d is string => !!d).sort()[0];
   if (!since || Date.parse(today) - Date.parse(since) < LOWEST_MIN_DAYS * DAY) return null;
   const earlier = Math.min(...past.map((p) => p.min), importedLow?.low ?? Infinity);

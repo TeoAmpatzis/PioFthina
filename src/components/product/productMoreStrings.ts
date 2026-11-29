@@ -66,6 +66,7 @@ export const MORE = {
   nowBelow: { el: 'τώρα είσαι {n}% κάτω από τη συνηθισμένη τιμή', en: 'now {n}% below the usual price' },
   nowEqual: { el: 'τώρα είσαι στη συνηθισμένη τιμή', en: 'now at the usual price' },
   medianFew: { el: 'Δεν υπάρχει ακόμα αρκετό ιστορικό', en: 'Not enough history yet' },
+  tracking: { el: 'Παρακολούθηση από {d} ({n} ημέρες)', en: 'Tracking since {d} ({n} days)' },
   collectingTitle: { el: 'Μαζεύουμε ιστορικό', en: 'Collecting history' },
   collecting: { el: 'Παρακολουθούμε αυτό το προϊόν από τις {d} ({n} ημέρες). Το γράφημα εμφανίζεται μόλις έχουμε 2 εβδομάδες τιμές.', en: 'We have been tracking this product since {d} ({n} days). The chart shows once we have 2 weeks of prices.' },
   watchNote: { el: 'θα δεις στη λίστα σου όταν πέσει', en: 'your list shows when it drops' },

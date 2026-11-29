@@ -66,6 +66,23 @@ export function isDipPrice(price: number, dips: Iterable<DailyLow>): boolean {
   return false;
 }
 
+/** Below this share of the history's median, an imported all-time low is a wrong price (RTX 5080: 199.29 € against ~1900 €). */
+const IMPORTED_LOW_RATIO = DIP_RATIO;
+
+/**
+ * Skroutz's imported all-time low, or undefined fields when it cannot be trusted: it is one of the model's dips, or far
+ * below everything else we know of the model (a glitch in one single product, which the cross-model checks below miss).
+ * Needs DIP_MIN_POINTS trusted points to judge; with fewer the low stands.
+ */
+export function trustedImportedLow(imp: Imported[string] | undefined, points: readonly DailyLow[], bad: ReadonlySet<DailyLow>): { d: string; low?: number; since?: string } | undefined {
+  if (typeof imp !== 'object' || imp.low == null) return typeof imp === 'object' ? imp : undefined;
+  const trusted = points.filter((p) => !bad.has(p)).map((p) => p.min).sort((a, b) => a - b);
+  const mid = trusted.length >> 1;
+  const median = trusted.length % 2 ? trusted[mid] : (trusted[mid - 1] + trusted[mid]) / 2;
+  const implausible = trusted.length >= DIP_MIN_POINTS && imp.low < IMPORTED_LOW_RATIO * median;
+  return implausible || isDipPrice(imp.low, bad) ? { ...imp, low: undefined } : imp;
+}
+
 // Task 7b: Skroutz's history import gave the very same all-time low to many unrelated models of a category
 // (115.43 € to six graphics cards from a T400 to an Arc B570; 369.59 € to CPUs, boards and drives), and wrote the same
 // value on the same day into the imported history of many models (10/09/2025: 369.59 € for 9 CPUs, between ~485 € days
