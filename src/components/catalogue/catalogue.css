@@ -309,6 +309,12 @@
   font-size: 14px;
   transition: border-color 0.15s ease;
 }
+/* iOS Safari zooms into a field under 16 px when it gets focus (QA audit, mobile). */
+@media (pointer: coarse) {
+  .catalogue-range-field input {
+    font-size: 16px;
+  }
+}
 .catalogue-range-field input:focus {
   outline: none;
   border-color: rgb(var(--brand-solid));

@@ -285,6 +285,12 @@
     color: rgb(var(--fg));
     font-size: 0.875rem;
   }
+  /* iOS Safari zooms into a field under 16 px when it gets focus (QA audit, mobile). */
+  @media (pointer: coarse) {
+    .ui-field {
+      font-size: 1rem;
+    }
+  }
   .ui-field::placeholder {
     color: rgb(var(--faint));
   }

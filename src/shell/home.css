@@ -312,9 +312,13 @@ main.site-main:has(> .home-page) {
   appearance: none;
   width: 100%;
   height: 10px;
+  /* The 10 px bar sat in a 10 px target; the padding makes it 34 px tall and the background stays on the bar (QA audit, mobile). */
+  box-sizing: content-box;
+  padding: 12px 0;
   margin: 0;
   border-radius: 6px;
   background: linear-gradient(90deg, rgb(var(--p)), rgb(var(--s)) var(--fill), rgb(var(--line)) var(--fill));
+  background-clip: content-box;
   cursor: pointer;
 }
 .home-budget input[type='range']::-webkit-slider-thumb {

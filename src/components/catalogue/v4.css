@@ -237,6 +237,16 @@
   transform-origin: bottom;
   transition: transform var(--motion-base) var(--ease-lift);
 }
+/* The low bars were 6 px tall targets: the whole histogram's height answers a tap (QA audit, mobile). */
+.cv-hist__bar {
+  position: relative;
+}
+.cv-hist__bar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 64px;
+}
 .cv-hist__bar:not([data-state='none']):hover {
   transform: scaleY(1.06);
 }
