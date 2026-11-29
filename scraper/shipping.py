@@ -31,6 +31,9 @@ from normalize import now_iso
 BUDGET = {"skroutz": 60, "bestprice": 60}
 # Seconds between two item pages of a source. BestPrice's item pages passed at 5-8 s in the specs job and got
 # 403 after ~20 pages at 1.2-2.5 s here (2026-11-29 runs); 3-5 s is the starting guess, tuned by the trial run.
+# BestPrice answers 403 after about 180 item pages in one run, whatever the pace or the IP (runs 2026-11-29, with and without WARP).
+# One allowance for the whole run, shared by every category (categories start in a rotating order), so the breaker never trips.
+RUN_LEFT = {"bestprice": 150}
 PAUSE = {"skroutz": (1.2, 2.5), "bestprice": (3.0, 5.0)}
 SHIPPING_WAITS = (15.0, 45.0)  # shorter than the default: a failed item page must not eat the run's retry allowance
 MAX_AGE = timedelta(hours=36)
@@ -107,6 +110,10 @@ def _refresh(source: str, todo: list[dict], cache: dict) -> int:
     for i, l in enumerate(todo):
         if i:
             http.polite_sleep(*PAUSE[source])
+        if source in RUN_LEFT:
+            if RUN_LEFT[source] <= 0:
+                break
+            RUN_LEFT[source] -= 1
         try:
             offer = FETCHERS[source](s, l["url"])
         except http.CircuitOpen as e:  # the source is down: the rest waits for the next run
@@ -146,7 +153,7 @@ def enrich(out_dir: Path, listings: list[dict], model_key) -> None:
             elif not _fresh(entry, cheapest, now):
                 stale[src].append(cheapest)
     stale = {src: sorted(v, key=lambda l: cache[l["id"]]["checked"]) for src, v in stale.items()}
-    batches = {src: (todo[src] + stale[src])[: BUDGET[src]] for src in FETCHERS}
+    batches = {src: (todo[src] + stale[src])[: min(BUDGET[src], RUN_LEFT.get(src, BUDGET[src]))] for src in FETCHERS}
     with ThreadPoolExecutor(max_workers=len(FETCHERS)) as pool:
         futures = {src: pool.submit(_refresh, src, batch, cache) for src, batch in batches.items() if batch}
         for src, f in futures.items():

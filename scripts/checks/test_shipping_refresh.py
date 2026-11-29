@@ -34,4 +34,12 @@ print("PASS" if ok else f"FAIL done={done} seen={len(seen)} out={out!r}")
 lo, hi = shipping.PAUSE["bestprice"]
 ok2 = all(lo <= x <= hi for x in sleeps) and lo >= 3.0
 print("PASS pace" if ok2 else f"FAIL pace {sleeps} {shipping.PAUSE}")
-sys.exit(0 if ok and ok2 else 1)
+# the run allowance is shared: it ends the loop, and the next category gets only what is left
+shipping.RUN_LEFT["bestprice"] = 3
+seen.clear()
+shipping.FETCHERS["bestprice"] = lambda s, url: seen.append(url) or {"price": 10.0, "shipping": 1.0, "total": 11.0, "merchant": "m"}
+d1 = shipping._refresh("bestprice", todo, {})
+d2 = shipping._refresh("bestprice", todo, {})
+ok3 = d1 == 3 and d2 == 0 and len(seen) == 3 and shipping.RUN_LEFT["bestprice"] == 0
+print("PASS allowance" if ok3 else f"FAIL allowance {d1} {d2} {len(seen)}")
+sys.exit(0 if ok and ok2 and ok3 else 1)
