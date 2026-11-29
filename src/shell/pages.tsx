@@ -7,6 +7,7 @@ import { StatusLine, type SourceTimes, type StaleIn } from '../ui/nav';
 import { SearchBox, type SearchSetup } from '../ui/SearchBox';
 import { UI, plural } from '../ui/strings';
 import { Wordmark } from '../ui/logos';
+import { CategoryArt, type ArtCategory } from '../ui/art';
 import { LangSwitch } from './controls';
 import type { Current } from './MegaMenu';
 import { OWNER_NAME } from '../lib/site';
@@ -34,7 +35,7 @@ export function Tiles({ current, counts, cats }: { current?: Current; counts?: P
                 here ? 'border-accent bg-brand-subtle text-accent' : 'border-edge bg-panel text-fg shadow-[var(--shadow-1)] hover:border-edge-hover hover:bg-hover'
               }`}
             >
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-sunken text-accent"><c.icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[rgb(255_243_234)] ring-1 ring-inset ring-[rgb(var(--p)/.25)]"><CategoryArt cat={cat as ArtCategory} size={40} /></span>
               <span className="min-w-0">
                 <span className="block text-sm font-semibold leading-5">{tr(lang, c.name)}</span>
                 {/* Always one line tall, so the tile keeps its size when the counts arrive (no layout shift). */}

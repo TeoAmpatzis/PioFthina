@@ -1,245 +1,97 @@
-# PioFthina (v2.0)
+# PioFthina
 
 <p align="center">
-  <strong>Automated PC hardware price aggregation, merchant intelligence, and deterministic hardware compatibility engine for the Greek market.</strong>
+  <strong>Greek PC-parts price comparison, with a PC builder that checks that the parts fit together.</strong>
 </p>
 
 <p align="center">
   <a href="https://gpu-prices-gr.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-gpu--prices--gr.vercel.app-10b981?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"></a>
+  <img src="https://img.shields.io/badge/Version-0.9.0-ff6a3d?style=for-the-badge" alt="Version 0.9.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-6366f1?style=for-the-badge" alt="License"></a>
-  <a href="https://github.com/TeoAmpatzis/gpu-prices-gr/actions/workflows/scrape.yml"><img src="https://img.shields.io/badge/Scraper%20Sync-Every%206h-0ea5e9?style=for-the-badge&logo=githubactions&logoColor=white" alt="Sync Cron"></a>
-  <img src="https://img.shields.io/badge/Tests-1%2C440%2B%20Passed-10b981?style=for-the-badge&logo=vitest&logoColor=white" alt="Tests">
-  <img src="https://img.shields.io/badge/Lighthouse-95%2B%20Mobile%20%7C%20100%20Desktop-f59e0b?style=for-the-badge&logo=lighthouse&logoColor=white" alt="Lighthouse">
 </p>
 
 <p align="center">
-  <a href="#-key-features">Key Features</a> •
-  <a href="#-whats-new-in-v20-v1-vs-v2">What's New in v2.0</a> •
-  <a href="#-system-architecture">Architecture</a> •
-  <a href="#-compatibility-engine">Compatibility Engine</a> •
-  <a href="#-tech-stack">Tech Stack</a> •
-  <a href="#-quickstart--local-development">Quickstart</a> •
-  <a href="#-changelog--docs">Docs</a>
+  <img src="docs/assets/v4/01-home.jpg" width="860" alt="PioFthina home: tell us your budget, we find the PC">
 </p>
 
----
+## Overview
 
-## ⚡ Overview
+PioFthina collects prices from **Skroutz, BestPrice, Shopflix, Snif and e-shop.gr**, ranks every offer by what you really pay (price plus shipping), and keeps the price history. You can browse 13 categories, or tell the site your use and budget and get up to three complete PCs whose parts fit together.
 
-**PioFthina** is an open-source, serverless web platform designed to solve PC building and price tracking for Greek consumers. By aggregating real-time prices from **Skroutz, BestPrice, Shopflix, Snif, and e-shop.gr**, PioFthina surfaces true market lows, shipping costs, and price history trends across 9 hardware categories.
+There is no database. Python workers on GitHub Actions scrape and normalise the shops several times a day and commit static JSON; a React single-page app on Vercel reads it.
 
-Built on an ultra-lean **Static-Edge architecture**, the application requires zero operational database infrastructure. Automated Python workers scrape and normalize merchant data every 6 hours on GitHub Actions, emitting hash-chunked JSON artifacts directly consumed by a high-performance React + TypeScript SPA hosted on Vercel's global edge network.
+## What it does
 
----
+- **Prices from 5 shops** for 9 PC-part categories (CPU, motherboard, RAM, graphics card, storage, PSU, case, CPU cooler, case fans) and 4 peripherals (monitors, mice, headphones, mousepads). Each model shows every shop's offer, shipping included, and its price history.
+- **Guide** (`/guide`): a few questions (whole PC or one part, use, resolution, budget) and it answers with up to three PCs, or the best parts for the amount you give.
+- **PC Builder** (`/builder`): build part by part, with a guided walk or a part list. Parts that will not fit are hidden, the power draw is added up, and the review groups the parts by shop. A build can be shared by link or copied as text.
+- **Compatibility engine**: deterministic rules for sockets, memory type, clearances (GPU length, cooler height, radiators), PSU power and connectors, storage slots. Parts without verified measurements show "Fit not verified" instead of a guess.
+- **Deals** (`/deals`): the models whose price dropped the most, in numbered pages.
+- **My list** and **Compare**: save parts, and put models side by side.
+- **Greek and English**, light and dark theme, built for phones from 360 px up.
 
-## 🌟 Key Features
+<p align="center">
+  <img src="docs/assets/v4/03-builder.jpg" width="430" alt="PC Builder">
+  <img src="docs/assets/v4/02-catalogue.jpg" width="430" alt="Category page">
+</p>
+<p align="center">
+  <img src="docs/assets/v4/05-guide.jpg" width="430" alt="Guide">
+  <img src="docs/assets/v4/04-deals.jpg" width="430" alt="Deals">
+</p>
 
-- **Multi-Retailer Price Tracking**: Compares live offers across major Greek marketplaces (Skroutz, BestPrice, Shopflix, Snif, e-shop.gr), ranking items by true total cost (product price + shipping).
-- **Historical Price Trends & Dips**: Tracks 7-day price fluctuations, all-time lows, and retailer promotional tags.
-- **Dual-Mode PC Builder**:
-  - **Guided Walkthrough**: Tailored component recommendations dynamically adapted to target budget and use case (Gaming, Workstation, Office).
-  - **Freeform Workbench**: Flexible part-list builder with instant hardware verification, live power tally, and shop grouping.
-- **Industrial Compatibility Engine**: 30 deterministic rules validating physical clearances (GPU length, cooler height, case radiator support), electrical demands (GPU TGP, CPU PL2/PPT), and motherboard chipset/BIOS matching.
-- **Stateless Build Sharing & Export**: Compressed URL sharing (`/builder?b=...`), localStorage auto-recovery, and one-click Markdown clipboard export for tech forums, Reddit, and Discord.
-- **Zero-DB Edge Performance**: Critical first load < 100 KB gzip, Progressive Hash Chunks (mod 256), CLS = 0.000, and 95–100 Lighthouse rating on mobile.
-- **Bilingual & Responsive**: Full Greek (EL) and English (EN) localization with a light and dark theme (one-click toggle in the header) built to match the owner's design boards, responsive from 360px smartphones to 4K displays.
-
----
-
-## 🚀 What's New in v2.0 (v1 vs v2)
-
-Version 2.0 is a complete generational leap over v1.0, re-architecting the application from the ground up for speed, reliability, and precision engineering.
-
-| Feature / Metric | v1.0 (Legacy) | v2.0 (Current) |
-| :--- | :--- | :--- |
-| **Hardware Verification** | Basic string matching (socket only) | **30 Deterministic Rules** + official vendor spec matrices (power curves, dimensions, BIOS, lanes). |
-| **PC Assembly Flow** | Rigid linear form | **Dual-Mode**: Guided intent/budget builder + Freeform Part List Workbench. |
-| **Recommendation Engine** | Naive sorting by price | **Intelligent Tier Balancing** scoring components by budget proportion and workload. |
-| **Data Integrity Layer** | Direct scraper output | **`SAFER` Ingestion Guard** rejecting abnormal dimensions and resolving merchant naming collisions. |
-| **System Power Modeling** | Static nominal wattage | **Dynamic Load Modeling** (CPU PL2/PPT limits + GPU TBP + ATX 3.0/3.1 12V-2x6 checks). |
-| **Build Sharing** | Unstable hash strings | **Compact State Compression** (`/builder?b=...`) + Markdown export + auto-save. |
-| **Asset Delivery** | Monolithic multi-MB JSON files | **Progressive Hash Chunks** (<25 KB gzip per category slice mod 256). |
-| **Quality Assurance** | Basic smoke checks | **1,440+ Automated Tests** across 55 suites (100% pass) + 81 compatibility benchmarks. |
-
-### 📸 Visual Comparison
-
-#### 1. Hardware Catalog & Filtering
-| Version 1.0 (Legacy Catalog) | Version 2.0 (Modern Catalog) |
-| :---: | :---: |
-| <img src="docs/assets/v1/01-v1-gpu-listings.jpg" width="450" alt="v1 Catalog"/> | <img src="docs/assets/v2/01-v2-guided-builder-setup.jpg" width="450" alt="v2 Catalog"/> |
-| *Dense tables with basic text filtering.* | *Modern cards in a light or dark theme, fast multi-select facet filtering, and availability badges.* |
-
-#### 2. PC Builder & Guided Recommendations
-| Version 1.0 (Linear Form) | Version 2.0 (Smart Recommendations) |
-| :---: | :---: |
-| <img src="docs/assets/v1/03-v1-builder-flow.jpg" width="450" alt="v1 Builder Flow"/> | <img src="docs/assets/v2/02-v2-guided-recommendations.jpg" width="450" alt="v2 Recommendations"/> |
-| *Rigid step progression without budget guidance.* | *Budget allocation, tier recommendations, and contextual warnings.* |
-
-#### 3. Freeform Workbench & Comprehensive Compatibility Review
-| Version 1.0 (Simple Summary) | Version 2.0 (Deep Compatibility & Multi-Shop Review) |
-| :---: | :---: |
-| <img src="docs/assets/v1/04-v1-builder-review.jpg" width="450" alt="v1 Review"/> | <img src="docs/assets/v2/04-v2-compatibility-review.jpg" width="450" alt="v2 Compatibility Review"/> |
-| *Basic list without clearance verification.* | *30-point physical & electrical validation with per-shop checkout breakdown.* |
-
-> Detailed technical migration notes and analysis can be found in [docs/v1-to-v2-evolution.md](docs/v1-to-v2-evolution.md).
-
----
-
-## 🏗️ System Architecture
-
-PioFthina utilizes a decoupled static-first architecture. It combines automated serverless scraping pipelines with high-speed static edge distribution:
+## Architecture
 
 ```mermaid
-flowchart TD
-    subgraph DataCollection["Data Collection & Ingestion (Every 6h)"]
-        A1["Skroutz / BestPrice / Shopflix / Snif / e-shop.gr"] --> A2["Python Scraper (curl_cffi + selectolax)"]
-        A2 --> A3["SAFER Bounds & Range Validation"]
-        A3 --> A4["Product Aliasing & Sibling Deduplication"]
-        A4 --> A5["Custom Git History Merge Driver"]
-    end
-
-    subgraph StaticStorage["Static Storage & Optimization"]
-        A5 --> B1["public/data/ JSON Manifests"]
-        B1 --> B2["Category Slices & Model Chunks (mod 256)"]
-        B2 --> B3["Vite Build Pipeline (Static Optimization)"]
-    end
-
-    subgraph EdgeDelivery["Edge Distribution (Vercel)"]
-        B3 --> C1["Vercel Global Edge CDN"]
-        C1 --> C2["Immutable Cache Headers (stale-while-revalidate)"]
-    end
-
-    subgraph ClientApplication["Client-Side Application (SPA)"]
-        C2 --> D1["React 18 + TypeScript SPA"]
-        D1 --> D2["Web Worker Compatibility Engine (30 Rules)"]
-        D1 --> D3["Dual-Mode PC Builder (Guided + Freeform)"]
-        D1 --> D4["Bilingual Localized UI (EL / EN)"]
-    end
+flowchart LR
+    S["Skroutz · BestPrice · Shopflix · Snif · e-shop.gr"] --> P["Python scrapers (GitHub Actions)"]
+    P --> J["public/data: static JSON, price history"]
+    J --> V["Vite build, Vercel CDN"]
+    V --> A["React + TypeScript SPA"]
+    A --> E["Compatibility engine (Web Worker)"]
 ```
 
----
+## Tech stack
 
-## ⚙️ Compatibility Engine
+React 18, TypeScript, Vite, Tailwind CSS, Lucide. Python (curl_cffi, selectolax) for the scrapers. Vitest and Playwright for the tests. GitHub Actions and Vercel for CI and hosting.
 
-The deterministic compatibility engine (`src/engine/rules.ts`) evaluates component pairings against 30 strict hardware constraints:
-
-1. **Physical Clearances**:
-   - `Rule 1`: GPU length vs. Case maximum clearance.
-   - `Rule 2`: CPU cooler height vs. Case maximum cooler clearance.
-   - `Rule 3`: Motherboard form factor (E-ATX, ATX, Micro-ATX, Mini-ITX) vs. Case support.
-   - `Rule 4`: Radiator sizing (120/240/280/360 mm) vs. Case top/front mounting brackets.
-2. **Electrical & Power Safety**:
-   - `Rule 14`: Estimated system load calculation (GPU TGP/TBP + CPU PL2/PPT + 100W peripheral overhead) vs. PSU rated continuous wattage.
-   - `Rule 15`: PSU form factor compatibility (SFX, SFX-L, ATX) vs. Case mounting.
-   - `Rule 16`: High-power GPU connector validation (ATX 3.0 / 3.1 12V-2x6 & 12VHPWR native vs. adapter requirements).
-3. **Architecture & Chipsets**:
-   - `Rule 5`: CPU socket vs. Motherboard socket (AM4, AM5, LGA1700, LGA1851).
-   - `Rule 13`: Chipset generation compatibility and BIOS flashback necessity.
-   - `Rule 25`: Memory generation (DDR4 vs. DDR5) and official CPU native memory speed bounds.
-   - `Rule 27-30`: Hardware balance scoring (preventing extreme bottlenecks like low-end CPUs paired with flagship GPUs).
-
-All engine rules are benchmarked continuously against **81 real-world scenarios** in `tests/compat/engine-scenarios.test.ts`.
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend Core**: [React 18](https://react.dev/), [TypeScript 5.6](https://www.typescriptlang.org/), [Vite 5](https://vitejs.dev/)
-- **Styling & UI**: [Tailwind CSS 3.4](https://tailwindcss.com/), [Lucide React](https://lucide.dev/)
-- **Scraper & Pipeline**: [Python 3.12](https://www.python.org/), [curl_cffi](https://github.com/yifeikong/curl_cffi), [selectolax](https://github.com/rushter/selectolax)
-- **Quality Assurance**: [Vitest 3](https://vitest.dev/), [Playwright](https://playwright.dev/), [ESLint 9](https://eslint.org/)
-- **Hosting & CI/CD**: [GitHub Actions](https://github.com/features/actions), [Vercel Edge Network](https://vercel.com/)
-
----
-
-## 💻 Quickstart & Local Development
-
-### Prerequisites
-- **Node.js** >= 20.x
-- **npm** >= 10.x
-- **Python** >= 3.12 (optional, required only for running the local scraper)
-
-### 1. Web Application
+## Run it locally
 
 ```bash
-# Clone the repository
-git clone https://github.com/TeoAmpatzis/gpu-prices-gr.git
-cd gpu-prices-gr
-
-# Install dependencies
+git clone https://github.com/TeoAmpatzis/PioFthina.git
+cd PioFthina
 npm install
-
-# Start development server (http://localhost:5173)
-npm run dev
-
-# Run comprehensive test suite (1,440+ tests)
-npm test
-
-# Run type checking
-npm run typecheck
-
-# Production build preview
+npm run dev        # http://localhost:5173
+npm test           # unit tests (Vitest)
 npm run build
-npm run preview
 ```
 
-### 2. Scraper Execution (Optional)
+The scrapers are optional (Python 3.12):
 
 ```bash
-# Set up Python virtual environment
 python -m venv venv
-venv/Scripts/activate  # On Windows: venv\Scripts\activate | On Unix: source venv/bin/activate
-
-# Install scraper dependencies
+venv/Scripts/activate        # Unix: source venv/bin/activate
 pip install -r scraper/requirements.txt
-
-# Run scraper for a single category (e.g. GPU)
 python scraper/main.py --category gpu
-
-# Run full multi-category scraper
-python scraper/main.py
 ```
 
----
-
-## 📂 Project Structure
+## Project structure
 
 ```text
-├── .github/workflows/       # Automated 6h scraper cron & history sync workflows
-├── docs/
-│   ├── assets/              # Curated v1 & v2 screenshots and media
-│   └── v1-to-v2-evolution.md# Detailed technical migration analysis
-├── public/data/             # Static JSON pricing database, models, and history
-├── scraper/                 # Python scraping engine, SAFER validation, normalizers
-├── src/
-│   ├── components/
-│   │   └── builder/         # Guided & Freeform PC builder components
-│   ├── engine/              # Hardware compatibility engine (Rules 1-30 & spec tables)
-│   ├── lib/                 # Core utilities, filtering, state management, formatting
-│   └── shell/               # Navigation, global search, layout, bilingual strings
-├── tests/
-│   ├── compat/              # 81 compatibility benchmark scenario suites
-│   ├── e2e/                 # Playwright end-to-end user journey tests
-│   └── unit/                # 1,400+ Vitest unit tests
-├── CHANGELOG.md             # Semantic version history
-└── vercel.json              # Edge rewrites, route rules, and immutable caching
+.github/workflows/   scrapers, history, CI, data freshness
+docs/                project state, notes, screenshots
+public/data/         static JSON: prices, models, history
+scraper/             Python scrapers and normalisers
+src/components/      pages: catalogue, product, builder, guide, deals, my list
+src/engine/          compatibility rules and spec tables
+src/lib/             data loading, filtering, price logic
+src/shell/           header, menus, home, language
+tests/               unit, compatibility and e2e tests
 ```
 
----
+## License and notice
 
-## 📄 License & Legal Notice
+Code is under the [PolyForm Noncommercial 1.0.0](LICENSE) license: free for personal use, education and research; commercial use needs written permission. The name *PioFthina*, its logo and marks may not be used without authorization.
 
-Code distributed under the [PolyForm Noncommercial 1.0.0](LICENSE) license.
+Product names, logos, prices and retailer marks (Skroutz, BestPrice, Shopflix, Snif, e-shop.gr) belong to their owners. PioFthina is independent and is not affiliated with or endorsed by any shop or hardware maker.
 
-- **Non-Commercial Use**: Free for personal use, education, research, and inspection.
-- **Commercial Use**: Commercial deployment or use in revenue-generating services requires prior written permission from the author.
-- **Brand & Identity**: The name *PioFthina*, logos, and visual marks are protected and may not be used without authorization.
-
-### Data & Trademarks
-All product names, logos, prices, and retailer trademarks (Skroutz, BestPrice, Shopflix, Snif, e-shop.gr) are the property of their respective owners. PioFthina is an independent aggregator and is not affiliated with or endorsed by any merchant or hardware vendor.
-
----
-
-<p align="center">
-  <strong>Crafted with care by <a href="https://github.com/TeoAmpatzis">Theodoros Ampatzis</a></strong>
-</p>
+<p align="center"><sub>© 2026 Teo Ampatzis</sub></p>
