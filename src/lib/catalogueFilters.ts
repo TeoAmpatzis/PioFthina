@@ -114,6 +114,19 @@ export function sortCatalogue<L extends BaseListing>(products: CatalogueRecord<L
 }
 
 /**
+ * Is there a Confirmed deal among the parts the page shows? `segment` is the view's (`Filters.segment`): with the workstation / server / NAS
+ * rows hidden ('main'), their deals do not count, so a category whose only deals are server parts has no "Biggest drop" and no deal chip.
+ */
+export function anyDealIn<L extends BaseListing>(
+  listings: L[],
+  segment: string,
+  cfg: { segments?: unknown; segmentOf?: (l: L) => string; isPro: (l: L) => boolean },
+): boolean {
+  const segOf = (l: L) => cfg.segmentOf?.(l) ?? (cfg.isPro(l) ? 'pro' : 'main');
+  return listings.some((l) => !!l.dealPct && (!cfg.segments || segment === 'all' || segOf(l) === segment));
+}
+
+/**
  * The "Biggest drop" sort orders by the Confirmed deal. A category with none (peripherals: our history is under 30 days)
  * would get the cheapest-first order without a badge, so the option is hidden; an address that already chose it keeps the
  * option, with a note.

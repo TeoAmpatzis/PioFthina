@@ -21,7 +21,7 @@ import { guideHref } from '../../lib/guideAddress';
 import ActiveFilters from '../ActiveFilters';
 import FilterBar from '../FilterBar';
 import ProductList from './ProductList';
-import { discountSort, filterCatalogue, sortCatalogue, numericValue, type CatalogueRecord } from '../../lib/catalogueFilters';
+import { anyDealIn, discountSort, filterCatalogue, sortCatalogue, numericValue, type CatalogueRecord } from '../../lib/catalogueFilters';
 import type { ArtCategory } from '../../ui/art';
 import { encodeOfferChoice } from '../../lib/productSelection';
 import { sortOffers } from '../../lib/offers';
@@ -341,7 +341,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
   };
   // "Biggest drop" orders by the Confirmed deal; with none in the category (peripherals: history under 30 days) it would
   // only be the cheapest-first order without a badge, so it is hidden (kept, with a note, when an address already chose it).
-  const anyDeal = data.latest.listings.some((l) => l.dealPct);
+  const anyDeal = anyDealIn(data.latest.listings, filters.segment, cfg);
   const sorts = SORTS.filter((s) => (s.key !== 'per-tb' || cfg.capacityTb) && (s.key !== 'value' || cfg.value) && (s.key !== 'discount' || discountSort(anyDeal, filters.sort) !== 'hidden')).map((s) =>
     s.key === 'discount' && discountSort(anyDeal, filters.sort) === 'note' ? { ...s, help: CV.noDrops } : s,
   );
