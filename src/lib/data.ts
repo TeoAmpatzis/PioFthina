@@ -10,8 +10,8 @@ import type {
   Trend,
 } from '../types';
 import type { CategoryRules } from './categoryRules';
-import { DEAL_THRESHOLD, LOWEST_MIN_DAYS } from './deals';
-import { isDipPrice, untrustedPoints } from './dips';
+import { DEAL_THRESHOLD, LOWEST_MIN_DAYS, ownSince } from './deals';
+import { trustedImportedLow, untrustedPoints } from './dips';
 import { assertListFormat, decodeHist, decodePhotos, fromColumns, listUrl } from './columns';
 
 // The site reads files derived at build time (src/lib/derive.ts); browsers cache them for a few
@@ -172,6 +172,8 @@ export function historyLow(points: LowPoint[] | undefined, imp: Imported[string]
 export interface HistoryLow {
   price: number;
   since: string;
+  /** First day we scraped the model ourselves ("from our N shops since"); `since` may be Skroutz's import start. */
+  ownSince: string | null;
   date: string | null;
   source: 'own' | 'skroutz';
 }
@@ -190,16 +192,16 @@ function lowBase(
   // Task 7b: import glitches are gone from the reduced history and marked g: 1 in a model chunk's full history.
   const dips = untrustedPoints(points ?? []);
   const past = (points ?? []).filter((p) => (includeToday || p.d < today) && !dips.has(p));
-  let importedLow = typeof imp === 'object' ? imp : undefined;
-  if (importedLow?.low != null && isDipPrice(importedLow.low, dips)) importedLow = { ...importedLow, low: undefined };
+  const importedLow = trustedImportedLow(imp, points ?? [], dips);
   const firstDays = [past[0]?.d, importedLow?.since].filter((d): d is string => !!d).sort();
   const since = firstDays[0];
   if (!since || Date.now() - new Date(since).getTime() < LOW_MIN_DAYS * 864e5) return null;
   const ownLow = past.reduce<LowPoint | null>((m, p) => (!m || p.min < m.min || (p.min === m.min && m.i === 1 && p.i !== 1) ? p : m), null);
   const impLow = importedLow?.low;
-  if (impLow != null && (!ownLow || impLow < ownLow.min)) return { price: impLow, since, date: null, source: 'skroutz' };
+  const ownFirst = ownSince(points);
+  if (impLow != null && (!ownLow || impLow < ownLow.min)) return { price: impLow, since, ownSince: ownFirst, date: null, source: 'skroutz' };
   // The owner (18/10): a low that is an imported Skroutz day is said to be Skroutz's, not "from our 5 shops".
-  return ownLow ? { price: ownLow.min, since, date: ownLow.d, source: ownLow.i === 1 ? 'skroutz' : 'own' } : null;
+  return ownLow ? { price: ownLow.min, since, ownSince: ownFirst, date: ownLow.d, source: ownLow.i === 1 ? 'skroutz' : 'own' } : null;
 }
 
 /**

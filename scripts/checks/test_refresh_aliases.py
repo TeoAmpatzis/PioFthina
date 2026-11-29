@@ -65,6 +65,10 @@ expect("union: dropped = the old keys with listings today", dropped, {"old2": "n
 expect("union: no conflicts", conflicts, [])
 expect("union: a committed entry not regenerated today is kept (toshiba case)",
        ra.union({"toshiba": "toshiba sas"}, {}, {"toshiba sas"})[0], {"toshiba": "toshiba sas"})
+expect("union: an entry with no listings under either key is refused",
+       ra.union({"gone": "gone too", "ok": "alive"}, {}, {"alive"})[0], {"ok": "alive"})
+expect("union: a chain that ends on a live key stays",
+       ra.union({"a": "b", "b": "c"}, {}, {"c"})[0], {"a": "b", "b": "c"})
 expect("union: a fresh entry missing from the committed file is added",
        ra.union({}, {"toshiba": "toshiba sas"}, {"toshiba sas"})[0], {"toshiba": "toshiba sas"})
 expect("union: a different target for one old key is a conflict",

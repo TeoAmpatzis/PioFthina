@@ -51,14 +51,30 @@ export function readSavedBuilds(): SavedBuilds {
   }
 }
 
+const listeners = new Set<() => void>();
+
+/** Called after every change of `pcBuilds`: a write in this tab and another tab's (the `storage` event). The title of the builder follows it. */
+export function onSavedChange(fn: () => void): () => void {
+  listeners.add(fn);
+  const onStorage = (e: { key: string | null }) => {
+    if (e.key === null || e.key === STORAGE_KEY) fn();
+  };
+  if (typeof window !== 'undefined') window.addEventListener('storage', onStorage);
+  return () => {
+    listeners.delete(fn);
+    if (typeof window !== 'undefined') window.removeEventListener('storage', onStorage);
+  };
+}
+
 /** False when the browser refuses (private mode, storage full); never throws. */
 function store(s: SavedBuilds): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
-    return true;
   } catch {
     return false;
   }
+  for (const fn of [...listeners]) fn();
+  return true;
 }
 
 function add(s: SavedBuilds, name: string, build: StoredBuild): SaveResult {
@@ -79,6 +95,14 @@ export function closeActive(): boolean {
   const s = readSavedBuilds();
   if (!s.active) return true;
   s.active = null;
+  return store(s);
+}
+
+/** Makes a saved build the active one again without touching `pcBuild` (Undo of "New PC"); false when it is gone. */
+export function setActive(id: string): boolean {
+  const s = readSavedBuilds();
+  if (!s.builds[id]) return false;
+  s.active = id;
   return store(s);
 }
 

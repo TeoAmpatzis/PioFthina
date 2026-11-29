@@ -1,5 +1,5 @@
 import { MINS } from '../../lib/dealsView';
-import { DEAL_THRESHOLD, HOME_MAX_DROP, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, REFERENCE_DAYS } from '../../lib/deals';
+import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS } from '../../lib/deals';
 import type { Text } from '../../lib/i18n';
 import { SOURCE_NAMES, SOURCES } from '../../lib/sources';
 
@@ -20,8 +20,8 @@ const HOW_STEPS: [Text, Text][] = [
   [
     { el: 'Η συνηθισμένη τιμή', en: 'The usual price' },
     {
-      el: `Είναι η μεσαία από τις ημερήσιες χαμηλές των τελευταίων ${REFERENCE_DAYS} ημερών. Μια πτώση είναι «Επιβεβαιωμένη» όταν η τιμή είναι τουλάχιστον ${pc(DEAL_THRESHOLD)} κάτω από αυτήν, με τουλάχιστον ${MIN_POINTS} ημέρες δεδομένων.`,
-      en: `It is the middle of the daily lows of the last ${REFERENCE_DAYS} days. A drop is "Confirmed" when the price is at least ${pc(DEAL_THRESHOLD)} below it, with at least ${MIN_POINTS} days of data.`,
+      el: `Είναι η μεσαία από τις ημερήσιες χαμηλές των τελευταίων ${REFERENCE_DAYS} ημερών. Μια πτώση είναι «Επιβεβαιωμένη» όταν η τιμή είναι τουλάχιστον ${pc(DEAL_THRESHOLD)} κάτω από αυτήν, με τουλάχιστον ${MIN_POINTS} ημέρες δεδομένων, τουλάχιστον ${MIN_SHOPS} πηγές και παρακολούθηση τουλάχιστον ${CONFIRMED_MIN_DAYS} ημερών.`,
+      en: `It is the middle of the daily lows of the last ${REFERENCE_DAYS} days. A drop is "Confirmed" when the price is at least ${pc(DEAL_THRESHOLD)} below it, with at least ${MIN_POINTS} days of data, at least ${MIN_SHOPS} sources and at least ${CONFIRMED_MIN_DAYS} days of our own tracking.`,
     },
   ],
   [

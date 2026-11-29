@@ -4,13 +4,14 @@ import { Heart } from 'lucide-react';
 import { useEffect } from 'react';
 import { tr, useLang, type Text } from '../../lib/i18n';
 import { useMyList } from '../../lib/myList';
+import { showToast } from '../../lib/toast';
 import type { Category } from '../../types';
 import { LIST } from './myListStrings';
 import { useDrops } from './useDrops';
 
 /**
  * `price` is the model's cheapest product price now (no shipping): what the list compares later prices with.
- * `labels` (product page, V4 board): visible words for off / on («Παρακολούθησε» / «Στη λίστα σου») beside the heart.
+ * `labels` (product page, V4 board): visible words for off / on («Στη λίστα μου» / «Στη λίστα σου») beside the heart.
  */
 export function HeartButton({ cat, slug, price, name, labels }: { cat: Category; slug: string; price: number; name: string; labels?: [Text, Text] }) {
   const lang = useLang();
@@ -24,7 +25,9 @@ export function HeartButton({ cat, slug, price, name, labels }: { cat: Category;
       title={label}
       data-heart={`${cat}/${slug}`}
       className={labels ? 'ui-btn ui-btn--secondary tap' : `ui-btn ui-btn--ghost ui-btn--icon tap-square h-11 w-11 ${on ? 'text-heart' : ''}`}
-      onClick={() => toggle({ cat, slug, savedPrice: price })}
+      onClick={() => {
+        if (toggle({ cat, slug, savedPrice: price }) === 'full') showToast(LIST.heartFull);
+      }}
     >
       <Heart className={`h-5 w-5 ${labels ? 'text-heart' : ''}`} fill={on ? 'currentColor' : 'none'} aria-hidden="true" />
       {labels && <span>{tr(lang, labels[on ? 1 : 0])}</span>}
@@ -33,24 +36,30 @@ export function HeartButton({ cat, slug, price, name, labels }: { cat: Category;
   );
 }
 
-/** "↓N" on the list's link: how many of the newest items now cost less than when saved. Nothing until known, and for 0. */
+/**
+ * The list's link in the header and the bottom bar: how many products are on the list (nothing when 0), and a separate accent
+ * dot when some of them now cost less than when saved. The spoken text carries both.
+ */
 export function ListBadge({ id }: { id?: string }) {
   const lang = useLang();
   const { items } = useMyList();
   const n = useDrops(items);
+  const count = items.length;
   // The link points at its spoken text only while that text exists.
   useEffect(() => {
-    const a = id && n ? document.getElementById(id)?.closest('a') : null;
+    const a = id && count ? document.getElementById(id)?.closest('a') : null;
     a?.setAttribute('aria-describedby', id!);
     return () => a?.removeAttribute('aria-describedby');
-  }, [id, n]);
-  if (!n) return null;
+  }, [id, count]);
+  if (!count) return null;
+  const said = [tr(lang, LIST.countSr).replace('{n}', String(count)), n ? tr(lang, LIST.dropped).replace('{n}', String(n)) : ''].filter(Boolean).join('. ');
   return (
     <>
-      <span aria-hidden="true" data-list-drops className="ui-num shell-badge">
-        ↓{n}
+      <span aria-hidden="true" data-list-count className="ui-num shell-badge shell-badge--count">
+        {count}
       </span>
-      <span id={id} className="sr-only">{tr(lang, LIST.dropped).replace('{n}', String(n))}</span>
+      {!!n && <span aria-hidden="true" data-list-drops className="shell-dot" />}
+      <span id={id} className="sr-only">{said}</span>
     </>
   );
 }

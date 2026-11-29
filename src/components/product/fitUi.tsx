@@ -311,8 +311,9 @@ export function HeaderFit({ p }: { p: ProductFit }) {
       );
     else
       body = (
-        <Button variant="secondary" icon={Plus} className="tap" data-fit-header="add" onClick={() => (p.show ? focusOn(FIT_TITLE_ID) : p.add(key, 'header'))}>
-          {tr(lang, PICK.add)}
+        // With a saved build the button only goes to the verdict section (nothing is added yet): its name says so.
+        <Button variant="secondary" icon={p.show ? ArrowDown : Plus} className="tap" data-fit-header="add" onClick={() => (p.show ? focusOn(FIT_TITLE_ID) : p.add(key, 'header'))}>
+          {tr(lang, p.show ? FIT.checkFit : PICK.add)}
         </Button>
       );
   }

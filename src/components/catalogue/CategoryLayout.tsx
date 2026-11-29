@@ -21,7 +21,7 @@ import { guideHref } from '../../lib/guideAddress';
 import ActiveFilters from '../ActiveFilters';
 import FilterBar from '../FilterBar';
 import ProductList from './ProductList';
-import { filterCatalogue, sortCatalogue, numericValue, type CatalogueRecord } from '../../lib/catalogueFilters';
+import { discountSort, filterCatalogue, sortCatalogue, numericValue, type CatalogueRecord } from '../../lib/catalogueFilters';
 import type { ArtCategory } from '../../ui/art';
 import { encodeOfferChoice } from '../../lib/productSelection';
 import { sortOffers } from '../../lib/offers';
@@ -30,7 +30,7 @@ import type { RowPick } from './ProductList';
 import { useMedia } from '../../lib/useMedia';
 import { afterFirstPaint } from '../../lib/paint';
 import { StatusLine, type SourceTimes } from '../../ui/nav';
-import { CV, HELP, trendSentence } from './strings';
+import { countText, CV, HELP, trendSentence } from './strings';
 
 // The phone filter and sort sheets are their own chunk, requested on the first tap.
 const BottomSheet = lazy(() => import('../BottomSheet'));
@@ -181,7 +181,7 @@ const PLATFORMS = ['AMD', 'Intel'] as const;
 export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setFilters, listings = data.latest.listings, pick }: LayoutProps<L>) {
   const lang = useLang();
   const t = (text: Text) => tr(lang, text);
-  const num = (n: number) => n.toLocaleString(lang === 'el' ? 'el-GR' : 'en-IE');
+  const num = (n: number) => countText(n, lang);
   const [sheet, setSheet] = useState<'filters' | 'sort' | null>(null);
   const sheetOpen = sheet === 'filters';
   const [draft, setDraft] = useState(filters);
@@ -339,7 +339,12 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
     });
     setSheet('filters');
   };
-  const sorts = SORTS.filter((s) => (s.key !== 'per-tb' || cfg.capacityTb) && (s.key !== 'value' || cfg.value));
+  // "Biggest drop" orders by the Confirmed deal; with none in the category (peripherals: history under 30 days) it would
+  // only be the cheapest-first order without a badge, so it is hidden (kept, with a note, when an address already chose it).
+  const anyDeal = data.latest.listings.some((l) => l.dealPct);
+  const sorts = SORTS.filter((s) => (s.key !== 'per-tb' || cfg.capacityTb) && (s.key !== 'value' || cfg.value) && (s.key !== 'discount' || discountSort(anyDeal, filters.sort) !== 'hidden')).map((s) =>
+    s.key === 'discount' && discountSort(anyDeal, filters.sort) === 'note' ? { ...s, help: CV.noDrops } : s,
+  );
   const sortLabel = t(sorts.find((s) => s.key === filters.sort)?.label ?? T.sortModel);
   const setSort = (sort: SortKey) => setFilters({ ...filters, sort, page: 1 });
   const quickValues = extraValues(filters.extra[quickKey]);

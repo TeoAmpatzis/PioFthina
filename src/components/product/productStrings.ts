@@ -3,7 +3,7 @@ import { tr, type Lang, type Text } from '../../lib/i18n';
 export const PRODUCT = {
   photo: { el: 'Ενδεικτική φωτογραφία οικογένειας', en: 'Family example photo' },
   photoNote: { el: 'Η φωτογραφία αφορά την οικογένεια, όχι επαληθευμένα τη συγκεκριμένη καταχώριση.', en: 'Family image; not a verified photo of this listing.' },
-  history: { el: 'Ιστορικό τιμών ενός χρόνου', en: 'One year of price history' },
+  history: { el: 'Ιστορικό τιμών έως ένα χρόνο', en: 'Up to one year of price history' },
   usualBelow: { el: '{n}% κάτω από τη συνηθισμένη τιμή των τελευταίων 30 ημερών', en: '{n}% below the usual price of the last 30 days' },
   usualAbove: { el: '{n}% πάνω από τη συνηθισμένη τιμή των τελευταίων 30 ημερών', en: '{n}% above the usual price of the last 30 days' },
   usualEqual: { el: 'Στη συνηθισμένη τιμή των τελευταίων 30 ημερών', en: 'At the usual price of the last 30 days' },
@@ -13,7 +13,7 @@ export const PRODUCT = {
   makers: { el: '{n} κατασκευαστές', en: '{n} makers' },
   fromSources: { el: '{p} από {n} πηγές', en: '{p} from {n} sources' },
   fromSource: { el: '{p} από 1 πηγή', en: '{p} from 1 source' },
-  watch: { el: 'Παρακολούθησε', en: 'Watch' },
+  watch: { el: 'Στη λίστα μου', en: 'Save to my list' },
   watching: { el: 'Στη λίστα σου', en: 'In your list' },
   similar: { el: 'Δες παρόμοια', en: 'See similar' },
   toShop: { el: 'Στο κατάστημα', en: 'To the shop' },

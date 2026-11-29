@@ -9,6 +9,7 @@ import { formatPrice } from '../../lib/format';
 import { fill, tr, useLang } from '../../lib/i18n';
 import { productImage } from '../../lib/images';
 import { LIST_MAX, useMyList, type ListItem } from '../../lib/myList';
+import { showToast } from '../../lib/toast';
 import { parseShare, shareSearch } from '../../lib/myListShare';
 import { headlinePrice } from '../../lib/priceHeadline';
 import { navigate, useQuery } from '../../lib/router';
@@ -147,7 +148,7 @@ type Order = 'saved' | 'fall' | 'cheap';
 export default function MyListPage() {
   const lang = useLang();
   const query = useQuery();
-  const { items, has, toggle, add } = useMyList();
+  const { items, has, remove, add } = useMyList();
   const shared = useMemo(() => parseShare(query), [query]);
   const rows: Pick<ListItem, 'cat' | 'slug'>[] = shared ?? items;
   const get = useEntries(rows);
@@ -216,7 +217,15 @@ export default function MyListPage() {
     ? rows
     : (onlyFell ? fell : items).slice().sort((a, b) => (order === 'fall' ? cmp(fallPct(b), fallPct(a)) : order === 'cheap' ? cmp(priceOf(a), priceOf(b)) : 0));
   const empty = !shared && items.length === 0 && builds.length === 0 && compares.length === 0;
-  const show = (t: Tab) => tab === 'all' || tab === t;
+  // A tab with nothing in it is not offered (owner 2026-11-29); one that was open and emptied falls back to "All".
+  const tabs = ([
+    { v: 'all', label: tr(lang, PAGE_LIST.all), n: items.length + builds.length + compares.length },
+    { v: 'products', label: tr(lang, PAGE_LIST.products), n: items.length },
+    { v: 'builds', label: tr(lang, PAGE_LIST.builds), n: builds.length },
+    { v: 'compares', label: tr(lang, PAGE_LIST.compares), n: compares.length },
+  ] as { v: Tab; label: string; n: number }[]).filter((t) => t.v === 'all' || t.n > 0);
+  const shownTab: Tab = tabs.some((t) => t.v === tab) ? tab : 'all';
+  const show = (t: Tab) => shownTab === 'all' || shownTab === t;
 
   return (
     <div className="list-page">
@@ -278,15 +287,10 @@ export default function MyListPage() {
             <div className="list-bar">
               <PillTabs
                 label={tr(lang, PAGE_LIST.tabs)}
-                value={tab}
+                value={shownTab}
                 onChange={setTab}
                 className="list-tabs"
-                options={[
-                  { v: 'all', label: tr(lang, PAGE_LIST.all), n: items.length + builds.length + compares.length },
-                  { v: 'products', label: tr(lang, PAGE_LIST.products), n: items.length },
-                  { v: 'builds', label: tr(lang, PAGE_LIST.builds), n: builds.length },
-                  { v: 'compares', label: tr(lang, PAGE_LIST.compares), n: compares.length },
-                ]}
+                options={tabs}
               />
               {show('products') && items.length > 1 && (
                 <label className="list-sort">{tr(lang, PAGE_LIST.sort)}<select className="ui-field" value={order} onChange={(e) => setOrder(e.target.value as Order)}>
@@ -305,7 +309,7 @@ export default function MyListPage() {
                   <ul className="list-items">
                     {shown.map((r) => {
                       const saved = shared ? undefined : items.find((i) => i.cat === r.cat && i.slug === r.slug);
-                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} onRemove={saved ? () => toggle(saved) : undefined} />;
+                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} onRemove={saved ? () => { const l = get(r); const name = l?.status === 'ok' ? l.entry.chip : r.slug.replace(/-/g, ' '); showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved)); } : undefined} />;
                     })}
                   </ul>
                 </section>

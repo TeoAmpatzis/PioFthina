@@ -11,10 +11,6 @@
       "destination": "/index.html"
     },
     {
-      "source": "/:cat(gpu|cpu|mobo|ram|storage|psu|case|fan|cooler|monitor|mouse|headphones|mousepad)/:slug",
-      "destination": "/index.html"
-    },
-    {
       "source": "/img/:path*",
       "destination": "https://teoampatzis.github.io/builddraft-images/img/:path*"
     }

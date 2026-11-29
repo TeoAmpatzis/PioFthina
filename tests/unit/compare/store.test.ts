@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CompareRef } from '../../../src/lib/compare/refs';
 import {
-  addRef, clearGroup, emptyState, MAX_GROUPS, parseStored, readState, removeRef, replaceRef, setActive, STORAGE_KEY, writeState, type CompareState,
+  addRef, clearGroup, emptyState, MAX_GROUPS, parseStored, readState, removeRef, replaceRef, restoreGroup, restoreRef, setActive, STORAGE_KEY, writeState, type CompareState,
 } from '../../../src/lib/compare/store';
 
 const ref = (cat: CompareRef['cat'], slug: string, id?: string): CompareRef => ({ cat, slug, ...(id ? { selection: { source: 'skroutz' as const, id } } : {}) });
@@ -106,5 +106,42 @@ describe('compare persistence', () => {
     expect(writeState(blocked, good)).toBe(false);
     expect(readState(undefined)).toEqual(emptyState());
     expect(writeState(undefined, good)).toBe(false);
+  });
+});
+
+describe('restoreRef (Undo of a removal)', () => {
+  it('puts the product back at its place and brings back an emptied group', () => {
+    let s = emptyState();
+    for (const n of ['a', 'b', 'c']) s = addRef(s, ref('gpu', n)).state;
+    const without = removeRef(s, ref('gpu', 'b'));
+    expect(restoreRef(without, ref('gpu', 'b'), 1).groups.gpu!.map((r) => r.slug)).toEqual(['a', 'b', 'c']);
+    const one = removeRef(addRef(emptyState(), ref('cpu', 'x')).state, ref('cpu', 'x'));
+    expect(one.groups.cpu).toBeUndefined();
+    expect(restoreRef(one, ref('cpu', 'x'), 0).groups.cpu!.map((r) => r.slug)).toEqual(['x']);
+  });
+  it('does nothing when it is back already or the group is full', () => {
+    let s = emptyState();
+    for (const n of ['a', 'b', 'c', 'd']) s = addRef(s, ref('gpu', n)).state;
+    expect(restoreRef(s, ref('gpu', 'a'), 0)).toBe(s);
+    expect(restoreRef(s, ref('gpu', 'e'), 0)).toBe(s);
+  });
+});
+
+describe('restoreGroup (Undo of the tray Clear)', () => {
+  it('brings the cleared group back whole and active', () => {
+    let s = emptyState();
+    for (const n of ['a', 'b']) s = addRef(s, ref('gpu', n)).state;
+    const refs = s.groups.gpu!;
+    const cleared = clearGroup(s, 'gpu');
+    const back = restoreGroup(cleared, 'gpu', refs);
+    expect(back.groups.gpu!.map((r) => r.slug)).toEqual(['a', 'b']);
+    expect(back.active).toBe('gpu');
+  });
+  it('does nothing when the category has a new group by now', () => {
+    let s = addRef(emptyState(), ref('gpu', 'a')).state;
+    const refs = s.groups.gpu!;
+    s = clearGroup(s, 'gpu');
+    s = addRef(s, ref('gpu', 'z')).state;
+    expect(restoreGroup(s, 'gpu', refs)).toBe(s);
   });
 });

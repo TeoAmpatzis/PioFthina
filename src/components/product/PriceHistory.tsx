@@ -6,6 +6,7 @@
 // the chart (data.historyLow: the category page's allTimeLow rule, with where the record comes from).
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { formatPrice, historyLow } from '../../lib/data';
+import { CONFIRMED_MIN_DAYS } from '../../lib/deals';
 import { untrustedPoints } from '../../lib/dips';
 import { tr, useLang, type Text } from '../../lib/i18n';
 import { lowSentence } from '../../lib/lowSentence';
@@ -69,7 +70,9 @@ export function PriceHistory({ cat, entry }: { cat: Category; entry: ModelEntry 
 
   const usual =
     summary.kind === 'few'
-      ? tr(lang, MORE.medianFew)
+      ? summary.since && summary.days != null && summary.days < CONFIRMED_MIN_DAYS
+        ? tr(lang, MORE.tracking).replace('{d}', `${summary.since.slice(8, 10)}/${summary.since.slice(5, 7)}`).replace('{n}', String(summary.days))
+        : tr(lang, MORE.medianFew)
       : tr(lang, summary.dir === 'below' ? MORE.nowBelow : summary.dir === 'above' ? MORE.nowAbove : MORE.nowEqual).replace('{n}', String(summary.pct));
 
   const stats = (() => {

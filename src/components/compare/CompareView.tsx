@@ -6,14 +6,16 @@ import { Check, GitCompareArrows, Plus, RotateCw, Scale, Search, Tag, X } from '
 import { Fragment, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import type { Res } from '../../engine/data/tiers';
 import { CATEGORIES } from '../../lib/categories';
-import { compareActivate, compareAdd, compareRemove, useCompare } from '../../lib/compare/session';
+import { compareActivate, compareAdd, compareRemoveWithUndo, useCompare } from '../../lib/compare/session';
 import { CMP } from '../../lib/compare/strings';
 import type { CompareRef } from '../../lib/compare/refs';
 import { buildTable, ROW_TEXT, visibleRows, type CompareRow, type RowGroup, type TierText } from '../../lib/compare/table';
 import { useCompareItems, type ItemState } from '../../lib/compare/useCompareItems';
 import { groupModels, loadData } from '../../lib/data';
 import { formatPrice, timeAgo } from '../../lib/format';
-import { T, tr, useLang, type Lang, type Text } from '../../lib/i18n';
+import { fill, T, tr, useLang, type Lang, type Text } from '../../lib/i18n';
+import { readBuild } from '../../lib/buildStore';
+import { showToast } from '../../lib/toast';
 import { headlinePrice } from '../../lib/priceHeadline';
 import { navigate } from '../../lib/router';
 import { SLOTS, type Slot } from '../../lib/slots';
@@ -31,6 +33,10 @@ import { UI } from '../../ui/strings';
 
 // The tier explainer and the tier table load after the first paint (the table is large): the cell keeps its height meanwhile.
 const TierLabel = lazy(() => import('../../ui/TierLabel').then((m) => ({ default: m.TierLabel })));
+
+/** ✕ / Remove: gone at once, with a toast that puts it back at its place. */
+const removeWithUndo = (ref: Parameters<typeof compareRemoveWithUndo>[0], name: string) =>
+  showToast({ el: `Αφαιρέθηκε από τη σύγκριση: ${name}`, en: `Removed from the comparison: ${name}` }, compareRemoveWithUndo(ref));
 
 const P = {
   empty: { el: 'Δεν υπάρχει τίποτα για σύγκριση ακόμα', en: 'Nothing to compare yet' },
@@ -60,6 +66,11 @@ const P = {
   vat: { el: 'Τιμές με ΦΠΑ · {t}', en: 'Prices incl. VAT · {t}' },
   toPc: { el: 'Βάλ’ το στο PC', en: 'Put it in the PC' },
   inPc: { el: 'Μπήκε στο PC: {p}', en: 'In your PC: {p}' },
+  checking: { el: 'Έλεγχος…', en: 'Checking…' },
+  noFit: { el: 'Δεν μπήκε στο PC: το {p} δεν ταιριάζει. {why}', en: 'Not added: {p} does not fit your build. {why}' },
+  added: { el: 'Μπήκε στο PC σου: {p}.', en: 'Added to your PC: {p}.' },
+  replaced: { el: 'Το {p} μπήκε στο PC σου στη θέση του {o}.', en: '{p} replaced {o} in your PC.' },
+  unverified: { el: 'Ο έλεγχος συμβατότητας δεν ολοκληρώθηκε.', en: 'The compatibility check did not finish.' },
   notPc: { el: 'Δεν μπαίνει στο PC Builder', en: 'Not offered in the PC Builder' },
   addCol: { el: 'Πρόσθεσε', en: 'Add' },
   more: { el: 'έως {n} ακόμα', en: 'up to {n} more' },
@@ -336,7 +347,7 @@ function Head({ cat, s, head, icon, shared }: { cat: Category; s: ItemState; hea
   return (
     <div className="cmp-head">
       {!shared && (
-        <button type="button" className="cmp-x" aria-label={`${tr(lang, P.remove)} ${name}`} onClick={() => compareRemove(s.ref)}>
+        <button type="button" className="cmp-x" aria-label={`${tr(lang, P.remove)} ${name}`} onClick={() => removeWithUndo(s.ref, name)}>
           <X aria-hidden="true" />
         </button>
       )}
@@ -374,14 +385,36 @@ function Head({ cat, s, head, icon, shared }: { cat: Category; s: ItemState; hea
 function ToPc({ cat, s }: { cat: Category; s: OkState }) {
   const lang = useLang();
   const [done, setDone] = useState<{ text: Text; ok: boolean } | null>(null);
+  const [busy, setBusy] = useState(false);
   if (!(SLOTS as string[]).includes(cat)) return null;
   const slot = cat as Slot;
   const add = async () => {
-    const f = await import('../../lib/buildFit');
+    setBusy(true);
+    const [f, now] = await Promise.all([import('../../lib/buildFit'), import('../../lib/fitNow')]);
     const sel = s.ref.selection;
     const c = sel ? f.candidateForSelection(slot, s.entry, sel) : f.mainCandidate(f.fitCandidates(slot, s.entry), s.entry.listings, () => false);
-    if (!c?.offered) return setDone({ text: P.notPc, ok: false });
-    f.addToBuild(slot, c, s.builtAt, sel);
+    if (!c?.offered) return setBusy(false), setDone({ text: P.notPc, ok: false });
+    // The same rule as the builder's drawer and the product page: a part the engine rules out does not go in.
+    const view = await now.checkNow(slot, c, s.builtAt);
+    setBusy(false);
+    if (view?.state === 'blocked') {
+      const why = view.findings[0]?.message;
+      const text = { el: fill(P.noFit.el, { p: c.part.name, why: why?.el ?? '' }), en: fill(P.noFit.en, { p: c.part.name, why: why?.en ?? '' }) };
+      showToast(text);
+      return setDone({ text, ok: false });
+    }
+    const action = f.slotAction(readBuild(), slot, c.key, sel);
+    const { undo } = f.addWithUndo(slot, c, s.builtAt, sel);
+    const old = action.kind === 'replace' || action.kind === 'switch' ? action.name : null;
+    const o = (l: Lang) => (typeof old === 'string' ? old : old ? old[l] : '');
+    const toast = old
+      ? { el: fill(P.replaced.el, { p: c.part.name, o: o('el') }), en: fill(P.replaced.en, { p: c.part.name, o: o('en') }) }
+      : { el: fill(P.added.el, { p: c.part.name }), en: fill(P.added.en, { p: c.part.name }) };
+    // The offer that went in: the cheapest listing of the part, by its shop (a family adds its cheapest offer's part).
+    const offer = s.entry.listings.filter((l) => c.listings.includes(l.id)).sort((x, y) => x.price - y.price)[0];
+    const from = offer ? { el: ` · από ${SOURCES[offer.source].label}, ${formatPrice(offer.price, 'el')}`, en: ` · from ${SOURCES[offer.source].label}, ${formatPrice(offer.price, 'en')}` } : { el: '', en: '' };
+    const said = { el: toast.el + from.el, en: toast.en + from.en };
+    showToast(view ? said : { el: `${said.el} ${P.unverified.el}`, en: `${said.en} ${P.unverified.en}` }, undo);
     setDone({ text: { el: P.inPc.el.replace('{p}', c.part.name), en: P.inPc.en.replace('{p}', c.part.name) }, ok: true });
   };
   // «Δεν μπαίνει στο PC Builder» is only a note: no check mark, no link.
@@ -395,8 +428,8 @@ function ToPc({ cat, s }: { cat: Category; s: OkState }) {
       {tr(lang, done.text)}
     </a>
   ) : (
-    <button type="button" className="cmp-pc" onClick={() => void add()}>
-      {tr(lang, P.toPc)}
+    <button type="button" className="cmp-pc" disabled={busy} onClick={() => void add()}>
+      {tr(lang, busy ? P.checking : P.toPc)}
     </button>
   );
 }
@@ -479,7 +512,7 @@ function One({ cat, s, rows, shared }: { cat: Category; s: OkState; rows: Compar
           </span>
         )}
         {!shared && (
-          <button type="button" className="cmp-one__rm tap" onClick={() => compareRemove(s.ref)}>
+          <button type="button" className="cmp-one__rm tap" onClick={() => removeWithUndo(s.ref, s.status === 'ok' ? s.title : s.ref.slug)}>
             {tr(lang, P.remove)}
           </button>
         )}

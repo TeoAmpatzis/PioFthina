@@ -23,6 +23,6 @@ export function lowSentence(lang: Lang, low: HistoryLow, outside: boolean): stri
       .replace('{p}', price)
       .replace('{d}', fullDate(low.date!))
       .replace('{n}', String(SOURCE_NAMES.length))
-      .replace('{s}', fullDate(low.since)) + (outside ? tr(lang, UI.historyLowOutside) : '')
+      .replace('{s}', fullDate(low.ownSince ?? low.since)) + (outside ? tr(lang, UI.historyLowOutside) : '')
   );
 }

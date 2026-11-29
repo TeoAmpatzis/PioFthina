@@ -2,7 +2,7 @@ import { Scale } from 'lucide-react';
 import { lazy, Suspense } from 'react';
 import { tr, useLang } from '../../lib/i18n';
 import { COMPARE_ENABLED } from '../../lib/compare/flag';
-import { compareActivate, compareClear, dismissNotice, useCompare, useNotice } from '../../lib/compare/session';
+import { compareActivate, compareClearUndoable, dismissNotice, useCompare, useNotice } from '../../lib/compare/session';
 import { MAX_ITEMS } from '../../lib/compare/refs';
 import { CMP } from '../../lib/compare/strings';
 import { CATS } from '../../shell/nav';
@@ -64,7 +64,7 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
                 ))}
               </div>
               <div className="flex items-center gap-2">
-                <Button size="sm" variant="ghost" onClick={() => compareClear(active)}>
+                <Button size="sm" variant="ghost" onClick={() => compareClearUndoable(active, CATS[active].name)}>
                   {tr(lang, CMP.clear)}
                 </Button>
                 <LinkButton size="sm" variant="primary" href="/compare" data-compare-open>

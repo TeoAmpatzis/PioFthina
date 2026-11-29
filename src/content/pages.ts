@@ -5,7 +5,7 @@
 
 import { Bug, Database, Gauge, Heart, History, Info, Link as LinkIcon, Mail, Monitor, Receipt, Scale, Server, ShieldCheck, ShoppingCart, Tag, TrendingDown, TriangleAlert, User, X, type LucideIcon } from 'lucide-react';
 import { PRODUCT } from '../components/product/productStrings';
-import { DEAL_THRESHOLD, HOME_MAX_DROP, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, REFERENCE_DAYS } from '../lib/deals';
+import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS } from '../lib/deals';
 import type { Lang, Text } from '../lib/i18n';
 import { MEDIAN_DAYS, MEDIAN_MIN_POINTS } from '../lib/priceSummary';
 import { CONTACT_EMAIL, OWNER_LOCATION, OWNER_NAME, PRIVACY_UPDATED, REPO_URL } from '../lib/site';
@@ -105,8 +105,8 @@ export const HOW_PRICES: InfoPageContent = {
       heading: { el: 'Συνηθισμένη τιμή', en: 'Usual price' },
       paragraphs: [
         {
-          el: `Στη σελίδα προϊόντος συγκρίνουμε την τιμή με τη συνηθισμένη τιμή των τελευταίων ${MEDIAN_DAYS} ημερών: τη διάμεσο των ημερήσιων χαμηλότερων τιμών, χωρίς μεταφορικά και χωρίς τιμές που είναι προφανή λάθη των πηγών. Αν έχουμε λιγότερες από ${MEDIAN_MIN_POINTS} ημέρες στοιχείων, δεν λέμε τίποτα. Παράδειγμα: «${usualBelow.el}».`,
-          en: `On the product page we compare the price with the usual price of the last ${MEDIAN_DAYS} days: the median of the daily lowest prices, without shipping and without prices that are obvious mistakes of the sources. With fewer than ${MEDIAN_MIN_POINTS} days of data we say nothing. Example: "${usualBelow.en}".`,
+          el: `Στη σελίδα προϊόντος συγκρίνουμε την τιμή με τη συνηθισμένη τιμή των τελευταίων ${MEDIAN_DAYS} ημερών: τη διάμεσο των ημερήσιων χαμηλότερων τιμών, χωρίς μεταφορικά και χωρίς τιμές που είναι προφανή λάθη των πηγών. Αν το παρακολουθούμε εμείς λιγότερο από ${CONFIRMED_MIN_DAYS} ημέρες ή έχουμε λιγότερες από ${MEDIAN_MIN_POINTS} ημέρες στοιχείων, γράφουμε από πότε το παρακολουθούμε. Παράδειγμα: «${usualBelow.el}».`,
+          en: `On the product page we compare the price with the usual price of the last ${MEDIAN_DAYS} days: the median of the daily lowest prices, without shipping and without prices that are obvious mistakes of the sources. When we have followed it ourselves for less than ${CONFIRMED_MIN_DAYS} days, or have fewer than ${MEDIAN_MIN_POINTS} days of data, we say since when we track it. Example: "${usualBelow.en}".`,
         },
         {
           el: 'Το ιστορικό αφορά οικογένειες μοντέλων, όχι απαραίτητα ένα συγκεκριμένο προϊόν.',
@@ -126,16 +126,16 @@ export const HOW_PRICES: InfoPageContent = {
       ],
       bullets: [
         {
-          el: `**${DEAL_NAME.confirmed.el}**: ${DEAL.confirmedHelp.el} Συγκεκριμένα, η τιμή είναι τουλάχιστον ${percent(DEAL_THRESHOLD)} κάτω από τη διάμεσο των ημερήσιων χαμηλότερων τιμών των ${REFERENCE_DAYS} προηγούμενων ημερών (χωρίς τη σημερινή) και έχουμε τουλάχιστον ${MIN_POINTS} ημέρες στοιχείων σε αυτό το διάστημα.`,
-          en: `**${DEAL_NAME.confirmed.en}**: ${DEAL.confirmedHelp.en} Specifically, the price is at least ${percent(DEAL_THRESHOLD)} below the median of the daily lowest prices of the previous ${REFERENCE_DAYS} days (not counting today) and we have at least ${MIN_POINTS} days of data in that window.`,
+          el: `**${DEAL_NAME.confirmed.el}**: ${DEAL.confirmedHelp.el} Συγκεκριμένα, η τιμή είναι τουλάχιστον ${percent(DEAL_THRESHOLD)} κάτω από τη διάμεσο των ημερήσιων χαμηλότερων τιμών των ${REFERENCE_DAYS} προηγούμενων ημερών (χωρίς τη σημερινή) και έχουμε τουλάχιστον ${MIN_POINTS} ημέρες στοιχείων σε αυτό το διάστημα. Δεν την ανακηρύσσουμε αν η πτώση είναι πάνω από ${HOME_MAX_DROP}% (συνήθως είναι λάθος καταχώριση), αν το προϊόν το πουλούν λιγότερες από ${MIN_SHOPS} πηγές, ή αν το παρακολουθούμε εμείς λιγότερο από ${CONFIRMED_MIN_DAYS} ημέρες.`,
+          en: `**${DEAL_NAME.confirmed.en}**: ${DEAL.confirmedHelp.en} Specifically, the price is at least ${percent(DEAL_THRESHOLD)} below the median of the daily lowest prices of the previous ${REFERENCE_DAYS} days (not counting today) and we have at least ${MIN_POINTS} days of data in that window. We do not call it that when the drop is above ${HOME_MAX_DROP}% (usually a wrong listing), when fewer than ${MIN_SHOPS} sources sell the product, or when we have followed it ourselves for less than ${CONFIRMED_MIN_DAYS} days.`,
         },
         {
           el: `**${DEAL_NAME.declared.el}**: δείχνουμε την έκπτωση που δείχνει η ίδια η πηγή στη φθηνότερη προσφορά του προϊόντος. Παράδειγμα: «${declared.el}» Αν ισχύουν και τα δύο, δείχνουμε την «${DEAL_NAME.confirmed.el}».`,
           en: `**${DEAL_NAME.declared.en}**: we show the discount the source itself shows on the product's cheapest offer. Example: "${declared.en}" If both apply, we show "${DEAL_NAME.confirmed.en}".`,
         },
         {
-          el: `Στην αρχική και στη σελίδα «Προσφορές» δεν δείχνουμε πτώση πάνω από ${HOME_MAX_DROP}%: συνήθως είναι λάθος καταχώριση. Μια «${DEAL_NAME.confirmed.el}» μπαίνει εκεί μόνο όταν είναι εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS) και τη στηρίζει δεύτερη προσφορά (η επόμενη φθηνότερη τιμή δεν είναι πάνω από το διπλάσιο).`,
-          en: `On the home page and the Deals page we do not show a drop above ${HOME_MAX_DROP}%: it is usually a wrong listing. A "${DEAL_NAME.confirmed.en}" deal appears there only when it is a part of the category's default view (not workstation, server or NAS) and a second offer backs it up (the next cheapest price is not more than double).`,
+          el: `Δεν δείχνουμε πουθενά πτώση πάνω από ${HOME_MAX_DROP}%: συνήθως είναι λάθος καταχώριση. Στην αρχική και στη σελίδα «Προσφορές» μια «${DEAL_NAME.confirmed.el}» μπαίνει εκεί μόνο όταν είναι εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS) και τη στηρίζει δεύτερη προσφορά (η επόμενη φθηνότερη τιμή δεν είναι πάνω από το διπλάσιο).`,
+          en: `We show no drop above ${HOME_MAX_DROP}% anywhere: it is usually a wrong listing. On the home page and the Deals page a "${DEAL_NAME.confirmed.en}" deal appears there only when it is a part of the category's default view (not workstation, server or NAS) and a second offer backs it up (the next cheapest price is not more than double).`,
         },
       ],
     },
@@ -258,7 +258,7 @@ export const ABOUT: InfoPageContent = {
       heading: { el: 'Τι υποσχόμαστε', en: 'What we promise' },
       bullets: [
         { el: '**Δωρεάν, χωρίς λογαριασμό.** Δεν χρειάζεται εγγραφή και δεν ζητάμε στοιχεία.', en: '**Free, no account.** There is no sign-up and we ask for no details.' },
-        { el: `**${PRODUCT.history.el}.** Σε κάθε προϊόν βλέπεις πώς άλλαξε η τιμή του.`, en: `**${PRODUCT.history.en}.** On every product you see how its price changed.` },
+        { el: `**${PRODUCT.history.el}.** Σε κάθε προϊόν βλέπεις πώς άλλαξε η τιμή του από τότε που το παρακολουθούμε.`, en: `**${PRODUCT.history.en}.** On every product you see how its price changed since we started tracking it.` },
         {
           el: '**Καμία προμήθεια από καταστήματα.** Οι σύνδεσμοι προς τα καταστήματα δεν είναι διαφημιστικοί (affiliate) και η σειρά των τιμών δεν πληρώνεται.',
           en: '**No commission from shops.** Links to shops are not affiliate links and the order of prices is not paid for.',

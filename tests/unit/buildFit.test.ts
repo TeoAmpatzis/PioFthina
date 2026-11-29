@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Part, PartCategory } from '../../src/engine';
 import { slotModels } from '../../src/lib/builderData';
 import { candidateKey, SLOTS } from '../../src/lib/slots';
-import { addToBuild, candidateForSelection, cpuVersion, fitCandidates, fitView, hasParts, mainCandidate, slotAction, type FitCandidate } from '../../src/lib/buildFit';
+import { addToBuild, addWithUndo, candidateForSelection, cpuVersion, fitCandidates, fitView, hasParts, mainCandidate, slotAction, type FitCandidate } from '../../src/lib/buildFit';
 import { readBuild, type StoredBuild } from '../../src/lib/buildStore';
 import { CATEGORIES } from '../../src/lib/categories';
 import { groupModels } from '../../src/lib/data';
@@ -77,6 +77,23 @@ describe('graphics cards: one candidate per card', () => {
     expect(slotAction(readBuild(), 'gpu', b.key)).toEqual({ kind: 'replace', name: String(a.part.fields.chip) });
     expect(addToBuild('gpu', b, NOW)?.key).toBe(a.key);
     expect(readBuild().parts.gpu?.key).toBe(b.key);
+  });
+});
+
+describe('addWithUndo (Undo of the toast, QA audit finding 4)', () => {
+  it('undo of a replacement brings the old card back; undo of a first add empties the slot', () => {
+    const entry = realEntry('gpu', (ls) => ls.length >= 2);
+    const [a, b] = fitCandidates('gpu', entry);
+    const first = addWithUndo('gpu', a, NOW);
+    expect(first.replaced).toBeNull();
+    first.undo();
+    expect(readBuild().parts.gpu).toBeUndefined();
+    addToBuild('gpu', a, NOW);
+    const second = addWithUndo('gpu', b, NOW);
+    expect(second.replaced?.key).toBe(a.key);
+    expect(readBuild().parts.gpu?.key).toBe(b.key);
+    second.undo();
+    expect(readBuild().parts.gpu?.key).toBe(a.key);
   });
 });
 

@@ -122,15 +122,17 @@ test('/list is noindex and no other page is; it is not in the sitemap', async ({
   expect(await (await page.request.get('/list/index.html')).text()).toContain('<meta name="robots" content="noindex" />');
 });
 
-test('a product that got cheaper shows ↓1 in the header and the bottom bar, and the page says by how much', async ({ page }) => {
+test('a product that got cheaper shows its count and a price-drop dot in the header and the bottom bar, and the page says by how much', async ({ page }) => {
   const slug = await firstGpu(page);
   await seed(page, [{ cat: 'gpu', slug, savedPrice: 100000 }]);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page.locator('header [data-list-drops]')).toHaveText('↓1');
+  await expect(page.locator('header [data-list-count]')).toHaveText('1');
+  await expect(page.locator('header [data-list-drops]')).toHaveCount(1);
   await page.setViewportSize({ width: 360, height: 800 });
   const tab = page.locator('nav a[href="/list"]');
-  await expect(tab.locator('[data-list-drops]')).toHaveText('↓1');
+  await expect(tab.locator('[data-list-count]')).toHaveText('1');
+  await expect(tab.locator('[data-list-drops]')).toHaveCount(1);
   expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await expect(page.locator('nav').getByText('Αναζήτηση')).toHaveCount(0); // the temporary search tab is gone
   await tab.click();
@@ -166,4 +168,55 @@ test('a full list loads at most 12 model chunks outside /list, and every item on
   await expect(page.locator('[data-list-item]')).toHaveCount(50);
   await expect(page.locator('[data-list-item]').getByText('Δεν πουλιέται πια')).toHaveCount(50, { timeout: 30_000 });
   console.log(`model chunks: home ${home.size}; the whole run with /list ${new Set(seen).size}`);
+});
+
+test('Remove on the list is undoable from the toast, and Undo puts the product back at its place', async ({ page }) => {
+  const slug = await firstGpu(page);
+  await seed(page, [{ cat: 'gpu', slug, savedPrice: 100 }, ...fake(2)]);
+  await page.goto('/list');
+  await expect(page.locator('[data-list-item]')).toHaveCount(3);
+  await page.locator(`[data-list-item="gpu/${slug}"]:visible`).getByRole('button').filter({ has: page.locator('svg') }).last().click();
+  await expect(page.locator('[data-list-item]')).toHaveCount(2);
+  await page.locator('[data-toast-undo]').click();
+  await expect(page.locator('[data-list-item]')).toHaveCount(3);
+  expect(JSON.parse((await stored(page))!).items[0]).toMatchObject({ slug });
+});
+
+test('the 51st heart is refused with a message and nothing is pushed out', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const slug = await firstGpu(page);
+  await seed(page, fake(50));
+  await page.goto(`/gpu/${slug}`);
+  const heart = page.locator('[data-heart-slot] button');
+  await heart.click();
+  await expect(heart).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.ui-pop').getByText('Η λίστα σου έχει ήδη 50 προϊόντα. Αφαίρεσε ένα για να προσθέσεις άλλο.')).toBeVisible();
+  const items = JSON.parse((await stored(page))!).items;
+  expect(items).toHaveLength(50);
+  expect(items.some((i: { slug: string }) => i.slug === slug)).toBe(false);
+});
+
+test('the toast does not take the focus, Ctrl+Z undoes it, and the tabs with nothing in them are not offered', async ({ page }) => {
+  const slug = await firstGpu(page);
+  await seed(page, [{ cat: 'gpu', slug, savedPrice: 100 }, ...fake(1)]);
+  await page.goto('/list');
+  const tabs = page.locator('.list-tabs button');
+  await expect(tabs).toHaveCount(2); // All, Products: no PC builds, no Comparisons
+  const remove = page.locator(`[data-list-item="gpu/${slug}"]:visible`).getByRole('button').filter({ has: page.locator('svg') }).last();
+  await remove.focus();
+  await remove.press('Enter');
+  await expect(page.locator('[data-toast-undo]')).toBeVisible();
+  expect(await page.evaluate(() => !!document.activeElement?.closest('[data-toast-undo]'))).toBe(false);
+  await page.keyboard.press('Control+z');
+  await expect(page.locator('[data-list-item]')).toHaveCount(2);
+  await expect(page.locator('[data-toast-undo]')).toHaveCount(0);
+});
+
+test('the list link shows how many products are on the list, and a dot only when some got cheaper', async ({ page }) => {
+  const slug = await firstGpu(page);
+  await seed(page, [{ cat: 'gpu', slug, savedPrice: 1 }, ...fake(2)]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('header [data-list-count]')).toHaveText('3');
+  await expect(page.locator('header [data-list-drops]')).toHaveCount(0);
 });

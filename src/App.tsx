@@ -27,6 +27,7 @@ import type { SearchSetup } from './ui/SearchBox';
 import { useMedia } from './lib/useMedia';
 import { SkeletonCards, SkeletonRows } from './ui/states';
 import { UI } from './ui/strings';
+import { ToastSlot } from './shell/ToastSlot';
 
 /**
  * Pages whose first screen never grows after paint: home paints with the first script and the 404 fits one screen.
@@ -262,6 +263,7 @@ export default function App() {
       <Footer sources={site?.sources ?? {}} staleIn={site?.staleIn} />
       <BottomBar current={tab} hidden={summaryBar || priceBar || guideBar || trayVisible} />
       <CompareTray hidden={trayHidden} />
+      <ToastSlot lifted={summaryBar || priceBar || guideBar || trayVisible} />
     </div>
   );
 }

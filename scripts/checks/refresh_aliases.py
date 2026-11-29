@@ -48,7 +48,24 @@ def union(committed: dict[str, str], fresh: dict[str, str], live: set[str]):
     conflicts = [(o, committed[o], n) for o, n in fresh.items() if o in committed and committed[o] != n]
     merged = {**committed, **fresh}
     dropped = {o: n for o, n in merged.items() if o in live}
-    return {o: n for o, n in sorted(merged.items()) if o not in live}, dropped, conflicts
+    dead = dead_entries(merged, live | set(fresh.values()))
+    return {o: n for o, n in sorted(merged.items()) if o not in live and o not in dead}, dropped, conflicts
+
+
+def dead_entries(merged: dict[str, str], exist: set[str]) -> dict[str, str]:
+    """Entries whose old key has no listings and whose final target (chains followed) has none either: neither address
+    has a page, so the alias can never redirect anything (owner 2026-11-29). Refused here, not carried forward."""
+    dead = {}
+    for old, new in merged.items():
+        if old in exist:
+            continue
+        seen = {old}
+        while new in merged and new not in seen:  # follow A->B->C to the end
+            seen.add(new)
+            new = merged[new]
+        if new not in exist:
+            dead[old] = merged[old]
+    return dead
 
 
 def _git(ref: str, rel: str) -> bytes:
@@ -163,6 +180,8 @@ def main(argv: list[str]) -> int:
             print(f"  new:      {o} -> {fresh[o]}")
         for o in sorted(set(committed) - set(fresh)):
             print(f"  kept:     {o} -> {committed[o]} (not regenerated today)")
+        for o, n in sorted(dead_entries({**committed, **fresh}, live | set(fresh.values())).items()):
+            print(f"  REFUSED:  {o} -> {n} (neither key has listings: no page for either address)")
         for o, n in sorted(dropped.items()):
             print(f"  DROPPED:  {o} -> {n} ({o} has listings today)")
         for o, c, f in conflicts:

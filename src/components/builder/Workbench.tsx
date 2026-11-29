@@ -3,7 +3,7 @@
 // budget, saved builds) in a quiet row under it, the measurement notice on one line (C9), the first incompatibility as
 // an alert, then the guided walk or the part list with the summary. Its own chunk, after the start screen (rule 11).
 
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useReducer, useRef, useState, type MouseEvent } from 'react';
 import { ArrowLeft, ArrowRight, Check, CircleCheck, ListChecks, ListOrdered, Plus, TriangleAlert } from 'lucide-react';
 import type { View } from '../../lib/builderView';
 import { onBuildChange, readBuild, writeBuild, type Line, type StoredBuild } from '../../lib/buildStore';
@@ -17,7 +17,7 @@ import Review from './Review';
 import SavedBuildsMenu from './SavedBuildsMenu';
 import { useBuilderState, type BuilderState } from '../../lib/builderState';
 import { ENGINE_TEXT, isAdvice, shownFindings } from '../../lib/builderEngine';
-import { readSavedBuilds } from '../../lib/savedBuilds';
+import { closeActive, onSavedChange, readSavedBuilds, setActive } from '../../lib/savedBuilds';
 import { SLOTS, type Slot } from '../../lib/slots';
 import { STEP_SHORT } from '../../lib/wizard';
 import { tr, useLang, type Text } from '../../lib/i18n';
@@ -85,14 +85,32 @@ export default function Workbench({ view, onView }: { view: Exclude<View, 'start
   const [undo, setUndo] = useState<StoredBuild | null>(null);
   const last = useRef(readBuild());
   const undoing = useRef(false);
+  // The saved build that was open when «Νέο PC» ran: Undo opens it again with the parts (null for any other change).
+  const undoActive = useRef<string | null>(null);
+  // The title reads the open saved build: re-render when `pcBuilds` changes (delete, save, another tab), not only `pcBuild`.
+  const [, savedChanged] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => onSavedChange(savedChanged), []);
   useEffect(() => onBuildChange((source) => {
     const next = readBuild();
-    if (source === 'tab' && !undoing.current && JSON.stringify(next) !== JSON.stringify(last.current)) setUndo(last.current);
+    if (source === 'tab' && !undoing.current && JSON.stringify(next) !== JSON.stringify(last.current)) {
+      setUndo(last.current);
+      undoActive.current = null;
+    }
     last.current = next;
   }), []);
+  const newPc = () => {
+    const open = readSavedBuilds().active;
+    // Detach first: every write of `pcBuild` is mirrored into the open saved build, which would be emptied.
+    closeActive();
+    state.clear();
+    undoActive.current = open;
+    setClearing(false);
+  };
   const restoreUndo = () => {
     if (!undo) return;
     undoing.current = true;
+    if (undoActive.current) setActive(undoActive.current);
+    undoActive.current = null;
     writeBuild(undo);
     undoing.current = false;
     setUndo(null);
@@ -290,7 +308,7 @@ export default function Workbench({ view, onView }: { view: Exclude<View, 'start
       )}
       </div>
       </>}
-      <Dialog open={clearing} title={t(W.newPcQ)} onClose={() => setClearing(false)} actions={<><Button onClick={() => setClearing(false)}>{t(UI.cancel)}</Button><Button variant="danger" onClick={() => { state.clear(); setClearing(false); }}>{t(W.newPc)}</Button></>}>
+      <Dialog open={clearing} title={t(W.newPcQ)} onClose={() => setClearing(false)} actions={<><Button onClick={() => setClearing(false)}>{t(UI.cancel)}</Button><Button variant="danger" onClick={newPc}>{t(W.newPc)}</Button></>}>
         {t(W.newPcBody)}
       </Dialog>
     </div>

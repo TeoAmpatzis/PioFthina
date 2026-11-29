@@ -19,6 +19,7 @@ export const CV = {
   active: { el: 'Ενεργά φίλτρα:', en: 'Active filters:' },
   quick: { el: 'Οι περισσότερες τιμές:', en: 'Most prices:' },
   sortBy: { el: 'Ταξινόμηση', en: 'Sort' },
+  noDrops: { el: 'Δεν υπάρχουν ακόμη επιβεβαιωμένες πτώσεις: το ιστορικό μας είναι κάτω από 30 ημέρες', en: 'No confirmed drops yet: our history is under 30 days' },
   modelsOf: (x: string, n: string): Text => ({ el: `${x} από ${n} μοντέλα`, en: `${x} of ${n} models` }),
   view: { el: 'Προβολή', en: 'View' },
   cards: { el: 'Κάρτες', en: 'Cards' },
@@ -53,17 +54,30 @@ export const CV = {
   sockets: { el: 'Socket:', en: 'Socket:' },
 };
 
+/** The one number format of the catalogue (hero count, insight card): explicit locales, so the text never depends on the environment. */
+export const countText = (n: number, lang: 'el' | 'en') => n.toLocaleString(lang === 'el' ? 'el-GR' : 'en-IE');
+
 /** The insight card's sentence (Category board): a share of the models, by the 30-day change of their cheapest price. */
 export function trendSentence(t: { pct: number | null; up: number; down: number; n: number; since: string | null }): Text {
-  if (t.pct == null) {
+  if (t.pct == null || t.n < 1) {
     const d = t.since ? `${t.since.slice(8, 10)}/${t.since.slice(5, 7)}` : '';
     return { el: `νέα κατηγορία, μαζεύουμε ιστορικό${d ? ` από ${d}` : ''}`, en: `new category, collecting history${d ? ` since ${d}` : ''}` };
   }
+  // `n` counts only the models that had a price 30 days ago, not every model on the page.
   const same = t.n - t.up - t.down;
-  if (t.up > t.n / 2) return { el: `ακρίβυναν ${t.up} από τα ${t.n} μοντέλα.`, en: `${t.up} of ${t.n} models got dearer.` };
-  if (t.down > t.n / 2) return { el: `φθήνυναν ${t.down} από τα ${t.n} μοντέλα.`, en: `${t.down} of ${t.n} models got cheaper.` };
-  if (same > t.n / 2) return { el: `οι τιμές έμειναν σταθερές στα ${same} από τα ${t.n} μοντέλα.`, en: `prices held steady on ${same} of ${t.n} models.` };
-  return { el: `ακρίβυναν ${t.up} και φθήνυναν ${t.down} από τα ${t.n} μοντέλα.`, en: `${t.up} got dearer and ${t.down} cheaper, of ${t.n} models.` };
+  const one = t.n === 1;
+  const sentence = (lang: 'el' | 'en'): string => {
+    const c = (x: number) => countText(x, lang);
+    const kind = t.up > t.n / 2 ? 'up' : t.down > t.n / 2 ? 'down' : same > t.n / 2 ? 'same' : 'mixed';
+    const of = lang === 'el' ? `${one ? 'από το' : 'από τα'} ${c(t.n)} ${one ? 'μοντέλο' : 'μοντέλα'} με ιστορικό 30 ημερών.` : `of ${c(t.n)} ${one ? 'model' : 'models'} with 30 days of history.`;
+    if (lang === 'el') {
+      const head = { up: `ακρίβυναν ${c(t.up)}`, down: `φθήνυναν ${c(t.down)}`, same: `οι τιμές έμειναν σταθερές στα ${c(same)}`, mixed: `ακρίβυναν ${c(t.up)} και φθήνυναν ${c(t.down)}` }[kind];
+      return `${head} ${of}`;
+    }
+    const head = { up: `${c(t.up)} got dearer`, down: `${c(t.down)} got cheaper`, same: `prices held steady on ${c(same)}`, mixed: `${c(t.up)} got dearer and ${c(t.down)} cheaper,` }[kind];
+    return `${head} ${of}`;
+  };
+  return { el: sentence('el'), en: sentence('en') };
 }
 
 /**

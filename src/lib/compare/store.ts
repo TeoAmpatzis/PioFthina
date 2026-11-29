@@ -42,6 +42,21 @@ export function removeRef(s: CompareState, ref: CompareRef): CompareState {
   return withGroups(groups, s.active);
 }
 
+/** Undo of a removal: the product goes back to its old place (when the group still has room for it). */
+export function restoreRef(s: CompareState, ref: CompareRef, index: number): CompareState {
+  const { state: next, result } = addRef(s, ref);
+  if (result !== 'added') return s;
+  const group = (next.groups[ref.cat] ?? []).slice(0, -1);
+  group.splice(Math.min(Math.max(index, 0), group.length), 0, ref);
+  return { ...next, groups: { ...next.groups, [ref.cat]: group } };
+}
+
+/** Undo of «Καθάρισμα»: the group comes back as it was, unless the category has a new group by now or three others hold the room. */
+export function restoreGroup(s: CompareState, cat: Category, refs: CompareRef[]): CompareState {
+  if (!refs.length || s.groups[cat] || Object.keys(s.groups).length >= MAX_GROUPS) return s;
+  return withGroups({ ...s.groups, [cat]: refs }, cat);
+}
+
 export function clearGroup(s: CompareState, cat: Category): CompareState {
   if (!s.groups[cat]) return s;
   const groups = { ...s.groups };
