@@ -186821,17 +186821,17 @@
    "size": "Mini Tower",
    "window": true,
    "rgb": false,
-   "maxBoard": null,
+   "maxBoard": "Micro ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
    "fansIncluded": null,
-   "hasFans": null,
-   "gpuMaxMm": null,
+   "hasFans": true,
+   "gpuMaxMm": 400.0,
    "coolerMaxMm": null,
-   "fanSlots": null,
-   "radiatorMounts": null,
-   "bays35": null,
-   "bays25": null,
-   "usbCFront": null,
+   "fanSlots": 7,
+   "radiatorMounts": "Άνω",
+   "bays35": 1,
+   "bays25": 2,
+   "usbCFront": true,
    "shipping": 3.0,
    "total": 68.0,
    "merchant": "e-shop.gr"
@@ -189475,10 +189475,21 @@
    "rgb": false,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T13:33:49+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 2,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 295.0,
+   "coolerMaxMm": 160.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -189486,7 +189497,56 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "bestprice:2156826153",
@@ -189775,10 +189835,16 @@
    "rgb": false,
    "maxBoard": "E-ATX",
    "scrapedAt": "2026-11-29T19:17:00+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 4,
+     "pos": null,
+     "size": 140
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 185.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 185.0,
    "fanSlots": 11,
    "radiatorMounts": "Άνω, Μπροστά, Πίσω",
    "bays35": 5,
@@ -189786,7 +189852,85 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120,
+      140
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 4,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "skroutz:60859935",
@@ -189802,10 +189946,16 @@
    "rgb": false,
    "maxBoard": "E-ATX",
    "scrapedAt": "2026-11-29T13:33:49+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 4,
+     "pos": null,
+     "size": 140
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 185.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 185.0,
    "fanSlots": 11,
    "radiatorMounts": "Άνω, Μπροστά, Πίσω",
    "bays35": 5,
@@ -189813,7 +189963,85 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120,
+      140
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 4,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "shopflix:SF-200043650",
@@ -189829,10 +190057,16 @@
    "rgb": false,
    "maxBoard": "E-ATX",
    "scrapedAt": "2026-11-29T19:17:00+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 4,
+     "pos": null,
+     "size": 140
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 185.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 185.0,
    "fanSlots": 11,
    "radiatorMounts": "Άνω, Μπροστά, Πίσω",
    "bays35": 5,
@@ -189840,7 +190074,85 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120,
+      140
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 4,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "bestprice:2160800174",
@@ -189856,10 +190168,16 @@
    "rgb": false,
    "maxBoard": "E-ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 4,
+     "pos": null,
+     "size": 140
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 185.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 185.0,
    "fanSlots": 14,
    "radiatorMounts": "Μπροστά, Πίσω, Άνω",
    "bays35": 5,
@@ -189867,7 +190185,85 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120,
+      140
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 4,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "bestprice:2160807895",
@@ -189883,10 +190279,16 @@
    "rgb": false,
    "maxBoard": "E-ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 4,
+     "pos": null,
+     "size": 140
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 185.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 185.0,
    "fanSlots": 11,
    "radiatorMounts": "Άνω, Μπροστά, Πίσω",
    "bays35": 5,
@@ -189894,7 +190296,85 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120,
+      140
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 4,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "bestprice:2160877893",
@@ -190234,10 +190714,21 @@
    "rgb": true,
    "maxBoard": "Micro ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 450.0,
+   "coolerMaxMm": 180.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -190245,7 +190736,57 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "skroutz:70599486",
@@ -190261,10 +190802,21 @@
    "rgb": true,
    "maxBoard": "Micro ATX",
    "scrapedAt": "2026-11-29T13:33:49+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 450.0,
+   "coolerMaxMm": 180.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -190272,7 +190824,57 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "bestprice:2165055879",
@@ -190288,10 +190890,21 @@
    "rgb": true,
    "maxBoard": "Micro ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 430.0,
+   "coolerMaxMm": 160.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -190299,7 +190912,46 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "skroutz:70599404",
@@ -190315,10 +190967,21 @@
    "rgb": true,
    "maxBoard": "Micro ATX",
    "scrapedAt": "2026-11-29T13:33:49+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 430.0,
+   "coolerMaxMm": 160.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -190326,7 +190989,46 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "skroutz:70599604",
@@ -190342,10 +191044,21 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T13:33:49+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 430.0,
+   "coolerMaxMm": 160.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -190353,7 +191066,52 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "skroutz:62463186",
@@ -191751,10 +192509,26 @@
    "rgb": true,
    "maxBoard": "E-ATX",
    "scrapedAt": "2026-11-29T19:17:00+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 1,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ],
    "hasFans": null,
    "gpuMaxMm": 385.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 195.0,
    "fanSlots": 10,
    "radiatorMounts": "Μπροστά, Πίσω, Άνω",
    "bays35": 4,
@@ -191762,7 +192536,88 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "side",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "rear",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "bottom",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "bestprice:2158910840",
@@ -191778,10 +192633,26 @@
    "rgb": true,
    "maxBoard": "E-ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 1,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ],
    "hasFans": null,
    "gpuMaxMm": 385.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 195.0,
    "fanSlots": 10,
    "radiatorMounts": "Μπροστά, Πίσω, Άνω",
    "bays35": 4,
@@ -191789,7 +192660,88 @@
    "usbCFront": true,
    "shipping": 3.0,
    "total": 215.5,
-   "merchant": "t-Support"
+   "merchant": "t-Support",
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "side",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "rear",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "bottom",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "skroutz:44786082",
@@ -191805,10 +192757,26 @@
    "rgb": true,
    "maxBoard": "E-ATX",
    "scrapedAt": "2026-11-29T13:33:49+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 1,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ],
    "hasFans": null,
    "gpuMaxMm": 385.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 195.0,
    "fanSlots": 10,
    "radiatorMounts": "Μπροστά, Πίσω, Άνω",
    "bays35": 4,
@@ -191816,7 +192784,88 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "side",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "rear",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "bottom",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "bestprice:2164656375",
@@ -194282,10 +195331,21 @@
    "rgb": true,
    "maxBoard": "E-ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 1,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
    "gpuMaxMm": 360.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 160.0,
    "fanSlots": 7,
    "radiatorMounts": "Μπροστά, Πίσω, Άνω",
    "bays35": 2,
@@ -194293,7 +195353,62 @@
    "usbCFront": false,
    "shipping": 16.0,
    "total": 120.52,
-   "merchant": "MobileHub"
+   "merchant": "MobileHub",
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "shopflix:SF-105626917",
@@ -194309,11 +195424,22 @@
    "rgb": true,
    "maxBoard": "E-ATX",
    "scrapedAt": "2026-11-29T19:17:00+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 1,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
    "drop": 10,
    "gpuMaxMm": 360.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 160.0,
    "fanSlots": 7,
    "radiatorMounts": "Μπροστά, Πίσω, Άνω",
    "bays35": 2,
@@ -194321,7 +195447,62 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "eshop:PER.819340",
@@ -194962,10 +196143,21 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:17:00+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 400.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 165.0,
    "fanSlots": 9,
    "radiatorMounts": "Μπροστά, Πίσω, Πλάι, Άνω",
    "bays35": 2,
@@ -194973,7 +196165,80 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "skroutz:51526828",
@@ -194989,10 +196254,21 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T13:33:49+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 400.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 165.0,
    "fanSlots": 9,
    "radiatorMounts": "Μπροστά, Πίσω, Πλάι, Άνω",
    "bays35": 2,
@@ -195000,7 +196276,80 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "bestprice:2159424244",
@@ -195016,10 +196365,21 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 400.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 165.0,
    "fanSlots": 9,
    "radiatorMounts": "Μπροστά, Πίσω, Πλάι, Άνω",
    "bays35": 2,
@@ -195027,7 +196387,80 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "shopflix:SF-202523480",
@@ -195043,10 +196476,21 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:17:00+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 400.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 165.0,
    "fanSlots": 9,
    "radiatorMounts": "Μπροστά, Πίσω, Πλάι, Άνω",
    "bays35": 2,
@@ -195054,7 +196498,80 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "bestprice:2159424243",
@@ -195070,10 +196587,21 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 400.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 165.0,
    "fanSlots": 9,
    "radiatorMounts": "Μπροστά, Πίσω, Πλάι, Άνω",
    "bays35": 2,
@@ -195081,7 +196609,80 @@
    "usbCFront": false,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "skroutz:22631361",
@@ -195453,8 +197054,8 @@
    "scrapedAt": "2026-11-29T19:16:59+00:00",
    "fansIncluded": null,
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 450.0,
+   "coolerMaxMm": 175.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -195462,7 +197063,52 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "skroutz:70528961",
@@ -195480,8 +197126,8 @@
    "scrapedAt": "2026-11-29T13:33:49+00:00",
    "fansIncluded": null,
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 450.0,
+   "coolerMaxMm": 175.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -195489,7 +197135,52 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "shopflix:SF-203515233",
@@ -195507,8 +197198,8 @@
    "scrapedAt": "2026-11-29T19:17:00+00:00",
    "fansIncluded": null,
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 450.0,
+   "coolerMaxMm": 175.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -195516,7 +197207,52 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "shopflix:SF-203501258",
@@ -195534,8 +197270,8 @@
    "scrapedAt": "2026-11-29T19:17:00+00:00",
    "fansIncluded": null,
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 450.0,
+   "coolerMaxMm": 175.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -195543,7 +197279,52 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "bestprice:2165002318",
@@ -195570,7 +197351,52 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "bestprice:2165002319",
@@ -195597,7 +197423,52 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "skroutz:70529077",
@@ -195624,7 +197495,52 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "shopflix:SF-203501243",
@@ -195651,7 +197567,52 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "shopflix:SF-203515218",
@@ -195678,7 +197639,52 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "shopflix:SF-105877433",
@@ -196775,10 +198781,16 @@
    "rgb": false,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
    "gpuMaxMm": 410.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 165.0,
    "fanSlots": 8,
    "radiatorMounts": "Πίσω, Άνω",
    "bays35": 2,
@@ -196786,7 +198798,57 @@
    "usbCFront": true,
    "shipping": 13.0,
    "total": 119.15,
-   "merchant": "BeQ.gr"
+   "merchant": "BeQ.gr",
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 1,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "bottom",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "bestprice:2164084583",
@@ -196802,10 +198864,16 @@
    "rgb": false,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
    "gpuMaxMm": 410.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 165.0,
    "fanSlots": 8,
    "radiatorMounts": "Πίσω, Άνω",
    "bays35": 2,
@@ -196813,7 +198881,57 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 1,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "bottom",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "bestprice:2156483939",
@@ -198770,10 +200888,21 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    }
+   ],
    "hasFans": null,
    "gpuMaxMm": 380.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 160.0,
    "fanSlots": 6,
    "radiatorMounts": "Μπροστά, Πίσω",
    "bays35": 2,
@@ -198781,7 +200910,68 @@
    "usbCFront": false,
    "shipping": 16.0,
    "total": 73.13,
-   "merchant": "MobileHub"
+   "merchant": "MobileHub",
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      240,
+      280
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    },
+    {
+     "pos": "front",
+     "sizes": [
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      240
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "skroutz:16695656",
@@ -198797,10 +200987,21 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T13:33:49+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    }
+   ],
    "hasFans": null,
    "gpuMaxMm": 380.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 160.0,
    "fanSlots": 6,
    "radiatorMounts": "Μπροστά, Πίσω",
    "bays35": 2,
@@ -198808,7 +201009,68 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      240,
+      280
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    },
+    {
+     "pos": "front",
+     "sizes": [
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      240
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "shopflix:SF-04844192",
@@ -198824,11 +201086,22 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:17:00+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    }
+   ],
    "hasFans": null,
    "drop": 10,
    "gpuMaxMm": 380.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 160.0,
    "fanSlots": 6,
    "radiatorMounts": "Μπροστά, Πίσω",
    "bays35": 2,
@@ -198836,7 +201109,68 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      240,
+      280
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    },
+    {
+     "pos": "front",
+     "sizes": [
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      240
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "bestprice:2158284268",
@@ -199069,10 +201403,26 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T08:02:07+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 420.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 175.0,
    "fanSlots": 9,
    "radiatorMounts": "Πλάι, Άνω",
    "bays35": 2,
@@ -199080,7 +201430,63 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": "e-shop.gr"
+   "merchant": "e-shop.gr",
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "bottom",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "bestprice:2154595444",
@@ -199695,10 +202101,16 @@
    "rgb": true,
    "maxBoard": null,
    "scrapedAt": "2026-11-29T19:17:00+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 350.0,
+   "coolerMaxMm": 175.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -199706,7 +202118,67 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "front",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "shopflix:SF-12680599",
@@ -202916,10 +205388,16 @@
    "rgb": false,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": 420.0,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 390.0,
+   "coolerMaxMm": 160.0,
    "fanSlots": 11,
    "radiatorMounts": "Πλάι",
    "bays35": 2,
@@ -202927,7 +205405,59 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240,
+      360
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "front",
+     "size": 200
+    },
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "bestprice:2164205264",
@@ -202943,10 +205473,16 @@
    "rgb": false,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": 420.0,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 390.0,
+   "coolerMaxMm": 160.0,
    "fanSlots": 11,
    "radiatorMounts": "Πλάι",
    "bays35": 2,
@@ -202954,7 +205490,59 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240,
+      360
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "front",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "front",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "front",
+     "size": 200
+    },
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "skroutz:23357430",
@@ -203105,10 +205693,21 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 435.0,
+   "coolerMaxMm": 165.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -203116,7 +205715,60 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "bestprice:2165166089",
@@ -203132,10 +205784,21 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 435.0,
+   "coolerMaxMm": 165.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -203143,7 +205806,60 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "skroutz:70599660",
@@ -203159,10 +205875,21 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T13:33:49+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": null,
-   "gpuMaxMm": null,
-   "coolerMaxMm": null,
+   "gpuMaxMm": 435.0,
+   "coolerMaxMm": 165.0,
    "fanSlots": null,
    "radiatorMounts": null,
    "bays35": null,
@@ -203170,7 +205897,60 @@
    "usbCFront": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240,
+      360
+     ]
+    },
+    {
+     "pos": "rear",
+     "sizes": [
+      120
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 3,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "rear",
+     "size": 120
+    }
+   ]
   },
   {
    "id": "bestprice:2163348907",
@@ -203456,10 +206236,26 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:16:59+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 420.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 175.0,
    "fanSlots": 9,
    "radiatorMounts": "Πλάι, Άνω",
    "bays35": 2,
@@ -203467,7 +206263,63 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "bottom",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "shopflix:SF-203515270",
@@ -203483,10 +206335,26 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T19:17:00+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 420.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 175.0,
    "fanSlots": 9,
    "radiatorMounts": "Πλάι, Άνω",
    "bays35": 2,
@@ -203494,7 +206362,63 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "bottom",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "skroutz:70527527",
@@ -203510,10 +206434,26 @@
    "rgb": true,
    "maxBoard": "ATX",
    "scrapedAt": "2026-11-29T13:33:49+00:00",
-   "fansIncluded": null,
+   "fansIncluded": [
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    }
+   ],
    "hasFans": true,
    "gpuMaxMm": 420.0,
-   "coolerMaxMm": null,
+   "coolerMaxMm": 175.0,
    "fanSlots": 9,
    "radiatorMounts": "Πλάι, Άνω",
    "bays35": 2,
@@ -203521,7 +206461,63 @@
    "usbCFront": true,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "radiators": [
+    {
+     "pos": "top",
+     "sizes": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "pos": "side",
+     "sizes": [
+      120,
+      240
+     ]
+    }
+   ],
+   "fanMounts": [
+    {
+     "n": 3,
+     "pos": "top",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "top",
+     "size": 140
+    },
+    {
+     "n": 2,
+     "pos": "side",
+     "size": 120
+    },
+    {
+     "n": 3,
+     "pos": "bottom",
+     "size": 120
+    },
+    {
+     "n": 2,
+     "pos": "bottom",
+     "size": 140
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 120
+    },
+    {
+     "n": 1,
+     "pos": "rear",
+     "size": 140
+    }
+   ]
   },
   {
    "id": "bestprice:2164251700",
