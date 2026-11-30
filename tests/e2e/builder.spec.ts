@@ -201,7 +201,7 @@ for (const width of [360, 1366]) {
         const dialog = page.getByRole('dialog');
         const picker = dialog.locator(`[data-picker=${line}]`);
         await expect(picker.locator('li.card').first()).toBeVisible({ timeout: 20_000 });
-        await expect(picker.getByRole('button', { name: 'Only compatible', exact: true })).toHaveAttribute('aria-pressed', 'true');
+        await expect(picker.getByRole('button', { name: 'Only compatible', exact: true })).toHaveAttribute('aria-pressed', 'false');
         await expect(picker.getByRole('combobox')).toBeVisible();
         if (line === 'cpu') await expect(picker.locator('[data-card=cpu] ul li.card').first()).toBeVisible();
         if (line === 'psu') await expect(picker.locator('[data-card=psu]').first()).toContainText(/\d+ W/);

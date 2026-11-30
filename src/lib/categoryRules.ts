@@ -337,7 +337,12 @@ function cpuSeries(chip: string): string {
   return chip.match(/^(Threadripper PRO|Threadripper|EPYC|Ryzen \d|Core Ultra \d|Core i\d|Core \d|Xeon|Athlon|Pentium|Celeron)/)?.[1] ?? OTHER;
 }
 
-const socketRank = (s: string) => (/^(AM5|LGA1851|LGA1700|AM4)$/.test(s) ? 0 : 1);
+// Current sockets first, AMD and Intel side by side; then the older and server ones, again AMD before Intel.
+const SOCKET_ORDER = ['am5', 'am4', 'lga1851', 'lga1700'];
+const socketRank = (s: string) => {
+  const i = SOCKET_ORDER.indexOf(s.toLowerCase());
+  return i >= 0 ? i : 10 + (/^(am|s?tr|sp|swrx)/i.test(s) ? 0 : 1);
+};
 
 export const CPU_RULES: CategoryRules<CpuListing> = {
   id: 'cpu',

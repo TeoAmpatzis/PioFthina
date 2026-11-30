@@ -96,7 +96,7 @@ export default function Picker({ slot, state, auto = null, lang, line = slot, on
   const cfg = CATEGORIES[slot as Category];
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortBy>('recommended');
-  const [onlyCompatible, setOnlyCompatible] = useState(true);
+  const [onlyCompatible, setOnlyCompatible] = useState(false);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [withinBudget, setWithinBudget] = useState(false);
   // Fans step: sizes the chosen case needs (from the fan plan), and the type named in the product.
