@@ -1,6 +1,6 @@
 // The deals page (/deals, Task 3.3): opens on desktop and at 360 px, the filters change the list and the address,
 // the empty state, «Πώς τις βρίσκουμε» opens its dialog with the link to /how-prices#deals, and a Skroutz row names no
-// shop count. V4 (Deals board): hero title, minimum drop as a radio group, «Χωρίς server» on by default.
+// shop count. V4 (Deals board): hero title, minimum drop as a radio group, «Χωρίς server» off by default.
 /* global document */
 import { expect, test, type Page } from '@playwright/test';
 import { filterDeals, parseDealsQuery } from '../../src/lib/dealsView';

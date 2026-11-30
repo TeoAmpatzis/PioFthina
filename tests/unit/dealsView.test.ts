@@ -6,7 +6,7 @@ const row = (name: string, pct: number, kind: DealRow['kind'], sources: number, 
   cat: 'gpu', slug: name, name, price: 100, pct, kind, low, sources, source: 'skroutz', shops: null, spark: [],
 });
 const rows = [row('a', 8, 'confirmed', 1), row('b', 20, 'declared', 2, true), row('c', 40, 'confirmed', 3)];
-const all = { min: 7, lowOnly: false, twoSources: false, kind: 'all', noPro: true, sort: 'pct' } as const;
+const all = { min: 7, lowOnly: false, twoSources: false, kind: 'all', noPro: false, sort: 'pct' } as const;
 const names = (r: DealRow[]) => r.map((x) => x.name);
 
 describe('deals page filters (filterDeals)', () => {
@@ -14,10 +14,10 @@ describe('deals page filters (filterDeals)', () => {
   it('only from 2+ sources', () => expect(names(filterDeals(rows, { ...all, twoSources: true }))).toEqual(['c', 'b']));
   it('only all-time lows', () => expect(names(filterDeals(rows, { ...all, lowOnly: true }))).toEqual(['b']));
   it('confirmed only', () => expect(names(filterDeals(rows, { ...all, kind: 'confirmed' }))).toEqual(['c', 'a']));
-  it('«Χωρίς server» leaves out pro parts, off keeps them', () => {
+  it('«Χωρίς server» (off by default) leaves out pro parts when on', () => {
     const pro = { ...row('p', 30, 'declared', 1), pro: true };
-    expect(names(filterDeals([...rows, pro], all))).toEqual(['c', 'b', 'a']);
-    expect(names(filterDeals([...rows, pro], { ...all, noPro: false }))).toEqual(['c', 'p', 'b', 'a']);
+    expect(names(filterDeals([...rows, pro], all))).toEqual(['c', 'p', 'b', 'a']);
+    expect(names(filterDeals([...rows, pro], { ...all, noPro: true }))).toEqual(['c', 'b', 'a']);
   });
   it('sorts by € drop (usual price for confirmed, the stated % for declared) and by price', () => {
     const x = { ...row('x', 10, 'confirmed', 1), price: 900, ref: 1000 }; // 100 €
@@ -35,13 +35,13 @@ describe('deals page filters (filterDeals)', () => {
 
 describe('deals page address', () => {
   it('reads valid values and drops the rest', () => {
-    expect(parseDealsQuery('?cat=gpu&min=15&low=1&two=1&kind=declared&pro=1&sort=eur')).toEqual({ cat: 'gpu', min: 15, lowOnly: true, twoSources: true, kind: 'declared', noPro: false, sort: 'eur' });
+    expect(parseDealsQuery('?cat=gpu&min=15&low=1&two=1&kind=declared&sort=eur')).toEqual({ cat: 'gpu', min: 15, lowOnly: true, twoSources: true, kind: 'declared', noPro: false, sort: 'eur' });
     expect(parseDealsQuery('?cat=nope&min=9&kind=x&sort=new')).toEqual({ cat: null, ...all });
   });
   it('writes only what differs from the defaults, and round-trips', () => {
     expect(dealsQuery({ cat: null, ...all })).toBe('/deals');
-    const f = { cat: 'gpu', min: 15, lowOnly: false, twoSources: true, kind: 'confirmed', noPro: false, sort: 'cheap' } as const;
-    expect(dealsQuery(f)).toBe('/deals?cat=gpu&min=15&two=1&kind=confirmed&pro=1&sort=cheap');
+    const f = { cat: 'gpu', min: 15, lowOnly: false, twoSources: true, kind: 'confirmed', noPro: true, sort: 'cheap' } as const;
+    expect(dealsQuery(f)).toBe('/deals?cat=gpu&min=15&two=1&kind=confirmed&nopro=1&sort=cheap');
     expect(parseDealsQuery(dealsQuery(f).slice('/deals'.length))).toEqual(f);
   });
 });

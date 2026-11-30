@@ -13,7 +13,7 @@ export interface DealFilters {
   lowOnly: boolean;
   twoSources: boolean;
   kind: Kind;
-  /** «Χωρίς server» (on by default): leave out workstation, server and NAS parts (`DealRow.pro`). */
+  /** «Χωρίς server» (off by default): leave out workstation, server and NAS parts (`DealRow.pro`). */
   noPro: boolean;
   sort: Sort;
 }
@@ -39,7 +39,7 @@ export function filterDeals(rows: DealRow[], f: Partial<DealFilters> & Pick<Deal
     .sort((a, b) => by(a, b) || a.name.localeCompare(b.name));
 }
 
-/** "?cat=gpu&min=15&low=1&two=1&kind=confirmed&pro=1&sort=eur" → filters; an unknown value falls back to its default. */
+/** "?cat=gpu&min=15&low=1&two=1&kind=confirmed&nopro=1&sort=eur" → filters; an unknown value falls back to its default. */
 export function parseDealsQuery(search: string): DealsQuery {
   const q = new URLSearchParams(search);
   const cat = q.get('cat');
@@ -52,7 +52,7 @@ export function parseDealsQuery(search: string): DealsQuery {
     lowOnly: q.get('low') === '1',
     twoSources: q.get('two') === '1',
     kind: kind === 'confirmed' || kind === 'declared' ? kind : 'all',
-    noPro: q.get('pro') !== '1',
+    noPro: q.get('nopro') === '1',
     sort: (SORTS as readonly string[]).includes(sort ?? '') ? (sort as Sort) : 'pct',
   };
 }
@@ -71,7 +71,7 @@ export function dealsQuery(f: DealsQuery, page = 1): string {
   if (f.lowOnly) q.set('low', '1');
   if (f.twoSources) q.set('two', '1');
   if (f.kind !== 'all') q.set('kind', f.kind);
-  if (!f.noPro) q.set('pro', '1');
+  if (f.noPro) q.set('nopro', '1');
   if (f.sort !== 'pct') q.set('sort', f.sort);
   if (page > 1) q.set('page', String(page));
   const s = q.toString();
