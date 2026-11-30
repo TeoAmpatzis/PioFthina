@@ -185,6 +185,14 @@ class SettleTests(unittest.TestCase):
         nh.settle(rows)
         self.assertEqual((rows[0]["brand"], rows[0]["chip"]), ("GJBY", "GJBY CA-025"))
 
+    def test_one_name_with_stated_forms_splits_and_bare_title_joins_in_ear(self):
+        rows = settled(("bestprice", "4Smarts Skybuds Bluetooth Earbud Black"),
+                       ("bestprice", "4Smarts Skybuds Bluetooth Ακουστικά Over Ear Μαύρα"),
+                       ("skroutz", "4Smarts Skybuds"))
+        chips = [r["chip"] for r in rows]
+        self.assertEqual(chips[0], chips[2])
+        self.assertNotEqual(chips[0], chips[1])
+
 
 if __name__ == "__main__":
     unittest.main()

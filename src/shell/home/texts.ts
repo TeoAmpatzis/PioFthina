@@ -50,7 +50,7 @@ export const S = {
   example: { el: 'Παράδειγμα', en: 'Example' },
   exclShip: { el: 'χωρίς μεταφορικά', en: 'excl. shipping' },
   buildsNote: { el: 'Τα ποσά είναι χωρίς μεταφορικά.', en: 'Amounts exclude shipping.' },
-  compatP: { el: 'Δεν προτείνουμε ό,τι δεν ταιριάζει.', en: 'We never suggest parts that don’t fit.' },
+  compatP: { el: 'Δεν προτείνουμε ό,τι ξέρουμε ότι δεν ταιριάζει.', en: 'We never suggest parts we know don’t fit.' },
   // deals (Main 389–439)
   dropsA: { el: 'Πέφτουν ', en: 'Falling ' },
   dropsB: { el: 'τώρα', en: 'now' },

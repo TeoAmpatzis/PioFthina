@@ -379,6 +379,15 @@ def _sniff_connection(row: dict) -> str | None:
     return _explicit_connection(_fold(row["title"]))
 
 
+STATED_IN_EAR = re.compile(r"in[- ]?ear|earbuds?|ear\s*buds|earphones?|tws", re.I)
+
+
+def _stated_form(row: dict) -> str | None:
+    """The form a title says in words; "Skybuds" alone only suggests in-ear, so it states nothing."""
+    form = _form_factor(_fold(row["title"]))
+    return None if form == "in-ear" and not STATED_IN_EAR.search(_fold(row["title"])) else form
+
+
 def settle(listings: list[dict]) -> None:
     """Rebuild identities from the original titles, before sharing, history and photo keys; safe to repeat."""
     buckets: dict[tuple[str, str], list[dict]] = defaultdict(list)
@@ -422,12 +431,26 @@ def settle(listings: list[dict]) -> None:
                 continue
             # One stated family: unstated listings are the same product. Two (wired and wireless): the name says which.
             families[connection if len(known) > 1 else None].append(row)
+        # One name, titles that state different forms (Skybuds: earbuds, over-ear, open-ear): a pair per stated form;
+        # titles that state none join the in-ear one ("buds"), else the biggest.
+        split = []
         for connection, family in sorted(families.items(), key=lambda pair: pair[0] or ""):
+            by_form = defaultdict(list)
+            for row in family:
+                by_form[_stated_form(row)].append(row)
+            stated = {f: r for f, r in by_form.items() if f}
+            if len(stated) > 1:
+                biggest = "in-ear" if "in-ear" in stated else max(sorted(stated), key=lambda f: len(stated[f]))
+                stated[biggest] += by_form.get(None, [])
+                split += [(connection, f, r) for f, r in sorted(stated.items())]
+            else:
+                split.append((connection, None, family))
+        for connection, form, family in split:
             # e-shop.gr titles are upper-case: its spelling names the model only when no other source has it.
             model = min(((r["source"] == "eshop", parsed[r["id"]][1]) for r in family),
                         key=lambda p: (p[0], len(p[1]), p[1].casefold(), p[1]))[1]
             qualifier = {"wired": " Wired", "wireless": " Wireless", "both": " Wired + Wireless", None: ""}[connection]
-            groups.append((f"{brand} {model}{qualifier}", family))
+            groups.append((f"{brand} {model}{qualifier}{' ' + form.title() if form else ''}", family))
 
     taken = set()
     for name, family in sorted(groups, key=lambda pair: pair[0]):
