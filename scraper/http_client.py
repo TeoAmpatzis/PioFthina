@@ -31,9 +31,13 @@ _retry_lock = threading.Lock()
 # Circuit breaker, per host (or per `scope` a caller names): after this many requests in a row that stayed
 # blocked, or got no answer, even after all their retries, `get` / `post` raise `CircuitOpen` at once for that
 # key. A challenged or down host is not hammered; the run fails loudly (the nine-category check) and the
-# previous data stays. Any usable response resets the count.
+# previous data stays. Any usable response resets the count. An open breaker lets one request through again after
+# BREAKER_COOLDOWN seconds (a failed one re-opens it): a short outage of a host (Snif, 2026-12-01: 8 minutes) must
+# not silence it for the rest of a 50-minute run.
 BREAKER_FAILURES = 2
+BREAKER_COOLDOWN = 10 * 60.0
 _failed_in_a_row: dict[str, int] = {}
+_opened_at: dict[str, float] = {}
 _breaker_lock = threading.Lock()
 
 
@@ -185,19 +189,28 @@ def _block(r) -> str | None:
     return None
 
 
+def _fail(key: str) -> None:
+    """One more failed request in a row for `key` (the caller holds _breaker_lock); the breaker opens at the limit."""
+    _failed_in_a_row[key] = _failed_in_a_row.get(key, 0) + 1
+    if _failed_in_a_row[key] >= BREAKER_FAILURES:
+        _opened_at[key] = time.monotonic()
+
+
 def _request(method: str, s: requests.Session, url: str, scope: str | None, waits: tuple[float, ...] | None,
              **kwargs) -> requests.Response:
     key = scope or urlsplit(url).netloc
     waits = RETRY_WAITS if waits is None else waits
     with _breaker_lock:
         if _failed_in_a_row.get(key, 0) >= BREAKER_FAILURES:
-            raise CircuitOpen(f"circuit open for {key}: {BREAKER_FAILURES} requests in a row failed")
+            if time.monotonic() - _opened_at.get(key, 0.0) < BREAKER_COOLDOWN:
+                raise CircuitOpen(f"circuit open for {key}: {BREAKER_FAILURES} requests in a row failed")
+            _failed_in_a_row[key] = BREAKER_FAILURES - 1  # half open: this request is the probe
     for attempt in range(len(waits) + 1):
         try:
             r = _fetch(s, method, url, **kwargs)
         except Exception:
             with _breaker_lock:  # no answer even after the session's own retries
-                _failed_in_a_row[key] = _failed_in_a_row.get(key, 0) + 1
+                _fail(key)
             raise
         why = _block(r)
         if why is None:
@@ -214,7 +227,7 @@ def _request(method: str, s: requests.Session, url: str, scope: str | None, wait
             s.cookies.clear()
         time.sleep(waits[attempt])
     with _breaker_lock:  # the retries ran out: one more failure in a row for this key
-        _failed_in_a_row[key] = _failed_in_a_row.get(key, 0) + 1
+        _fail(key)
     if r.status_code >= 400:
         r.raise_for_status()
     raise RuntimeError("Cloudflare challenge")

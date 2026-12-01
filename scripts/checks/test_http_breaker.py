@@ -78,6 +78,28 @@ before = s.calls
 fails(s, BLOCKED)
 expect("a success in between resets the count (still retried: not open)", s.calls - before, 4)
 
+# After the cooldown one request goes through again: a success closes the breaker, a failure re-opens it.
+http._failed_in_a_row.clear()
+http._opened_at.clear()
+s = Fake({"blocked.test"})
+fails(s, BLOCKED)
+fails(s, BLOCKED)
+http.BREAKER_COOLDOWN = 0.0
+before = s.calls
+fails(s, BLOCKED)
+expect("after the cooldown a probe goes out (1 try + 3 retries) and fails", s.calls - before, 4)
+http.BREAKER_COOLDOWN = 600.0
+msg = fails(s, BLOCKED)
+expect("a failed probe re-opens the breaker", (s.calls - before, "circuit open" in (msg or "")), (4, True))
+http.BREAKER_COOLDOWN = 0.0
+s.blocked = set()
+expect("the host is back: the probe succeeds", http.get(s, BLOCKED).status_code, 200)
+http.BREAKER_COOLDOWN = 600.0
+s.blocked = {"blocked.test"}
+before = s.calls
+fails(s, BLOCKED)
+expect("and the count was reset (retried, not open)", s.calls - before, 4)
+
 # A dead proxy tunnel: the request is repeated once after a reconnect; when the reconnect fails (or the allowance is
 # used) the error goes up as before.
 class Tunnel(Fake):
