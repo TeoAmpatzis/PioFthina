@@ -56,5 +56,11 @@ expect("latin(mixed=False): Snif 'Asus Τuf B650E-PLUS' unchanged",
 expect("latin(mixed=False): 'Χ870' -> X870, 'WiFi ΙΙ' -> II, '(ΜΤΧ)' -> MTX",
        latin("Gigabyte Χ870 Eagle WiFi ΙΙ (ΜΤΧ)", mixed=False), "Gigabyte X870 Eagle WiFi II (MTX)")
 
+# --- junk vendors: a size, a form word or a part number is no vendor; "1stPlayer" is one
+for v, want in (("Mini", False), ("Midi", False), ("Full", False), ("ATX", False), ("Tower", False), ("120mm", False),
+                ("12cm", False), ("9,2cm", False), ("DK352", False), ("GC-625-PRO", False), ("1stPlayer", True),
+                ("1stCOOL", True), ("4world", True), ("Lian", True), ("Be", True)):
+    expect(f"valid_vendor({v!r})", names.valid_vendor(v), want)
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

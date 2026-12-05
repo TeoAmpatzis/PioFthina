@@ -186,9 +186,12 @@ COOLER_EXCLUDE = re.compile(
     r"pump|αντλία|fitting|reservoir|δεξαμεν|tube|tubing|σωλήν|coolant|υγρό|\bblock\b|radiator\b|ψυγείο|"
     r"backplate|mounting|bracket|\bkit\b|\bthermal\s+(?:paste|pad|grease|compound)|πάστα|\bpad\b|\bvga\b|\bgpu\b|\bm\.2\b|\bssd\b|memory|\bram\b|"
     r"laptop|notebook|fan\s+controller|καλώδι|\bcable|frame\b|heat\s*sink|cover\b|valve|\bring\b|clamp|"
-    r"adapter|\bdie\b|shroud|flow\s+meter",
+    r"adapter|μετατροπ|\bdie\b|shroud|flow\s+meter",
     re.I,
 )
+# OEM boxed-cooler part number with no model words ("Intel E97379-003", "EKL 22227"): not a product to compare.
+# Also one token with 3+ digit runs ("Spire 9T206B1H3G", "Spire 5E34B3-HH"); real short models ("A26", "S6-4710", "ETS-TD60") have at most 2; 12 chars max keeps "RR-212S-25PZ-R1".
+PART_NUMBER_ONLY = re.compile(r"^(?:[A-Z]?\d{5,}(?:-\d+)?|(?=.{1,12}$)(?:[A-Z-]*\d+(?!\d)){3}[A-Z0-9-]*)$", re.I)
 
 
 def make_cooler_listing(
@@ -205,7 +208,7 @@ def make_cooler_listing(
     rest = GREEK_CUT.sub("", COOLER_LEADING.sub("", rest))
     name = names.clean_name(COOLER_CUT.sub("", " " + rest), COOLER_NOISE)
     # Parts are checked on the model name only: "… AIO GPU LIQUID COOLER" is still a CPU AIO.
-    if not name or not names.valid_vendor(vendor) or COOLER_EXCLUDE.search(name):
+    if not name or not names.valid_vendor(vendor) or COOLER_EXCLUDE.search(name) or PART_NUMBER_ONLY.match(name):
         return None
 
     radiator = None

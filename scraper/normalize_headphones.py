@@ -283,6 +283,8 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None]:
     brand = BRAND_NAMES[makers[0].group().casefold()]
     before, text = text[:makers[0].start()], text[makers[0].start():]
     text = BRAND_PATTERN.sub(lambda m: " " if BRAND_NAMES[m.group().casefold()] == brand else m.group(), text)
+    if brand == "Sharkoon":  # Skroutz "Sharkoon Shark Zone H10" = BestPrice "Sharkoon Zone H10"
+        text = re.sub(r"(?<![\w-])Shark\s+(?=Zone\b)", "", text, flags=re.I)
     # Words before the maker ("Headset H111 Logitech 981-000593", "Ακουστικά Sony MDRE9LP") are not a model, unless
     # a model code is among them.
     before = _strip_form_words(NOISE.sub(" ", before))
@@ -379,7 +381,7 @@ def _sniff_connection(row: dict) -> str | None:
     return _explicit_connection(_fold(row["title"]))
 
 
-STATED_IN_EAR = re.compile(r"in[- ]?ear|earbuds?|ear\s*buds|earphones?|tws", re.I)
+STATED_IN_EAR = re.compile(r"in[- ]?ear|earbuds?|ear\s*buds|earphones?|\btws\b", re.I)
 
 
 def _stated_form(row: dict) -> str | None:

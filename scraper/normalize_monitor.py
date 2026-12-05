@@ -55,6 +55,7 @@ COLOURS = {"BLACK": "black", "WHITE": "white", "SILVER": "silver", "GREY": "grey
 HEIGHT_WORDS = (("WUXGA", 1200), ("FHD", 1080), ("FULL HD", 1080), ("QHD", 1440), ("QUAD HD", 1440), ("WQHD", 1440),
                 ("4K", 2160), ("UHD", 2160), ("5K2K", 2160))
 SIZE_TOLERANCE = 0.6  # inches: 31.5 / 32, 26.5 / 27 and 31.6 / 32 are one product
+MIN_PC_SIZE = 15.0  # inches: below it are tiny touch panels, POS and status screens, 14" portables
 MAX_PC_SIZE = 57.5  # inches: the biggest PC monitors are 57" (Odyssey Neo G9); 65" and up are large-format signage displays
 
 
@@ -118,7 +119,7 @@ def rejection_reason(title: str, specs: str = "", size: float | None = None) -> 
                           (r"\bBENQ\b", "PVS7")):
         if re.search(maker, text) and re.search(rf"(?<![A-Z0-9-])(?:{models})(?![A-Z0-9-])", text):
             return "not-monitor"
-    return "not-monitor" if size and size > MAX_PC_SIZE else None
+    return "not-monitor" if size and not MIN_PC_SIZE <= size <= MAX_PC_SIZE else None
 
 
 # First words of a title that are not a brand (used when no known brand is found).

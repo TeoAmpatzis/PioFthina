@@ -57,7 +57,7 @@ SIZES = (  # (pattern, label); longest forms first
 )
 SIZE_LETTER = re.compile(r"(?<![\w-])([SML])(?![\w-])")  # a lone capital ending the title: "... Black L"
 NUMBER = r"\d{1,4}(?:[.,]\d+)?"
-PAIR = re.compile(rf"(?<![\w.,])({NUMBER})\s*(?:x|×|\*|χ)\s*({NUMBER})(?:\s*(?:x|×|\*|χ)\s*({NUMBER}))?\s*(mm|cm|εκ\.?)?(?![\w])", re.I)
+PAIR = re.compile(rf"(?<![\w.,])({NUMBER})\s*(?:mm|cm)?\s*(?:x|×|\*|χ)\s*({NUMBER})(?:\s*(?:x|×|\*|χ)\s*({NUMBER}))?\s*(mm|cm|εκ\.?)?(?![\w])", re.I)
 LONE_MM = re.compile(r"(?<![\w.,x×*-])(\d{3,4})\s*mm\b", re.I)
 THICK_MM = re.compile(r"(?<![\w.,])(\d(?:[.,]\d)?)\s*mm\b", re.I)
 THICK_WORD = re.compile(r"(?:thick(?:ness)?|πάχος|παχος)\s*[:=]?\s*(\d(?:[.,]\d)?)\s*mm", re.I)

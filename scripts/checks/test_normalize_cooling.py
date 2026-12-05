@@ -199,5 +199,19 @@ expect("Skroutz 'Asus ROG Ryujin III 240' with spec '(2x120mm)' unchanged",
               "Διπλός Ανεμιστήρας (2x120mm)"),
        ("Asus ROG Ryujin III 240", "AIO", 240))
 
+# --- 24. not coolers: a converter, an OEM part number with no model words
+expect("Xilence 'μετατροπέας' (converter) is no cooler",
+       cooler("bestprice", "Xilence μετατροπέας", "https://www.bestprice.gr/item/1/xilence-metatropeas.html"), None)
+for title in ("Spire 9T206B1H3G", "Spire 5E34B3-HH"):
+    expect(f"OEM alphanumeric part number only '{title}' is no cooler",
+           cooler("bestprice", title, "https://www.bestprice.gr/item/2/x.html"), None)
+for title in ("Enermax 360", "Alpenfoehn 240", "Dynatron A26", "Dynatron S6-4710", "Enermax ETS-TD60"):
+    expect(f"short real model '{title}' stays a cooler",
+           cooler("bestprice", title + " Socket 1700", "https://www.bestprice.gr/item/2/x.html") is not None, True)
+expect("OEM part number only 'Intel E97379-003' is no cooler",
+       cooler("bestprice", "Intel E97379-003 Socket 1200", "https://www.bestprice.gr/item/2/intel-e97379-003.html"), None)
+expect("a short model number 'Enermax 360' stays",
+       cooler("bestprice", "Enermax 360", "https://www.bestprice.gr/item/3/enermax-360.html") is not None, True)
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

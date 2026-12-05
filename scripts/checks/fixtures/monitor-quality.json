@@ -210,7 +210,7 @@
     "source": "bestprice",
     "title": "Anmite A140W05T IPS Φορητό Monitor 14\" 1920x1200 FHD 60Hz 5ms",
     "evidenceUrl": "https://www.bestprice.gr/item/2164267306/anmite-a140w05t-ips-forito-monitor-14-1920x1200-fhd-60hz-5ms.html",
-    "expectedReject": null
+    "expectedReject": "not-monitor"
   },
   {
     "id": "bestprice:2163767250",

@@ -118,8 +118,12 @@ def model_key(chip: str) -> str:
 
 
 # First words that are descriptors, not vendors ("Case Fan 120mm", "PC CASE MICRO-ATX ...").
-NOT_VENDORS = {"pc", "case", "pwm", "fan", "cpu", "argb", "rgb", "led"}
+NOT_VENDORS = {"pc", "case", "pwm", "fan", "cpu", "argb", "rgb", "led", "mini", "midi", "mid", "full", "micro", "atx",
+               "itx", "tower", "gaming", "game", "cooler", "for"}
+# A size ("120mm", "12cm", "9,2cm") or a part number ("DK352", "GC-625-PRO") is no vendor; "1stPlayer" is.
+JUNK_VENDOR = re.compile(r"^\d+(?:[.,]\d+)?\s*(?:mm|cm)|^[A-Za-z]{1,3}-?\d{3,}", re.I)
 
 
 def valid_vendor(vendor: str) -> bool:
-    return bool(re.search(r"[A-Za-z]", vendor)) and vendor.lower() not in NOT_VENDORS
+    return (bool(re.search(r"[A-Za-z]", vendor)) and vendor.lower() not in NOT_VENDORS
+            and not JUNK_VENDOR.match(vendor))

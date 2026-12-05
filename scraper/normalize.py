@@ -8,7 +8,7 @@ from models import Listing
 # Accessories that live in the GPU category but aren't cards.
 EXCLUDE = re.compile(
     r"water\s*block|waterblock|backplate|riser|καλώδιο|\bcable\b|"
-    r"\bdock\b|enclosure|thermal\s*pad|adapter|αντάπτορ",
+    r"\bdock\b|enclosure|thermal\s*pad|adapter|αντάπτορ|\bai\s*box\b|egpu",
     re.I,
 )
 

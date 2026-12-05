@@ -397,6 +397,16 @@ class ReviewFixTests(unittest.TestCase):
         self.assertEqual(p("LG 27GP850 ΜΑΥΡΟ").colour, "black")
         self.assertEqual(p("LG 27GP850 24 ιντσες IPS").size, 24.0)
 
+    def test_a_diagonal_under_the_minimum_is_not_a_pc_monitor(self):  # observed 2026-12 in latest.json
+        for title in ('Vilux VM-802M 8" 1024x768', 'Elo ET1004L Touchscreen Monitor 10.1" 1280x800 60Hz',
+                      'Powertech PT-1108 IPS Monitor 8" 1024x768 70Hz 8ms'):
+            with self.subTest(title=title):
+                self.assertEqual(p(title).reject, "not-monitor")
+        self.assertEqual(p('Anmite A140W05T IPS Monitor 14" 1920x1200 FHD 60Hz 5ms').reject, "not-monitor")  # min is 15"
+        self.assertIsNone(p('Anmite A150W05 IPS Monitor 15" 1920x1080').reject)
+        self.assertIsNone(p('Arzopa A1 15.6" IPS FHD 1920x1080 Portable').reject)
+        self.assertIsNone(p('LG 27GP850 27" IPS 2560x1440 165Hz').reject)
+
     def test_model_names_do_not_depend_on_listing_order(self):
         # B (refresh unknown) is compatible with both A (144 Hz) and C (165 Hz); A and C are different models.
         a = 'Samsung Odyssey G5 G50F IPS Monitor 27" 2560x1440 144Hz'

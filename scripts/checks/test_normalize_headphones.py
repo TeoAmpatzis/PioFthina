@@ -76,6 +76,7 @@ class IdentityTests(unittest.TestCase):
             ("Sony WH-CH520 Bluetooth με 50 ώρες Λειτουργίας Μαύρα", "Sony WH-CH520 Ασύρματα Bluetooth Ακουστικά On Ear Μαύρα"),
             ("Edifier W830NB Hybrid Bluetooth / USB-C με 94 ώρες Λειτουργίας", "Edifier W830NB Ασύρματα Bluetooth Ακουστικά Over Ear Λευκά"),
             ("Logitech G321 Lightspeed Ασύρματο Over Ear Λευκό", "Logitech G321 Lightspeed Ασύρματο Gaming Headset Over Ear White"),
+            ("Sharkoon Shark Zone H10 Over Ear Κίτρινο", "Sharkoon Zone H10 Black"),  # Skroutz writes "Shark", BestPrice does not
         )
         for a, b in pairs:
             with self.subTest(a=a):
@@ -192,6 +193,10 @@ class SettleTests(unittest.TestCase):
         chips = [r["chip"] for r in rows]
         self.assertEqual(chips[0], chips[2])
         self.assertNotEqual(chips[0], chips[1])
+
+    def test_tws_word_states_in_ear_but_a_longer_word_does_not(self):  # was a backspace byte, never matched
+        self.assertEqual(nh._stated_form({"title": "Aula F101 TWS Black"}), "in-ear")
+        self.assertIsNone(nh._stated_form({"title": "Foo TWSX Skybuds"}))
 
 
 if __name__ == "__main__":

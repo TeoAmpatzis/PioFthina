@@ -37,6 +37,9 @@ expect("a valid size is kept", gpu("Gigabyte GeForce RTX 5070 Gaming OC 12GB"), 
 expect("both sizes of a two-size chip are kept", [gpu("MSI GeForce RTX 5060 Ti 8GB Ventus"), gpu("MSI GeForce RTX 5060 Ti 16GB Ventus")],
        [("RTX 5060 Ti", 8), ("RTX 5060 Ti", 16)])
 expect("a chip outside the table keeps any size", gpu("Sapphire Radeon RX 7900 XTX 24GB Nitro+"), ("RX 7900 XTX", 24))
+expect("an eGPU enclosure (AI BOX) is not a card", [gpu("Gigabyte GeForce RTX 5090 32GB Aorus AI BOX"), gpu("Gigabyte GeForce RTX 5060 Ti 16GB GDDR7 AI Box"), gpu("Gigabyte Aorus RTX 5090 eGPU")],
+       [None, None, None])
+expect("the same card without the box is kept", gpu("Gigabyte GeForce RTX 5090 32GB Aorus Master"), ("RTX 5090", 32))
 
 with tempfile.TemporaryDirectory() as d:
     path = Path(d) / "history.json"

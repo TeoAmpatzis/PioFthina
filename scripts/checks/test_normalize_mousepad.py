@@ -153,6 +153,14 @@ class SettleTests(unittest.TestCase):
         rows = settled(("skroutz", "Trust Gel Bigfoot Black"), ("skroutz", "Trust Gel-Bigfoot XL Black"))
         self.assertEqual(len({r["chip"] for r in rows if not r["reject"]}), len([r for r in rows if not r["reject"]]))
 
+    def test_a_dimension_pair_with_a_unit_on_both_numbers_leaves_no_x_in_the_model(self):
+        # e-shop "… ARES 2 GAMING MOUSEPAD XL 520MM X 350MM" used to keep an "X" ("ARES 2 X" + "XL" = the key of "Ares 2 XXL").
+        rows = settled(("skroutz", "Spartan Gear Ares 2 XXL 900mm Μαύρο"), ("bestprice", "Spartan Gear Ares 2 Black Extra Large"),
+                       ("eshop", "SPARTAN GEAR ARES 2 GAMING MOUSEPAD XL 520MM X 350MM"))
+        self.assertEqual([(r["chip"], r["size"]) for r in rows],
+                         [("Spartan Gear Ares 2 XXL", "XXL"), ("Spartan Gear Ares 2 XL", "XL"), ("Spartan Gear Ares 2 XL", "XL")])
+        self.assertEqual((rows[2]["widthMm"], rows[2]["heightMm"]), (520, 350))
+
 
 if __name__ == "__main__":
     unittest.main()
