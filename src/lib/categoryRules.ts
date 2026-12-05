@@ -561,7 +561,7 @@ export const COOLER_RULES: CategoryRules<CoolerListing> = {
   isPro: () => false,
   searchText: (l) => `${l.chip} ${l.title}`,
   extraFilters: [
-    oneOf('radiator', { el: 'Ψυγείο AIO', en: 'AIO radiator' }, (l) => l.radiator, {
+    oneOf('radiator', { el: 'Ακριβές μέγεθος ψυγείου AIO', en: 'Exact AIO radiator size' }, (l) => l.radiator, {
       order: 'asc',
       minCount: 3,
       fmt: (v) => `${v}mm`,

@@ -46,6 +46,8 @@ interface Props<L extends BaseListing> {
   };
   /** Every offer's product price: the price histogram (priceBins). */
   prices?: number[];
+  /** What a histogram bar counts: the category list counts models (their cheapest price), pick mode counts offers. */
+  priceUnit?: 'models' | 'offers';
 }
 
 /** One folding section (board: 800 title, gradient count of the ticked values, chevron). Folded content stays in the page, hidden. */
@@ -84,7 +86,7 @@ function More({ rows, label, less }: { rows: ReactNode[]; label: (n: number) => 
 }
 
 /** The category's filter sidebar (V4 board): price histogram, folding multi-choice sections; the phone sheet edits a draft. */
-export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onChange, options, counts, bare, top, onSkip, bounds, prices }: Props<L>) {
+export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onChange, options, counts, bare, top, onSkip, bounds, prices, priceUnit = 'offers' }: Props<L>) {
   const lang = useLang();
   const t = (x: Text) => tr(lang, x);
   const set = <K extends keyof Filters>(key: K, value: Filters[K]) => onChange({ ...f, [key]: value });
@@ -201,7 +203,7 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
                     className="cv-hist__bar"
                     data-state={n === 0 ? 'none' : on ? 'on' : anyPrice ? 'all' : 'off'}
                     style={{ height: n === 0 ? '3px' : `${Math.max(8, Math.round((100 * Math.sqrt(n)) / peak))}%` }}
-                    title={`${first ? `≤ ${money(hi)}` : last ? `${money(lo)} +` : t(CV.priceBar(money(lo), money(hi)))} · ${t(CV.offers(n))}`}
+                    title={`${first ? `≤ ${money(hi)}` : last ? `${money(lo)} +` : t(CV.priceBar(money(lo), money(hi)))} · ${t(priceUnit === 'models' ? CV.models(n) : CV.offers(n))}`}
                     onClick={() => onChange(f.minPrice === bottom && f.maxPrice === top ? { ...f, minPrice: null, maxPrice: null } : { ...f, minPrice: bottom, maxPrice: top })}
                   />
                 );

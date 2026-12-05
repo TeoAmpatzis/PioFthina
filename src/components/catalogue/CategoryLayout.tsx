@@ -308,16 +308,28 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
     let maxN = -Infinity;
     const prices: number[] = [];
     const main: number[] = [];
+    // The list counts models, so a bar counts models too (each at its cheapest price); pick mode lists offers.
+    const cheapest = new Map<string, { price: number; pro: boolean }>();
     for (const l of data.latest.listings) {
       if (typeof l.price === 'number' && Number.isFinite(l.price) && l.price > 0) {
-        prices.push(l.price);
-        if (!cfg.isPro(l)) main.push(l.price);
+        if (picking) {
+          prices.push(l.price);
+          if (!cfg.isPro(l)) main.push(l.price);
+        } else {
+          const k = cfg.modelKey(l);
+          const c = cheapest.get(k);
+          if (!c || l.price < c.price) cheapest.set(k, { price: l.price, pro: cfg.isPro(l) });
+        }
       }
       const n = numericValue(l, cfg.id);
       if (n != null && n > 0) {
         if (n < minN) minN = n;
         if (n > maxN) maxN = n;
       }
+    }
+    for (const c of cheapest.values()) {
+      prices.push(c.price);
+      if (!c.pro) main.push(c.price);
     }
     prices.sort((a, b) => a - b);
     main.sort((a, b) => a - b);
@@ -330,7 +342,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
         numeric: minN <= maxN ? ([Math.floor(minN), Math.ceil(maxN)] as [number, number]) : undefined,
       },
     };
-  }, [data.latest.listings, cfg]);
+  }, [data.latest.listings, cfg, picking]);
   const openSheet = () => {
     setDraft({
       ...filters,
@@ -419,6 +431,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
             onSkip={skipToResults}
             bounds={bounds}
             prices={prices}
+            priceUnit={picking ? 'offers' : 'models'}
           />
         )}
       </aside>
@@ -460,6 +473,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
                 top={pick?.draftToggle?.(draft, setDraft)}
                 bounds={bounds}
                 prices={prices}
+                priceUnit={picking ? 'offers' : 'models'}
               />
             </BottomSheet>
           ) : (

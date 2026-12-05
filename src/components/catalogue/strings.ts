@@ -45,6 +45,7 @@ export const CV = {
   isNew: { el: 'νέο', en: 'new' },
   helpCta: { el: 'Ξεκίνα βήμα-βήμα →', en: 'Start step by step →' },
   offers: (n: number): Text => ({ el: `${n} ${n === 1 ? 'προσφορά' : 'προσφορές'}`, en: `${n} ${n === 1 ? 'offer' : 'offers'}` }),
+  models: (n: number): Text => ({ el: `${n} ${n === 1 ? 'μοντέλο' : 'μοντέλα'}`, en: `${n} ${n === 1 ? 'model' : 'models'}` }),
   statedOnly: { el: 'Μόνο όσα το δηλώνουν', en: 'Only those that state it' },
   /** The page's one note on missing values (V4 R2: no per-row «δεν δηλώνεται»). */
   dash: { el: '«—» = δεν το ξέρουμε ακόμη (δεν το δηλώνει κανείς ή δεν έχουμε αρκετές τιμές).', en: '“—” = not known yet (nobody states it, or we do not have enough prices).' },
