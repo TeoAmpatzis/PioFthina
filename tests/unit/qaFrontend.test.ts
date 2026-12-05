@@ -1,7 +1,8 @@
 // QA-audit fixes (frontend): labelled spec-line values, quick chips that obey the filters, value scores by generation,
 // From/To order.
 import { describe, expect, it } from 'vitest';
-import { orderRange } from '../../src/components/catalogue/priceBins';
+import { titleLang } from '../../src/lib/format';
+import { orderRange, numberLabel, typedBound } from '../../src/components/catalogue/priceBins';
 import { productSpecs, statesPack } from '../../src/components/catalogue/specs';
 import { CATEGORIES } from '../../src/lib/categories';
 import { filterWithout } from '../../src/lib/catalogueFilters';
@@ -42,6 +43,25 @@ describe('From above To', () => {
     expect(orderRange(500, 100)).toEqual([100, 500]);
     expect(orderRange(100, 500)).toEqual([100, 500]);
     expect(orderRange(null, 50)).toEqual([null, 50]);
+  });
+});
+
+describe('shop titles', () => {
+  it('Greek titles are marked lang=el', () => {
+    expect(titleLang('4Smarts Ακουστικά Earbud Black')).toBe('el');
+    expect(titleLang('4Smarts Earbud Black')).toBeUndefined();
+  });
+});
+
+describe('typed From / To', () => {
+  it('clamps, drops no-op limits, labels the number box apart from the slider', () => {
+    expect(typedBound('99999999999', 'max', 3000)).toBe(60000);
+    expect(typedBound('-5', 'min', 3000)).toBeNull();
+    expect(typedBound('-5', 'max', 3000)).toBe(0);
+    expect(typedBound('', 'max', 3000)).toBeNull();
+    expect(typedBound('250', 'min', 3000)).toBe(250);
+    expect(numberLabel('Maximum price', 'en')).toBe('Maximum price, number');
+    expect(numberLabel('Μέγιστη τιμή', 'el')).not.toBe('Μέγιστη τιμή');
   });
 });
 

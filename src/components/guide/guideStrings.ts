@@ -117,7 +117,7 @@ export const GUIDE = {
     el: 'Οι ανεμιστήρες κουτιού είναι προαιρετικοί όταν το κουτί έχει ήδη δικούς του.',
     en: 'Case fans are optional when the case already comes with its own.',
   },
-  tipPart: { el: 'Θες μόνο αναβάθμιση; Διάλεξε «Ένα εξάρτημα».', en: 'Only an upgrade? Choose «One part».' },
+  tipPart: { el: 'Θες μόνο αναβάθμιση; Διάλεξε «Ένα εξάρτημα».', en: 'Only an upgrade? Choose “One part”.' },
   left: { el: 'Μένουν {x} από το budget', en: '{x} left of the budget' },
   parts: { el: '{n} από {n} κομμάτια + ανεμιστήρες', en: '{n} of {n} parts + fans' },
   fans: { el: 'Ανεμιστήρες κουτιού ×{n}', en: 'Case fans ×{n}' },
@@ -129,7 +129,7 @@ export const GUIDE = {
   whyCardTier: { el: 'Κάρτα {new} αντί για {old} (επίπεδο {a} → {b} σε {res}).', en: 'The {new} card instead of the {old} (tier {a} → {b} at {res}).' },
   whyCardAdd: { el: 'Με κάρτα γραφικών {new}.', en: 'With a graphics card, the {new}.' },
   whyCpu: { el: 'Επεξεργαστής {new} αντί για {old}.', en: 'The {new} processor instead of the {old}.' },
-  whyPrice: { el: '{x} περισσότερα από το «{prev}».', en: '{x} more than «{prev}».' },
+  whyPrice: { el: '{x} περισσότερα από το «{prev}».', en: '{x} more than “{prev}”.' },
   openInBuilder: { el: 'Άνοιξέ το στον builder', en: 'Open it in the builder' },
 } satisfies Record<string, Text>;
 

@@ -30,8 +30,8 @@ test('desktop range targets support pointer, keyboard, and synchronized price va
   await expect(sidebar.getByRole('slider').first()).toHaveAccessibleName('Price From');
   const minimum = sidebar.getByRole('slider', { name: 'Price From', exact: true });
   const maximum = sidebar.getByRole('slider', { name: 'Maximum price', exact: true });
-  const minimumNumber = sidebar.getByRole('spinbutton', { name: 'Price From', exact: true });
-  const maximumNumber = sidebar.getByRole('spinbutton', { name: 'Maximum price', exact: true });
+  const minimumNumber = sidebar.getByRole('spinbutton', { name: 'Price From, number', exact: true });
+  const maximumNumber = sidebar.getByRole('spinbutton', { name: 'Maximum price, number', exact: true });
   const initialMin = Number(await minimum.inputValue());
   await minimum.focus();
   await minimum.press('ArrowRight');

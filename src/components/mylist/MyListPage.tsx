@@ -122,7 +122,10 @@ function MoveDialog({ url, onClose }: { url: string; onClose: () => void }) {
   const [copied, setCopied] = useState<'copied' | 'failed' | null>(null);
   useEffect(() => {
     const d = ref.current;
-    if (d && !d.open) d.showModal();
+    if (d && !d.open) {
+      d.showModal();
+      d.querySelector<HTMLElement>('.list-dlg-link input')?.focus(); // the link first, not the Close button
+    }
   }, []);
   useEffect(() => {
     if (!copied) return;

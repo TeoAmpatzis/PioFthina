@@ -25,6 +25,7 @@ const TOP = {
   share: { el: 'Κοινοποίηση', en: 'Share' },
   copied: { el: 'Ο σύνδεσμος αντιγράφηκε', en: 'Link copied' },
   manual: { el: 'Η αντιγραφή δεν επιτράπηκε. Αντέγραψε τον σύνδεσμο από εδώ', en: 'Copy was not allowed. Copy the link from here' },
+  shown: { el: 'Ο σύνδεσμος αντιγράφηκε. Να ο σύνδεσμος', en: 'Link copied. Here it is' },
   add: { el: 'Πρόσθεσε προϊόν', en: 'Add a product' },
   full: { el: 'Έως 4 προϊόντα.', en: 'Up to 4 products.' },
 } satisfies Record<string, Text>;
@@ -58,16 +59,19 @@ export default function ComparePage() {
   const refs: CompareRef[] = useMemo(() => (isShare ? (shared?.refs ?? []) : cat ? (saved.groups[cat] ?? []) : []), [isShare, shared, saved, cat]);
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   const n = refs.length;
 
   const copyLink = async () => {
     const link = `${location.origin}/compare${shareSearch(cat!, refs)}`;
     try {
       await navigator.clipboard.writeText(link);
-      setManual(null);
+      setManual(link); // the link stays visible so it can be checked
+      setFailed(false);
       setCopied(true);
       setTimeout(() => setCopied(false), 3000);
     } catch {
+      setFailed(true);
       setManual(link); // clipboard blocked: show the link to copy by hand
     }
   };
@@ -83,8 +87,8 @@ export default function ComparePage() {
           <p className="cmp-sub">{sub}</p>
           {manual && (
             <label className="cmp-manual">
-              <span className="cmp-sub">{tr(lang, TOP.manual)}</span>
-              <input className="field w-full px-3 font-mono text-xs" readOnly value={manual} autoFocus onFocus={(e) => e.currentTarget.select()} />
+              <span className="cmp-sub">{tr(lang, failed ? TOP.manual : TOP.shown)}</span>
+              <input className="field w-full px-3 font-mono text-xs" readOnly value={manual} autoFocus={failed} onFocus={(e) => e.currentTarget.select()} />
             </label>
           )}
         </div>

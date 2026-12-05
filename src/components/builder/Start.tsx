@@ -211,7 +211,7 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
               inputMode="numeric"
               value={text}
               onChange={(e) => setBudget(e.target.value)}
-              placeholder="1.300"
+              placeholder={lang === 'en' ? '1,300' : '1.300'}
               className={`field w-full py-2 tabular-nums ${lang === 'en' ? 'pl-8 pr-3' : 'pl-3 pr-8'}`}
             />
             {/* the sign on the language's side, as in the chips: "€1,300" / "1.300 €" */}

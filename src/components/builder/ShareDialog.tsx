@@ -51,7 +51,7 @@ export default function ShareDialog({ link, lang, disabled = false, copy, plain,
         <p className="text-fg-soft">{t(S.intro)}</p>
         <label htmlFor="dialog-share-link" className="sr-only">{t(S.link)}</label>
         <div className="bld-share__link">
-          <input id="dialog-share-link" className="field min-w-0 flex-1 px-3 font-mono text-xs" readOnly value={link} onFocus={(e) => e.currentTarget.select()} />
+          <input id="dialog-share-link" data-autofocus className="field min-w-0 flex-1 px-3 font-mono text-xs" readOnly value={link} onFocus={(e) => e.currentTarget.select()} />
           <Button variant="primary" onClick={async () => setStatus(await copy(link))}>{t(S.copy)}</Button>
         </div>
         <Segmented label={t(S.format)} value={kind} onChange={setKind} options={(['plain', 'table'] as const).map((k) => ({ v: k, label: t(S[k]) }))} className="self-start" />

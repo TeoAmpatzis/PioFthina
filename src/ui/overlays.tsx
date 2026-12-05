@@ -36,6 +36,8 @@ export function BottomSheet({
   useEffect(() => {
     if (!open || inline) return;
     const opener = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow; // the page behind must not scroll while the sheet is open
+    document.body.style.overflow = 'hidden';
     ref.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -52,6 +54,7 @@ export function BottomSheet({
     document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = overflow;
       opener?.focus();
     };
   }, [open, inline, onClose]);
@@ -116,7 +119,10 @@ export function Dialog({
   useEffect(() => {
     const d = ref.current;
     if (!d || inline) return;
-    if (open && !d.open) d.showModal();
+    if (open && !d.open) {
+      d.showModal();
+      d.querySelector<HTMLElement>('[data-autofocus]')?.focus(); // the useful field first, not the Close button
+    }
     if (!open && d.open) d.close();
   }, [open, inline]);
   const box = (

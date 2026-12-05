@@ -60,5 +60,7 @@ const MERCHANTS = new Map(
     'Computer Data', 'TechFace', 'All About Office', 'Ggalaxy', 'TerrabyteNet', 'Web-Toner', 'Astrongameclub', 'Locoshop', 'ThinkScreen', 'UniMax', 'Easy Buy',
     'PcUniverse', 'YouHou', 'PowerUser', 'Alarms-market'].map((n) => [merchantKey(n), n]),
 );
+/** A shop's own title is shown as the shop wrote it: when it is Greek, mark it lang="el" so the English page does not pass it off as English. */
+export const titleLang = (s: string): 'el' | undefined => (/\p{Script=Greek}/u.test(s) ? 'el' : undefined);
 /** A shop's name as shown: spelling variants of one shop (stored in the data as scraped) look the same. */
 export const merchantName = (m: string): string => MERCHANTS.get(merchantKey(m)) ?? m;

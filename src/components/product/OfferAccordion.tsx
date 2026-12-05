@@ -9,7 +9,7 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { mouseColourName } from '../../lib/categoryRules';
 import { formatPrice } from '../../lib/data';
-import { merchantName } from '../../lib/format';
+import { merchantName, titleLang } from '../../lib/format';
 import { tr, useLang, type Lang } from '../../lib/i18n';
 import { availabilityOf, checkedAt, offerTotal } from '../../lib/offers';
 import { encodeOfferChoice } from '../../lib/productSelection';
@@ -189,7 +189,7 @@ export function OfferGroups({
                           </span>
                         </span>
                         <span className="product-otitle">
-                          <span title={l.title}>{shorts.get(l)}</span>
+                          <span title={l.title} lang={titleLang(shorts.get(l) ?? '')}>{shorts.get(l)}</span>
                           {isStale(iso) && <Checked iso={iso} lang={lang} />}
                           {fitLine?.(l)}
                         </span>

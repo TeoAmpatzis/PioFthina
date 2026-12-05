@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { orderRange } from './priceBins';
+import { orderRange, numberLabel, typedBound } from './priceBins';
+import { useLang } from '../../lib/i18n';
 
 interface RangeSliderProps {
   minBound: number;
@@ -33,6 +34,7 @@ export function RangeSlider({
   fromPlaceholder,
   toPlaceholder,
 }: RangeSliderProps) {
+  const lang = useLang();
   const [activeThumb, setActiveThumb] = useState<'min' | 'max' | null>(null);
 
   // Extend visually if the user typed a value outside default bounds
@@ -101,11 +103,11 @@ export function RangeSlider({
             type="number"
             min="0"
             step="any"
-            aria-label={minAriaLabel}
+            aria-label={numberLabel(minAriaLabel, lang)}
             placeholder={fromPlaceholder}
             value={minValue ?? ''}
             onChange={(e) => {
-              const val = e.target.value === '' ? null : Math.max(0, Number(e.target.value));
+              const val = typedBound(e.target.value, 'min', maxBound);
               onChange(...orderRange(val, maxValue ?? null));
             }}
           />
@@ -117,11 +119,11 @@ export function RangeSlider({
             type="number"
             min="0"
             step="any"
-            aria-label={maxAriaLabel}
+            aria-label={numberLabel(maxAriaLabel, lang)}
             placeholder={toPlaceholder}
             value={maxValue ?? ''}
             onChange={(e) => {
-              const val = e.target.value === '' ? null : Math.max(0, Number(e.target.value));
+              const val = typedBound(e.target.value, 'max', maxBound);
               onChange(...orderRange(minValue ?? null, val));
             }}
           />
