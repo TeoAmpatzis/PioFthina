@@ -295,7 +295,7 @@ describe("rule 14: PSU vs the maker figure and the whole-build estimate (owner's
     const p = e.parts.find((x) => x.key === 'cpu')!;
     expect(p.watts).toBe(cpuPowerRow('Ryzen 5 7600')!.watts);
     expect(p.watts).toBe(65);
-    expect(p.label).toEqual({ el: 'Επεξεργαστής (δηλωμένο TDP)', en: 'CPU (stated TDP)' });
+    expect(p.label).toEqual({ el: 'Επεξεργαστής (τυπική κατανάλωση)', en: 'CPU (typical power)' });
     expect(e.formulaW).not.toBeNull();
     expect(intelLabel()).toEqual({ el: 'Επεξεργαστής (PL2)', en: 'CPU (PL2)' });
   });
@@ -308,8 +308,8 @@ describe("rule 14: PSU vs the maker figure and the whole-build estimate (owner's
     const r = ruleResult(evaluate(parts, {}), 14)!;
     expect([r.status, r.basis]).toEqual(['warning', 'estimate']);
     expect(r.message.en).toContain("it reaches the maker's figure but not the estimate for the whole build");
-    expect(r.message.en).toContain(`the estimate for the whole build is ${e.formulaW} W (CPU: 170 W, stated TDP)`);
-    expect(r.message.el).toContain('επεξεργαστής: 170 W, δηλωμένο TDP');
+    expect(r.message.en).toContain(`the estimate for the whole build is ${e.formulaW} W (CPU: 170 W, typical power stated by AMD)`);
+    expect(r.message.el).toContain('επεξεργαστής: 170 W, τυπική κατανάλωση που δηλώνει η AMD');
     expect(r.parts).toContain(parts[0].key);
   });
   it('AMD with no maker figure: a PSU below the TDP-based formula -> error, estimate', () => {
@@ -353,8 +353,8 @@ describe("rule 14: PSU vs the maker figure and the whole-build estimate (owner's
   it('estimate-missing text reads after "we don\'t know" (AMD CPU, maker figure only)', () => {
     const parts = [cpu({}, NOROW), gpu(), psu(2000)];
     const r = ruleResult(evaluate(parts, {}), 14)!;
-    expect(r.message.en).toBe(`2000 W power supply; the maker asks for ${maker} W. The whole-build estimate is missing: we don't know the CPU's power figure (Ryzen 7 5755G: not in our tables).`);
-    expect(r.message.el).toBe(`Τροφοδοτικό 2000 W· ο κατασκευαστής ζητά ${maker} W. Η εκτίμηση για όλο το build λείπει: δεν ξέρουμε την ισχύ του επεξεργαστή (Ryzen 7 5755G: δεν υπάρχει στις πηγές μας).`);
+    expect(r.message.en).toBe(`2000 W power supply; the maker asks for ${maker} W. The whole-build estimate is missing: we don't know the CPU's power draw (Ryzen 7 5755G: we have no figures for it).`);
+    expect(r.message.el).toBe(`Τροφοδοτικό 2000 W· ο κατασκευαστής ζητά ${maker} W. Η εκτίμηση για όλο το build λείπει: δεν ξέρουμε την κατανάλωση του επεξεργαστή (Ryzen 7 5755G: δεν έχουμε στοιχεία για αυτόν).`);
   });
   it('estimate-missing text for the no-CPU case stands on its own', () => {
     const r = ruleResult(evaluate([gpu(), psu(2000)], {}), 14)!;
@@ -363,8 +363,8 @@ describe("rule 14: PSU vs the maker figure and the whole-build estimate (owner's
   });
   it('estimate-missing text: unknown card power and stick count are accusative noun phrases', () => {
     const r = ruleResult(evaluate([intel(), gpu({ chip: 'Unknown X' }), ram({ modules: null }), psu(2000)], {}), 14)!;
-    expect(r.message.en).toContain("we don't know the card's board power (the chip has no official page in our tables), the number of memory sticks.");
-    expect(r.message.el).toContain('δεν ξέρουμε την κατανάλωση της κάρτας (δεν υπάρχει επίσημη σελίδα για το τσιπ στις πηγές μας), τον αριθμό των μονάδων μνήμης.');
+    expect(r.message.en).toContain("we don't know the card's power draw (we have no maker figures for this chip), the number of memory sticks.");
+    expect(r.message.el).toContain('δεν ξέρουμε την κατανάλωση της κάρτας (δεν έχουμε στοιχεία από τον κατασκευαστή για αυτό το τσιπ), τον αριθμό των μονάδων μνήμης.');
   });
   it("unknown when the PSU's own wattage is not stated says so", () => {
     const r = ruleResult(evaluate([intel(), gpu(), psu(0, { watts: null })], {}), 14)!;

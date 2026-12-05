@@ -217,7 +217,10 @@ export function SearchBox({
               </li>
             ))}
           </ul>
-          <a href={`/search?q=${encodeURIComponent(q.trim())}`} tabIndex={-1} className="tap flex items-center justify-between rounded-md px-2.5 py-3 text-sm font-semibold text-accent" onClick={() => setOpen(false)}>{tr(lang, { el: 'Όλα τα αποτελέσματα', en: 'View all results' })}<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          {!(index && !flat.length) && (
+            <a href={`/search?q=${encodeURIComponent(q.trim())}`} tabIndex={-1} className="tap flex items-center justify-between rounded-md px-2.5 py-3 text-sm font-semibold text-accent" onClick={() => setOpen(false)}>{tr(lang, { el: 'Όλα τα αποτελέσματα', en: 'View all results' })}<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          )}
+
           {!index && <p className="px-2.5 py-2 text-sm text-faint">{tr(lang, UI.searchLoading)}</p>}
           {index && !flat.length && (
             <p className="px-2.5 py-2 text-sm text-muted">

@@ -1,7 +1,7 @@
 // Official CPU power figure for the PSU formula, read from the maker's own page.
 // Intel: "Maximum Turbo Power" (PL2) on the model's intel.com page.
 // AMD: "Default TDP" from AMD's specifications table (amd.com publishes no PPT for a model; owner's decision 2026-10-12:
-// use the stated TDP, labelled "TDP (AMD gives no PPT)"). Never derived from any other value; a record without a TDP has no row.
+// use the stated TDP, labelled in plain words as the CPU's typical power). Never derived from any other value; a record without a TDP has no row.
 export interface CpuPowerRow {
   /** Chip names exactly as in the data; several only if each model's page states the same figure. */
   models: string[];

@@ -244,9 +244,7 @@
   .bld-acts { width: 100%; flex-wrap: nowrap; }
   .bld-acts .builder-copy-toolbar { flex: 1 1 auto; min-width: 0; }
   .bld-acts .builder-copy-toolbar > div { width: 100%; flex-wrap: nowrap; }
-  .bld-acts > .bld-act, .bld-acts .builder-copy-toolbar > div > .bld-act { flex: none; width: 46px; padding: 0; }
   .bld-acts .builder-copy-toolbar > div > .bld-act--cta { flex: 1 1 auto; width: auto; padding: 0 16px; }
-  .bld-acts > .bld-act .bld-act__label, .bld-acts .builder-copy-toolbar > div > .bld-act .bld-act__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .bld-mode { order: -1; flex: 1 1 100%; }
   .bld-mode__opt { flex: 1 1 0; }
   .bld-parts { display: flex; flex-direction: column; gap: 8px; overflow: visible; border: 0; background: transparent; box-shadow: none; }
@@ -266,6 +264,11 @@
   .bld-start__intro h2 { font-size: 26px; }
   .bld-start__form fieldset:first-of-type > div { grid-template-columns: minmax(0, 1fr); }
   .builder-review { padding: 14px; }
+}
+/* Below 560 px the three actions are 46 px icons (title + the hidden label name them); wider phones keep the words. */
+@media (max-width: 559px) {
+  .bld-acts > .bld-act, .bld-acts .builder-copy-toolbar > div > .bld-act { flex: none; width: 46px; padding: 0; }
+  .bld-acts > .bld-act .bld-act__label, .bld-acts .builder-copy-toolbar > div > .bld-act .bld-act__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (max-width: 1023px) and (min-width: 768px) {
   .builder-part-spec { min-height: 20px; }

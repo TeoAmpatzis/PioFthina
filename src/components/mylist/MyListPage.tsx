@@ -8,7 +8,7 @@ import { CATEGORY_LIST } from '../../lib/routes';
 import { formatPrice } from '../../lib/format';
 import { fill, tr, useLang } from '../../lib/i18n';
 import { productImage } from '../../lib/images';
-import { LIST_MAX, useMyList, type ListItem } from '../../lib/myList';
+import { allFresh, LIST_MAX, useMyList, type ListItem } from '../../lib/myList';
 import { showToast } from '../../lib/toast';
 import { parseShare, shareSearch } from '../../lib/myListShare';
 import { headlinePrice } from '../../lib/priceHeadline';
@@ -66,7 +66,7 @@ export function Row({ item, saved, loaded, onRemove }: { item: Pick<ListItem, 'c
 }
 
 /** The page's row (board): photo, name, when and at what price it was saved, the line since then, today's price. */
-function Item({ item, saved, loaded, onRemove }: { item: Pick<ListItem, 'cat' | 'slug'>; saved?: ListItem; loaded?: Loaded; onRemove?: () => void }) {
+function Item({ item, saved, loaded, onRemove, mine }: { item: Pick<ListItem, 'cat' | 'slug'>; saved?: ListItem; loaded?: Loaded; onRemove?: () => void; mine?: boolean }) {
   const lang = useLang();
   const entry = loaded?.status === 'ok' ? loaded.entry : null;
   const name = entry?.chip ?? item.slug.replace(/-/g, ' ');
@@ -81,6 +81,7 @@ function Item({ item, saved, loaded, onRemove }: { item: Pick<ListItem, 'cat' | 
       <span className="list-head">
         <span className="list-cat">{tr(lang, CATS[item.cat].one ?? CATS[item.cat].name)}</span>
         <a className="list-name" href={link}>{name}</a>
+        {mine && <span className="list-note">{tr(lang, PAGE_LIST.inYours)}</span>}
         {saved && (
           <span className="list-saved num">
             {fill(tr(lang, PAGE_LIST.saved), { date, price: formatPrice(saved.savedPrice, lang) })}
@@ -166,6 +167,7 @@ export default function MyListPage() {
     const t = setTimeout(() => setCopy(null), 3000);
     return () => clearTimeout(t);
   }, [copy]);
+  const [now] = useState(() => Date.now());
   const [moving, setMoving] = useState(false);
   const [tab, setTab] = useState<Tab>('all');
   const [order, setOrder] = useState<Order>('saved');
@@ -270,7 +272,7 @@ export default function MyListPage() {
         </div>
       )}
 
-      {!shared && items.length > 0 && (
+      {!shared && items.length > 0 && !(allLoaded && !fell.length && allFresh(items, now)) && (
         <div className={`list-news${fell.length ? ' list-news--fell' : ''}`} aria-live="polite">
           <span className="list-news-icon" aria-hidden="true"><TrendingDown className="h-5 w-5" /></span>
           <span className="list-news-text">
@@ -322,7 +324,7 @@ export default function MyListPage() {
                   <ul className="list-items">
                     {shown.map((r) => {
                       const saved = shared ? undefined : items.find((i) => i.cat === r.cat && i.slug === r.slug);
-                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} onRemove={saved ? () => { const l = get(r); const name = l?.status === 'ok' ? l.entry.chip : r.slug.replace(/-/g, ' '); showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved)); } : undefined} />;
+                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} mine={!!shared && (has(r.cat, r.slug) || has(r.cat, (() => { const l = get(r); return l?.status === 'ok' ? l.entry.slug : r.slug; })()))} onRemove={saved ? () => { const l = get(r); const name = l?.status === 'ok' ? l.entry.chip : r.slug.replace(/-/g, ' '); showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved)); } : undefined} />;
                     })}
                   </ul>
                 </section>

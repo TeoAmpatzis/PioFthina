@@ -27,6 +27,10 @@ describe('deals page filters (filterDeals)', () => {
     expect(names(filterDeals([x, y], { ...all, sort: 'eur' }))).toEqual(['y', 'x']);
     expect(names(filterDeals([x, y], { ...all, sort: 'cheap' }))).toEqual(['y', 'x']);
   });
+  it('a deal saving under HOME_MIN_SAVING euros is not listed', () => {
+    const tiny = { ...row('t', 50, 'confirmed', 2), price: 4, ref: 8 }; // saves 4 €
+    expect(names(filterDeals([...rows, tiny], all))).toEqual(['c', 'b', 'a']);
+  });
   it('biggest drop first, then name', () => {
     expect(names(filterDeals(rows, all))).toEqual(['c', 'b', 'a']);
     expect(names(filterDeals([row('z', 10, 'confirmed', 1), row('y', 10, 'confirmed', 1)], all))).toEqual(['y', 'z']);

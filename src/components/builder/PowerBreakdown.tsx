@@ -45,6 +45,15 @@ export default function PowerBreakdown({ power, watts, psu, lang }: { power: Pow
           {psu != null && (psu < watts ? t(P.short) : psu >= watts + 100 ? t(P.room) : '')}
         </p>
       )}
+      {/* The same three figures the compatibility check names: the draw, the whole-build estimate, what the maker asks. */}
+      {power.totalW != null && (power.formulaW != null || power.makerW != null) && (
+        <p className="bld-card__text">
+          {[[B.powerSum, power.totalW], [B.headroom, power.formulaW], [B.makerPsu, power.makerW]]
+            .filter(([, w]) => w != null)
+            .map(([l, w]) => `${t(l as { el: string; en: string })}: ${w} W`)
+            .join(' · ')}
+        </p>
+      )}
       {power.totalW == null && power.missing.length > 0 && (
         <p className="bld-card__text">{fill(t(B.powerMissing), { what: power.missing.map((m) => t(m)).join(', ') })}</p>
       )}
@@ -60,6 +69,7 @@ export default function PowerBreakdown({ power, watts, psu, lang }: { power: Pow
             ))}
             {power.totalW != null && row(t(B.powerSum), `${power.totalW} W`)}
             {power.formulaW != null && row(t(B.headroom), `${power.formulaW} W`)}
+            {power.formulaW != null && <li className="text-muted">{t(B.headroomHow)}</li>}
             {power.makerW != null && row(t(B.makerPsu), `${power.makerW} W`)}
             {watts != null && row(t(B.recommendedPsu), `≥ ${watts} W`, true)}
           </ul>

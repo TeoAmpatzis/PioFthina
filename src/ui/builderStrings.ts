@@ -115,7 +115,8 @@ export const BUILDER = {
   bios: { el: 'BIOS', en: 'BIOS' },
   // The same three names as the engine's finding (rule 14): the draw, the whole-build estimate, what the maker asks.
   powerSum: { el: 'Κατανάλωση ρεύματος', en: 'Power draw' },
-  headroom: { el: 'Εκτίμηση για όλο το build (× 1,3 περιθώριο, στρογγυλεμένο προς τα πάνω στα 50 W)', en: 'Whole-build estimate (× 1.3 headroom, rounded up to 50 W)' },
+  headroom: { el: 'Εκτίμηση για όλο το build', en: 'Whole-build estimate' },
+  headroomHow: { el: 'Η εκτίμηση είναι η κατανάλωση + 30% περιθώριο, στρογγυλεμένη προς τα πάνω στα 50 W.', en: 'The estimate is the draw + 30% headroom, rounded up to 50 W.' },
   makerPsu: { el: 'Ο κατασκευαστής ζητά', en: 'The maker asks for' },
   recommendedPsu: { el: 'Προτεινόμενο τροφοδοτικό', en: 'Recommended PSU' },
   powerMissing: { el: 'Η εκτίμηση για όλο το build λείπει: δεν ξέρουμε {what}.', en: "The whole-build estimate is missing: we don't know {what}." },

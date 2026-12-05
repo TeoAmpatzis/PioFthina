@@ -25,7 +25,7 @@ export function v1RecommendedPsu(gpu: Part | undefined, cpu: Part | undefined): 
 export interface PowerPart { key: string; label: Msg; watts: number }
 
 /** The CPU term of an AMD chip: its stated default TDP (AMD publishes no PPT). The label says so in plain words. */
-const TDP_LABEL = msg('Επεξεργαστής (δηλωμένο TDP)', 'CPU (stated TDP)');
+const TDP_LABEL = msg('Επεξεργαστής (τυπική κατανάλωση)', 'CPU (typical power)');
 export interface PowerEstimate {
   /** Per-part breakdown (card, CPU, board, RAM, drives, fans, pump). */
   parts: PowerPart[];
@@ -60,14 +60,14 @@ export function powerEstimate(b: Build): PowerEstimate {
   const chipRow = chip ? gpuPowerRow(chip) : undefined;
   if (gpu) {
     if (chipRow?.boardPowerW !== undefined) parts.push({ key: 'gpu', label: msg('Κάρτα γραφικών', 'Graphics card'), watts: chipRow.boardPowerW });
-    else missing.push(msg('την κατανάλωση της κάρτας (δεν υπάρχει επίσημη σελίδα για το τσιπ στις πηγές μας)', "the card's board power (the chip has no official page in our tables)"));
+    else missing.push(msg('την κατανάλωση της κάρτας (δεν έχουμε στοιχεία από τον κατασκευαστή για αυτό το τσιπ)', "the card's power draw (we have no maker figures for this chip)"));
   }
 
   if (cpu) {
     const cpuName = str(cpu, 'chip') ?? cpu.name;
     const row = cpuPowerRow(cpuName);
     if (row) parts.push({ key: 'cpu', label: row.kind === 'TDP' ? TDP_LABEL : msg(`Επεξεργαστής (${row.kind})`, `CPU (${row.kind})`), watts: row.watts });
-    else { cpuUnknown = true; missing.push(msg(`την ισχύ του επεξεργαστή (${cpuName}: δεν υπάρχει στις πηγές μας)`, `the CPU's power figure (${cpuName}: not in our tables)`)); }
+    else { cpuUnknown = true; missing.push(msg(`την κατανάλωση του επεξεργαστή (${cpuName}: δεν έχουμε στοιχεία για αυτόν)`, `the CPU's power draw (${cpuName}: we have no figures for it)`)); }
   } else missing.push(NO_CPU);
 
   parts.push({ key: 'board', label: msg('Μητρική και υπόλοιπα', 'Motherboard and the rest'), watts: POWER.boardW });
@@ -142,7 +142,7 @@ export function rule14(b: Build): Finding[] {
   else f = msg(`η εκτίμηση για όλο το build είναι ${formulaW} W`, `the estimate for the whole build is ${formulaW} W`);
   // An AMD CPU went into the estimate as its TDP: say so, with the label.
   const tdp = formulaW !== null ? e.parts.find((p) => p.key === 'cpu' && p.label === TDP_LABEL) : undefined;
-  if (tdp) f = msg(`${f.el} (επεξεργαστής: ${tdp.watts} W, δηλωμένο TDP)`, `${f.en} (CPU: ${tdp.watts} W, stated TDP)`);
+  if (tdp) f = msg(`${f.el} (επεξεργαστής: ${tdp.watts} W, τυπική κατανάλωση που δηλώνει η AMD)`, `${f.en} (CPU: ${tdp.watts} W, typical power stated by AMD)`);
   const need = Math.max(makerW ?? 0, formulaW ?? 0);
 
   if (makerW !== null && watts < makerW) return [finding(14, 'error', 'stated', ps,

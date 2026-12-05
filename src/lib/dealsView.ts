@@ -1,5 +1,6 @@
 // The deals page (/deals): its filters, its address and its data file (gate G4). Pure apart from loadDeals.
 import type { Category, DealRow, DealsFile } from '../types';
+import { HOME_MIN_SAVING } from './deals';
 import { CATEGORY_LIST } from './routes';
 
 export const MINS = [7, 15, 25, 35] as const;
@@ -31,11 +32,11 @@ const ORDER: Record<Sort, (a: DealRow, b: DealRow) => number> = {
   cheap: (a, b) => a.price - b.price,
 };
 
-/** Rows that pass the filters, in the chosen order (biggest drop first by default), then by name. */
+/** Rows that pass the filters, in the chosen order (biggest drop first by default), then by name. A deal saving under HOME_MIN_SAVING € is not listed (the home page's rule). */
 export function filterDeals(rows: DealRow[], f: Partial<DealFilters> & Pick<DealFilters, 'min' | 'lowOnly' | 'twoSources' | 'kind'>): DealRow[] {
   const by = ORDER[f.sort ?? 'pct'];
   return rows
-    .filter((r) => r.pct >= f.min && (!f.lowOnly || r.low) && (!f.twoSources || r.sources >= 2) && (f.kind === 'all' || r.kind === f.kind) && (!f.noPro || !r.pro))
+    .filter((r) => r.pct >= f.min && dropEur(r) >= HOME_MIN_SAVING && (!f.lowOnly || r.low) && (!f.twoSources || r.sources >= 2) && (f.kind === 'all' || r.kind === f.kind) && (!f.noPro || !r.pro))
     .sort((a, b) => by(a, b) || a.name.localeCompare(b.name));
 }
 

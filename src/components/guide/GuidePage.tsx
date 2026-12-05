@@ -19,6 +19,7 @@ import {
   Headphones,
   House,
   Layers,
+  Link2,
   MemoryStick,
   Monitor,
   MonitorUp,
@@ -145,12 +146,13 @@ function useTiers(): Tiers | null {
 const ADVANCE_MS = 320;
 
 /** A part's name as the builder's part list shows it (a card by its offer's title, the rest by model), what its tier needs, its photo. */
-type Part = { name: string; chip: string; vram?: number; img?: string | null };
+type Part = { name: string; chip: string; slug: string; vram?: number; img?: string | null };
 const partKey = (slot: string, key: string) => `${slot}\n${key}`;
 
 /** The names of some parts of one step: their small product chunks where the builder has them, else the step's file. */
 async function loadParts(slot: Slot, keys: string[], builtAt: string): Promise<Record<string, Part>> {
   const files = await import('../../lib/builderFiles');
+  const { offerSlug } = await import('../../lib/builderOffers');
   type Row = {
     key: string;
     chip: string;
@@ -169,6 +171,7 @@ async function loadParts(slot: Slot, keys: string[], builtAt: string): Promise<R
     out[partKey(slot, key)] = {
       name: (slot === 'gpu' && m.cheapest.title) || m.chip,
       chip: m.cheapest.chip,
+      slug: offerSlug(slot, m as unknown as Parameters<typeof offerSlug>[1]),
       vram: m.cheapest.vram ?? undefined,
       img: m.cheapest.img,
     };
@@ -659,7 +662,12 @@ function Bar({
           {skip}
         </button>
       )}
-      <button type="button" onClick={onNext} disabled={!onNext} className="ui-grad ui-cta guide-next tap">
+      {!onNext && (
+        <span id="guide-why" className="guide-why">
+          {t(G.nextWhy)}
+        </span>
+      )}
+      <button type="button" onClick={onNext} disabled={!onNext} aria-describedby={onNext ? undefined : 'guide-why'} className="ui-grad ui-cta guide-next tap">
         {next}
         <ArrowRight size={18} strokeWidth={2.6} aria-hidden="true" />
       </button>
@@ -887,6 +895,12 @@ function Card({
   const cpu = partOf(b, 'cpu')!;
   const slots = SLOTS.filter((s) => b.parts[s]);
   const bodyId = `guide-card-${i}`;
+  const [copy, setCopy] = useState<'copied' | 'failed' | null>(null);
+  useEffect(() => {
+    if (!copy) return;
+    const id = setTimeout(() => setCopy(null), 3000);
+    return () => clearTimeout(id);
+  }, [copy]);
   // The builder gets the same parts as a share link, with the use and screen that chose them and the budget.
   const gaming = a.use !== 'everyday' && a.use !== 'creating';
   const shared = new URL(
@@ -943,9 +957,9 @@ function Card({
             <li key={s} data-part={s} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 py-2">
               <span className="text-xs text-muted">{s === 'fan' ? fill(t(G.fans), { n: b.fanQty }) : t(PART_NAME[s])}</span>
               <span className="row-span-2 self-center tabular-nums">{formatPrice(b.prices[s] ?? 0, lang)}</span>
-              <span data-part-name className="min-w-0 [overflow-wrap:anywhere]">
+              <a data-part-name href={`/${s}/${partOf(b, s)!.slug}`} className="min-w-0 [overflow-wrap:anywhere] hover:text-accent hover:underline">
                 {partOf(b, s)!.name}
-              </span>
+              </a>
             </li>
           ))}
         </ul>
@@ -957,6 +971,22 @@ function Card({
             </p>
           ))}
         </div>
+        <Button
+          variant="secondary"
+          className="min-h-11"
+          onClick={() =>
+            (navigator.clipboard?.writeText(shared.href) ?? Promise.reject(new Error('no clipboard'))).then(
+              () => setCopy('copied'),
+              () => setCopy('failed'),
+            )
+          }
+        >
+          <Link2 className="h-4 w-4" aria-hidden="true" />
+          {t(G.copyLink)}
+        </Button>
+        <p role="status" className="min-h-5 text-sm text-muted">
+          {copy && t(copy === 'copied' ? G.copied : G.copyFailed)}
+        </p>
         <LinkButton
           variant="primary"
           href={share}

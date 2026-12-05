@@ -54,6 +54,9 @@ export function readList(storage?: Pick<Storage, 'getItem'>): ListItem[] {
  * In the list → out; else in, first. A full list is returned unchanged (the same array): nothing is ever pushed out
  * silently (owner 2026-11-29), the caller says the list is full.
  */
+/** True when every item was saved less than a day before `now` (ms): too soon to say whether anything got cheaper. */
+export const allFresh = (items: ListItem[], now: number): boolean => items.every((i) => now - Date.parse(i.savedAt) < 864e5);
+
 export function toggleItem(items: ListItem[], item: Omit<ListItem, 'savedAt'>, now: string): ListItem[] {
   const same = (i: Pick<ListItem, 'cat' | 'slug'>) => i.cat === item.cat && i.slug === item.slug;
   if (items.some(same)) return items.filter((i) => !same(i));

@@ -9,6 +9,7 @@ export const PAGE_LIST = {
   fell: { el: 'Από τότε που τα αποθήκευσες, {n} φθήνυναν', en: 'Since you saved them, {n} got cheaper' },
   fellOne: { el: 'Από τότε που τα αποθήκευσες, 1 προϊόν φθήνυνε', en: 'Since you saved them, 1 product got cheaper' },
   most: { el: 'Μεγαλύτερη πτώση σε ποσοστό: {name}.', en: 'The biggest fall by %: {name}.' },
+  inYours: { el: 'Ήδη στη λίστα σου', en: 'Already in your list' },
   noFall: { el: 'Κανένα δεν φθήνυνε από τότε που το αποθήκευσες.', en: 'Nothing got cheaper since you saved it.' },
   onlyThese: { el: 'Δείξε μόνο αυτά', en: 'Show only these' },
   showAll: { el: 'Δείξε όλα', en: 'Show all' },

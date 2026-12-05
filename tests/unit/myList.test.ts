@@ -1,8 +1,17 @@
 import { describe, expect, it, vi } from 'vitest';
-import { addItems, LIST_MAX, readList, restoreItem, toggleItem } from '../../src/lib/myList';
+import { addItems, allFresh, LIST_MAX, readList, restoreItem, toggleItem } from '../../src/lib/myList';
 import { parseShare, shareSearch } from '../../src/lib/myListShare';
 
 const store = (v: string | null) => ({ getItem: () => v });
+
+describe('allFresh', () => {
+  const at = (savedAt: string) => ({ cat: 'gpu' as const, slug: 'x', savedAt, savedPrice: 1 });
+  const now = Date.parse('2026-12-05T12:00:00Z');
+  it('is true only when every item is under a day old', () => {
+    expect(allFresh([at('2026-12-05T06:00:00Z')], now)).toBe(true);
+    expect(allFresh([at('2026-12-05T06:00:00Z'), at('2026-12-03T06:00:00Z')], now)).toBe(false);
+  });
+});
 
 describe('my list storage', () => {
   it('missing or broken data is an empty list', () => {
