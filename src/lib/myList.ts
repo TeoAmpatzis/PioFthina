@@ -86,6 +86,8 @@ const storage = (): Storage | undefined => {
   }
 };
 
+/** The shell badge listens for this name; it cannot import this file (it is not in the first download). */
+export const LIST_EVENT = 'pfList:change';
 let state: ListItem[] = readList(storage());
 const listeners = new Set<() => void>();
 let stopTabs: (() => void) | undefined;
@@ -98,6 +100,7 @@ function commit(next: ListItem[]) {
     /* full or blocked: this tab keeps the list in memory only */
   }
   listeners.forEach((l) => l());
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(LIST_EVENT)); // the shell's badge (src/shell/ListBadge.tsx) loads only once a list exists
 }
 
 function subscribe(l: () => void) {

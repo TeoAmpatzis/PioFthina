@@ -18,7 +18,13 @@ export const stored = (): boolean => {
 /** `id` names the badge's spoken text, for a link that carries an `aria-label` (which hides its content). */
 export function ListBadgeSlot({ id }: { id?: string }) {
   const [on, setOn] = useState(false);
-  useEffect(() => (stored() ? afterFirstPaint(() => setOn(true)) : undefined), []);
+  useEffect(() => {
+    if (stored()) return afterFirstPaint(() => setOn(true));
+    // The first heart pressed in this visit: the badge loads then, not at the next page load.
+    const show = () => setOn(true);
+    window.addEventListener('pfList:change', show, { once: true });
+    return () => window.removeEventListener('pfList:change', show);
+  }, []);
   return on ? (
     <Suspense fallback={null}>
       <Badge id={id} />
