@@ -1,7 +1,8 @@
 // Value-for-money scores used by the "Recommended" sort (higher = more for the money).
 // Only categories with a meaningful "how much you get" measure have one.
 
-import type { FanListing, GpuListing, PsuListing, RamListing, StorageListing } from '../types';
+import { tierOf } from '../engine/data/tiers';
+import type { CpuListing, FanListing, GpuListing, MonitorListing, PsuListing, RamListing, StorageListing } from '../types';
 import type { Model } from './data';
 
 /**
@@ -58,3 +59,18 @@ export const fanValue = (m: Model<FanListing>): number => m.cheapest.pack / m.ch
  */
 export const storageValue = (m: Model<StorageListing>): number =>
   ((m.cheapest.media === 'HDD' ? 0.4 : 1) * m.cheapest.capacity) / m.cheapest.price;
+
+/** Gaming tier (1–10, the 10 % bands of src/engine/data/tiers.ts) per euro; a chip with no sourced tier has no score. */
+export const cpuValue = (m: Model<CpuListing>): number | null => {
+  const tier = tierOf('cpu', m.cheapest.chip, '1080p')?.tier;
+  return tier ? tier / m.cheapest.price : null;
+};
+
+/**
+ * Pixels drawn per second (width × height × Hz) per euro. Panel type, size and brightness are not scored; a missing
+ * width is taken from a 16:9 screen. No score without the height or the refresh rate.
+ */
+export const monitorValue = (m: Model<MonitorListing>): number | null => {
+  const { height, width, hz, price } = m.cheapest;
+  return height && hz ? ((width ?? (height * 16) / 9) * height * hz) / price : null;
+};

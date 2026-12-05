@@ -47,7 +47,7 @@ import {
   type CategoryRules,
 } from './categoryRules';
 import { REGISTRY } from './registry';
-import { fanValue, gpuValue, psuValue, ramValue, storageValue } from './value';
+import { cpuValue, fanValue, gpuValue, monitorValue, psuValue, ramValue, storageValue } from './value';
 import { CAT_PAGE } from '../shell/texts';
 
 export interface Column<L extends BaseListing> {
@@ -177,6 +177,7 @@ export const CPU: CategoryConfig<CpuListing> = {
   groupParam: 'brand',
   groupDot: { AMD: 'bg-idle', Intel: 'bg-idle' },
   tierScore: (m) => cpuTierScore(m.chip),
+  value: cpuValue,
   before: [
     { header: { el: 'Πυρήνες', en: 'Cores' }, numeric: true, cell: (m) => cpuCores(m) ?? '—' },
     { header: { el: 'Νήματα', en: 'Threads' }, numeric: true, cell: (m) => cpuThreadCount(m) ?? '—' },
@@ -446,6 +447,7 @@ export const MONITOR: CategoryConfig<MonitorListing> = {
   groupDot: { '≤24"': 'bg-idle', '25–27"': 'bg-idle', '28–32"': 'bg-idle', '34"+': 'bg-idle', [OTHER]: 'bg-idle' },
   sortByGroup: false,
   tierScore: (m) => m.listings.length,
+  value: monitorValue,
   before: [
     { header: SIZE_GROUP, className: 'hidden sm:table-cell', numeric: true, cell: (m) => (m.cheapest.size ? `${m.cheapest.size}"` : '—') },
     { header: { el: 'Ανάλυση', en: 'Resolution' }, className: 'hidden sm:table-cell', cell: (m) => (m.cheapest.height ? `${m.cheapest.height}p` : '—') },

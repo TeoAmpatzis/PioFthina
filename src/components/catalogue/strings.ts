@@ -88,7 +88,7 @@ export function trendSentence(t: { pct: number | null; up: number; down: number;
  * The help card per category (CategoryAny META): a question and one line; the button opens the guide. Each text says only
  * what the guide asks and does: a graphics card or processor goes to its budget step and ends at this list capped at
  * that amount; every other part has no guide of its own, so its card offers the whole-PC guide (use, screen for gaming,
- * budget; up to 3 builds). None for storage and the peripherals (owner to decide).
+ * budget; up to 3 builds). That includes storage and the peripherals (QA audit).
  */
 const PART_BUDGET = (name: Text): { title: Text; text: Text } => ({
   title: name,
@@ -107,6 +107,11 @@ export const HELP: Record<string, { title: Text; text: Text }> = {
   case: WHOLE_PC,
   cooler: WHOLE_PC,
   fan: WHOLE_PC,
+  storage: WHOLE_PC,
+  monitor: WHOLE_PC,
+  mouse: WHOLE_PC,
+  headphones: WHOLE_PC,
+  mousepad: WHOLE_PC,
 };
 
 /**

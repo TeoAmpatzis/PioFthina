@@ -6,7 +6,7 @@ import { productSpecs, statesPack } from '../../src/components/catalogue/specs';
 import { CATEGORIES } from '../../src/lib/categories';
 import { filterWithout } from '../../src/lib/catalogueFilters';
 import { defaultFilters } from '../../src/lib/filtering';
-import { psuValue, ramValue } from '../../src/lib/value';
+import { cpuValue, monitorValue, psuValue, ramValue } from '../../src/lib/value';
 import type { BaseListing, GpuListing } from '../../src/types';
 
 const line = (cat: Parameters<typeof productSpecs>[0], l: object, lang: 'el' | 'en' = 'en') =>
@@ -66,5 +66,19 @@ describe('value scores', () => {
   it('a PSU with one offer ranks below the same PSU with two', () => {
     const psu = (n: number) => ({ listings: Array(n).fill(0), cheapest: { watts: 750, efficiency: 'Gold', price: 80 } }) as never;
     expect(psuValue(psu(2))).toBeGreaterThan(psuValue(psu(1)));
+  });
+});
+
+describe('cpu and monitor value scores', () => {
+  const cpu = (chip: string, price: number) => ({ cheapest: { chip, price } }) as never;
+  const mon = (c: object) => ({ cheapest: { price: 200, ...c } }) as never;
+  it('a cpu scores its tier per euro and has no score without a tier', () => {
+    expect(cpuValue(cpu('Ryzen 7 9800X3D', 100))).toBeGreaterThan(cpuValue(cpu('Ryzen 7 9800X3D', 200))!);
+    expect(cpuValue(cpu('No Such Chip', 100))).toBeNull();
+  });
+  it('a monitor scores pixels per second per euro; width falls back to 16:9; none without Hz', () => {
+    expect(monitorValue(mon({ height: 1440, width: 2560, hz: 165 }))).toBeGreaterThan(monitorValue(mon({ height: 1080, width: 1920, hz: 60 }))!);
+    expect(monitorValue(mon({ height: 1080, hz: 100 }))).toBeCloseTo(monitorValue(mon({ height: 1080, width: 1920, hz: 100 }))!, 6);
+    expect(monitorValue(mon({ height: 1080, hz: null }))).toBeNull();
   });
 });
