@@ -218,7 +218,9 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       await second.focus();
       await page.keyboard.press('Enter');
       await expect(second).toHaveAttribute('aria-expanded', 'true');
-      expect(await page.locator('[data-offer]').count()).toBeGreaterThan(before);
+      // On a phone one version is open at a time: opening the second closes the first.
+      if (size.width < 768) await expect(groups.nth(0).locator('button[aria-expanded]')).toHaveAttribute('aria-expanded', 'false');
+      else expect(await page.locator('[data-offer]').count()).toBeGreaterThan(before);
       expect(await noOverflow(page)).toBe(true);
     });
 
@@ -484,7 +486,10 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       };
       await withBuild(page, build, `/gpu/${chip.slug}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(chip.chip, { timeout: 20_000 });
-      await expect(page.locator('[data-offer]:visible [data-offer-fit]')).toHaveCount(chip.listings.length);
+      // Every shown offer row carries its fit mark (on a phone only the first rows of the open version are shown).
+      await expect(page.locator('[data-offer]:visible').first()).toBeVisible();
+      const shown = size.width < 768 ? await page.locator('[data-offer]:visible').count() : chip.listings.length;
+      await expect(page.locator('[data-offer]:visible [data-offer-fit]')).toHaveCount(shown);
       await expect(page.locator('[data-offer]:visible [data-offer-fit=checking]')).toHaveCount(0, { timeout: 20_000 });
       // The header points to the offers.
       await page.locator('[data-product-header] [data-fit-header=cards]').click();
@@ -530,7 +535,9 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       const section = page.locator('[data-build-fit]');
       await expect(section.locator('[data-fit-status]')).toHaveText("None of your build's parts could be checked against it.", { timeout: 20_000 });
       await expect(section).toContainText('no longer available');
-      await expect(page.locator('[data-offer]:visible [data-offer-fit=unchecked]')).toHaveCount(chip.listings.length);
+      await expect(page.locator('[data-offer]:visible').first()).toBeVisible();
+      const shown = size.width < 768 ? await page.locator('[data-offer]:visible').count() : chip.listings.length;
+      await expect(page.locator('[data-offer]:visible [data-offer-fit=unchecked]')).toHaveCount(shown);
       await expect(page.locator('[data-offer]:visible [data-offer-fit=fits], [data-offer]:visible [data-offer-fit=alone]')).toHaveCount(0);
     });
 
@@ -758,6 +765,9 @@ test.describe('V3 product page', () => {
         const bar = page.locator('[data-price-bar]');
         const tabs = page.locator('nav[aria-label="Main menu"], nav[aria-label="Κύριο μενού"]');
         if (size.width < 1024) {
+          // The bar waits until the header's own buy button has scrolled out of view.
+          await expect(bar).toBeHidden();
+          await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
           await expect(bar).toBeVisible();
           await expect(bar.getByRole('link', { name: /^(Δες στο|See on) / })).toBeVisible();
           await expect(tabs).toHaveCount(0);

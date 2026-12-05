@@ -24,7 +24,7 @@ export function HeartButton({ cat, slug, price, name, labels }: { cat: Category;
       aria-pressed={on}
       title={label}
       data-heart={`${cat}/${slug}`}
-      className={labels ? 'ui-btn ui-btn--secondary tap' : `ui-btn ui-btn--ghost ui-btn--icon tap-square h-11 w-11 ${on ? 'text-heart' : ''}`}
+      className={labels ? 'ui-btn ui-btn--secondary tap' : `ui-btn ui-btn--ghost ui-btn--icon tap-square h-11 min-h-11 w-11 min-w-11 shrink-0 ${on ? 'text-heart' : ''}`}
       onClick={() => {
         const item = { cat, slug, savedPrice: price };
         const res = toggle(item);

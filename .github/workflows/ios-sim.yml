@@ -1,0 +1,66 @@
+name: iOS Simulator screenshots
+
+# Manual only. Opens pages of a site in real mobile Safari (iOS Simulator on a GitHub macOS runner) and uploads one
+# screenshot per page as an artifact: gh workflow run ios-sim.yml; gh run download <id>. Read only, nothing is committed,
+# it is not in the `scrape` concurrency group, and the job never fails the run (continue-on-error), so it sends no
+# failure emails. Pages are the top of each address (the simulator cannot scroll from the command line).
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Site to open"
+        default: "https://gpu-prices-gr.vercel.app"
+      paths:
+        description: "Space separated addresses"
+        default: "/ /gpu /gpu/rx-9070-xt-16gb /compare /builder /guide /deals /search?q=ssd /parts"
+      device:
+        description: "Device name part (first match of `simctl list devices available`)"
+        default: "iPhone 16"
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    continue-on-error: true
+    steps:
+      - name: Boot the simulator
+        env:
+          DEVICE: ${{ inputs.device }}
+        run: |
+          xcrun simctl list devices available | grep -i "iPhone" || true
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          want = '$DEVICE'.lower()
+          devs = [d for rt in json.load(sys.stdin)['devices'].values() for d in rt if d['isAvailable'] and 'iphone' in d['name'].lower()]
+          hit = [d for d in devs if want in d['name'].lower()] or devs
+          print(hit[0]['udid'] if hit else '')
+          ")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl list devices | grep "$UDID" || true
+          xcrun simctl status_bar "$UDID" override --time "9:41" || true
+      - name: Screenshots
+        env:
+          BASE: ${{ inputs.base }}
+          PATHS: ${{ inputs.paths }}
+        run: |
+          mkdir -p shots
+          i=0
+          for p in $PATHS; do
+            i=$((i+1))
+            name=$(printf "%02d" "$i")$(echo "$p" | tr '/?=&' '____')
+            xcrun simctl openurl "$UDID" "$BASE$p"
+            sleep 12
+            xcrun simctl io "$UDID" screenshot "shots/$name.png" || true
+          done
+          ls -la shots
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: ios-shots
+          path: shots
+          if-no-files-found: warn

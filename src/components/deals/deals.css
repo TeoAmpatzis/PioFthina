@@ -163,6 +163,9 @@
 .deals-tabs-arrow {
   display: none;
 }
+.deals-more {
+  display: none;
+}
 
 /* ---------- Filter bar ---------- */
 .deals-bar {
@@ -661,6 +664,12 @@ span.deals-cta {
     transform: translateY(-50%);
     transition: opacity var(--motion-base);
   }
+  /* 44 px hit area, the 34 px circle stays as drawn. */
+  .deals-tabs-arrow::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+  }
   .deals-tabs-arrow svg {
     width: 18px;
     height: 18px;
@@ -714,6 +723,17 @@ span.deals-cta {
   }
   .deals-bar {
     padding: 8px;
+  }
+  .deals-more {
+    display: inline-flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .deals-bar:not([data-more]) .deals-extra {
+    display: none;
+  }
+  .deals-more[aria-expanded='true'] svg {
+    transform: rotate(180deg);
   }
   .deals-min,
   .deals-switch,

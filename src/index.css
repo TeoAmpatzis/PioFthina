@@ -243,6 +243,11 @@ body {
   .field {
     min-height: 2.75rem;
   }
+  /* iOS Safari zooms into a field under 16 px on focus; min-height is already 44 px, so nothing shifts. */
+  .field {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
   .tap-square {
     min-width: 2.75rem;
     min-height: 2.75rem;

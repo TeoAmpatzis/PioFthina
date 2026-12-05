@@ -363,3 +363,7 @@
 .bld-peri__art { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 14px; background: rgb(255 243 234); }
 .bld-peri__name { flex: 1; min-width: 0; }
 .bld-peri__go { flex: none; color: rgb(var(--accent)); }
+/* Phones: 44 px wide targets for icon-only tools and resolution segments. */
+@media (pointer: coarse) {
+  .bld-tool, .bld-seg__opt { min-width: 44px; justify-content: center; }
+}

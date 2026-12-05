@@ -57,7 +57,8 @@ export function Tiles({ current, counts, cats }: { current?: Current; counts?: P
  */
 export function PartsPage({ current, counts }: { current?: Current; counts?: Partial<Record<Category, number>> }) {
   const lang = useLang();
-  const [open, setOpen] = useState<Family['id'] | null>(null);
+  // On phones every family starts open (13 categories one tap away); a tap folds one.
+  const [closed, setClosed] = useState<Family['id'][]>([]);
   return (
     <div className="flex flex-col gap-5">
       <Breadcrumbs items={[{ label: tr(lang, UI.home), href: '/' }, { label: tr(lang, SHELL.allCategories) }]} />
@@ -69,19 +70,19 @@ export function PartsPage({ current, counts }: { current?: Current; counts?: Par
             <h2 className="sm:hidden">
               <button
                 type="button"
-                aria-expanded={open === f.id}
+                aria-expanded={!closed.includes(f.id)}
                 aria-controls={`family-${f.id}`}
-                onClick={() => setOpen(open === f.id ? null : f.id)}
+                onClick={() => setClosed(closed.includes(f.id) ? closed.filter((x) => x !== f.id) : [...closed, f.id])}
                 className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-edge bg-panel px-4 text-left shadow-[var(--shadow-1)] hover:bg-hover"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block text-base font-semibold">{tr(lang, f.title)}</span>
                   <span className="ui-num block text-xs text-muted">{n} {tr(lang, n === 1 ? UI.categoryOne : UI.categoryMany)}</span>
                 </span>
-                <ChevronDown className={`h-5 w-5 shrink-0 text-muted ${open === f.id ? 'rotate-180' : ''}`} aria-hidden="true" />
+                <ChevronDown className={`h-5 w-5 shrink-0 text-muted ${!closed.includes(f.id) ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
             </h2>
-            <section id={`family-${f.id}`} className={`${open === f.id ? 'flex' : 'hidden sm:flex'} flex-col gap-3`}>
+            <section id={`family-${f.id}`} className={`${!closed.includes(f.id) ? 'flex' : 'hidden sm:flex'} flex-col gap-3`}>
               <h2 className="hidden text-lg font-semibold tracking-tight sm:block">{tr(lang, f.title)}</h2>
               {f.groups.map((g) => (
                 <div key={tr('en', g.title)} className="flex flex-col gap-2">

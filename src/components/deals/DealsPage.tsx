@@ -1,9 +1,10 @@
 // The deals page (/deals, gates G1 + G4; V4 board Deals.dc.html all|how|empty): every confirmed and declared deal of the
 // build from /data/deals.json, filtered by category, drop, all-time low, sources and server parts; the filters live in the
 // address (/deals?cat=gpu&min=15). Confirmed deals (our own rule) always come before the ones a shop declares.
+import { ChevronDown } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { formatPrice, shortAgo } from '../../lib/format';
-import { fill, tr, useLang, type Text } from '../../lib/i18n';
+import { fill, T, tr, useLang, type Text } from '../../lib/i18n';
 import { storedImage } from '../../lib/images';
 import { loadDeals, dealsPage, dealsQuery, filterDeals, MINS, parseDealsQuery, SORTS, type DealsQuery, type Sort } from '../../lib/dealsView';
 import { loadManifest, oldestUpdatedAt } from '../../lib/manifest';
@@ -115,6 +116,7 @@ export default function DealsPage() {
   const [checked, setChecked] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [more, setMore] = useState(false); // phones: the switches and the sort sit behind the «Filters» button (deals.css)
   useEffect(() => {
     let live = true;
     loadManifest()
@@ -183,15 +185,18 @@ export default function DealsPage() {
           options={[{ v: 'all' as const, label: tr(lang, DEALS.all), n: rows ? num(filtered.length) : '–' }, ...cats.map((c) => ({ v: c, label: tr(lang, CATS[c].name), n: rows ? num(counts.get(c) ?? 0) : '–' }))]}
         />
       </TabsScroller>
-      <div className="deals-bar">
+      <div className="deals-bar" data-more={more ? '' : undefined}>
         <span className="deals-min">
           <span aria-hidden="true">{tr(lang, DEALS.dropFrom)}</span>
           <Segmented label={tr(lang, DEALS.minLabel)} value={String(f.min)} onChange={(v) => set({ min: Number(v) as DealsQuery['min'] })} options={MINS.map((m) => ({ v: String(m), label: `${m}%` }))} className="deals-seg" />
         </span>
-        <SwitchRow className="deals-switch" label={tr(lang, DEALS.lowOnly)} on={f.lowOnly} onChange={(v) => set({ lowOnly: v })} />
-        <SwitchRow className="deals-switch" label={tr(lang, DEALS.twoSources)} on={f.twoSources} onChange={(v) => set({ twoSources: v })} />
-        <SwitchRow className="deals-switch" label={tr(lang, DEALS.noPro)} on={f.noPro} onChange={(v) => set({ noPro: v })} />
-        <label className="deals-sort">
+        <button type="button" className="ui-btn ui-btn--secondary tap deals-more" aria-expanded={more} aria-controls="deals-extra" onClick={() => setMore(!more)}>
+          {tr(lang, T.filters)}<ChevronDown aria-hidden="true" className="h-4 w-4" />
+        </button>
+        <SwitchRow className="deals-switch deals-extra" label={tr(lang, DEALS.lowOnly)} on={f.lowOnly} onChange={(v) => set({ lowOnly: v })} />
+        <SwitchRow className="deals-switch deals-extra" label={tr(lang, DEALS.twoSources)} on={f.twoSources} onChange={(v) => set({ twoSources: v })} />
+        <SwitchRow className="deals-switch deals-extra" label={tr(lang, DEALS.noPro)} on={f.noPro} onChange={(v) => set({ noPro: v })} />
+        <label className="deals-sort deals-extra" id="deals-extra">
           {tr(lang, DEALS.sort)}
           <select className="ui-field" value={f.sort} onChange={(e) => set({ sort: e.target.value as Sort })}>
             {SORTS.map((s) => <option key={s} value={s}>{tr(lang, sortName[s])}</option>)}

@@ -30,6 +30,8 @@ import { MORE } from './productMoreStrings';
 const SHOWN = 6;
 /** Offers shown per version before «Δείξε όλες (N)»: a popular card has hundreds, and the page was tens of thousands of pixels long on a phone. */
 const ROWS = 20;
+/** Phones: three offers per version, one version open at a time (the page was 30,000+ px long). */
+const ROWS_PHONE = 3;
 const SUB = { partner: MORE.subPartner, brand: MORE.subBrand, colour: MORE.subColour, packaging: MORE.subPackaging };
 const COL3_HEAD = { gpu: MORE.colLength, cpu: MORE.colSocket, ram: MORE.colCas, psu: MORE.colCables } as const;
 const MODULAR = { Full: MORE.modular, Semi: MORE.semi, Non: MORE.non } as Record<string, typeof MORE.modular>;
@@ -78,6 +80,7 @@ export function OfferGroups({
 }) {
   const lang = useLang();
   const wide = useMedia('(min-width: 1024px)');
+  const phone = useMedia('(max-width: 767px)');
   const groups = useMemo(() => offerGroups(cat, offers), [cat, offers]);
   const by = groupField(cat, offers) as keyof typeof SUB;
   const shorts = useMemo(() => {
@@ -114,8 +117,8 @@ export function OfferGroups({
   };
   const toggle = (i: number) =>
     setOpen((s) => {
-      const n = new Set(s);
-      if (n.has(i)) n.delete(i);
+      const n = new Set(phone && !openAll ? [] : s);
+      if (s.has(i)) n.delete(i);
       else n.add(i);
       return n;
     });
@@ -149,7 +152,7 @@ export function OfferGroups({
           const isOpen = one || open.has(i);
           const b = best(g);
           const panel = `offers-${i}`;
-          const rows = full.has(i) ? g.offers : g.offers.slice(0, ROWS);
+          const rows = full.has(i) ? g.offers : g.offers.slice(0, phone ? ROWS_PHONE : ROWS);
           return (
             <div key={g.key ?? '-'} className="product-group" data-group={g.key ?? ''} data-open={isOpen || undefined}>
               {!one && (

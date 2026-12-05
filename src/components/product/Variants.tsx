@@ -13,16 +13,16 @@ export function Variants({ cat, entry }: { cat: Category; entry: ModelEntry }) {
   const chips = useMemo(() => variantChips(entry), [entry]);
   if (entry.variants.length === 0) return null;
   return (
-    <section aria-label={tr(lang, PRODUCT.variants)} data-variants className="flex flex-col gap-2">
+    <section aria-label={tr(lang, PRODUCT.variants)} data-variants className="flex min-w-0 flex-col gap-2">
       <h2 className="text-lg font-semibold tracking-tight">{tr(lang, PRODUCT.variants)}</h2>
-      <ul className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap gap-2 max-[767px]:snap-x max-[767px]:flex-nowrap max-[767px]:overflow-x-auto max-[767px]:overscroll-x-contain max-[767px]:p-1 max-[767px]:[scrollbar-width:none]">
         {chips.map((c) => (
-          <li key={c.slug ?? 'current'}>
+          <li key={c.slug ?? 'current'} className="max-[767px]:shrink-0 max-[767px]:snap-start">
             {c.current ? (
               <span
                 aria-current="true"
                 data-variant-current
-                className="tap inline-flex items-center rounded-lg bg-panel px-3 py-1.5 text-sm font-semibold text-fg ring-2 ring-accent"
+                className="tap inline-flex items-center whitespace-nowrap rounded-lg bg-panel px-3 py-1.5 text-sm font-semibold text-fg ring-2 ring-accent"
               >
                 {c.label}
               </span>
@@ -30,7 +30,7 @@ export function Variants({ cat, entry }: { cat: Category; entry: ModelEntry }) {
               <a
                 href={`/${cat}/${c.slug}`}
                 data-variant
-                className="tap inline-flex items-center gap-2 rounded-lg bg-panel px-3 py-1.5 text-sm font-medium text-fg-soft ring-1 ring-edge transition hover:text-fg hover:ring-edge-hover"
+                className="tap inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-panel px-3 py-1.5 text-sm font-medium text-fg-soft ring-1 ring-edge transition hover:text-fg hover:ring-edge-hover"
               >
                 <span>{c.label}</span>
                 {c.price != null && <span className="ui-num text-xs text-muted">{formatPrice(c.price, lang)}</span>}

@@ -458,6 +458,9 @@
   color: rgb(var(--muted));
 }
 
+.search-filters-toggle {
+  display: none;
+}
 @media (max-width: 1279px) {
   .search-cats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -468,7 +471,18 @@
   .search-none {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* Filters stay above the results: below them, the results' load would push them (CLS). */
+  /* Phones and tablets: the filters sit behind a button (closed by default) so the results start near the top. The button is always rendered (CLS 0). */
+  .search-filters-toggle {
+    display: inline-flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .search-layout:not([data-filters]) .search-filters {
+    display: none;
+  }
+  .search-filters-toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
   .search-filters {
     gap: 12px;
   }

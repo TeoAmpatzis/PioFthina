@@ -789,16 +789,42 @@ button.cmp-sugg__i:hover {
   .cmp-bar {
     padding: 8px;
   }
+  /* Narrow label column: about two products fit in a 360 px phone. */
   .cmp-lab {
-    width: 124px;
-    padding: 9px 10px;
+    width: 88px;
+    padding: 9px 6px;
+    overflow-wrap: anywhere;
+  }
+  .cmp-lab__t {
+    font-size: 12px;
   }
   .cmp-prod {
-    width: 168px;
-    padding: 10px;
+    width: 134px;
+    padding: 10px 8px;
   }
   .cmp-cell {
-    padding: 9px 10px;
+    padding: 9px 8px;
+  }
+  /* A 44 px box; the small square is drawn by ::before. */
+  .cmp-x {
+    top: -13px;
+    right: -11px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+  }
+  .cmp-x::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    z-index: -1;
+    border: 1px solid rgb(var(--edge));
+    border-radius: 10px;
+    background: rgb(var(--page));
+  }
+  .cmp-x::after {
+    display: none;
   }
   .cmp-thumb {
     height: 56px;
