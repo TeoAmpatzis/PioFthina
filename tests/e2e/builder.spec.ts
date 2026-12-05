@@ -104,7 +104,7 @@ for (const size of [
         const auto = page.getByRole('button', { name: TEXT.buildForMe[lang] });
         await expect(auto).toBeEnabled({ timeout: 20_000 });
         if (phone) expect(await shortControls(page)).toEqual([]);
-        expect(await noOverflow(page)).toBe(true);
+        await expect.poll(() => noOverflow(page)).toBe(true);
         await auto.click();
         await expect.poll(() => new URL(page.url()).search).toBe('?mode=quick');
         // Every line of the automatic build is filled (a CPU and a card for gaming), none still loading.
@@ -116,7 +116,7 @@ for (const size of [
         expect(saved.use).toBe('gaming');
         expect(saved.budget).toBe(1800);
         expect(typeof saved.cpu).toBe('string');
-        expect(await noOverflow(page)).toBe(true);
+        await expect.poll(() => noOverflow(page)).toBe(true);
         if (phone) expect(await shortControls(page)).toEqual([]);
         expect(errors).toEqual([]);
       });
@@ -142,7 +142,7 @@ for (const size of [
         }
         await expect(page.locator('#step-title')).toContainText(TEXT.review[lang]);
         await expect(page.locator('#step-title')).toContainText('9/9');
-        expect(await noOverflow(page)).toBe(true);
+        await expect.poll(() => noOverflow(page)).toBe(true);
         expect(errors).toEqual([]);
       });
 
@@ -206,7 +206,7 @@ for (const width of [360, 1366]) {
         if (line === 'cpu') await expect(picker.locator('[data-card=cpu] ul li.card').first()).toBeVisible();
         if (line === 'psu') await expect(picker.locator('[data-card=psu]').first()).toContainText(/\d+ W/);
         if (line === 'fan') await expect(dialog.locator('[data-fan-plan]')).toBeVisible();
-        expect(await noOverflow(page)).toBe(true);
+        await expect.poll(() => noOverflow(page)).toBe(true);
         if (width === 360) expect(await shortControls(page)).toEqual([]);
         await picker.getByRole('button', { name: 'Choose', exact: true }).first().click();
         await expect(dialog).toHaveCount(0);
@@ -245,7 +245,7 @@ for (const width of [360, 1366]) {
       await expect(line).toContainText(price, { timeout: 20_000 });
       await page.reload();
       await expect(line).toContainText(price, { timeout: 20_000 });
-      expect(await noOverflow(page)).toBe(true);
+      await expect.poll(() => noOverflow(page)).toBe(true);
     });
   });
 }
