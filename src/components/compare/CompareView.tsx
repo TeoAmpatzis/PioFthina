@@ -13,6 +13,7 @@ import type { CompareRef } from '../../lib/compare/refs';
 import { buildTable, ROW_TEXT, visibleRows, type CompareRow, type RowGroup, type TierText } from '../../lib/compare/table';
 import { useCompareItems, type ItemState } from '../../lib/compare/useCompareItems';
 import { groupModels, loadData } from '../../lib/data';
+import { pickerMatches } from '../../lib/search';
 import { formatPrice, timeAgo } from '../../lib/format';
 import { fill, T, tr, useLang, type Lang, type Text } from '../../lib/i18n';
 import { readBuild } from '../../lib/buildStore';
@@ -88,6 +89,8 @@ const P = {
   oneText: { el: 'Συγκρίνεις έως 4 προϊόντα της ίδιας κατηγορίας. Σε κάθε λίστα πάτα «Σύγκριση» πάνω στην κάρτα του προϊόντος.', en: 'You can compare up to 4 products of the same category. In any list, press “Compare” on the product’s card.' },
   searchIn: { el: 'Ψάξε στη λίστα: {c}', en: 'Search the list: {c}' },
   near: { el: 'Ίδια κατηγορία, κοντινή τιμή', en: 'Same category, close price' },
+  matches: { el: 'Αποτελέσματα στην ίδια κατηγορία', en: 'Matches in the same category' },
+  noMatches: { el: 'Κανένα προϊόν δεν ταιριάζει.', en: 'No product matches.' },
   plusCompare: { el: '+ Σύγκρινε', en: '+ Compare' },
 } satisfies Record<string, Text>;
 
@@ -241,7 +244,7 @@ function Body({ cat, refs, shared }: { cat: Category; refs: CompareRef[]; shared
           </span>
         }
       >
-        <TierLabel kind={cat as 'gpu' | 'cpu'} chip={l.chip} res={row.id.slice(5) as Res} vram={cat === 'gpu' ? ((l as GpuListing).vram ?? undefined) : undefined} />
+        <TierLabel bare kind={cat as 'gpu' | 'cpu'} chip={l.chip} res={row.id.slice(5) as Res} vram={cat === 'gpu' ? ((l as GpuListing).vram ?? undefined) : undefined} />
       </Suspense>
     );
   };
@@ -397,10 +400,25 @@ function ToPc({ cat, s }: { cat: Category; s: OkState }) {
     setBusy(true);
     const [f, now] = await Promise.all([import('../../lib/buildFit'), import('../../lib/fitNow')]);
     const sel = s.ref.selection;
-    const c = sel ? f.candidateForSelection(slot, s.entry, sel) : f.mainCandidate(f.fitCandidates(slot, s.entry), s.entry.listings, () => false);
+    const cands = sel ? [] : f.fitCandidates(slot, s.entry);
+    const ruledOut = new Set<string>();
+    let c = sel ? f.candidateForSelection(slot, s.entry, sel) : f.mainCandidate(cands, s.entry.listings, () => false);
     if (!c?.offered) return setBusy(false), setDone({ text: P.notPc, ok: false });
     // The same rule as the builder's drawer and the product page: a part the engine rules out does not go in.
-    const view = await now.checkNow(slot, c, s.builtAt);
+    let view = await now.checkNow(slot, c, s.builtAt);
+    // The cheapest offer is ruled out (a card that needs a bigger PSU): try the next cheapest offer of the family before refusing.
+    // An exact chosen offer is never swapped. When every offer is ruled out the cheapest one's reason is shown.
+    const first = { c, view };
+    while (!sel && view?.state === 'blocked') {
+      ruledOut.add(c.key);
+      const next = f.mainCandidate(cands, s.entry.listings, (k) => ruledOut.has(k));
+      if (!next?.offered || ruledOut.has(next.key)) {
+        ({ c, view } = first);
+        break;
+      }
+      c = next;
+      view = await now.checkNow(slot, c, s.builtAt);
+    }
     setBusy(false);
     if (view?.state === 'blocked') {
       const why = view.findings[0]?.message;
@@ -486,6 +504,25 @@ function One({ cat, s, rows, shared }: { cat: Category; s: OkState; rows: Compar
     .map((r) => r.values[0])
     .join(' · ');
   const [near, setNear] = useState<{ slug: string; name: string; price: number; n: number }[] | null>(null);
+  // Live matches of what is typed in the search box: every model of this category (not only the three near in price).
+  const [typed, setTyped] = useState('');
+  const [pool, setPool] = useState<{ slug: string; name: string; price: number; n: number; text: string }[]>([]);
+  useEffect(() => {
+    if (shared || !typed.trim() || pool.length) return;
+    let live = true;
+    void loadData(cat)
+      .then((d) => {
+        const rows = groupModels(d.latest.listings, cfg as never)
+          .filter((m) => m.key !== s.entry.key)
+          .map((m) => ({ slug: modelSlug(cat, m), name: m.chip, price: m.cheapest.price, n: m.listings.length, text: `${m.chip} ${cfg.searchText(m.cheapest as never)}` }));
+        if (live) setPool(rows);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [cat, cfg, s.entry.key, shared, typed, pool.length]);
+  const found = typed.trim() ? pool.filter((m) => pickerMatches(m.text, typed)).slice(0, 6) : [];
   useEffect(() => {
     if (shared || !head) return;
     let live = true;
@@ -494,7 +531,7 @@ function One({ cat, s, rows, shared }: { cat: Category; s: OkState; rows: Compar
         const all = groupModels(d.latest.listings, cfg as never);
         const me = all.find((m) => m.key === s.entry.key);
         // Not a poor match: GPU older series, CPU two sockets older, board another socket, RAM another DDR type.
-        const older = (m: (typeof all)[number]) => !!me && (cat === 'mobo' || m.group === me.group) && staleSuggestion(cat, me.cheapest as never, m.cheapest as never);
+        const older = (m: (typeof all)[number]) => !!me && (cat === 'mobo' || cat === 'gpu' || m.group === me.group) && staleSuggestion(cat, me.cheapest as never, m.cheapest as never);
         const models = all.filter((m) => !m.pro && m.key !== s.entry.key && !older(m));
         const pick = models
           .sort((a, b) => Math.abs(a.cheapest.price - head.amount) - Math.abs(b.cheapest.price - head.amount))
@@ -545,13 +582,13 @@ function One({ cat, s, rows, shared }: { cat: Category; s: OkState; rows: Compar
           }}
         >
           <Search aria-hidden="true" />
-          <input type="search" name="q" aria-label={tr(lang, P.searchIn).replace('{c}', tr(lang, CATS[cat].name))} placeholder={tr(lang, cfg.searchPlaceholder)} />
+          <input type="search" name="q" aria-label={tr(lang, P.searchIn).replace('{c}', tr(lang, CATS[cat].name))} placeholder={tr(lang, cfg.searchPlaceholder)} value={typed} onChange={(e) => setTyped(e.target.value)} />
         </form>
         {!shared && (
           <>
-            <span className="cmp-kick">{tr(lang, P.near)}</span>
+            <span className="cmp-kick">{tr(lang, typed.trim() ? P.matches : P.near)}</span>
             <div className="cmp-sugg">
-              {(near ?? [null, null, null]).map((m, i) =>
+              {(typed.trim() ? found : (near ?? [null, null, null])).map((m, i) =>
                 m ? (
                   <button key={m.slug} type="button" className="ui-gt cmp-sugg__i" onClick={() => compareAdd({ cat, slug: m.slug })}>
                     <strong>{m.name}</strong>
@@ -566,6 +603,7 @@ function One({ cat, s, rows, shared }: { cat: Category; s: OkState; rows: Compar
                 ),
               )}
             </div>
+            {typed.trim() && pool.length > 0 && !found.length && <p className="cmp-faint">{tr(lang, P.noMatches)}</p>}
           </>
         )}
       </div>

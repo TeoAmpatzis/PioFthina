@@ -63,11 +63,12 @@ function useAuto(builtAt: string | null, budget: number | null): AutoFile | null
   return auto;
 }
 
-export default function GuidedWalk({ state, header }: { state: BuilderState; header: ReactNode }) {
+export default function GuidedWalk({ state, header, onStep }: { state: BuilderState; header: ReactNode; onStep?: (step: StepId) => void }) {
   const lang = useLang();
   const t = (x: Text) => tr(lang, x);
   const { build } = state;
   const [step, setStep] = useState<StepId>(initialStep);
+  useEffect(() => onStep?.(step), [step, onStep]); // the workbench's toolbar copy stands aside on the Review, which has its own
   const [list, setList] = useState(false);
   const [more, setMore] = useState(false);
   const auto = useAuto(state.builtAt, state.prefs.budget);

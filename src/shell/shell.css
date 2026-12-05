@@ -158,6 +158,9 @@
 .shell-heart {
   color: rgb(var(--heart));
 }
+.shell-heart:has([data-list-count]) svg {
+  fill: currentColor; /* outline while the list is empty */
+}
 .shell-heart[aria-current='page'] {
   border: 1.5px solid rgb(var(--heart));
   background: rgb(var(--heart) / 0.14);

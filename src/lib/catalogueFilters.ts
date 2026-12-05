@@ -113,6 +113,8 @@ export function sortCatalogue<L extends BaseListing>(products: CatalogueRecord<L
     const tb = cfg.capacityTb?.(p.listing);
     return tb ? p.listing.price / tb : Infinity;
   };
+  // A monitor under 14 inches is a portable screen, not a desktop one: it sinks when the order falls back to price (no deals).
+  const mini = (p: CatalogueRecord<L>) => cfg.id === 'monitor' && ((p.listing as unknown as { size?: number | null }).size ?? 99) < 14;
   return products.sort((a, b) => {
     const price = shownAmount(a.listing) - shownAmount(b.listing);
     if (f.sort === 'price-asc') return price || a.key.localeCompare(b.key);
@@ -120,7 +122,7 @@ export function sortCatalogue<L extends BaseListing>(products: CatalogueRecord<L
     if (f.sort === 'per-tb') return ratio(a) - ratio(b) || price;
     if (f.sort === 'value') return (cfg.value?.(b.family) ?? -Infinity) - (cfg.value?.(a.family) ?? -Infinity) || price;
     if (f.sort === 'offers') return (b.listing.shopCount ?? 0) - (a.listing.shopCount ?? 0) || price;
-    if (f.sort === 'discount') return (saleOf([b.listing], b.listing)?.pct ?? 0) - (saleOf([a.listing], a.listing)?.pct ?? 0) || price;
+    if (f.sort === 'discount') return (saleOf([b.listing], b.listing)?.pct ?? 0) - (saleOf([a.listing], a.listing)?.pct ?? 0) || Number(mini(a)) - Number(mini(b)) || price;
     return (
       Number(a.family.pro) - Number(b.family.pro) ||
       scoreOf(b) - scoreOf(a) ||

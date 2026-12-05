@@ -27,10 +27,10 @@ import { PRODUCT, pricesText } from './productStrings';
 
 // Lazy as on the category page (its own chunk, with the tier tables): each line keeps its room until it arrives (CLS 0).
 const TierLabel = lazy(() => import('../../ui/TierLabel').then((m) => ({ default: m.TierLabel })));
+const TierBlock = lazy(() => import('../../ui/TierLabel').then((m) => ({ default: m.TierBlock })));
 const HeartButton = lazy(() => import('../mylist/HeartButton').then((m) => ({ default: m.HeartButton })));
 // The art is the fallback picture (no photo): its own chunk, inside a stage whose size is fixed.
 const CategoryArt = lazy(() => import('../../ui/art').then((m) => ({ default: m.CategoryArt })));
-const GPU_RES = ['1080p', '1440p', '4k'] as const;
 /** Categories whose name is a spec (chip, kit, wattage): the whole name carries the gradient; others keep the maker plain. */
 const SPEC_NAMES = new Set(['gpu', 'cpu', 'ram', 'psu']);
 
@@ -118,7 +118,7 @@ export function ProductHeader({
               <ProductPhoto image={productImage(cat, model.key, photo)} size="lg" icon={cfg.icon} alt={tr(lang, PRODUCT.photo)} hint={tr(lang, PRODUCT.photoNote)} eager />
             )}
             {photo && example && <span className="product-stage-pill">{tr(lang, PRODUCT.photo)}</span>}
-            {example && <span className="sr-only">{tr(lang, T.examplePhoto)}</span>}
+            {example && !photo && <span className="sr-only">{tr(lang, T.examplePhoto)}</span>}
           </div>
 
           <div className="product-hero-main">
@@ -133,13 +133,15 @@ export function ProductHeader({
               </h1>
               {tier && (
                 <ul data-tiers className="product-tiers">
-                  {(tier === 'gpu' ? GPU_RES : (['1440p'] as const)).map((res) => (
-                    <li key={res}>
-                      <Suspense fallback={null}>
-                        <TierLabel kind={tier} chip={model.cheapest.chip} res={res} vram={tier === 'gpu' ? (model.cheapest as GpuListing).vram : undefined} />
-                      </Suspense>
-                    </li>
-                  ))}
+                  <li>
+                    <Suspense fallback={null}>
+                      {tier === 'gpu' ? (
+                        <TierBlock chip={model.cheapest.chip} vram={(model.cheapest as GpuListing).vram} />
+                      ) : (
+                        <TierLabel kind={tier} chip={model.cheapest.chip} res="1440p" />
+                      )}
+                    </Suspense>
+                  </li>
                 </ul>
               )}
             </div>

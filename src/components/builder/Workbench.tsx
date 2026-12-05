@@ -79,6 +79,7 @@ export default function Workbench({ view, onView }: { view: Exclude<View, 'start
   const lang = useLang();
   const t = (x: Text) => tr(lang, x);
   const state = useBuilderState();
+  const [guidedStep, setGuidedStep] = useState<string | null>(null);
   const { error, wantExtra } = state;
   const [openLine, setOpenLine] = useState<Line | null>(null);
   const [clearing, setClearing] = useState(false);
@@ -216,7 +217,7 @@ export default function Workbench({ view, onView }: { view: Exclude<View, 'start
           <p>{subtitle}</p>
         </div>
         <div className="bld-acts">
-          <CopyList state={state} lang={lang} date={state.builtAt ? new Date(state.builtAt).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-GB') : null} toolbar linkId={view === 'quick' ? undefined : 'toolbar-share-link'} />
+          {(view === 'quick' || guidedStep !== 'review') && <CopyList state={state} lang={lang} date={state.builtAt ? new Date(state.builtAt).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-GB') : null} toolbar linkId={view === 'quick' ? undefined : 'toolbar-share-link'} />}
           <button type="button" className="bld-act tap" title={t(W.newPc)} onClick={() => setClearing(true)}><Plus className="h-4 w-4" aria-hidden="true" /><span className="bld-act__label">{t(W.newPc)}</span></button>
         </div>
       </header>
@@ -257,7 +258,7 @@ export default function Workbench({ view, onView }: { view: Exclude<View, 'start
       )}
       <div className="builder-columns">
       {view === 'guided' ? (
-        <GuidedWalk state={state} header={null} />
+        <GuidedWalk state={state} header={null} onStep={setGuidedStep} />
       ) : (
         <>
           <div className="bld-main">

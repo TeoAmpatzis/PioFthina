@@ -16,7 +16,7 @@ describe('DataState', () => {
     expect(html('empty', () => {})).toContain('Καθάρισε τα φίλτρα');
     expect(html('error', () => {})).toContain('Δεν φόρτωσαν οι τιμές. Δοκίμασε ξανά.');
     expect(html('error', () => {})).toContain('Ξαναδοκίμασε');
-    expect(html('gone')).toContain('Αυτό το προϊόν δεν πωλείται αυτή τη στιγμή σε καμία από τις 5 πηγές.');
+    expect(html('gone')).toContain('δεν πωλείται αυτή τη στιγμή σε καμία από τις 5 πηγές');
   });
   it('English: sentences and action labels', () => {
     lang.v = 'en';

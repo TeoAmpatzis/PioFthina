@@ -6,6 +6,12 @@ describe('staleSuggestion', () => {
     expect(staleSuggestion('gpu', { chip: 'RTX 5070' }, { chip: 'RTX 4070' })).toBe(true);
     expect(staleSuggestion('gpu', { chip: 'RTX 4070' }, { chip: 'RTX 5070' })).toBe(false);
   });
+  it('gpu: another brand compares by generation', () => {
+    expect(staleSuggestion('gpu', { chip: 'RX 9070 XT' }, { chip: 'RTX 4060 Ti' })).toBe(true);
+    expect(staleSuggestion('gpu', { chip: 'RX 9070 XT' }, { chip: 'RTX 3070 Ti' })).toBe(true);
+    expect(staleSuggestion('gpu', { chip: 'RX 9070 XT' }, { chip: 'RTX 5070' })).toBe(false);
+    expect(staleSuggestion('gpu', { chip: 'RX 7900 XTX' }, { chip: 'RTX 4080' })).toBe(false);
+  });
   it('cpu: two or more sockets older on the platform', () => {
     expect(staleSuggestion('cpu', { socket: 'LGA1851' }, { socket: 'LGA1700' })).toBe(false);
     expect(staleSuggestion('cpu', { socket: 'LGA1851' }, { socket: 'LGA1200' })).toBe(true);

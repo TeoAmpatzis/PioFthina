@@ -113,7 +113,8 @@ export const UI = {
     el: 'Ο σύνδεσμος μπορεί να είναι παλιός ή λάθος. Ψάξε ένα προϊόν ή διάλεξε κατηγορία.',
     en: 'The link may be old or wrong. Search for a product or pick a category.',
   },
-  goneTitle: { el: 'Αυτό το προϊόν δεν είναι πια διαθέσιμο', en: 'This product is no longer available' },
+  goneTitle: { el: 'Αυτό το προϊόν δεν είναι διαθέσιμο', en: 'This product is not available' },
+  goneCrumb: { el: 'Προϊόν', en: 'Product' }, // neutral: the address may be a removed product or one that never existed
   goneAction: { el: 'Δες την κατηγορία', en: 'See the category' },
   home: { el: 'Αρχική', en: 'Home' },
   breadcrumb: { el: 'Διαδρομή', en: 'Breadcrumb' },

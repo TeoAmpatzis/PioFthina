@@ -9,8 +9,8 @@ export const STATE = {
   error: { el: 'Δεν φόρτωσαν οι τιμές. Δοκίμασε ξανά.', en: "The prices didn't load. Try again." },
   errorAction: { el: 'Ξαναδοκίμασε', en: 'Try again' },
   gone: {
-    el: `Αυτό το προϊόν δεν πωλείται αυτή τη στιγμή σε καμία από τις ${SOURCE_NAMES.length} πηγές.`,
-    en: `This product is not on sale right now at any of the ${SOURCE_NAMES.length} sources.`,
+    el: `Δεν βρήκαμε αυτό το προϊόν: δεν πωλείται αυτή τη στιγμή σε καμία από τις ${SOURCE_NAMES.length} πηγές ή η διεύθυνση δεν είναι σωστή.`,
+    en: `We couldn't find this product: it is not on sale right now at any of the ${SOURCE_NAMES.length} sources, or the address is wrong.`,
   },
   goneAction: { el: 'Διάλεξε άλλο', en: 'Choose another' },
 } satisfies Record<string, Text>;

@@ -215,13 +215,13 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
   const quickKey = cfg.id === 'gpu' ? 'chip' : 'model';
   const quick = useMemo(() => {
     if (picking || cfg.id === 'mobo' || !cfg.extraFilters.some((x) => x.key === quickKey)) return [];
-    const n = new Map<string, { label: string; keys: Set<string> }>();
+    const n = new Map<string, { label: string; n: number }>();
     for (const { listing: l } of filterWithout(data.latest.listings, filters, cfg, { extra: [quickKey] }, data.history, data.imported)) {
       const k = slug(quickKey === 'chip' ? l.chip : cfg.modelKey(l));
-      const e = n.get(k) ?? n.set(k, { label: l.chip, keys: new Set() }).get(k)!;
-      e.keys.add(cfg.modelKey(l)); // models, not listings: one model sold in six colours is one
+      const e = n.get(k) ?? n.set(k, { label: l.chip, n: 0 }).get(k)!;
+      e.n += 1; // prices, as the heading says and as each card's «N prices» counts them
     }
-    return [...n.entries()].map(([k, e]): [string, { label: string; n: number }] => [k, { label: e.label, n: e.keys.size }]).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+    return [...n.entries()].sort((a, b) => b[1].n - a[1].n || a[1].label.localeCompare(b[1].label)).slice(0, 8);
   }, [picking, cfg, data, quickKey, filters]);
   // Motherboards (V4 R2, like the GPU tree): platform pills, then the platform's main sockets (the `sock` pills); models per pill.
   const moboPills = useMemo(() => {

@@ -261,11 +261,25 @@ const seriesRank = (s: string) => {
 /** A card's series as a number (newer is higher; compare within one brand only): "RTX 50" 50, "RX 9000" 90. */
 export const gpuSeriesRank = (chip: string) => seriesRank(gpuSeries(chip));
 
+const gpuBrand = (chip: string) => (/^RX /.test(chip) ? 'AMD' : /^Arc /.test(chip) ? 'Intel' : 'NVIDIA');
+/** One generation scale across brands: RTX 50 / RX 9000 / Arc B 4, RTX 40 / RX 7000 / Arc A 3, RTX 30 / RX 6000 2, older 1. */
+function gpuGen(chip: string): number {
+  if (/^RTX 50|^RX 9\d{3}|^Arc B/.test(chip)) return 4;
+  if (/^RTX 40|^RX 7\d{3}|^Arc A/.test(chip)) return 3;
+  if (/^RTX 30|^RX 6\d{3}/.test(chip)) return 2;
+  return 1;
+}
+
 const CPU_PLATFORMS = [['AM4', 'AM5'], ['LGA1151', 'LGA1200', 'LGA1700', 'LGA1851']];
 
 /** Compare's "close price" suggestions: is `cand` a poor match for `me`? GPU: an older series of the same brand; CPU: two or more sockets older on its platform (AM4 under AM5 is fine, LGA1200 under LGA1851 is not); board: another socket; RAM: another DDR type. Other categories: never. */
 export function staleSuggestion(cat: string, me: Record<string, unknown>, cand: Record<string, unknown>): boolean {
-  if (cat === 'gpu') return gpuSeriesRank(String(cand.chip)) < gpuSeriesRank(String(me.chip));
+  if (cat === 'gpu') {
+    const a = String(me.chip);
+    const b = String(cand.chip);
+    // Another brand: generations compare on one scale (RTX 50 = RX 9000 = Arc B); the same brand: the series number.
+    return gpuBrand(a) === gpuBrand(b) ? gpuSeriesRank(b) < gpuSeriesRank(a) : gpuGen(b) < gpuGen(a);
+  }
   if (cat === 'mobo') return !!me.socket && !!cand.socket && me.socket !== cand.socket;
   if (cat === 'ram') return !!me.type && !!cand.type && me.type !== cand.type;
   if (cat === 'cpu') {

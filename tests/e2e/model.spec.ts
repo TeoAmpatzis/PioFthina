@@ -369,9 +369,10 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       expect(await noOverflow(page)).toBe(true);
     });
 
-    test('an unknown slug says no longer available, with a link to the category', async ({ page }) => {
+    test('an unknown slug says not available, with a link to the category', async ({ page }) => {
       await page.goto('/gpu/no-such-card-1234gb');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/δεν είναι πια διαθέσιμο|no longer available/, { timeout: 20_000 });
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/δεν είναι διαθέσιμο|not available/, { timeout: 20_000 });
+      await expect(page.locator('main')).not.toContainText('no-such-card-1234gb');
       const link = page.locator('main a[href="/gpu"]').last();
       await expect(link).toBeVisible();
       if (size.width < 1024) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44); // tap targets on touch sizes

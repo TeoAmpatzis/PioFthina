@@ -169,7 +169,7 @@ export function Header({
               aria-current={current === 'list' ? 'page' : undefined}
               className="shell-ib shell-heart"
             >
-              <Heart className="h-[18px] w-[18px]" fill="currentColor" strokeWidth={0} aria-hidden="true" />
+              <Heart className="h-[18px] w-[18px]" fill="none" aria-hidden="true" />
               <ListBadgeSlot id="list-drops-header" />
             </a>
           )}

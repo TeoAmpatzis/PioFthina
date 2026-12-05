@@ -8,6 +8,7 @@ import type { CategoryConfig } from './categories';
 import { groupName } from './categories';
 import { type Filters, type Segment, type SortKey } from './data';
 import { PER_PAGE, defaultFilters } from './filtering';
+import { orderRange } from '../components/catalogue/priceBins';
 import { SOURCE_NAMES } from './sources';
 
 import { slug } from './slug';
@@ -112,6 +113,7 @@ export function decodeFilters<L extends BaseListing>(p: URLSearchParams, cfg: Ca
     const value = Number(p.get(param));
     if (p.get(param) && Number.isFinite(value) && value >= 0) f[key] = value;
   }
+  if (f.minPrice != null && f.maxPrice != null) [f.minPrice, f.maxPrice] = orderRange(f.minPrice, f.maxPrice) as [number, number]; // an inverted ?min&max swaps, like the typed boxes
   if (p.get('unknown') === '0') f.includeUnknown = false;
   const sort = p.get('sort') as SortKey | null;
   if (sort && SORTS.includes(sort) && (sort !== 'per-tb' || cfg.capacityTb) && (sort !== 'value' || cfg.value)) f.sort = sort;

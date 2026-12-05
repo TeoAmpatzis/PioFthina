@@ -108,3 +108,11 @@ describe('view in the URL', () => {
     expect(clearedFilters({ ...decode('view=table&sale=1'), saleOnly: true }, mobo.groups, false).view).toBe('table');
   });
 });
+
+describe('price range in the URL', () => {
+  it('an inverted ?min&max is swapped, like the typed From / To boxes', () => {
+    expect(decode('min=500&max=100')).toMatchObject({ minPrice: 100, maxPrice: 500 });
+    expect(decode('min=100&max=500')).toMatchObject({ minPrice: 100, maxPrice: 500 });
+    expect(decode('max=100').minPrice).toBeUndefined();
+  });
+});

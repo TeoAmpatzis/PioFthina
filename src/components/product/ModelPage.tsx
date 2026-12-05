@@ -151,7 +151,7 @@ export default function ModelPage({ cat, slug }: { cat: Category; slug: string }
     case 'gone':
       return (
         <Suspense fallback={<SkeletonRows />}>
-          <Gone cat={cat} crumbs={crumbs(slug)} />
+          <Gone cat={cat} crumbs={crumbs(tr(lang, UI.goneCrumb))} />
         </Suspense>
       );
     case 'ok':

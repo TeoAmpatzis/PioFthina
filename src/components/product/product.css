@@ -475,21 +475,7 @@
 .product-faq-item:hover,
 .product-alt:hover { transform: translateY(-3px); }
 
-/* Specs: highlight chips, then the group cards. */
-.product-spec-hl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.product-spec-hl li {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: linear-gradient(130deg, rgb(var(--p) / 0.2), rgb(var(--s) / 0.12));
-  border: 1px solid rgb(var(--p) / 0.35);
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.product-spec-hl li:hover { transform: translateY(-3px); }
-.product-spec-hl-k { font-size: 13px; font-weight: 700; color: rgb(var(--fg-soft)); }
-.product-spec-hl-v { font-size: 26px; line-height: 1.1; white-space: normal; overflow-wrap: anywhere; }
+/* Specs: the group cards. */
 /* Two balanced columns (a tall group no longer leaves a hole beside a short one). */
 .product-spec-grid { column-count: 2; column-gap: 16px; }
 .product-spec-grid > .product-spec-group { break-inside: avoid; margin-bottom: 16px; }
@@ -697,8 +683,6 @@
   .product-stats { grid-template-columns: minmax(0, 1fr); }
   .product-spec-grid { column-count: 1; }
   .product-faq-grid { grid-template-columns: minmax(0, 1fr); }
-  .product-spec-hl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .product-spec-hl-v { font-size: 20px; }
   .product-faq-a { padding-left: 16px; }
   /* Alternatives: a snapping sideways row; the page itself never scrolls sideways (the row's own scroller). */
   .product-alt-row {

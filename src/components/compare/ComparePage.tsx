@@ -61,9 +61,11 @@ export default function ComparePage() {
   const [manual, setManual] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const n = refs.length;
+  // The shown link is for one comparison: once the comparison changes (a product removed) the old link is not shown.
+  const link = cat ? `${location.origin}/compare${shareSearch(cat, refs)}` : '';
+  const shownLink = manual === link ? manual : null;
 
   const copyLink = async () => {
-    const link = `${location.origin}/compare${shareSearch(cat!, refs)}`;
     try {
       await navigator.clipboard.writeText(link);
       setManual(link); // the link stays visible so it can be checked
@@ -85,10 +87,10 @@ export default function ComparePage() {
           <Breadcrumbs items={crumbs} />
           <h1 className="disp cmp-h1" tabIndex={-1}>{tr(lang, cat && n > 1 ? TITLE[cat] : TOP.title)}</h1>
           <p className="cmp-sub">{sub}</p>
-          {manual && (
+          {shownLink && (
             <label className="cmp-manual">
               <span className="cmp-sub">{tr(lang, failed ? TOP.manual : TOP.shown)}</span>
-              <input className="field w-full px-3 font-mono text-xs" readOnly value={manual} autoFocus={failed} onFocus={(e) => e.currentTarget.select()} />
+              <input className="field w-full px-3 font-mono text-xs" readOnly value={shownLink} autoFocus={failed} onFocus={(e) => e.currentTarget.select()} />
             </label>
           )}
         </div>
