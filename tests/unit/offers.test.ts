@@ -3,7 +3,8 @@
 import { describe, expect, it } from 'vitest';
 import { availabilityOf, checkedAt, hasAvailability, isUnusual, offerTotal, sortOffers } from '../../src/lib/offers';
 import { isStale } from '../../src/ui/PriceCell';
-import { ago, UI } from '../../src/ui/strings';
+import { timeAgo } from '../../src/lib/format';
+import { UI } from '../../src/ui/strings';
 import type { BaseListing } from '../../src/types';
 
 let n = 0;
@@ -165,11 +166,12 @@ describe('product page strings', () => {
     expect(UI.showAllOffers.en.replace('{n}', '141')).toBe('Show all 141');
   });
 
-  it('"checked" ages: πριν από 3 ώρ. / 3 h ago', () => {
+  it('"checked" ages: the one wording everywhere (πριν από 3 ώρες / 3 hours ago)', () => {
     const iso = new Date(Date.now() - 3 * 3_600_000).toISOString();
-    expect(ago('el', iso)).toBe('πριν από 3 ώρ.');
-    expect(ago('en', iso)).toBe('3 h ago');
-    expect(ago('el', null)).toBe('—');
+    expect(timeAgo(iso, 'el')).toBe('πριν από 3 ώρες');
+    expect(timeAgo(iso, 'en')).toBe('3 hours ago');
+    expect(timeAgo(null, 'el')).toBe('—');
+    expect(timeAgo(new Date(Date.now() + 60_000).toISOString(), 'en')).toBe('this minute');
   });
 });
 

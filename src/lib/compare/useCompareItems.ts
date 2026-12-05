@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { loadManifest } from '../manifest';
+import { loadManifest, sourceUpdatedAt } from '../manifest';
 import { loadModel, resolveModel } from '../modelData';
 import { resolveProductSelection } from '../productSelection';
 import { productImage, type ProductImage } from '../images';
@@ -12,7 +12,7 @@ export type ItemState =
   | { ref: CompareRef; status: 'loading' }
   | { ref: CompareRef; status: 'gone' }
   | { ref: CompareRef; status: 'error'; message: string }
-  | { ref: CompareRef; status: 'ok'; item: CompareItem; title: string; family: boolean; image: ProductImage | null; href: string; entry: ModelEntry; builtAt: string };
+  | { ref: CompareRef; status: 'ok'; item: CompareItem; title: string; family: boolean; image: ProductImage | null; href: string; entry: ModelEntry; builtAt: string; updatedAt: string | null };
 
 /** Thrown by modelData.requireBuild when a deploy happened between two files of one table. */
 const isBuildChange = (message: string) => message.startsWith('Product data changed');
@@ -32,14 +32,15 @@ export function useCompareItems(refs: CompareRef[]) {
     let live = true;
     const put = (s: ItemState) => live && setDone((d) => ({ ...d, [encodeRef(s.ref)]: s }));
     (async () => {
-      let builtAt: string;
+      let manifest: Awaited<ReturnType<typeof loadManifest>>;
       try {
-        builtAt = (await loadManifest()).builtAt;
+        manifest = await loadManifest();
       } catch (e) {
         const message = e instanceof Error ? e.message : String(e);
         for (const ref of list) put({ ref, status: 'error', message });
         return;
       }
+      const { builtAt } = manifest;
       await Promise.all(
         list.map(async (ref) => {
           try {
@@ -58,6 +59,8 @@ export function useCompareItems(refs: CompareRef[]) {
               item: { ref, listings, entry },
               entry,
               builtAt,
+              // the product page's rule: each offer's source, in this category; the table is as old as its oldest
+              updatedAt: listings.flatMap((l) => sourceUpdatedAt(manifest, l.source, ref.cat) ?? []).sort()[0] ?? null,
               title: exact?.title ?? entry.chip,
               family: !exact,
               image: productImage(ref.cat, entry.key, entry.photo),

@@ -44,7 +44,7 @@ export function shortAgo(iso: string | null | undefined, lang: Lang): string {
 
 export function timeAgo(iso: string | null | undefined, lang: Lang): string {
   if (!iso) return '—';
-  const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
   const rtf = RELATIVE[lang];
   if (mins < 60) return rtf.format(-mins, 'minute');
   const h = Math.round(mins / 60);

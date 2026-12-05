@@ -207,7 +207,7 @@ function Body({ cat, refs, shared }: { cat: Category; refs: CompareRef[]; shared
   const low = rows[0]?.lower;
   const differ = rows.filter((r) => r.group !== 'price' && (r.status === 'differs' || r.status === 'partial'));
   const hidden = rows.length - shown.length;
-  const newest = ok.flatMap((s) => s.item.listings.map((l) => l.scrapedAt)).sort().pop();
+  const newest = ok.map((s) => s.updatedAt).filter((t): t is string => !!t).sort()[0];
   const inTable = [...new Set(shown.map((r) => r.group))];
   const unstated = shown.some((r) => !r.id.startsWith('price:') && !r.id.startsWith('tier:') && r.values.some((v) => v == null));
 

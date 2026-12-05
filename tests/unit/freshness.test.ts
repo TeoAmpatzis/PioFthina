@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { merchantName } from '../../src/lib/format';
+import { merchantName, shortAgo, timeAgo } from '../../src/lib/format';
 import { oldestUpdatedAt, sourceUpdatedAt } from '../../src/lib/manifest';
 
 // The one freshness rule: a source's age is its OLDEST read across the categories; the page's age is the oldest source.
@@ -37,5 +37,16 @@ describe('merchantName', () => {
     expect(merchantName('Plaisio')).toBe('Plaisio');
     expect(merchantName('Κωτσόβολος')).toBe('Κωτσόβολος');
     expect(merchantName('constructor')).toBe('constructor');
+  });
+});
+
+describe('age wording', () => {
+  const at = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
+  it('rounds the same in the long and the compact form, never into the future', () => {
+    for (const h of [0.4, 4, 15.4, 15.6, 47, 72]) {
+      const n = (shortAgo(at(h), 'en').match(/\d+/) ?? [''])[0];
+      expect(timeAgo(at(h), 'en')).toContain(h < 1 ? '' : n);
+    }
+    expect(timeAgo(at(-1), 'en')).toBe('this minute');
   });
 });

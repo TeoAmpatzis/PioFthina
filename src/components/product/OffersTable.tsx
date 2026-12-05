@@ -13,7 +13,8 @@ import { shortTitles, titleOptions } from '../../lib/titles';
 import { useMedia } from '../../lib/useMedia';
 import { Button, LinkButton } from '../../ui/Button';
 import { isStale, sellerLine } from '../../ui/PriceCell';
-import { ago, num, plural, UI } from '../../ui/strings';
+import { timeAgo } from '../../lib/format';
+import { num, plural, UI } from '../../ui/strings';
 import SourceBadge from '../SourceBadge';
 import { SHOP_REL } from '../../ui/SourceButton';
 import { seeOn } from '../../ui/sourceStrings';
@@ -40,7 +41,7 @@ export function Checked({ iso, lang, label = false }: { iso: string | null; lang
       {(stale || label) && <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
       <span>
         {label && `${tr(lang, UI.offerChecked)} `}
-        <span className="whitespace-nowrap">{ago(lang, iso)}</span>
+        <span className="whitespace-nowrap">{timeAgo(iso, lang)}</span>
         {stale && `, ${tr(lang, UI.stale)}`}
       </span>
     </span>

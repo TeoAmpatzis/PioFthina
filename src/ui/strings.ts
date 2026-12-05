@@ -1,7 +1,6 @@
 // Text of the v2 design system and site shell, Greek and English (docs/phase1/glossary.md decides the
 // words). Category names live in src/shell/nav.ts.
 import type { Lang } from '../lib/i18n';
-import { shortAgo } from '../lib/format';
 
 /** No-break space: a number never wraps away from its unit or word. */
 export const NBSP = String.fromCharCode(0xa0);
@@ -138,7 +137,6 @@ export const UI = {
   reportError: { el: 'Βρήκες λάθος;', en: 'Found a mistake?' },
   openShop: { el: 'Άνοιγμα στο κατάστημα', en: 'Open at the shop' },
   newTab: { el: 'ανοίγει σε νέα καρτέλα', en: 'opens in a new tab' },
-  agoForm: { el: 'πριν από {t}', en: '{t} ago' },
   // Price history (product page)
   historyTitle: { el: 'Ιστορικό τιμής', en: 'Price history' },
   // The low's origin: our own record (5 shops) or only Skroutz's own history (its import has no date for the low).
@@ -213,8 +211,3 @@ export const num = (lang: Lang, n: number, digits = 0) =>
 
 /** "1 εξάρτημα" / "3 εξαρτήματα" (UX-47): the one helper lives in lib/text.ts (i18n.ts re-exports it). */
 export { plural } from '../lib/text';
-
-/** "πριν από 3 ώρ." / "3 h ago" (format.shortAgo inside the language's phrase); "—" when unknown. */
-export function ago(lang: Lang, iso: string | null | undefined): string {
-  return iso ? UI.agoForm[lang].replace('{t}', shortAgo(iso, lang)) : '—';
-}
