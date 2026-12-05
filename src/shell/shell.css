@@ -1,3 +1,7 @@
+/* Keyboard focus and in-page jumps stop below the sticky header (WCAG 2.4.11). */
+html {
+  scroll-padding-top: 84px;
+}
 /*
  * V4 shell (boards: Main 185–197 header, 538–555 footer + bottom bar; NavHdr tablet header; NavMob phone header and
  * sheets; Cats mega menu). Colours come from the tokens only (src/ui/tokens.css), so light follows by itself.
@@ -476,8 +480,8 @@
 /* «Νέα» and «έως −N%» from home.json: on the card's corner, so the row keeps its size when they arrive. */
 .shell-mega__badges {
   position: absolute;
-  top: -2px;
-  right: -2px;
+  top: -9px;
+  right: 4px;
   display: flex;
   gap: 4px;
 }
@@ -530,9 +534,6 @@
   font-size: 15px;
   white-space: nowrap;
   text-overflow: ellipsis;
-}
-.shell-mega__item:has(.shell-mega__badges) .shell-mega__name {
-  padding-right: 82px;
 }
 .shell-mega__meta {
   overflow: hidden;
