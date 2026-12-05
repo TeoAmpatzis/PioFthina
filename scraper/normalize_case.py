@@ -117,6 +117,9 @@ def max_board(text: str) -> str | None:
     return max(found, key=BOARD_RANK.index) if found else None
 
 
+SIZE_LEAD = re.compile(r"^(?:(?:mini/micro|micro|mini|midi|mid|full|big)\s+(?:tower\s+)?(?:atx\s+)?(?:pc\s+)?case\s+)(?:(?:mini|midi|mid|full|micro)\s+tower\s+)?", re.I)
+
+
 def make_listing(
     *, source: str, native_id: str, title: str, url: str, price: float,
     shop_count: int | None, scraped_at: str, specs: str = "",
@@ -124,8 +127,13 @@ def make_listing(
     # Snif starts every case title with "Desktop" ("Desktop Aerocool Cylon Midi-Tower - Μαύρο"), which
     # would otherwise be taken for the vendor.
     title = re.sub(r"^Desktop\s+", "", re.sub(r"\s+", " ", title).strip(), flags=re.I)
+    # BestPrice and Shopflix lead with the size: "MINI/MICRO ATX CASE Lian Li Vector V100", "Mini Tower Case Mini Tower
+    # Antec VSK4000B": the size is not the vendor.
+    lead = title  # IS_CASE still reads the size lead ("… CASE …") that the vendor must not see
+    title = SIZE_LEAD.sub("", title)
+    title = re.sub(r"^Power\s+tech\b", "Powertech", title, flags=re.I)  # Snif splits the vendor in two
     parsed = names.prepare(title)  # "Antec ΑΧ61" -> AX61, "Towerμε" -> "Tower με"; the stored title stays
-    text = f"{parsed} {url.replace('-', ' ')} {specs}"
+    text = f"{lead} {parsed} {url.replace('-', ' ')} {specs}"
     if price <= 0 or not IS_CASE.search(text):
         return None
     vendor, rest = names.split_vendor(parsed)

@@ -135,5 +135,11 @@ expect("lianli.norm('O11 Dynamic EVO RGB') = O11DYNAMICEVORGB", norm("O11 Dynami
 expect("lianli.norm('O11DYNAMIC') unchanged", norm("O11DYNAMIC"), "O11DYNAMIC")
 expect("lianli.norm('o11-dynamic-evo') unchanged (plain EVO page)", norm("o11-dynamic-evo"), "O11DYNAMICEVO")
 
+# A size lead is not the vendor (QA audit: the makers "Mini", "MINI/MICRO", "Power" in the list).
+expect("size lead 'MINI/MICRO ATX CASE Lian Li ...' -> Lian Li", chip("bestprice", "MINI/MICRO ATX CASE LIAN LI VECTOR V100 MINI BLACK", "https://x/1"), "Lian Li VECTOR V100 MINI")
+expect("size lead 'Mini Tower Case Mini Tower Antec ...' -> Antec", chip("shopflix", "Mini Tower Case Mini Tower Antec VSK4000B- U2/U3 V", "https://x/2"), "Antec VSK4000B- U2/U3 V")
+expect("size lead 'Midi Tower Case Corsair 4000D' -> Corsair", chip("bestprice", "Midi Tower Case Corsair 4000D", "https://x/3"), "Corsair 4000D")
+expect("Snif 'Power tech' is the vendor Powertech", chip("snif", "Power tech CS-1234 Midi Tower", "https://x/4"), "Powertech CS-1234")
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)
