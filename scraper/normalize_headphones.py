@@ -11,7 +11,7 @@ import names
 import normalize_mouse as _mouse  # read-only: the colour tables
 from models import HeadphonesListing
 
-PRICE_FLOOR = 10.0  # EUR; owner 2026-11-14. A listing below it is `below-floor` (a sale price can flip it; settle() re-decides each run).
+PRICE_FLOOR = 0.0  # EUR; owner 2026-12-05 (was 10: "we want everything"). A listing below it is `below-floor` (a sale price can flip it; settle() re-decides each run).
 
 BRAND_LIST = (
     "Sony", "JBL", "Bose", "Sennheiser", "Apple", "Samsung", "Xiaomi", "Huawei", "Honor", "Motorola", "Google", "OnePlus",

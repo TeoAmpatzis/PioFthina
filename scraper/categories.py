@@ -260,22 +260,22 @@ CATEGORIES = {
     "headphones": Category(
         name="headphones",
         # Owner 2026-11-14: no cheap wired handsfree lists (Skroutz c/584, BestPrice cat/811, Shopflix c/1519, e-shop handsfree)
-        # and a 10 EUR floor (normalize_headphones.PRICE_FLOOR). Skroutz lists read 2026-11-13: 1863 over/on-ear, 1850 gaming,
+        # (no price floor: owner 2026-12-05, every price is collected; normalize_headphones.PRICE_FLOOR = 0). Skroutz lists read 2026-11-13: 1863 over/on-ear, 1850 gaming,
         # 1858 wired in-ear, 1870 office headsets, 435 Bluetooth earbuds.
         skroutz_paths=("/c/1863/headphones.html", "/c/1850/Gaming_Headsets.html", "/c/1858/akoustika_psires.html",
                        "/c/1870/Multimedia_Headsets.html", "/c/435/hands-free-bluetooth.html"),
         # Each BestPrice slice must stay under 50 pages (800 products); page counts measured 2026-11-14 in
-        # local/headphones/slices.json. Prices in cents, from the 10 EUR floor up.
+        # local/headphones/slices.json. Prices in cents, from 0. The three slices under 10 EUR are not measured yet: check their page counts on the first run.
         bestprice_paths=(
             *(f"/cat/8068/headphones.html?{q}" for q in (
-                "min=1000&max=1399", "min=1400&max=1699", "min=1700&max=1999", "min=2000&max=2499", "min=2500&max=2999",
+                "max=599", "min=600&max=799", "min=800&max=999", "min=1000&max=1399", "min=1400&max=1699", "min=1700&max=1999", "min=2000&max=2499", "min=2500&max=2999",
                 "min=3000&max=4999", "min=5000&max=9999", "min=10000&max=19999", "min=20000")),
             *(f"/cat/8066/gaming-headsets.html?{q}" for q in (
-                "min=1000&max=1999", "min=2000&max=2999", "min=3000&max=4999", "min=5000&max=9999", "min=10000")),
-            "/cat/8069/akoystika-pseires.html?min=1000",
-            "/cat/8072/akoystika-ypologisti.html?min=1000",
+                "max=999", "min=1000&max=1999", "min=2000&max=2999", "min=3000&max=4999", "min=5000&max=9999", "min=10000")),
+            "/cat/8069/akoystika-pseires.html",
+            "/cat/8072/akoystika-ypologisti.html",
             *(f"/cat/813/bluetooth.html?{q}" for q in (
-                "min=1000&max=1299", "min=1300&max=1499", "min=1500&max=1699", "min=1700&max=1899", "min=1900&max=1999",
+                "max=599", "min=600&max=799", "min=800&max=999", "min=1000&max=1299", "min=1300&max=1499", "min=1500&max=1699", "min=1700&max=1899", "min=1900&max=1999",
                 "min=2000&max=2249", "min=2250&max=2499", "min=2500&max=2999", "min=3000&max=3999", "min=4000&max=4999",
                 "min=5000&max=7499", "min=7500&max=9999", "min=10000&max=19999", "min=20000")),
         ),

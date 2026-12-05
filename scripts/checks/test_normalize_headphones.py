@@ -129,9 +129,9 @@ class RejectTests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertEqual(row(title).reject, reason)
 
-    def test_price_floor(self):
-        self.assertEqual(row("JBL Tune 310C Handsfree In-Ear USB-C Black", price=9.99).reject, "below-floor")
-        self.assertIsNone(row("JBL Tune 310C Handsfree In-Ear USB-C Black", price=10.0).reject)
+    def test_no_price_floor(self):  # owner 2026-12-05: every price is collected
+        self.assertIsNone(row("JBL Tune 310C Handsfree In-Ear USB-C Black", price=9.99).reject)
+        self.assertIsNone(row("JBL Tune 310C Handsfree In-Ear USB-C Black", price=0.5).reject)
 
     def test_bad_prices_are_dropped(self):
         for price in (0, -1, float("nan"), float("inf"), True):
@@ -156,14 +156,6 @@ class SettleTests(unittest.TestCase):
         before = copy.deepcopy(rows)
         nh.settle(rows)
         self.assertEqual(rows, before)
-
-    def test_price_floor_is_decided_again_each_run(self):
-        rows = settled(("bestprice", "JBL Tune 310C Handsfree In-Ear USB-C Black", "", 9.0))
-        self.assertEqual(rows[0]["reject"], "below-floor")
-        rows[0]["price"] = 12.0  # the sale ended
-        nh.settle(rows)
-        self.assertIsNone(rows[0]["reject"])
-        self.assertEqual(rows[0]["chip"], "JBL Tune 310C")
 
     def test_a_part_number_with_two_names_is_an_identity_conflict(self):
         rows = settled(("skroutz", "Logitech Zone Vibe 100 981-001213 Black"), ("bestprice", "Logitech Zone Vibe 125 981-001213 Black"))
