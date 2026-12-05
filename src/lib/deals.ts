@@ -73,6 +73,8 @@ export function ownSince(points: readonly { d: string; i?: 1 }[] | undefined): s
 /** Whole days from `since` to `today`. */
 export const daysBetween = (since: string, today: string) => Math.round((Date.parse(today) - Date.parse(since)) / DAY);
 
+/** A model's cheapest price under this share of its median listing price gets no deal and no lowest badge. */
+const OUTLIER_SHARE = 0.4;
 /** The one Confirmed rule: every badge, sort, page and file reads the deal this decides (withDeals marks the listings). */
 export function dealOf(points: Point[] | undefined, price: number, shops: number, today: string): Deal | null {
   if (shops < MIN_SHOPS) return null;
@@ -125,6 +127,9 @@ export function withDeals<L extends { source: string; price: number }>(
   for (const [key, group] of byModel) {
     const price = Math.min(...group.map((l) => l.price));
     const shops = new Set(group.map((l) => l.source)).size;
+    // A family key mixes makers: a lone listing far under the family's middle price is a different product, not a drop.
+    const sorted = group.map((l) => l.price).sort((a, b) => a - b);
+    if (group.length >= 5 && price < sorted[Math.floor(sorted.length / 2)] * OUTLIER_SHARE) continue;
     const deal = dealOf(history[key], price, shops, today);
     const lowest = lowestOf(history[key], imported[key], price, today);
     if (deal || lowest) fields.set(key, { ...(deal && { dealPct: deal.pct, dealRef: deal.reference }), ...(lowest && { lowestSince: lowest.since }) });

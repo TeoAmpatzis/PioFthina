@@ -32,6 +32,16 @@ describe('Confirmed: the drop cap hides, it does not clamp', () => {
   });
 });
 
+describe('Confirmed: a lone listing far under its family median is another product', () => {
+  it('no deal when the cheapest price is under 40% of the median of 5+ listings', () => {
+    const src = ['skroutz', 'bestprice', 'shopflix', 'public', 'plaisio'];
+    const mixed = [21, 60, 62, 64, 66].map((price, i) => ({ source: src[i], price, k: 'a' }));
+    expect(withDeals(mixed, (l) => l.k, { a: own(30, 41) }, {}, TODAY).some((l) => 'dealPct' in l || 'lowestSince' in l)).toBe(false);
+    const fine = [30, 60, 62, 64, 66].map((price, i) => ({ source: src[i], price, k: 'a' }));
+    expect(withDeals(fine, (l) => l.k, { a: own(30, 60) }, {}, TODAY).some((l) => 'dealPct' in l)).toBe(true);
+  });
+});
+
 describe('Confirmed: two sources', () => {
   it('one source is no Confirmed deal, two are', () => {
     expect(dealOf(own(30), 80, 1, TODAY)).toBeNull();
