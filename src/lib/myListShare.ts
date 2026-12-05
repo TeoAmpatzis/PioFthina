@@ -8,7 +8,7 @@ type Ref = Pick<ListItem, 'cat' | 'slug'>;
 /** `?items=<cat>:<slug>,…` (the separators stay readable; a slug's own `+` and `×` are escaped), empty for an empty list. */
 export const shareSearch = (items: Ref[]): string => (items.length ? `?items=${items.map((i) => `${i.cat}:${encodeURIComponent(i.slug)}`).join(',')}` : '');
 
-/** undefined: the address has no `items`. null: it has one that is not valid (viewing never guesses or repairs). Else the products, in the link's order. */
+/** undefined: the address has no `items`. null: it has more than one `items`, or no valid product in it. Else the valid products, in the link's order (a bad, repeated or over-the-cap entry is skipped). */
 export function parseShare(search: string): Ref[] | null | undefined {
   const all = new URLSearchParams(search).getAll('items');
   if (all.length === 0) return undefined;
@@ -16,8 +16,8 @@ export function parseShare(search: string): Ref[] | null | undefined {
   const refs: Ref[] = [];
   for (const part of all[0].split(',')) {
     const ref = decodeRef(part);
-    if (!ref || ref.selection || refs.length >= LIST_MAX || refs.some((r) => r.cat === ref.cat && r.slug === ref.slug)) return null;
+    if (!ref || ref.selection || refs.length >= LIST_MAX || refs.some((r) => r.cat === ref.cat && r.slug === ref.slug)) continue;
     refs.push({ cat: ref.cat, slug: ref.slug });
   }
-  return refs;
+  return refs.length ? refs : null;
 }

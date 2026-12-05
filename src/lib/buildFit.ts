@@ -4,7 +4,7 @@
 // Pure functions (no React); the check itself is useBuildCheck.ts, the same steps as pick mode.
 import type { Finding, Part } from '../engine';
 import type { BaseListing, ModelEntry } from '../types';
-import { readBuild, setPart, type StoredBuild, type StoredPart } from './buildStore';
+import { lineOf, readBuild, setPart, type Line, type StoredBuild, type StoredPart } from './buildStore';
 import { slotModels, usable, type Slot } from './builderData';
 import { partOf, shownOffer, validStored } from './pickBuild';
 import { hides } from './pickHide';
@@ -176,24 +176,33 @@ export function slotAction(stored: StoredBuild, slot: Slot, key: string, selecti
 }
 
 /**
+ * "Add as second drive" on a drive's page: only with a saved primary drive. 'add' = the second slot is free, 'replace' =
+ * it holds another drive, 'in-build' = it already holds this one. null: not a drive, or no primary drive yet.
+ */
+export function secondDriveAction(stored: StoredBuild, slot: Slot, key: string): 'add' | 'replace' | 'in-build' | null {
+  if (slot !== 'storage' || !stored.parts.storage) return null;
+  return !stored.storage2 ? 'add' : stored.storage2.key === key ? 'in-build' : 'replace';
+}
+
+/**
  * Saves the candidate into the build, exactly as pick mode's "Add to build" does (key, its engine fields, the page's
  * data date), so /builder restores it. Returns the part it replaced (another key in that slot), if any.
  */
-export function addToBuild(slot: Slot, cand: FitCandidate, builtAt: string, selection?: ProductSelection): StoredPart | null {
+export function addToBuild(slot: Slot, cand: FitCandidate, builtAt: string, selection?: ProductSelection, line: Line = slot): StoredPart | null {
   const saved = readBuild();
-  const before = saved.parts[slot];
-  const changed = slotAction(saved, slot, cand.key, selection).kind !== 'in-build';
-  setPart(slot, { key: cand.key, fields: cand.part.fields, builtAt }, selection && encodeOfferChoice(selection));
+  const before = lineOf(saved, line);
+  const changed = line === 'storage2' ? before?.key !== cand.key : slotAction(saved, slot, cand.key, selection).kind !== 'in-build';
+  setPart(line, { key: cand.key, fields: cand.part.fields, builtAt }, selection && encodeOfferChoice(selection));
   return before && changed ? before : null;
 }
 
 /** `addToBuild` and what puts the build's slot back as it was (the toast's Undo). */
-export function addWithUndo(slot: Slot, cand: FitCandidate, builtAt: string, selection?: ProductSelection): { replaced: StoredPart | null; undo: () => void } {
+export function addWithUndo(slot: Slot, cand: FitCandidate, builtAt: string, selection?: ProductSelection, line: Line = slot): { replaced: StoredPart | null; undo: () => void } {
   const before = readBuild();
-  const part = before.parts[slot];
-  const offer = before.offers?.[slot];
-  const replaced = addToBuild(slot, cand, builtAt, selection);
-  return { replaced, undo: () => setPart(slot, part ?? null, offer) };
+  const part = lineOf(before, line);
+  const offer = before.offers?.[line];
+  const replaced = addToBuild(slot, cand, builtAt, selection, line);
+  return { replaced, undo: () => setPart(line, part ?? null, offer) };
 }
 
 /** The saved build has at least one part (the product page shows its fit section only then). */

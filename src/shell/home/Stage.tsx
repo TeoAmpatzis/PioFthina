@@ -2,7 +2,7 @@
 // from auto.json (the builder's automatic builds) and home.json's short key names.
 import { useEffect, useState, type MouseEvent } from 'react';
 import { ArrowRight, Cpu, HardDrive, MemoryStick } from 'lucide-react';
-import { autoFor, loadAuto } from '../../lib/autoPick';
+import { autoFor, loadAuto, minimumTotal } from '../../lib/autoPick';
 import { formatPrice, formatWhole } from '../../lib/format';
 import type { HomeFile } from '../../lib/homeData';
 import { tr, useLang } from '../../lib/i18n';
@@ -28,7 +28,7 @@ export const preview = (event: MouseEvent) => {
   window.location.assign(a.href);
 };
 
-export function HomeStage({ use, budget, data, label }: { use: BuilderUseKey; budget: number; data: HomeFile | null; label: string }) {
+export function HomeStage({ use, budget, data, label, onRaise }: { use: BuilderUseKey; budget: number; data: HomeFile | null; label: string; onRaise: (total: number) => void }) {
   const lang = useLang();
   const t = (k: keyof typeof S) => tr(lang, S[k]);
   const [auto, setAuto] = useState<AutoFile | null>(null);
@@ -64,7 +64,14 @@ export function HomeStage({ use, budget, data, label }: { use: BuilderUseKey; bu
     </span>
   );
   return (
-    <div onClick={preview} data-home-stage={build ? 'build' : under ? 'under' : 'loading'}>
+    <div
+      onClick={(e) => {
+        preview(e);
+        // «Raise the amount»: the link scrolls to the slider, and the slider takes the lowest budget that has a build
+        const min = under && auto ? minimumTotal(auto, use) : null;
+        if (min != null && (e.target as Element).closest('a')) onRaise(min);
+      }}
+      data-home-stage={build ? 'build' : under ? 'under' : 'loading'}>
       <HeroStage
         ariaLabel={label}
         parts={parts}

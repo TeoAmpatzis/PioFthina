@@ -74,13 +74,17 @@ describe('my list share link', () => {
     expect(parseShare(q)).toEqual(refs);
     expect(shareSearch([])).toBe('');
   });
-  it('no items is undefined, anything not valid is null', () => {
+  it('no items is undefined, no valid entry is null, bad and repeated entries are skipped', () => {
     expect(parseShare('')).toBeUndefined();
     expect(parseShare('?items=toaster:a')).toBeNull();
-    expect(parseShare('?items=gpu:a,gpu:a')).toBeNull();
     expect(parseShare('?items=gpu:a&items=gpu:b')).toBeNull();
     expect(parseShare('?items=gpu:a:bd1:skroutz:1')).toBeNull();
     expect(parseShare('?items=')).toBeNull();
+    expect(parseShare('?items=gpu:a,gpu:a,toaster:b,cpu:c')).toEqual([{ cat: 'gpu', slug: 'a' }, { cat: 'cpu', slug: 'c' }]);
+  });
+  it('a link longer than the cap keeps the first LIST_MAX', () => {
+    const q = `?items=${Array.from({ length: LIST_MAX + 5 }, (_, i) => `gpu:p${i}`).join(',')}`;
+    expect(parseShare(q)).toHaveLength(LIST_MAX);
   });
 });
 

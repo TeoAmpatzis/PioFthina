@@ -65,7 +65,7 @@ export default function CopyList({ state, lang, date, toolbar = false }: { state
       onClick={() => copy(what)}
       disabled={!lines.length || restoring || (what === 'list' && linksLoading)}
       data-copy={what}
-      title={what === 'list' && lines.length > 0 && linksLoading ? t(B.linksLoading) : undefined}
+      title={what === 'list' && lines.length > 0 && linksLoading ? t(B.linksLoading) : t(label)}
       className="bld-act tap"
     >
       {copied === what ? <Check className="h-4 w-4" aria-hidden="true" /> : <Icon className="h-4 w-4" aria-hidden="true" />}

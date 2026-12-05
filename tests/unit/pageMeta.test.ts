@@ -24,6 +24,12 @@ describe('pageMeta', () => {
     expect(pageMeta('/gpu/?cat=1', 'el').canonical).toBe('https://gpu-prices-gr.vercel.app/gpu');
     expect(pageMeta('/', 'el').canonical).toBe('https://gpu-prices-gr.vercel.app/');
   });
+  it('a numbered list page (?page=2+) says so in the title, the canonical stays', () => {
+    expect(pageMeta('/gpu?page=3', 'en').title).toBe(`${pageMeta('/gpu', 'en').title.replace(' — PioFthina', '')} — page 3 — PioFthina`);
+    expect(pageMeta('/gpu?page=2', 'el').title).toContain('σελίδα 2');
+    expect(pageMeta('/gpu?page=1', 'el').title).toBe(pageMeta('/gpu', 'el').title);
+    expect(pageMeta('/gpu?page=2', 'el').canonical).toBe(pageMeta('/gpu', 'el').canonical);
+  });
   it('JSON-LD carries lowPrice and offerCount', () => {
     const ld = productJsonLd(pageMeta('/gpu/x', 'en', data), data) as { offers: { lowPrice: number; offerCount: number } };
     expect(ld.offers.lowPrice).toBe(379.9);

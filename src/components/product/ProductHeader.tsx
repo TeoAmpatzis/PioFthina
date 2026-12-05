@@ -7,6 +7,7 @@
 // "Add to build" (`action`) and the compare switch (`compare`); the "found a mistake?" line under the card.
 import { lazy, Suspense, useMemo, type ReactNode } from 'react';
 import type { CategoryConfig } from '../../lib/categories';
+import { MAX_DROP } from '../../lib/deals';
 import { allTimeLow, saleOf, type Model } from '../../lib/data';
 import { isExamplePhoto } from '../../lib/examplePhoto';
 import { T, tr, useLang } from '../../lib/i18n';
@@ -69,7 +70,7 @@ export function ProductHeader({
   const l = head.listing;
   const sale = saleOf(model.listings, model.cheapest);
   const low = useMemo(() => allTimeLow(entry.history.filter((p) => !entry.dips.includes(p.d)), entry.imported ?? undefined, l.price), [entry, l.price]);
-  const badges = badgeFor({ confirmed: sale != null, declared: (l.drop ?? 0) > 0, low: low != null });
+  const badges = badgeFor({ confirmed: sale != null, declared: (l.drop ?? 0) > 0 && l.drop! <= MAX_DROP, low: low != null });
   // The tier lines only when the chip has a tier (R2: no «δεν έχουμε επίπεδο» lines in the hero).
   const kind = cat === 'gpu' || cat === 'cpu' ? cat : null;
   const tier = entry.tier != null ? kind : null;
@@ -116,7 +117,7 @@ export function ProductHeader({
               // The page's largest element (its LCP): loaded at once, not lazily as in the lists.
               <ProductPhoto image={productImage(cat, model.key, photo)} size="lg" icon={cfg.icon} alt={tr(lang, PRODUCT.photo)} hint={tr(lang, PRODUCT.photoNote)} eager />
             )}
-            {photo && <span className="product-stage-pill">{tr(lang, PRODUCT.photo)}</span>}
+            {photo && example && <span className="product-stage-pill">{tr(lang, PRODUCT.photo)}</span>}
             {example && <span className="sr-only">{tr(lang, T.examplePhoto)}</span>}
           </div>
 

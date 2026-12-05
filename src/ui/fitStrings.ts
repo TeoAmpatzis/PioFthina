@@ -25,6 +25,8 @@ export const FIT = {
   // Screen readers: the part's name makes each add a new message, so a second add in a row is announced too.
   addedNamed: { el: 'Προστέθηκε στο build σου: {name}.', en: 'Added to your build: {name}.' },
   replacedNamed: { el: 'Μπήκε στο build σου στη θέση του προηγούμενου: {name}.', en: 'It took the previous one’s place in your build: {name}.' },
+  // The toast when the old part has a name; without one (case, cooler, fan, drive) replacedNamed is the generic wording.
+  replacedOld: { el: 'Το {name} μπήκε στη θέση του {old} στο build σου.', en: '{name} replaced {old} in your build.' },
   switchBox: { el: 'Άλλαξε στην έκδοση Box', en: 'Switch to the Box version' },
   switchTray: { el: 'Άλλαξε στην έκδοση χωρίς ψύκτρα', en: 'Switch to the version without a cooler' },
   switchThis: { el: 'Άλλαξε σε αυτή την έκδοση', en: 'Switch to this version' },
@@ -33,6 +35,10 @@ export const FIT = {
     en: "None of your build's parts could be checked against it.",
   },
   replaced: { el: 'Μπήκε στο build σου στη θέση του προηγούμενου.', en: 'It took the previous one’s place in your build.' },
+  addSecond: { el: 'Πρόσθεσε ως δεύτερο δίσκο', en: 'Add as second drive' },
+  addedSecond: { el: 'Το {name} μπήκε ως δεύτερος δίσκος στο build σου.', en: '{name} was added as your second drive.' },
+  replacedSecond: { el: 'Το {name} μπήκε στη θέση του δεύτερου δίσκου στο build σου.', en: '{name} replaced your second drive.' },
+  isSecond: { el: 'Είναι ο δεύτερος δίσκος σου', en: "It's your second drive" },
   openBuild: { el: 'Άνοιξε το build', en: 'Open the build' },
   pickCard: { el: 'Διάλεξε κάρτα από τα καταστήματα', en: 'Pick a card from the shops' },
   perCard: {

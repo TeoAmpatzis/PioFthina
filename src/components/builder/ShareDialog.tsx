@@ -62,7 +62,7 @@ export default function ShareDialog({ link, lang, disabled = false, copy, plain,
           {canShare && <button type="button" className="bld-act tap" onClick={() => void navigator.share({ title: t(S.title), text, url: link }).catch(() => {})}><Share2 className="h-4 w-4" aria-hidden="true" />{t(S.device)}</button>}
           <button type="button" className="bld-act tap" onClick={() => window.print()}><Printer className="h-4 w-4" aria-hidden="true" />{t(S.print)}</button>
         </div>
-        <p role="status" className={status === true ? 'text-ok' : 'text-muted'}>{status !== null && t(status ? S.copied : S.failed)}</p>
+        <p role="status" className={`min-h-[1.5em] ${status === true ? 'text-ok' : 'text-muted'}`}>{status !== null && t(status ? S.copied : S.failed)}</p>
         <p className="border-t border-line pt-3 text-sm text-muted">{t(S.content)} {t(S.local)}</p>
       </div>
     </Dialog>

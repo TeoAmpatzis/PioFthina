@@ -6,6 +6,7 @@ import { ChevronDown, Clock, ExternalLink, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Category, Latest, BaseListing } from '../../types';
 import { formatPrice } from '../../lib/data';
+import { merchantName } from '../../lib/format';
 import { tr, useLang, type Lang } from '../../lib/i18n';
 import { availabilityOf, checkedAt, FIRST_OFFERS, hasAvailability, offerTotal } from '../../lib/offers';
 import { shortTitles, titleOptions } from '../../lib/titles';
@@ -60,7 +61,7 @@ function Source({ l }: { l: BaseListing }) {
 function Shop({ l, short, clamp }: { l: BaseListing; short: string; clamp: string }) {
   return (
     <div className="min-w-0">
-      {l.merchant && <div className="font-medium text-fg [overflow-wrap:anywhere]">{l.merchant}</div>}
+      {l.merchant && <div className="font-medium text-fg [overflow-wrap:anywhere]">{merchantName(l.merchant)}</div>}
       <div className={`mt-0.5 text-xs text-muted [overflow-wrap:anywhere] ${clamp}`} title={l.title}>
         {short}
       </div>

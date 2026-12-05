@@ -19,7 +19,7 @@ export const PAGE_LIST = {
   compares: { el: 'Συγκρίσεις', en: 'Comparisons' },
   sort: { el: 'Ταξινόμηση', en: 'Sort' },
   sortSaved: { el: 'Πιο πρόσφατα αποθηκευμένα', en: 'Most recently saved' },
-  sortFall: { el: 'Μεγαλύτερη πτώση από τότε', en: 'Biggest fall since' },
+  sortFall: { el: 'Μεγαλύτερη πτώση (%) από τότε', en: 'Biggest fall (%) since' },
   sortCheap: { el: 'Φθηνότερα πρώτα', en: 'Cheapest first' },
   saved: { el: 'Αποθηκεύτηκε {date} στα {price}', en: 'Saved {date} at {price}' },
   cheaper: { el: 'Φθήνυνε', en: 'Cheaper' },

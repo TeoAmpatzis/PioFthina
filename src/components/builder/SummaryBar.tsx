@@ -79,8 +79,9 @@ export default function Summary({ state, onSlot, back, next }: Props) {
   const missing = missingSlots(build, state.optFindings).filter((s) => !state.pending.includes(s));
   const shownNotes = shownFindings(findings);
   const notChecked = notCheckedYet(findings);
-  const errors = missing.length + findings.filter((f) => f.status === 'error' && !isAdvice(f)).length;
   const left = prefs.budget != null ? prefs.budget - total : null;
+  // Over budget counts as a problem too (the phone's count is all a closed bar shows).
+  const errors = missing.length + findings.filter((f) => f.status === 'error' && !isAdvice(f)).length + (left != null && left < 0 ? 1 : 0);
   const core = SLOTS.filter((s) => s !== 'fan');
   const sources = [...new Set(state.resolvedLines.filter((r) => r.displayModel).map((r) => SOURCES[r.offer.source].label))];
 
@@ -140,7 +141,7 @@ export default function Summary({ state, onSlot, back, next }: Props) {
         >
           <span className="flex min-w-0 flex-col">
             <span className="truncate text-xs text-muted">
-              {t(S.total)} · {plural(lang, chosen.length, N.parts)}
+              {t(S.total)} · {plural(lang, core.filter((s) => build[s]).length, N.parts)}
             </span>
             <span className="disp num ui-grad-text text-2xl">
               {formatPrice(total, lang)}

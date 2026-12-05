@@ -19,6 +19,7 @@
   min-width: 0;
 }
 .list-h1 {
+  scroll-margin-top: 74px; /* sticky header (8 px + 58 px) must not hide the title after a Remove scrolls here */
   display: flex;
   align-items: center;
   gap: 14px;

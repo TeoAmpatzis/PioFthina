@@ -25,7 +25,7 @@ export const PAGE: Record<'home' | 'builder' | 'parts' | 'search' | 'compare' | 
       en: 'Pick compatible parts at current Greek market prices.',
     },
   },
-  parts: { title: { el: 'Εξαρτήματα', en: 'Parts' } },
+  parts: { title: { el: 'Όλες οι κατηγορίες', en: 'All categories' } },
   compare: {
     title: { el: 'Σύγκριση προϊόντων', en: 'Compare products' },
     subtitle: { el: 'Δες τα χαρακτηριστικά και τις τιμές δίπλα δίπλα. Μέχρι 4 προϊόντα της ίδιας κατηγορίας.', en: 'See specs and prices side by side. Up to 4 products of the same category.' },
@@ -194,21 +194,21 @@ export const CAT_PAGE: Record<Category, { title: Text; subtitle: Text }> = {
     },
   },
   mouse: {
-    title: { el: 'Ποντίκια', en: 'Mice' },
+    title: { el: 'Τιμές Ποντικιών', en: 'Mice' },
     subtitle: {
       el: 'Οι χαμηλότερες τιμές ποντικιών στην Ελλάδα, ανά μοντέλο, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
       en: 'The lowest mouse prices in Greece, by model, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
     },
   },
   headphones: {
-    title: { el: 'Ακουστικά', en: 'Headphones & Earphones' },
+    title: { el: 'Τιμές Ακουστικών', en: 'Headphones & Earphones' },
     subtitle: {
       el: 'Οι χαμηλότερες τιμές ακουστικών, ψείρων και headsets στην Ελλάδα, ανά μοντέλο, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
       en: 'The lowest prices of headphones, earphones and headsets in Greece, by model, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
     },
   },
   mousepad: {
-    title: { el: 'Mousepads', en: 'Mousepads' },
+    title: { el: 'Τιμές Mousepads', en: 'Mousepads' },
     subtitle: {
       el: 'Οι χαμηλότερες τιμές mousepads και desk mats στην Ελλάδα, ανά μοντέλο και μέγεθος, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
       en: 'The lowest prices of mousepads and desk mats in Greece, by model and size, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',

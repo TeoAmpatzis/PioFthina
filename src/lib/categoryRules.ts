@@ -258,6 +258,24 @@ const seriesRank = (s: string) => {
   return s === 'Workstation' || s === OTHER ? -1 : s.startsWith('Arc') ? (s.endsWith('B') ? 2 : 1) : m ? (s.startsWith('RX') ? Number(m[1]) / 100 : Number(m[1])) : 0;
 };
 
+/** A card's series as a number (newer is higher; compare within one brand only): "RTX 50" 50, "RX 9000" 90. */
+export const gpuSeriesRank = (chip: string) => seriesRank(gpuSeries(chip));
+
+const CPU_PLATFORMS = [['AM4', 'AM5'], ['LGA1151', 'LGA1200', 'LGA1700', 'LGA1851']];
+
+/** Compare's "close price" suggestions: is `cand` a poor match for `me`? GPU: an older series of the same brand; CPU: two or more sockets older on its platform (AM4 under AM5 is fine, LGA1200 under LGA1851 is not); board: another socket; RAM: another DDR type. Other categories: never. */
+export function staleSuggestion(cat: string, me: Record<string, unknown>, cand: Record<string, unknown>): boolean {
+  if (cat === 'gpu') return gpuSeriesRank(String(cand.chip)) < gpuSeriesRank(String(me.chip));
+  if (cat === 'mobo') return !!me.socket && !!cand.socket && me.socket !== cand.socket;
+  if (cat === 'ram') return !!me.type && !!cand.type && me.type !== cand.type;
+  if (cat === 'cpu') {
+    const sock = (l: Record<string, unknown>) => String(l.socket ?? '').toUpperCase();
+    const list = CPU_PLATFORMS.find((p) => p.includes(sock(me)));
+    return !!list && list.includes(sock(cand)) && list.indexOf(sock(me)) - list.indexOf(sock(cand)) >= 2;
+  }
+  return false;
+}
+
 /** "RTX 50", "GTX 16", "RX 9000", "Arc B". */
 function gpuSeries(chip: string): string {
   let m;
@@ -428,9 +446,9 @@ export const RAM_RULES: CategoryRules<RamListing> = {
     // Speeds seen on at least 10 listings, so odd one-offs don't flood the list.
     exact('speed', { el: 'Ταχύτητα', en: 'Speed' }, (l) => l.speed, {
       unit: 'mhz',
-      fmt: (v) => `${v} MHz`,
-      le: { at: 2666, label: { el: 'έως 2666 MHz', en: 'up to 2666 MHz' } },
-      gt: { at: 6000, label: { el: 'πάνω από 6000 MHz', en: 'over 6000 MHz' } },
+      fmt: (v) => `${v} MT/s`,
+      le: { at: 2666, label: { el: 'έως 2666 MT/s', en: 'up to 2666 MT/s' } },
+      gt: { at: 6000, label: { el: 'πάνω από 6000 MT/s', en: 'over 6000 MT/s' } },
       legacyFmt: (v) => `≥ ${v}MHz`,
       minCount: 10,
     }),
@@ -449,7 +467,7 @@ export const RAM_RULES: CategoryRules<RamListing> = {
 // ---------- PSU ----------
 // Models are specs across vendors ("850W Gold"), split by form factor like RAM.
 
-const MODULAR_LABEL: Record<string, Text> = {
+export const MODULAR_LABEL: Record<string, Text> = {
   Full: { el: 'Πλήρως αρθρωτό', en: 'Fully modular' },
   Semi: { el: 'Ημι-αρθρωτό', en: 'Semi-modular' },
   Non: { el: 'Μη αρθρωτό', en: 'Non-modular' },

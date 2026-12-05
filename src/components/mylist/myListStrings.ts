@@ -21,6 +21,7 @@ export const LIST = {
   gone: { el: 'Δεν πουλιέται πια', en: 'No longer sold' },
   failed: { el: 'Δεν φορτώθηκε η τιμή. Δοκίμασε ξανά με ανανέωση της σελίδας.', en: 'The price did not load. Reload the page to try again.' },
   heartFull: { el: 'Η λίστα σου έχει ήδη 50 προϊόντα. Αφαίρεσε ένα για να προσθέσεις άλλο.', en: 'Your list already has 50 products. Remove one to add another.' },
+  saved: { el: 'Αποθηκεύτηκε στη λίστα σου', en: 'Saved to your list' },
   removed: { el: 'Αφαιρέθηκε από τη λίστα: {name}', en: 'Removed from the list: {name}' },
   removeFrom: { el: 'Αφαίρεση', en: 'Remove' },
   removeOf: { el: 'Αφαίρεση από τη λίστα: {name}', en: 'Remove from the list: {name}' },

@@ -20,7 +20,7 @@ export interface Section {
 export const CATS: Record<Category, Section> = {
   cpu: { name: { el: 'Επεξεργαστές', en: 'Processors' }, one: { el: 'Επεξεργαστής', en: 'Processor' }, icon: Cpu, words: ['επεξεργαστής', 'cpu', 'processor'] },
   mobo: { name: { el: 'Μητρικές', en: 'Motherboards' }, one: { el: 'Μητρική', en: 'Motherboard' }, icon: Microchip, words: ['μητρική', 'motherboard', 'mobo', 'mainboard'] },
-  ram: { name: { el: 'Μνήμη RAM', en: 'Memory (RAM)' }, one: { el: 'Μνήμη RAM', en: 'Memory' }, icon: MemoryStick, words: ['μνήμες', 'ram', 'memory'] },
+  ram: { name: { el: 'Μνήμη RAM', en: 'Memory' }, one: { el: 'Μνήμη RAM', en: 'Memory' }, icon: MemoryStick, words: ['μνήμες', 'ram', 'memory'] },
   gpu: { name: { el: 'Κάρτες γραφικών', en: 'Graphics cards' }, one: { el: 'Κάρτα γραφικών', en: 'Graphics card' }, icon: CircuitBoard, words: ['κάρτα γραφικών', 'gpu', 'vga'] },
   storage: { name: { el: 'Δίσκοι', en: 'Storage' }, one: { el: 'Δίσκος', en: 'Storage drive' }, icon: HardDrive, words: ['δίσκος', 'ssd', 'hdd', 'nvme', 'σκληρός'] },
   case: { name: { el: 'Κουτιά', en: 'Cases' }, one: { el: 'Κουτί', en: 'Case' }, icon: Box, words: ['κουτί', 'case', 'tower', 'πύργος'] },

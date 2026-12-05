@@ -33,18 +33,21 @@ export const gpuValue = (m: Model<GpuListing>): number | null => {
   return perf ? perf / m.cheapest.price : null;
 };
 
-/** GB per euro, nudged up for faster kits (6000MHz is the reference). */
+/** How current a memory generation is (DDR5 = 1): the "modern" rank and the value score below both read it. */
+export const RAM_TYPE: Record<string, number> = { DDR5: 1, DDR4: 0.45, DDR3: 0.05, DDR2: 0 };
+
+/** GB per euro, nudged up for faster kits (6000MHz is the reference) and scaled by generation (cheap DDR3 is not the better buy). */
 export const ramValue = (m: Model<RamListing>): number => {
   const speed = m.cheapest.speed ?? (m.cheapest.type === 'DDR5' ? 4800 : 2666);
-  return (m.cheapest.capacity * Math.pow(speed / 6000, 0.3)) / m.cheapest.price;
+  return (m.cheapest.capacity * Math.pow(speed / 6000, 0.3) * (RAM_TYPE[m.cheapest.type] ?? 0.45)) / m.cheapest.price;
 };
 
 const EFFICIENCY: Record<string, number> = {
   Titanium: 1.2, Platinum: 1.15, Gold: 1.1, Silver: 1.03, Bronze: 1, Standard: 0.9, Diamond: 1.2,
 };
-/** Watts per euro, weighted by efficiency rating (unrated units count less). */
+/** Watts per euro, weighted by efficiency rating (unrated units count less). One offer alone is not trusted as a bargain (count 0.6). */
 export const psuValue = (m: Model<PsuListing>): number =>
-  (m.cheapest.watts * (EFFICIENCY[m.cheapest.efficiency ?? ''] ?? 0.85)) / m.cheapest.price;
+  ((m.listings.length >= 2 ? 1 : 0.6) * m.cheapest.watts * (EFFICIENCY[m.cheapest.efficiency ?? ''] ?? 0.85)) / m.cheapest.price;
 
 /** Fans per euro. */
 export const fanValue = (m: Model<FanListing>): number => m.cheapest.pack / m.cheapest.price;

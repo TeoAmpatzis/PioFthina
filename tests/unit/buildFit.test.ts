@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Part, PartCategory } from '../../src/engine';
 import { slotModels } from '../../src/lib/builderData';
 import { candidateKey, SLOTS } from '../../src/lib/slots';
-import { addToBuild, addWithUndo, candidateForSelection, cpuVersion, fitCandidates, fitView, hasParts, mainCandidate, slotAction, type FitCandidate } from '../../src/lib/buildFit';
+import { addToBuild, addWithUndo, candidateForSelection, cpuVersion, fitCandidates, fitView, hasParts, mainCandidate, secondDriveAction, slotAction, type FitCandidate } from '../../src/lib/buildFit';
 import { readBuild, type StoredBuild } from '../../src/lib/buildStore';
 import { CATEGORIES } from '../../src/lib/categories';
 import { groupModels } from '../../src/lib/data';
@@ -328,5 +328,31 @@ describe('CPU version labels (a Box CPU the maker says has no cooler is not "Tra
   it('the strings say "no cooler in the box" in both languages, with no Tray', () => {
     for (const t of [FIT.versionTray, FIT.switchTray]) expect(`${t.el} ${t.en}`).not.toMatch(/Tray/);
     expect(FIT.versionTray.en).toBe('No cooler in the box');
+  });
+});
+
+describe('second drive', () => {
+  const drive = (key: string) => ({ key, part: { fields: { f: key } } }) as unknown as FitCandidate;
+  const stored = (o: Partial<StoredBuild>): StoredBuild => ({ parts: {}, ...o });
+
+  it('is offered only on a drive page with a saved primary drive', () => {
+    expect(secondDriveAction(stored({}), 'storage', 'a')).toBeNull();
+    expect(secondDriveAction(stored({ parts: { storage: { key: 'p' } } }), 'gpu', 'a')).toBeNull();
+    expect(secondDriveAction(stored({ parts: { storage: { key: 'p' } } }), 'storage', 'a')).toBe('add');
+    expect(secondDriveAction(stored({ parts: { storage: { key: 'p' } }, storage2: { key: 'b' } }), 'storage', 'a')).toBe('replace');
+    expect(secondDriveAction(stored({ parts: { storage: { key: 'p' } }, storage2: { key: 'a' } }), 'storage', 'a')).toBe('in-build');
+  });
+
+  it('writes storage2 only, with Undo restoring it (and the primary drive untouched)', () => {
+    addToBuild('storage', drive('p'), NOW);
+    expect(addToBuild('storage', drive('a'), NOW, undefined, 'storage2')).toBeNull();
+    expect(readBuild().storage2?.key).toBe('a');
+    expect(readBuild().parts.storage?.key).toBe('p');
+    const { replaced, undo } = addWithUndo('storage', drive('b'), NOW, undefined, 'storage2');
+    expect(replaced?.key).toBe('a');
+    expect(readBuild().storage2?.key).toBe('b');
+    undo();
+    expect(readBuild().storage2?.key).toBe('a');
+    expect(readBuild().parts.storage?.key).toBe('p');
   });
 });

@@ -24,6 +24,7 @@ const TOP = {
   many: { el: '{n} προϊόντα · έως 4 · οι τιμές ενημερώνονται κάθε λίγες ώρες', en: '{n} products · up to 4 · prices update every few hours' },
   share: { el: 'Κοινοποίηση', en: 'Share' },
   copied: { el: 'Ο σύνδεσμος αντιγράφηκε', en: 'Link copied' },
+  manual: { el: 'Η αντιγραφή δεν επιτράπηκε. Αντέγραψε τον σύνδεσμο από εδώ', en: 'Copy was not allowed. Copy the link from here' },
   add: { el: 'Πρόσθεσε προϊόν', en: 'Add a product' },
   full: { el: 'Έως 4 προϊόντα.', en: 'Up to 4 products.' },
 } satisfies Record<string, Text>;
@@ -56,15 +57,18 @@ export default function ComparePage() {
   const cat: Category | null = isShare ? (shared?.cat ?? null) : wanted && saved.groups[wanted] ? wanted : saved.active;
   const refs: CompareRef[] = useMemo(() => (isShare ? (shared?.refs ?? []) : cat ? (saved.groups[cat] ?? []) : []), [isShare, shared, saved, cat]);
   const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState<string | null>(null);
   const n = refs.length;
 
   const copyLink = async () => {
+    const link = `${location.origin}/compare${shareSearch(cat!, refs)}`;
     try {
-      await navigator.clipboard.writeText(`${location.origin}/compare${shareSearch(cat!, refs)}`);
+      await navigator.clipboard.writeText(link);
+      setManual(null);
       setCopied(true);
       setTimeout(() => setCopied(false), 3000);
     } catch {
-      /* clipboard blocked: nothing to fall back to here */
+      setManual(link); // clipboard blocked: show the link to copy by hand
     }
   };
   const crumbs = [{ label: tr(lang, UI.home), href: '/' }, ...(cat && n ? [{ label: tr(lang, CATS[cat].name), href: `/${cat}` }] : []), { label: tr(lang, TOP.title) }];
@@ -75,8 +79,14 @@ export default function ComparePage() {
       <div className="cmp-top">
         <div className="cmp-top__t">
           <Breadcrumbs items={crumbs} />
-          <h1 className="disp cmp-h1">{tr(lang, cat && n > 1 ? TITLE[cat] : TOP.title)}</h1>
+          <h1 className="disp cmp-h1" tabIndex={-1}>{tr(lang, cat && n > 1 ? TITLE[cat] : TOP.title)}</h1>
           <p className="cmp-sub">{sub}</p>
+          {manual && (
+            <label className="cmp-manual">
+              <span className="cmp-sub">{tr(lang, TOP.manual)}</span>
+              <input className="field w-full px-3 font-mono text-xs" readOnly value={manual} autoFocus onFocus={(e) => e.currentTarget.select()} />
+            </label>
+          )}
         </div>
         {cat && n > 1 && (
           <div className="cmp-acts">

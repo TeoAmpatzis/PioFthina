@@ -26,7 +26,7 @@ import { BUILDER as B, fill } from '../../ui/builderStrings';
 
 type Mode =
   | { kind: 'list' }
-  | { kind: 'name'; id?: string; value: string }
+  | { kind: 'name'; id?: string; value: string; empty?: boolean }
   | { kind: 'confirm'; text: string; danger?: boolean; run: () => void };
 
 /** The current build would be lost by replacing it: it has parts and no named build holds it. */
@@ -86,7 +86,9 @@ export default function SavedBuildsMenu({ state, lang }: { state: BuilderState; 
       run: () => done(removeBuild(id), fill(t(B.deletedToast), { name: nameOf(id) })),
     });
   const submitName = (id: string | undefined, value: string) => {
-    const name = value.trim() || fill(t(B.defaultName), { n: builds.length + 1 });
+    const name = value.trim();
+    // An empty name is asked for, not silently replaced by "Build N" (the field starts with that name filled in).
+    if (!name) return setMode({ kind: 'name', id, value, empty: true });
     if (id) return done(renameBuild(id, name), fill(t(B.renamedToast), { name }));
     // A shared link on screen is saved as it arrived (parts no longer sold included, not dropped), then opened (it
     // becomes the user's own); else the current build.
@@ -123,7 +125,8 @@ export default function SavedBuildsMenu({ state, lang }: { state: BuilderState; 
       <Dialog
         open={mode != null}
         title={mode?.kind === 'name' ? t(mode.id ? B.rename : B.saveAs) : mode?.kind === 'confirm' ? t(mode.danger ? B.delete : B.continue) : t(B.savedBuilds)}
-        onClose={close}
+        // Escape in the Delete / Continue confirmation goes back to the list (like Cancel), not out of the dialog.
+        onClose={mode?.kind === 'confirm' ? () => setMode({ kind: 'list' }) : close}
         actions={
           mode?.kind === 'confirm' ? (
             <>
@@ -161,9 +164,12 @@ export default function SavedBuildsMenu({ state, lang }: { state: BuilderState; 
               autoFocus
               maxLength={60}
               value={mode.value}
-              onChange={(e) => setMode({ ...mode, value: e.target.value })}
+              onChange={(e) => setMode({ ...mode, value: e.target.value, empty: false })}
+              aria-invalid={mode.empty || undefined}
+              aria-describedby={mode.empty ? 'saved-build-hint' : undefined}
               className="field w-full py-2 pl-3 pr-3"
             />
+            {mode.empty && <p id="saved-build-hint" role="alert" className="mt-1 text-sm text-up">{t(B.nameRequired)}</p>}
           </form>
         )}
         {mode?.kind === 'list' && (

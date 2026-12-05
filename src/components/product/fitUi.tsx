@@ -41,6 +41,8 @@ export interface ModelFit {
   /** The last add on this page (for the confirmation), while that part is still the one saved; `name` = its name. */
   added: { key: string; replaced: boolean; name: Text } | null;
   add: (key: string, selection?: ProductSelection) => void;
+  /** A drive page: writes the saved build's second drive (toast with Undo; nothing else on the page changes). */
+  addSecond: (key: string) => void;
 }
 
 /** Where an add was made: the element that replaces the clicked button there takes the focus (useFocusAfterAdd). */

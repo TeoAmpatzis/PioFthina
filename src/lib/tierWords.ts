@@ -11,12 +11,12 @@ export const TIER_HELP_NAME: Both = { el: 'Τι σημαίνει το επίπε
 
 export const TIER_HELP: Record<'gpu' | 'cpu', Both> = {
   gpu: {
-    el: 'Το επίπεδο (1–10) δείχνει πόσο γρήγορη είναι η κάρτα σε αυτή την ανάλυση, με την RTX 5090 στο 10. Βασίζεται σε δημοσιευμένες δοκιμές.',
-    en: 'The tier (1–10) shows how fast the card is at this resolution, with the RTX 5090 at 10. Based on published benchmarks.',
+    el: 'Το επίπεδο (1–10) δείχνει πόσο γρήγορη είναι η κάρτα σε αυτή την ανάλυση, με την RTX 5090 στο 10.',
+    en: 'The tier (1–10) shows how fast the card is at this resolution, with the RTX 5090 at 10.',
   },
   cpu: {
-    el: 'Το επίπεδο (1–10) δείχνει πόσο γρήγορος είναι ο επεξεργαστής στα παιχνίδια, με τον Ryzen 7 9800X3D στο 10. Βασίζεται σε δημοσιευμένες δοκιμές.',
-    en: 'The tier (1–10) shows how fast the CPU is in games, with the Ryzen 7 9800X3D at 10. Based on published benchmarks.',
+    el: 'Το επίπεδο (1–10) δείχνει πόσο γρήγορος είναι ο επεξεργαστής στα παιχνίδια, με τον Ryzen 7 9800X3D στο 10.',
+    en: 'The tier (1–10) shows how fast the CPU is in games, with the Ryzen 7 9800X3D at 10.',
   },
 };
 

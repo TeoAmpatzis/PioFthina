@@ -32,7 +32,7 @@ test.describe('published headphones', () => {
     await open(page, '/headphones?per=20');
     await expect(page.locator(`${rows} [data-compare-ref]`)).toHaveCount(await page.locator(rows).count());
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/headphones$/);
-    expect(await page.title()).toMatch(/Headphones|Ακουστικά/i);
+    expect(await page.title()).toMatch(/Headphones|Ακουστικά|Ακουστικών/i);
     await page.setViewportSize({ width: 360, height: 700 });
     await open(page, '/headphones?per=20&lang=el');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

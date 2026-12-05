@@ -172,8 +172,8 @@ export default function App() {
   const crumbs = (label: Text) => [{ label: home, href: '/' }, { label: tr(lang, label) }];
   useEffect(() => {
     if (route.kind === 'model') return; // the model page names the model (components/product/ModelPage)
-    applyMeta(pageMeta(path, lang));
-  }, [route, path, lang]);
+    applyMeta(pageMeta(path + query, lang));
+  }, [route, path, query, lang]);
 
   // After an in-site navigation, focus moves to the new page's content (screen readers announce it).
   const firstRender = useRef(true);
@@ -234,7 +234,7 @@ export default function App() {
                 {later(<Builder />)}
               </div>
             )}
-            {route.kind === 'parts' && <PartsPage counts={site?.counts} search={SEARCH} />}
+            {route.kind === 'parts' && <PartsPage counts={site?.counts} />}
             {route.kind === 'search' && later(<SearchPage />)}
             {/* V4: the compare page draws its own top (the category's title, count, actions: Compare board). */}
             {route.kind === 'compare' && COMPARE_ENABLED && later(<ComparePage />)}

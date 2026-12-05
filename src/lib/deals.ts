@@ -26,6 +26,8 @@ export const LOWEST_MIN_DAYS = 60;
  */
 export const MAX_DROP = 50;
 export const HOME_MAX_DROP = MAX_DROP;
+/** The home page's «Falling now» needs at least this many euros saved: -50% on a 5 € cable is not news (the deals page keeps every deal). */
+export const HOME_MIN_SAVING = 5;
 
 export interface Deal {
   /** Whole percent under the reference, e.g. 10. */

@@ -8,7 +8,7 @@ import type { SourceTimes, StaleIn } from '../ui/nav';
 import { isStale } from '../ui/PriceCell';
 import { CATS } from './nav';
 import { afterFirstPaint } from '../lib/paint';
-import { loadManifest } from '../lib/manifest';
+import { loadManifest, sourceUpdatedAt } from '../lib/manifest';
 
 
 export interface SiteInfo {
@@ -16,7 +16,7 @@ export interface SiteInfo {
   counts: Partial<Record<Category, number>>;
   /** Listings (prices) per category: the mega menu's «N τιμές». */
   listings: Partial<Record<Category, number>>;
-  /** Newest update of each source across the categories (the footer's line). */
+  /** Oldest update of each source across the categories (the footer's line; the home page's age is the oldest of these). */
   sources: SourceTimes;
   /** Source × category pairs older than 24 hours. */
   staleIn: StaleIn;
@@ -36,8 +36,7 @@ function siteInfo(m: Manifest): SiteInfo {
     listings[cat] = c.listings;
     for (const [s, meta] of Object.entries(c.sources ?? {}) as [SourceName, { updatedAt: string | null }][]) {
       if (!meta.updatedAt) continue;
-      const prev = sources[s]?.updatedAt;
-      if (!prev || meta.updatedAt > prev) sources[s] = { updatedAt: meta.updatedAt };
+      sources[s] = { updatedAt: sourceUpdatedAt(m, s) };
       if (isStale(meta.updatedAt)) staleIn.push({ source: s, cat, category: CATS[cat].name, updatedAt: meta.updatedAt });
     }
   }

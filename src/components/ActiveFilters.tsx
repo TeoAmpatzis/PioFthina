@@ -69,7 +69,7 @@ export default function ActiveFilters<L extends BaseListing>({ cfg, filters: f, 
       label: `≤ ${formatPrice(f.maxPrice, lang)}`,
       clear: { maxPrice: null },
     });
-  if (f.minPrice != null)
+  if (f.minPrice != null && f.minPrice > 0)
     chips.push({
       id: 'min',
       label: `≥ ${formatPrice(f.minPrice, lang)}`,

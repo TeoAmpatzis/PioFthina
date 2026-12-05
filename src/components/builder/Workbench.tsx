@@ -217,7 +217,7 @@ export default function Workbench({ view, onView }: { view: Exclude<View, 'start
         </div>
         <div className="bld-acts">
           {view === 'quick' && <CopyList state={state} lang={lang} date={state.builtAt ? new Date(state.builtAt).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-GB') : null} toolbar />}
-          <button type="button" className="bld-act tap" onClick={() => setClearing(true)}><Plus className="h-4 w-4" aria-hidden="true" /><span className="bld-act__label">{t(W.newPc)}</span></button>
+          <button type="button" className="bld-act tap" title={t(W.newPc)} onClick={() => setClearing(true)}><Plus className="h-4 w-4" aria-hidden="true" /><span className="bld-act__label">{t(W.newPc)}</span></button>
         </div>
       </header>
       {tools}

@@ -3,12 +3,11 @@ import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { tr, useLang, type Text } from '../lib/i18n';
 import type { Category } from '../types';
 import { LinkButton } from '../ui/Button';
-import { StatusLine, type SourceTimes, type StaleIn } from '../ui/nav';
+import { Breadcrumbs, StatusLine, type SourceTimes, type StaleIn } from '../ui/nav';
 import { SearchBox, type SearchSetup } from '../ui/SearchBox';
 import { UI, plural } from '../ui/strings';
 import { Wordmark } from '../ui/logos';
 import { CategoryArt, type ArtCategory } from '../ui/art';
-import { LangSwitch } from './controls';
 import type { Current } from './MegaMenu';
 import { OWNER_NAME } from '../lib/site';
 import { REGISTRY } from '../lib/registry';
@@ -22,7 +21,8 @@ import { PAGE, SHELL } from './texts';
 export function Tiles({ current, counts, cats }: { current?: Current; counts?: Partial<Record<Category, number>>; cats: Category[] }) {
   const lang = useLang();
   return (
-    <ul className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">
+    // Five tiles (Core parts) in four columns leave one alone on its row: three, then five on wide screens.
+    <ul className={`grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 ${cats.length === 5 ? 'lg:grid-cols-3 xl:grid-cols-5' : 'lg:grid-cols-4'}`}>
       {cats.map((cat) => {
         const c = CATS[cat];
         const here = current === cat;
@@ -52,19 +52,16 @@ export function Tiles({ current, counts, cats }: { current?: Current; counts?: P
 }
 
 /**
- * /parts, «Όλες οι κατηγορίες»: every family with its groups of tiles; also holds the language switch (phones).
+ * /parts, «Όλες οι κατηγορίες»: every family with its groups of tiles (the header holds the search and the language switch at every width).
  * Below 640 px the families come first and a tap opens that family's tiles below it, on the same address.
  */
-export function PartsPage({ current, counts, search }: { current?: Current; counts?: Partial<Record<Category, number>>; search: SearchSetup }) {
+export function PartsPage({ current, counts }: { current?: Current; counts?: Partial<Record<Category, number>> }) {
   const lang = useLang();
   const [open, setOpen] = useState<Family['id'] | null>(null);
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">{tr(lang, SHELL.allCategories)}</h1>
-        <LangSwitch wide />
-      </div>
-      <SearchBox setup={search} variant="large" />
+      <Breadcrumbs items={[{ label: tr(lang, UI.home), href: '/' }, { label: tr(lang, SHELL.allCategories) }]} />
+      <h1 className="text-2xl font-semibold tracking-tight">{tr(lang, SHELL.allCategories)}</h1>
       {FAMILIES.map((f) => {
         const n = familyCats(f).length;
         return (

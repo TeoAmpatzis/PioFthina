@@ -298,6 +298,10 @@ main.site-main:has(> .home-page) {
 .home-budget {
   gap: 12px;
 }
+/* the link «Raise the amount» targets the slider itself; the header's room comes from html scroll-padding-top */
+#home-budget {
+  scroll-margin-top: 1rem;
+}
 .home-budget-head {
   display: flex;
   justify-content: space-between;

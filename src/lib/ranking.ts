@@ -24,7 +24,7 @@ import type {
   StorageListing,
 } from '../types';
 import type { Model } from './data';
-import { GPU_PERF_MAX, gpuPerf } from './value';
+import { GPU_PERF_MAX, gpuPerf, RAM_TYPE } from './value';
 
 export interface RankConfig {
   weights: { popularity: number; modern: number; price: number; value: number };
@@ -80,7 +80,6 @@ function gpuGeneration(chip: string): number {
   return 0;
 }
 
-const RAM_TYPE: Record<string, number> = { DDR5: 1, DDR4: 0.45, DDR3: 0.05, DDR2: 0 };
 const EFFICIENCY: Record<string, number> = {
   Titanium: 1,
   Platinum: 1,

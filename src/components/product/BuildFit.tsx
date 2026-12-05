@@ -4,9 +4,10 @@
 // compat chunks first (A7), then the pick worker), with the model's own candidates (ModelEntry.parts: a card per
 // offer, a CPU per Box / Tray, any other part the model). Adding writes the same StoredPart as pick mode's "Add to
 // build" (key, engine fields, data date), and the page stays where it is: a confirmation with a link to the builder.
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Check, Plus } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { addWithUndo, candidateForSelection, cpuVersion, fitCandidates, fitView, mainCandidate, slotAction, withVersion, type FitState } from '../../lib/buildFit';
+import { addWithUndo, candidateForSelection, cpuVersion, fitCandidates, fitView, mainCandidate, secondDriveAction, slotAction, withVersion, type FitState } from '../../lib/buildFit';
+import { readBuild } from '../../lib/buildStore';
 import type { ProductSelection } from '../../lib/productSelection';
 import { tr, useLang, type Text } from '../../lib/i18n';
 import { showToast } from '../../lib/toast';
@@ -38,13 +39,28 @@ export function useModelFit(slot: Slot, entry: ModelEntry, builtAt: string, sele
       if (c?.key !== key) return;
       if (!c?.offered) return;
       const name = slot === 'cpu' ? withVersion(c.part.name, key) : c.part.name;
+      // The old part's name, read before the add overwrites it (null: a case, cooler, fan or drive is saved without one).
+      const action = slotAction(readBuild(), slot, key, chosen);
+      const old = action.kind === 'replace' || action.kind === 'switch' ? action.name : null;
       const { replaced, undo } = addWithUndo(slot, c, builtAt, chosen);
       // A replacement changes a part the visitor chose before: said on screen, with Undo (QA audit finding 4).
       if (replaced) {
-        const say = (l: 'el' | 'en') => FIT.replacedNamed[l].replace('{name}', typeof name === 'string' ? name : name[l]);
+        const nm = (l: 'el' | 'en') => (typeof name === 'string' ? name : name[l]);
+        const say = (l: 'el' | 'en') =>
+          old ? FIT.replacedOld[l].replace('{name}', nm(l)).replace('{old}', typeof old === 'string' ? old : old[l]) : FIT.replacedNamed[l].replace('{name}', nm(l));
         showToast({ el: say('el'), en: say('en') }, undo);
       }
       setAdded({ key, replaced: replaced !== null, name });
+    },
+    [cands, slot, builtAt, selection, entry],
+  );
+  const addSecond = useCallback(
+    (key: string) => {
+      const c = selection ? candidateForSelection(slot, entry, selection) : cands.find((x) => x.key === key);
+      if (c?.key !== key || !c.offered || secondDriveAction(readBuild(), slot, key) === null) return;
+      const { replaced, undo } = addWithUndo(slot, c, builtAt, selection, 'storage2');
+      const say = (l: 'el' | 'en') => (replaced ? FIT.replacedSecond : FIT.addedSecond)[l].replace('{name}', c.part.name);
+      showToast({ el: say('el'), en: say('en') }, undo);
     },
     [cands, slot, builtAt, selection, entry],
   );
@@ -65,8 +81,9 @@ export function useModelFit(slot: Slot, entry: ModelEntry, builtAt: string, sele
       main: selection ? cands[0] : slot === 'gpu' ? undefined : mainCandidate(cands, entry.listings, (k) => view(k).state === 'blocked', stored.parts[slot]?.key),
       added: added && stored.parts[slot]?.key === added.key ? added : null,
       add,
+      addSecond,
     };
-  }, [status, verdicts, build, missing, unchecked, cands, stored, slot, entry.listings, added, add, selection]);
+  }, [status, verdicts, build, missing, unchecked, cands, stored, slot, entry.listings, added, add, addSecond, selection]);
 }
 
 /** The lazy part's root: runs the check, hands it to the page (header, offers) and renders the section. */
@@ -149,6 +166,7 @@ export function BuildFitSection({ fit, slot, add, selection }: { fit: ModelFit; 
     const key = fit.main.key;
     const v = fit.view(key);
     const a = fit.action(key);
+    const second = secondDriveAction(fit.stored, slot, key);
     const version = slot === 'cpu' && fit.cands.length > 1 ? cpuVersion(key) : null;
     body = (
       <>
@@ -165,6 +183,18 @@ export function BuildFitSection({ fit, slot, add, selection }: { fit: ModelFit; 
           </p>
         )}
         <Action p={ctx} keyOf={key} lang={lang} place="section" />
+        {second === 'in-build' ? (
+          <span className="flex items-center gap-1.5 text-sm font-medium text-success-fg">
+            <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {t(FIT.isSecond)}
+          </span>
+        ) : (
+          second && (
+            <Button variant="secondary" size="sm" icon={Plus} className="tap" disabled={!v.canAdd} data-fit-action="second" onClick={() => fit.addSecond(key)}>
+              {t(FIT.addSecond)}
+            </Button>
+          )
+        )}
       </>
     );
   }

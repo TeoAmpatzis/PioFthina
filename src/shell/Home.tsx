@@ -105,7 +105,7 @@ export function Home() {
               </div>
             </div>
           </div>
-          <div className="home-stage">{ready && <Suspense fallback={null}><Stage use={stageUse(use, budget)} budget={budget} data={data} label={t('stage')} /></Suspense>}</div>
+          <div className="home-stage">{ready && <Suspense fallback={null}><Stage use={stageUse(use, budget)} budget={budget} data={data} label={t('stage')} onRaise={(n) => setBudget(Math.min(MAX, Math.max(MIN, Math.ceil(n / 50) * 50)))} /></Suspense>}</div>
         </div>
       </section>
       {ready ? (

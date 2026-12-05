@@ -34,6 +34,12 @@ export function autoFor(file: AutoFile, use: UseKey, budget: number): { kind: 'b
   return { kind: 'build', build: { parts, prices, fanQty: b[0], total: total(b, n) } };
 }
 
+/** What the use costs at least (the minimum build's total), or null when no build exists. */
+export function minimumTotal(file: AutoFile, use: UseKey): number | null {
+  const low = file.builds[file.min?.[use] ?? -1];
+  return low ? total(low, file.slots.length) : null;
+}
+
 /** An auto.json build's total: the sum of its prices (to the cent). */
 const total = (b: number[], n: number) => Math.round(b.slice(1 + n).reduce((x, v) => x + v, 0) * 100) / 100;
 

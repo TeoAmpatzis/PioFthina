@@ -295,7 +295,7 @@ describe("rule 14: PSU vs the maker figure and the whole-build estimate (owner's
     const p = e.parts.find((x) => x.key === 'cpu')!;
     expect(p.watts).toBe(cpuPowerRow('Ryzen 5 7600')!.watts);
     expect(p.watts).toBe(65);
-    expect(p.label).toEqual({ el: 'TDP (η AMD δεν δίνει PPT)', en: 'TDP (AMD gives no PPT)' });
+    expect(p.label).toEqual({ el: 'Επεξεργαστής (δηλωμένο TDP)', en: 'CPU (stated TDP)' });
     expect(e.formulaW).not.toBeNull();
     expect(intelLabel()).toEqual({ el: 'Επεξεργαστής (PL2)', en: 'CPU (PL2)' });
   });
@@ -308,8 +308,8 @@ describe("rule 14: PSU vs the maker figure and the whole-build estimate (owner's
     const r = ruleResult(evaluate(parts, {}), 14)!;
     expect([r.status, r.basis]).toEqual(['warning', 'estimate']);
     expect(r.message.en).toContain("it reaches the maker's figure but not the estimate for the whole build");
-    expect(r.message.en).toContain(`the estimate for the whole build is ${e.formulaW} W (CPU: 170 W, TDP (AMD gives no PPT))`);
-    expect(r.message.el).toContain('επεξεργαστής: 170 W, TDP (η AMD δεν δίνει PPT)');
+    expect(r.message.en).toContain(`the estimate for the whole build is ${e.formulaW} W (CPU: 170 W, stated TDP)`);
+    expect(r.message.el).toContain('επεξεργαστής: 170 W, δηλωμένο TDP');
     expect(r.parts).toContain(parts[0].key);
   });
   it('AMD with no maker figure: a PSU below the TDP-based formula -> error, estimate', () => {

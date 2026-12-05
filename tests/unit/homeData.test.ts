@@ -69,6 +69,7 @@ describe('homepage derived feed', () => {
       { ...entry, listings: [{ ...deal, scrapedAt: '2026-11-02T12:00:00Z' }, other] }, // not checked in the last 24 hours
       { ...entry, listings: [{ ...deal, price: 95 }, other] }, // the model is at a deal, this offer is not
       { ...entry, listings: [{ ...deal, price: 30 }, other] }, // an implausible drop
+      { ...entry, listings: [{ ...deal, price: 4, dealRef: 8, dealPct: 50 }, { ...other, price: 5, dealRef: 8, dealPct: 50 }] }, // saves under HOME_MIN_SAVING euros
       { ...entry, listings: [deal] }, // no second listing confirms the price
       { ...entry, listings: [deal, { ...other, price: 161 }] }, // the next offer is more than twice the price
       { ...entry, listings: [{ ...deal, chip: 'RTX A2000' }, { ...other, chip: 'RTX A2000' }] }, // a workstation card: not in the default view

@@ -4,7 +4,7 @@
 // "Category: <title> — <price> — <shop> — <URL of the listing used>", total, prices' date, share link.
 import type { PsuListing } from '../types';
 import type { ResolvedLine } from './builderOffers';
-import { formatPrice } from './format';
+import { formatPrice, merchantName } from './format';
 import { tr, type Lang, type Text } from './i18n';
 import { SOURCES } from './sources';
 import { STEP_NAME } from './wizard';
@@ -41,7 +41,7 @@ export const linesTotal = (lines: ResolvedLine[]): number => Math.round(lines.re
 
 /** The shop of the listing used: the site, and the shop behind it when known. */
 export const shopName = (r: ResolvedLine): string =>
-  r.requestedOffer && r.status !== 'chosen' ? '' : `${SOURCES[r.offer.source]?.label ?? r.offer.source}${r.offer.merchant ? ` · ${r.offer.merchant}` : ''}`;
+  r.requestedOffer && r.status !== 'chosen' ? '' : `${SOURCES[r.offer.source]?.label ?? r.offer.source}${r.offer.merchant ? ` · ${merchantName(r.offer.merchant)}` : ''}`;
 
 export function copyListText(lines: ResolvedLine[], o: { lang: Lang; date: string | null; link: string }): string {
   const t = (x: Text) => tr(o.lang, x);

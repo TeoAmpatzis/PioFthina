@@ -24,8 +24,8 @@ export function v1RecommendedPsu(gpu: Part | undefined, cpu: Part | undefined): 
 
 export interface PowerPart { key: string; label: Msg; watts: number }
 
-/** The CPU term of an AMD chip: its stated default TDP (AMD publishes no PPT). The label says so wherever it is shown. */
-const TDP_LABEL = msg('TDP (η AMD δεν δίνει PPT)', 'TDP (AMD gives no PPT)');
+/** The CPU term of an AMD chip: its stated default TDP (AMD publishes no PPT). The label says so in plain words. */
+const TDP_LABEL = msg('Επεξεργαστής (δηλωμένο TDP)', 'CPU (stated TDP)');
 export interface PowerEstimate {
   /** Per-part breakdown (card, CPU, board, RAM, drives, fans, pump). */
   parts: PowerPart[];
@@ -142,7 +142,7 @@ export function rule14(b: Build): Finding[] {
   else f = msg(`η εκτίμηση για όλο το build είναι ${formulaW} W`, `the estimate for the whole build is ${formulaW} W`);
   // An AMD CPU went into the estimate as its TDP: say so, with the label.
   const tdp = formulaW !== null ? e.parts.find((p) => p.key === 'cpu' && p.label === TDP_LABEL) : undefined;
-  if (tdp) f = msg(`${f.el} (επεξεργαστής: ${tdp.watts} W, ${tdp.label.el})`, `${f.en} (CPU: ${tdp.watts} W, ${tdp.label.en})`);
+  if (tdp) f = msg(`${f.el} (επεξεργαστής: ${tdp.watts} W, δηλωμένο TDP)`, `${f.en} (CPU: ${tdp.watts} W, stated TDP)`);
   const need = Math.max(makerW ?? 0, formulaW ?? 0);
 
   if (makerW !== null && watts < makerW) return [finding(14, 'error', 'stated', ps,

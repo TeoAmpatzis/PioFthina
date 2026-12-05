@@ -21,7 +21,7 @@ import { guideHref } from '../../lib/guideAddress';
 import ActiveFilters from '../ActiveFilters';
 import FilterBar from '../FilterBar';
 import ProductList from './ProductList';
-import { anyDealIn, discountSort, filterCatalogue, sortCatalogue, numericValue, type CatalogueRecord } from '../../lib/catalogueFilters';
+import { anyDealIn, discountSort, filterCatalogue, filterWithout, sortCatalogue, numericValue, type CatalogueRecord } from '../../lib/catalogueFilters';
 import type { ArtCategory } from '../../ui/art';
 import { encodeOfferChoice } from '../../lib/productSelection';
 import { sortOffers } from '../../lib/offers';
@@ -187,8 +187,10 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
   const [draft, setDraft] = useState(filters);
   const wide = useMedia('(min-width: 1024px)');
   // Board: cards on a desktop, the list on a phone; decided once, on the first render, then the visitor's choice.
-  const [cardsChoice, setCards] = useState<boolean | null>(null);
-  const cards = cardsChoice ?? wide;
+  // The choice is in the address (`view=`), so a shared link opens the same view.
+  const cards = filters.view ? filters.view === 'cards' : wide;
+  const setCards = (on: boolean) => setFilters({ ...filters, view: on ? 'cards' : 'table' });
+  const medium = useMedia('(min-width: 768px)');
   const closeSheet = useCallback(() => setSheet(null), []);
   const top = useRef<HTMLDivElement>(null);
   const waiting = pick?.pending !== undefined;
@@ -213,21 +215,20 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
   const quickKey = cfg.id === 'gpu' ? 'chip' : 'model';
   const quick = useMemo(() => {
     if (picking || cfg.id === 'mobo' || !cfg.extraFilters.some((x) => x.key === quickKey)) return [];
-    const n = new Map<string, { label: string; n: number }>();
-    for (const l of data.latest.listings) {
+    const n = new Map<string, { label: string; keys: Set<string> }>();
+    for (const { listing: l } of filterWithout(data.latest.listings, filters, cfg, { extra: [quickKey] }, data.history, data.imported)) {
       const k = slug(quickKey === 'chip' ? l.chip : cfg.modelKey(l));
-      const e = n.get(k);
-      if (e) e.n++;
-      else n.set(k, { label: l.chip, n: 1 });
+      const e = n.get(k) ?? n.set(k, { label: l.chip, keys: new Set() }).get(k)!;
+      e.keys.add(cfg.modelKey(l)); // models, not listings: one model sold in six colours is one
     }
-    return [...n.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 8);
-  }, [picking, cfg, data, quickKey]);
+    return [...n.entries()].map(([k, e]): [string, { label: string; n: number }] => [k, { label: e.label, n: e.keys.size }]).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+  }, [picking, cfg, data, quickKey, filters]);
   // Motherboards (V4 R2, like the GPU tree): platform pills, then the platform's main sockets (the `sock` pills); models per pill.
   const moboPills = useMemo(() => {
     if (picking || cfg.id !== 'mobo') return null;
     const sets = new Map<string, Set<string>>();
     const add = (k: string, m: string) => (sets.get(k) ?? sets.set(k, new Set()).get(k)!).add(m);
-    for (const l of data.latest.listings) {
+    for (const { listing: l } of filterWithout(data.latest.listings, filters, cfg, { extra: ['platform'], groups: true }, data.history, data.imported)) {
       const socket = (l as unknown as MoboListing).socket;
       const m = cfg.modelKey(l);
       const platform = moboPlatform(socket);
@@ -235,7 +236,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
       if (socket && cfg.groups.includes(socket)) add(socket, m);
     }
     return new Map([...sets].map(([k, v]) => [k, v.size]));
-  }, [picking, cfg, data]);
+  }, [picking, cfg, data, filters]);
   const topModels = useMemo(() => {
     const n = new Map<string, number>();
     for (const l of data.latest.listings) n.set(cfg.modelKey(l), (n.get(cfg.modelKey(l)) ?? 0) + 1);
@@ -574,6 +575,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
             cfg={cfg}
             products={rows.slice(first, shownRows).flat()}
             cards={cards}
+            table={!cards && !pick && medium}
             pick={pick?.row}
             onReset={reset}
             emptyExtra={pick?.empty}

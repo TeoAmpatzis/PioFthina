@@ -294,6 +294,8 @@ export interface Filters {
   per: number;
   /** Pick mode (`?pick=1`, v2 step 3): the page picks a part for the build. UI state, not a filter. */
   pick: boolean;
+  /** Cards or the list/table, as the visitor chose (`view=cards|table`); null = the page's default for the screen (not a filter). */
+  view: 'cards' | 'table' | null;
   /** "Only compatible" in pick mode (`compat=0` = off); always true outside it. */
   compat: boolean;
 }

@@ -208,7 +208,7 @@ export function Tooltip({ content, children, open: forced }: { content: string; 
       <span
         id={id}
         role="tooltip"
-        className={`ui-tooltip absolute bottom-full left-1/2 z-30 mb-2 w-max -translate-x-1/2 ${shown ? 'ui-enter-pop' : 'sr-only'}`}
+        className={`ui-tooltip absolute bottom-full left-1/2 z-50 mb-2 w-max -translate-x-1/2 ${shown ? 'ui-enter-pop' : 'sr-only'}`}
       >
         {content}
       </span>

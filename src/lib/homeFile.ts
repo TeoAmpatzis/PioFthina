@@ -9,10 +9,12 @@ import type { UseKind } from './buildStore';
 import { autoFor } from './autoPick';
 import { fromColumns } from './columns';
 import { slotModels } from './builderData';
+import { HOME_MIN_SAVING } from './deals';
 import { confirmed, dealRows, HOME_MAX_DROP } from './dealsFile';
 import type { BuilderFiles } from './derive';
 import { dealIsFresh, type HomeBuild, type HomeDeal, type HomeDemo, type HomeFile } from './homeData';
 import { BUDGET_PRESETS } from './guide';
+import { oldestUpdatedAt } from './manifest';
 import { CATEGORY_LIST } from './routes';
 import { encodeShare } from './share';
 import { SLOTS, type Slot } from './slots';
@@ -102,7 +104,7 @@ export function homeFile(latest: Partial<Record<Category, Latest>>, chunks: Part
     const id = deal.cat;
     const model = deal.kind === 'confirmed' ? models.get(`${id}/${deal.slug}`) : undefined;
     const row = model?.listings.reduce<BaseListing | undefined>((m, l) => (!m || l.price < m.price ? l : m), undefined);
-    if (!model || !row?.dealRef || deal.pct > HOME_MAX_DROP || !confirmed(id, row, model.listings)) continue;
+    if (!model || !row?.dealRef || deal.pct > HOME_MAX_DROP || row.dealRef - row.price < HOME_MIN_SAVING || !confirmed(id, row, model.listings)) continue;
     const checkedAt = row.scrapedAt || latest[id]?.sources[row.source]?.updatedAt || '';
     const sourceAt = latest[id]?.sources[row.source]?.updatedAt || '';
     const date = checkedAt.slice(0, 10);
@@ -122,8 +124,8 @@ export function homeFile(latest: Partial<Record<Category, Latest>>, chunks: Part
       id, count: latest[id]?.listings.length ?? 0, models: modelCount[id] ?? 0, isNew: age >= 0 && age < NEW_DAYS * 864e5,
     };
   });
-  // The oldest source that supplies listings: a stale or failed source keeps its old data, so the page must not look fresher.
-  const updatedAt = Object.values(latest).flatMap((l) => Object.values(l?.sources ?? {}).filter((s) => s.count > 0).map((s) => s.updatedAt)).filter(Boolean).sort()[0] ?? builtAt;
+  // The oldest source that supplies listings (the one freshness rule, src/lib/manifest.ts): a stale or failed source keeps its old data, so the page must not look fresher.
+  const updatedAt = oldestUpdatedAt({ cats: latest }) ?? builtAt;
   const rows = Object.fromEntries(SLOTS.map((slot) => [slot, slots[slot] ? slotModels(slot, fromColumns(slots[slot]) as never) : []]));
   const keyLabels: Record<string, string> = {};
   for (const slot of SLOTS) for (const m of rows[slot] ?? []) if (auto.keys.includes(m.key)) keyLabels[m.key] = keyLabel(slot, m.cheapest as unknown as Row);

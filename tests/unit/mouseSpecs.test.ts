@@ -50,7 +50,7 @@ describe('mouse spec groups', () => {
     expect(specsOf('mouse', [mouse()], 'en').map((s) => s.value)).toEqual([null, null, null, null]);
     expect(specsOf('mouse', [full], 'en').map((s) => s.value)).toEqual(['Wireless and wired', '26,000 DPI', '1,000 Hz', '6 buttons']);
     expect(productSpecs('mouse', mouse(), 'en').map((s) => s.value)).toEqual([null, null, null, null]);
-    expect(productSpecs('mouse', full, 'el').map((s) => s.value)).toEqual(['Ασύρματο και ενσύρματο', '26000', '1000 Hz', '6']);
+    expect(productSpecs('mouse', full, 'el').map((s) => s.value)).toEqual(['Ασύρματο και ενσύρματο', '26000 DPI', '1000 Hz', '6']);
     const cfg = CATEGORIES.mouse as unknown as CategoryConfig<BaseListing>;
     const model = (l: MouseListing) => groupModels([l as BaseListing], cfg)[0];
     expect(keySpecs(cfg, model(mouse()), 'en')).toEqual([]);

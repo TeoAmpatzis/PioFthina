@@ -88,3 +88,23 @@ describe('pick mode in the URL', () => {
     expect(leavePick(decode('q=x'))).toEqual(decode('q=x'));
   });
 });
+
+describe('view in the URL', () => {
+  it('no view parameter = the screen default, and nothing is written for it', () => {
+    const f = decode('sort=price-asc');
+    expect(f.view).toBeNull();
+    expect(encode(f)).toBe('sort=price-asc');
+    expect(encode(defaultFilters(mobo.groups))).toBe('');
+  });
+
+  it('view=table and view=cards round-trip and survive other changes; anything else is ignored', () => {
+    expect(decode('view=table').view).toBe('table');
+    expect(encode(decode('view=table'))).toBe('view=table');
+    expect(roundTrip({ ...decode('sort=price-desc'), view: 'cards' })).toMatchObject({ view: 'cards', sort: 'price-desc' });
+    expect(decode('view=grid').view).toBeNull();
+  });
+
+  it('clearing filters keeps the chosen view', () => {
+    expect(clearedFilters({ ...decode('view=table&sale=1'), saleOnly: true }, mobo.groups, false).view).toBe('table');
+  });
+});

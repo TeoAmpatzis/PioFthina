@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { orderRange } from './priceBins';
 
 interface RangeSliderProps {
   minBound: number;
@@ -105,7 +106,7 @@ export function RangeSlider({
             value={minValue ?? ''}
             onChange={(e) => {
               const val = e.target.value === '' ? null : Math.max(0, Number(e.target.value));
-              onChange(val, maxValue ?? null);
+              onChange(...orderRange(val, maxValue ?? null));
             }}
           />
           <span className="catalogue-range-unit">{unit}</span>
@@ -121,7 +122,7 @@ export function RangeSlider({
             value={maxValue ?? ''}
             onChange={(e) => {
               const val = e.target.value === '' ? null : Math.max(0, Number(e.target.value));
-              onChange(minValue ?? null, val);
+              onChange(...orderRange(minValue ?? null, val));
             }}
           />
           <span className="catalogue-range-unit">{unit}</span>

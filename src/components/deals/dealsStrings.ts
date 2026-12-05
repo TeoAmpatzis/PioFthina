@@ -109,7 +109,7 @@ export const DEALS = {
     en: 'Loosen the filters, or save products to your list and check later whether their price fell.',
   },
   relax: { el: `Δείξε με πτώση ${MINS[0]}%+ ({n})`, en: `Show ${MINS[0]}%+ drops ({n})` },
-  reset: { el: 'Χωρίς φίλτρα ({n})', en: 'No filters ({n})' },
+  reset: { el: 'Επαναφορά φίλτρων ({n})', en: 'Reset filters ({n})' },
   allCats: { el: 'Όλες οι κατηγορίες ({n})', en: 'All categories ({n})' },
   nearest: { el: 'Πιο κοντινές τώρα', en: 'Closest now' },
 } satisfies Record<string, Text>;

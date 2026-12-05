@@ -45,7 +45,7 @@ const example = (t: { el: string; en: string }, key: string, value: string) => (
 const declared = example(DEAL.declaredHelp, '{source}', 'Skroutz');
 const usualBelow = example(PRODUCT.usualBelow, '{n}', '12');
 const compareSite = { el: 'σύγκριση τιμών', en: 'price comparison' };
-const every6 = { el: 'κάθε 6 ώρες', en: 'every 6 hours' };
+const every6 = { el: 'έως 4 φορές τη μέρα (συνήθως κάθε 6–12 ώρες)', en: 'up to 4 times a day (usually every 6–12 hours)' };
 const keep = { el: 'μέχρι να το σβήσεις', en: 'until you delete it' };
 const contactSide = (title: Text, text: Text, link: Text) => ({ title, text, link, href: '/contact' });
 

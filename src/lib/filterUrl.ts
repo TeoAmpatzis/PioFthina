@@ -67,6 +67,7 @@ export function encodeFilters<L extends BaseListing>(f: Filters, cfg: CategoryCo
   if (f.sort !== d.sort) p.set('sort', f.sort);
   if (f.page !== d.page) p.set('page', String(f.page));
   if (f.per !== d.per) p.set('per', String(f.per));
+  if (f.view) p.set('view', f.view);
   // Keep commas readable in shared links.
   return p.toString().replace(/%2C/gi, ',');
 }
@@ -116,6 +117,8 @@ export function decodeFilters<L extends BaseListing>(p: URLSearchParams, cfg: Ca
   if (sort && SORTS.includes(sort) && (sort !== 'per-tb' || cfg.capacityTb) && (sort !== 'value' || cfg.value)) f.sort = sort;
   const per = Number(p.get('per'));
   if ((PER_PAGE as readonly number[]).includes(per)) f.per = per;
+  const view = p.get('view');
+  if (view === 'cards' || view === 'table') f.view = view;
   const page = Number(p.get('page'));
   if (Number.isInteger(page) && page > 1 && page <= MAX_PAGE) f.page = page;
   return f;

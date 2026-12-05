@@ -87,6 +87,23 @@ export function filterCatalogue<L extends BaseListing>(
       .map((p) => ({ ...p, family }));
   });
 }
+/**
+ * What a quick chip or a pill counts: the products that pass every current filter except the chip's own (the `extra` keys and,
+ * for the motherboard sockets, `groups`), so a count says what ticking that chip would show, not what the whole category holds.
+ */
+export function filterWithout<L extends BaseListing>(
+  all: L[],
+  f: Filters,
+  cfg: CategoryRules<L>,
+  without: { extra?: string[]; groups?: boolean },
+  history: Record<string, DailyLow[]> = {},
+  imported: Imported = {},
+): CatalogueRecord<L>[] {
+  const extra = { ...f.extra };
+  for (const k of without.extra ?? []) delete extra[k];
+  return filterCatalogue(all, { ...f, extra, groups: without.groups ? [] : f.groups }, cfg, history, imported);
+}
+
 export function sortCatalogue<L extends BaseListing>(products: CatalogueRecord<L>[], f: Filters, cfg: CategoryConfig<L>): CatalogueRecord<L>[] {
   const families = [...new Map(products.map((p) => [p.familyKey, p.family])).values()];
   // The scores filterCatalogue attached (stable over the whole category); computed here only for a caller that sorts its own list.

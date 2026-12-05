@@ -124,6 +124,11 @@ function MoveDialog({ url, onClose }: { url: string; onClose: () => void }) {
     const d = ref.current;
     if (d && !d.open) d.showModal();
   }, []);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(null), 3000);
+    return () => clearTimeout(t);
+  }, [copied]);
   const copy = () => (navigator.clipboard?.writeText(url) ?? Promise.reject(new Error('no clipboard'))).then(() => setCopied('copied'), () => setCopied('failed'));
   return (
     <dialog ref={ref} aria-labelledby="list-move-t" onClose={onClose} onClick={(e) => onBackdrop(e, onClose)} className="ui-dialog ui-enter-pop list-dlg">
@@ -153,6 +158,11 @@ export default function MyListPage() {
   const rows: Pick<ListItem, 'cat' | 'slug'>[] = shared ?? items;
   const get = useEntries(rows);
   const [copy, setCopy] = useState<'copied' | 'failed' | null>(null);
+  useEffect(() => {
+    if (!copy) return;
+    const t = setTimeout(() => setCopy(null), 3000);
+    return () => clearTimeout(t);
+  }, [copy]);
   const [moving, setMoving] = useState(false);
   const [tab, setTab] = useState<Tab>('all');
   const [order, setOrder] = useState<Order>('saved');

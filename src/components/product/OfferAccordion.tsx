@@ -9,6 +9,7 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { mouseColourName } from '../../lib/categoryRules';
 import { formatPrice } from '../../lib/data';
+import { merchantName } from '../../lib/format';
 import { tr, useLang, type Lang } from '../../lib/i18n';
 import { availabilityOf, checkedAt, offerTotal } from '../../lib/offers';
 import { encodeOfferChoice } from '../../lib/productSelection';
@@ -27,6 +28,8 @@ import { MORE } from './productMoreStrings';
 
 /** Versions shown before «Δες και τις υπόλοιπες N» (the ProductAny board). */
 const SHOWN = 6;
+/** Offers shown per version before «Δείξε όλες (N)»: a popular card has hundreds, and the page was tens of thousands of pixels long on a phone. */
+const ROWS = 20;
 const SUB = { partner: MORE.subPartner, brand: MORE.subBrand, colour: MORE.subColour, packaging: MORE.subPackaging };
 const COL3_HEAD = { gpu: MORE.colLength, cpu: MORE.colSocket, ram: MORE.colCas, psu: MORE.colCables } as const;
 const MODULAR = { Full: MORE.modular, Semi: MORE.semi, Non: MORE.non } as Record<string, typeof MORE.modular>;
@@ -47,7 +50,7 @@ function col3Text(lang: Lang, cat: Category, v: (string | number)[]): string {
 function shopText(lang: Lang, l: BaseListing): string {
   const src = SOURCES[l.source].label;
   if (l.source === 'eshop') return src;
-  if (l.merchant) return tr(lang, MORE.shopAt).replace('{s}', l.merchant);
+  if (l.merchant) return tr(lang, MORE.shopAt).replace('{s}', merchantName(l.merchant));
   if (l.shopCount != null && l.shopCount > 1) return tr(lang, MORE.shops).replace('{n}', String(l.shopCount));
   return tr(lang, MORE.via).replace('{s}', src);
 }
@@ -83,13 +86,14 @@ export function OfferGroups({
   }, [offers, chip, cat]);
   const [open, setOpen] = useState<Set<number>>(() => new Set(openAll ? groups.map((_, i) => i) : [0]));
   const [all, setAll] = useState(openAll);
+  const [full, setFull] = useState<Set<number>>(new Set());
   const [ship, setShip] = useState(true);
   const price = (n: number) => formatPrice(n, lang);
   const head = cat in COL3_HEAD ? COL3_HEAD[cat as keyof typeof COL3_HEAD] : null;
   const shown = all ? groups : groups.slice(0, SHOWN);
   const one = groups.length === 1;
 
-  const name = (g: OfferGroup) => (g.key == null ? tr(lang, MORE.groupOther) : by === 'colour' ? tr(lang, mouseColourName(g.key)) : g.key);
+  const name = (g: OfferGroup) => (g.key == null ? tr(lang, by === 'colour' ? MORE.groupUnstated : MORE.groupOther) : by === 'colour' ? tr(lang, mouseColourName(g.key)) : g.key);
   const tags = (g: OfferGroup) =>
     [
       cat === 'gpu' && g.white && tr(lang, MORE.tagWhite),
@@ -145,6 +149,7 @@ export function OfferGroups({
           const isOpen = one || open.has(i);
           const b = best(g);
           const panel = `offers-${i}`;
+          const rows = full.has(i) ? g.offers : g.offers.slice(0, ROWS);
           return (
             <div key={g.key ?? '-'} className="product-group" data-group={g.key ?? ''} data-open={isOpen || undefined}>
               {!one && (
@@ -167,7 +172,7 @@ export function OfferGroups({
               )}
               {isOpen && (
                 <ul id={panel} className="product-olist">
-                  {g.offers.map((l, j) => {
+                  {rows.map((l, j) => {
                     const t = offerTotal(l);
                     const a = availabilityOf(l);
                     const iso = checkedAt(sources, l.source);
@@ -217,6 +222,13 @@ export function OfferGroups({
                       </li>
                     );
                   })}
+                  {rows.length < g.offers.length && (
+                    <li className="product-more">
+                      <button type="button" className="ui-btn ui-btn--secondary tap" data-more-offers onClick={() => setFull((s) => new Set(s).add(i))}>
+                        {tr(lang, MORE.showAllOffers).replace('{n}', String(g.offers.length))}
+                      </button>
+                    </li>
+                  )}
                 </ul>
               )}
             </div>

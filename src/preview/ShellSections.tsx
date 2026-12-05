@@ -142,7 +142,7 @@ export function FrameView({ view, d, setup }: { view: string; d: PreviewData; se
       <>
         <Header current={null} search={setup} prices={d.counts} />
         <main id="main" className="px-4 py-4">
-          <PartsPage current="gpu" counts={d.counts} search={setup} />
+          <PartsPage current="gpu" counts={d.counts} />
         </main>
       </>
     );

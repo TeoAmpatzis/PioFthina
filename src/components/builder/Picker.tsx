@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Check, Loader2, Search } from 'lucide-react';
 import type { AutoFile, BaseListing, CaseListing, Category, CpuListing, FanListing, StorageListing } from '../../types';
 import { CATEGORIES } from '../../lib/categories';
-import type { Model } from '../../lib/data';
+import { formatPrice, type Model } from '../../lib/data';
+import { showToast } from '../../lib/toast';
 import { SLOTS, cpuCards, type Slot } from '../../lib/builderData';
 import { prefetchSlot } from '../../lib/builderFiles';
 import { afterLargestPaint } from '../../lib/paint';
@@ -15,7 +16,7 @@ import { pickerOrder, loadAuto } from '../../lib/recommend';
 import { toUseKey } from '../../lib/useMinimums';
 import { SORTS, sorter, type SortBy } from '../../lib/wizard';
 import { pickerMatches } from '../../lib/search';
-import { T, plural, tr, type Forms, type Lang, type Text } from '../../lib/i18n';
+import { T, fill, plural, tr, type Forms, type Lang, type Text } from '../../lib/i18n';
 import { CaseFansLine } from './FanAdvice';
 import PartCard from './PartCard';
 import CpuCard from './CpuCard';
@@ -30,6 +31,7 @@ const G = {
   onlyCompatible: { el: 'Μόνο συμβατά', en: 'Only compatible' },
   verifiedOnly: { el: 'Μόνο επιβεβαιωμένα', en: 'Verified only' },
   withinBudget: { el: 'Εντός προϋπολογισμού', en: 'Within budget' },
+  overBudget: { el: 'Το build ξεπέρασε τον προϋπολογισμό κατά {x}.', en: 'This build is now {x} over your budget.' },
   airflowType: { el: 'Ροής αέρα', en: 'Airflow' },
   pressureType: { el: 'Στατικής πίεσης', en: 'Static pressure' },
   none: { el: 'Κανένα προϊόν με αυτά τα φίλτρα.', en: 'No parts match these filters.' },
@@ -177,8 +179,14 @@ export default function Picker({ slot, state, auto = null, lang, line = slot, on
 
   const chosen = (line === 'storage2' ? state.storage2 : build[slot]) as AnyModel | undefined;
   const pick = (m: AnyModel | undefined) => {
-    if (line === 'storage2') state.setStorage2(m ?? null);
-    else update({ ...build, [slot]: m });
+    const set = (x: AnyModel | undefined) => (line === 'storage2' ? state.setStorage2(x ?? null) : update({ ...build, [slot]: x }));
+    set(m);
+    // Over budget after this pick: said once, with Undo back to the previous part.
+    const over = m && left != null ? m.cheapest.price * (slot === 'fan' ? state.fanQty : 1) - left : 0;
+    if (over > 0) {
+      const say = (l: Lang) => fill(G.overBudget[l], { x: formatPrice(over, l) });
+      showToast({ el: say('el'), en: say('en') }, () => set(chosen));
+    }
     onPicked?.();
   };
   const renderCard = (r: Rated) => (

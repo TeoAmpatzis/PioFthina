@@ -1,6 +1,10 @@
 // The filter panel's price histogram (V4 R2): round-width bars over the bulk of the prices, so a few very dear offers
 // (workstation cards, server parts) no longer squeeze every other offer into the first two bars.
 
+/** A typed From above To (or the reverse) is two ends in the wrong boxes: swap them rather than filter to nothing. */
+export const orderRange = (min: number | null, max: number | null): [number | null, number | null] =>
+  min != null && max != null && min > max ? [max, min] : [min, max];
+
 /** A round bar width (1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5 or 8 × 10^k €) that gives `n` bars or a few fewer over the span. */
 export function niceStep(span: number, n: number): number {
   const raw = Math.max(span, 1) / n;

@@ -239,9 +239,9 @@ for (const lang of ['el', 'en'] as const) {
 
         if (width >= 1024) {
           await expect(page.locator('ul.catalogue-cards')).toBeVisible();
-          await expect(page.locator('ul.catalogue-rows')).toHaveCount(0);
+          await expect(page.locator('.catalogue-rows')).toHaveCount(0);
         } else {
-          await expect(page.locator('ul.catalogue-rows')).toBeVisible();
+          await expect(page.locator('.catalogue-rows')).toBeVisible();
           await expect(page.locator('ul.catalogue-cards')).toHaveCount(0);
         }
 
@@ -275,9 +275,9 @@ for (const lang of ['el', 'en'] as const) {
           await expect(page.locator('ul.catalogue-cards svg').first()).toBeVisible();
           await expectNoOverflow(page);
           await page.getByRole('radio', { name: lang === 'el' ? 'Πίνακας' : 'Table', exact: true }).click();
-          await pollLoadedImages(page, 'ul.catalogue-rows img', 2);
+          await pollLoadedImages(page, '.catalogue-rows img', 2);
         } else {
-          await pollLoadedImages(page, 'ul.catalogue-rows img', 2);
+          await pollLoadedImages(page, '.catalogue-rows img', 2);
         }
         // Missing image-index entry (Anmite AW03) must never trigger a network image request.
         expect(unexpectedRequests).toEqual([]);

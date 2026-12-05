@@ -42,6 +42,7 @@ export function defaultFilters(_groups: string[], pick = false): Filters {
     page: 1,
     per: DEFAULT_PER,
     pick,
+    view: null,
     compat: true,
   };
 }
@@ -51,7 +52,7 @@ export function defaultFilters(_groups: string[], pick = false): Filters {
  * pick mode and "Only compatible" stay (a mode, not a filter: it has no chip), and the sort with `keepSort`.
  */
 export function clearedFilters(f: Filters, groups: string[], keepSort: boolean): Filters {
-  return { ...defaultFilters(groups, f.pick), per: f.per, compat: f.compat, ...(keepSort && { sort: f.sort }) };
+  return { ...defaultFilters(groups, f.pick), per: f.per, view: f.view, compat: f.compat, ...(keepSort && { sort: f.sort }) };
 }
 
 /** How many filters differ from the defaults (shown on the phone/tablet "Filters" button). */

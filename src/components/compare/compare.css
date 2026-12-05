@@ -414,6 +414,15 @@
   width: 14px;
   height: 14px;
 }
+.cmp-manual {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  max-width: 560px;
+}
+.cmp-grp {
+  scroll-margin-top: 340px; /* the site header and the sticky table head (the jump chips scroll to the row, not its cell) */
+}
 .cmp-grp th {
   padding: 10px 16px;
   border-bottom: 1px solid rgb(var(--line));
@@ -424,7 +433,6 @@
   letter-spacing: 0.1em;
   text-align: left;
   text-transform: uppercase;
-  scroll-margin-top: 340px; /* the site header and the sticky table head */
 }
 .cmp-grp th span,
 .cmp-foot span {

@@ -339,12 +339,14 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       const low = lowOf(m);
       await page.goto(`/gpu/${m.slug}`);
       const note = page.locator('[data-price-history] [data-all-time-low]');
-      // Its lowest day is an imported Skroutz point (owner, 18/10): Skroutz's, with the day, never "from our 5 shops".
+      // Its lowest day is an imported Skroutz point (owner, 18/10): Skroutz's, never "from our 5 shops".
       expect(low).toMatchObject({ source: 'skroutz' });
-      expect(low.date).not.toBeNull();
       await expect(note).toHaveAttribute('data-all-time-low', 'skroutz', { timeout: 20_000 });
-      const date = low.date!.split('-').reverse().join('/');
-      await expect(note).toHaveText(new RegExp(`(στο Skroutz, στις|on Skroutz on) ${date}`));
+      // A dated low names its day; an undated imported low (history_imported.json `low` under every scraped day, as in the 2026-12-05 data) has no day to name.
+      if (low.date !== null) {
+        const date = low.date.split('-').reverse().join('/');
+        await expect(note).toHaveText(new RegExp(`(στο Skroutz, στις|on Skroutz on) ${date}`));
+      }
       await expect(note).not.toHaveText(/115[,.]43|5 (πηγές|shops)/);
     });
 

@@ -6,7 +6,7 @@ import { formatPrice, shortAgo } from '../../lib/format';
 import { fill, tr, useLang, type Text } from '../../lib/i18n';
 import { storedImage } from '../../lib/images';
 import { loadDeals, dealsPage, dealsQuery, filterDeals, MINS, parseDealsQuery, SORTS, type DealsQuery, type Sort } from '../../lib/dealsView';
-import { loadManifest } from '../../lib/manifest';
+import { loadManifest, oldestUpdatedAt } from '../../lib/manifest';
 import { navigate, useQuery } from '../../lib/router';
 import { CATEGORY_LIST } from '../../lib/routes';
 import { SOURCES } from '../../lib/sources';
@@ -119,8 +119,8 @@ export default function DealsPage() {
     let live = true;
     loadManifest()
       .then((m) => {
-        // The oldest category's last read: a stale category keeps its old prices, so the page must not look fresher.
-        if (live) setChecked(Object.values(m.cats).map((c) => c?.updatedAt).filter((d): d is string => !!d).sort()[0] ?? m.builtAt);
+        // The oldest source's last read (src/lib/manifest.ts): a stale source keeps its old prices, so the page must not look fresher.
+        if (live) setChecked(oldestUpdatedAt(m) ?? m.builtAt);
         return loadDeals(m.builtAt);
       })
       .then((d) => live && setRows(d.rows))
@@ -170,7 +170,7 @@ export default function DealsPage() {
           <p className="deals-lead">{tr(lang, DEALS.lead)}</p>
         </div>
         <div className="deals-stats">
-          <div className="ui-glass deals-stat"><strong className="disp num">{rows ? num(defaults.length) : '—'}</strong><span>{tr(lang, DEALS.statDeals)}</span></div>
+          <div className="ui-glass deals-stat"><strong className="disp num">{rows ? num(filtered.length) : '—'}</strong><span>{tr(lang, DEALS.statDeals)}</span></div>
           <div className="ui-glass deals-stat"><strong className="disp num">{checked ? shortAgo(checked, lang) : '—'}</strong><span>{tr(lang, DEALS.statAge)}</span></div>
         </div>
       </div>

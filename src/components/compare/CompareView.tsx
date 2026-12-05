@@ -6,6 +6,7 @@ import { Check, GitCompareArrows, Plus, RotateCw, Scale, Search, Tag, X } from '
 import { Fragment, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import type { Res } from '../../engine/data/tiers';
 import { CATEGORIES } from '../../lib/categories';
+import { staleSuggestion } from '../../lib/categoryRules';
 import { compareActivate, compareAdd, compareRemoveWithUndo, useCompare } from '../../lib/compare/session';
 import { CMP } from '../../lib/compare/strings';
 import type { CompareRef } from '../../lib/compare/refs';
@@ -35,8 +36,11 @@ import { UI } from '../../ui/strings';
 const TierLabel = lazy(() => import('../../ui/TierLabel').then((m) => ({ default: m.TierLabel })));
 
 /** ✕ / Remove: gone at once, with a toast that puts it back at its place. */
-const removeWithUndo = (ref: Parameters<typeof compareRemoveWithUndo>[0], name: string) =>
+const removeWithUndo = (ref: Parameters<typeof compareRemoveWithUndo>[0], name: string) => {
   showToast({ el: `Αφαιρέθηκε από τη σύγκριση: ${name}`, en: `Removed from the comparison: ${name}` }, compareRemoveWithUndo(ref));
+  // The ✕ that had the focus is gone: it goes to the page's heading (ComparePage, tabIndex -1), which every state keeps.
+  requestAnimationFrame(() => document.querySelector<HTMLElement>('.cmp-h1')?.focus());
+};
 
 const P = {
   empty: { el: 'Δεν υπάρχει τίποτα για σύγκριση ακόμα', en: 'Nothing to compare yet' },
@@ -70,6 +74,7 @@ const P = {
   noFit: { el: 'Δεν μπήκε στο PC: το {p} δεν ταιριάζει. {why}', en: 'Not added: {p} does not fit your build. {why}' },
   added: { el: 'Μπήκε στο PC σου: {p}.', en: 'Added to your PC: {p}.' },
   replaced: { el: 'Το {p} μπήκε στο PC σου στη θέση του {o}.', en: '{p} replaced {o} in your PC.' },
+  replacedGeneric: { el: 'Το {p} μπήκε στο PC σου στη θέση του προηγούμενου.', en: '{p} replaced the previous part in your PC.' },
   unverified: { el: 'Ο έλεγχος συμβατότητας δεν ολοκληρώθηκε.', en: 'The compatibility check did not finish.' },
   notPc: { el: 'Δεν μπαίνει στο PC Builder', en: 'Not offered in the PC Builder' },
   addCol: { el: 'Πρόσθεσε', en: 'Add' },
@@ -407,9 +412,13 @@ function ToPc({ cat, s }: { cat: Category; s: OkState }) {
     const { undo } = f.addWithUndo(slot, c, s.builtAt, sel);
     const old = action.kind === 'replace' || action.kind === 'switch' ? action.name : null;
     const o = (l: Lang) => (typeof old === 'string' ? old : old ? old[l] : '');
-    const toast = old
-      ? { el: fill(P.replaced.el, { p: c.part.name, o: o('el') }), en: fill(P.replaced.en, { p: c.part.name, o: o('en') }) }
-      : { el: fill(P.added.el, { p: c.part.name }), en: fill(P.added.en, { p: c.part.name }) };
+    // A replace whose old part has no name (case, cooler, fan, drive) is still a replace: never "Added".
+    const toast =
+      action.kind === 'replace' || action.kind === 'switch'
+        ? old
+          ? { el: fill(P.replaced.el, { p: c.part.name, o: o('el') }), en: fill(P.replaced.en, { p: c.part.name, o: o('en') }) }
+          : { el: fill(P.replacedGeneric.el, { p: c.part.name }), en: fill(P.replacedGeneric.en, { p: c.part.name }) }
+        : { el: fill(P.added.el, { p: c.part.name }), en: fill(P.added.en, { p: c.part.name }) };
     // The offer that went in: the cheapest listing of the part, by its shop (a family adds its cheapest offer's part).
     const offer = s.entry.listings.filter((l) => c.listings.includes(l.id)).sort((x, y) => x.price - y.price)[0];
     const from = offer ? { el: ` · από ${SOURCES[offer.source].label}, ${formatPrice(offer.price, 'el')}`, en: ` · from ${SOURCES[offer.source].label}, ${formatPrice(offer.price, 'en')}` } : { el: '', en: '' };
@@ -482,7 +491,11 @@ function One({ cat, s, rows, shared }: { cat: Category; s: OkState; rows: Compar
     let live = true;
     void loadData(cat)
       .then((d) => {
-        const models = groupModels(d.latest.listings, cfg as never).filter((m) => !m.pro && m.key !== s.entry.key);
+        const all = groupModels(d.latest.listings, cfg as never);
+        const me = all.find((m) => m.key === s.entry.key);
+        // Not a poor match: GPU older series, CPU two sockets older, board another socket, RAM another DDR type.
+        const older = (m: (typeof all)[number]) => !!me && (cat === 'mobo' || m.group === me.group) && staleSuggestion(cat, me.cheapest as never, m.cheapest as never);
+        const models = all.filter((m) => !m.pro && m.key !== s.entry.key && !older(m));
         const pick = models
           .sort((a, b) => Math.abs(a.cheapest.price - head.amount) - Math.abs(b.cheapest.price - head.amount))
           .slice(0, 3)

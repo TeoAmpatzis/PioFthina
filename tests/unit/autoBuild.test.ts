@@ -2,7 +2,7 @@
 // today's real data is scripts/checks/auto-build.test.mts.
 import { describe, expect, it } from 'vitest';
 import { evaluate, powerEstimate } from '../../src/engine';
-import { AUTO_GRID, autoCandidates, autoFiles, bestFor, cheapestPick, type AutoModels } from '../../src/lib/autoBuild';
+import { AUTO_GRID, autoCandidates, autoFiles, bestFor, cheapestPick, NO_CARD_CPU_TIER_CAP, type AutoModels, type AutoPick } from '../../src/lib/autoBuild';
 import { partOf } from '../../src/lib/builderEngine';
 import { autoFor } from '../../src/lib/recommend';
 import type { Model } from '../../src/lib/data';
@@ -85,6 +85,14 @@ describe('autoCandidates + bestFor (answers 5–6)', () => {
     const p = bestFor(autoCandidates(models, 'everyday'), 5000)!;
     expect(p.parts.gpu).toBeUndefined();
     expect(p.gpuTier).toBe(0);
+  });
+  it('bestFor: a CPU cap skips stronger chips, and yields when nothing else fits', () => {
+    const pick = (cpuTier: number, total: number) => ({ cpuTier, gpuTier: 0, total, parts: {} }) as unknown as AutoPick;
+    const cands = [pick(10, 900), pick(5, 600), pick(6, 700)];
+    expect(bestFor(cands, 5000)!.cpuTier).toBe(10);
+    expect(bestFor(cands, 5000, NO_CARD_CPU_TIER_CAP)!.cpuTier).toBe(6);
+    expect(bestFor(cands, 650, NO_CARD_CPU_TIER_CAP)!.cpuTier).toBe(5);
+    expect(bestFor([pick(10, 900)], 5000, NO_CARD_CPU_TIER_CAP)!.cpuTier).toBe(10); // only a strong chip fits: no build is lost
   });
   it('gaming 1440p: 32 GB of RAM and a 12 GB+ card', () => {
     const p = cheapestPick(autoCandidates(models, 'gaming-1440p'))!;

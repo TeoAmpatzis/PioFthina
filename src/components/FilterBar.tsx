@@ -53,13 +53,13 @@ function Section({ title, help, picked, closed, children }: { title: string; hel
   const [open, setOpen] = useState(!closed || (picked ?? 0) > 0);
   return (
     <section className="cv-sec">
-      <h3>
+      <h2>
         <button type="button" className="cv-sec__head" aria-expanded={open} onClick={() => setOpen(!open)}>
           <span>{title}</span>
           {picked ? <span className="cv-sec__n ui-grad" aria-hidden="true">{picked}</span> : null}
           <ChevronDown size={16} aria-hidden="true" className="cv-sec__chev" />
         </button>
-      </h3>
+      </h2>
       <div hidden={!open} className="cv-sec__body">
         {help && <p className="cv-sec__help">{help}</p>}
         {children}
@@ -178,7 +178,7 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
         </div>
         <section className="cv-sec cv-price">
           <div className="cv-price__head">
-            <h3>{t(CV.price)}</h3>
+            <h2>{t(CV.price)}</h2>
             <span>{anyPrice ? t(CV.allPrices) : `${f.minPrice != null ? money(f.minPrice) : money(priceMin)} – ${f.maxPrice != null ? money(f.maxPrice) : money(priceMax)}`}</span>
           </div>
           {prices && prices.length > 0 && (

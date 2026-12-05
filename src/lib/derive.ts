@@ -133,7 +133,7 @@ const shiftDay = (day: string, days: number) => new Date(Date.parse(`${day}T00:0
 /**
  * The daily lows the table needs from a model's history, chosen so that `allTimeLow` and the week
  * change (the catalogue rows) give exactly the same result as with the full history on the build day and the
- * day after (builds run every 6 hours): the first point (start of the history), the lowest point
+ * day after (a build follows each data commit, up to 4 a day): the first point (start of the history), the lowest point
  * before `day`, every point from `day` on, and the points the 7-day comparison can land on.
  */
 export function reduceHistory(points: DailyLow[], day: string): [string, number][] {

@@ -3,6 +3,7 @@ import type { BaseListing } from '../../types';
 import type { AnyModel, BuilderState } from '../../lib/builderState';
 import type { Line } from '../../lib/buildStore';
 import { formatPrice } from '../../lib/data';
+import { merchantName } from '../../lib/format';
 import { tr, type Lang } from '../../lib/i18n';
 import { BUILDER as B } from '../../ui/builderStrings';
 import { T } from '../../lib/i18n';
@@ -38,7 +39,7 @@ export default function ShopChoice({ state, line, model, lang }: { state: Builde
         const resolved = resolveLine(line, model, line === 'fan' ? state.fanQty : 1, choice, rows);
         return <div key={choice} className="flex min-w-0 flex-wrap items-center gap-2 border-t border-line py-1">
           <button type="button" aria-pressed={resolveOfferChoice(rows, state.offers[line] ?? '') === row} className="tap flex min-w-0 flex-1 flex-wrap items-center gap-2 rounded-lg px-2 text-left ring-inset hover:bg-hover aria-pressed:bg-brand-subtle aria-pressed:ring-1 aria-pressed:ring-brand-subtle-line" onClick={() => state.chooseOffer(line, model, choice)}>
-            <span className="font-semibold tabular-nums">{formatPrice(row.price, lang)}</span><SourceBadge source={row.source} /><span className="break-words text-xs text-muted">{resolved.offer.merchant}</span><ShipNote m={{ ...model, cheapest: resolved.offer }} lang={lang} />
+            <span className="font-semibold tabular-nums">{formatPrice(row.price, lang)}</span><SourceBadge source={row.source} /><span className="break-words text-xs text-muted">{resolved.offer.merchant && merchantName(resolved.offer.merchant)}</span><ShipNote m={{ ...model, cheapest: resolved.offer }} lang={lang} />
           </button>
           <a className="tap px-2 text-accent hover:underline" href={row.url} target="_blank" rel="noopener noreferrer">{tr(lang, B.shopLink)}</a>
         </div>;

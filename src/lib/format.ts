@@ -51,3 +51,14 @@ export function timeAgo(iso: string | null | undefined, lang: Lang): string {
   if (h < 48) return rtf.format(-h, 'hour');
   return rtf.format(-Math.round(h / 24), 'day');
 }
+
+const merchantKey = (m: string) => m.toLowerCase().replace(/[^a-z0-9]/g, '');
+// One spelling for the shops the sources write more than one way (2026-12: "Allaboutoffice" / "All About Office"),
+// found by comparing the stored `merchant` names; a new variant needs its name added here.
+const MERCHANTS = new Map(
+  ['t-Support', 'MG Manager', 'My24shop', 'CosmoMarket', 'Houseshop', 'Best-offer', 'e-Gate', 'Infoworld', 'Diogenistore', 'PcLoot', 'The Console Club', '3dMall',
+    'Computer Data', 'TechFace', 'All About Office', 'Ggalaxy', 'TerrabyteNet', 'Web-Toner', 'Astrongameclub', 'Locoshop', 'ThinkScreen', 'UniMax', 'Easy Buy',
+    'PcUniverse', 'YouHou', 'PowerUser', 'Alarms-market'].map((n) => [merchantKey(n), n]),
+);
+/** A shop's name as shown: spelling variants of one shop (stored in the data as scraped) look the same. */
+export const merchantName = (m: string): string => MERCHANTS.get(merchantKey(m)) ?? m;

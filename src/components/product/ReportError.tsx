@@ -15,13 +15,13 @@ export function ReportError({ name }: { name: string }) {
   usePath(); // re-renders when the address changes, so the rendered link follows it
   // The address at the moment of use (filters and redirects change it without a render): refreshed on hover, focus and click.
   const refresh = (e: { currentTarget: HTMLAnchorElement }) => {
-    e.currentTarget.href = reportHref(name, location.href);
+    e.currentTarget.href = reportHref(name, location.origin + location.pathname);
   };
   return (
     <section aria-label={tr(lang, MORE.correction)} className="product-correction ui-card">
       <p className="text-sm text-muted">{tr(lang, MORE.correction)}</p>
       <a
-        href={reportHref(name, location.href)}
+        href={reportHref(name, location.origin + location.pathname)}
         onPointerEnter={refresh}
         onFocus={refresh}
         onClick={refresh}

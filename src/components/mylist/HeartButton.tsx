@@ -26,7 +26,10 @@ export function HeartButton({ cat, slug, price, name, labels }: { cat: Category;
       data-heart={`${cat}/${slug}`}
       className={labels ? 'ui-btn ui-btn--secondary tap' : `ui-btn ui-btn--ghost ui-btn--icon tap-square h-11 w-11 ${on ? 'text-heart' : ''}`}
       onClick={() => {
-        if (toggle({ cat, slug, savedPrice: price }) === 'full') showToast(LIST.heartFull);
+        const item = { cat, slug, savedPrice: price };
+        const res = toggle(item);
+        if (res === 'full') showToast(LIST.heartFull);
+        else if (res === 'added') showToast(LIST.saved, () => toggle(item));
       }}
     >
       <Heart className={`h-5 w-5 ${labels ? 'text-heart' : ''}`} fill={on ? 'currentColor' : 'none'} aria-hidden="true" />

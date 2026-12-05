@@ -2,7 +2,8 @@ import type { BaseListing } from '../../types';
 import { lazy, Suspense, type ReactNode } from 'react';
 import type { CategoryConfig } from '../../lib/categories';
 import type { CatalogueRecord } from '../../lib/catalogueFilters';
-import { saleOf, type Model } from '../../lib/data';
+import { MAX_DROP } from '../../lib/deals';
+import { mostCommon, saleOf, type Model } from '../../lib/data';
 import { headlinePrice } from '../../lib/priceHeadline';
 import { productHref } from '../../lib/productSelection';
 import { CompareButton } from '../compare/CompareButton';
@@ -52,9 +53,12 @@ interface Props<L extends BaseListing> {
   chg?: Record<string, number>;
   /** V4: the models with the most offers (badge «N τιμές» on their card). */
   top?: Set<string>;
+  /** Table view (not cards, not pick, from 768 px): a real <table> with column headers instead of the compact list. */
+  table?: boolean;
 }
-export default function ProductList<L extends BaseListing>({ cfg, products, cards, pick, onReset, emptyExtra, photos, chg, top }: Props<L>) {
+export default function ProductList<L extends BaseListing>({ cfg, products, cards, pick, onReset, emptyExtra, photos, chg, top, table }: Props<L>) {
   const lang = useLang();
+  const th = (x: Parameters<typeof tr>[1]) => tr(lang, x);
   if (!products.length)
     return (
       <div className="catalogue-empty">
@@ -71,8 +75,8 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
     else rows.push([p]);
   }
   const tier = cfg.id === 'gpu' || cfg.id === 'cpu' ? cfg.id : null;
-  return (
-    <ul className={cards ? 'catalogue-cards' : 'catalogue-rows'}>
+  const body = (
+    <>
       {rows.map((group) => {
         // Decision 10 over the offers that passed the filters: the row's price is one of the offers it stands for.
         const head = headlinePrice(group.map((p) => p.listing))!;
@@ -82,7 +86,7 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         const row = pick?.({ ...family, listings: [l], cheapest: l });
         const extra = row?.listing?.(l) ?? row;
         const sale = saleOf(group.map((r) => r.listing), l);
-        const badges = badgeFor({ confirmed: sale != null, declared: (l.drop ?? 0) > 0, low: l.lowestSince != null && l.price <= family.cheapest.price + 0.005 });
+        const badges = badgeFor({ confirmed: sale != null, declared: (l.drop ?? 0) > 0 && l.drop! <= MAX_DROP, low: l.lowestSince != null && l.price <= family.cheapest.price + 0.005 });
         const name = pick ? l.title || l.chip : family.chip;
         const gpu = l as BaseListing & { vram?: number; memType?: string | null };
         const t = (x: Parameters<typeof tr>[1]) => tr(lang, x);
@@ -90,75 +94,112 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         const sources = new Set(group.map((r) => r.listing.source)).size;
         const partners = cfg.id === 'gpu' ? new Set(group.map((r) => (r.listing as BaseListing & { partner?: string }).partner).filter(Boolean)).size : 0;
         const change = chg?.[family.key];
-        const known = [cfg.id === 'gpu' && gpu.vram ? `${gpu.vram} GB ${gpu.memType ?? ''}`.trim() : '', ...productSpecs(cfg.id, l, lang).map((s) => s.value)]
+        // A card's length is the model's most common one, as on the product page (ui/specs.ts), not the cheapest listing's.
+        const specOf = cfg.id === 'gpu' && !pick ? { ...l, lengthMm: mostCommon(family.listings.map((x) => (x as BaseListing & { lengthMm?: number | null }).lengthMm)) } : l;
+        const known = [cfg.id === 'gpu' && gpu.vram ? `${gpu.vram} GB ${gpu.memType ?? ''}`.trim() : '', ...productSpecs(cfg.id, specOf, lang).map((s) => s.value)]
           .filter(Boolean)
           .slice(0, 3)
           .join(' · ');
-        return (
-          <li className={`catalogue-item${cards ? (pick ? '' : ' cv-item') : ' cv-row'}${pick ? ' catalogue-item--pick' : ''}${extra?.dim ? ' opacity-50' : ''}`} key={pick ? p.key : p.familyKey} data-product-key={pick ? p.key : p.familyKey}>
-            <span className="cv-art">
-              <Photo image={productImage(cfg.id, family.key, photos?.has(family.key) ?? false)} size={cards ? 'lg' : 'md'} icon={cfg.icon} alt="" />
-              {cards && !pick && top?.has(family.key) && <span className="cv-art__n">{t(CV.prices(group.length))}</span>}
-            </span>
-            <div className="catalogue-main">
-              {cards && (
-                <p className="cv-brand">
-                  {l.brand}
-                  {partners > 1 ? ` · ${t(CV.makers(partners))}` : ` · ${t(CV.prices(group.length))}`}
-                </p>
-              )}
-              <a data-product-link href={href} title={name}>
-                {name}
-              </a>
-              {/* Nothing stated: a quiet «—» (the page's one notice says what it means, CategoryLayout). */}
-              <p className="catalogue-specs">{known || '—'}</p>
-              {tier && (
-                <span className="catalogue-tier">
-                  <Suspense fallback={null}>
-                    <CatalogueTier kind={tier} chip={l.chip} res="1440p" vram={gpu.vram} />
-                  </Suspense>
-                </span>
-              )}
-              {(badges.length > 0 || row?.badge) && (
-                <span className="catalogue-badges">
-                  {badges.map((b) =>
-                    b === 'confirmed' ? <DealBadge key={b} kind={b} pct={sale!.pct} /> : b === 'declared' ? <DealBadge key={b} kind={b} pct={l.drop!} source={l.source} /> : <DealBadge key={b} kind={b} />,
-                  )}
-                  {row?.badge}
-                </span>
-              )}
-            </div>
-            <div className="catalogue-price">
-              <PriceBlock headline={head} dealPct={sale?.pct} size="md" />
-              {!pick && <p className="cv-count">{t(CV.pricesFrom(group.length, sources))}</p>}
-            </div>
-            {!cards && !pick && (
-              <span className={`cv-chg${change == null || change === 0 ? ' cv-chg--none' : change > 0 ? ' cv-chg--up' : ' cv-chg--down'}`} title={t(CV.day30)}>
-                <span className="sr-only">{t(CV.day30)}: </span>
-                {change == null ? (
-                  <>
-                    —<span className="sr-only">{t(CV.noBase)}</span>
-                  </>
-                ) : change === 0 ? (
-                  '0%'
-                ) : (
-                  `${change > 0 ? '+' : '−'}${Math.abs(change)}%`
-                )}
+        const key = pick ? p.key : p.familyKey;
+        const cls = `catalogue-item${cards ? (pick ? '' : ' cv-item') : ' cv-row'}${pick ? ' catalogue-item--pick' : ''}${extra?.dim ? ' opacity-50' : ''}`;
+        const art = (
+          <span className="cv-art">
+            <Photo image={productImage(cfg.id, family.key, photos?.has(family.key) ?? false)} size={cards ? 'lg' : 'md'} icon={cfg.icon} alt="" />
+            {cards && !pick && top?.has(family.key) && <span className="cv-art__n">{t(CV.prices(group.length))}</span>}
+          </span>
+        );
+        const main = (
+          <div className="catalogue-main">
+            {cards && (
+              <p className="cv-brand">
+                {l.brand}
+                {partners > 1 ? ` · ${t(CV.makers(partners))}` : pick ? ` · ${t(CV.prices(group.length))}` : ''}
+              </p>
+            )}
+            <a data-product-link href={href} title={name}>
+              {name}
+            </a>
+            {/* Nothing stated: a quiet «—» (the page's one notice says what it means, CategoryLayout). */}
+            <p className="catalogue-specs">{known || '—'}</p>
+            {tier && (
+              <span className="catalogue-tier">
+                <Suspense fallback={null}>
+                  <CatalogueTier kind={tier} chip={l.chip} res="1440p" vram={gpu.vram} />
+                </Suspense>
               </span>
             )}
-            <div className="catalogue-action">
-              {/* The builder's picker (`pick`) has "Add to build" here instead. */}
-              {extra?.extra ?? (
-                <>
-                  <span className="catalogue-heart">
-                    <Suspense fallback={null}>
-                      <HeartButton cat={cfg.id} slug={p.familySlug} price={family.cheapest.price} name={name} />
-                    </Suspense>
-                  </span>
-                  <CompareButton iconOnly item={{ cat: cfg.id, slug: p.familySlug }} name={name} />
-                </>
-              )}
-            </div>
+            {(badges.length > 0 || row?.badge) && (
+              <span className="catalogue-badges">
+                {badges.map((b) =>
+                  b === 'confirmed' ? <DealBadge key={b} kind={b} pct={sale!.pct} /> : b === 'declared' ? <DealBadge key={b} kind={b} pct={l.drop!} source={l.source} /> : <DealBadge key={b} kind={b} />,
+                )}
+                {row?.badge}
+              </span>
+            )}
+          </div>
+        );
+        const price = (
+          <div className="catalogue-price">
+            <PriceBlock headline={head} dealPct={sale?.pct} size="md" />
+            {!pick && <p className="cv-count">{t(CV.pricesFrom(group.length, sources))}</p>}
+          </div>
+        );
+        // In the table the column header says «30d»; the pill keeps its own label only in the list.
+        const chgPill = (
+          <span className={`cv-chg${change == null || change === 0 ? ' cv-chg--none' : change > 0 ? ' cv-chg--up' : ' cv-chg--down'}`} title={t(CV.day30)}>
+            <span className="sr-only">{t(CV.day30)}: </span>
+            {!table && (
+              <span className="cv-chg__l" aria-hidden="true">
+                {t(CV.day30Short)}
+              </span>
+            )}
+            {change == null ? (
+              <>
+                —<span className="sr-only">{t(CV.noBase)}</span>
+              </>
+            ) : change === 0 ? (
+              '0%'
+            ) : (
+              `${change > 0 ? '+' : '−'}${Math.abs(change)}%`
+            )}
+          </span>
+        );
+        const action = (
+          <div className="catalogue-action">
+            {/* The builder's picker (`pick`) has "Add to build" here instead. */}
+            {extra?.extra ?? (
+              <>
+                <span className="catalogue-heart">
+                  <Suspense fallback={null}>
+                    <HeartButton cat={cfg.id} slug={p.familySlug} price={family.cheapest.price} name={name} />
+                  </Suspense>
+                </span>
+                <CompareButton iconOnly item={{ cat: cfg.id, slug: p.familySlug }} name={name} />
+              </>
+            )}
+          </div>
+        );
+        if (table)
+          return (
+            <tr className={cls} key={key} data-product-key={key}>
+              <td className="cv-td-prod">
+                <div className="cv-prod">
+                  {art}
+                  {main}
+                </div>
+              </td>
+              <td className="cv-td-chg">{chgPill}</td>
+              <td className="cv-td-price">{price}</td>
+              <td className="cv-td-act">{action}</td>
+            </tr>
+          );
+        return (
+          <li className={cls} key={key} data-product-key={key}>
+            {art}
+            {main}
+            {price}
+            {!cards && !pick && chgPill}
+            {action}
             {cards && !pick && (
               <a className="cv-cta" href={href} tabIndex={-1} aria-hidden="true">
                 {t(CV.see(group.length))}
@@ -167,6 +208,23 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
           </li>
         );
       })}
-    </ul>
+    </>
   );
+  if (table)
+    return (
+      <table className="catalogue-rows catalogue-table">
+        <thead>
+          <tr>
+            <th scope="col">{th(CV.product)}</th>
+            <th scope="col">{th(CV.day30Short)}</th>
+            <th scope="col">{th(CV.lowestPrice)}</th>
+            <th scope="col">
+              <span className="sr-only">{th(CV.actions)}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>{body}</tbody>
+      </table>
+    );
+  return <ul className={cards ? 'catalogue-cards' : 'catalogue-rows'}>{body}</ul>;
 }

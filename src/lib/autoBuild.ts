@@ -262,12 +262,21 @@ function fansFor(b: Build, parts: Part[], watts: number | null, fans: AnyModel[]
   return null;
 }
 
-/** The build for a budget: the best card tier, then CPU tier, then the lower price; null when none fits the budget. */
-export function bestFor(cands: AutoPick[], budget: number): AutoPick | null {
+/** A use that needs no card (office): the strongest CPU it gets, so a budget slider still moves it but not to a gaming chip (owner may tune, 2026-12-05). */
+export const NO_CARD_CPU_TIER_CAP = 6;
+
+/**
+ * The build for a budget: the best card tier, then CPU tier, then the lower price; null when none fits the budget.
+ * `cpuCap`: candidates above this CPU tier are skipped while any other fits (a use that needs no card).
+ */
+export function bestFor(cands: AutoPick[], budget: number, cpuCap = Infinity): AutoPick | null {
   let best: AutoPick | null = null;
-  for (const p of cands) {
-    if (p.total > budget) continue;
-    if (!best || p.gpuTier > best.gpuTier || (p.gpuTier === best.gpuTier && (p.cpuTier > best.cpuTier || (p.cpuTier === best.cpuTier && p.total < best.total)))) best = p;
+  for (const capped of [true, false]) {
+    for (const p of cands) {
+      if (p.total > budget || (capped && p.cpuTier > cpuCap)) continue;
+      if (!best || p.gpuTier > best.gpuTier || (p.gpuTier === best.gpuTier && (p.cpuTier > best.cpuTier || (p.cpuTier === best.cpuTier && p.total < best.total)))) best = p;
+    }
+    if (best) break;
   }
   return best;
 }
@@ -299,7 +308,7 @@ export function autoFiles(models: AutoModels, builtAt: string, ctx: Context = {}
     min[use] = low ? buildIndex.get(low)! : -1;
     uses[use] = [];
     for (let budget = AUTO_GRID.from; budget <= AUTO_GRID.to; budget += AUTO_GRID.step) {
-      const p = bestFor(cands, budget);
+      const p = bestFor(cands, budget, USE_MINIMUMS[same].card === 'no' ? NO_CARD_CPU_TIER_CAP : Infinity);
       if (!p) {
         uses[use].push(-1);
         continue;

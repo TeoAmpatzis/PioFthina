@@ -24,6 +24,9 @@ export const CV = {
   view: { el: 'Προβολή', en: 'View' },
   cards: { el: 'Κάρτες', en: 'Cards' },
   table: { el: 'Πίνακας', en: 'Table' },
+  product: { el: 'Προϊόν', en: 'Product' },
+  lowestPrice: { el: 'Χαμηλότερη τιμή', en: 'Lowest price' },
+  actions: { el: 'Ενέργειες', en: 'Actions' },
   list: { el: 'Λίστα', en: 'List' },
   prices: (n: number): Text => ({ el: `${n} ${n === 1 ? 'τιμή' : 'τιμές'}`, en: `${n} ${n === 1 ? 'price' : 'prices'}` }),
   pricesFrom: (n: number, s: number): Text => ({
@@ -36,6 +39,7 @@ export const CV = {
   show: (n: string): Text => ({ el: `Δείξε ${n} μοντέλα`, en: `Show ${n} models` }),
   offersLine: (n: string): Text => ({ el: `${n} προσφορές · το πλήθος αλλάζει καθώς διαλέγεις`, en: `${n} offers · the number changes as you pick` }),
   day30: { el: '30 ημέρες', en: '30 days' },
+  day30Short: { el: '30ημ.', en: '30d' },
   noBase: { el: 'δεν έχουμε τιμή πριν από 30 ημέρες', en: 'no price from 30 days ago yet' },
   last30: { el: 'Τις τελευταίες 30 ημέρες:', en: 'In the last 30 days:' },
   isNew: { el: 'νέο', en: 'new' },

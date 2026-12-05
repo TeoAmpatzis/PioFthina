@@ -201,17 +201,17 @@ test.describe('phone navigation', () => {
     await page.goto('/parts');
     await barSettled(page);
     const main = page.locator('main');
-    await expect(main.locator('li a:visible')).toHaveCount(0);
+    await expect(main.locator('ul li a:visible')).toHaveCount(0);
     const family = main.getByRole('button', { name: /Περιφερειακά/ });
     expect((await family.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     await family.click();
     await expect(page).toHaveURL(/\/parts$/);
-    await expect(main.locator('li a:visible')).toHaveCount(4);
+    await expect(main.locator('ul li a:visible')).toHaveCount(4);
     for (const c of ['monitor', 'mouse', 'headphones', 'mousepad']) await expect(main.locator(`a[href="/${c}"]`)).toBeVisible();
     expect(await noOverflow(page)).toBe(true);
     await expect(family).toHaveAttribute('aria-expanded', 'true');
     await family.click();
-    await expect(main.locator('li a:visible')).toHaveCount(0);
+    await expect(main.locator('ul li a:visible')).toHaveCount(0);
   });
 
   test('Φτιάξε PC opens a sheet with the guide and the builder', async ({ page }) => {
