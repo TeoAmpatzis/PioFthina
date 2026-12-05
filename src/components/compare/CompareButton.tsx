@@ -24,11 +24,14 @@ export function CompareButton({ item, name, iconOnly = false }: { item: CompareR
       iconOnly={iconOnly}
       aria-pressed={on}
       title={iconOnly ? label : undefined}
+      aria-label={iconOnly ? label : undefined}
       data-compare-ref={encodeRef(item)}
       className={on ? 'text-accent ring-1 ring-accent' : undefined}
       onClick={() => (on ? compareRemove(item) : compareAdd(item))}
     >
       {iconOnly ? label : tr(lang, on ? CMP.added : CMP.add)}
+      {/* Card view only (v4.css shows it where the card has room); the name above already holds these words. */}
+      {iconOnly && <span className="cmp-btn__text" aria-hidden="true">{tr(lang, CMP.add)}</span>}
     </Button>
   );
 }

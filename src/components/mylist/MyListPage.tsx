@@ -190,7 +190,7 @@ export default function MyListPage() {
     if (shared) return [];
     try {
       // The compare tray's key (lib/compare/store.ts STORAGE_KEY), read here without its code (refs pull the registry: +10 KB).
-      const groups: unknown = (JSON.parse(localStorage.getItem('bdCompare:v1') ?? '{}') as { groups?: unknown }).groups;
+      const groups: unknown = (JSON.parse(localStorage.getItem('pfCompare:v1') ?? localStorage.getItem('bdCompare:v1') ?? '{}') as { groups?: unknown }).groups;
       if (!groups || typeof groups !== 'object') return [];
       return (Object.entries(groups) as [Category, unknown][]).filter((e): e is [Category, unknown[]] => CATEGORY_LIST.includes(e[0]) && Array.isArray(e[1]) && e[1].length > 0);
     } catch {

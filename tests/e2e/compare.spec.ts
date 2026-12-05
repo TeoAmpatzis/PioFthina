@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 const rows = '[data-product-key]';
 const tray = '[data-compare-tray]';
 const add = (page: Page, n: number) => page.locator(`${rows} [data-compare-ref]`).nth(n).click();
-const stored = (page: Page) => page.evaluate(() => localStorage.getItem('bdCompare:v1'));
+const stored = (page: Page) => page.evaluate(() => localStorage.getItem('pfCompare:v1'));
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('lang', 'en'));
@@ -100,7 +100,7 @@ test('no word for "best" on the compare page, in either language', async ({ page
     await page.addInitScript((l) => localStorage.setItem('lang', l), lang);
     await page.goto('/gpu');
     await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
-    await page.evaluate(() => localStorage.removeItem('bdCompare:v1'));
+    await page.evaluate(() => localStorage.removeItem('pfCompare:v1'));
     await page.reload();
     await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
     await add(page, 0);
@@ -165,7 +165,7 @@ test('the lowest-price badge sits beside the smallest shown price, and the page 
 test('works with blocked storage (this tab only)', async ({ page }) => {
   await page.addInitScript(() => {
     Storage.prototype.setItem = function (k: string, v: string) {
-      if (k === 'bdCompare:v1') throw new Error('blocked');
+      if (k === 'pfCompare:v1') throw new Error('blocked');
       return Object.getPrototypeOf(this).setItem?.call(this, k, v);
     };
   });
@@ -228,7 +228,7 @@ for (const cat of ['gpu', 'cpu', 'mobo', 'ram', 'storage', 'psu', 'case', 'fan',
         await page.setViewportSize({ width, height: 900 });
         await page.goto(`/${cat}`);
         await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
-        await page.evaluate(() => localStorage.removeItem('bdCompare:v1'));
+        await page.evaluate(() => localStorage.removeItem('pfCompare:v1'));
         await page.reload();
         await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
         await add(page, 0);

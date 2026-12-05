@@ -2,7 +2,9 @@ import type { Category } from '../../types';
 import { decodeRef, encodeRef, isComparable, MAX_ITEMS, type CompareRef } from './refs';
 
 /** localStorage key; the version is in the key and in the data, so a new format never reads an old one. */
-export const STORAGE_KEY = 'bdCompare:v1';
+export const STORAGE_KEY = 'pfCompare:v1';
+/** The key of the product's old name: read once, moved to STORAGE_KEY, removed (readState). */
+export const LEGACY_KEY = 'bdCompare:v1';
 /** At most this many categories hold items at once (one group per category). */
 export const MAX_GROUPS = 3;
 
@@ -101,9 +103,19 @@ const serialize = (s: CompareState) =>
   JSON.stringify({ v: 1, active: s.active, groups: Object.fromEntries(Object.entries(s.groups).map(([cat, refs]) => [cat, refs!.map(encodeRef)])) });
 
 /** Storage can be missing or blocked (private windows, cleared site data): reading then gives an empty state. */
-export function readState(storage: Pick<Storage, 'getItem'> | undefined): CompareState {
+export function readState(storage: (Pick<Storage, 'getItem'> & Partial<Pick<Storage, 'setItem' | 'removeItem'>>) | undefined): CompareState {
   try {
-    return parseStored(storage?.getItem(STORAGE_KEY) ?? '');
+    let text = storage?.getItem(STORAGE_KEY);
+    if (text == null) {
+      const old = storage?.getItem(LEGACY_KEY);
+      if (old != null) {
+        text = old;
+        // Moved only when the new key was saved; blocked storage throws before the old one goes.
+        storage!.setItem?.(STORAGE_KEY, old);
+        storage!.removeItem?.(LEGACY_KEY);
+      }
+    }
+    return parseStored(text ?? '');
   } catch {
     return emptyState();
   }

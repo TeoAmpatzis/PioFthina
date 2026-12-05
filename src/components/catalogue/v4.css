@@ -550,6 +550,27 @@
   display: grid;
   place-items: center;
 }
+.cmp-btn__text {
+  display: none;
+}
+/* Card view: the Compare word beside the icon where the card has room (hidden on the narrowest cards). */
+.cv-item .catalogue-action .ui-btn--icon:has(.cmp-btn__text) {
+  width: auto;
+  gap: 6px;
+  padding: 0 12px;
+}
+.cv-item .catalogue-action .cmp-btn__text {
+  display: inline;
+}
+@media (max-width: 479px) {
+  .cv-item .catalogue-action .ui-btn--icon:has(.cmp-btn__text) {
+    width: 44px;
+    padding: 0;
+  }
+  .cv-item .catalogue-action .cmp-btn__text {
+    display: none;
+  }
+}
 .cv-item .catalogue-action .ui-btn {
   position: relative;
   z-index: 1;

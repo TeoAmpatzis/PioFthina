@@ -174,14 +174,15 @@
 .catalogue-filter-option {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   min-height: 28px;
   cursor: pointer;
 }
 .catalogue-filter-option input {
   accent-color: rgb(var(--accent));
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
   flex: none;
 }
 .catalogue-filter-option > span:first-of-type {

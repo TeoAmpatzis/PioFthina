@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CompareRef } from '../../../src/lib/compare/refs';
 import {
-  addRef, clearGroup, emptyState, MAX_GROUPS, parseStored, readState, removeRef, replaceRef, restoreGroup, restoreRef, setActive, STORAGE_KEY, writeState, type CompareState,
+  addRef, clearGroup, emptyState, MAX_GROUPS, parseStored, readState, removeRef, replaceRef, restoreGroup, restoreRef, setActive, LEGACY_KEY, STORAGE_KEY, writeState, type CompareState,
 } from '../../../src/lib/compare/store';
 
 const ref = (cat: CompareRef['cat'], slug: string, id?: string): CompareRef => ({ cat, slug, ...(id ? { selection: { source: 'skroutz' as const, id } } : {}) });
@@ -143,5 +143,19 @@ describe('restoreGroup (Undo of the tray Clear)', () => {
     s = clearGroup(s, 'gpu');
     s = addRef(s, ref('gpu', 'z')).state;
     expect(restoreGroup(s, 'gpu', refs)).toBe(s);
+  });
+
+  it('moves the old key to the new one once: new key wins, old key is removed', () => {
+    const good: CompareState = { v: 1, active: 'gpu', groups: { gpu: [ref('gpu', 'a'), ref('gpu', 'b', '7')] } };
+    const data = new Map<string, string>();
+    const st = { data, getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v), removeItem: (k: string) => void data.delete(k) } as unknown as Storage & { data: Map<string, string> };
+    writeState(st, good);
+    st.data.set(LEGACY_KEY, st.data.get(STORAGE_KEY)!);
+    st.data.delete(STORAGE_KEY);
+    expect(readState(st)).toEqual(good);
+    expect(st.data.has(LEGACY_KEY)).toBe(false);
+    expect(st.data.has(STORAGE_KEY)).toBe(true);
+    st.data.set(LEGACY_KEY, '{"v":1,"active":null,"groups":{}}');
+    expect(readState(st)).toEqual(good); // new key present: the old one is not read
   });
 });

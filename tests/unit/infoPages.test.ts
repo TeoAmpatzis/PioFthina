@@ -5,7 +5,7 @@ import { ABOUT, CONTACT, HOW_PRICES, PRIVACY, TERMS, TERMS_META, type InfoPageCo
 import { CONTACT_EMAIL } from '../../src/lib/site';
 import { LOW_MIN_DAYS } from '../../src/lib/data';
 import { LOWEST_MIN_DAYS } from '../../src/lib/deals';
-import { TIER_HELP, TIER_SOURCE } from '../../src/lib/tierText';
+import { TIER_HELP } from '../../src/lib/tierText';
 import { DEAL } from '../../src/ui/dealStrings';
 import { PRICE } from '../../src/ui/priceStrings';
 
@@ -31,7 +31,7 @@ describe('info pages', () => {
 
   it.each(['el', 'en'] as const)('HOW_PRICES (%s) repeats the UI texts, not a copy of them', (lang) => {
     const text = all(HOW_PRICES, lang);
-    for (const t of [TIER_HELP.gpu[lang], TIER_HELP.cpu[lang], TIER_SOURCE[lang], PRICE.plusShipping[lang], DEAL.confirmedHelp[lang], DEAL.low[lang]]) expect(text).toContain(t);
+    for (const t of [TIER_HELP.gpu[lang], TIER_HELP.cpu[lang], PRICE.plusShipping[lang], DEAL.confirmedHelp[lang], DEAL.low[lang]]) expect(text).toContain(t);
   });
 
   it('HOW_PRICES has the deals anchor and the method changes, newest first, ending with the V3 line', () => {

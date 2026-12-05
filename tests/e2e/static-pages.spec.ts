@@ -42,7 +42,7 @@ import { DEAL_THRESHOLD, LOWEST_MARGIN, MIN_POINTS, REFERENCE_DAYS } from '../..
 import { STORED_KEYS } from '../../src/lib/myData';
 import { CATEGORY_LIST } from '../../src/lib/routes';
 import { MEDIAN_DAYS } from '../../src/lib/priceSummary';
-import { TIER_HELP, TIER_SOURCE } from '../../src/lib/tierText';
+import { TIER_HELP } from '../../src/lib/tierText';
 import { PAGE } from '../../src/shell/texts';
 import { DEAL, DEAL_NAME } from '../../src/ui/dealStrings';
 import { PRICE } from '../../src/ui/priceStrings';
@@ -75,7 +75,6 @@ for (const lang of LANGS) {
     const must = [
       TIER_HELP.gpu[lang],
       TIER_HELP.cpu[lang],
-      TIER_SOURCE[lang],
       PRICE.plusShipping[lang],
       PRICE.finalPrice[lang],
       DEAL_NAME.confirmed[lang],

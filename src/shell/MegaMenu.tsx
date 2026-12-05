@@ -290,7 +290,7 @@ export function MegaMenu({ id, current, prices, onPick, focus = false }: { id?: 
         </a>
       </div>
 
-      <div className="shell-mega__main">
+      <div role="region" aria-label={tr(lang, fam ? fam.title : SHELL.footerTools)} className="shell-mega__main">
         {found ? (
           found.length ? list(found, false) : <p className="px-2 py-2 text-sm text-muted" role="status">{tr(lang, SHELL.noCategory)}</p>
         ) : (

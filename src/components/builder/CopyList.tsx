@@ -27,7 +27,7 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export default function CopyList({ state, lang, date, toolbar = false }: { state: BuilderState; lang: Lang; date: string | null; toolbar?: boolean }) {
+export default function CopyList({ state, lang, date, toolbar = false, linkId = 'share-link' }: { state: BuilderState; lang: Lang; date: string | null; toolbar?: boolean; linkId?: string }) {
   const t = (x: Text) => tr(lang, x);
   const [copied, setCopied] = useState<'list' | 'link' | null>(null);
   const [failed, setFailed] = useState(false);
@@ -89,10 +89,10 @@ export default function CopyList({ state, lang, date, toolbar = false }: { state
       )}
       {lines.length > 0 && (
         <div className={toolbar ? 'sr-only' : undefined}>
-          <label htmlFor="share-link" className="mb-1 block text-sm font-semibold">
+          <label htmlFor={linkId} className="mb-1 block text-sm font-semibold">
             {t(B.link)}
           </label>
-          <input id="share-link" readOnly disabled={restoring} value={restoring ? '' : link} onFocus={(e) => e.currentTarget.select()} className="field w-full py-2 pl-3 pr-3 text-sm text-muted" />
+          <input id={linkId} readOnly disabled={restoring} value={restoring ? '' : link} onFocus={(e) => e.currentTarget.select()} className="field w-full py-2 pl-3 pr-3 text-sm text-muted" />
           <p className="mt-1 text-xs text-muted">{t(B.linkHint)}</p>
         </div>
       )}

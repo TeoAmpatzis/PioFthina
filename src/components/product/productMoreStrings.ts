@@ -27,7 +27,7 @@ export const MORE = {
   colSocket: { el: 'Socket', en: 'Socket' },
   colCas: { el: 'Καθυστέρηση', en: 'Latency' },
   colCables: { el: 'Καλώδια', en: 'Cables' },
-  groupOther: { el: 'Λοιπά', en: 'Other' },
+  groupOther: { el: 'Έκδοση χωρίς δήλωση', en: 'Version not stated' },
   groupUnstated: { el: 'Δεν αναφέρεται', en: 'Not stated' },
   dashNote: { el: '«—»: η πηγή δεν το αναφέρει (π.χ. τα μεταφορικά). Μόνο ό,τι δηλώνεται εμφανίζεται.', en: '"—": the source does not state it (e.g. shipping). Only what is stated is shown.' },
   atSource: { el: 'στο {s}', en: 'at {s}' },

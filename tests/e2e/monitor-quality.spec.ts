@@ -433,7 +433,7 @@ for (const lang of ['el', 'en'] as const) {
         await page.evaluate(
           ([v, r]) => {
             localStorage.setItem(
-              'bdCompare:v1',
+              'pfCompare:v1',
               JSON.stringify({ v: 1, active: 'monitor', groups: { monitor: [v, r] } }),
             );
           },

@@ -307,9 +307,10 @@
   .ui-field[aria-invalid='true'] {
     border-color: rgb(var(--danger-solid));
   }
+  /* 24 px: the pointer target of the box itself (WCAG 2.5.8); the row's label is the larger target. */
   .ui-check {
-    width: 1rem;
-    height: 1rem;
+    width: 1.5rem;
+    height: 1.5rem;
     flex: none;
     accent-color: rgb(var(--brand-solid));
   }

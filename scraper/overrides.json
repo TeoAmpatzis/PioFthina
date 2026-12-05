@@ -57,6 +57,14 @@
    "note": "Thermalright Assassin X 120 Refined SE and SE ARGB: 'Intel:115x/1200/1700/1851 AMD:AM4/AM5' on both Thermalright pages (also /assassin-x-120-refined-se-argb/); 115x written out as the shops do, format as specs._sockets. The shops' list lacked AM4, so the builder hid it on AM4 (test drive finding 10). Remove once the shops' sockets include AM4."
   },
   {
+   "cat": "cooler",
+   "model": "noctuanhu9s",
+   "set": {"sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,FM2+,LGA1150,LGA1151,LGA1155,LGA1156,LGA1700,LGA1851,LGA2011,LGA2011-3"},
+   "source": "https://www.noctua.at/en/products/nh-u9s",
+   "date": "2026-12-05",
+   "note": "Noctua NH-U9S (and Chromax.black, same model key): AM4 is supported with the included mounting kit, the shops' lists lack it (so the builder hid the cooler on AM4 boards). Same list as the shops plus AM4 (the Skroutz/Shopflix titles also name LGA1200, not added here). Remove once the shops' sockets include AM4."
+  },
+  {
    "cat": "case",
    "model": "asusproartpa401",
    "set": {"fansIncluded": [{"pos": "front", "size": 160, "n": 2}, {"pos": "rear", "size": 120, "n": 1}], "fanMounts": [{"pos": "front", "size": 160, "n": 2}, {"pos": "front", "size": 140, "n": 2}, {"pos": "top", "size": 140, "n": 2}, {"pos": "top", "size": 120, "n": 2}, {"pos": "rear", "size": 120, "n": 1}]},
