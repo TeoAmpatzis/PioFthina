@@ -93,14 +93,15 @@ for (const lang of LANGS) {
   });
 }
 
-test('the first line of the method changes is the V3 one, and /how-prices#deals opens the deals section', async ({ page }) => {
+test('the last line of the method changes is the V3 one, the first the newest, and /how-prices#deals opens the deals section', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('lang', localStorage.getItem('lang') ?? 'el'));
   await page.goto('/how-prices#deals');
-  await expect(page.locator('#changes li').first()).toHaveText('2026-11-18: νέα εμφάνιση· η μεγάλη τιμή είναι η φθηνότερη τιμή προϊόντος.', { timeout: 15_000 });
+  await expect(page.locator('#changes li').last()).toHaveText('2026-11-18: νέα εμφάνιση· η μεγάλη τιμή είναι η φθηνότερη τιμή προϊόντος.', { timeout: 15_000 });
+  await expect(page.locator('#changes li').first()).toContainText('2026-12-05');
   await expect(page.locator('#deals')).toBeInViewport();
   await page.evaluate(() => localStorage.setItem('lang', 'en'));
   await page.reload();
-  await expect(page.locator('#changes li').first()).toHaveText('2026-11-18: new look; the big price is the cheapest product price.');
+  await expect(page.locator('#changes li').last()).toHaveText('2026-11-18: new look; the big price is the cheapest product price.');
 });
 
 test('About says 13 categories, 5 sources, free without an account, photo removal in 1–2 days, no comparison with other sites', async ({ page }) => {
@@ -245,4 +246,43 @@ test('the delete button and its dialog buttons are at least 44px high at 360px, 
   await button.click();
   for (const b of await page.getByRole('dialog').getByRole('button').all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('Contact: the address shows once, «Copy» says Copied for 3 s, and a blocked clipboard selects the address', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('lang', 'en');
+    (window as unknown as { __copied: string }).__copied = '';
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t: string) => ((window as unknown as { __block?: boolean }).__block ? Promise.reject(new Error('blocked')) : ((window as unknown as { __copied: string }).__copied = t, Promise.resolve())) } });
+  });
+  await page.goto('/contact');
+  const mail = page.locator('a.info-mail');
+  await expect(mail).toBeVisible({ timeout: 15_000 });
+  expect(await page.locator('main article').innerText()).not.toContain('@');
+  const status = page.locator('.info-copy-status');
+  await page.getByRole('button', { name: 'Copy', exact: true }).click();
+  await expect(status).toHaveText('Copied.');
+  expect(await page.evaluate(() => (window as unknown as { __copied: string }).__copied)).toBe((await mail.innerText()).trim());
+  await expect(status).toHaveText('', { timeout: 5_000 });
+  await page.evaluate(() => { (window as unknown as { __block: boolean }).__block = true; });
+  await page.getByRole('button', { name: 'Copy', exact: true }).click();
+  await expect(status).toContainText('Ctrl+C');
+  expect(await page.evaluate(() => getSelection()?.toString())).toBe((await mail.innerText()).trim());
+  await expect(page.locator('#topics a[href="/privacy"]')).toBeVisible();
+});
+
+test('Terms shows its date and links Privacy and Contact', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('lang', 'en'));
+  await page.goto('/terms');
+  await expect(page.locator('.info-meta')).toHaveText('Last updated: 5 December 2026', { timeout: 15_000 });
+  await expect(page.locator('main article a[href="/privacy"]')).toBeVisible();
+  await expect(page.locator('main article a[href="/contact"]').first()).toBeVisible();
+});
+
+test('Privacy: each table row shows one line and folds the rest under «More»', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('lang', 'en'));
+  await page.goto('/privacy');
+  const more = page.locator('.info-table details.info-more');
+  await expect(more.first()).toBeVisible({ timeout: 15_000 });
+  await more.first().locator('summary').click();
+  await expect(more.first()).toContainText('Also the second drive');
 });

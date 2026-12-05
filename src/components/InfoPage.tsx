@@ -1,8 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowRight, Check, Info, Mail, X } from 'lucide-react';
+import { ArrowRight, Check, Copy, Info, Mail, X } from 'lucide-react';
 import DeleteMyData from './DeleteMyData';
-import { ABOUT, CONTACT, PRIVACY, PRIVACY_META, HOW_PRICES, TERMS, type InfoPageContent, type InfoSection } from '../content/pages';
+import { ABOUT, CONTACT, PRIVACY, PRIVACY_META, TERMS_META, HOW_PRICES, TERMS, type InfoPageContent, type InfoSection } from '../content/pages';
 import { tr, useLang, type Lang, type Text } from '../lib/i18n';
 import { CATEGORY_LIST, type InfoPage as InfoPageId } from '../lib/routes';
 import { CONTACT_EMAIL } from '../lib/site';
@@ -61,6 +61,53 @@ const STATS = {
   free: { el: 'Δωρεάν, χωρίς λογαριασμό', en: 'Free, no account' },
 };
 
+const MORE = { el: 'Περισσότερα', en: 'More' };
+const COPY = {
+  button: { el: 'Αντιγραφή', en: 'Copy' },
+  copied: { el: 'Αντιγράφηκε.', en: 'Copied.' },
+  failed: { el: 'Δεν αντιγράφηκε: η διεύθυνση είναι επιλεγμένη, πάτα Ctrl+C.', en: 'Could not copy: the address is selected, press Ctrl+C.' },
+};
+
+/** Contact hero: the address once, a mailto button and a copy button (desktops often have no mail client). */
+function ContactHero({ lang }: { lang: Lang }) {
+  const link = useRef<HTMLAnchorElement>(null);
+  const [state, setState] = useState<'copied' | 'failed' | null>(null);
+  useEffect(() => {
+    if (!state) return;
+    const t = setTimeout(() => setState(null), 3000);
+    return () => clearTimeout(t);
+  }, [state]);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setState('copied');
+    } catch {
+      // Clipboard blocked or missing: select the visible address so Ctrl+C works.
+      const sel = getSelection();
+      if (link.current && sel) { const r = document.createRange(); r.selectNodeContents(link.current); sel.removeAllRanges(); sel.addRange(r); }
+      setState('failed');
+    }
+  };
+  return (
+    <div className="info-contact ui-glass mail-hover">
+      <MailArt size="lg" />
+      <div className="info-contact-body">
+        <div className="info-contact-row">
+          <a ref={link} className="ui-btn ui-btn--primary ui-cta tap info-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <button type="button" className="ui-btn ui-btn--secondary tap info-copy" onClick={copy}><Copy aria-hidden="true" />{tr(lang, COPY.button)}</button>
+        </div>
+        <span className="info-copy-status" role="status" aria-live="polite">{state && tr(lang, COPY[state])}</span>
+      </div>
+    </div>
+  );
+}
+
+function Cell({ text, lang }: { text: Text; lang: Lang }) {
+  // A line break folds the rest of the cell under «More» (the privacy table: one line per key, no fact dropped).
+  const [head, ...rest] = tr(lang, text).split('\n');
+  return rest.length ? <>{inline(head)}<details className="info-more"><summary>{tr(lang, MORE)}</summary>{inline(rest.join(' '))}</details></> : <>{inline(head)}</>;
+}
+
 const MARK = { ok: <Check aria-hidden="true" />, no: <X aria-hidden="true" />, dot: <span aria-hidden="true" /> };
 
 function Section({ s, lang, page }: { s: InfoSection; lang: Lang; page: InfoPageId }) {
@@ -97,7 +144,7 @@ function Section({ s, lang, page }: { s: InfoSection; lang: Lang; page: InfoPage
           </thead>
           <tbody>
             {s.table.rows.map((r, i) => (
-              <tr key={i}>{r.map((c, j) => <td key={j}>{t(c)}</td>)}</tr>
+              <tr key={i}>{r.map((c, j) => <td key={j}><Cell text={c} lang={lang} /></td>)}</tr>
             ))}
           </tbody>
         </table>
@@ -150,11 +197,10 @@ export default function InfoPage({ page, slot }: { page: InfoPageId; slot: HTMLE
       </div>
     ) : page === 'privacy' ? (
       <p className="info-meta">{PRIVACY_META(lang)}</p>
+    ) : page === 'terms' ? (
+      <p className="info-meta">{TERMS_META(lang)}</p>
     ) : page === 'contact' ? (
-      <div className="info-contact ui-glass mail-hover">
-        <MailArt size="lg" />
-        <a className="ui-btn ui-btn--primary ui-cta tap info-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-      </div>
+      <ContactHero lang={lang} />
     ) : null;
 
   return (

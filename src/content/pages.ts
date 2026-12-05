@@ -8,7 +8,7 @@ import { PRODUCT } from '../components/product/productStrings';
 import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS } from '../lib/deals';
 import type { Lang, Text } from '../lib/i18n';
 import { MEDIAN_DAYS, MEDIAN_MIN_POINTS } from '../lib/priceSummary';
-import { CONTACT_EMAIL, OWNER_LOCATION, OWNER_NAME, PRIVACY_UPDATED, REPO_URL } from '../lib/site';
+import { CONTACT_EMAIL, OWNER_LOCATION, OWNER_NAME, PRIVACY_UPDATED, REPO_URL, TERMS_UPDATED } from '../lib/site';
 import { TIER_HELP, TIER_SOURCE } from '../lib/tierText';
 import { DEAL, DEAL_NAME } from '../ui/dealStrings';
 import { PRICE } from '../ui/priceStrings';
@@ -199,7 +199,17 @@ export const HOW_PRICES: InfoPageContent = {
         },
       ],
       mark: 'dot',
-      bullets: [{ el: '2026-11-18: νέα εμφάνιση· η μεγάλη τιμή είναι η φθηνότερη τιμή προϊόντος.', en: '2026-11-18: new look; the big price is the cheapest product price.' }],
+      bullets: [
+        {
+          el: '2026-12-05: ένας κανόνας φρεσκάδας για κάθε πηγή (κεντρική, υποσέλιδο, «Προσφορές», PC Builder): η ηλικία μιας πηγής είναι η παλαιότερη ανάγνωσή της σε όλες τις κατηγορίες· η ανανέωση περιγράφεται ως «έως 4 φορές τη μέρα (συνήθως κάθε 6–12 ώρες)».',
+          en: '2026-12-05: one freshness rule for every source (home, footer, Deals, PC Builder): the age of a source is its oldest read across the categories; the refresh is described as "up to 4 times a day (usually every 6–12 hours)".',
+        },
+        {
+          el: `2026-11-29: ένας κανόνας για την «${DEAL_NAME.confirmed.el}»: όχι πτώση πάνω από ${HOME_MAX_DROP}% πουθενά, τουλάχιστον ${MIN_SHOPS} πηγές στο προϊόν και τουλάχιστον ${CONFIRMED_MIN_DAYS} ημέρες δικού μας ιστορικού.`,
+          en: `2026-11-29: one rule for "${DEAL_NAME.confirmed.en}": no drop above ${HOME_MAX_DROP}% anywhere, at least ${MIN_SHOPS} sources selling the product and at least ${CONFIRMED_MIN_DAYS} days of our own record.`,
+        },
+        { el: '2026-11-18: νέα εμφάνιση· η μεγάλη τιμή είναι η φθηνότερη τιμή προϊόντος.', en: '2026-11-18: new look; the big price is the cheapest product price.' },
+      ],
     },
   ],
   side: contactSide(
@@ -317,8 +327,8 @@ export const CONTACT: InfoPageContent = {
       heading: { el: 'Email', en: 'Email' },
       paragraphs: [
         {
-          el: `Για ερωτήσεις, διορθώσεις ή προτάσεις, στείλε email στο ${mail}.`,
-          en: `For questions, corrections or suggestions, email ${mail}.`,
+          el: `Για ερωτήσεις, διορθώσεις ή προτάσεις, [στείλε email](mailto:${CONTACT_EMAIL}) ή αντίγραψε τη διεύθυνση από την κορυφή της σελίδας.`,
+          en: `For questions, corrections or suggestions, [send an email](mailto:${CONTACT_EMAIL}) or copy the address from the top of the page.`,
         },
       ],
     },
@@ -333,8 +343,8 @@ export const CONTACT: InfoPageContent = {
         },
         { el: 'Προτάσεις για νέες λειτουργίες ή καταστήματα.', en: 'Ideas for new features or shops.' },
         {
-          el: 'Αιτήματα για τα προσωπικά σου δεδομένα (δες την Πολιτική απορρήτου).',
-          en: 'Requests about your personal data (see the Privacy policy).',
+          el: 'Αιτήματα για τα προσωπικά σου δεδομένα (δες την [Πολιτική απορρήτου](/privacy)).',
+          en: 'Requests about your personal data (see the [Privacy policy](/privacy)).',
         },
         {
           el: 'Αιτήματα καταστημάτων ή κατόχων εμπορικών σημάτων.',
@@ -407,31 +417,31 @@ export const PRIVACY: InfoPageContent = {
           en: 'The site keeps your choices and the products you opened in your browser (localStorage) so it remembers them next time. They **stay on your device** and are not sent anywhere:',
         },
       ],
-      // One row per STORED_KEYS key, the key in backticks (tests/unit/myData.test.ts reads this file).
+      // One row per STORED_KEYS key, the key in backticks (tests/unit/myData.test.ts reads this file). A cell's line break (\n) folds the rest of its text under «More» (InfoPage.tsx), so the table scans in one line per key and loses no fact.
       table: {
         head: [{ el: 'Τι', en: 'What' }, { el: 'Τι κρατά', en: 'What it keeps' }, { el: 'Πόσο', en: 'How long' }],
         rows: [
           [{ el: 'Γλώσσα `lang`', en: 'Language `lang`' }, { el: 'Ελληνικά ή αγγλικά.', en: 'Greek or English.' }, keep],
           [{ el: 'Θέμα `theme`', en: 'Theme `theme`' }, { el: 'Το θέμα που διάλεξες: σκούρο, φωτεινό ή όπως η συσκευή σου.', en: 'The theme you chose: dark, light or the same as your device.' }, keep],
           [{ el: 'Τρέχον build `pcBuild`', en: 'Current build `pcBuild`' }, {
-          el: 'Τα εξαρτήματα που έχεις διαλέξει στο PC Builder, με τα τεχνικά στοιχεία συμβατότητας (π.χ. socket, μέγεθος, διαστάσεις). Επίσης ο δεύτερος δίσκος, η ποσότητα ανεμιστήρων, τα καταστήματα που διάλεξες, και η χρήση, η ανάλυση και ο προϋπολογισμός, αν τα όρισες. Ο σύνδεσμος κοινοποίησης μιας σύνθεσης περιέχει μόνο τα εξαρτήματα με τα ονόματά τους, τον δεύτερο δίσκο, την ποσότητα ανεμιστήρων, τα καταστήματα που διάλεξες, τη χρήση, την ανάλυση και τον προϋπολογισμό, στη διεύθυνση της σελίδας (π.χ. `/builder?v=2&cpu=…`)· όπως κάθε διεύθυνση που ανοίγεις, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel).',
-          en: "The parts you picked in the PC Builder, with technical details such as socket, size and dimensions. Also the second drive, the number of fans, the shops you chose, and the use, resolution and budget, if you set them. A build's share link holds only the parts with their names, the second drive, the number of fans, the shops you chose, the use, the resolution and the budget, in the page address (e.g. `/builder?v=2&cpu=…`); like any address you open, it appears in the hosting provider's logs (Vercel).",
+          el: 'Τα εξαρτήματα που έχεις διαλέξει στο PC Builder, με τα τεχνικά στοιχεία συμβατότητας (π.χ. socket, μέγεθος, διαστάσεις).\nΕπίσης ο δεύτερος δίσκος, η ποσότητα ανεμιστήρων, τα καταστήματα που διάλεξες, και η χρήση, η ανάλυση και ο προϋπολογισμός, αν τα όρισες. Ο σύνδεσμος κοινοποίησης μιας σύνθεσης περιέχει μόνο τα εξαρτήματα με τα ονόματά τους, τον δεύτερο δίσκο, την ποσότητα ανεμιστήρων, τα καταστήματα που διάλεξες, τη χρήση, την ανάλυση και τον προϋπολογισμό, στη διεύθυνση της σελίδας (π.χ. `/builder?v=2&cpu=…`)· όπως κάθε διεύθυνση που ανοίγεις, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel).',
+          en: "The parts you picked in the PC Builder, with technical details such as socket, size and dimensions.\nAlso the second drive, the number of fans, the shops you chose, and the use, resolution and budget, if you set them. A build's share link holds only the parts with their names, the second drive, the number of fans, the shops you chose, the use, the resolution and the budget, in the page address (e.g. `/builder?v=2&cpu=…`); like any address you open, it appears in the hosting provider's logs (Vercel).",
           }, keep],
           [{ el: 'Αποθηκευμένα builds `pcBuilds`', en: 'Saved builds `pcBuilds`' }, {
-          el: 'Οι συνθέσεις που αποθηκεύεις με όνομα (έως 30): για καθεμία το όνομα, τα εξαρτήματα όπως στο `pcBuild` και η ώρα της τελευταίας αλλαγής, και ποια είναι ανοιχτή. Μένουν μόνο στον browser σου· σβήνονται αν καθαρίσεις τα δεδομένα του site στον browser.',
-          en: "The builds you save under a name (up to 30): for each, its name, the parts as in `pcBuild` and the time of the last change, and which one is open. They stay only in your browser; clearing the site's data in your browser deletes them.",
+          el: 'Οι συνθέσεις που αποθηκεύεις με όνομα (έως 30): για καθεμία το όνομα, τα εξαρτήματα όπως στο `pcBuild` και η ώρα της τελευταίας αλλαγής, και ποια είναι ανοιχτή.\nΜένουν μόνο στον browser σου· σβήνονται αν καθαρίσεις τα δεδομένα του site στον browser.',
+          en: "The builds you save under a name (up to 30): for each, its name, the parts as in `pcBuild` and the time of the last change, and which one is open.\nThey stay only in your browser; clearing the site's data in your browser deletes them.",
           }, keep],
           [{ el: 'Σύγκριση `bdCompare:v1`', en: 'Comparison `bdCompare:v1`' }, {
-          el: 'Τα προϊόντα που πρόσθεσες στη σύγκριση (έως 4 ανά κατηγορία, σε έως 3 κατηγορίες) και ποια κατηγορία είναι ανοιχτή· μόνο τα ονόματα-διευθύνσεις των προϊόντων, όχι τιμές. Μένουν μόνο στον browser σου· σβήνονται αν καθαρίσεις τα δεδομένα του site στον browser. Ο σύνδεσμος κοινοποίησης μιας σύγκρισης περιέχει μόνο αυτές τις διευθύνσεις προϊόντων, στη διεύθυνση της σελίδας (`/compare?v=1&cat=…&items=…`)· όπως κάθε διεύθυνση που ανοίγεις, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel).',
-          en: "The products you added to the comparison (up to 4 per category, in up to 3 categories) and which category is open: only the products' page addresses, not prices. They stay only in your browser; clearing the site's data in your browser deletes them. A comparison's share link holds only those product addresses, in the page address (`/compare?v=1&cat=…&items=…`); like any address you open, it appears in the hosting provider's logs (Vercel).",
+          el: 'Τα προϊόντα που πρόσθεσες στη σύγκριση (έως 4 ανά κατηγορία, σε έως 3 κατηγορίες) και ποια κατηγορία είναι ανοιχτή· μόνο τα ονόματα-διευθύνσεις των προϊόντων, όχι τιμές.\nΜένουν μόνο στον browser σου· σβήνονται αν καθαρίσεις τα δεδομένα του site στον browser. Ο σύνδεσμος κοινοποίησης μιας σύγκρισης περιέχει μόνο αυτές τις διευθύνσεις προϊόντων, στη διεύθυνση της σελίδας (`/compare?v=1&cat=…&items=…`)· όπως κάθε διεύθυνση που ανοίγεις, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel).',
+          en: "The products you added to the comparison (up to 4 per category, in up to 3 categories) and which category is open: only the products' page addresses, not prices.\nThey stay only in your browser; clearing the site's data in your browser deletes them. A comparison's share link holds only those product addresses, in the page address (`/compare?v=1&cat=…&items=…`); like any address you open, it appears in the hosting provider's logs (Vercel).",
           }, keep],
           [{ el: 'Η λίστα μου `pfList:v1`', en: 'My list `pfList:v1`' }, {
-          el: 'Η λίστα «Η λίστα μου» (έως 50 προϊόντα): για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), η ημερομηνία που το αποθήκευσες και η χαμηλότερη τιμή του εκείνη τη μέρα, ώστε να δείχνουμε πόσο άλλαξε από τότε. Μένει μόνο στον browser σου· σβήνεται αν καθαρίσεις τα δεδομένα του site στον browser. Ο σύνδεσμος κοινοποίησης της λίστας περιέχει μόνο τις διευθύνσεις των προϊόντων, στη διεύθυνση της σελίδας (`/list?items=…`)· όπως κάθε διεύθυνση που ανοίγεις, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel). Όποιος ανοίξει τον σύνδεσμο βλέπει τη λίστα μόνο για ανάγνωση και τίποτα δεν αποθηκεύεται στον browser του αν δεν πατήσει «Πρόσθεσέ τα στη λίστα μου».',
-          en: "The products behind \"My list\" (up to 50): for each, its page address (category and address name), the date you saved it and its lowest price that day, so we can show how much it changed since. It stays only in your browser; clearing the site's data in your browser deletes it. The list's share link holds only the products' addresses, in the page address (`/list?items=…`); like any address you open, it appears in the hosting provider's logs (Vercel). Whoever opens the link sees the list read-only, and nothing is saved in their browser unless they press \"Add them to my list\".",
+          el: 'Η λίστα «Η λίστα μου» (έως 50 προϊόντα): για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), η ημερομηνία που το αποθήκευσες και η χαμηλότερη τιμή του εκείνη τη μέρα, ώστε να δείχνουμε πόσο άλλαξε από τότε.\nΜένει μόνο στον browser σου· σβήνεται αν καθαρίσεις τα δεδομένα του site στον browser. Ο σύνδεσμος κοινοποίησης της λίστας περιέχει μόνο τις διευθύνσεις των προϊόντων, στη διεύθυνση της σελίδας (`/list?items=…`)· όπως κάθε διεύθυνση που ανοίγεις, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel). Όποιος ανοίξει τον σύνδεσμο βλέπει τη λίστα μόνο για ανάγνωση και τίποτα δεν αποθηκεύεται στον browser του αν δεν πατήσει «Πρόσθεσέ τα στη λίστα μου».',
+          en: "The products behind \"My list\" (up to 50): for each, its page address (category and address name), the date you saved it and its lowest price that day, so we can show how much it changed since.\nIt stays only in your browser; clearing the site's data in your browser deletes it. The list's share link holds only the products' addresses, in the page address (`/list?items=…`); like any address you open, it appears in the hosting provider's logs (Vercel). Whoever opens the link sees the list read-only, and nothing is saved in their browser unless they press \"Add them to my list\".",
           }, keep],
           [{ el: 'Είδες πρόσφατα `pfRecent:v1`', en: 'Recently viewed `pfRecent:v1`' }, {
-          el: '«Είδες πρόσφατα» στην αρχική: τα τελευταία 8 προϊόντα που άνοιξες, για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), το όνομά του και η ημερομηνία· όχι τιμές. Μένει μόνο στον browser σου· το κουμπί «Καθάρισε» στην αρχική το σβήνει, όπως και το καθάρισμα των δεδομένων του site στον browser.',
-          en: '"Recently viewed" on the home page: the last 8 products you opened, for each its page address (category and address name), its name and the date; no prices. It stays only in your browser; the "Clear" button on the home page deletes it, as does clearing the site\'s data in your browser.',
+          el: '«Είδες πρόσφατα» στην αρχική: τα τελευταία 8 προϊόντα που άνοιξες, για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), το όνομά του και η ημερομηνία· όχι τιμές.\nΜένει μόνο στον browser σου· το κουμπί «Καθάρισε» στην αρχική το σβήνει, όπως και το καθάρισμα των δεδομένων του site στον browser.',
+          en: '"Recently viewed" on the home page: the last 8 products you opened, for each its page address (category and address name), its name and the date; no prices.\nIt stays only in your browser; the "Clear" button on the home page deletes it, as does clearing the site\'s data in your browser.',
           }, keep],
         ],
       },
@@ -512,9 +522,15 @@ export const PRIVACY: InfoPageContent = {
   ),
 };
 
+/** «Last updated: 28 November 2026» (the hero line of Privacy and Terms). */
+export const updatedOn = (lang: Lang, iso: string) =>
+  `${lang === 'el' ? 'Τελευταία ενημέρωση' : 'Last updated'}: ${new Date(iso).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
+
 /** The privacy page's hero line (board meta): the date of this text and who is responsible for it. */
-export const PRIVACY_META = (lang: Lang) =>
-  `${lang === 'el' ? 'Τελευταία ενημέρωση' : 'Last updated'}: ${new Date(PRIVACY_UPDATED).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} · ${lang === 'el' ? 'Υπεύθυνος' : 'Controller'}: ${OWNER_NAME[lang]}`;
+export const PRIVACY_META = (lang: Lang) => `${updatedOn(lang, PRIVACY_UPDATED)} · ${lang === 'el' ? 'Υπεύθυνος' : 'Controller'}: ${OWNER_NAME[lang]}`;
+
+/** The terms page's hero line: the date of this text. */
+export const TERMS_META = (lang: Lang) => updatedOn(lang, TERMS_UPDATED);
 
 /** Terms of use (G1). Short on purpose: the four points of the brief and nothing more; the owner approves the wording. */
 export const TERMS: InfoPageContent = {
@@ -525,8 +541,8 @@ export const TERMS: InfoPageContent = {
       heading: { el: 'Οι τιμές', en: 'Prices' },
       paragraphs: [
         {
-          el: 'Οι τιμές και τα στοιχεία που δείχνουμε είναι ενδεικτικά και δίνονται χωρίς εγγύηση: μπορεί να έχουν αλλάξει από την τελευταία ενημέρωση ή να περιέχουν λάθη. Δες [πώς βγαίνουν οι τιμές](/how-prices).',
-          en: 'The prices and details we show are indicative and given with no guarantee: they may have changed since the last update or contain mistakes. See [how prices work](/how-prices).',
+          el: 'Οι τιμές και τα στοιχεία που δείχνουμε είναι ενδεικτικά και δίνονται χωρίς εγγύηση: μπορεί να έχουν αλλάξει από την τελευταία ενημέρωση ή να περιέχουν λάθη. Δες [πώς βγαίνουν οι τιμές](/how-prices). Αν δεις λάθος, [πες μας](/contact).',
+          en: 'The prices and details we show are indicative and given with no guarantee: they may have changed since the last update or contain mistakes. See [how prices work](/how-prices). If you spot a mistake, [tell us](/contact).',
         },
       ],
     },
@@ -560,6 +576,10 @@ export const TERMS: InfoPageContent = {
         {
           el: 'Τα ονόματα, τα εμπορικά σήματα και οι φωτογραφίες των προϊόντων ανήκουν στους κατόχους τους. Το PioFthina δεν συνδέεται με κανένα κατάστημα, πηγή τιμών ή κατασκευαστή.',
           en: 'Names, trademarks and product photos belong to their owners. PioFthina is not affiliated with any shop, price source or manufacturer.',
+        },
+        {
+          el: 'Για τα δεδομένα σου δες την [Πολιτική απορρήτου](/privacy)· για οτιδήποτε άλλο, την [Επικοινωνία](/contact).',
+          en: 'For your data see the [Privacy policy](/privacy); for anything else, see [Contact](/contact).',
         },
       ],
     },

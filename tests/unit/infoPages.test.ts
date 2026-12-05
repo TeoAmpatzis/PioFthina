@@ -1,7 +1,8 @@
 // Task 5.1: the text pages' content. The rule texts of «Πώς βγαίνουν οι τιμές» are the UI's own constants, and every
 // page has both languages for every string.
 import { describe, expect, it } from 'vitest';
-import { ABOUT, CONTACT, HOW_PRICES, PRIVACY, TERMS, type InfoPageContent } from '../../src/content/pages';
+import { ABOUT, CONTACT, HOW_PRICES, PRIVACY, TERMS, TERMS_META, type InfoPageContent } from '../../src/content/pages';
+import { CONTACT_EMAIL } from '../../src/lib/site';
 import { LOW_MIN_DAYS } from '../../src/lib/data';
 import { LOWEST_MIN_DAYS } from '../../src/lib/deals';
 import { TIER_HELP, TIER_SOURCE } from '../../src/lib/tierText';
@@ -33,11 +34,12 @@ describe('info pages', () => {
     for (const t of [TIER_HELP.gpu[lang], TIER_HELP.cpu[lang], TIER_SOURCE[lang], PRICE.plusShipping[lang], DEAL.confirmedHelp[lang], DEAL.low[lang]]) expect(text).toContain(t);
   });
 
-  it('HOW_PRICES has the deals anchor and the method changes, newest first, starting with the V3 line', () => {
+  it('HOW_PRICES has the deals anchor and the method changes, newest first, ending with the V3 line', () => {
     expect(HOW_PRICES.sections.find((s) => s.id === 'deals')).toBeTruthy();
     const changes = HOW_PRICES.sections.find((s) => s.id === 'changes')!;
-    expect((changes.bullets![0] as Both).el).toBe('2026-11-18: νέα εμφάνιση· η μεγάλη τιμή είναι η φθηνότερη τιμή προϊόντος.');
-    expect((changes.bullets![0] as Both).en).toBe('2026-11-18: new look; the big price is the cheapest product price.');
+    const last = changes.bullets![changes.bullets!.length - 1] as Both;
+    expect(last.el).toBe('2026-11-18: νέα εμφάνιση· η μεγάλη τιμή είναι η φθηνότερη τιμή προϊόντος.');
+    expect(last.en).toBe('2026-11-18: new look; the big price is the cheapest product price.');
     const dates = changes.bullets!.map((b) => (b as Both).el.slice(0, 10));
     expect([...dates].sort().reverse()).toEqual(dates);
   });
@@ -58,6 +60,22 @@ describe('info pages', () => {
     for (const s of ['χωρίς εγγύηση', 'στο κατάστημα', 'PolyForm Noncommercial', 'εμπορικά σήματα']) expect(el).toContain(s);
     for (const s of ['no guarantee', 'at the shop', 'PolyForm Noncommercial', 'trademarks']) expect(en).toContain(s);
     expect(TERMS.sections.length).toBe(4);
+  });
+
+  it('Terms links to Privacy and Contact and has a date; Contact links the privacy policy and names the address only in the hero', () => {
+    for (const lang of ['el', 'en'] as const) {
+      expect(all(TERMS, lang)).toContain('](/privacy)');
+      expect(all(TERMS, lang)).toContain('](/contact)');
+      expect(all(CONTACT, lang)).toContain('](/privacy)');
+      expect(all(CONTACT, lang).split(`mailto:${CONTACT_EMAIL}`).join('')).not.toContain(CONTACT_EMAIL); // the link keeps its href, the text shows no raw address
+      expect(TERMS_META(lang)).toMatch(/2026/);
+    }
+  });
+
+  it('every privacy table cell folds at most into a first line and a rest, and no cell loses its text', () => {
+    const rows = PRIVACY.sections.find((s) => s.id === 'browser')!.table!.rows;
+    expect(rows.length).toBeGreaterThan(5);
+    for (const r of rows) for (const c of r as Both[]) for (const lang of ['el', 'en'] as const) expect(c[lang].split('\n')[0].length, c[lang]).toBeLessThan(260);
   });
 
   it('About: 5 sources named, free without an account, photo removal in 1–2 days, nothing about other sites or 24 hours', () => {

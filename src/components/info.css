@@ -52,6 +52,7 @@
   pointer-events: none;
 }
 .info-mail {
+  user-select: text; /* the copy fallback selects the address */
   min-width: 0;
   min-height: 54px;
   padding-inline: 22px;
@@ -341,6 +342,47 @@
 .info-page--contact .info-icon {
   background: linear-gradient(140deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
   color: rgb(var(--on-brand));
+}
+
+/* Contact hero: address + copy button on one row, the status line below (its height is reserved, so nothing shifts). */
+.info-contact-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.info-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.info-copy {
+  min-height: 54px;
+  gap: 8px;
+}
+.info-copy svg {
+  width: 18px;
+  height: 18px;
+}
+.info-copy-status {
+  min-height: 1.4em;
+  font-size: 14px;
+  color: rgb(var(--fg-soft));
+}
+
+/* Folded rest of a table cell (privacy table). */
+.info-more {
+  margin-top: 6px;
+}
+.info-more summary {
+  width: fit-content;
+  cursor: pointer;
+  color: rgb(var(--accent));
+  font-size: 14px;
+  font-weight: 700;
+}
+.info-more[open] summary {
+  margin-bottom: 6px;
 }
 
 @media (max-width: 1023px) {
