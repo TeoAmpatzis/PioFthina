@@ -75,7 +75,11 @@ function TierHelp({ kind }: { kind: 'gpu' | 'cpu' }) {
           aria-expanded={mode ? true : undefined}
           aria-controls={mode === 'sheet' ? helpId : undefined}
           aria-describedby={mode === 'tip' ? helpId : undefined}
-          onClick={() => setMode(mode ? null : window.matchMedia(DESKTOP).matches ? 'tip' : 'sheet')}
+          onClick={() => setMode(window.matchMedia(DESKTOP).matches ? 'tip' : mode ? null : 'sheet')}
+          // desktop: hover and keyboard focus open the tip too, like the deal-badge tooltips
+          onMouseEnter={() => window.matchMedia(DESKTOP).matches && setMode((m) => m ?? 'tip')}
+          onMouseLeave={() => setMode((m) => (m === 'tip' ? null : m))}
+          onFocus={(e) => e.currentTarget.matches(':focus-visible') && window.matchMedia(DESKTOP).matches && setMode((m) => m ?? 'tip')}
           onBlur={() => mode === 'tip' && setMode(null)}
           // the 44 px touch target is the pseudo-element around the 24 px circle
           className="relative inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold text-muted ring-1 ring-edge hover:bg-hover before:absolute before:-inset-2.5 before:content-['']"
