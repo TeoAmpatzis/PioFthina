@@ -34,11 +34,14 @@ export interface CategoryDetails {
   urls: DetailFile;
 }
 
-const getJson = <T>(url: string): Promise<T> =>
+const getOnce = <T>(url: string): Promise<T> =>
   fetch(url).then((r) => {
     if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
     return r.json() as Promise<T>;
   });
+
+/** One retry after half a second: a phone's connection drops a request now and then (a cold Safari did once). */
+const getJson = <T>(url: string): Promise<T> => getOnce<T>(url).catch(() => new Promise((go) => setTimeout(go, 500)).then(() => getOnce<T>(url)));
 
 /** A promise per key that is forgotten if it fails, so the next call retries. */
 function memo<K, V>(load: (k: K) => Promise<V>): (k: K) => Promise<V> {

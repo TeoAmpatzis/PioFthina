@@ -53,5 +53,9 @@ expect("SFX with ATX 3.1 keeps its form factor",
            "https://www.bestprice.gr/item/2163428668/deepcool-ps750g-white-750w-trofodotiko-ypologisti-sfx-atch-3-1-80-plus-gold.html"),
        ("750W Gold", "SFX", True))
 
+expect("a title that opens with 'POWER SUPPLY' is dropped (no maker)", psu("snif", "POWER SUPPLY PC FOR DELL GX620 SFF 275W", "https://x/1"), None)
+expect("bare 'Power Supply 700W' is dropped", psu("shopflix", "Power Supply 700W", "https://x/2"), None)
+expect("Power On is the maker, not Power", normalize_psu.vendor_of("Power On PS-450 450W Full Modular"), "Power On")
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

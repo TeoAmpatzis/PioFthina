@@ -43,7 +43,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                     {c.label}
                   </span>
                 ) : (
-                  <a href={c.href} className="tap inline-flex items-center rounded hover:text-fg hover:underline">
+                  <a href={c.href} className="tap inline-flex min-w-[2.75rem] items-center justify-center rounded hover:text-fg hover:underline">
                     {c.label}
                   </a>
                 )}

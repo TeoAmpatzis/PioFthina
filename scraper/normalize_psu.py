@@ -33,7 +33,7 @@ FORM = [
 # ATX 3.x with its minor version ("ATX 3.1", "ATX3.0", URL "atx 3 0" / BestPrice's "atch 3 1"); the
 # version digit is required so "ATX 300W" never matches.
 ATX3 = re.compile(r"\bAT(?:X|CH)\s?3[.\s]\d\b", re.I)
-EXCLUDE = re.compile(r"καλώδι|\bcable|extension|adapter|αντάπτορ|tester|bracket|βάση|sleeved", re.I)
+EXCLUDE = re.compile(r"καλώδι|\bcable|extension|adapter|αντάπτορ|tester|bracket|βάση|sleeved|^Power\s+Supply\b", re.I)  # last: bare "Power Supply …" names no maker (HP/Dell replacement units, "Power Supply 700W")
 MIN_WATTS, MAX_WATTS = 150, 3000
 
 VENDORS = [
@@ -41,7 +41,7 @@ VENDORS = [
     "Lian Li", "Fractal Design", "FSP Fortron", "FSP", "Super Flower", "SilverStone", "Montech", "Deepcool",
     "Chieftec", "Enermax", "Cougar", "Sharkoon", "Xilence", "Aerocool", "Endorfy", "Kolink", "LC-Power",
     "Mars Gaming", "Turbo-X", "White Shark", "Thermalright", "Adata", "XPG", "Powertech", "Gamemax",
-    "1stPlayer", "Antec", "EVGA", "Phanteks", "Arctic", "Inter-Tech", "Zalman", "Nox", "Tacens", "Akyga",
+    "1stPlayer", "Antec", "EVGA", "Phanteks", "Arctic", "Inter-Tech", "Zalman", "Nox", "Tacens", "Akyga", "Power On",
 ]
 VENDOR_ALIASES = {
     "bequiet": "Be Quiet", "be quiet!": "Be Quiet", "fsp fortron": "FSP", "fsp/fortron": "FSP",

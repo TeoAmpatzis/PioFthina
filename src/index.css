@@ -252,6 +252,27 @@ body {
     min-width: 2.75rem;
     min-height: 2.75rem;
   }
+  /* Phone audit (2026-12-06): small targets that are not .tap. Padding is cancelled by the negative margin, so nothing moves. */
+  .catalogue-main > a[data-product-link] {
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+  /* One class more than the lazy files' own rules (v4.css, deals.css load later with the same weight). */
+  .cv-quick .cv-quick__chip {
+    min-height: 44px;
+  }
+  .cv-view button {
+    position: relative;
+  }
+  .cv-view button::before {
+    content: '';
+    position: absolute;
+    inset: -5px -2px;
+  }
+  .shell-logo {
+    min-height: 44px;
+  }
 }
 
 /* Bottom sheet (BottomSheet.tsx): backdrop fade and slide up; only when motion is allowed. */

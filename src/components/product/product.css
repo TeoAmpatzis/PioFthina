@@ -670,9 +670,14 @@
   .product-nav-bar { height: 52px; }
   .product-nav-bar > a { font-size: 14px; padding: 0 10px; }
   .product-hero-in { padding-top: 16px; padding-bottom: 24px; }
-  .product-stage { height: 260px; padding: 16px; border-radius: 22px; }
-  .product-stage > img { height: 228px !important; border-radius: 18px; }
-  .product-stage:not([data-photo]) .product-stage-art svg { width: 200px; height: auto; }
+  /* Phones: a compact photo so the price card starts on the first screen (audit 2026-12-06: it began at the fold). */
+  .product-herogrid { gap: 16px; }
+  .product-hero-main { gap: 12px; }
+  /* Key chips (plain text, nothing focusable) go below the price card: the price is what a phone visitor came for. Tab order stays the DOM order. */
+  .product-hero-main > .product-keys { order: 5; }
+  .product-stage { height: 176px; padding: 12px; border-radius: 22px; }
+  .product-stage > img { height: 152px !important; border-radius: 16px; }
+  .product-stage:not([data-photo]) .product-stage-art svg { width: 140px; height: auto; }
   .product-h1 { font-size: clamp(30px, 9vw, 40px); }
   .product-price-card { padding: 16px; }
   .product-price-card [data-lowest] [role='group'] > span:first-child { font-size: 42px; }

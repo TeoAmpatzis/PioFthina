@@ -26,10 +26,13 @@ const loadChunk = (() => {
   return (url: string): Promise<ModelChunk> => {
     let p = cache.get(url);
     if (!p) {
-      p = fetch(url).then((r) => {
-        if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-        return r.json() as Promise<ModelChunk>;
-      });
+      const once = (): Promise<ModelChunk> =>
+        fetch(url).then((r) => {
+          if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+          return r.json() as Promise<ModelChunk>;
+        });
+      // One retry after half a second: a phone's connection drops a request now and then.
+      p = once().catch(() => new Promise((go) => setTimeout(go, 500)).then(once));
       p.catch(() => cache.delete(url)); // forgotten, so the next call retries
       cache.set(url, p);
     }
