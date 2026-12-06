@@ -33,7 +33,7 @@ BUDGET = {"skroutz": 60, "bestprice": 60}
 # 403 after ~20 pages at 1.2-2.5 s here (2026-11-29 runs); 3-5 s is the starting guess, tuned by the trial run.
 # BestPrice answers 403 after about 180 item pages in one run, whatever the pace or the IP (runs 2026-11-29, with and without WARP).
 # One allowance for the whole run, shared by every category (categories start in a rotating order), so the breaker never trips.
-RUN_LEFT = {"bestprice": 150}  # per run of shipping.yml, which does nothing else (the list jobs take no shipping pages: --no-shipping)
+RUN_LEFT = {"bestprice": 150}  # per run of shipping.yml, which does nothing else (the list jobs take no shipping pages: --no-shipping); main.py rotates the categories per run so the first ones don't take all of it
 PAUSE = {"skroutz": (1.2, 2.5), "bestprice": (3.0, 5.0)}
 SHIPPING_WAITS = (15.0, 45.0)  # shorter than the default: a failed item page must not eat the run's retry allowance
 MAX_AGE = timedelta(hours=36)

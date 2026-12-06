@@ -476,7 +476,10 @@ def main() -> int:
                 site_history.enrich(cat.name, DATA_DIR / cat.name, data["listings"], cat.model_key, args.history_budget)
         return 0
     if args.shipping_only:
-        for cat in cats:
+        # The run's page allowance (shipping.RUN_LEFT) goes to the first categories, so start somewhere else each run:
+        # one step per 4 h, the spacing of shipping.yml's cron (run_order's 6 h slot would repeat).
+        k = int(time.time() // (4 * 3600)) % len(cats) if cats else 0
+        for cat in cats[k:] + cats[:k]:
             data = load_json(DATA_DIR / cat.name / "latest.json", None)
             if data:
                 enrich_shipping(cat, data["listings"])
