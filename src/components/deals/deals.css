@@ -300,7 +300,16 @@
 }
 .deals-heart .ui-btn {
   border-radius: 12px;
-  background: rgb(var(--n-0) / 0.85);
+  background: transparent;
+  color: rgb(26 15 11 / 0.7); /* sits on the light photo tile in both themes */
+  transition: color 0.2s ease;
+}
+@media (hover: hover) {
+  .deals-heart .ui-btn:hover {
+    color: rgb(var(--heart));
+  }
+}
+.deals-heart .ui-btn[aria-pressed='true'] {
   color: rgb(var(--heart));
 }
 .deals-head {

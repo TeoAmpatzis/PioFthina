@@ -754,9 +754,17 @@ main.site-main:has(> .home-page) {
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  border: 1px solid rgb(var(--line));
-  background: rgb(var(--page));
-  color: rgb(var(--s));
+  background: transparent;
+  color: rgb(var(--fg) / 0.6);
+  transition: color 0.2s ease;
+}
+@media (hover: hover) {
+  .home-heart .ui-btn:hover {
+    color: rgb(var(--heart));
+  }
+}
+.home-heart .ui-btn[aria-pressed='true'] {
+  color: rgb(var(--heart));
 }
 .home-see {
   height: 46px;

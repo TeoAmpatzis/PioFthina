@@ -555,19 +555,25 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgb(26 15 11 / 0.85);
-  color: #fff4ea;
+  color: rgb(26 15 11 / 0.7);
   display: grid;
   place-items: center;
 }
-/* Bright mode: a light circle with a dark heart (the dark circle is for the dark theme only). */
-[data-theme='light'] .cv-item .catalogue-heart {
-  background: rgb(255 255 255 / 0.92);
-  box-shadow: 0 0 0 1px rgb(var(--line));
-  color: rgb(var(--fg));
+/* The heart is the bare icon: soft by default, pink on hover, pink and filled once saved (aria-pressed). */
+.catalogue-heart .ui-btn {
+  background: transparent;
+  transition: color 0.2s ease;
 }
-[data-theme='light'] .cv-item .catalogue-heart .ui-btn:not(.text-heart) {
+.cv-item .catalogue-heart .ui-btn {
   color: inherit;
+}
+@media (hover: hover) {
+  .catalogue-heart .ui-btn:hover {
+    color: rgb(var(--heart));
+  }
+}
+.catalogue-heart .ui-btn[aria-pressed='true'] {
+  color: rgb(var(--heart));
 }
 .cmp-btn__text {
   display: none;
