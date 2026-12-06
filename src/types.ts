@@ -73,6 +73,25 @@ export interface MoboListing extends BaseListing {
   sataPorts?: number | null;
   maxMemoryGB?: number | null;
   biosFlashback?: boolean | null; // true when stated; null = not stated
+  // BestPrice page spec list (parse_mobo); null = not stated.
+  cpuSeries?: string | null;
+  cpuFamily?: string | null;
+  memChannels?: string | null;
+  memSpeeds?: string | null;
+  audioChannels?: string | null;
+  usb32?: number | null;
+  usb2?: number | null;
+  usbC?: number | null;
+  displayPort?: number | null;
+  hdmi?: number | null;
+  hdmiVersion?: string | null;
+  pcieX16?: number | null;
+  pcieX16Gen?: string | null;
+  ethernet?: number | null;
+  boardBluetooth?: boolean | null;
+  boardRgb?: boolean | null;
+  rgbHeader?: boolean | null;
+  clearCmos?: boolean | null;
   /** Build time (validate/conflicts G3): the shops disagree on the size, so formFactor is 'Άλλο' = unknown, not "other". */
   formConflict?: boolean;
 }

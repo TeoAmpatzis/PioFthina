@@ -19,7 +19,7 @@ import type {
   RamListing,
   StorageListing,
 } from '../types';
-import { mm, pick, threadsOf, w, type L } from './specs';
+import { clockOf, mm, pick, threadsOf, w, type L } from './specs';
 import { num } from './strings';
 
 // ---- The product page's full specs (step 4, task 9): the same fields as the spec line above, plus the ones the
@@ -34,6 +34,7 @@ export interface SpecGroup {
 type Row = [SpecGroupId, string, string | null | undefined, string?]; // group, label, value, tag ("estimate")
 type Estimate = { min: number; max: number } | null | undefined;
 
+const cnt = (n: number | null) => (n == null ? null : String(n));
 const yesNo = (lang: Lang, v: boolean | null | undefined) => (v == null ? null : v ? w(lang, 'Ναι', 'Yes') : w(lang, 'Όχι', 'No'));
 const POS = { front: ['μπροστά', 'front'], rear: ['πίσω', 'rear'], top: ['πάνω', 'top'], bottom: ['κάτω', 'bottom'], side: ['πλάι', 'side'] } as const;
 const firstOf = <T, V>(ls: L<T>, f: (l: T) => V | null | undefined): V | null => {
@@ -147,9 +148,11 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
     const tdp = pick(ls, (l) => l.tdp);
     const cores = pick(ls, (l) => l.cores);
     const threads = threadsOf(ls, cores);
+    const clock = clockOf(ls);
     return [
       ['general', w(lang, 'Πυρήνες', 'Cores'), cores == null ? null : String(cores)],
       ['general', w(lang, 'Νήματα', 'Threads'), threads == null ? null : String(threads)],
+      ['general', w(lang, 'Ρολόι', 'Clock speed'), clock == null ? null : `${num(lang, clock, 2)} GHz`],
       ['general', w(lang, 'Συσκευασία', 'Packaging'), pick(ls, (l) => l.packaging)],
       ['general', w(lang, 'Ενσωματωμένα γραφικά', 'Integrated graphics'), yesNo(lang, pick(ls, (l) => l.igpu))],
       ['general', w(lang, 'Ψύκτρα στο κουτί', 'Cooler in the box'), yesNo(lang, pick(ls, (l) => l.coolerIncluded))],
@@ -176,6 +179,22 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
       ['connections', w(lang, 'Μέγιστη μνήμη', 'Max memory'), maxMem == null ? null : `${num(lang, maxMem)} GB`],
       ['connections', w(lang, 'Θέσεις M.2', 'M.2 slots'), m2 == null ? null : `${m2}${gen ? ` (PCIe ${gen}.0)` : ''}`],
       ['connections', w(lang, 'Θύρες SATA', 'SATA ports'), sata == null ? null : String(sata)],
+      ['general', w(lang, 'Συμβατοί επεξεργαστές', 'Compatible CPUs'), pick(ls, (l) => l.cpuSeries)],
+      ['general', w(lang, 'Οικογένεια επεξεργαστή', 'CPU family'), pick(ls, (l) => l.cpuFamily)],
+      ['general', 'Bluetooth', yesNo(lang, pick(ls, (l) => l.boardBluetooth))],
+      ['general', w(lang, 'Φωτισμός RGB', 'RGB lighting'), yesNo(lang, pick(ls, (l) => l.boardRgb))],
+      ['general', 'RGB header', yesNo(lang, pick(ls, (l) => l.rgbHeader))],
+      ['general', 'Clear CMOS', yesNo(lang, pick(ls, (l) => l.clearCmos))],
+      ['connections', w(lang, 'Κανάλια μνήμης', 'Memory channels'), pick(ls, (l) => l.memChannels)],
+      ['connections', w(lang, 'Ταχύτητες μνήμης', 'Memory speeds'), pick(ls, (l) => l.memSpeeds)?.replace(/(\d+)OC/g, '$1 OC') ?? null],
+      ['connections', w(lang, 'Κανάλια ήχου', 'Audio channels'), pick(ls, (l) => l.audioChannels)],
+      ['connections', w(lang, 'Θέσεις PCIe x16', 'PCIe x16 slots'), (() => { const n = pick(ls, (l) => l.pcieX16); const g = pick(ls, (l) => l.pcieX16Gen); return n == null ? null : `${n}${g ? ` (PCIe ${g})` : ''}`; })()],
+      ['connections', 'USB 3.2', cnt(pick(ls, (l) => l.usb32))],
+      ['connections', 'USB 2.0', cnt(pick(ls, (l) => l.usb2))],
+      ['connections', 'USB-C', cnt(pick(ls, (l) => l.usbC))],
+      ['connections', 'HDMI', (() => { const n = pick(ls, (l) => l.hdmi); const v = pick(ls, (l) => l.hdmiVersion); return n == null ? null : `${n}${v ? ` (HDMI ${v})` : ''}`; })()],
+      ['connections', 'DisplayPort', cnt(pick(ls, (l) => l.displayPort))],
+      ['connections', 'Ethernet', cnt(pick(ls, (l) => l.ethernet))],
     ];
   },
   ram: (raw, lang) => {

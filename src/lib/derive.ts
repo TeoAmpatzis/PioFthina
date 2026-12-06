@@ -92,7 +92,9 @@ const DETAIL_ONLY = new Set(['url', 'scrapedAt']);
 /** Not in list.v2.json either: only the builder reads them (its step files keep them). */
 // Fields for v2's rules (Phase 2): collected now, not shown or checked by v1.
 const V2_ONLY = [
-  'm2Slots', 'm2Gen', 'sataPorts', 'maxMemoryGB', 'biosFlashback', 'atx3', 'bays35', 'bays25', 'usbCFront', 'socketsTitle',
+  'm2Slots', 'm2Gen', 'sataPorts', 'maxMemoryGB', 'biosFlashback', 'atx3',
+  // Motherboard page specs from BestPrice's JSON-LD (scraper/specs.py parse_mobo): the full-specs table only.
+  'cpuSeries', 'cpuFamily', 'memChannels', 'memSpeeds', 'audioChannels', 'usb32', 'usb2', 'usbC', 'displayPort', 'hdmi', 'hdmiVersion', 'pcieX16', 'pcieX16Gen', 'ethernet', 'boardBluetooth', 'boardRgb', 'rgbHeader', 'clearCmos', 'bays35', 'bays25', 'usbCFront', 'socketsTitle',
   // Build-time engine fields from the makers' tables (task 5a): the boxed cooler's name, the case's PSU sizes and own power.
   'boxCooler', 'psuFormFactors', 'psuIncluded',
   // Monitors: what the shop page states (EAN, pg*) and the scraper's own reject marker: model chunks only.

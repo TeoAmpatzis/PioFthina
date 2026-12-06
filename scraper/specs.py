@@ -56,7 +56,7 @@ SAVE_EVERY = 25
 
 def page_specs(s, url: str, cat: str = "") -> dict[str, str]:
     html = http.get(s, url).text
-    return {**jsonld_labels(html), **labels(html)} if cat == "monitor" else labels(html)
+    return {**jsonld_labels(html), **labels(html)} if cat in ("monitor", "mobo") else labels(html)
 
 
 def labels(html: str) -> dict[str, str]:
@@ -164,17 +164,47 @@ def _gb(text: str | None) -> int | None:
     return round(value * 1024) if m.group(2).upper() == "TB" else round(value)
 
 
+def _ld(sp: dict[str, str], *names: str) -> str | None:
+    """A BestPrice board's full spec list lives in the page's JSON-LD (jsonld_labels); its HTML table keeps 6 rows."""
+    return _first(sp, *(f"ld:{n}" for n in names))
+
+
+def _ld_key(sp: dict[str, str], pattern: str) -> re.Match | None:
+    return next((m for k in sp if (m := re.fullmatch(pattern, k.removeprefix("ld:"))) and k.startswith("ld:")), None)
+
+
 def parse_mobo(sp: dict[str, str]) -> dict:
     # Skroutz: "Πλήθος Υποδοχών M.2: 2", "Τύπος M.2: 2 Θύρες PCIe 4.0", "Πλήθος SATA III 6Gb/s: 4 Port",
-    # "Extra: Bios Flashback, …" (silence is not "no"); BestPrice: "Μέγιστη Μνήμη: 96GB", "M.2 Θύρες: 2",
-    # "SATA 3.0 Θύρες: 8", "Bios Flashback" as a yes/no icon (labels()). Probe 2026-10-10: docs/phase2 on v2.
+    # "Extra: Bios Flashback, …" (silence is not "no"); BestPrice: the JSON-LD list (ld:…): "M.2 Θύρες: 3",
+    # "SATA 3.0 Θύρες", "USB 3.2 Θύρες", "HDMI 2.1 Θύρες", "PCI Express x16 5.0 Slots", "Wi-Fi": true …
+    # Probe 2026-12-06 on the Gigabyte B850 Eagle WiFi6E page.
     extra = (sp.get("Extra") or "").lower()
+    hdmi = _ld_key(sp, r"HDMI (\d(?:\.\d)?) Θύρες")
+    pcie = _ld_key(sp, r"PCI Express x16 (\d(?:\.\d)?) Slots")
     return {
-        "m2Slots": _count(_first(sp, "Πλήθος Υποδοχών M.2", "M.2 Θύρες")),
+        "m2Slots": _count(_first(sp, "Πλήθος Υποδοχών M.2", "M.2 Θύρες") or _ld(sp, "M.2 Θύρες")),
         "m2Gen": _pcie_gen(sp.get("Τύπος M.2")),
-        "sataPorts": _count(_first(sp, "Πλήθος SATA III 6Gb/s", "SATA 3.0 Θύρες")),
-        "maxMemoryGB": _gb(sp.get("Μέγιστη Μνήμη")),
-        "biosFlashback": True if "flashback" in extra else _yes_no(sp.get("Bios Flashback")),
+        "sataPorts": _count(_first(sp, "Πλήθος SATA III 6Gb/s", "SATA 3.0 Θύρες") or _ld(sp, "SATA 3.0 Θύρες")),
+        "maxMemoryGB": _gb(sp.get("Μέγιστη Μνήμη") or _ld(sp, "Μέγιστη Μνήμη")),
+        "biosFlashback": True if "flashback" in extra else _yes_no(sp.get("Bios Flashback")) if sp.get("Bios Flashback") else (True if _ld(sp, "Bios Flashback") == "true" else None),
+        "cpuSeries": _ld(sp, "Συμβατοί Επεξεργαστές"),
+        "cpuFamily": _ld(sp, "Οικογένεια Επεξεργαστή"),
+        "memChannels": _ld(sp, "Channels"),
+        "memSpeeds": _ld(sp, "Ταχύτητες Μνήμης"),
+        "audioChannels": _ld(sp, "Κανάλια Αναπαραγωγής Ήχου"),
+        "usb32": _count(_ld(sp, "USB 3.2 Θύρες")),
+        "usb2": _count(_ld(sp, "USB 2.0 Θύρες")),
+        "usbC": _count(_ld(sp, "USB-C Θύρες")),
+        "displayPort": _count(_ld(sp, "Displayport")),
+        "hdmi": _count(hdmi and _ld(sp, hdmi.group(0))),
+        "hdmiVersion": hdmi.group(1) if hdmi else None,
+        "pcieX16": _count(pcie and _ld(sp, pcie.group(0))),
+        "pcieX16Gen": pcie.group(1) if pcie else None,
+        "ethernet": _count(_ld(sp, "Θύρες Ethernet")),
+        "boardBluetooth": _bool(_ld(sp, "Bluetooth")),
+        "boardRgb": _bool(_ld(sp, "RGB Φωτισμός")),
+        "rgbHeader": _bool(_ld(sp, "RGB Header")),
+        "clearCmos": _bool(_ld(sp, "Clear CMOS Button")),
     }
 
 
@@ -338,7 +368,7 @@ EARLY = {"monitor"}
 # Parser version per category (1 when not listed). A cached page read by an older version lacks the
 # newer fields; such products are read again, after every product without a page, and only on
 # REREAD_SITES (Skroutz re-reads wait for the owner's Skroutz budget too). Cases v2: drive bays, USB-C.
-VERSION = {"case": 2}
+VERSION = {"case": 2, "mobo": 2}
 REREAD_SITES = ("bestprice",)
 # A product still needs a page while one of these is unknown (air coolers also need their height;
 # storage: SSDs only — an HDD's title already gives its speed and cache).

@@ -105,7 +105,9 @@ CATEGORIES = {
         model_key=lambda l: names.model_key(l["chip"]),
         eshop_categories=(("ypologistes-mitrikes-motherboards-list", "ΜΗΤΡΙΚΗ ΚΑΡΤΑ"),),
         # m2Slots … biosFlashback come from product pages (specs.parse_mobo).
-        shared=("ramSlots", "chipset", "socket", "memory", "m2Slots", "m2Gen", "sataPorts", "maxMemoryGB", "biosFlashback"),
+        shared=("ramSlots", "chipset", "socket", "memory", "m2Slots", "m2Gen", "sataPorts", "maxMemoryGB", "biosFlashback",
+                "cpuSeries", "cpuFamily", "memChannels", "memSpeeds", "audioChannels", "usb32", "usb2", "usbC", "displayPort", "hdmi", "hdmiVersion",
+                "pcieX16", "pcieX16Gen", "ethernet", "boardBluetooth", "boardRgb", "rgbHeader", "clearCmos"),
     ),
     "ram": Category(
         name="ram",

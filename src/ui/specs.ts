@@ -6,6 +6,7 @@ import { tr, type Lang } from '../lib/i18n';
 import { GROUP_NAMES, MOUSE_CONNECTION, padSize } from '../lib/categoryRules';
 import { mostCommon } from '../lib/data';
 import { cpuThreads } from '../lib/cpuThreads';
+import { cpuClockGhz } from '../lib/cpuClock';
 import type {
   BaseListing,
   Category,
@@ -35,6 +36,8 @@ export type L<T> = T[];
 export const pick = <T, V>(ls: L<T>, f: (l: T) => V | null | undefined) => mostCommon(ls.map(f));
 /** A CPU model's threads (src/lib/cpuThreads.ts): its listings' titles, else the chip's line and the model's cores. */
 export const threadsOf = (ls: CpuListing[], cores: number | null) => (ls.length ? cpuThreads(ls[0].chip, cores, ls.map((l) => l.title)) : null);
+/** A CPU model's clock in GHz (src/lib/cpuClock.ts): what its listings' titles state. */
+export const clockOf = (ls: CpuListing[]) => (ls.length ? cpuClockGhz(ls.map((l) => l.title)) : null);
 export const w = (lang: Lang, el: string, en: string) => (lang === 'el' ? el : en);
 export const mm = (lang: Lang, n: number | null) => (n == null ? null : `${num(lang, n)} mm`);
 /** "μήκος 300 mm": a labelled value, or null when unknown. */
@@ -93,10 +96,12 @@ const SPECS: { [C in Category]: (ls: BaseListing[], lang: Lang) => Spec[] } = {
     const ls = raw as L<CpuListing>;
     const cores = pick(ls, (l) => l.cores);
     const threads = threadsOf(ls, cores);
+    const clock = clockOf(ls);
     const igpu = pick(ls, (l) => l.igpu);
     const tdp = pick(ls, (l) => l.tdp);
     return [
       { label: w(lang, 'πυρήνες', 'cores'), value: cores == null ? null : `${cores} ${w(lang, 'πυρήνες', 'cores')}${threads == null ? '' : ` / ${threads} ${w(lang, 'νήματα', 'threads')}`}` },
+      { label: w(lang, 'ρολόι', 'clock'), value: clock == null ? null : `${num(lang, clock, 2)} GHz` },
       { label: 'socket', value: pick(ls, (l) => l.socket) },
       { label: w(lang, 'γραφικά', 'graphics'), value: igpu == null ? null : igpu ? w(lang, 'με γραφικά', 'with graphics') : w(lang, 'χωρίς γραφικά', 'no graphics') },
       { label: 'TDP', value: tdp == null ? null : `TDP ${tdp} W` },
