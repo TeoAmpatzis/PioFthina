@@ -27,6 +27,12 @@ RETRY_WAITS = (20.0, 60.0, 120.0)  # seconds before the 1st, 2nd and 3rd retry
 RETRY_CAP = 12 * 60.0
 _retry_waited = 0.0
 _retry_lock = threading.Lock()
+# Hosts (breaker keys) that answered a block this run: a source paces fast until its host blocks, then slow (was_blocked).
+_blocked: set[str] = set()
+
+
+def was_blocked(host: str) -> bool:
+    return host in _blocked
 
 # Circuit breaker, per host (or per `scope` a caller names): after this many requests in a row that stayed
 # blocked, or got no answer, even after all their retries, `get` / `post` raise `CircuitOpen` at once for that
@@ -218,6 +224,7 @@ def _request(method: str, s: requests.Session, url: str, scope: str | None, wait
                 _failed_in_a_row[key] = 0
             r.raise_for_status()
             return r
+        _blocked.add(key)
         detail = f"{why} cf-mitigated={r.headers.get('cf-mitigated', '-')} server={r.headers.get('server', '-')}"
         if attempt == len(waits) or not _reserve_wait(waits[attempt]):
             print(f"  blocked: {detail} {url[:90]} — giving up (retry wait used: {_retry_waited:.0f}s)")

@@ -63,7 +63,16 @@ def parse(html: str, scraped_at: str, cat: Category) -> tuple[list, set[str]]:
     return out, ids
 
 
+# Snif answers GitHub's runners with 403 (4 of 4 requests blocked in the 2026-12-06 runs); the default 20+60+120 s retries
+# cost 200 s in every category. One short retry, and no more requests this run once a request has given up.
+WAITS = (10.0,)
+_gave_up = False
+
+
 def fetch(cat: Category) -> list:
+    global _gave_up
+    if _gave_up:
+        raise http.CircuitOpen("snif blocked earlier in this run")
     s = http.session()
     scraped_at = now_iso()
     seen: dict = {}
@@ -73,7 +82,11 @@ def fetch(cat: Category) -> list:
         for page in range(1, MAX_PAGES + 1):
             if i or page > 1:
                 http.polite_sleep()
-            r = http.get(s, f"{BASE}/category/{cid}/" + (f"?page={page}" if page > 1 else ""))
+            try:
+                r = http.get(s, f"{BASE}/category/{cid}/" + (f"?page={page}" if page > 1 else ""), waits=WAITS)
+            except Exception:
+                _gave_up = True
+                raise
             r.raise_for_status()
             http.dump(f"snif_{label}_p{page}.html", r.text)
             listings, ids = parse(r.text, scraped_at, cat)

@@ -14,6 +14,13 @@ from normalize import now_iso
 
 BASE = "https://www.bestprice.gr"
 MAX_PAGES = 80
+# List pages: 0.6-1.2 s between pages (was 1.2-2.5 s, which was most of the ~25 min of lists); the old pace for the rest of
+# the run once BestPrice has blocked a request (owner, 2026-12-06: the run must take under 30 minutes).
+FAST, SLOW = (0.6, 1.2), (1.2, 2.5)
+
+
+def _pause() -> None:
+    http.polite_sleep(*(SLOW if http.was_blocked("www.bestprice.gr") else FAST))
 
 
 def parse(html: str, scraped_at: str, cat: Category) -> list:
@@ -55,7 +62,7 @@ def fetch(cat: Category) -> list:
     seen: dict = {}
     for i, path in enumerate(cat.bestprice_paths):
         if i:
-            http.polite_sleep()
+            _pause()
         label = cat.name if len(cat.bestprice_paths) == 1 else f"{cat.name}{i + 1}"
         found: dict = {}
         fetch_slice(s, BASE + path, label, cat, scraped_at, found)
@@ -83,7 +90,7 @@ def fetch_slice(s, category: str, label: str, cat: Category, scraped_at: str, se
     print(f"  bestprice {label} page 1/{total_pages}: {len(listings)} items")
 
     for page in range(2, min(total_pages, MAX_PAGES) + 1):
-        http.polite_sleep()
+        _pause()
         mp = CurlMime()
         mp.addpart(name="fromPagination", data=b"1")
         mp.addpart(name="pg", data=str(page).encode())
