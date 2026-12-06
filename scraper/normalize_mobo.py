@@ -9,7 +9,7 @@ Skroutz:   "Gigabyte B650 GAMING X AX V2 rev. 1.x", specs "ATX, Socket: AMD AM5,
            the slug repeats the BestPrice-style tail ("...-Motherboard-Micro-ATX-me-AMD-AM5-Socket").
 e-shop.gr: "ASROCK B650M-H/M.2+ D5 RETAIL" (after the "ΜΗΤΡΙΚΗ" prefix), no socket or form factor
            most of the time, so those fall back to the chipset.
-Shopflix/Snif: the BestPrice tail without "Motherboard" ("… Pro4 ATX με AMD AM4 Socket", "… Micro ATX
+Shopflix: the BestPrice tail without "Motherboard" ("… Pro4 ATX με AMD AM4 Socket", "… Micro ATX
            sAM5", "… AMD A520 Mini ITX με Socket AMD AM4", "…, AMD AM5 Socket, 90-MXBT50-A0UAYZ").
 """
 
@@ -34,7 +34,7 @@ def _latin(title: str) -> str:
     return names.latin(title, mixed=False)
 
 
-# The same spec tail without "Motherboard" (Shopflix, Snif, e-shop): from the first size word, "με",
+# The same spec tail without "Motherboard" (Shopflix, e-shop): from the first size word, "με",
 # platform + chipset/socket ("AMD A520", "Intel 1700"), "sAM5"/"s1700", "Socket" or a part number on.
 # Needs a space/comma before it, so "A520M-ITX" and "B650I" stay whole.
 SPEC_TAIL = re.compile(
@@ -145,7 +145,7 @@ def make_listing(
     name = re.sub(r"\s\+.*$", "", name)  # e-shop: "A68N-2100K +ONBOARD CPU AMD E1-6010 …"
     name = re.sub(r"\(\s*\)", " ", name)  # "(ΜΤΧ)" once the size word is gone
     name = re.sub(r"\s+", " ", name).strip(" -,/+")
-    # Broken titles ("ASRock Wi-Fi" on Skroutz, "Asus Desktop ATX με LGA 1700 Socket" on Snif): every
+    # Broken titles ("ASRock Wi-Fi" on Skroutz): every
     # real board name has a number in it (digits or a roman numeral: "ROG Crosshair VIII Impact").
     if not name or re.fullmatch(r"WiFi(?: \d)?", name) or not re.search(r"\d|\b[IVX]{2,}\b", name):
         return None
@@ -166,7 +166,7 @@ def make_listing(
     if form is None and chip_m:
         suffix = name[chip_m.end(): chip_m.end() + 1].upper()
         form = {"M": "Micro ATX", "I": "Mini ITX", "N": "Mini ITX"}.get(suffix)
-    if form is None and spec_tail and source != "eshop":  # Shopflix/Snif size word (e-shop's is unreliable)
+    if form is None and spec_tail and source != "eshop":  # Shopflix size word (e-shop's is unreliable)
         form = next((v for pattern, v in FORM if pattern.search(spec_tail.group())), None)
     if form is None:
         form = next((v for pattern, v in FORM if pattern.search(title)), "ATX")

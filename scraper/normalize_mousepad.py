@@ -146,7 +146,7 @@ def rejection_reason(title: str) -> str | None:
         return "bundle"
     if ACCESSORY.search(text) or (WRIST_ONLY.search(text) and not re.search(PAD_FOLDED, text)):
         return "not-mousepad"
-    # A mouse that Snif lists beside the pads: the nominative "ποντικι" (a pad says "ποντικιου"/"ποντικιων") with a cable or sensor word.
+    # A mouse a shop lists beside the pads: the nominative "ποντικι" (a pad says "ποντικιου"/"ποντικιων") with a cable or sensor word.
     if re.search(r"(?<!\w)ποντικι(?!\w)|\b(?:wireless|optical|wired|bluetooth)\s+mouse\b|\bmouse\s+(?:wireless|yoga|bungee|holder|rest)\b", text) \
             and not re.search(PAD_FOLDED, text) or re.search(r"\b\d{3,5}\s*dpi\b", text):
         return "not-mousepad"
@@ -165,7 +165,7 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None, str | None]
         brand = BRAND_NAMES[makers[0].group().casefold()]
         before, rest = text[:makers[0].start()], text[makers[0].end():]
         if re.search(r"(?<![\w.])(?=[A-Za-z0-9-]*[A-Za-z])(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]+(?![\w.])", before):
-            rest = before + " " + rest  # a model code before the maker (Snif)
+            rest = before + " " + rest  # a model code before the maker
         rest = BRAND_PATTERN.sub(lambda m: " " if BRAND_NAMES[m.group().casefold()] == brand else m.group(), rest)
     part = PART_NUMBER.search(rest)
     part_number = part.group().upper() if part else None

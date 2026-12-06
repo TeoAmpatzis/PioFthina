@@ -40,7 +40,7 @@ TRANSLATE = [
     (re.compile(r"(?<![\w-])(?:ΑΚΡΥΛΙΚΗ|Ακρυλική)(?![\w-])", re.I), "Acrylic"),
 ]
 # Makers' own names where shops differ: Thermaltake's "The Tower 300" (one BestPrice title says "Tower 300"),
-# Lian Li's "O11D" = "O11 Dynamic" (Skroutz/Shopflix/e-shop write "O11D EVO RGB", BestPrice/Snif "O11 Dynamic
+# Lian Li's "O11D" = "O11 Dynamic" (Skroutz/Shopflix/e-shop write "O11D EVO RGB", BestPrice "O11 Dynamic
 # Evo RGB"). The O11 Dynamic EVO RGB is its own case (455.7 mm GPU vs the plain EVO's 426, Lian Li's pages),
 # so RGB stays in that one name although NOISE removes it everywhere else.
 O11D = re.compile(r"\bO11D(?=\s|$)", re.I)
@@ -124,14 +124,14 @@ def make_listing(
     *, source: str, native_id: str, title: str, url: str, price: float,
     shop_count: int | None, scraped_at: str, specs: str = "",
 ) -> CaseListing | None:
-    # Snif starts every case title with "Desktop" ("Desktop Aerocool Cylon Midi-Tower - Μαύρο"), which
+    # A shop starts case titles with "Desktop" ("Desktop Aerocool Cylon Midi-Tower - Μαύρο"), which
     # would otherwise be taken for the vendor.
     title = re.sub(r"^Desktop\s+", "", re.sub(r"\s+", " ", title).strip(), flags=re.I)
     # BestPrice and Shopflix lead with the size: "MINI/MICRO ATX CASE Lian Li Vector V100", "Mini Tower Case Mini Tower
     # Antec VSK4000B": the size is not the vendor.
     lead = title  # IS_CASE still reads the size lead ("… CASE …") that the vendor must not see
     title = SIZE_LEAD.sub("", title)
-    title = re.sub(r"^Power\s+tech\b", "Powertech", title, flags=re.I)  # Snif splits the vendor in two
+    title = re.sub(r"^Power\s+tech\b", "Powertech", title, flags=re.I)  # a shop splits the vendor in two
     parsed = names.prepare(title)  # "Antec ΑΧ61" -> AX61, "Towerμε" -> "Tower με"; the stored title stays
     text = f"{lead} {parsed} {url.replace('-', ' ')} {specs}"
     if price <= 0 or not IS_CASE.search(text):

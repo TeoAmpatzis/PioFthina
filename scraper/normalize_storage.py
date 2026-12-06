@@ -10,7 +10,7 @@ Skroutz:   "Samsung 990 PRO 1TB M.2 MZ-V9P1T0BW"; family cards "Kingston Nv3 M.2
 BestPrice: "Samsung 990 Pro SSD 1TB M.2 NVMe PCI Express 4.0",
            "Western Digital Red Plus NAS 4TB HDD Σκληρός Δίσκος 3.5" Sata 3 5400rpm με 512MB Cache WD40EFPX"
 Shopflix:  "HDD Σκληρός Δίσκος Western Digital Red Plus WD60EFPX 6TB 3.5" SATA III 5400rpm με 256MB Cache για NAS"
-Snif:      "Δίσκος SSD Samsung 870 Evo 2.5" 500GB Sata III MZ-77E500B/EU", "WD σκληρός δίσκος 3.5" Purple Surveillance 2TB, 64MB"
+Shopflix:  "Δίσκος SSD Samsung 870 Evo 2.5" 500GB Sata III MZ-77E500B/EU", "WD σκληρός δίσκος 3.5" Purple Surveillance 2TB, 64MB"
 e-shop:    "SSD SAMSUNG MZ-V9P1T0BW 990 PRO 1TB M.2 NVME …", "HDD SEAGATE ST8000DM004 BARRACUDA 8TB 3.5" SATA 3"
 
 Tier (owner's rules, 2026-10-03): Server = Exos, Ultrastar, U.2/U.3, SAS, "Enterprise" and the data-
@@ -59,7 +59,7 @@ EXCLUDE = re.compile(
     re.I,
 )
 
-# Capacity: "1TB", "1.92TB", "500 GB", Snif's "4T"; not "6Gb/s" / "6GB/S" (interface speed) or "256G"
+# Capacity: "1TB", "1.92TB", "500 GB", "4T"; not "6Gb/s" / "6GB/S" (interface speed) or "256G"
 # (part numbers).
 CAPACITY = re.compile(r"(?<![\w.])(\d+(?:[.,]\d+)?)\s?(TB|GB|T(?=[\s,]))(?!\s*/\s*s|ps|[a-z])", re.I)
 # Skroutz URLs: SSD "…-SSD-2TB-typou-…" ("4-1TB" = 4.1TB), HDD "…-14tb-hdd-…".
@@ -328,7 +328,7 @@ def make_listing(
     elif HDD_WORDS.search(slug):
         media = "HDD"
     elif re.search(r"(?<![\d.])3[.,]5\s*(?:\"|''|”|″)", title):
-        media = "HDD"  # Snif: "SEAGATE IronWolf 8TB ST8000VN004 SATA III, 3.5''" (no 3.5" SSDs say nothing)
+        media = "HDD"  # "SEAGATE IronWolf 8TB ST8000VN004 SATA III, 3.5''" (no 3.5" SSDs say nothing)
     else:
         return None
 

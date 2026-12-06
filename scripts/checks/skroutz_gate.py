@@ -40,15 +40,20 @@ def decide(event: str, data_updated_at: str | None, last_conclusion: str | None,
     return True, "data is old or its age is unknown"
 
 
+def oldest_read(srcs: dict, sources: list[str]) -> str | None:
+    """The oldest update time among the sources that were read this time. A source that failed (ok false, it keeps the
+    old time) or returned nothing, or that is missing, is skipped, or one dead source would make every wake-up scrape.
+    None when no source qualifies, which runs the scrape."""
+    times = [m.get("updatedAt") for s in sources if (m := srcs.get(s)) and m.get("ok") is True and m.get("count") and m.get("updatedAt")]
+    return min(times) if times else None
+
+
 def _published_time(repo: str, sources: list[str], probe: str) -> str | None:
-    """The OLDEST update time of `sources` in main's `probe` category (one run writes every category, so one stands for all).
-    A source with no time counts as unknown, which runs the scrape."""
+    """main's oldest read time of `sources` in the `probe` category (one run writes every category, so one stands for all)."""
     url = f"https://raw.githubusercontent.com/{repo}/main/public/data/{probe}/latest.json"
     try:
         with urllib.request.urlopen(url, timeout=30) as r:
-            srcs = json.load(r).get("sources", {})
-        times = [srcs.get(s, {}).get("updatedAt") for s in sources]
-        return None if not all(times) else min(times)
+            return oldest_read(json.load(r).get("sources", {}), sources)
     except Exception:  # unreachable or malformed: treat as unknown, which runs the scrape
         return None
 

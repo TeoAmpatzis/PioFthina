@@ -21,12 +21,6 @@ on:
 permissions:
   contents: write
 
-# Shared with history.yml: the two data workflows never run at the same time; a new run waits
-# (it is not cancelled) until the running one has pushed. Keep the group name identical in both.
-concurrency:
-  group: scrape
-  cancel-in-progress: false
-
 jobs:
   # Freshness gate (scripts/checks/skroutz_gate.py): a scheduled run goes ahead only when the published Skroutz
   # data is older than 5 h (so normally three real runs a day, fewer requests from the shared WARP IP) and the last
@@ -52,6 +46,11 @@ jobs:
   scrape:
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    # The shared queue (with history.yml, shipping.yml, mobo-specs.yml): data jobs never run side by side; a waiting job is not cancelled by
+    # its own wake-ups, because the gate job stays outside the queue (2026-12-06).
+    concurrency:
+      group: scrape
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     # A full Skroutz run (9 categories) took about 12 minutes through WARP; the rest is headroom.
     timeout-minutes: 90

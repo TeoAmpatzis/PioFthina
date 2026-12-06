@@ -189,11 +189,11 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None]:
         return 'Other', '', None, None
     before = text[:makers[0].start()]
     text = text[makers[0].end():].strip()
-    # Snif sometimes puts a model code before the maker; preceding prose is not a model.
+    # A shop sometimes puts a model code before the maker; preceding prose is not a model.
     if re.search(r'(?<![\w.])(?=[A-Za-z0-9-]*[A-Za-z])(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]+(?![\w.])', before):
         text = before + ' ' + text
     text = BRAND_PATTERN.sub(lambda m: ' ' if BRAND_NAMES[m.group().casefold()] == brand else m.group(), text)
-    text = re.sub(r"^G\s+(?=G(?:\d|\s))", "", text)  # Snif: "Logitech G G102", "Logitech G G PRO X"
+    text = re.sub(r"^G\s+(?=G(?:\d|\s))", "", text)  # "Logitech G G102", "Logitech G G PRO X"
     # Identity marks that the letters+digits model key would lose: "Yvi+", "Model O-", left-handed versions.
     text = re.sub(r"(?<=[A-Za-z0-9])\+(?![\w+])", " Plus ", text)
     text = re.sub(r"\b(Plus)(?:\s+Plus)+\b", r"\1", text, flags=re.I)

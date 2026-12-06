@@ -27,7 +27,7 @@ NVIDIA_PRO = [
 WORKSTATION_NUMBERS = {2000, 4000, 4500, 5000, 6000}
 INTEL = re.compile(r"\bArc\s*(?:Pro\s*)?([AB]\d{3})\b", re.I)
 VRAM = re.compile(r"\b(\d{1,2})(?:[.,]0)?\s*GB\b", re.I)  # "8GB", "2.0GB"
-VRAM_SHORT = re.compile(r"\b(\d{1,2})G\b")  # "… Windforce OC 8G" (snif.gr)
+VRAM_SHORT = re.compile(r"\b(\d{1,2})G\b")  # "… Windforce OC 8G"
 # Gigabyte part numbers used as the whole title ("GIGABYTE VGA GV-N507TEAGLEOC ICE-16GD, 16GB"):
 # N + 3 digits + 0/T/S = RTX xx70 / xx70 Ti / xx70 Super; R + 4 digits (+XT/XTX/GRE) = RX; "-16GD" = 16GB.
 GIGABYTE_NV = re.compile(r"\bGV-N(\d{3})([0TS])", re.I)

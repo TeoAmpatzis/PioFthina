@@ -1,0 +1,40 @@
+name: probe-sources
+
+# Manual only, read only (2026-12-06): do PowerPC.gr, Plaisio and Kotsovolos answer a GitHub runner, directly and through Cloudflare WARP,
+# and do their pages carry the data the scrapers need? Six requests per way. Nothing is committed, it is not in the `scrape` queue,
+# and the job never fails the run (continue-on-error). Read the log: gh workflow run probe-sources.yml; gh run view <id> --log
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scraper/requirements.txt
+      - name: Direct
+        run: python scripts/checks/probe_sources.py
+      - name: Cloudflare WARP in proxy mode
+        run: |
+          curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+          sudo apt-get update -q && sudo apt-get install -y -q cloudflare-warp
+          sudo systemctl start warp-svc || true
+          sleep 5
+          warp-cli --accept-tos registration new
+          warp-cli --accept-tos mode proxy
+          warp-cli --accept-tos connect
+          sleep 8
+          warp-cli --accept-tos status | grep -q Connected
+      - name: Through WARP
+        run: python scripts/checks/probe_sources.py --proxy socks5h://127.0.0.1:40000

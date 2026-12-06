@@ -58,7 +58,7 @@ GLUED = re.compile(r"(?<=[A-Za-z])(?=[\u0370-\u03ff\u1f00-\u1fff]{2})")
 def latin(title: str, mixed: bool = True) -> str:
     """Greek look-alike capitals in Latin-looking tokens -> Latin. Shared by the board, case, fan and cooler
     normalizers (moved from normalize_mobo in Q6). mixed=False runs only the capitals pass (boards: the
-    mixed-word pass would move one Snif board, "Asus Τuf B650E-PLUS", to another model; left for a board batch)."""
+    mixed-word pass would move one board, "Asus Τuf B650E-PLUS", to another model; left for a board batch)."""
     def fix(m: re.Match) -> str:
         tok = m.group()
         is_latin = re.search(r"[A-Z0-9]", tok) or re.fullmatch(r"Ι+|[ΜΑΙ]ΤΧ", tok)

@@ -48,7 +48,7 @@ NOISE = re.compile(
     r"FREESYNC|G-?SYNC|VESA|BLACK|WHITE|PORTABLE|PRO|PLUS|ESSENTIAL|ODYSSEY|ULTRAGEAR|ZENSCREEN|ULTRASHARP|PROART|"
     r"THINKVISION|MAG|MPG|MAB|24/7|16:9|2026|2025|2024|\d{3,4}R|\d+(?:YEARS?W?|YRW?))$"
 )
-SHOP_SKU = re.compile(r"^\d{3}-[A-Z]{4}$")  # Dell "210-BMJC" appended by Snif
+SHOP_SKU = re.compile(r"^\d{3}-[A-Z]{4}$")  # Dell "210-BMJC" appended to the title
 COLOURS = {"BLACK": "black", "WHITE": "white", "SILVER": "silver", "GREY": "grey", "GRAY": "grey", "ICE": "white",
            "ΜΑΥΡΟ": "black", "ΜΑΥΡΗ": "black", "ΛΕΥΚΟ": "white", "ΛΕΥΚΗ": "white", "ΑΣΗΜΙ": "silver", "PLATINUM": "silver"}
 # Resolution words -> pixel height. A width is only known from "2560x1440".
@@ -84,7 +84,7 @@ def fold(text: str) -> str:
 
 
 def clean(title: str) -> str:
-    """Snif double-escapes quotes (27&amp;apos;&amp;apos;): unescape until stable."""
+    """Titles double-escape quotes (27&amp;apos;&amp;apos;): unescape until stable."""
     for _ in range(3):
         un = html.unescape(title)
         if un == title:

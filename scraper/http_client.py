@@ -38,7 +38,7 @@ def was_blocked(host: str) -> bool:
 # blocked, or got no answer, even after all their retries, `get` / `post` raise `CircuitOpen` at once for that
 # key. A challenged or down host is not hammered; the run fails loudly (the nine-category check) and the
 # previous data stays. Any usable response resets the count. An open breaker lets one request through again after
-# BREAKER_COOLDOWN seconds (a failed one re-opens it): a short outage of a host (Snif, 2026-12-01: 8 minutes) must
+# BREAKER_COOLDOWN seconds (a failed one re-opens it): a short outage of a host (2026-12-01: 8 minutes) must
 # not silence it for the rest of a 50-minute run.
 BREAKER_FAILURES = 2
 BREAKER_COOLDOWN = 10 * 60.0
@@ -155,7 +155,7 @@ class _CountingSession(requests.Session):
                 _count("errors")  # no answer (timeout, connection reset…)
                 if attempt == len(CONNECT_WAITS):
                     raise
-                # BestPrice and Snif answered a first request from the runner with "Connection reset by peer" and
+                # BestPrice answered a first request from the runner with "Connection reset by peer" and
                 # stayed down for a whole run (2026-11-29); a fresh connection a few seconds later often gets through.
                 print(f"  no answer ({method} {url[:80]}): retry {attempt + 1} in {CONNECT_WAITS[attempt]:.0f}s")
                 self.cookies.clear()

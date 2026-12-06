@@ -136,7 +136,7 @@ def _gpu(folded: str) -> tuple[str | None, tuple[int, int] | None]:
 
 def _memory(folded: str) -> tuple[int | None, int | None]:
     folded = re.sub(r"(?<![\w.-])(?<!\d,)(\d{3,4})\s*ssd", r"\1gb ssd", folded)  # "512 SSD"
-    folded = re.sub(r"(?<![\w-])ssd\s*(\d{3,4})(?![\w.])", r"\1gb ssd", folded)  # Snif shops: "8GB SSD256"
+    folded = re.sub(r"(?<![\w-])ssd\s*(\d{3,4})(?![\w.])", r"\1gb ssd", folded)  # "8GB SSD256"
     items = []
     for m in CAPACITY.finditer(folded):
         value = float(m.group(1).replace(",", ".")) * (1000 if m.group(2) == "tb" else 1)

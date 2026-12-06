@@ -7,7 +7,7 @@ are fetched. Spec page `<url>/sp`: `.spec-title` / next element pairs, e.g. "Car
 ("GeForce RTX™ 5070 EAGLE OC SFF 12G Graphics Card Specifications - GIGABYTE Global").
 robots.txt allows these paths (it disallows Products_Spec.aspx and similar, not used).
 
-Matching: the part number (Skroutz and Snif titles/URLs carry it: "GV-N5070EAGLE-OC-12GD",
+Matching: the part number (Skroutz titles/URLs carry it: "GV-N5070EAGLE-OC-12GD",
 "GV-N506TEAGLEOC ICE-8GD") compared without dashes/spaces, else normalize.card_key of the name.
 Gigabyte sometimes renames a card (GV-N5070EAGLE OC-12GD is now "EAGLE OC SFF"), which only the
 part number catches.

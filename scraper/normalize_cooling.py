@@ -143,16 +143,16 @@ def make_fan_listing(
 # ---------- coolers ----------
 
 WATER = re.compile(r"Υδρόψυξη|ΥΔΡΟΨΥΞΗ|Ydropsyxi|\bAIO\b|Liquid|Water|Hydro", re.I)
-# Shopflix and Snif write "Υδρόψυξη Επεξεργαστή" only at the start of their AIO titles (cut off by
-# sources.snif.PREFIX), so the marks left are the URL, transliterated three ways ("/p/SF-…/udropsuxe-epexergaste-…",
-# "ydropsuxi-epexergasth-", Snif "/showproduct/…/ydropsuxi-epexergasti-…"), and Shopflix's fan count with a size
+# Shopflix writes "Υδρόψυξη Επεξεργαστή" only at the start of their AIO titles (cut off by
+# sources.shopflix.PREFIX), so the marks left are the URL, transliterated three ways ("/p/SF-…/udropsuxe-epexergaste-…",
+# "ydropsuxi-epexergasth-"), and Shopflix's fan count with a size
 # ("… Διπλού Ανεμιστήρα 120mm"; its air towers say "Deepcool AK620 Διπλού Ανεμιστήρα" without a size).
 URL_WATER = re.compile(r"(?<![a-z])[uy]drops(?:ux|yk|yx)", re.I)
 # The air-cooler category in the URL ("Ψύκτρα": Shopflix "/p/SF-…/psuktra-epexergaste-…", Skroutz "…-PSyktra-
 # Epexergasti-…", e-shop "psyktra-epexergasti-…"): there the Greek fan count describes an air tower's fans, so it
 # never makes the listing an AIO ("Peerless Assassin 120 SE Διπλού Ανεμιστήρα 120mm" is not a 240 AIO).
 URL_AIR = re.compile(r"(?<![a-z])ps[uy]k?tra", re.I)
-# An AIO name that still ends in its fan size (Snif "Corsair Nautilus 240 RS 120mm - Μαύρο", Shopflix "Deepcool
+# An AIO name that still ends in its fan size (Shopflix "Deepcool
 # LD240 120mm για Socket …"): the size goes, the radiator is added below when the name lacks it.
 AIO_FAN_SIZE = re.compile(r"\s(?:120|140)\s*mm$", re.I)
 COOLER_CUT = re.compile(

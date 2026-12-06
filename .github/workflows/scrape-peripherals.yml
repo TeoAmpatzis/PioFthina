@@ -24,12 +24,6 @@ on:
 permissions:
   contents: write
 
-# Shared with scrape.yml and history.yml: the data workflows never run at the same time.
-concurrency:
-  group: scrape
-  cancel-in-progress: false
-
-
 jobs:
   # Freshness gate (scripts/checks/skroutz_gate.py): wakes every 2 h, runs only when the oldest of these sources is older than 5 h
   # (about three real runs a day). A manual run always goes ahead; a failed run is retried after 3 h.
@@ -55,6 +49,11 @@ jobs:
   prices:
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    # The shared queue (with history.yml, shipping.yml, mobo-specs.yml): data jobs never run side by side; a waiting job is not cancelled by
+    # its own wake-ups, because the gate job stays outside the queue (2026-12-06).
+    concurrency:
+      group: scrape
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -101,6 +100,10 @@ jobs:
   # Skipped when prices failed: a blocked shop is not asked again in the same run.
   specs:
     needs: prices
+    # Same shared queue as the prices job (see there).
+    concurrency:
+      group: scrape
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     # 150 BestPrice pages at about 7.5 s are 19 minutes; the rest is headroom.
     timeout-minutes: 60
