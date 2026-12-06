@@ -315,6 +315,10 @@
   .catalogue-range-field input {
     font-size: 16px;
   }
+  .catalogue-filter-search input {
+    height: 44px;
+    font-size: 16px;
+  }
 }
 .catalogue-range-field input:focus {
   outline: none;

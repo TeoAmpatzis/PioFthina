@@ -99,7 +99,8 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         const known = [cfg.id === 'gpu' && gpu.vram ? `${gpu.vram} GB ${gpu.memType ?? ''}`.trim() : '', ...productSpecs(cfg.id, specOf, lang).map((s) => s.value)]
           .filter(Boolean)
           .slice(0, 3)
-          .join(' · ');
+          .join(' · ')
+          .replace(/(\d) (?=(?:W|GB|TB|MB|MHz|GHz|mm|Hz|RPM)\b)/g, '$1 '); // no orphan unit on a narrow line
         const key = pick ? p.key : p.familyKey;
         const cls = `catalogue-item${cards ? (pick ? '' : ' cv-item') : ' cv-row'}${pick ? ' catalogue-item--pick' : ''}${extra?.dim ? ' opacity-50' : ''}`;
         const art = (

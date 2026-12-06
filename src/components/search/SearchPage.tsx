@@ -1,10 +1,10 @@
 // The search page (/search, V4 boards Search.dc.html landing|results|none and S_D_results.dc.html): model families that
 // match the query, with their price and offer counts per the chosen sources; the filters live in the address
 // (/search?q=rtx&cat=gpu&source=skroutz&min=100&sort=price-asc&page=2). The query is typed in the header's search box.
-import { ArrowRight, Search as SearchIcon } from 'lucide-react';
+import { ArrowRight, ChevronDown, Search as SearchIcon } from 'lucide-react';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { formatPrice } from '../../lib/format';
-import { fill, tr, useLang } from '../../lib/i18n';
+import { fill, T, tr, useLang } from '../../lib/i18n';
 import { loadManifest } from '../../lib/manifest';
 import { navigate, useQuery } from '../../lib/router';
 import { CATEGORY_LIST } from '../../lib/routes';
@@ -30,8 +30,6 @@ const TierLabel = lazy(() => import('../../ui/TierLabel').then((m) => ({ default
 /** Queries, not data: each finds models in today's index. */
 const EXAMPLES = ['rtx 5060', 'ryzen 7 9800x3d', '32gb ddr5', 'rx 9070 xt', '1tb nvme', '750w gold', 'b650'];
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
 /** The offers per model and source (/data/search-offers.json): only this page needs them, so the shell never loads them. */
 let offersPromise: Promise<SearchOffersFile> | null = null;
 function loadSearchOffers(): Promise<SearchOffersFile> {
@@ -47,12 +45,11 @@ function loadSearchOffers(): Promise<SearchOffersFile> {
   return offersPromise;
 }
 
-/** The query's words marked in a name («Zotac GeForce <mark>RTX</mark> <mark>5060</mark>…»). */
+/** The query's words marked in a name, whole tokens only («Zotac GeForce <mark>RTX</mark> <mark>5060</mark>…»): a mark never cuts a word like «CP-SSD-3.5» in two. */
 function Marked({ name, q }: { name: string; q: string }) {
-  const words = q.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1);
+  const words = q.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1);
   if (!words.length) return <>{name}</>;
-  const parts = name.split(new RegExp(`(${words.map(escape).join('|')})`, 'giu'));
-  return <>{parts.map((p, i) => (i % 2 ? <mark key={i} className="search-mark">{p}</mark> : p))}</>;
+  return <>{name.split(/(\s+)/).map((p, i) => (i % 2 === 0 && words.some((w) => p.toLowerCase().includes(w)) ? <mark key={i} className="search-mark">{p}</mark> : p))}</>;
 }
 
 function Tile({ cat, big }: { cat: Category; big?: boolean }) {
@@ -188,6 +185,7 @@ export default function SearchPage() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [showFilters, setShowFilters] = useState(false); // phones only: the filters sit behind a button (search.css)
   const hasQ = !!state.q;
   useEffect(() => {
     let alive = true;
@@ -246,8 +244,11 @@ export default function SearchPage() {
         className="search-scope"
         options={[{ v: 'all' as const, label: tr(lang, SEARCH.all), n: result ? modelsTotal.toLocaleString(lang) : undefined }, ...scopeCats.map((c) => ({ v: c, label: tr(lang, CATS[c].name), n: (counts[c] ?? 0).toLocaleString(lang) }))]}
       />
-      <div className="search-layout">
-        <aside className="search-filters ui-gt" aria-label={tr(lang, SEARCH.filters)}>
+      <div className="search-layout" data-filters={showFilters ? '' : undefined}>
+        <button type="button" className="ui-btn ui-btn--secondary tap search-filters-toggle" aria-expanded={showFilters} aria-controls="search-filters" onClick={() => setShowFilters(!showFilters)}>
+          {tr(lang, T.filters)}{filtered && ' •'}<ChevronDown aria-hidden="true" className="h-4 w-4" />
+        </button>
+        <aside id="search-filters" className="search-filters ui-gt" aria-label={tr(lang, SEARCH.filters)}>
           <div className="search-filters-head"><h2>{tr(lang, SEARCH.filters)}</h2><a className="tap search-clear" href={clearUrl}>{tr(lang, SEARCH.clear)}</a></div>
           <div className="search-sources">{result && <CheckList
             title={tr(lang, SEARCH.source)}

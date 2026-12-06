@@ -1238,6 +1238,18 @@ main.site-main:has(> .home-page) {
     padding-left: 16px;
     padding-right: 16px;
   }
+  /* The 64 px header floats over the hero: start the content just below it. */
+  .home-herogrid {
+    padding-top: 84px;
+    padding-bottom: 40px;
+    gap: 28px;
+  }
+  .home-hero-left {
+    gap: 18px;
+  }
+  .home-dots > span {
+    margin-left: -6px;
+  }
   .home-hero h1 {
     font-size: clamp(30px, 9.4vw, 40px);
     line-height: 1.02;

@@ -32,6 +32,8 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
   const cats = Object.keys(state.groups) as Category[];
   const active = state.active;
   const count = active ? (state.groups[active]?.length ?? 0) : 0;
+  // Phones: the bar waits for a second item (one item has nothing to compare); desktop shows it from the first.
+  const few = count < 2 ? 'max-[767px]:hidden' : '';
   return (
     <>
       {/* The live region stays on the page while the tray does, so a message put into it is announced. */}
@@ -42,14 +44,14 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
           </Suspense>
         )}
       </div>
-      <div aria-hidden="true" className="h-24" />
-      <aside aria-label={tr(lang, CMP.trayLabel)} data-compare-tray className="fixed inset-x-0 bottom-0 z-30 border-t border-edge bg-panel pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(0_0_0/0.25)]">
+      <div aria-hidden="true" className={`h-24 max-[767px]:h-16 ${few}`} />
+      <aside aria-label={tr(lang, CMP.trayLabel)} data-compare-tray className={`fixed inset-x-0 bottom-0 z-30 ${few} border-t border-edge bg-panel pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(0_0_0/0.25)]`}>
         <div className="site-container flex flex-col gap-2 py-2">
           {active && (
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 max-[767px]:flex-nowrap">
+              <div className="flex min-w-0 flex-wrap items-center gap-2 max-[767px]:flex-nowrap max-[767px]:overflow-x-auto">
                 <Scale className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                <span className="text-sm font-semibold">{tr(lang, CMP.trayLabel)}</span>
+                <span className="text-sm font-semibold max-[767px]:hidden">{tr(lang, CMP.trayLabel)}</span>
                 {cats.map((c) => (
                   <button
                     key={c}
@@ -63,7 +65,7 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
                   </button>
                 ))}
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-2">
                 <Button size="sm" variant="ghost" onClick={() => compareClearUndoable(active, CATS[active].name)}>
                   {tr(lang, CMP.clear)}
                 </Button>

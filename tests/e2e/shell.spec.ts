@@ -197,21 +197,23 @@ test.describe('phone navigation', () => {
     expect(await noOverflow(page)).toBe(true);
   });
 
-  test('/parts lists the families first; a family opens its categories on the same address', async ({ page }) => {
+  test('/parts shows every family open on a phone; a family folds and opens on the same address', async ({ page }) => {
     await page.goto('/parts');
     await barSettled(page);
     const main = page.locator('main');
-    await expect(main.locator('ul li a:visible')).toHaveCount(0);
     const family = main.getByRole('button', { name: /Περιφερειακά/ });
     expect((await family.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expect(family).toHaveAttribute('aria-expanded', 'true');
+    for (const c of ['monitor', 'mouse', 'headphones', 'mousepad']) await expect(main.locator(`a[href="/${c}"]`)).toBeVisible();
+    const all = await main.locator('ul li a:visible').count();
+    expect(all).toBeGreaterThanOrEqual(13);
+    expect(await noOverflow(page)).toBe(true);
     await family.click();
     await expect(page).toHaveURL(/\/parts$/);
-    await expect(main.locator('ul li a:visible')).toHaveCount(4);
-    for (const c of ['monitor', 'mouse', 'headphones', 'mousepad']) await expect(main.locator(`a[href="/${c}"]`)).toBeVisible();
-    expect(await noOverflow(page)).toBe(true);
-    await expect(family).toHaveAttribute('aria-expanded', 'true');
+    await expect(family).toHaveAttribute('aria-expanded', 'false');
+    await expect(main.locator('ul li a:visible')).toHaveCount(all - 4);
     await family.click();
-    await expect(main.locator('ul li a:visible')).toHaveCount(0);
+    await expect(main.locator('ul li a:visible')).toHaveCount(all);
   });
 
   test('Φτιάξε PC opens a sheet with the guide and the builder', async ({ page }) => {
@@ -242,9 +244,10 @@ test.describe('phone navigation', () => {
 
   test('⋯ sheet covers the compare tray: its last row can be clicked', async ({ page }) => {
     await page.goto('/gpu');
-    const add = page.locator('[data-product-key] [data-compare-ref]').first();
-    await add.waitFor({ timeout: 20_000 });
-    await add.click();
+    const adds = page.locator('[data-product-key] [data-compare-ref]');
+    await adds.first().waitFor({ timeout: 20_000 });
+    await adds.nth(0).click();
+    await adds.nth(1).click(); // on a phone the tray shows from two products
     const tray = page.locator('[data-compare-tray]');
     await expect(tray).toBeVisible();
     await page.locator('header').getByRole('button', { name: 'Περισσότερα' }).click();

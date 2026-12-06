@@ -363,29 +363,47 @@ function Product({ cat, entry, sources, crumbs, fit, selection }: ProductProps &
  * bottom bar sits (src/shell/flowBar.ts: one bar at a time); the compare tray wins while it shows.
  */
 function PriceBar({ head, heart }: { head: Headline; heart: ReactNode }) {
-  const lang = useLang();
-  useFlowBar('price');
   const tray = useTrayVisible(false);
-  if (tray) return null;
-  const l = head.listing;
+  // Shown only once the hero's own buy button has scrolled up out of view (it would cover the hero price card at scroll 0).
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    // Looked up on each scroll: the header may mount after this effect runs.
+    const onScroll = () => {
+      const cta = document.querySelector('.product-cta');
+      setPast(!!cta && cta.getBoundingClientRect().bottom < 64);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   return (
     <>
       <div aria-hidden="true" className="no-print product-bar-room lg:hidden" />
-      <div data-price-bar className="no-print product-bar lg:hidden">
-        <div className="flex min-w-0 flex-1 flex-col">
-          <span data-bar-price className="disp num product-bar-price">
-            {formatPrice(head.amount, lang)}
-          </span>
-          <span className="truncate text-xs text-muted">{tr(lang, head.kind === 'plus' ? PRICE.plusShipping : PRICE.finalPrice)}</span>
-        </div>
-        <span className="product-bar-heart">
-          <Suspense fallback={null}>{heart}</Suspense>
-        </span>
-        <LinkButton variant="primary" icon={ExternalLink} href={l.url} target="_blank" rel={SHOP_REL} className="ui-cta min-h-12 shrink-0">
-          {seeOn(lang, l.source)}
-          <span className="sr-only">{` (${sellerLine(lang, l.source, l.merchant)}, ${tr(lang, UI.newTab)})`}</span>
-        </LinkButton>
-      </div>
+      {past && !tray && <PriceBarShown head={head} heart={heart} />}
     </>
+  );
+}
+
+/** Mounted only while the bar shows: the flow bar (bottom bar and compare tray step aside) follows its mount. */
+function PriceBarShown({ head, heart }: { head: Headline; heart: ReactNode }) {
+  const lang = useLang();
+  useFlowBar('price');
+  const l = head.listing;
+  return (
+    <div data-price-bar className="no-print product-bar lg:hidden">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <span data-bar-price className="disp num product-bar-price">
+          {formatPrice(head.amount, lang)}
+        </span>
+        <span className="truncate text-xs text-muted">{tr(lang, head.kind === 'plus' ? PRICE.plusShipping : PRICE.finalPrice)}</span>
+      </div>
+      <span className="product-bar-heart">
+        <Suspense fallback={null}>{heart}</Suspense>
+      </span>
+      <LinkButton variant="primary" icon={ExternalLink} href={l.url} target="_blank" rel={SHOP_REL} className="ui-cta min-h-12 shrink-0">
+        {seeOn(lang, l.source)}
+        <span className="sr-only">{` (${sellerLine(lang, l.source, l.merchant)}, ${tr(lang, UI.newTab)})`}</span>
+      </LinkButton>
+    </div>
   );
 }
