@@ -25,7 +25,13 @@ BRANDS = (
 BRAND_NAMES = {b.casefold(): b for b in BRANDS}
 BRAND_NAMES.update({"hewlett packard": "HP", "hewlett-packard": "HP", "microsoft surface": "Microsoft", "surface": "Microsoft",
                     "macbook": "Apple", "thinkpad": "Lenovo", "ideapad": "Lenovo", "zenbook": "Asus", "vivobook": "Asus",
-                    "predator": "Acer", "nitro": "Acer", "aspire": "Acer", "swift": "Acer", "tuf": "Asus", "rog": "Asus"})
+                    "predator": "Acer", "nitro": "Acer", "aspire": "Acer", "swift": "Acer", "tuf": "Asus", "rog": "Asus",
+                    # Product lines that titles sometimes carry without the maker ("Legion Pro 5 16IAX10 16\"")
+                    "legion": "Lenovo", "thinkbook": "Lenovo", "loq": "Lenovo", "yoga": "Lenovo", "victus": "HP", "omen": "HP",
+                    "omnibook": "HP", "elitebook": "HP", "probook": "HP", "inspiron": "Dell", "latitude": "Dell", "xps": "Dell",
+                    "vostro": "Dell", "katana": "MSI", "vector": "MSI", "stealth": "MSI", "raider": "MSI", "cyborg": "MSI",
+                    "vivobook": "Asus", "expertbook": "Asus", "proart": "Asus"})
+REAL_BRANDS = {b.casefold() for b in BRANDS} | {"hewlett packard", "hewlett-packard"}
 BRAND_PATTERN = re.compile(r"(?<![\w-])(" + "|".join(re.escape(k) for k in sorted(BRAND_NAMES, key=len, reverse=True)) + r")(?![\w-])", re.I)
 PREFIX = re.compile(r"^\s*(?:laptop|notebook|lap\s*top|φορητ\w*\s*(?:υπολογιστ\w*|η/υ|pc)?|gaming\s+laptop|gaming\s+notebook)[\s:,-]+", re.I)
 
@@ -40,14 +46,14 @@ def _fold(text: str) -> str:
 
 CPU_PATTERNS = (  # (regex on folded text, builder of the folded name)
     # "Ryzen AI 300-9 365", "Ryzen AI 9 365", "Ryzen AI 300 Series-9 465", "Ryzen AI 400 Series-445", "Ryzen AI 7 Pro-7 Pro 350": the model number decides.
-    (re.compile(r"ryzen\s*ai\s*(?:pro\s*)?(?:max\+?\s*)?(?:\d{3}\s*(?:series\s*)?-?\s*)?(?:max\+?\s*)?(?:[3579]\s*(?:pro\s*)?-?\s*(?:[3579]\s*(?:pro\s*)?)?)?((?:hx\s*)?\d{3})(?![\w])(?!\s*series)"),
-     lambda m: "ryzen ai " + ("max " if "max" in m.group(0) else "") + re.sub(r"\s+", " ", m.group(1))),
+    (re.compile(r"ryzen\s*ai\s*(?:pro\s*)?(?:max\+?\s*)?(?:\d{3}\s*(?:series\s*)?-?\s*)?(?:max\+?\s*)?(?:(?:ai\s*)?[3579]\s*(?:pro\s*)?-?\s*(?:[3579]\s*(?:pro\s*)?)?)?((?:hx\s*)?(?:pro\s*)?\d{3})(?![\w])(?!\s*series)"),
+     lambda m: "ryzen ai " + ("max " if "max" in m.group(0) else "") + re.sub(r"\s+", " ", re.sub(r"pro\s*", "", m.group(1))).strip()),
     (re.compile(r"ryzen\s*([3579])[\s-]*(?:pro\s*-?\s*)?(?:[3579]\s+(?=\d{3}))?([a-z]?\d{2,4}[a-z]{0,3}\d?)(?![\w])(?!\s*(?:gb|tb))"), lambda m: f"ryzen {m.group(1)} {m.group(2)}"),
     (re.compile(r"(?:core\s*)?ultra\s*x?\s*([3579])[\s-]*(\d{3}[a-z]{0,2})(\s*plus)?(?![\w])"), lambda m: f"ultra {m.group(1)} {m.group(2)}" + (" plus" if m.group(3) else "")),
     (re.compile(r"(?:core\s*)?(i[3579])[\s-]*(\d{3,5}[a-z]{0,2}\d?)(?![\w])"), lambda m: f"{m.group(1)} {m.group(2)}"),
     (re.compile(r"core\s*([3579])[\s-]+(n?\d{3}[a-z]{0,2})(?![\w])"), lambda m: f"core {m.group(1)} {m.group(2)}"),
     (re.compile(r"(?<=\()\s*([3579])\s*-\s*(\d{3}[a-z]{0,2})(?![\w])"), lambda m: f"core {m.group(1)} {m.group(2)}"),  # Skroutz: "(9-270H/16GB/512GB)"
-    (re.compile(r"snapdragon[\s-]*x\s*(plus|elite)?\s*([\w-]{0,10})"), lambda m: " ".join(x for x in ("snapdragon x", m.group(1), m.group(2)) if x)),
+    (re.compile(r"snapdragon[\s-]*x\s*(plus|elite)?\s*((?!\d+\s*(?:gb|tb))[\w-]{0,10})"), lambda m: " ".join(x for x in ("snapdragon x", m.group(1), m.group(2)) if x)),
     (re.compile(r"(?<![\w-])(?:intel\s*)?(?:processor\s*)?([nj]\d{3,4})(?![\w])"), lambda m: m.group(1)),
     (re.compile(r"(?<![\w-])intel\s*(\d{4}[a-z])(?![\w])"), lambda m: m.group(1)),
     (re.compile(r"(?<![\w-])(?:rtx\s*spark\s*)?(n1x)(?![\w])"), lambda m: m.group(1)),
@@ -55,7 +61,7 @@ CPU_PATTERNS = (  # (regex on folded text, builder of the folded name)
     (re.compile(r"athlon\s+(?:gold\s+|silver\s+)?(\d{4}[a-z]?)(?![\w])"), lambda m: f"athlon {m.group(1)}"),
 )
 APPLE_CPU = (
-    re.compile(r"(?<![\w-])(m[1-9])(?:\s*(pro|max|ultra))?(?:\s*chip)?(?:[\s-]+(\d{1,2})\s*-?\s*core(?!\s*gpu))?(?![\w-])"),
+    re.compile(r"(?<![\w-])(m[1-9])(?:[\s-]*(pro|max|ultra))?(?:\s*chip)?(?:[\s\W]+(\d{1,2})\s*\W?\s*core(?!\s*gpu))?(?![\w-])"),
     re.compile(r"(?<![\w-])(a1[0-9])(?:\s*(pro))?(?![\w-])"),
 )
 GPU_PATTERNS = (
@@ -70,7 +76,7 @@ CAPACITY = re.compile(r"(?<![\dx-])(?<!\d[.,])(?<![.])(\d{1,4}(?:[.,]\d)?)\s*(gb
 STORAGE_HINT = re.compile(r"^[\s/,+-]*(?:m\.?2\s*)?(?:ssd|nvme|hdd|emmc|ufs|pcie|pci-?e|storage|αποθηκευ)", re.I)
 STORAGE_BEFORE = re.compile(r"(?:ssd|nvme|hdd|emmc|ufs|m\.?2)[\s:-]*$")
 RAM_HINT = re.compile(r"^[\s/,+-]*(?:ram|ddr|lpddr|sodimm|unified|memory|μνημη)", re.I)
-RAM_SIZES = {4, 6, 8, 12, 16, 18, 24, 32, 36, 48, 64, 96, 128}
+RAM_SIZES = {4, 6, 8, 12, 16, 18, 20, 24, 32, 36, 40, 48, 56, 64, 96, 128}
 OS_PATTERNS = (
     (re.compile(r"chrome\s*os|chromebook"), "ChromeOS"),
     (re.compile(r"windows|(?<![\w-])w(?:in)?\s*1[01](?![\w])|(?<![\w-])win(?![\w-])"), "Windows"),
@@ -95,7 +101,7 @@ ACCESSORY = re.compile(r"τσαντα|(?<![\w-])(?:bag|backpack|sleeve|case|char
                        r"skin|protector|screen\s*protector|replacement|spare|hinge|palmrest|bottom\s*cover)(?![\w-])|φορτιστ|μπαταρι|ανταλλακτικ|"
                        r"καλωδιο|προστατευτικ|βαση\s+(?:για\s+)?laptop|θηκη|οθονη\s+laptop", re.I)
 BUNDLE = re.compile(r"(?<![\w-])bundle(?![\w-])|\+\s*(?:mouse|ποντικι|τσαντα|bag|backpack|headset|ακουστικ)|\bμε\s+δωρο\s+τσαντα", re.I)
-NOT_LAPTOP = re.compile(r"(?<![\w-])(?:tablet|ipad|galaxy\s*tab|desktop|all[-\s]?in[-\s]?one|mini\s*pc|monitor|workstation\s*tower)(?![\w-])|tablet|επιτραπεζι|οθονη\s+\d", re.I)
+NOT_LAPTOP = re.compile(r"(?<![\w-])(?:tablet|ipad|galaxy\s*tab|desktop|all[-\s]?in[-\s]?one|mini\s*pc|monitor|workstation\s*tower)(?![\w-])|tablet|επιτραπεζι|οθονη\s+\d|(?<![\w-])cm[45](?![\w-])|raspberry", re.I)
 DERIVED_REJECTS = {"no-identity", "identity-conflict"}
 
 
@@ -129,6 +135,7 @@ def _gpu(folded: str) -> tuple[str | None, tuple[int, int] | None]:
 
 
 def _memory(folded: str) -> tuple[int | None, int | None]:
+    folded = re.sub(r"(?<![\w.-])(?<!\d,)(\d{3,4})\s*ssd", r"\1gb ssd", folded)  # "512 SSD"
     folded = re.sub(r"(?<![\w-])ssd\s*(\d{3,4})(?![\w.])", r"\1gb ssd", folded)  # Snif shops: "8GB SSD256"
     items = []
     for m in CAPACITY.finditer(folded):
@@ -186,7 +193,7 @@ def _identity(title: str) -> dict:
     part = _part_number(re.sub(r"\([^)]*\)", " ", html.unescape(text)) if "(" in text else html.unescape(text)) or _part_number(html.unescape(text))
     # Family: the words after the maker up to the first specification.
     head = html.unescape(text)
-    if m and m.start() <= 3 and BRAND_NAMES[m.group(1).casefold()] == brand:
+    if m and m.start() <= 3 and m.group(1).casefold() in REAL_BRANDS:  # a maker is dropped from the family, a product line ("ThinkPad") is not
         head = head[:m.start()] + " " + head[m.end():]
     cuts = [i for i in (head.find("("), (SCREEN.search(head).start() if SCREEN.search(head) else -1)) if i >= 0]
     fhead = _fold(head)
@@ -202,6 +209,8 @@ def _identity(title: str) -> dict:
     family_text = COLOUR_WORD.sub(" ", family_text)
     tokens = [t for t in re.split(r"[\s,;|]+", family_text) if t]
     kept = [t for t in tokens if not re.fullmatch(r"1[1-8](?:[.,]\d)?\"?", t) and not NOISE_WORDS.fullmatch(_fold(t)) and not re.fullmatch(r"20\d\d", t)]
+    if screen is None:  # "Katana 15", "Vivobook 16": the model number is the screen when it is a laptop size
+        screen = next((float(t) for t in tokens if re.fullmatch(r"1[1-8]", t)), None)
     family = " ".join(kept).strip(" -/&:") or part  # HP "15-fd1003nqx" is the part number and the name alike
     colours = sorted({_fold(c) for c in COLOUR_WORD.findall(folded)})
     return {
@@ -236,8 +245,9 @@ def make_listing(*, source: str, native_id: str, title: str, url: str, price: fl
     if price <= 0:
         return None
     title = names.prepare(html.unescape(title))
-    ident = _identity(title)
-    reason = rejection_reason(title)
+    seen = names.prepare(html.unescape(identity_title)) if identity_title else title  # a shop's fuller name for the same product
+    ident = _identity(seen)
+    reason = rejection_reason(seen)
     if reason is None and (ident["brand"] == "Other" or not ident["family"]):
         reason = "no-identity"
     return LaptopListing(

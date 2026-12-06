@@ -126,6 +126,36 @@ class SettleTests(unittest.TestCase):
     def test_ref_suffix_is_refurbished(self):
         self.assertEqual(row('Asus TUF Gaming F15 15.6" (i5-10300H/ 8GB/ 512GB SSD/ GeForce GTX 1650/ FHD/ W10 Home) (US Keyboard) REF').reject, 'refurbished')
 
+    def test_skroutz_product_name_completes_a_short_card_title(self):
+        short = 'Asus Vivobook S16 16" (Core 7-350)'
+        full = 'Asus Vivobook S16 S5652MA-TK267 16" FHD+ 144Hz (Core 7-350/8GB/512GB SSD/No OS) (US Keyboard)'
+        kw = dict(source="skroutz", native_id="1", url="https://www.skroutz.gr/s/1", price=705.0, shop_count=None, scraped_at="2026-12-06T00:00:00+00:00")
+        def settle_one(**extra):
+            d = nl.make_listing(title=short, **kw, **extra).to_dict()
+            nl.settle([d])
+            return d
+        self.assertEqual(settle_one()["reject"], "no-identity")
+        r = settle_one(identity_title=full)
+        self.assertIsNone(r["reject"])
+        self.assertEqual((r["ramGB"], r["ssdGB"], r["os"]), (8, 512, "None"))
+
+    def test_more_trial_spellings(self):
+        self.assertEqual(row('Lenovo ThinkPad P14s Gen 6 (Ryzen AI 9 HX Pro 370/64GB/1TB SSD/Radeon 890M/Windows 11)').cpu, 'ryzen ai hx 370')
+        self.assertEqual(row('Lenovo ThinkPad E14 Gen 8 AMD 14" IPS FHD+ Ryzen AI 400 Series-AI 7 445/32GB/1TB SSD/W11 Pro').cpu, 'ryzen ai 445')
+        self.assertEqual(row('Apple MacBook Pro 16" (2021) 16.2" 120Hz (M1-Max 10-core/32GB/1TB SSD) Space Gray').cpu, 'm1 max 10c')
+        r = row('LAPTOP HP ELITEBOOK G1Q A37A4ET 14'' 2.2K TOUCH SNAPDRAGON X ELITE 16GB 1TB WIN11P')
+        self.assertEqual((r.ramGB, r.ssdGB), (16, 1000))
+        self.assertEqual(row('Dell Pro DC15250 15.6" FHD i7-1355U/40GB/1TB SSD/W11 Home').ramGB, 40)
+        self.assertEqual(row('Pixel Genius Lite 14" Intel Celeron N3350, 6GB Ram,512 SSD').ssdGB, 512)
+
+    def test_product_line_without_the_maker_and_screen_from_the_model_number(self):
+        r = row('Legion Pro 5 16IAX10 16" (Ultra 7-255HX/32GB/1TB)')
+        self.assertEqual(r.brand, 'Lenovo')
+        a = settled(('bestprice', 'MSI Katana 15 HX C14WFOK-034XPLY (i7 14650HX/16GB/512GB SSD/GeForce RTX 5060 8GB/FreeDos)'),
+                    ('bestprice', 'MSI Katana 17 HX C14WFOK-035XPLY (i7 14650HX/16GB/512GB SSD/GeForce RTX 5060 8GB/FreeDos)'))
+        self.assertTrue(all(not x['reject'] for x in a))
+        self.assertNotEqual(a[0]['chip'], a[1]['chip'])
+
     def test_series_only_titles_never_join(self):
         rows = settled(("skroutz", 'HP Omnibook 5 16" (Ryzen AI 400 Series/16GB/512GB)'),
                        ("shopflix", 'HP Omnibook 5 16" IPS Ryzen AI 400 Series/16GB/512GB SSD/W11 Home'),

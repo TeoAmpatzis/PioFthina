@@ -158,8 +158,11 @@ def _parse_page(html: str, scraped_at: str, cat: Category) -> _Page:
             scraped_at=scraped_at,
         )
         listing = cat.make_listing(**observed)
-        if (listing and cat.name == 'mouse' and listing.brand != 'Other' and listing.reject == 'no-identity'
-                and url in product_names):
+        # A card's short title can omit what its own product page names (mice: the model; laptops: RAM and SSD, 2026-12-06:
+        # 590 of 679 incomplete laptop cards); the JSON-LD name belongs to the exact variant the card links to, price included.
+        # Laptops: the incomplete tuple is only found when settle() runs, so the fuller name is taken whenever the card has one.
+        if (listing and listing.brand != 'Other' and url in product_names
+                and ((cat.name == 'mouse' and listing.reject == 'no-identity') or cat.name == 'laptops')):
             recovered = cat.make_listing(**observed, identity_title=product_names[url])
             if recovered and recovered.brand == listing.brand and recovered.reject is None:
                 listing = recovered
