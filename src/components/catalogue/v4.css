@@ -5,14 +5,22 @@
   gap: 28px;
   padding-bottom: 96px;
 }
+/* The sidebar itself never scrolls (it would clip the help card's rounded border into a stray line): only the filters do. */
 .cv-aside {
   position: sticky;
-  top: 80px;
-  max-height: calc(100vh - 96px);
-  overflow-y: auto;
+  top: 66px;
+  max-height: calc(100vh - 82px);
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+.cv-aside > * {
+  flex: none;
+}
+.cv-aside__scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgb(var(--brand-grad-from) / 0.6) transparent;
   padding-right: 2px;

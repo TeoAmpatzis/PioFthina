@@ -422,22 +422,24 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
             </a>
           </div>
         )}
-        {pick?.pending ? (
-          pick.pending.filters
-        ) : (
-          <FilterBar
-            cfg={cfg}
-            filters={filters}
-            onChange={(f) => setFilters({ ...f, page: 1 })}
-            options={options}
-            counts={sheetOpen ? undefined : counts}
-            top={pick?.toggle}
-            onSkip={skipToResults}
-            bounds={bounds}
-            prices={prices}
-            priceUnit={picking ? 'offers' : 'models'}
-          />
-        )}
+        <div className="cv-aside__scroll">
+          {pick?.pending ? (
+            pick.pending.filters
+          ) : (
+            <FilterBar
+              cfg={cfg}
+              filters={filters}
+              onChange={(f) => setFilters({ ...f, page: 1 })}
+              options={options}
+              counts={sheetOpen ? undefined : counts}
+              top={pick?.toggle}
+              onSkip={skipToResults}
+              bounds={bounds}
+              prices={prices}
+              priceUnit={picking ? 'offers' : 'models'}
+            />
+          )}
+        </div>
       </aside>
       {sheet && (
         <Suspense fallback={null}>
