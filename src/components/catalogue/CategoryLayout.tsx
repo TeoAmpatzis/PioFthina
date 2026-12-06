@@ -215,13 +215,17 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
   const quickKey = cfg.id === 'gpu' ? 'chip' : 'model';
   const quick = useMemo(() => {
     if (picking || cfg.id === 'mobo' || !cfg.extraFilters.some((x) => x.key === quickKey)) return [];
-    const n = new Map<string, { label: string; n: number }>();
+    const n = new Map<string, { label: string; full: string; n: number }>();
     for (const { listing: l } of filterWithout(data.latest.listings, filters, cfg, { extra: [quickKey] }, data.history, data.imported)) {
       const k = slug(quickKey === 'chip' ? l.chip : cfg.modelKey(l));
-      const e = n.get(k) ?? n.set(k, { label: l.chip, n: 0 }).get(k)!;
+      const e = n.get(k) ?? n.set(k, { label: l.chip, full: cfg.modelKey(l), n: 0 }).get(k)!;
       e.n += 1; // prices, as the heading says and as each card's «N prices» counts them
     }
-    return [...n.entries()].sort((a, b) => b[1].n - a[1].n || a[1].label.localeCompare(b[1].label)).slice(0, 8);
+    const top = [...n.entries()].sort((a, b) => b[1].n - a[1].n || a[1].label.localeCompare(b[1].label)).slice(0, 8);
+    // RAM: Desktop and Laptop kits share a chip label; the model key carries the form factor, so use it when labels collide.
+    const seen = new Map<string, number>();
+    for (const [, q] of top) seen.set(q.label, (seen.get(q.label) ?? 0) + 1);
+    return top.map(([k, q]): [string, { label: string; n: number }] => [k, seen.get(q.label)! > 1 ? { label: q.full, n: q.n } : q]);
   }, [picking, cfg, data, quickKey, filters]);
   // Motherboards (V4 R2, like the GPU tree): platform pills, then the platform's main sockets (the `sock` pills); models per pill.
   const moboPills = useMemo(() => {
