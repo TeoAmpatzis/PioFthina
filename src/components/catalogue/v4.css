@@ -560,6 +560,12 @@
   display: grid;
   place-items: center;
 }
+.cv-item .catalogue-heart .ui-btn:not(.text-heart) {
+  color: inherit;
+}
+.cv-item .catalogue-heart .ui-btn:hover {
+  background: rgb(255 244 234 / 0.14);
+}
 .cmp-btn__text {
   display: none;
 }
