@@ -347,6 +347,8 @@
 .bld-start__art .bld-live__pc { opacity: 1; }
 /* The start card shows the case only: no dashed ring and no lines running out of the parts (the home hero keeps them). */
 .bld-start__art .flow, .bld-start__art circle[stroke-dasharray] { display: none; }
+/* Same for the live PC beside the part list and the steps (owner, 2026-12-06): the case only, no dotted lines. */
+.bld-live__pc .flow, .bld-live__pc circle[stroke-dasharray], .bld-live__pc path[stroke-dasharray] { display: none; }
 .bld-start__intro h2 { font-size: 34px; line-height: 1.05; }
 .bld-start__form { padding: 22px; border-radius: 22px; background: rgb(var(--panel) / .55); border: 1px solid rgb(var(--line)); backdrop-filter: blur(6px); }
 .bld-start__form legend { font-size: 15px; }
