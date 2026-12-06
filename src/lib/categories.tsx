@@ -467,7 +467,7 @@ export const MOUSE: CategoryConfig<MouseListing> = {
   searchPlaceholder: search('M171, MX Master 3S'),
   groupLabel: { el: 'Σύνδεση', en: 'Connection' },
   groupParam: 'connection',
-  groupDot: { wireless: 'bg-idle', wired: 'bg-idle' },
+  groupDot: { wireless: 'bg-idle', wired: 'bg-idle', both: 'bg-idle' },
   sortByGroup: false,
   // No quality score: a higher DPI is not a better mouse (ranking.ts weighs popularity and price only).
   tierScore: () => 0,

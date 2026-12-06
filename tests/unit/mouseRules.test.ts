@@ -30,6 +30,11 @@ describe('mouse connection pills', () => {
     expect(matchesGroup(MOUSE_RULES, mouse({ connection: 'both' }), 'wireless')).toBe(true);
     expect(matchesGroup(MOUSE_RULES, mouse({ connection: 'wired' }), 'wireless')).toBe(false);
     expect(matchesGroup(MOUSE_RULES, mouse({ connection: null }), 'wired')).toBe(false);
+    // The «both» pill: only mice that state both ways.
+    expect(matchesGroup(MOUSE_RULES, mouse({ connection: 'both' }), 'both')).toBe(true);
+    expect(matchesGroup(MOUSE_RULES, mouse({ connection: 'wired' }), 'both')).toBe(false);
+    expect(matchesGroup(MOUSE_RULES, mouse({ connection: 'wireless' }), 'both')).toBe(false);
+    expect(matchesGroup(MOUSE_RULES, mouse({ connection: null }), 'both')).toBe(false);
     expect(MOUSE_RULES.group(mouse({ connection: null }))).toBe(OTHER);
   });
 
@@ -41,7 +46,7 @@ describe('mouse connection pills', () => {
     expect(ids(all, { groups: ['wireless'] })).toEqual([wireless, both].sort());
     expect(ids(all, { groups: ['wireless', 'wired'] })).toEqual([wired, wireless, both].sort());
     const counts = facetCounts(all, filters({}), cfg, {}, {}, optionsOf(cfg, all));
-    expect(counts.groups).toEqual({ wireless: 2, wired: 2 });
+    expect(counts.groups).toEqual({ wireless: 2, wired: 2, both: 1 });
   });
 
   it('other categories keep plain equality', () => {

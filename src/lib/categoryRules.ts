@@ -749,10 +749,10 @@ const MOUSE_HZ = [125, 500, 1000, 2000, 4000, 8000];
 
 export const MOUSE_RULES: CategoryRules<MouseListing> = {
   id: 'mouse',
-  groups: ['wireless', 'wired'],
+  groups: ['wireless', 'wired', 'both'],
   group: (l) => l.connection ?? OTHER,
-  // A mouse that works both ways is in both pills; one with no stated connection is in neither.
-  matchesGroup: (l, g) => l.connection === g || l.connection === 'both',
+  // A mouse that works both ways is in the wireless and the wired pills and has its own «both» pill; one with no stated connection is in none.
+  matchesGroup: (l, g) => (g === 'both' ? l.connection === 'both' : l.connection === g || l.connection === 'both'),
   modelKey: (l) => productKey(l.chip),
   isPro: () => false,
   searchText: (l) => `${l.chip} ${l.title}`,
