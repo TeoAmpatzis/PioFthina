@@ -10,6 +10,8 @@ adb root >/dev/null 2>&1 || true
 adb shell 'echo "chrome --disable-fre --no-first-run --no-default-browser-check" > /data/local/tmp/chrome-command-line'
 adb shell chmod 755 /data/local/tmp/chrome-command-line
 adb shell am set-debug-app --persistent com.android.chrome || true
+# Android 13+ asks Chrome's «notifications» question on the first page: grant it up front so no dialog covers the shots.
+adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS || true
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
