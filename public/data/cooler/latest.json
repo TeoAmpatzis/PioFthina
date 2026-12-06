@@ -18379,8 +18379,8 @@
    "radiator": null,
    "rgb": false,
    "scrapedAt": "2026-12-06T08:28:16+00:00",
-   "sockets": null,
-   "heightMm": null,
+   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
+   "heightMm": 159.0,
    "shipping": null,
    "total": null,
    "merchant": null
