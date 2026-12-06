@@ -284,7 +284,7 @@
 @media (min-width: 961px) { .bld-live { display: block; } }
 .bld-live__stage { position: relative; height: 318px; }
 .bld-live__glow { left: 50%; top: 46%; width: 340px; height: 340px; margin: -170px 0 0 -170px; opacity: calc(.25 + .75 * var(--fill, 0)); transition: opacity .6s; }
-.bld-live__pc { position: absolute; left: 50%; top: 0; width: 520px; height: 600px; transform: translateX(-50%) scale(.52); transform-origin: top center; opacity: calc(.4 + .6 * var(--fill, 0)); filter: saturate(calc(.15 + .85 * var(--fill, 0))); transition: opacity .6s, filter .6s; }
+.bld-live__pc { position: absolute; left: 50%; top: 0; width: 520px; height: 600px; transform: translateX(-50%) scale(var(--pc-scale, .52)); transform-origin: top center; opacity: calc(.4 + .6 * var(--fill, 0)); filter: saturate(calc(.15 + .85 * var(--fill, 0))); transition: opacity .6s, filter .6s; }
 .bld-live__slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
 .bld-live__slot { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: rgb(var(--fg) / .06); color: rgb(var(--faint)); transition: background-color .3s, color .3s; }
 .bld-live__slot[data-on] { background: linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to))); color: rgb(var(--on-brand)); }
@@ -311,7 +311,7 @@
   .builder-part:nth-of-type(11) { animation-delay: 400ms; }
 }
 @keyframes bld-pop { 0% { transform: scale(.5); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
-@keyframes bld-hover { 50% { transform: translateX(-50%) translateY(-8px) scale(.52); } }
+@keyframes bld-hover { 50% { transform: translateX(-50%) translateY(-8px) scale(var(--pc-scale, .52)); } }
 @keyframes bld-bump { 0% { transform: scale(1.07); } 100% { transform: scale(1); } }
 @keyframes bld-rise { from { opacity: 0; transform: translateY(8px); } }
 
@@ -353,7 +353,8 @@
 .bld-start__form { padding: 22px; border-radius: 22px; background: rgb(var(--panel) / .55); border: 1px solid rgb(var(--line)); backdrop-filter: blur(6px); }
 .bld-start__form legend { font-size: 15px; }
 .bld-start__form [data-minimum] { padding: 10px 14px; border-radius: 14px; background: rgb(var(--p) / .1); border: 1px solid rgb(var(--p) / .25); }
-@media (max-width: 1023px) { .bld-start__art { height: 250px; } }
+/* The drawing is 600 px tall before scaling: .4 keeps it inside the 250 px box, or it covers the heading below. */
+@media (max-width: 1023px) { .bld-start__art { height: 250px; } .bld-start__art .bld-live__pc { --pc-scale: .4; } }
 @media (max-width: 767px) { .bld-start__art { display: none; } .bld-start__form { padding: 14px; } }
 
 /* ---------- Part list: the home page's drawings, smaller ---------- */
