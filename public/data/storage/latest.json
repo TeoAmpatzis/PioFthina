@@ -12025,9 +12025,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 259.9,
+   "merchant": "PcLoot"
   },
   {
    "id": "shopflix:SF-107125485",
@@ -51141,9 +51141,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 244.86,
+   "merchant": "3dMall"
   },
   {
    "id": "bestprice:2159832813",
@@ -61708,9 +61708,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 479.51,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:65669623",
@@ -69656,9 +69656,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 59.1,
+   "merchant": "Digital Master"
   },
   {
    "id": "eshop:PER.323241",
@@ -77928,9 +77928,9 @@
    "heatsink": null,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 8671.3,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-106000646",
@@ -80010,9 +80010,9 @@
    "heatsink": null,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 3039.94,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2160789805",
@@ -95203,9 +95203,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 7.0,
+   "total": 46.35,
+   "merchant": "VnP"
   },
   {
    "id": "eshop:PER.340539",
@@ -116189,9 +116189,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 7.0,
+   "total": 479.17,
+   "merchant": "VnP"
   },
   {
    "id": "shopflix:SF-102861306",
@@ -122400,9 +122400,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 352.38,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-107077126",
