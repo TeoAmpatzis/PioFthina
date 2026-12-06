@@ -1,0 +1,53 @@
+name: Android Emulator screenshots
+
+# Manual only. Opens pages of a site in the real Chrome of an Android emulator (Pixel 7, Google APIs image, on a GitHub
+# Linux runner with KVM) and uploads two screenshots per page (top and one screen down) as an artifact:
+#   gh workflow run android-sim.yml; gh run download <id>
+# Read only, nothing is committed, it is not in the `scrape` concurrency group, and the job never fails the run
+# (continue-on-error), so it sends no failure emails. Same idea as ios-sim.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Site to open"
+        default: "https://gpu-prices-gr.vercel.app"
+      paths:
+        description: "Space separated addresses"
+        default: "/ /gpu /gpu/rx-9070-xt-16gb /compare /builder /guide /deals /search?q=ssd /parts"
+      api:
+        description: "Android API level"
+        default: "34"
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Screenshots in the emulator
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        env:
+          BASE: ${{ inputs.base }}
+          PATHS: ${{ inputs.paths }}
+        with:
+          api-level: ${{ inputs.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: bash scripts/checks/android-shots.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: android-shots
+          path: shots
+          if-no-files-found: warn
