@@ -756,7 +756,6 @@ main.site-main:has(> .home-page) {
   border-radius: 14px;
   background: transparent;
   color: rgb(var(--fg) / 0.6);
-  transition: color 0.2s ease;
 }
 @media (hover: hover) {
   .home-heart .ui-btn:hover {
