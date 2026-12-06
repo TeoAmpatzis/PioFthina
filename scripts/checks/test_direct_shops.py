@@ -107,5 +107,14 @@ class Kotsovolos(unittest.TestCase):
         self.assertEqual(len(kotsovolos.product_urls(sm, self.cat.kotsovolos_paths)), 1)
 
 
+class Coverage(unittest.TestCase):
+    def test_a_direct_shop_runs_only_where_its_category_names_a_path(self):
+        import main
+        for source, field in main.DIRECT_COVERAGE.items():
+            covered = {name for name, c in CATEGORIES.items() if getattr(c, field)}
+            self.assertTrue(covered, source)
+        self.assertEqual({n for n, c in CATEGORIES.items() if c.kotsovolos_paths}, {"laptops"})
+
+
 if __name__ == "__main__":
     unittest.main()

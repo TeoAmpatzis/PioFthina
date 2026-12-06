@@ -134,6 +134,8 @@ disagreements: Counter = Counter()  # per run, logged by finish()
 
 # Product photos: the sources read a photo URL from the pages they already fetch (no extra request);
 # the images workflow (scraper/images.py, run in the images repo) downloads one per model.
+# Shops read directly only for the categories that name a path for them (Category field); elsewhere they are not run and not reported.
+DIRECT_COVERAGE = {"powerpc": "powerpc_slugs", "plaisio": "plaisio_paths", "kotsovolos": "kotsovolos_paths"}
 IMAGE_PREFERENCE = ["bestprice", "shopflix", "skroutz", "plaisio", "powerpc", "kotsovolos"]  # 500px, 530px, 250px
 IMAGE_CANDIDATES = 4
 
@@ -370,11 +372,14 @@ def scrape_category(cat: Category, only: list[str] | None, with_shipping: bool =
 
     # Sources are different sites, so they run in parallel; each stays polite to its own host.
     # A source the category does not use (capabilities.py) is not run and never reported as failed.
-    wanted = [name for name in SOURCES if (not only or name in only) and capabilities.supports(name, cat.name, capabilities.LISTS)]
+    covered = lambda name: not (name in DIRECT_COVERAGE and not getattr(cat, DIRECT_COVERAGE[name]))
+    wanted = [name for name in SOURCES if (not only or name in only) and capabilities.supports(name, cat.name, capabilities.LISTS) and covered(name)]
     with ThreadPoolExecutor(max_workers=len(wanted) or 1) as pool:
         results = dict(zip(wanted, pool.map(run, wanted)))
 
     for name in SOURCES:
+        if not covered(name):  # no entry at all (an older run's "failed" entry for it goes away too)
+            continue
         if name not in results:
             old = prev_by_source.get(name, [])
             listings += old
