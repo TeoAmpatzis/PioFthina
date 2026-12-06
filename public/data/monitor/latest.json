@@ -7,7 +7,7 @@
    "updatedAt": "2026-12-06T14:10:06+00:00"
   },
   "bestprice": {
-   "count": 2379,
+   "count": 2377,
    "ok": true,
    "updatedAt": "2026-12-06T18:01:50+00:00"
   },
@@ -24557,7 +24557,30 @@
    "reject": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "gtin": "4711474693259",
+   "pgSize": 27.0,
+   "pgWidth": 1920,
+   "pgHeight": 1080,
+   "pgHz": 240,
+   "pgResponseMs": 1.0,
+   "pgNits": 250,
+   "pgContrast": 4000,
+   "pgPanel": "VA",
+   "pgAspect": "16:9",
+   "pgHdr": false,
+   "pgUltrawide": false,
+   "pgCurved": true,
+   "pgVesa": "75x75",
+   "pgConnectors": [
+    "HDMI",
+    "DisplayPort"
+   ],
+   "pgFeatures": [
+    "Ενσωματωμένα Ηχεία"
+   ],
+   "pgEnergy": "D",
+   "pgColour": "Μαύρο"
   },
   {
    "id": "skroutz:68637373",
@@ -73883,29 +73906,6 @@
    "revision": null,
    "scrapedAt": "2026-12-06T18:01:50+00:00",
    "reject": null
-  },
-  {
-   "id": "bestprice:2157598132",
-   "source": "bestprice",
-   "title": "Blitzwolf BW-PCM2",
-   "url": "https://www.bestprice.gr/item/2157598132/blitzwolf-bw-pcm2.html",
-   "price": 228.6,
-   "shopCount": 1,
-   "brand": "Blitzwolf",
-   "chip": "Blitzwolf BWPCM2",
-   "code": "BWPCM2",
-   "size": null,
-   "height": null,
-   "width": null,
-   "hz": null,
-   "panel": null,
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-06T18:01:50+00:00",
-   "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
   },
   {
    "id": "skroutz:48207384",
@@ -135095,29 +135095,6 @@
    "colour": null,
    "revision": null,
    "scrapedAt": "2026-12-05T13:15:12+00:00",
-   "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
-  },
-  {
-   "id": "bestprice:2164454754",
-   "source": "bestprice",
-   "title": "LG UltraGear 45GX950B-B Ultrawide OLED HDR Curved Gaming Monitor 445\" 5120x2160 (WUHD 5K) 165Hz 0.03ms",
-   "url": "https://www.bestprice.gr/item/2164454754/lg-ultragear-45gx950b-b-ultrawide-oled-hdr-curved-gaming-monitor-445-5120x2160-165hz-0-03ms.html",
-   "price": 2179.94,
-   "shopCount": 1,
-   "brand": "LG",
-   "chip": "LG 45GX950BB",
-   "code": "45GX950BB",
-   "size": null,
-   "height": 2160,
-   "width": 5120,
-   "hz": 165,
-   "panel": "OLED",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-06T18:01:50+00:00",
    "reject": null,
    "shipping": null,
    "total": null,
