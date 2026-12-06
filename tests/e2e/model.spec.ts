@@ -164,7 +164,8 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       const m = await aModel(page, (x) => x.listings.length >= 3);
       await page.goto(`/gpu/${m.slug}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
-      await expect(page).toHaveTitle(`${m.chip} — PioFthina`);
+      await expect.poll(() => page.title()).toMatch(/ — PioFthina$/); // "<model> — <category> — PioFthina" (audit F-04)
+      expect(await page.title()).toContain(`${m.chip} — `);
       const header = page.locator('[data-product-header]');
       const shop = header.getByRole('link', { name: /^(Δες στο|See on) / }); // «Δες στο <πηγή>» (A2-8)
       const rel = (await shop.getAttribute('rel')) ?? '';

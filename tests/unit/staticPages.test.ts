@@ -12,10 +12,10 @@ const pages = staticPages(index, models);
 describe('per-address pages', () => {
   it('a model page names the model, its lowest price and its own address', () => {
     const html = pages['gpu/rtx-5070-12gb/index.html'];
-    expect(html).toContain('<title>RTX 5070 12GB — PioFthina</title>');
+    expect(html).toContain('<title>RTX 5070 12GB — Τιμές Καρτών Γραφικών — PioFthina</title>');
     expect(html).toContain('<link rel="canonical" href="https://gpu-prices-gr.vercel.app/gpu/rtx-5070-12gb" />');
     expect(html).toContain('<meta property="og:url" content="https://gpu-prices-gr.vercel.app/gpu/rtx-5070-12gb" />');
-    expect(html).toMatch(/<meta property="og:title" content="RTX 5070 12GB — PioFthina" \/>/);
+    expect(html).toMatch(/<meta property="og:title" content="RTX 5070 12GB — Τιμές Καρτών Γραφικών — PioFthina" \/>/);
     expect(html).toMatch(/<meta name="description" content="RTX 5070 12GB: χαμηλότερη τιμή 650,50 € σε 2 καταστήματα\./);
   });
   it('categories and fixed pages get a file, a model without offers does not', () => {

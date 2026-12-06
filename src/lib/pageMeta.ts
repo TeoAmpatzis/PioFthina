@@ -23,7 +23,7 @@ export function pageMeta(path: string, lang: Lang, data?: ModelMeta): Meta {
   if (route.kind === 'model' && data) {
     const shops = lang === 'el' ? `${data.shops} ${data.shops === 1 ? 'κατάστημα' : 'καταστήματα'}` : `${data.shops} ${data.shops === 1 ? 'shop' : 'shops'}`;
     return {
-      title: `${data.name} — PioFthina`,
+      title: `${data.name} — ${tr(lang, CAT_PAGE[route.cat].title)} — PioFthina`, // the category says what a bare "1000W" is (audit F-04)
       description:
         lang === 'el'
           ? `${data.name}: χαμηλότερη τιμή ${eur(data.low, lang)} € σε ${shops}. Ιστορικό τιμών και σύγκριση στο PioFthina.`

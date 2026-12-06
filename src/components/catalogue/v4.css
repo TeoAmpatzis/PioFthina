@@ -1029,11 +1029,17 @@
 @media (max-width: 767px) {
   .cv-item .catalogue-badges > *,
   .cv-item .catalogue-badges .ui-badge,
-  .cv-item .catalogue-badges [tabindex] {
+  .cv-item .catalogue-badges [tabindex],
+  .cv-row .catalogue-badges > *,
+  .cv-row .catalogue-badges .ui-badge,
+  .cv-row .catalogue-badges [tabindex] {
     min-width: 0;
     max-width: 100%;
   }
-  .cv-item .catalogue-badges .ui-badge {
+  /* List rows too: the shop-declared pill must not run under the heart at 360-390 px (audit F-01). */
+  .cv-item .catalogue-badges .ui-badge,
+  .cv-row .catalogue-badges .ui-badge {
+    height: auto;
     white-space: normal;
     line-height: 1.15;
     padding-block: 2px;
