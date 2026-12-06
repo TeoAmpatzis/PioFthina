@@ -41,6 +41,22 @@ SOURCES = {
 DATA_DIR = Path(__file__).resolve().parent.parent / "public" / "data"
 HISTORY_DAYS = 365
 
+# A source that keeps failing (a Cloudflare challenge, a shop that is down) keeps its previous listings only this
+# long: after that its prices are too old to compare (a stale price could be the headline "cheapest" or the second
+# listing that confirms a deal). The freshness check allows 30 h; this is the point where the listings go.
+MAX_KEEP_HOURS = 48
+
+
+def keep_previous(old: list[dict], last_ok: str | None, now: str) -> list[dict]:
+    """The listings a failed source keeps: its previous ones while its last good scrape is at most MAX_KEEP_HOURS old.
+    No last-good time (never scraped, or an unreadable one) keeps them as before, so a first run never loses data."""
+    from datetime import datetime
+    try:
+        age = (datetime.fromisoformat(now) - datetime.fromisoformat(last_ok)).total_seconds() / 3600
+    except (TypeError, ValueError):
+        return old
+    return old if age <= MAX_KEEP_HOURS else []
+
 
 def load_json(path: Path, default):
     try:
@@ -374,11 +390,13 @@ def scrape_category(cat: Category, only: list[str] | None, with_shipping: bool =
             sources_meta[name] = {"count": len(got), "ok": True, "updatedAt": run_at}
             print(f"[{cat.name}/{name}] {len(got)} listings")
         else:
-            old = prev_by_source.get(name, [])
-            listings += old
             prev_meta = prev.get("sources", {}).get(name, {})
+            all_old = prev_by_source.get(name, [])
+            old = keep_previous(all_old, prev_meta.get("updatedAt"), run_at)
+            listings += old
             sources_meta[name] = {"count": len(old), "ok": False, "updatedAt": prev_meta.get("updatedAt")}
-            print(f"[{cat.name}/{name}] FAILED — keeping {len(old)} previous listings")
+            dropped = f", dropping {len(all_old)} older than {MAX_KEEP_HOURS} h" if all_old and not old else ""
+            print(f"[{cat.name}/{name}] FAILED — keeping {len(old)} previous listings{dropped}")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     if cat.name in specs.EARLY:
