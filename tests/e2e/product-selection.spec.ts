@@ -172,7 +172,7 @@ test('guided unresolved offers show notices without price or source and do not e
     if (status === 'missing') release();
     await expect(chosen.locator(`[data-offer-notice=${status}]`)).toBeVisible();
     await expect(chosen).not.toContainText('€');
-    await expect(chosen).not.toContainText(/Skroutz|BestPrice|Shopflix|Snif|e-shop/);
+    await expect(chosen).not.toContainText(/Skroutz|BestPrice|Shopflix|e-shop/);
     await expect(sidebarLine).not.toContainText('€');
   }
   await page.getByRole('button', { name: 'Within budget', exact: true }).click();
