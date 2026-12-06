@@ -15,6 +15,7 @@ import type {
   MonitorListing,
   MouseListing,
   MousepadListing,
+  LaptopListing,
   PsuListing,
   RamListing,
   StorageListing,
@@ -854,6 +855,58 @@ export const MOUSEPAD_RULES: CategoryRules<MousepadListing> = {
   ],
 };
 
+// ---------- Laptops ----------
+// A model is the scraper's `chip` (scraper/normalize_laptop.py): one exact configuration (brand, family, CPU, RAM, SSD,
+// dedicated GPU). Pills are the screen size. Every filter reads only what a title states: an unknown value matches no
+// choice. OS, layout and colour are specs of a listing, not identity (docs/laptops/LAPTOPS_DESIGN.md).
+
+const LAPTOP_GROUPS = ['≤13"', '14"', '15–16"', '17"+', OTHER];
+const laptopGroup = (l: LaptopListing) =>
+  l.screenInch == null ? OTHER : l.screenInch < 14 ? '≤13"' : l.screenInch < 15 ? '14"' : l.screenInch < 17 ? '15–16"' : '17"+';
+
+/** The maker of a laptop's CPU, from its folded name (scraper: "ryzen 7 7840hs", "i5 12450h", "ultra 5 125h", "m4 pro"). */
+export const laptopCpuMaker = (cpu: string | null) =>
+  cpu == null ? null : /^ryzen|^athlon/.test(cpu) ? 'AMD' : /^m\d|^a1\d/.test(cpu) ? 'Apple' : /^snapdragon/.test(cpu) ? 'Qualcomm' : 'Intel';
+
+/** A folded CPU name as shown: "ryzen 7 7840hs" → "Ryzen 7 7840HS". */
+export const laptopCpuName = (cpu: string) => cpu.split(' ').map((t) => (/\d/.test(t) && t.length > 1 ? t.toUpperCase() : t.charAt(0).toUpperCase() + t.slice(1))).join(' ');
+
+export const LAPTOP_OS: Record<NonNullable<LaptopListing['os']>, Text> = {
+  Windows: 'Windows',
+  macOS: 'macOS',
+  ChromeOS: 'ChromeOS',
+  Linux: 'Linux',
+  None: { el: 'Χωρίς λειτουργικό', en: 'No OS' },
+};
+
+export const LAPTOP_RULES: CategoryRules<LaptopListing> = {
+  id: 'laptops',
+  groups: LAPTOP_GROUPS,
+  group: laptopGroup,
+  modelKey: (l) => productKey(l.chip),
+  isPro: () => false,
+  searchText: (l) => l.chip, // the list rows carry no shop title (derive.ts LIST_SKIP_BY_CATEGORY); the chip is brand + family + CPU + memory
+  extraFilters: [
+    vendorFilter(),
+    oneOf('cpuMaker', { el: 'Επεξεργαστής', en: 'Processor' }, (l) => laptopCpuMaker(l.cpu), { fixed: ['Intel', 'AMD', 'Apple', 'Qualcomm'] }),
+    threshold('ramGB', atLeastLabel('RAM'), (l) => l.ramGB, (v) => `≥ ${v} GB`, { fixed: [8, 16, 32, 64] }),
+    threshold('ssdGB', atLeastLabel({ el: 'Αποθήκευση', en: 'Storage' }), (l) => l.ssdGB, (v) => (v >= 1000 ? `≥ ${v / 1000} TB` : `≥ ${v} GB`), { fixed: [256, 512, 1000, 2000] }),
+    {
+      key: 'gpu',
+      label: { el: 'Κάρτα γραφικών', en: 'Graphics' },
+      options: () => [
+        { value: 'dedicated', label: { el: 'Αποκλειστική', en: 'Dedicated' } },
+        { value: 'integrated', label: { el: 'Ενσωματωμένη', en: 'Integrated' } },
+      ],
+      // Only what is stated: a title that names neither matches neither choice.
+      test: (l, v) => (v === 'dedicated' ? l.gpu != null : v === 'integrated' && l.gpu == null && l.gpuIntegrated === true),
+    },
+    oneOf('os', { el: 'Λειτουργικό', en: 'Operating system' }, (l) => l.os, { fixed: ['Windows', 'macOS', 'ChromeOS', 'Linux', 'None'], fmt: (v) => LAPTOP_OS[v as keyof typeof LAPTOP_OS] ?? v }),
+    threshold('refreshHz', atLeastLabel({ el: 'Συχνότητα οθόνης', en: 'Refresh rate' }), (l) => l.refreshHz, (v) => `≥ ${v} Hz`, { fixed: [90, 120, 144, 165] }),
+    stated('touch', { el: 'Οθόνη αφής', en: 'Touchscreen' }, (l) => l.touch),
+  ],
+};
+
 /** The quick chips' filter («Οι περισσότερες τιμές»): models by key; not in the sidebar (GPU uses its chip facet). */
 const modelFilter = <L extends BaseListing>(key: (l: L) => string): ExtraFilter<L> => ({
   ...oneOf<L>('model', { el: 'Μοντέλο', en: 'Model' }, key),
@@ -861,12 +914,12 @@ const modelFilter = <L extends BaseListing>(key: (l: L) => string): ExtraFilter<
   options: (ls) => [...new Map(ls.map((l) => [slug(key(l)), l.chip] as const).reverse()).entries()].map(([value, label]) => ({ value, label })),
   hidden: true,
 });
-for (const r of [CPU_RULES, MOBO_RULES, RAM_RULES, PSU_RULES, CASE_RULES, FAN_RULES, COOLER_RULES, STORAGE_RULES, MONITOR_RULES, MOUSE_RULES, HEADPHONES_RULES, MOUSEPAD_RULES] as unknown as CategoryRules<BaseListing>[])
+for (const r of [CPU_RULES, MOBO_RULES, RAM_RULES, PSU_RULES, CASE_RULES, FAN_RULES, COOLER_RULES, STORAGE_RULES, MONITOR_RULES, MOUSE_RULES, HEADPHONES_RULES, MOUSEPAD_RULES, LAPTOP_RULES] as unknown as CategoryRules<BaseListing>[])
   r.extraFilters.push(modelFilter(r.modelKey));
 
 export const RULES = {
   gpu: GPU_RULES, cpu: CPU_RULES, mobo: MOBO_RULES, ram: RAM_RULES, storage: STORAGE_RULES, psu: PSU_RULES,
-  case: CASE_RULES, fan: FAN_RULES, cooler: COOLER_RULES, monitor: MONITOR_RULES, mouse: MOUSE_RULES, headphones: HEADPHONES_RULES, mousepad: MOUSEPAD_RULES,
+  case: CASE_RULES, fan: FAN_RULES, cooler: COOLER_RULES, monitor: MONITOR_RULES, mouse: MOUSE_RULES, headphones: HEADPHONES_RULES, mousepad: MOUSEPAD_RULES, laptops: LAPTOP_RULES,
 } as const;
 
 /** A category's rules for code that handles every category alike (the facet worker and its fallback). */

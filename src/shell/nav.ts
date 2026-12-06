@@ -1,7 +1,7 @@
 // The site's sections, in one place: names (docs/phase1/glossary.md), icons, the menu families and their groups
 // (plan, "Αρχική σελίδα, πλοήγηση και URLs") and the words global search matches categories by.
 // Σύγκριση and Προσφορές are not listed until their pages exist (owner, 2026-10-04; backlog #11, #12).
-import { Box, CircuitBoard, Cpu, Fan, HardDrive, Headphones, MemoryStick, Microchip, Monitor, Mouse, Plug, RectangleHorizontal, Snowflake, Wrench, type LucideIcon } from 'lucide-react';
+import { Box, CircuitBoard, Cpu, Fan, HardDrive, Headphones, Laptop, MemoryStick, Microchip, Monitor, Mouse, Plug, RectangleHorizontal, Snowflake, Wrench, type LucideIcon } from 'lucide-react';
 import { tr, type Lang, type Text } from '../lib/i18n';
 import { REGISTRY } from '../lib/registry';
 import type { Category } from '../types';
@@ -31,16 +31,18 @@ export const CATS: Record<Category, Section> = {
   monitor: { name: { el: 'Οθόνες', en: 'Monitors' }, one: { el: 'Οθόνη', en: 'Monitor' }, icon: Monitor, words: ['οθόνη', 'monitor', 'display', 'screen'] },
   mouse: { name: { el: 'Ποντίκια', en: 'Mice' }, one: { el: 'Ποντίκι', en: 'Mouse' }, icon: Mouse, words: ['ποντίκι', 'ποντίκια', 'mouse', 'mice'] },
   headphones: { name: { el: 'Ακουστικά', en: 'Headphones & Earphones' }, one: { el: 'Ακουστικά', en: 'Headphones' }, icon: Headphones, words: ['ακουστικά', 'ακουστικό', 'ψείρες', 'headphones', 'earphones', 'earbuds', 'headset', 'airpods', 'handsfree'] },
+  laptops: { name: { el: 'Laptops', en: 'Laptops' }, one: { el: 'Laptop', en: 'Laptop' }, icon: Laptop, words: ['laptop', 'laptops', 'notebook', 'φορητός', 'φορητοί', 'λάπτοπ', 'macbook', 'chromebook', 'ultrabook'] },
   mousepad: { name: { el: 'Mousepads', en: 'Mousepads' }, one: { el: 'Mousepad', en: 'Mousepad' }, icon: RectangleHorizontal, words: ['mousepad', 'mousepads', 'mouse pad', 'desk mat', 'deskmat', 'πατάκι ποντικιού', 'επιφάνεια ποντικιού'] },
 };
 
 export const BUILDER: Section = { name: 'PC Builder', icon: Wrench, words: ['builder', 'συναρμολόγηση', 'build', 'σύνθεση'] };
 
 const PERIPHERALS_TITLE: Text = { el: 'Περιφερειακά', en: 'Peripherals' };
+const LAPTOPS_TITLE: Text = { el: 'Laptops', en: 'Laptops' };
 const PARTS_TITLE: Text = { el: 'Εξαρτήματα PC', en: 'PC parts' };
 
 export interface Group { title: Text; cats: Category[] }
-export interface Family { id: 'parts' | 'peripherals'; title: Text; groups: Group[] }
+export interface Family { id: 'parts' | 'peripherals' | 'laptops'; title: Text; groups: Group[] }
 
 // Families hold groups; a family with one group shows no group title (it would repeat the family's).
 const ALL_FAMILIES: Family[] = [
@@ -53,6 +55,7 @@ const ALL_FAMILIES: Family[] = [
     ],
   },
   { id: 'peripherals', title: PERIPHERALS_TITLE, groups: [{ title: PERIPHERALS_TITLE, cats: ['monitor', 'mouse', 'headphones', 'mousepad'] }] },
+  { id: 'laptops', title: LAPTOPS_TITLE, groups: [{ title: LAPTOPS_TITLE, cats: ['laptops'] }] },
 ];
 /** Menu families of the published categories only: a hidden one (registry `visible: false`) is in no menu. */
 export const FAMILIES: Family[] = ALL_FAMILIES.map((f) => ({
@@ -80,7 +83,7 @@ export const href = {
 /** One breadcrumb format everywhere: Αρχική / Εξαρτήματα PC (Περιφερειακά) / <category> [/ <product>]. */
 export const catCrumbs = (lang: Lang, cat: Category, last?: string): Crumb[] => [
   { label: tr(lang, UI.home), href: href.home },
-  { label: tr(lang, REGISTRY[cat].domain === 'peripherals' ? PERIPHERALS_TITLE : PARTS_TITLE), href: href.parts },
+  { label: tr(lang, { peripherals: PERIPHERALS_TITLE, laptops: LAPTOPS_TITLE, components: PARTS_TITLE }[REGISTRY[cat].domain]), href: href.parts },
   last ? { label: tr(lang, CATS[cat].name), href: href.category(cat) } : { label: tr(lang, CATS[cat].name) },
   ...(last ? [{ label: last }] : []),
 ];

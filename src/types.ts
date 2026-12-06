@@ -175,6 +175,25 @@ export interface MousepadListing extends BaseListing {
   reject?: string | null;
 }
 
+// A laptop offer (scraper/models.py LaptopListing). Null means the source did not state the spec; the scraper never fills a
+// default. One model is one exact configuration (family, CPU, RAM, SSD, dedicated GPU); OS, layout and colour are specs.
+export interface LaptopListing extends BaseListing {
+  family: string | null;
+  screenInch: number | null;
+  cpu: string | null; // folded, e.g. "ryzen 7 7840hs"
+  ramGB: number | null;
+  ssdGB: number | null;
+  gpu: string | null; // dedicated only, e.g. "rtx 5060"
+  gpuIntegrated: boolean | null;
+  os: 'Windows' | 'macOS' | 'ChromeOS' | 'Linux' | 'None' | null; // "None" = the title says no OS / FreeDOS
+  layout: 'GR' | 'US' | 'UK' | null;
+  touch: boolean | null;
+  refreshHz: number | null;
+  colour: string | null;
+  partNumber: string | null;
+  reject?: string | null;
+}
+
 // A monitor offer (scraper/models.py MonitorListing). Every spec is what THIS listing states; null = not stated.
 // Never a builder part: peripherals do not feed the compatibility engine.
 export interface MonitorListing extends BaseListing {

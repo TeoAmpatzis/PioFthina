@@ -8,7 +8,7 @@ import type { Slot } from './slots';
  */
 export interface CategoryEntry {
   /** components = parts of a PC; peripherals = things you plug in (no builder slot, never in the engine). */
-  domain: 'components' | 'peripherals';
+  domain: 'components' | 'peripherals' | 'laptops';
   builderSlot?: Slot;
   /** Supported by code: the data pipeline handles it. Not the same as published (`visible`). */
   enabled: boolean;
@@ -35,6 +35,8 @@ export const REGISTRY = {
   headphones: { domain: 'peripherals', enabled: true, visible: true },
   // Mousepads: public since 2026-11-17 with the owner's approval (docs/peripherals/MOUSEPAD_DESIGN.md).
   mousepad: { domain: 'peripherals', enabled: true, visible: true },
+  // Laptops: hidden until the owner approves the data review (docs/laptops/LAPTOPS_DESIGN.md). Not a part, not a peripheral.
+  laptops: { domain: 'laptops', enabled: false, visible: false },
 } as const satisfies Record<string, CategoryEntry>;
 
 export type Category = keyof typeof REGISTRY;

@@ -1,7 +1,7 @@
 import type { BaseListing, Category } from '../../types';
 import { tr, type Lang, type Text } from '../../lib/i18n';
 import { cpuThreads } from '../../lib/cpuThreads';
-import { MODULAR_LABEL, padSize } from '../../lib/categoryRules';
+import { MODULAR_LABEL, laptopCpuName, padSize } from '../../lib/categoryRules';
 
 interface Spec {
   label: Text;
@@ -34,6 +34,13 @@ export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): S
         spec('Αυτονομία', 'Battery', number('batteryHours', ' h'), true),
       ];
     }
+    case 'laptops':
+      return [
+        spec('Οθόνη', 'Screen', typeof l.screenInch === 'number' ? `${l.screenInch}"` : null),
+        spec('Επεξεργαστής', 'Processor', typeof l.cpu === 'string' ? laptopCpuName(l.cpu) : null),
+        spec('RAM', 'RAM', number('ramGB', ' GB')),
+        spec('Αποθήκευση', 'Storage', typeof l.ssdGB === 'number' ? (l.ssdGB >= 1000 ? `${l.ssdGB / 1000} TB` : `${l.ssdGB} GB`) : null),
+      ];
     case 'mousepad': {
       const dims = padSize({ widthMm: l.widthMm as number | null, heightMm: l.heightMm as number | null });
       return [

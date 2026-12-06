@@ -55,6 +55,8 @@ export const RANKING: Record<Category, RankConfig> = {
   monitor: { weights: { popularity: 0.7, modern: 0, price: 0.3, value: 0 }, priceBand: [0.2, 0.8], saleBoost: DEAL_BOOST },
   mouse: { weights: { popularity: 0.7, modern: 0, price: 0.3, value: 0 }, priceBand: [0.2, 0.8], saleBoost: DEAL_BOOST },
   // Headphones: popularity and price only; a higher battery figure or an ANC flag is not a better pair.
+  // Laptops: popularity and price only; a faster chip or more RAM is not a better deal by itself.
+  laptops: { weights: { popularity: 0.6, modern: 0, price: 0.4, value: 0 }, priceBand: [0.1, 0.9], saleBoost: DEAL_BOOST },
   mousepad: { weights: { popularity: 0.7, modern: 0, price: 0.3, value: 0 }, priceBand: [0.2, 0.8], saleBoost: DEAL_BOOST },
   headphones: { weights: { popularity: 0.7, modern: 0, price: 0.3, value: 0 }, priceBand: [0.2, 0.8], saleBoost: DEAL_BOOST },
 };
@@ -139,6 +141,7 @@ const MODERN: { [C in Category]: (m: Model<never>) => number } = {
   mouse: () => 0,
   headphones: () => 0,
   mousepad: () => 0,
+  laptops: () => 0,
 };
 
 // ---------- scoring ----------

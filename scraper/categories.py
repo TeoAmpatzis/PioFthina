@@ -12,6 +12,7 @@ import normalize_cpu
 import normalize_mobo
 import normalize_monitor
 import normalize_headphones
+import normalize_laptop
 import normalize_mouse
 import normalize_mousepad
 import normalize_psu
@@ -320,6 +321,27 @@ CATEGORIES = {
         photo_agree=normalize_mousepad.photo_agree,
         shared=("shape", "gaming", "extended", "widthMm", "heightMm", "thicknessMm", "surface", "rgb", "wristRest", "usbPort",
                 "wirelessCharging", "antiSlip", "stitchedEdges"),
+        rejects=True,
+        images=True,
+    ),
+    "laptops": Category(
+        name="laptops",
+        # Verified 2026-12-06: Skroutz c/25 has 2,204 products (60 per page); BestPrice cat/2591 is cut into price slices (cents)
+        # that each stay under 50 pages (2 to 28 pages, 160 in all); Shopflix c/2676 has 1,952; Snif 191941 (read from its URLs:
+        # snif.gr answers 403 from a desktop PC); e-shop.gr lists them under ypologistes-laptops-list.
+        skroutz_paths=("/c/25/laptop.html",),
+        bestprice_paths=tuple(f"/cat/2591/laptops.html?{q}" for q in (
+            "max=29999", "min=30000&max=49999", "min=50000&max=59999", "min=60000&max=69999", "min=70000&max=79999",
+            "min=80000&max=99999", "min=100000&max=129999", "min=130000&max=179999", "min=180000&max=219999",
+            "min=220000&max=269999", "min=270000&max=349999", "min=350000")),
+        snif_categories=("191941",),
+        eshop_categories=(("ypologistes-laptops-list", "ΦΟΡΗΤΟΙ ΥΠΟΛΟΓΙΣΤΕΣ"),),
+        shopflix_categories=("Laptops*:::*/c/2676/laptops",),
+        make_listing=normalize_laptop.make_listing,
+        model_key=lambda l: names.model_key(l["chip"]),
+        settle=normalize_laptop.settle,
+        # OS stays per listing: a Windows and a FreeDOS machine of one tuple differ in price.
+        shared=("screenInch", "refreshHz", "touch", "gpuIntegrated"),
         rejects=True,
         images=True,
     ),

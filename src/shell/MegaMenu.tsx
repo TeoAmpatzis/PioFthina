@@ -1,4 +1,4 @@
-import { ArrowRight, Columns2, Compass, Monitor, PcCase, Search, Star, TrendingUp, Wrench, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Columns2, Compass, Laptop, Monitor, PcCase, Search, Star, TrendingUp, Wrench, type LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { COMPARE_ENABLED } from '../lib/compare/flag';
 import { formatPrice } from '../lib/format';
@@ -62,6 +62,7 @@ export const QUICK: Partial<Record<Category, { g: string; label: Text; q: string
   monitor: [{ g: '≤24"', label: '≤24"', q: 'size=24' }, { g: '25–27"', label: '25–27"', q: 'size=25-27' }, { g: '28–32"', label: '28–32"', q: 'size=28-32' }],
   mouse: [{ g: 'wireless', label: { el: 'Ασύρματα', en: 'Wireless' }, q: 'connection=wireless' }, { g: 'wired', label: { el: 'Ενσύρματα', en: 'Wired' }, q: 'connection=wired' }],
   headphones: [{ g: 'over-ear', label: 'Over-ear', q: 'type=over-ear' }, { g: 'in-ear', label: { el: 'In-ear / ψείρες', en: 'In-ear / earbuds' }, q: 'type=in-ear-earbuds' }],
+  laptops: [{ g: '14"', label: '14"', q: 'screen=14' }, { g: '15–16"', label: '15–16"', q: 'screen=15-16' }],
   mousepad: [{ g: 'xl', label: 'XL', q: 'size=xl' }, { g: 'large', label: 'Large', q: 'size=large' }, { g: 'medium', label: 'Medium', q: 'size=medium' }],
 };
 
@@ -168,8 +169,8 @@ function Featured({ home, onPick }: { home: HomeFile | null | undefined; onPick?
   );
 }
 
-type GroupId = 'parts' | 'peripherals' | 'tools';
-const GROUP_ICON: Record<GroupId, LucideIcon> = { parts: PcCase, peripherals: Monitor, tools: Star };
+type GroupId = 'parts' | 'peripherals' | 'laptops' | 'tools';
+const GROUP_ICON: Record<GroupId, LucideIcon> = { parts: PcCase, peripherals: Monitor, laptops: Laptop, tools: Star };
 
 /**
  * The «Κατηγορίες» panel (Cats view=mega): groups (Εξαρτήματα PC, Περιφερειακά, Εργαλεία) with the «Βρες κατηγορία»

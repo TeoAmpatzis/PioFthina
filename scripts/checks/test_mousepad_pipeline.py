@@ -90,7 +90,7 @@ class MousepadPipelineTests(unittest.TestCase):
 
     def test_mousepad_is_registered_apart_from_the_mouse_category(self):
         from category_ids import CATEGORY_IDS
-        self.assertEqual(CATEGORY_IDS[-3:], ('mouse', 'headphones', 'mousepad'))
+        self.assertEqual(CATEGORY_IDS[-4:-1], ('mouse', 'headphones', 'mousepad'))
         mouse = CATEGORIES['mouse']
         pad = 'Razer Gigantus V2 Gaming Mouse Pad Medium 360mm'
         self.assertEqual(mouse.make_listing(source='skroutz', native_id='1', title=pad, price=10.0, url='https://example.com/1',

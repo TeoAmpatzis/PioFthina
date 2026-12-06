@@ -25,6 +25,13 @@ UNSUPPORTED: dict[tuple[str, str], frozenset[str]] = {
     ("skroutz", "mousepad"): frozenset({SPECS, SHIPPING, HISTORY}),
     ("eshop", "mousepad"): frozenset({SPECS, SHIPPING, HISTORY}),
     ("shopflix", "mousepad"): frozenset({SPECS, SHIPPING, HISTORY}),
+    # Laptops: lists only, from every source (shipping and spec time unmeasured for laptops: the peripherals job already runs 56 to 67 of 90 minutes).
+    # Snif's category 191941 ("Φορητοί Η/Υ (Laptops)", 287 products, 5 pages) was checked in a real browser on 2026-12-06.
+    ("skroutz", "laptops"): frozenset({SPECS, SHIPPING, HISTORY}),
+    ("eshop", "laptops"): frozenset({SPECS, SHIPPING, HISTORY}),
+    ("shopflix", "laptops"): frozenset({SPECS, SHIPPING, HISTORY}),
+    ("bestprice", "laptops"): frozenset({SPECS, SHIPPING, HISTORY}),
+    ("snif", "laptops"): frozenset({SPECS, SHIPPING, HISTORY}),
 }
 
 

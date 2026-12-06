@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, CircuitBoard, Cpu, Fan, HardDrive, Headphones, MemoryStick, Microchip, Monitor, Mouse, Plug, RectangleHorizontal, Snowflake, type LucideIcon } from 'lucide-react';
+import { Box, CircuitBoard, Cpu, Fan, HardDrive, Headphones, Laptop, MemoryStick, Microchip, Monitor, Mouse, Plug, RectangleHorizontal, Snowflake, type LucideIcon } from 'lucide-react';
 import type {
   BaseListing,
   CaseListing,
@@ -13,6 +13,7 @@ import type {
   MonitorListing,
   MouseListing,
   MousepadListing,
+  LaptopListing,
   PsuListing,
   RamListing,
   StorageListing,
@@ -34,6 +35,9 @@ import {
   MOBO_RULES,
   MONITOR_RULES,
   MOUSEPAD_RULES,
+  LAPTOP_RULES,
+  laptopCpuName,
+  LAPTOP_OS,
   padSize,
   MOUSE_CONNECTION,
   MOUSE_RULES,
@@ -549,12 +553,44 @@ export const MOUSEPAD: CategoryConfig<MousepadListing> = {
   ],
 };
 
+export const LAPTOPS: CategoryConfig<LaptopListing> = {
+  ...LAPTOP_RULES,
+  tab: { el: 'Laptops', en: 'Laptops' },
+  title: CAT_PAGE.laptops.title,
+  subtitle: CAT_PAGE.laptops.subtitle,
+  icon: Laptop,
+  searchPlaceholder: search('Vivobook, ThinkPad E14'),
+  groupLabel: { el: 'Οθόνη', en: 'Screen' },
+  groupParam: 'screen',
+  groupDot: { '≤13"': 'bg-idle', '14"': 'bg-idle', '15–16"': 'bg-idle', '17"+': 'bg-idle', [OTHER]: 'bg-idle' },
+  sortByGroup: false,
+  // No tier or quality score: the desktop tier tables do not cover laptop chips, and a laptop RTX 4060 is not a desktop 4060.
+  tierScore: () => 0,
+  // Only what a source states; "—" when it does not.
+  before: [
+    { header: { el: 'Οθόνη', en: 'Screen' }, className: 'hidden sm:table-cell', numeric: true, cell: (m) => (m.cheapest.screenInch ? `${m.cheapest.screenInch}"` : '—') },
+    { header: { el: 'Επεξεργαστής', en: 'Processor' }, className: 'hidden md:table-cell', cell: (m) => (m.cheapest.cpu ? laptopCpuName(m.cheapest.cpu) : '—') },
+  ],
+  after: [
+    { header: 'RAM', className: 'hidden sm:table-cell', numeric: true, cell: (m) => (m.cheapest.ramGB ? `${m.cheapest.ramGB} GB` : '—') },
+    {
+      header: { el: 'Αποθήκευση', en: 'Storage' },
+      className: 'hidden sm:table-cell',
+      numeric: true,
+      cell: (m) => (m.cheapest.ssdGB ? (m.cheapest.ssdGB >= 1000 ? `${m.cheapest.ssdGB / 1000} TB` : `${m.cheapest.ssdGB} GB`) : '—'),
+    },
+    { header: { el: 'Γραφικά', en: 'Graphics' }, className: 'hidden md:table-cell', cell: (m) => (m.cheapest.gpu ? m.cheapest.gpu.toUpperCase() : '—') },
+    { header: { el: 'Λειτουργικό', en: 'OS' }, className: 'hidden md:table-cell', cell: (m, lang) => (m.cheapest.os ? tr(lang, LAPTOP_OS[m.cheapest.os]) : '—') },
+  ],
+};
+
 export const CATEGORIES = {
   gpu: GPU, cpu: CPU, mobo: MOBO, ram: RAM, storage: STORAGE, psu: PSU, case: CASE, fan: FAN, cooler: COOLER,
   monitor: MONITOR,
   mouse: MOUSE,
   headphones: HEADPHONES,
   mousepad: MOUSEPAD,
+  laptops: LAPTOPS,
 } as const;
 /** The categories the site builds data for: those the registry has switched on. A hidden category stays out of the build. */
 export const CATEGORY_IDS = (Object.keys(CATEGORIES) as Category[]).filter((id) => REGISTRY[id].enabled);

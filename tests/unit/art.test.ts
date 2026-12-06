@@ -8,9 +8,9 @@ import { HeroStage } from '../../src/ui/HeroStage';
 const html = (c: ReturnType<typeof createElement>) => renderToStaticMarkup(c);
 
 describe('generated art', () => {
-  it('has the 13 categories, each non-empty, 86 shapes in all', () => {
+  it('has the 14 categories, each non-empty, 90 shapes in all', () => {
     expect([...ART_CATEGORIES].sort()).toEqual(Object.keys(REGISTRY).sort());
-    expect(ART_CATEGORIES).toHaveLength(13);
+    expect(ART_CATEGORIES).toHaveLength(14);
     let paths = 0;
     for (const cat of ART_CATEGORIES) {
       const m = html(createElement(CategoryArt, { cat }));
@@ -18,7 +18,7 @@ describe('generated art', () => {
       expect(n, cat).toBeGreaterThan(0);
       paths += n;
     }
-    expect(paths).toBe(86);
+    expect(paths).toBe(90);
     expect((html(createElement(CategoryArt, { cat: 'gpu', white: true })).match(/<path /g) ?? []).length).toBe(11);
   });
 

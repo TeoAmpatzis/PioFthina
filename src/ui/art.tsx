@@ -3,7 +3,7 @@
 // Pages.dc.html 208-246 (error art). Illustration CSS vars used: --accent --brand-grad-from --brand-grad-to --edge-hover --glass-line --glass-line-a --h --line --muted --on-brand --page --panel --pc-blade --pc-board --pc-board-line --pc-case-in --pc-case-in2 --pc-case-line --pc-case-side --pc-case-top --pc-gpu --pc-shadow --pc-trace
 import { useId, type SVGProps } from 'react';
 
-export type ArtCategory = 'gpu' | 'cpu' | 'mobo' | 'ram' | 'storage' | 'psu' | 'case' | 'fan' | 'cooler' | 'monitor' | 'mouse' | 'headphones' | 'mousepad';
+export type ArtCategory = 'gpu' | 'cpu' | 'mobo' | 'ram' | 'storage' | 'psu' | 'case' | 'fan' | 'cooler' | 'monitor' | 'mouse' | 'headphones' | 'mousepad' | 'laptops';
 type Shape = readonly [d: string, fill: string, stroke: string, width: number];
 
 /** Shapes per category, viewBox 0 0 120 120 (static data computed from the board's R/C/blades helpers). */
@@ -119,6 +119,12 @@ const ART: Record<ArtCategory, Shape[]> = {
     ["M18 26h84a10 10 0 0 1 10 10v48a10 10 0 0 1 -10 10h-84a10 10 0 0 1 -10 -10v-48a10 10 0 0 1 10 -10z", "none", "#FF6A2B", 3],
     ["M80 54c8 0 12 6 12 12v6c0 8-6 12-12 12s-12-4-12-12v-6c0-6 4-12 12-12z", "#3B2A24", "none", 0],
     ["M20 82h30", "none", "#FF3D7F", 3],
+  ],
+  laptops: [
+    ["M24 24h72a4 4 0 0 1 4 4v46h-80v-46a4 4 0 0 1 4 -4z", "#2A1C18", "none", 0],
+    ["M30 30h60v38h-60z", "#FF6A2B", "none", 0],
+    ["M10 78h100l-5 11a4 4 0 0 1 -4 3h-82a4 4 0 0 1 -4 -3z", "#3B2A24", "none", 0],
+    ["M50 84h20", "none", "#FF3D7F", 3],
   ],
 };
 

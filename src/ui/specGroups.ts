@@ -1,7 +1,7 @@
 // The product page's full specs (ui/specs.ts's spec line has the shared helpers). Its own module so the product
 // page loads it with the specs section, after the first paint (the spec line stays in the page's first script).
 import { tr, type Lang } from '../lib/i18n';
-import { GROUP_NAMES, HEADPHONES_TYPE, MOUSE_CONNECTION, padSize } from '../lib/categoryRules';
+import { GROUP_NAMES, HEADPHONES_TYPE, LAPTOP_OS, MOUSE_CONNECTION, laptopCpuName, padSize } from '../lib/categoryRules';
 import type {
   Category,
   BaseListing,
@@ -15,6 +15,7 @@ import type {
   MonitorListing,
   MouseListing,
   MousepadListing,
+  LaptopListing,
   PsuListing,
   RamListing,
   StorageListing,
@@ -46,6 +47,28 @@ const firstOf = <T, V>(ls: L<T>, f: (l: T) => V | null | undefined): V | null =>
 };
 
 const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) => Row[] } = {
+  // Only what a source states: an unknown value has no row. OS, layout and colour are specs of the listing, not of the model.
+  laptops: (raw, lang) => {
+    const ls = raw as L<LaptopListing>;
+    const screen = pick(ls, (l) => l.screenInch);
+    const cpu = pick(ls, (l) => l.cpu);
+    const ram = pick(ls, (l) => l.ramGB);
+    const ssd = pick(ls, (l) => l.ssdGB);
+    const gpu = pick(ls, (l) => l.gpu);
+    const os = pick(ls, (l) => l.os);
+    const hz = pick(ls, (l) => l.refreshHz);
+    return [
+      ['general', w(lang, 'Κατασκευαστής', 'Maker'), pick(ls, (l) => l.brand)],
+      ['general', w(lang, 'Οθόνη', 'Screen'), screen == null ? null : `${num(lang, screen)}"`],
+      ['general', w(lang, 'Επεξεργαστής', 'Processor'), cpu == null ? null : laptopCpuName(cpu)],
+      ['general', 'RAM', ram == null ? null : `${num(lang, ram)} GB`],
+      ['general', w(lang, 'Αποθήκευση (SSD)', 'Storage (SSD)'), ssd == null ? null : ssd >= 1000 ? `${num(lang, ssd / 1000)} TB` : `${num(lang, ssd)} GB`],
+      ['general', w(lang, 'Κάρτα γραφικών', 'Graphics'), gpu != null ? gpu.toUpperCase() : pick(ls, (l) => l.gpuIntegrated) ? w(lang, 'Ενσωματωμένη', 'Integrated') : null],
+      ['general', w(lang, 'Συχνότητα οθόνης', 'Refresh rate'), hz == null ? null : `${num(lang, hz)} Hz`],
+      ['general', w(lang, 'Οθόνη αφής', 'Touchscreen'), yesNo(lang, pick(ls, (l) => l.touch))],
+      ['general', w(lang, 'Λειτουργικό', 'Operating system'), os == null ? null : tr(lang, LAPTOP_OS[os])],
+    ];
+  },
   // Only what a source states: an unknown value has no row, an explicit "no" is shown as No.
   mousepad: (raw, lang) => {
     const ls = raw as L<MousepadListing>;

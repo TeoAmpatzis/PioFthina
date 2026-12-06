@@ -1,12 +1,12 @@
 name: scrape-peripherals
 
-# Monitors, mice, headphones and mousepads from the four shops, on their own schedule and time limit so that their long BestPrice
+# Monitors, mice, headphones, mousepads and laptops from the four shops, on their own schedule and time limit so that their long BestPrice
 # lists (headphones: 30 price slices, about 27 minutes) do not use up scrape-shops.yml's 90 minutes (Skroutz's Cloudflare blocks them; see scrape.yml).
 # Two jobs, one after the other: prices (list pages and shipping) are committed first, spec pages after.
 # Every phase is one line of requests to BestPrice, so the jobs never run side by side and there is no
 # job per category (docs/superpowers/plans/2026-11-11-scraper-run-split.md).
 # Add a new source: list it in --only in BOTH jobs here and in scrape-shops.yml (scripts/checks/test_workflows.py checks they agree).
-# A new peripheral category goes in --category here and in --skip-category in scrape-shops.yml.
+# Laptops (2026-12-06 trial: 160 BestPrice list pages in 337 s, all four reachable sources in 6 minutes) fit the prices job's 90 minutes, which ran 56 to 67. A new peripheral category goes in --category here and in --skip-category in scrape-shops.yml.
 on:
   schedule:
     - cron: "43 3,9,15,21 * * *"
@@ -68,7 +68,7 @@ jobs:
       - name: Scrape prices
         env:
           SCRAPER_PROXY: socks5h://127.0.0.1:40000
-        run: python -u scraper/main.py --only bestprice --only eshop --only shopflix --only snif --category monitor --category mouse --category headphones --category mousepad --specs-budget 0 --makers-budget 0
+        run: python -u scraper/main.py --only bestprice --only eshop --only shopflix --only snif --category monitor --category mouse --category headphones --category mousepad --category laptops --specs-budget 0 --makers-budget 0
 
       - name: Commit data
         uses: ./.github/actions/commit-data
@@ -112,7 +112,7 @@ jobs:
       - name: Collect specs
         env:
           SCRAPER_PROXY: socks5h://127.0.0.1:40000
-        run: python -u scraper/main.py --specs-only --only bestprice --only eshop --only shopflix --only snif --category monitor --category mouse --category headphones --category mousepad
+        run: python -u scraper/main.py --specs-only --only bestprice --only eshop --only shopflix --only snif --category monitor --category mouse --category headphones --category mousepad --category laptops
 
       - name: Commit data
         uses: ./.github/actions/commit-data

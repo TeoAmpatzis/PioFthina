@@ -207,6 +207,13 @@ export const CAT_PAGE: Record<Category, { title: Text; subtitle: Text }> = {
       en: 'The lowest prices of headphones, earphones and headsets in Greece, by model, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
     },
   },
+  laptops: {
+    title: { el: 'Τιμές Laptops', en: 'Laptops' },
+    subtitle: {
+      el: 'Οι χαμηλότερες τιμές φορητών υπολογιστών στην Ελλάδα, ανά ακριβή διαμόρφωση (επεξεργαστής, RAM, SSD), από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
+      en: 'The lowest prices of laptops in Greece, by exact configuration (processor, RAM, SSD), from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+    },
+  },
   mousepad: {
     title: { el: 'Τιμές Mousepads', en: 'Mousepads' },
     subtitle: {

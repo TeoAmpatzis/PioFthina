@@ -373,3 +373,39 @@ class MousepadListing:
 
     def to_dict(self) -> dict:
         return listing_dict(self)
+
+
+@dataclass
+class LaptopListing:
+    """One laptop offer. Null = not stated by the listing, never guessed. Mirrored in src/types.ts (LaptopListing).
+    `chip` is the model name settle() gives after grouping: one model = one exact configuration (brand, family,
+    CPU, RAM, SSD, dedicated GPU, screen when titles disagree on it). OS, layout and colour are specs, not identity.
+    `reject` is why a listing stays out of the data (rejected.json)."""
+
+    id: str
+    source: str
+    title: str
+    url: str
+    price: float
+    shopCount: int | None
+    brand: str  # "Asus"; "Other" if unknown
+    chip: str  # model name, e.g. "Asus Vivobook 16 Ryzen 7 7840HS 16GB 512GB" (set by settle)
+    scrapedAt: str
+    family: str | None = None  # "Vivobook 16", the title's own family words
+    screenInch: float | None = None
+    cpu: str | None = None  # "ryzen 7 7840hs", folded across the sources' spellings
+    ramGB: int | None = None
+    ssdGB: int | None = None
+    gpu: str | None = None  # dedicated GPU only, "rtx 5060"
+    gpuIntegrated: bool | None = None  # the title says the graphics are integrated
+    os: str | None = None  # Windows | macOS | ChromeOS | Linux | None (a stated "no OS" / FreeDOS)
+    layout: str | None = None  # GR | US | UK
+    touch: bool | None = None
+    refreshHz: int | None = None
+    colour: str | None = None
+    partNumber: str | None = None
+    reject: str | None = None
+    identityTitle: str | None = None
+
+    def to_dict(self) -> dict:
+        return listing_dict(self)

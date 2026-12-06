@@ -3,7 +3,7 @@
 // skipped, so the order stays the same from row to row. Values are the most common across a model's
 // listings (as v1's builder takes them).
 import { tr, type Lang } from '../lib/i18n';
-import { GROUP_NAMES, MOUSE_CONNECTION, padSize } from '../lib/categoryRules';
+import { GROUP_NAMES, MOUSE_CONNECTION, padSize, laptopCpuName } from '../lib/categoryRules';
 import { mostCommon } from '../lib/data';
 import { cpuThreads } from '../lib/cpuThreads';
 import { cpuClockGhz } from '../lib/cpuClock';
@@ -19,6 +19,7 @@ import type {
   MonitorListing,
   MouseListing,
   MousepadListing,
+  LaptopListing,
   HeadphonesListing,
   PsuListing,
   RamListing,
@@ -47,6 +48,21 @@ export const mm = (lang: Lang, n: number | null) => (n == null ? null : `${num(l
 const labelled = (label: string, v: string | null) => (v == null ? null : `${label} ${v}`);
 
 const SPECS: { [C in Category]: (ls: BaseListing[], lang: Lang) => Spec[] } = {
+  laptops: (raw, lang) => {
+    const ls = raw as L<LaptopListing>;
+    const screen = pick(ls, (l) => l.screenInch);
+    const cpu = pick(ls, (l) => l.cpu);
+    const ram = pick(ls, (l) => l.ramGB);
+    const ssd = pick(ls, (l) => l.ssdGB);
+    const gpu = pick(ls, (l) => l.gpu);
+    return [
+      { label: w(lang, 'οθόνη', 'screen'), value: screen == null ? null : `${num(lang, screen)}"` },
+      { label: w(lang, 'επεξεργαστής', 'processor'), value: cpu == null ? null : laptopCpuName(cpu) },
+      { label: 'RAM', value: ram == null ? null : `${num(lang, ram)} GB` },
+      { label: w(lang, 'αποθήκευση', 'storage'), value: ssd == null ? null : ssd >= 1000 ? `${num(lang, ssd / 1000)} TB` : `${num(lang, ssd)} GB` },
+      { label: w(lang, 'γραφικά', 'graphics'), value: gpu == null ? null : gpu.toUpperCase() },
+    ];
+  },
   mousepad: (raw, lang) => {
     const ls = raw as L<MousepadListing>;
     const size = pick(ls, (l) => l.size);

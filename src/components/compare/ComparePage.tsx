@@ -45,6 +45,7 @@ const TITLE: Record<Category, Text> = {
   mouse: { el: 'Σύγκριση ποντικιών', en: 'Compare mice' },
   headphones: { el: 'Σύγκριση ακουστικών', en: 'Compare headphones' },
   mousepad: { el: 'Σύγκριση mousepad', en: 'Compare mousepads' },
+  laptops: { el: 'Σύγκριση laptops', en: 'Compare laptops' },
 };
 
 export default function ComparePage() {
