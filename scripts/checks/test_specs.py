@@ -27,6 +27,11 @@ def page(name: str) -> dict[str, str]:
     return specs.labels((FIXTURES / name).read_text(encoding="utf-8"))
 
 
+def expect_fields(name, got, want):
+    """The fields a case is about; every other field parse_mobo has (BestPrice's JSON-LD list) must be None on these pages."""
+    expect(name, got, {**{k: None for k in got}, **want})
+
+
 # --- BestPrice yes/no features are icons without text
 p13r = page("bestprice-mobo-asus-p13r-e.html")
 expect("BestPrice 'Bios Flashback' icon specs-no reads as Όχι", p13r.get("Bios Flashback"), "Όχι")
@@ -39,21 +44,21 @@ expect("BestPrice icon specs-yes reads as Ναι (synthetic markup)", yes, {"Bio
 expect("an empty dd without an icon stays empty", specs.labels("<dl><dt>Wi-Fi</dt><dd></dd></dl>"), {"Wi-Fi": ""})
 
 # --- Boards: BestPrice
-expect("BestPrice Asus P13R-E (server board, states everything)", specs.parse_mobo(p13r),
+expect_fields("BestPrice Asus P13R-E (server board, states everything)", specs.parse_mobo(p13r),
        {"m2Slots": 2, "m2Gen": None, "sataPorts": 8, "maxMemoryGB": 128, "biosFlashback": False})
-expect("BestPrice Asus ROG Strix X870-A (consumer board: max memory only)",
+expect_fields("BestPrice Asus ROG Strix X870-A (consumer board: max memory only)",
        specs.parse_mobo(page("bestprice-mobo-asus-rog-strix-x870-a.html")),
        {"m2Slots": None, "m2Gen": None, "sataPorts": None, "maxMemoryGB": 192, "biosFlashback": None})
 
 # --- Boards: Skroutz labels as read on 2026-10-10 (skroutz.gr/s/41678715, 45773549, 46474681, 58131383)
-expect("Skroutz ASRock A620M-HDV/M.2", specs.parse_mobo({
+expect_fields("Skroutz ASRock A620M-HDV/M.2", specs.parse_mobo({
     "Πλήθος": "2 DIMM Slots", "Πλήθος Υποδοχών M.2": "2", "Τύπος M.2": "2 Θύρες PCIe 4.0",
     "Πλήθος SATA III 6Gb/s": "4 Port", "Extra": "Bios Flashback"}),
     {"m2Slots": 2, "m2Gen": 4, "sataPorts": 4, "maxMemoryGB": None, "biosFlashback": True})
-expect("Skroutz ASRock H610M-H2/M.2 (PCIe 3.0)", specs.parse_mobo({
+expect_fields("Skroutz ASRock H610M-H2/M.2 (PCIe 3.0)", specs.parse_mobo({
     "Πλήθος Υποδοχών M.2": "1", "Τύπος M.2": "1 Θύρα PCIe 3.0", "Πλήθος SATA III 6Gb/s": "4 Port"}),
     {"m2Slots": 1, "m2Gen": 3, "sataPorts": 4, "maxMemoryGB": None, "biosFlashback": None})
-expect("Skroutz ASRock H610M-HDV/M.2 (no M.2 label: unknown, not 0)", specs.parse_mobo({
+expect_fields("Skroutz ASRock H610M-HDV/M.2 (no M.2 label: unknown, not 0)", specs.parse_mobo({
     "Πλήθος": "2 DIMM Slots", "Πλήθος SATA III 6Gb/s": "4 Port"}),
     {"m2Slots": None, "m2Gen": None, "sataPorts": 4, "maxMemoryGB": None, "biosFlashback": None})
 expect("Skroutz 'Extra: -' is silence, not 'no Flashback'", specs.parse_mobo({"Extra": "-"})["biosFlashback"], None)
@@ -75,8 +80,10 @@ board = lambda i, src: {"id": f"{src}:{i}", "source": src, "chip": "Asus Prime B
 q = specs.queue("mobo", [board(1, "skroutz"), board(2, "bestprice")], {}, lambda l: "asusprimeb650plus")
 expect("paused Skroutz: the board is queued on BestPrice only", ({k: [l["id"] for l in v] for k, v in q.items()}),
        {"skroutz": [], "bestprice": ["bestprice:2"]})
-q = specs.queue("mobo", [board(2, "bestprice")], {"bestprice:2": {"maxMemoryGB": 192}}, lambda l: "asusprimeb650plus")
+q = specs.queue("mobo", [board(2, "bestprice")], {"bestprice:2": {"maxMemoryGB": 192, "v": specs.VERSION["mobo"]}}, lambda l: "asusprimeb650plus")
 expect("a board BestPrice already answered is not read again", q, {"skroutz": [], "bestprice": []})
+q = specs.queue("mobo", [board(2, "bestprice")], {"bestprice:2": {"maxMemoryGB": 192}}, lambda l: "asusprimeb650plus")
+expect("a board read by an older parser (no version) is read again on BestPrice", [l["id"] for l in q["bestprice"]], ["bestprice:2"])
 q = specs.queue("case", [{**board(3, "skroutz"), "chip": "NZXT H5"}], {}, lambda l: "nzxth5")
 expect("other categories still read Skroutz", [l["id"] for l in q["skroutz"]], ["skroutz:3"])
 

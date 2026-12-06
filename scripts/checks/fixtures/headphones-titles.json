@@ -41,13 +41,18 @@
         ["bestprice", 236.67, "Bose QuietComfort Ενσύρματα & Ασύρματα Bluetooth Ακουστικά Over Ear με Noise Cancelling Petal"],
         ["bestprice", 274.96, "Bose QuietComfort Ενσύρματα & Ασύρματα Bluetooth Ακουστικά Over Ear με Noise Cancelling Moonstone"]
       ]
+    },
+    {
+      "chip": "Rebeltec City",
+      "listings": [
+        ["shopflix", 7.89, "Rebeltec City Ενσύρματα On Ear Ακουστικά Λευκό"]
+      ]
     }
   ],
   "rejects": [
     ["bestprice", 24.9, "Mars Gaming Bundle Gaming Headset Over Ear Black", "bundle"],
     ["skroutz", 179.0, "Poly Voyager Free 60 UC M + BT700 USB-A Adapter + Basic Charge Case In-ear Carbon Black", "accessory"],
     ["snif", 105.0, "JBL CHARGE ESSENTIAL 3 SE, BLUETOOTH SPEAKER", "not-headphones"],
-    ["shopflix", 7.89, "Rebeltec City Ενσύρματα On Ear Ακουστικά Λευκό", "below-floor"],
     ["bestprice", 18.0, "Ασύρματα ακουστικά Bluetooth TWS68 με βάση φόρτισης- Άσπρα", "no-identity"]
   ]
 }
