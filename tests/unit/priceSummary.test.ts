@@ -121,9 +121,9 @@ describe('historyLow (the marked all-time low; same rule as allTimeLow)', () => 
 
 describe('lowSentence', () => {
   const own = { price: 423.22, since: '2025-04-22', ownSince: '2025-04-22', date: '2025-12-12', source: 'own' as const };
-  it('own low: day, 4 shops, tracking start', () => {
-    expect(lowSentence('en', own, false)).toBe("Lowest price we've recorded: €423.22 (12/12/2025) · from our 4 shops since 22/04/2025");
-    expect(lowSentence('el', own, false)).toContain('(12/12/2025) · από τις 4 πηγές μας, από 22/04/2025');
+  it('own low: day, 6 shops, tracking start', () => {
+    expect(lowSentence('en', own, false)).toBe("Lowest price we've recorded: €423.22 (12/12/2025) · from our 6 shops since 22/04/2025");
+    expect(lowSentence('el', own, false)).toContain('(12/12/2025) · από τις 6 πηγές μας, από 22/04/2025');
   });
   it('own low older than the drawn range says so', () => {
     expect(lowSentence('en', own, true)).toMatch(/ · before this chart$/);

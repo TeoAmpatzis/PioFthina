@@ -1,7 +1,7 @@
 import { Clock, PackageCheck, TrendingDown, TrendingUp, TriangleAlert, Truck } from 'lucide-react';
 import { tr, useLang, type Lang, type Text } from '../lib/i18n';
 import { formatPrice, merchantName, timeAgo } from '../lib/format';
-import { SOURCES } from '../lib/sources';
+import { DIRECT_SHOPS, SOURCES } from '../lib/sources';
 import type { SourceName } from '../types';
 import { UI, num } from './strings';
 
@@ -30,7 +30,7 @@ export const isStale = (iso: string | null | undefined, now = Date.now()) =>
 /** "Plaisio, μέσω Skroutz" / "μέσω Skroutz" / "e-shop.gr" (a shop itself). */
 export function sellerLine(lang: Lang, source: SourceName, shop?: string | null): string {
   const src = SOURCES[source].label;
-  if (source === 'eshop') return src;
+  if (DIRECT_SHOPS.includes(source)) return src;
   return shop ? `${merchantName(shop)}, ${tr(lang, UI.via)} ${src}` : `${tr(lang, UI.via)} ${src}`;
 }
 

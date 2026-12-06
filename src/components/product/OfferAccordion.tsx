@@ -13,7 +13,7 @@ import { merchantName, titleLang } from '../../lib/format';
 import { tr, useLang, type Lang } from '../../lib/i18n';
 import { availabilityOf, checkedAt, offerTotal } from '../../lib/offers';
 import { encodeOfferChoice } from '../../lib/productSelection';
-import { SOURCES } from '../../lib/sources';
+import { DIRECT_SHOPS, SOURCES } from '../../lib/sources';
 import { shortTitles, titleOptions } from '../../lib/titles';
 import { useMedia } from '../../lib/useMedia';
 import type { BaseListing, Category, Latest } from '../../types';
@@ -51,7 +51,7 @@ function col3Text(lang: Lang, cat: Category, v: (string | number)[]): string {
 /** «κατάστημα X» / «N καταστήματα» / «μέσω X» (the board's second line under the source). */
 function shopText(lang: Lang, l: BaseListing): string {
   const src = SOURCES[l.source].label;
-  if (l.source === 'eshop') return src;
+  if (DIRECT_SHOPS.includes(l.source)) return src;
   if (l.merchant) return tr(lang, MORE.shopAt).replace('{s}', merchantName(l.merchant));
   if (l.shopCount != null && l.shopCount > 1) return tr(lang, MORE.shops).replace('{n}', String(l.shopCount));
   return tr(lang, MORE.via).replace('{s}', src);

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path.cwd()
-SHOPS = ["bestprice", "eshop", "shopflix"]
+SHOPS = ["bestprice", "eshop", "plaisio", "powerpc", "shopflix"]
 ACTION = "uses: ./.github/actions/commit-data"
 results = []
 
@@ -42,7 +42,7 @@ expect("prices fetches no spec page", "--specs-budget 0" in prices_cmd and "--ma
        and "--specs-only" not in prices_cmd, prices_cmd)
 expect("specs fetches no list page", "--specs-only" in specs_cmd, specs_cmd)
 for label, cmd in (("prices", prices_cmd), ("specs", specs_cmd)):
-    expect(f"{label} names the four shops and not Skroutz", sorted(re.findall(r"--only (\w+)", cmd)) == SHOPS, cmd)
+    expect(f"{label} names the five shops and not Skroutz", sorted(re.findall(r"--only (\w+)", cmd)) == SHOPS, cmd)
 expect("specs runs only after prices succeeded", re.search(r"^    needs: prices$", specs, re.M))
 for label, text in (("prices", prices), ("specs", specs)):
     expect(f"{label} starts from the latest main", "ref: main" in text)
@@ -59,7 +59,7 @@ per = read(".github/workflows/scrape-peripherals.yml")
 per_prices, per_specs = job(per, "prices"), job(per, "specs")
 per_cmds = (command(per_prices), command(per_specs))
 expect("scrape-peripherals has the same two jobs and no other scraper command", per_prices and per_specs and per.count("scraper/main.py") == 2)
-expect("peripherals name the four shops and not Skroutz", all(sorted(re.findall(r"--only (\w+)", c)) == SHOPS for c in per_cmds), per_cmds)
+expect("peripherals name the five shops and not Skroutz", all(sorted(re.findall(r"--only (\w+)", c)) == SHOPS for c in per_cmds), per_cmds)
 expect("peripherals prices fetch no spec page, specs no list page", "--specs-budget 0" in per_cmds[0] and "--specs-only" in per_cmds[1] and "--specs-only" not in per_cmds[0])
 expect("peripherals share the queue and the commit action", len(re.findall(JOBQ, per, re.M)) == 2 and not re.search(r"^concurrency:", per, re.M) and per.count(ACTION) == 2)
 expect("peripherals need prices, start from main, have time limits", re.search(r"^    needs: prices$", per_specs, re.M) and "ref: main" in per_prices and "ref: main" in per_specs and len(re.findall(r"^    timeout-minutes: \d+$", per, re.M)) == 2)

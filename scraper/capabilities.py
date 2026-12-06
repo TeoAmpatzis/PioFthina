@@ -33,7 +33,13 @@ UNSUPPORTED: dict[tuple[str, str], frozenset[str]] = {
 }
 
 
+# Shops read directly (2026-12-06): their lists only, in every category they have a list for. No spec pages, shipping or price history.
+LIST_ONLY_SOURCES = frozenset({"powerpc", "plaisio"})
+
+
 def supports(source: str, category: str, operation: str) -> bool:
     if operation not in OPERATIONS:
         raise ValueError(f"unknown operation {operation!r}")
+    if source in LIST_ONLY_SOURCES:
+        return operation == LISTS
     return operation not in UNSUPPORTED.get((source, category), frozenset())

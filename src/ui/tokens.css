@@ -225,6 +225,10 @@
   --eshop-fg: var(--fg-soft);
   --shopflix-bg: var(--hover);
   --shopflix-fg: var(--fg-soft);
+  --powerpc-bg: var(--hover);
+  --powerpc-fg: var(--fg-soft);
+  --plaisio-bg: var(--hover);
+  --plaisio-fg: var(--fg-soft);
 
   /* ---------- 3. Motion, type, radius ---------- */
   --motion-fast: 120ms; /* press feedback, chip toggle, tooltip */

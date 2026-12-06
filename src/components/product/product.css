@@ -342,6 +342,10 @@
 .pdot[data-src='eshop'] { background: #ffd9c2; }
 [data-theme='light'] .pdot[data-src='eshop'] { background: #f0a57e; } /* the board's peach vanishes on a white card */
 
+.pdot[data-src='powerpc'] { background: #c9b8ff; }
+
+.pdot[data-src='plaisio'] { background: #9bd4ff; }
+
 /* ---- Offers accordion ---- */
 .product-ship { min-height: 44px; font-weight: 700; font-size: 14px; }
 .product-groups { display: flex; flex-direction: column; gap: 10px; }

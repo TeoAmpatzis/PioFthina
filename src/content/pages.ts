@@ -45,7 +45,7 @@ const example = (t: { el: string; en: string }, key: string, value: string) => (
 const declared = example(DEAL.declaredHelp, '{source}', 'Skroutz');
 const usualBelow = example(PRODUCT.usualBelow, '{n}', '12');
 const compareSite = { el: 'σύγκριση τιμών', en: 'price comparison' };
-const every6 = { el: 'έως 4 φορές τη μέρα (συνήθως κάθε 6–12 ώρες)', en: 'up to 4 times a day (usually every 6–12 hours)' };
+const every6 = { el: 'περίπου 3 φορές τη μέρα (κάθε 5–8 ώρες)', en: 'about 3 times a day (every 5–8 hours)' };
 const keep = { el: 'μέχρι να το σβήσεις', en: 'until you delete it' };
 const contactSide = (title: Text, text: Text, link: Text) => ({ title, text, link, href: '/contact' });
 
@@ -54,7 +54,7 @@ export const HOW_PRICES: InfoPageContent = {
     {
       id: 'sources',
       icon: Database,
-      heading: { el: 'Οι 4 πηγές μας', en: 'Our 4 sources' },
+      heading: { el: 'Οι 6 πηγές μας', en: 'Our 6 sources' },
       paragraphs: [
         {
           el: 'Διαβάζουμε τις δημόσιες σελίδες αυτών των sites. Κάθε γραμμή στις τιμές δείχνει τη φθηνότερη τιμή που έχει η πηγή για το προϊόν και, όπου η πηγή το δίνει, πόσα καταστήματα το πουλάνε εκεί.',
@@ -64,10 +64,12 @@ export const HOW_PRICES: InfoPageContent = {
       table: {
         head: [{ el: 'Πηγή', en: 'Source' }, { el: 'Τι είναι', en: 'What it is' }, { el: 'Ενημέρωση', en: 'Updated' }],
         rows: [
-          ['[Skroutz](https://www.skroutz.gr)', compareSite, { el: '2 φορές τη μέρα', en: 'twice a day' }],
+          ['[Skroutz](https://www.skroutz.gr)', compareSite, every6],
           ['[BestPrice](https://www.bestprice.gr)', compareSite, every6],
           ['[Shopflix](https://shopflix.gr)', 'marketplace', every6],
           ['[e-shop.gr](https://www.e-shop.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
+          ['[Plaisio](https://www.plaisio.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
+          ['[PowerPC.gr](https://powerpc.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
         ].map((r) => r.map((c) => (typeof c === 'string' ? { el: c, en: c } : c))),
       },
     },
@@ -243,8 +245,8 @@ export const ABOUT: InfoPageContent = {
           k: '1',
           title: { el: 'Μαζεύουμε τιμές', en: 'We collect prices' },
           text: {
-            el: 'Κάθε λίγες ώρες διαβάζουμε τις δημόσιες λίστες τιμών από 4 πηγές: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Shopflix](https://shopflix.gr) και [e-shop.gr](https://www.e-shop.gr).',
-            en: 'Every few hours we read the public price lists of 4 sources: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Shopflix](https://shopflix.gr) and [e-shop.gr](https://www.e-shop.gr).',
+            el: 'Κάθε λίγες ώρες διαβάζουμε τις δημόσιες λίστες τιμών από 6 πηγές: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Shopflix](https://shopflix.gr), [e-shop.gr](https://www.e-shop.gr), [Plaisio](https://www.plaisio.gr) και [PowerPC.gr](https://powerpc.gr).',
+            en: 'Every few hours we read the public price lists of 6 sources: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Shopflix](https://shopflix.gr), [e-shop.gr](https://www.e-shop.gr), [Plaisio](https://www.plaisio.gr) and [PowerPC.gr](https://powerpc.gr).',
           },
         },
         {

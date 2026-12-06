@@ -7,7 +7,7 @@ import type { Category } from './lib/registry';
 export type { Category };
 export type Brand = 'NVIDIA' | 'AMD' | 'Intel';
 export type BoardSize = 'E-ATX' | 'ATX' | 'Micro ATX' | 'Mini ITX';
-export type SourceName = 'skroutz' | 'bestprice' | 'eshop' | 'shopflix';
+export type SourceName = 'skroutz' | 'bestprice' | 'eshop' | 'shopflix' | 'powerpc' | 'plaisio';
 
 export interface BaseListing {
   id: string;

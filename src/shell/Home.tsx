@@ -26,7 +26,7 @@ const MIN = 500;
 const MAX = 3000;
 const PRESETS = [700, 1000, 1300, 2000, 3000];
 /** The hero's store dots (decision 12: one colour per source), in the board's order. */
-const DOTS: [SourceName, string][] = [['skroutz', 'S'], ['bestprice', 'B'], ['shopflix', 'Sh'], ['eshop', 'e']];
+const DOTS: [SourceName, string][] = [['skroutz', 'S'], ['bestprice', 'B'], ['shopflix', 'Sh'], ['eshop', 'e'], ['powerpc', 'P'], ['plaisio', 'Pl']];
 
 /** The build the stage shows (Main 648–655): gaming at 1440p from 1.800 €, «Δεν ξέρω» = home under 1.000 €, else gaming 1080p. */
 const stageUse = (use: Use, budget: number): BuilderUseKey =>
