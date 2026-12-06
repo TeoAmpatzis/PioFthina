@@ -867,7 +867,9 @@
   display: grid;
   grid-template-columns: 1fr 1.25fr auto;
   gap: 8px;
-  padding: 8px 0;
+  padding: 8px;
+  margin: 0 -8px; /* the buttons keep their column edge */
+  border-radius: 21px; /* button radius 13 + padding 8: the frame's corners follow the buttons' */
   background: rgb(var(--page) / 0.94);
   backdrop-filter: blur(10px);
 }
