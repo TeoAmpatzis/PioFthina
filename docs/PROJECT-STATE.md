@@ -17,7 +17,7 @@
 | Workflow | Τι κάνει | Πότε |
 | --- | --- | --- |
 | `scrape.yml` | Skroutz, μέσα από Cloudflare WARP (proxy) | ξυπνά κάθε 4 ώρες· μια πύλη αφήνει να τρέξει μόνο όταν τα δεδομένα του Skroutz είναι παλιότερα από 11 ώρες (περίπου 2 runs τη μέρα) |
-| `scrape-shops.yml` | BestPrice, Shopflix, e-shop.gr | `43 */6 * * *` |
+| `scrape-shops.yml` | BestPrice, Shopflix, e-shop.gr | `17 1-23/2 * * *` (πύλη 5 ωρών) |
 | `history.yml` | εισαγωγή ιστορικού τιμών του Skroutz | **σε παύση από 2026-11-09** (μόνο με το χέρι, για επαναφορά ιστορικού) |
 | `images.yml` (στο `builddraft-images`) | φωτογραφίες για μοντέλα που δεν έχουν | `50 */6 * * *` |
 

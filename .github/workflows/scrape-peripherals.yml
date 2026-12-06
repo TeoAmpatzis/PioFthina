@@ -9,7 +9,7 @@ name: scrape-peripherals
 # Laptops (2026-12-06 trial: 160 BestPrice list pages in 337 s, all four reachable sources in 6 minutes) fit the prices job's 90 minutes, which ran 56 to 67. A new peripheral category goes in --category here and in --skip-category in scrape-shops.yml.
 on:
   schedule:
-    - cron: "43 3,9,15,21 * * *"
+    - cron: "47 0-22/2 * * *"
   workflow_dispatch:
     inputs:
       allow_history_shrink:
@@ -31,10 +31,30 @@ concurrency:
 
 
 jobs:
+  # Freshness gate (scripts/checks/skroutz_gate.py): wakes every 2 h, runs only when the oldest of these sources is older than 5 h
+  # (about three real runs a day). A manual run always goes ahead; a failed run is retried after 3 h.
+  gate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      run: ${{ steps.freshness.outputs.run }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - id: freshness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/checks/skroutz_gate.py --workflow scrape-peripherals.yml --sources bestprice,eshop,shopflix --probe monitor
+
   # List pages and shipping, then the commit: prices are public before the slow spec pages start.
   # Stored specs are applied again; no spec page and no maker page is fetched here.
   prices:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: gate
+    if: needs.gate.outputs.run == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

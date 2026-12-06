@@ -6,7 +6,7 @@ name: scrape
 # Skroutz paths that robots.txt disallows.
 on:
   schedule:
-    - cron: "13 */4 * * *" # wakes every 4 h, but the gate below lets a run go ahead only when the data is older than 11 h: two real runs a day, a failed one retried within hours
+    - cron: "23 1-23/2 * * *" # wakes every 2 h, but the gate below lets a run go ahead only when the data is older than 5 h: about three real runs a day, a failed one retried within hours
   workflow_dispatch:
     inputs:
       allow_history_shrink:
@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   # Freshness gate (scripts/checks/skroutz_gate.py): a scheduled run goes ahead only when the published Skroutz
-  # data is older than 11 h (so normally two real runs a day, fewer requests from the shared WARP IP) and the last
+  # data is older than 5 h (so normally three real runs a day, fewer requests from the shared WARP IP) and the last
   # run did not fail less than 3 h ago. A failed run is retried within hours, which keeps the site's Skroutz data
   # under its 24 h "outdated" mark; a challenged IP is still not hammered. A manual run always goes ahead.
   gate:
@@ -47,7 +47,7 @@ jobs:
       - id: freshness
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/checks/skroutz_gate.py
+        run: python3 scripts/checks/skroutz_gate.py --workflow scrape.yml --sources skroutz --probe gpu
 
   scrape:
     needs: gate

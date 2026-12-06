@@ -17,10 +17,10 @@ class Gate(unittest.TestCase):
 
     def test_fresh_data_skips_a_scheduled_run(self):
         self.assertFalse(decide("schedule", ago(4), "success", ago(4), NOW)[0])
-        self.assertFalse(decide("schedule", ago(10.9), "success", ago(11), NOW)[0])
+        self.assertFalse(decide("schedule", ago(4.9), "success", ago(5), NOW)[0])
 
     def test_old_data_runs(self):
-        self.assertTrue(decide("schedule", ago(11.1), "success", ago(11), NOW)[0])
+        self.assertTrue(decide("schedule", ago(5.1), "success", ago(5), NOW)[0])
         self.assertTrue(decide("schedule", ago(26), "failure", ago(14), NOW)[0])
 
     def test_recent_failure_waits_then_retries_within_hours(self):
@@ -30,6 +30,10 @@ class Gate(unittest.TestCase):
     def test_unknown_age_or_no_history_runs(self):
         self.assertTrue(decide("schedule", None, None, None, NOW)[0])
         self.assertTrue(decide("schedule", "garbage", "success", "garbage", NOW)[0])
+
+    def test_own_limit(self):
+        self.assertFalse(decide("schedule", ago(7), "success", ago(7), NOW, 8)[0])
+        self.assertTrue(decide("schedule", ago(9), "success", ago(9), NOW, 8)[0])
 
     def test_failure_cooldown_beats_old_data_but_not_a_manual_run(self):
         self.assertFalse(decide("schedule", ago(30), "failure", ago(0.5), NOW)[0])

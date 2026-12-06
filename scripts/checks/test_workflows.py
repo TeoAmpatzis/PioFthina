@@ -90,5 +90,12 @@ expect("shipping.yml uses WARP, the shared queue and the commit action", "SCRAPE
 expect("shipping.yml starts from the latest main and has a time limit", "ref: main" in ship and re.search(r"^    timeout-minutes: \d+$", ship, re.M))
 expect("shipping.yml runs on a schedule", re.search(r"^    - cron: ", ship, re.M))
 
+# Freshness gate (2026-12-06): each data workflow wakes every 2 h at an odd minute and runs only when its data is older than 5 h.
+for name in ("scrape", "scrape-shops", "scrape-peripherals"):
+    wf = read(f".github/workflows/{name}.yml")
+    expect(f"{name} has a gate and its scraping job waits for it", f"skroutz_gate.py --workflow {name}.yml" in wf
+           and "needs.gate.outputs.run == 'true'" in wf)
+    expect(f"{name} wakes every 2 h at an odd minute", re.search(r'cron: "\d*[13579] [\d-]+/2 \* \* \*"', wf))
+
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)
