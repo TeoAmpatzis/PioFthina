@@ -367,11 +367,14 @@ function PriceBar({ head, heart }: { head: Headline; heart: ReactNode }) {
   // Shown only once the hero's own buy button has scrolled up out of view (it would cover the hero price card at scroll 0).
   const [past, setPast] = useState(false);
   useEffect(() => {
-    const cta = document.querySelector('.product-cta');
-    if (!cta) return; // the header always renders it
-    const io = new IntersectionObserver(([e]) => setPast(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-64px 0px 0px 0px' });
-    io.observe(cta);
-    return () => io.disconnect();
+    // Looked up on each scroll: the header may mount after this effect runs.
+    const onScroll = () => {
+      const cta = document.querySelector('.product-cta');
+      setPast(!!cta && cta.getBoundingClientRect().bottom < 64);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
   return (
     <>
