@@ -560,11 +560,14 @@
   display: grid;
   place-items: center;
 }
-.cv-item .catalogue-heart .ui-btn:not(.text-heart) {
-  color: inherit;
+/* Bright mode: a light circle with a dark heart (the dark circle is for the dark theme only). */
+[data-theme='light'] .cv-item .catalogue-heart {
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 0 0 1px rgb(var(--line));
+  color: rgb(var(--fg));
 }
-.cv-item .catalogue-heart .ui-btn:hover {
-  background: rgb(255 244 234 / 0.14);
+[data-theme='light'] .cv-item .catalogue-heart .ui-btn:not(.text-heart) {
+  color: inherit;
 }
 .cmp-btn__text {
   display: none;
