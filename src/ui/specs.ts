@@ -101,10 +101,10 @@ const SPECS: { [C in Category]: (ls: BaseListing[], lang: Lang) => Spec[] } = {
     const tdp = pick(ls, (l) => l.tdp);
     return [
       { label: w(lang, 'πυρήνες', 'cores'), value: cores == null ? null : `${cores} ${w(lang, 'πυρήνες', 'cores')}${threads == null ? '' : ` / ${threads} ${w(lang, 'νήματα', 'threads')}`}` },
-      { label: w(lang, 'ρολόι', 'clock'), value: clock == null ? null : `${num(lang, clock, 2)} GHz` },
       { label: 'socket', value: pick(ls, (l) => l.socket) },
       { label: w(lang, 'γραφικά', 'graphics'), value: igpu == null ? null : igpu ? w(lang, 'με γραφικά', 'with graphics') : w(lang, 'χωρίς γραφικά', 'no graphics') },
       { label: 'TDP', value: tdp == null ? null : `TDP ${tdp} W` },
+      { label: w(lang, 'ρολόι', 'clock'), value: clock == null ? null : `${num(lang, clock, 2)} GHz` },
     ];
   },
   mobo: (raw, lang) => {
