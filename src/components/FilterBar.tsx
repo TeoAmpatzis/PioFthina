@@ -70,6 +70,22 @@ function Section({ title, help, picked, closed, children }: { title: string; hel
   );
 }
 
+/** One maker head of the chip tree (NVIDIA / AMD / Intel). A button with its own state, like Section: a native <details>
+ *  did not open on iPhone Safari inside the filter sheet. Open at first when it holds a ticked value; the content stays in the page, hidden. */
+function TreeGroup({ title, picked, children }: { title: string; picked: number; children: ReactNode }) {
+  const [open, setOpen] = useState(picked > 0);
+  return (
+    <div className="cv-tree">
+      <button type="button" className="cv-tree__head" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span>{title}</span>
+        {picked > 0 && <span className="cv-sec__n ui-grad">{picked}</span>}
+        <ChevronDown size={16} aria-hidden="true" className="cv-tree__chev" />
+      </button>
+      <div hidden={!open}>{children}</div>
+    </div>
+  );
+}
+
 /** Rows past the first SHORT behind «Δες άλλους N» (kept in the page, hidden). */
 function More({ rows, label, less }: { rows: ReactNode[]; label: (n: number) => string; less: string }) {
   const [all, setAll] = useState(false);
@@ -122,28 +138,14 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
           const mine = opts.filter((o) => o.group === g);
           const n = mine.filter((o) => values.includes(o.value)).length;
           return (
-            <details
-              className="cv-tree"
-              key={g}
-              // Open at first when it holds a ticked value; after that the reader's own toggling stays (not a controlled `open`).
-              ref={(el) => {
-                if (el && !el.dataset.init) {
-                  el.dataset.init = '1';
-                  el.open = n > 0;
-                }
-              }}
-            >
-              <summary className="cv-tree__head">
-                <span>{groupName(g, lang)}</span>
-                {n > 0 && <span className="cv-sec__n ui-grad">{n}</span>}
-              </summary>
+            <TreeGroup key={g} title={groupName(g, lang)} picked={n}>
               {[...new Set(mine.map((o) => o.sub ?? ''))].map((s) => (
                 <div key={s} className="cv-tree__sub">
                   {s && <p className="cv-tree__subhead">{groupName(s, lang)}</p>}
                   {mine.filter((o) => (o.sub ?? '') === s).map(row)}
                 </div>
               ))}
-            </details>
+            </TreeGroup>
           );
         })}
       </>

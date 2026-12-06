@@ -324,3 +324,27 @@ test('numbered pages on a phone: «Page x of N» between the arrows, 30 rows a p
   await expect(nav.getByText(/^Page 2 of \d+$/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+// A native <details> for the card-model tree did not open on iPhone Safari: its maker heads are buttons now.
+test('phone: the card-model maker heads open and close, and a chip can be ticked inside', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('lang', 'en'));
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('/gpu?per=20');
+  await expect(page.locator(products).first()).toBeVisible({ timeout: 20_000 });
+  await page.locator('.catalogue-filter-button').click();
+  const sheet = page.getByRole('dialog');
+  const head = sheet.locator('.cv-tree__head').first();
+  await head.scrollIntoViewIfNeeded();
+  await expect(head).toHaveAttribute('aria-expanded', 'false');
+  const box = head.locator('xpath=following-sibling::div[1]');
+  await expect(box).toBeHidden();
+  await head.click();
+  await expect(head).toHaveAttribute('aria-expanded', 'true');
+  await expect(box).toBeVisible();
+  const option = box.locator('input[type=checkbox]:not([disabled])').first();
+  await option.check();
+  await expect(head.locator('.cv-sec__n')).toHaveText('1');
+  await head.click();
+  await expect(box).toBeHidden();
+  await expect(head.locator('.cv-sec__n')).toHaveText('1'); // a ticked value keeps its count when folded
+});
