@@ -8,8 +8,8 @@
 /* The sidebar itself never scrolls (it would clip the help card's rounded border into a stray line): only the filters do. */
 .cv-aside {
   position: sticky;
-  top: 66px;
-  max-height: calc(100vh - 82px);
+  top: 82px; /* the header bar ends at 66px (8 + 58): a 16px gap under it */
+  max-height: calc(100vh - 98px);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -895,7 +895,7 @@
 /* Phones and tablets (MobList board): sticky bar, sort sheet, 2/3-column cards. */
 .cv-xbar {
   position: sticky;
-  top: 66px;
+  top: 78px; /* tablet bar ends at 70px; the frame's own 8px padding adds to the gap */
   z-index: 5;
   display: grid;
   grid-template-columns: 1fr 1.25fr auto;
@@ -905,6 +905,11 @@
   border-radius: 21px; /* button radius 13 + padding 8: the frame's corners follow the buttons' */
   background: rgb(var(--page) / 0.94);
   backdrop-filter: blur(10px);
+}
+@media (max-width: 767px) {
+  .cv-xbar {
+    top: 72px; /* the phone header is a flat 64px bar */
+  }
 }
 .cv-xbar__btn {
   min-height: 44px;
