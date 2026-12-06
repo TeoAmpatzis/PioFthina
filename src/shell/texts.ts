@@ -95,7 +95,7 @@ export const SHELL = {
   searchShort: { el: 'Ψάξε προϊόν', en: 'Search products' },
   terms: PAGE.terms.title,
   // Footer (Task 1.5).
-  footerTagline: { el: 'Σύγκρινε τιμές υπολογιστών και περιφερειακών από 6 ελληνικές πηγές τιμών.', en: 'Compare prices of PC parts and peripherals from 6 Greek price sources.' },
+  footerTagline: { el: 'Σύγκρινε τιμές υπολογιστών και περιφερειακών από 7 ελληνικές πηγές τιμών.', en: 'Compare prices of PC parts and peripherals from 7 Greek price sources.' },
   footerTools: { el: 'Εργαλεία', en: 'Tools' },
   footerSite: { el: 'PioFthina', en: 'PioFthina' },
   pricesIncludeVat: { el: 'Οι τιμές έχουν ΦΠΑ', en: 'Prices include VAT' },

@@ -16,14 +16,14 @@ describe('DataState', () => {
     expect(html('empty', () => {})).toContain('Καθάρισε τα φίλτρα');
     expect(html('error', () => {})).toContain('Δεν φόρτωσαν οι τιμές. Δοκίμασε ξανά.');
     expect(html('error', () => {})).toContain('Ξαναδοκίμασε');
-    expect(html('gone')).toContain('δεν πωλείται αυτή τη στιγμή σε καμία από τις 6 πηγές');
+    expect(html('gone')).toContain('δεν πωλείται αυτή τη στιγμή σε καμία από τις 7 πηγές');
   });
   it('English: sentences and action labels', () => {
     lang.v = 'en';
     expect(html('empty', () => {})).toContain('Clear the filters');
     expect(html('error', () => {})).toContain("The prices didn&#x27;t load. Try again.");
     expect(html('error', () => {})).toContain('role="alert"');
-    expect(html('gone')).toContain('any of the 6 sources');
+    expect(html('gone')).toContain('any of the 7 sources');
   });
   it('no button without a handler, no dark: variants', () => {
     expect(html('empty')).not.toContain('<button');

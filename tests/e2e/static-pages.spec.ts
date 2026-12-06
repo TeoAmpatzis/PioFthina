@@ -109,7 +109,7 @@ test('About says 13 categories, 5 sources, free without an account, photo remova
   await expect(page.locator('.info-stats')).toContainText(String(CATEGORY_LIST.length), { timeout: 15_000 });
   const text = flat(await page.locator('main article').innerText());
   expect(CATEGORY_LIST.length).toBe(13);
-  for (const s of ['Skroutz', 'BestPrice', 'Shopflix', 'e-shop.gr', 'Plaisio', 'PowerPC.gr', 'Δωρεάν, χωρίς λογαριασμό', 'συνήθως μέσα σε 1–2 ημέρες', 'από τότε που το παρακολουθούμε']) expect(text, s).toContain(s);
+  for (const s of ['Skroutz', 'BestPrice', 'Shopflix', 'e-shop.gr', 'Plaisio', 'PowerPC.gr', 'Kotsovolos', 'Δωρεάν, χωρίς λογαριασμό', 'συνήθως μέσα σε 1–2 ημέρες', 'από τότε που το παρακολουθούμε']) expect(text, s).toContain(s);
   for (const s of ['24 ώρες', 'Δωρεάν για πάντα', 'διαφημίσεις', 'Αυτό που δεν δείχνουν']) expect(text, s).not.toContain(s);
 });
 

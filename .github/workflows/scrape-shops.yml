@@ -40,7 +40,7 @@ jobs:
       - id: freshness
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/checks/skroutz_gate.py --workflow scrape-shops.yml --sources bestprice,eshop,shopflix,plaisio,powerpc --probe gpu
+        run: python3 scripts/checks/skroutz_gate.py --workflow scrape-shops.yml --sources bestprice,eshop,shopflix,kotsovolos,plaisio,powerpc --probe gpu
 
   # List pages and shipping, then the commit: prices are public before the slow spec pages start.
   # Stored specs are applied again; no spec page and no maker page is fetched here.
@@ -85,7 +85,7 @@ jobs:
       - name: Scrape prices
         env:
           SCRAPER_PROXY: socks5h://127.0.0.1:40000
-        run: python -u scraper/main.py --only bestprice --only eshop --only shopflix --only plaisio --only powerpc --skip-category monitor --skip-category mouse --skip-category headphones --skip-category mousepad --skip-category laptops --no-shipping --specs-budget 0 --makers-budget 0
+        run: python -u scraper/main.py --only bestprice --only eshop --only shopflix --only kotsovolos --only plaisio --only powerpc --skip-category monitor --skip-category mouse --skip-category headphones --skip-category mousepad --skip-category laptops --no-shipping --specs-budget 0 --makers-budget 0
 
       - name: Commit data
         uses: ./.github/actions/commit-data
@@ -133,7 +133,7 @@ jobs:
       - name: Collect specs
         env:
           SCRAPER_PROXY: socks5h://127.0.0.1:40000
-        run: python -u scraper/main.py --specs-only --only bestprice --only eshop --only shopflix --only plaisio --only powerpc --skip-category monitor --skip-category mouse --skip-category headphones --skip-category mousepad --skip-category laptops --specs-budget 60
+        run: python -u scraper/main.py --specs-only --only bestprice --only eshop --only shopflix --only kotsovolos --only plaisio --only powerpc --skip-category monitor --skip-category mouse --skip-category headphones --skip-category mousepad --skip-category laptops --specs-budget 60
 
       - name: Commit data
         uses: ./.github/actions/commit-data

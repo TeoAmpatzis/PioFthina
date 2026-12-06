@@ -346,6 +346,8 @@
 
 .pdot[data-src='plaisio'] { background: #9bd4ff; }
 
+.pdot[data-src='kotsovolos'] { background: #e60012; }
+
 /* ---- Offers accordion ---- */
 .product-ship { min-height: 44px; font-weight: 700; font-size: 14px; }
 .product-groups { display: flex; flex-direction: column; gap: 10px; }

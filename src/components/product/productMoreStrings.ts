@@ -56,7 +56,7 @@ export const MORE = {
   range180: { el: '6 μήνες', en: '6 months' },
   range90: { el: '3 μήνες', en: '3 months' },
   range30: { el: '1 μήνας', en: '1 month' },
-  splitNote: { el: 'Η διακεκομμένη γραμμή δείχνει από πότε μετράμε και τις 6 πηγές. Πριν από αυτήν, οι τιμές είναι μόνο από το Skroutz.', en: 'The dashed line shows when we started reading all 6 sources. Before it, prices are from Skroutz only.' },
+  splitNote: { el: 'Η διακεκομμένη γραμμή δείχνει από πότε μετράμε και τις 7 πηγές. Πριν από αυτήν, οι τιμές είναι μόνο από το Skroutz.', en: 'The dashed line shows when we started reading all 7 sources. Before it, prices are from Skroutz only.' },
   statToday: { el: 'Σήμερα', en: 'Today' },
   statLast: { el: 'Τελευταία μέτρηση', en: 'Last reading' },
   statUsual: { el: 'Συνηθισμένη τιμή 30 ημερών', en: 'Usual price, 30 days' },

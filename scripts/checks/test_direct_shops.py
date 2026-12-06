@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scraper"))
 from categories import CATEGORIES  # noqa: E402
-from sources import plaisio, powerpc  # noqa: E402
+from sources import kotsovolos, plaisio, powerpc  # noqa: E402
 
 PRODUCT = {"id": "4439635", "key": "4439635", "url": "https://www.plaisio.gr//msi-vga-geforce-rtx-3050-ventus-2x-xs-oc-8-gb_4439635",
            "slug": "msi-vga-geforce-rtx-3050-ventus-2x-xs-oc-8-gb_4439635", "image_url": "https://res.plaisio.gr/Shared/Product/Images/4439635.jpg",
@@ -75,6 +75,36 @@ class PowerPC(unittest.TestCase):
                 for i, n in enumerate(["POWERTECH ενσύρματο ποντίκι PT-1467, οπτικό, έως 1600DPI, μαύρο", "POWERTECH πληκτρολόγιο PT-1069, ενσύρματο",
                                        "POWERTECH set ποντίκι & πληκτρολόγιο PT-1060, ασύρματο, 1600DPI, μαύρο"])]
         self.assertEqual([l.id for l in powerpc.parse(mice, cat, "x")], ["powerpc:0"])
+
+
+KOT = {"props": {"pageProps": {"productDetails": {"catalogEntryView": [{"name": "IdeaPad Slim 3 15IRH10 i7/16GB/1TB", "manufacturer": "Lenovo",
+       "price_EUR": "649.99", "partNumber": "320467"}]}, "availabilityData": {"availableStatusKey": "AVAILABLE_NOW"}}}}
+
+
+def kot_page(status: str = "AVAILABLE_NOW", **entry) -> str:
+    d = json.loads(json.dumps(KOT))
+    d["props"]["pageProps"]["availabilityData"]["availableStatusKey"] = status
+    d["props"]["pageProps"]["productDetails"]["catalogEntryView"][0].update(entry)
+    return f'<html><script id="__NEXT_DATA__" type="application/json">{json.dumps(d)}</script></html>'
+
+
+class Kotsovolos(unittest.TestCase):
+    cat = CATEGORIES["laptops"]
+    url = "https://www.kotsovolos.gr/computing/laptop-tablet-ipad/notebook-macbook-ultrabook/320467-nb-lenovo"
+
+    def test_product_page_gives_a_priced_listing(self):
+        l = kotsovolos.parse(kot_page(), self.url, self.cat, "x")
+        self.assertEqual((l.id, l.price, l.source), ("kotsovolos:320467", 649.99, "kotsovolos"))
+        self.assertTrue(l.title.startswith("Lenovo IdeaPad"))
+
+    def test_sold_out_or_unpriced_is_no_listing(self):
+        self.assertIsNone(kotsovolos.parse(kot_page("LAST_PIECES_EXHAUSTED"), self.url, self.cat, "x"))
+        self.assertIsNone(kotsovolos.parse(kot_page(price_EUR=""), self.url, self.cat, "x"))
+        self.assertIsNone(kotsovolos.parse("<html></html>", self.url, self.cat, "x"))
+
+    def test_sitemap_filter_keeps_only_the_category_path(self):
+        sm = "<loc>https://www.kotsovolos.gr/computing/laptop-tablet-ipad/notebook-macbook-ultrabook/1-a</loc><loc>https://www.kotsovolos.gr/computing/laptop-tablet-ipad/tablets-ipad/2-b</loc>"
+        self.assertEqual(len(kotsovolos.product_urls(sm, self.cat.kotsovolos_paths)), 1)
 
 
 if __name__ == "__main__":

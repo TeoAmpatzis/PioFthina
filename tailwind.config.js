@@ -63,6 +63,8 @@ export default {
         'powerpc-fg': token('powerpc-fg'),
         'plaisio-bg': token('plaisio-bg'),
         'plaisio-fg': token('plaisio-fg'),
+        'kotsovolos-bg': token('kotsovolos-bg'),
+        'kotsovolos-fg': token('kotsovolos-fg'),
         page: token('page'),
         panel: token('panel'),
         surface: token('surface'),

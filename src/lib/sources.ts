@@ -9,9 +9,10 @@ export const SOURCES: Record<SourceName, { label: string; badge: string }> = {
   shopflix: { label: 'Shopflix', badge: 'bg-shopflix-bg text-shopflix-fg' },
   powerpc: { label: 'PowerPC.gr', badge: 'bg-powerpc-bg text-powerpc-fg' },
   plaisio: { label: 'Plaisio', badge: 'bg-plaisio-bg text-plaisio-fg' },
+  kotsovolos: { label: 'Kotsovolos', badge: 'bg-kotsovolos-bg text-kotsovolos-fg' },
 };
 
 /** Shops that sell their own products (no "via" an aggregator): the offer line shows just the shop. */
-export const DIRECT_SHOPS: readonly SourceName[] = ['eshop', 'powerpc', 'plaisio'];
+export const DIRECT_SHOPS: readonly SourceName[] = ['eshop', 'powerpc', 'plaisio', 'kotsovolos'];
 
 export const SOURCE_NAMES = Object.keys(SOURCES) as SourceName[];

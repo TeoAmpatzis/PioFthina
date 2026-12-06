@@ -54,7 +54,7 @@ export const HOW_PRICES: InfoPageContent = {
     {
       id: 'sources',
       icon: Database,
-      heading: { el: 'Οι 6 πηγές μας', en: 'Our 6 sources' },
+      heading: { el: 'Οι 7 πηγές μας', en: 'Our 7 sources' },
       paragraphs: [
         {
           el: 'Διαβάζουμε τις δημόσιες σελίδες αυτών των sites. Κάθε γραμμή στις τιμές δείχνει τη φθηνότερη τιμή που έχει η πηγή για το προϊόν και, όπου η πηγή το δίνει, πόσα καταστήματα το πουλάνε εκεί.',
@@ -70,6 +70,7 @@ export const HOW_PRICES: InfoPageContent = {
           ['[e-shop.gr](https://www.e-shop.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
           ['[Plaisio](https://www.plaisio.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
           ['[PowerPC.gr](https://powerpc.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
+          ['[Kotsovolos](https://www.kotsovolos.gr)', { el: 'κατάστημα (laptops)', en: 'shop (laptops)' }, every6],
         ].map((r) => r.map((c) => (typeof c === 'string' ? { el: c, en: c } : c))),
       },
     },
@@ -245,8 +246,8 @@ export const ABOUT: InfoPageContent = {
           k: '1',
           title: { el: 'Μαζεύουμε τιμές', en: 'We collect prices' },
           text: {
-            el: 'Κάθε λίγες ώρες διαβάζουμε τις δημόσιες λίστες τιμών από 6 πηγές: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Shopflix](https://shopflix.gr), [e-shop.gr](https://www.e-shop.gr), [Plaisio](https://www.plaisio.gr) και [PowerPC.gr](https://powerpc.gr).',
-            en: 'Every few hours we read the public price lists of 6 sources: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Shopflix](https://shopflix.gr), [e-shop.gr](https://www.e-shop.gr), [Plaisio](https://www.plaisio.gr) and [PowerPC.gr](https://powerpc.gr).',
+            el: 'Κάθε λίγες ώρες διαβάζουμε τις δημόσιες λίστες τιμών από 7 πηγές: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Shopflix](https://shopflix.gr), [e-shop.gr](https://www.e-shop.gr), [Plaisio](https://www.plaisio.gr), [PowerPC.gr](https://powerpc.gr) και [Kotsovolos](https://www.kotsovolos.gr) (laptops).',
+            en: 'Every few hours we read the public price lists of 7 sources: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Shopflix](https://shopflix.gr), [e-shop.gr](https://www.e-shop.gr), [Plaisio](https://www.plaisio.gr), [PowerPC.gr](https://powerpc.gr) and [Kotsovolos](https://www.kotsovolos.gr) (laptops).',
           },
         },
         {

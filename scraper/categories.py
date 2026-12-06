@@ -36,6 +36,8 @@ class Category:
     shopflix_categories: tuple[str, ...] = ()
     # plaisio.gr list paths, `/list/<path>` (see sources/plaisio.py).
     plaisio_paths: tuple[str, ...] = ()
+    # kotsovolos.gr sitemap path prefixes (see sources/kotsovolos.py).
+    kotsovolos_paths: tuple[str, ...] = ()
     # powerpc.gr WooCommerce category slugs this category takes (see sources/powerpc.py).
     powerpc_slugs: tuple[str, ...] = ()
     # Shopflix seller names whose listings are never fetched (see sources/shopflix.py).
@@ -335,6 +337,7 @@ CATEGORIES = {
     "laptops": Category(
         name="laptops",
         plaisio_paths=('pc-perifereiaka/laptops',),
+        kotsovolos_paths=('computing/laptop-tablet-ipad/notebook-macbook-ultrabook',),
         powerpc_slugs=('laptops', 'nea-laptops'),
         # Verified 2026-12-06: Skroutz c/25 has 2,204 products (60 per page); BestPrice cat/2591 is cut into price slices (cents)
         # that each stay under 50 pages (2 to 28 pages, 160 in all); Shopflix c/2676 has 1,952; e-shop.gr lists them under ypologistes-laptops-list.

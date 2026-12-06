@@ -28,7 +28,7 @@ import site_history  # noqa: E402
 import specs  # noqa: E402
 from categories import CATEGORIES, Category  # noqa: E402
 from normalize import now_iso  # noqa: E402
-from sources import bestprice, eshop, plaisio, powerpc, shopflix, skroutz  # noqa: E402
+from sources import bestprice, eshop, kotsovolos, plaisio, powerpc, shopflix, skroutz  # noqa: E402
 
 SOURCES = {
     "skroutz": skroutz.fetch,
@@ -37,6 +37,7 @@ SOURCES = {
     "eshop": eshop.fetch,
     "powerpc": powerpc.fetch,
     "plaisio": plaisio.fetch,
+    "kotsovolos": kotsovolos.fetch,
 }
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "public" / "data"
@@ -133,7 +134,7 @@ disagreements: Counter = Counter()  # per run, logged by finish()
 
 # Product photos: the sources read a photo URL from the pages they already fetch (no extra request);
 # the images workflow (scraper/images.py, run in the images repo) downloads one per model.
-IMAGE_PREFERENCE = ["bestprice", "shopflix", "skroutz", "plaisio", "powerpc"]  # 500px, 530px, 250px
+IMAGE_PREFERENCE = ["bestprice", "shopflix", "skroutz", "plaisio", "powerpc", "kotsovolos"]  # 500px, 530px, 250px
 IMAGE_CANDIDATES = 4
 
 
