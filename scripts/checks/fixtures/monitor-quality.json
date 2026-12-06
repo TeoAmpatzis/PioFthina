@@ -24,8 +24,8 @@
     "expectedSize": 8.8
   },
   {
-    "id": "snif:36073664",
-    "source": "snif",
+    "id": "shopflix:36073664",
+    "source": "shopflix",
     "title": "Samsung VM46B-U Video Wall 46 FHD 60Hz 8ms",
     "evidenceUrl": "https://www.snif.gr/showproduct/36073664/samsung-vm46b-u-video-wall-46-fhd-60hz-8ms",
     "expectedReject": "not-monitor"
@@ -38,8 +38,8 @@
     "expectedReject": "not-monitor"
   },
   {
-    "id": "snif:39913930",
-    "source": "snif",
+    "id": "shopflix:39913930",
+    "source": "shopflix",
     "title": "ELO Open Frame Touchscreen 2295L Monitor 21.5 FHD LED Flat 60Hz 22ms",
     "evidenceUrl": "https://www.elotouch.com/open-frame-touchscreens-2295l.html",
     "expectedReject": "not-monitor"
@@ -75,15 +75,15 @@
     "expectedReject": "not-monitor"
   },
   {
-    "id": "snif:37079886",
-    "source": "snif",
+    "id": "shopflix:37079886",
+    "source": "shopflix",
     "title": "Φορτιστής για Acer Οθόνες AL1703 SM (ΟΕΜ)",
     "evidenceUrl": "https://www.snif.gr/showproduct/37079886/fortistis-gia-acer-othones-al1703-sm-oem",
     "expectedReject": "not-monitor"
   },
   {
-    "id": "snif:41417667",
-    "source": "snif",
+    "id": "shopflix:41417667",
+    "source": "shopflix",
     "title": "Προστατευτικό φίλτρο οθόνης για 24 ιντσες (EIZO FP-2400W) 4995047014324",
     "evidenceUrl": "https://www.snif.gr/showproduct/41417667/prostateutiko-filtro-othonis-gia-24-intses-eizo-fp",
     "expectedReject": "not-monitor"
@@ -131,8 +131,8 @@
     "expectedReject": null
   },
   {
-    "id": "snif:42848965",
-    "source": "snif",
+    "id": "shopflix:42848965",
+    "source": "shopflix",
     "title": "Οθόνη Dell Pro P2426H 24\" IPS Full HD USB-C Hub 120Hz 210-BVKM",
     "evidenceUrl": "https://www.snif.gr/showproduct/42848965/othoni-dell-pro-p2426h-24--ips-full-hd-usb-c-hub-12",
     "expectedReject": null
@@ -172,8 +172,8 @@
     "expectedReject": null
   },
   {
-    "id": "snif:42789005",
-    "source": "snif",
+    "id": "shopflix:42789005",
+    "source": "shopflix",
     "title": "Apple Studio Display XDR 27\" Standard Glass VESA Mount Adapter (No Stand) MFEN4YP/A",
     "evidenceUrl": "https://www.snif.gr/showproduct/42789005/apple-studio-display-xdr-27--standard-glass-vesa-m",
     "expectedReject": null
@@ -186,8 +186,8 @@
     "expectedReject": null
   },
   {
-    "id": "snif:42403033",
-    "source": "snif",
+    "id": "shopflix:42403033",
+    "source": "shopflix",
     "title": "Samsung M5 M50F LS27FM500 Smart Monitor 27 FHD IPS Flat 60Hz 5ms",
     "evidenceUrl": "https://www.snif.gr/showproduct/42403033/samsung-m5-m50f-ls27fm500-smart-monitor-27-fhd-ips",
     "expectedReject": null,

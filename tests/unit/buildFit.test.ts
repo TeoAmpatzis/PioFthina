@@ -274,7 +274,7 @@ describe('no build, no section', () => {
     const c = candidateForSelection('mobo', entry, { source: 'bestprice', id: 'same' });
     expect(c?.key).toBe('board');
     expect(c?.part.fields).toMatchObject({ socket: 'AM4', memory: 'DDR4', m2Slots: null });
-    expect(candidateForSelection('mobo', entry, { source: 'snif', id: 'same' })).toBeUndefined();
+    expect(candidateForSelection('mobo', entry, { source: 'shopflix', id: 'same' })).toBeUndefined();
   });
   it('same canonical part with a different exact offer replaces its pin', () => {
     const c: FitCandidate = { key: 'board', part: part('mobo', { socket: 'AM4' }), offered: true, listings: ['same'] };

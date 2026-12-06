@@ -98,14 +98,14 @@ function buildMonitorFixtures() {
     pgConnectors: ['HDMI', 'DisplayPort'],
     pgVesa: '100x100',
   });
-  const samsung = acceptedListing('snif:42403033', 179.5);
+  const samsung = acceptedListing('shopflix:42403033', 179.5);
   const anmite = acceptedListing('skroutz:68482111', 299.0);
   const listings = [dell, samsung, anmite];
   const latest: Latest<MonitorListing> = {
     updatedAt: SCRAPED_AT,
     sources: {
       bestprice: { ok: true, count: 1, updatedAt: SCRAPED_AT },
-      snif: { ok: true, count: 1, updatedAt: SCRAPED_AT },
+      shopflix: { ok: true, count: 1, updatedAt: SCRAPED_AT },
       skroutz: { ok: true, count: 1, updatedAt: SCRAPED_AT },
     },
     listings,
@@ -114,7 +114,7 @@ function buildMonitorFixtures() {
     latest,
     history: {
       [dell.chip]: [{ d: '2026-11-09', min: 239.9, source: 'bestprice' }, { d: '2026-11-10', min: 229.9, source: 'bestprice' }],
-      [samsung.chip]: [{ d: '2026-11-10', min: 179.5, source: 'snif' }],
+      [samsung.chip]: [{ d: '2026-11-10', min: 179.5, source: 'shopflix' }],
       [anmite.chip]: [{ d: '2026-11-10', min: 299.0, source: 'skroutz' }],
     },
     imported: {},
@@ -380,7 +380,7 @@ for (const lang of ['el', 'en'] as const) {
 
         // Valid family URL with removed offer shows unavailable state cleanly, never silently picking another offer.
         const dellSlug = F.slugOf(F.dell);
-        await page.goto(`/monitor/${dellSlug}?source=snif&offer=${encodeURIComponent('snif:99999999')}`);
+        await page.goto(`/monitor/${dellSlug}?source=shopflix&offer=${encodeURIComponent('shopflix:99999999')}`);
         await expect(page.locator('[data-selection-unavailable]')).toBeVisible();
         await expect(page.locator('[data-product-header]')).toHaveCount(0);
 
@@ -421,7 +421,7 @@ for (const lang of ['el', 'en'] as const) {
         const removedOfferRef: CompareRef = {
           cat: 'monitor',
           slug: dellSlug,
-          selection: { source: 'snif', id: 'snif:99999999' },
+          selection: { source: 'shopflix', id: 'shopflix:99999999' },
         };
         await page.goto(`/compare${shareSearch('monitor', [validRef, removedModelRef])}`);
         await expect(page.locator('[data-compare-table] thead th')).toHaveCount(3, { timeout: 20_000 });

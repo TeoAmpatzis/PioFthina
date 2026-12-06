@@ -66,13 +66,13 @@ function acceptedInput(): CategoryInput {
     pgConnectors: ['HDMI', 'DisplayPort'],
     pgVesa: '100x100',
   });
-  const samsung = settledFixture('snif:42403033', 179.5);
+  const samsung = settledFixture('shopflix:42403033', 179.5);
   // Post-staging monitor latest.json never carries rejected listings (scraper/main.py stage splits rejects into rejected.json).
   const latest: Latest<MonitorListing> = {
     updatedAt: SCRAPED_AT,
     sources: {
       bestprice: { ok: true, count: 1, updatedAt: SCRAPED_AT },
-      snif: { ok: true, count: 1, updatedAt: SCRAPED_AT },
+      shopflix: { ok: true, count: 1, updatedAt: SCRAPED_AT },
     },
     listings: [dell, samsung],
   };
@@ -80,7 +80,7 @@ function acceptedInput(): CategoryInput {
     latest,
     history: {
       [dell.chip]: [{ d: '2026-11-09', min: 239.9, source: 'bestprice' }, { d: '2026-11-10', min: 229.9, source: 'bestprice' }],
-      [samsung.chip]: [{ d: '2026-11-10', min: 179.5, source: 'snif' }],
+      [samsung.chip]: [{ d: '2026-11-10', min: 179.5, source: 'shopflix' }],
     },
     imported: {},
   };

@@ -97,7 +97,7 @@ test('an empty answer names the query and offers a way out', async ({ page }) =>
   await page.goto('/search?q=zzqxv');
   await expect(page.locator('main')).toContainText(/Δεν βρήκαμε κάτι για «zzqxv»|We didn't find anything for “zzqxv”/);
   await expect(page.locator('main a[href="/parts"]')).toBeVisible();
-  await page.goto('/search?q=rtx&source=skroutz&source=snif&source=shopflix&min=99999999');
+  await page.goto('/search?q=rtx&source=skroutz&source=shopflix&min=99999999');
   await expect(page.locator('main a[href^="/search?q=rtx"]:not([href*=source])').filter({ hasText: /Καθαρισμός φίλτρων|Clear filters/ })).toBeVisible();
 });
 

@@ -108,9 +108,9 @@ describe('availability and checked time', () => {
   });
 
   it("checked = the offer's source updatedAt", () => {
-    const sources = { skroutz: { count: 1, ok: true, updatedAt: '2026-10-17T09:00:00Z' }, snif: { count: 1, ok: true, updatedAt: null } };
+    const sources = { skroutz: { count: 1, ok: true, updatedAt: '2026-10-17T09:00:00Z' }, shopflix: { count: 1, ok: true, updatedAt: null } };
     expect(checkedAt(sources, 'skroutz')).toBe('2026-10-17T09:00:00Z');
-    expect(checkedAt(sources, 'snif')).toBeNull();
+    expect(checkedAt(sources, 'shopflix')).toBeNull();
     expect(checkedAt(sources, 'eshop')).toBeNull();
   });
 
@@ -122,7 +122,7 @@ describe('availability and checked time', () => {
     };
     expect(isStale(checkedAt(sources, 'skroutz'), now)).toBe(true);
     expect(isStale(checkedAt(sources, 'bestprice'), now)).toBe(false);
-    expect(isStale(checkedAt(sources, 'snif'), now)).toBe(false);
+    expect(isStale(checkedAt(sources, 'shopflix'), now)).toBe(false);
   });
 });
 

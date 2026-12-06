@@ -8,9 +8,9 @@ describe('exact product selection', () => {
     const selection = { source: 'bestprice' as const, id: 'x:/ ?&%Ε' };
     expect(readProductSelection(new URL(productHref('gpu', 'rtx-5070', selection), 'https://x').search)).toEqual(selection);
     expect(resolveProductSelection(rows, { source: 'bestprice', id: 'same' })).toBe(rows[1]);
-    expect(resolveProductSelection(rows, { source: 'snif', id: 'same' })).toBeNull();
+    expect(resolveProductSelection(rows, { source: 'shopflix', id: 'same' })).toBeNull();
   });
-  it.each(['', '?source=skroutz', '?offer=same', '?source=other&offer=same', '?source=skroutz&offer=', '?source=skroutz&source=snif&offer=same'])('rejects absent or invalid pairs %s', (search) => {
+  it.each(['', '?source=skroutz', '?offer=same', '?source=other&offer=same', '?source=skroutz&offer=', '?source=skroutz&source=shopflix&offer=same'])('rejects absent or invalid pairs %s', (search) => {
     expect(readProductSelection(search)).toBeNull();
   });
   it('round-trips qualified choices and resolves legacy ids only when unique', () => {

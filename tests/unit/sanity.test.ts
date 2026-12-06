@@ -45,7 +45,7 @@ describe('suspect prices', () => {
   });
 
   it('is deterministic and does not change its input', () => {
-    const ls = [...around('a', 50, 12), { id: 'z', source: 'snif', price: 5, key: 'a' }];
+    const ls = [...around('a', 50, 12), { id: 'z', source: 'eshop', price: 5, key: 'a' }];
     const copy = JSON.stringify(ls);
     expect([...run(ls).keys()]).toEqual([...run(ls).keys()]);
     expect(JSON.stringify(ls)).toBe(copy);

@@ -29,10 +29,10 @@ const mouse = (o: Partial<MouseListing>): MouseListing => ({
   ...o,
 });
 const black = mouse({ colour: 'black', price: 25, partNumber: '910-000001' });
-const white = mouse({ colour: 'white', price: 22, partNumber: '910-000002', source: 'snif', id: 'snif:9' });
+const white = mouse({ colour: 'white', price: 22, partNumber: '910-000002', source: 'shopflix', id: 'shopflix:9' });
 const wired = mouse({ chip: 'Acme One Wired', connection: 'wired', colour: 'black', price: 12 });
 const input = (): CategoryInput => ({
-  latest: { updatedAt: AT, sources: { bestprice: { ok: true, count: 2, updatedAt: AT }, snif: { ok: true, count: 1, updatedAt: AT } }, listings: [black, white, wired] } as Latest<MouseListing>,
+  latest: { updatedAt: AT, sources: { bestprice: { ok: true, count: 2, updatedAt: AT }, shopflix: { ok: true, count: 1, updatedAt: AT } }, listings: [black, white, wired] } as Latest<MouseListing>,
   history: {},
   imported: {},
 });

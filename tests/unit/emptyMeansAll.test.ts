@@ -54,7 +54,7 @@ describe('empty selection means all', () => {
 
   it('an old link that lists every group and source still shows everything', () => {
     const everyGroup = cfg.groups.map((g) => g.toLowerCase()).join(',');
-    const f = decodeFilters(new URLSearchParams(`${cfg.groupParam}=${everyGroup}&src=skroutz,bestprice,shopflix,snif,eshop`), cfg);
+    const f = decodeFilters(new URLSearchParams(`${cfg.groupParam}=${everyGroup}&src=skroutz,bestprice,shopflix,eshop`), cfg);
     expect(ids(f)).toEqual(['a', 'b', 'c']);
   });
 

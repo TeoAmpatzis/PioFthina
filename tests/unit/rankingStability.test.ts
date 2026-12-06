@@ -25,9 +25,9 @@ const card = (chip: string, price: number, source: GpuListing['source'], extra: 
   scrapedAt: '',
   ...extra,
 });
-const SOURCES: GpuListing['source'][] = ['skroutz', 'bestprice', 'shopflix', 'snif', 'eshop'];
+const SOURCES: GpuListing['source'][] = ['skroutz', 'bestprice', 'shopflix', 'eshop'];
 /** A model sold by `shops` shops at roughly `price`. */
-const model = (chip: string, price: number, shops: number) => SOURCES.slice(0, shops).map((s, i) => card(chip, price + i * 3, s));
+const model = (chip: string, price: number, shops: number) => Array.from({ length: shops }, (_, i) => card(chip, price + i * 3, SOURCES[i % SOURCES.length]));
 const catalogue = [
   ...model('RTX 5090', 2400, 5),
   ...model('RTX 5080', 1250, 5),
@@ -49,7 +49,7 @@ const unique = (xs: string[]) => [...new Set(xs)];
 describe('Recommended v2', () => {
   it('keeps two models in the same relative order whatever the filters remove', () => {
     const full = unique(order(catalogue));
-    for (const sources of [['skroutz'], ['skroutz', 'bestprice'], ['eshop', 'snif', 'shopflix']] as GpuListing['source'][][]) {
+    for (const sources of [['skroutz'], ['skroutz', 'bestprice'], ['eshop', 'shopflix']] as GpuListing['source'][][]) {
       const narrowed = unique(order(catalogue, { ...defaultFilters(cfg.groups), sources }));
       expect(narrowed).toEqual(full.filter((chip) => narrowed.includes(chip)));
     }
