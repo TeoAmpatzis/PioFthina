@@ -291,16 +291,6 @@
   "set": {
    "pgHz": 60
   },
-  "source": "https://www.asus.com/displays-desktops/monitors/all-series/proart-display-pa329crv/techspec/",
-  "date": "2026-11-11",
-  "note": "Asus PA329CRV manufacturer specification states refresh rate 60 Hz. Exact model or part-number title match. Remove once source observations include this rate. Verified listing model Asus 90LM02C0B01K70.",
-  "id": "snif:41893117"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
   "source": "https://www.asus.com/displays-desktops/monitors/all-series/proart-display-pa32ucr-k/techspec/",
   "date": "2026-11-11",
   "note": "Asus PA32UCR-K manufacturer specification states refresh rate 60 Hz. Exact model or part-number title match. Remove once source observations include this rate. Verified listing model Asus PA32UCRK.",
@@ -365,66 +355,6 @@
   "date": "2026-11-11",
   "note": "Lenovo L15 manufacturer specification states refresh rate 60 Hz. Exact model or part-number title match. Remove once source observations include this rate. Verified listing model Lenovo L15.",
   "id": "skroutz:40766213"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
-  "source": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_P27u_20/ThinkVision_P27u_20_Spec.html",
-  "date": "2026-11-11",
-  "note": "Lenovo 62CBRAT6EU manufacturer specification states refresh rate 60 Hz. Exact model or part-number title match. Remove once source observations include this rate. Verified listing model Lenovo 62CBRAT6EU.",
-  "id": "snif:30229690"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 75
-  },
-  "source": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_P40w_20/ThinkVision_P40w_20_Spec.html",
-  "date": "2026-11-11",
-  "note": "Lenovo 62DDGAT6EU manufacturer specification states refresh rate 75 Hz. Exact model or part-number title match. Remove once source observations include this rate. Verified listing model Lenovo 62DDGAT6EU.",
-  "id": "snif:40204901"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
-  "source": "https://www.benq.com/en-us/monitor/creative-pro/pd2706u/spec.html",
-  "date": "2026-11-11",
-  "note": "BenQ PD2706U manufacturer specification states refresh rate 60 Hz. Exact model or part-number title match. Remove once source observations include this rate. Verified listing model BenQ 9HLLJLBQEE.",
-  "id": "snif:43288192"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
-  "source": "https://www.benq.com/en-us/monitor/home/ma270u/spec.html",
-  "date": "2026-11-11",
-  "note": "BenQ MA270U manufacturer specification states refresh rate 60 Hz. Exact model or part-number title match. Remove once source observations include this rate. Verified listing model BenQ 9HLMWLBQBE.",
-  "id": "snif:39761738"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
-  "source": "https://www.benq.com/en-us/monitor/home/ma320u/spec.html",
-  "date": "2026-11-11",
-  "note": "BenQ MA320U manufacturer specification states refresh rate 60 Hz. Exact model or part-number title match. Remove once source observations include this rate. Verified listing model BenQ 9HLMXLBQBE.",
-  "id": "snif:40209703"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
-  "source": "https://www.benq.com/en-us/monitor/home/ma320up/spec.html",
-  "date": "2026-11-11",
-  "note": "BenQ MA320UP manufacturer specification states refresh rate 60 Hz. Exact model or part-number title match. Remove once source observations include this rate. Verified listing model BenQ 9HLP9LBQBE.",
-  "id": "snif:43298164"
  },
  {
   "cat": "monitor",
@@ -671,16 +601,6 @@
   "set": {
    "pgHz": 60
   },
-  "source": "https://www.dell.com/en-us/shop/Monitors/apd/Dell-UltraSharp-38-Curved-USB-C-Hub-Monitor---U3824DW/u3824dw_withstand/-",
-  "date": "2026-11-11",
-  "note": "Manufacturer specification. Display resolution/refresh60Hz. Exact model match. Remove once source observations include this rate. Verified listing model Dell U3824DW.",
-  "id": "snif:35189735"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
   "source": "https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-premiercolor-monitor-up2720q/apd/210-avbp/monitors-monitor-accessories",
   "date": "2026-11-11",
   "note": "Manufacturer specification. Resolution3840x2160 at60Hz. Exact model match. Remove once source observations include this rate. Verified listing model Dell UP2720Q.",
@@ -715,26 +635,6 @@
   "date": "2026-11-11",
   "note": "Manufacturer specification. Refresh Rate60Hz, page2. Exact model match. Remove once source observations include this rate. Verified listing model Lenovo P32PZ30.",
   "id": "skroutz:53043770"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
-  "source": "https://psref.lenovo.com/Detail/ThinkCentre_TIO/ThinkCentre_TinyInOne_27?M=11JHRAT1EU",
-  "date": "2026-11-11",
-  "note": "Manufacturer specification. Exact part11JHRAT1EU refresh60Hz. Exact model match. Remove once source observations include this rate. Verified listing model Lenovo 11JHRAT1EU.",
-  "id": "snif:40204389"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
-  "source": "https://www.lenovo.com/fr/fr/p/accessories-and-software/monitors/tiny-in-one/12nbgat1eu",
-  "date": "2026-11-11",
-  "note": "Manufacturer specification. Exact part12NBGAT1EU refresh60Hz. Exact model match. Remove once source observations include this rate. Verified listing model Lenovo 12NBGAT1EU.",
-  "id": "snif:40999471"
  },
  {
   "cat": "monitor",
@@ -911,16 +811,6 @@
   "set": {
    "pgHz": 75
   },
-  "source": "https://www.documents.philips.com/assets/20230529/7b293b8613d24f989827b01100bfc3df.pdf",
-  "date": "2026-11-11",
-  "note": "Exact listing title identifies 241V8LA/00. Maximum native resolution 1920x1080 at 75 Hz. Manufacturer panel is VA, conflicting with this shop title. Fill missing refresh evidence only. Verified listing model Philips 241V8LA IPS.",
-  "id": "snif:26512458"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 75
-  },
   "source": "https://www.documents.philips.com/assets/20230529/2bf2f56ec0274037a990b01100f209fd.pdf",
   "date": "2026-11-11",
   "note": "Maximum native resolution 1920x1080 at 75 Hz. Fill missing refresh evidence only. Verified listing model Philips 243B1JH.",
@@ -1035,16 +925,6 @@
   "date": "2026-11-11",
   "note": "Listing explicitly names P27h G5. HP states maximum refresh 75 Hz via digital inputs, 60 Hz via VGA. Remove once automatic source observations include this rate. Verified listing model HP P27H.",
   "id": "skroutz:53962627"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 100
-  },
-  "source": "https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c06973545",
-  "date": "2026-11-11",
-  "note": "HP P34hc G4 QuickSpecs identify 21Y56AA and state a 48-100 Hz refresh rate. Remove once automatic source observations include this rate. Verified listing model HP 21Y56AA.",
-  "id": "snif:29817188"
  },
  {
   "cat": "monitor",
@@ -1203,48 +1083,8 @@
   },
   "source": "https://www.samsung.com/fr/monitors/smart/smart-monitor-m5-27-inch-smart-tv-apps-ls27fm500euxen/",
   "date": "2026-11-11",
-  "note": "Samsung S27FM500EU 27 inch IPS FHD monitor specification states maximum refresh 60 Hz. Remove once automatic source observations include this rate. Verified listing model Samsung LS27FM500EUXDU.",
-  "id": "snif:42833928"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
-  "source": "https://www.samsung.com/fr/monitors/smart/smart-monitor-m5-27-inch-smart-tv-apps-ls27fm500euxen/",
-  "date": "2026-11-11",
   "note": "Samsung S27FM500EU 27 inch IPS FHD monitor specification states maximum refresh 60 Hz. Remove once automatic source observations include this rate. Verified listing model Samsung LS27FM500EUXEN.",
   "id": "skroutz:63698884"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
-  "source": "https://www.samsung.com/fr/monitors/smart/smart-monitor-m5-32-inch-smart-tv-apps-ls32fm500euxen/",
-  "date": "2026-11-11",
-  "note": "Samsung S32FM500EU 32 inch VA FHD monitor specification states maximum refresh 60 Hz. Remove once automatic source observations include this rate. Verified listing model Samsung LS32FM500EUXDU.",
-  "id": "snif:42833917"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
-  "source": "https://www.samsung.com/sg/monitors/smart/smart-monitor-m5-27-inch-smart-tv-apps-ls27fm501eexxs/",
-  "date": "2026-11-11",
-  "note": "Samsung M50F 27 inch white IPS FHD monitor specification states maximum refresh 60 Hz. Remove once automatic source observations include this rate. Verified listing model Samsung LS27FM501EUXDU.",
-  "id": "snif:42833912"
- },
- {
-  "cat": "monitor",
-  "set": {
-   "pgHz": 60
-  },
-  "source": "https://www.samsung.com/sg/business/monitors/smart/smart-monitor-m5-32-inch-smart-tv-apps-ls32fm501eexxs/",
-  "date": "2026-11-11",
-  "note": "Samsung M50F 32 inch white VA FHD monitor specification states maximum refresh 60 Hz. Remove once automatic source observations include this rate. Verified listing model Samsung LS32FM501EUXDU.",
-  "id": "snif:42326058"
  },
  {
   "cat": "monitor",

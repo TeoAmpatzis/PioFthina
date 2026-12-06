@@ -4,9 +4,9 @@ import { parseSearch, searchResults as run, searchUrl } from '../../src/lib/sear
 import type { SearchOffersFile } from '../../src/lib/search';
 
 const index = prepare({ cats: { gpu: { m: Array.from({ length: 31 }, (_, i) => [`Κάρτα RTX 5070 ${i}`, 100 + i, `card-${i}`]), mk: [] }, cpu: { m: [['RTX processor', 50]], mk: [] } } });
-// Offers as triples [source index, listings, cheapest price]. First gpu model: skroutz 3 listings from 100 + snif 2 from 90;
+// Offers as triples [source index, listings, cheapest price]. First gpu model: skroutz 3 listings from 100 + shopflix 2 from 90;
 // the others one skroutz offer at their price; the cpu: 4 bestprice offers from 50.
-const offers: SearchOffersFile = { cats: { gpu: Array.from({ length: 31 }, (_, i) => (i === 0 ? [0, 3, 100, 4, 2, 90] : [0, 1, 100 + i])), cpu: [[1, 4, 50]] } };
+const offers: SearchOffersFile = { cats: { gpu: Array.from({ length: 31 }, (_, i) => (i === 0 ? [0, 3, 100, 3, 2, 90] : [0, 1, 100 + i])), cpu: [[1, 4, 50]] } };
 const searchResults = (i: typeof index, state: ReturnType<typeof parseSearch>, o: SearchOffersFile = offers) => run(i, state, o);
 describe('complete family search', () => {
   it('matches accents and token order without suggestion cap', () => {
@@ -41,22 +41,22 @@ describe('complete family search', () => {
   it('counts prices and sources, and a source filter changes the count', () => {
     const all = searchResults(index, parseSearch('?q=rtx'));
     expect(all).toMatchObject({ total: 32, offers: 3 + 2 + 30 + 4, sources: 3 });
-    expect(all.sourceCounts).toEqual({ skroutz: 33, snif: 2, bestprice: 4 });
-    const snif = searchResults(index, parseSearch('?q=rtx&source=snif'));
-    expect(snif).toMatchObject({ total: 1, offers: 2, sources: 1 });
-    expect(snif.hits[0]).toMatchObject({ price: 90, offers: 2, sources: 1 });
-    expect(searchResults(index, parseSearch('?q=rtx&source=snif&source=bestprice')).offers).toBe(6);
+    expect(all.sourceCounts).toEqual({ skroutz: 33, bestprice: 4, shopflix: 2 });
+    const shopflix = searchResults(index, parseSearch('?q=rtx&source=shopflix'));
+    expect(shopflix).toMatchObject({ total: 1, offers: 2, sources: 1 });
+    expect(shopflix.hits[0]).toMatchObject({ price: 90, offers: 2, sources: 1 });
+    expect(searchResults(index, parseSearch('?q=rtx&source=shopflix&source=bestprice')).offers).toBe(6);
   });
   it('applies price bounds to the price of the chosen sources and keeps categories together', () => {
-    expect(searchResults(index, parseSearch('?q=rtx&cat=gpu&source=snif&min=95')).total).toBe(0);
+    expect(searchResults(index, parseSearch('?q=rtx&cat=gpu&source=shopflix&min=95')).total).toBe(0);
     const cats = searchResults(index, parseSearch('?q=rtx&sort=price-asc&page=2')).hits.map((h) => h.cat);
     expect(cats).toEqual([...cats].sort((a, b) => cats.indexOf(a) - cats.indexOf(b)));
     expect(new Set(cats).size).toBe(2);
   });
   it('round trips the source filter and ignores unknown sources', () => {
-    const state = parseSearch('?q=rtx&source=snif&source=skroutz&source=nope');
-    expect(state.sources).toEqual(['skroutz', 'snif']);
-    expect(searchUrl(state)).toBe('/search?q=rtx&source=skroutz&source=snif');
+    const state = parseSearch('?q=rtx&source=shopflix&source=skroutz&source=nope');
+    expect(state.sources).toEqual(['skroutz', 'shopflix']);
+    expect(searchUrl(state)).toBe('/search?q=rtx&source=skroutz&source=shopflix');
     expect(parseSearch('?q=rtx').sources).toBeUndefined();
   });
 });

@@ -6,7 +6,7 @@ Runs in the images repo's own workflow (github.com/TeoAmpatzis/builddraft-images
   python <main>/scraper/images.py --data <main>/public/data --out <images repo> [--budget 3000] [--minutes 100]
 
 - Candidates: public/data/<cat>/image_urls.json (written by main.write_image_urls from the pages
-  the scrape already fetched; best first: BestPrice 500px, Shopflix 530px, Skroutz, Snif).
+  the scrape already fetched; best first: BestPrice 500px, Shopflix 530px, Skroutz).
 - Each model without a photo gets the first candidate that downloads and opens (http_client.get, with
   its own retry allowance), as img/<cat>/<id>-96.webp and -320.webp: contained in a white square.
   <id> = model_id(): the first 12 hex digits of sha1("<cat>\\0<model key>"), the same in
@@ -50,7 +50,7 @@ def source_of(url: str) -> str:
     for name, part in (("bestprice", "pstatic.gr"), ("skroutz", "scdn.gr"), ("shopflix", "shopflix.gr")):
         if part in host:
             return name
-    return "snif"  # the selling shop's own server, via Snif
+    return "other"
 
 
 def square_webp(raw: bytes, size: int) -> bytes:

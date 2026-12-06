@@ -5,8 +5,8 @@ import { oldestUpdatedAt, sourceUpdatedAt } from '../../src/lib/manifest';
 // The one freshness rule: a source's age is its OLDEST read across the categories; the page's age is the oldest source.
 const m = {
   cats: {
-    gpu: { sources: { skroutz: { updatedAt: '2026-12-05T10:00:00Z' }, snif: { updatedAt: '2026-12-05T06:00:00Z' }, eshop: { updatedAt: '2026-10-01T00:00:00Z', count: 0 } } },
-    cpu: { sources: { skroutz: { updatedAt: '2026-12-05T04:00:00Z' }, snif: { updatedAt: null } } },
+    gpu: { sources: { skroutz: { updatedAt: '2026-12-05T10:00:00Z' }, bestprice: { updatedAt: '2026-12-05T06:00:00Z' }, eshop: { updatedAt: '2026-10-01T00:00:00Z', count: 0 } } },
+    cpu: { sources: { skroutz: { updatedAt: '2026-12-05T04:00:00Z' }, bestprice: { updatedAt: null } } },
     ram: {},
   },
 } as unknown as Parameters<typeof sourceUpdatedAt>[0];
@@ -17,7 +17,7 @@ describe('sourceUpdatedAt', () => {
     expect(sourceUpdatedAt(m, 'skroutz', 'gpu')).toBe('2026-12-05T10:00:00Z');
   });
   it('ignores a missing time, a source with no listings (count 0) and a source nobody read', () => {
-    expect(sourceUpdatedAt(m, 'snif')).toBe('2026-12-05T06:00:00Z');
+    expect(sourceUpdatedAt(m, 'bestprice')).toBe('2026-12-05T06:00:00Z');
     expect(sourceUpdatedAt(m, 'eshop')).toBeNull();
     expect(sourceUpdatedAt(m, 'shopflix')).toBeNull();
     expect(sourceUpdatedAt(m, 'skroutz', 'ram')).toBeNull();

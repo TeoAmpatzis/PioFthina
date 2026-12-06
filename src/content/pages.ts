@@ -54,7 +54,7 @@ export const HOW_PRICES: InfoPageContent = {
     {
       id: 'sources',
       icon: Database,
-      heading: { el: 'Οι 5 πηγές μας', en: 'Our 5 sources' },
+      heading: { el: 'Οι 4 πηγές μας', en: 'Our 4 sources' },
       paragraphs: [
         {
           el: 'Διαβάζουμε τις δημόσιες σελίδες αυτών των sites. Κάθε γραμμή στις τιμές δείχνει τη φθηνότερη τιμή που έχει η πηγή για το προϊόν και, όπου η πηγή το δίνει, πόσα καταστήματα το πουλάνε εκεί.',
@@ -66,7 +66,6 @@ export const HOW_PRICES: InfoPageContent = {
         rows: [
           ['[Skroutz](https://www.skroutz.gr)', compareSite, { el: '2 φορές τη μέρα', en: 'twice a day' }],
           ['[BestPrice](https://www.bestprice.gr)', compareSite, every6],
-          ['[Snif](https://www.snif.gr)', compareSite, every6],
           ['[Shopflix](https://shopflix.gr)', 'marketplace', every6],
           ['[e-shop.gr](https://www.e-shop.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
         ].map((r) => r.map((c) => (typeof c === 'string' ? { el: c, en: c } : c))),
@@ -244,8 +243,8 @@ export const ABOUT: InfoPageContent = {
           k: '1',
           title: { el: 'Μαζεύουμε τιμές', en: 'We collect prices' },
           text: {
-            el: 'Κάθε λίγες ώρες διαβάζουμε τις δημόσιες λίστες τιμών από 5 πηγές: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Snif](https://www.snif.gr), [Shopflix](https://shopflix.gr) και [e-shop.gr](https://www.e-shop.gr).',
-            en: 'Every few hours we read the public price lists of 5 sources: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Snif](https://www.snif.gr), [Shopflix](https://shopflix.gr) and [e-shop.gr](https://www.e-shop.gr).',
+            el: 'Κάθε λίγες ώρες διαβάζουμε τις δημόσιες λίστες τιμών από 4 πηγές: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Shopflix](https://shopflix.gr) και [e-shop.gr](https://www.e-shop.gr).',
+            en: 'Every few hours we read the public price lists of 4 sources: [Skroutz](https://www.skroutz.gr), [BestPrice](https://www.bestprice.gr), [Shopflix](https://shopflix.gr) and [e-shop.gr](https://www.e-shop.gr).',
           },
         },
         {
@@ -283,8 +282,8 @@ export const ABOUT: InfoPageContent = {
       heading: { el: 'Ανεξαρτησία', en: 'Independence' },
       paragraphs: [
         {
-          el: 'Το PioFthina **δεν συνδέεται** με τα Skroutz, BestPrice, Snif, Shopflix και e-shop.gr, ούτε με κάποιον κατασκευαστή ή κατάστημα, και δεν χρηματοδοτείται από αυτούς. Τα εμπορικά σήματα ανήκουν στους κατόχους τους.',
-          en: 'PioFthina is **not affiliated** with Skroutz, BestPrice, Snif, Shopflix or e-shop.gr, nor with any manufacturer or shop, and is not funded by them. Trademarks belong to their owners.',
+          el: 'Το PioFthina **δεν συνδέεται** με τα Skroutz, BestPrice, Shopflix και e-shop.gr, ούτε με κάποιον κατασκευαστή ή κατάστημα, και δεν χρηματοδοτείται από αυτούς. Τα εμπορικά σήματα ανήκουν στους κατόχους τους.',
+          en: 'PioFthina is **not affiliated** with Skroutz, BestPrice, Shopflix or e-shop.gr, nor with any manufacturer or shop, and is not funded by them. Trademarks belong to their owners.',
         },
       ],
     },
@@ -294,8 +293,8 @@ export const ABOUT: InfoPageContent = {
       heading: { el: 'Φωτογραφίες και ονόματα', en: 'Photos and names' },
       paragraphs: [
         {
-          el: `Οι φωτογραφίες των προϊόντων προέρχονται από τις σελίδες των BestPrice, Shopflix, Skroutz και Snif. Ανήκουν στους κατόχους τους (κατασκευαστές και καταστήματα). Αν θέλεις να αφαιρέσουμε μια φωτογραφία, γράψε στο ${mail}· συνήθως μέσα σε 1–2 ημέρες.`,
-          en: `Product photos come from the pages of BestPrice, Shopflix, Skroutz and Snif. They belong to their owners (manufacturers and shops). If you want a photo removed, write to ${mail}; usually within 1–2 days.`,
+          el: `Οι φωτογραφίες των προϊόντων προέρχονται από τις σελίδες των BestPrice, Shopflix και Skroutz. Ανήκουν στους κατόχους τους (κατασκευαστές και καταστήματα). Αν θέλεις να αφαιρέσουμε μια φωτογραφία, γράψε στο ${mail}· συνήθως μέσα σε 1–2 ημέρες.`,
+          en: `Product photos come from the pages of BestPrice, Shopflix and Skroutz. They belong to their owners (manufacturers and shops). If you want a photo removed, write to ${mail}; usually within 1–2 days.`,
         },
       ],
     },
@@ -462,8 +461,8 @@ export const PRIVACY: InfoPageContent = {
       heading: { el: 'Σύνδεσμοι προς πηγές και καταστήματα', en: 'Links to sources and shops' },
       paragraphs: [
         {
-          el: 'Οι σύνδεσμοι οδηγούν σε sites τρίτων (Skroutz, BestPrice, Snif, Shopflix, e-shop.gr), που έχουν τις δικές τους πολιτικές απορρήτου και cookies. Δεν παίρνουμε προμήθεια και δεν προσθέτουμε κωδικούς παρακολούθησης στους συνδέσμους.',
-          en: 'Links lead to third-party sites (Skroutz, BestPrice, Snif, Shopflix, e-shop.gr), which have their own privacy and cookie policies. We take no commission and add no tracking codes to the links.',
+          el: 'Οι σύνδεσμοι οδηγούν σε sites τρίτων (Skroutz, BestPrice, Shopflix, e-shop.gr), που έχουν τις δικές τους πολιτικές απορρήτου και cookies. Δεν παίρνουμε προμήθεια και δεν προσθέτουμε κωδικούς παρακολούθησης στους συνδέσμους.',
+          en: 'Links lead to third-party sites (Skroutz, BestPrice, Shopflix, e-shop.gr), which have their own privacy and cookie policies. We take no commission and add no tracking codes to the links.',
         },
       ],
     },

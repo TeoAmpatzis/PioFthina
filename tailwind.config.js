@@ -59,8 +59,6 @@ export default {
         'eshop-fg': token('eshop-fg'),
         'shopflix-bg': token('shopflix-bg'),
         'shopflix-fg': token('shopflix-fg'),
-        'snif-bg': token('snif-bg'),
-        'snif-fg': token('snif-fg'),
         page: token('page'),
         panel: token('panel'),
         surface: token('surface'),

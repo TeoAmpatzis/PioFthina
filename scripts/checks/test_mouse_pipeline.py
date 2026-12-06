@@ -152,17 +152,17 @@ class MousePipelineTests(unittest.TestCase):
 
     def test_malformed_source_identity_cannot_replace_previous_skroutz_snapshot(self):
         old, _ = self.seed_previous_source()
-        self.sources['skroutz'].return_value = [listing('snif', '20')]
+        self.sources['skroutz'].return_value = [listing('eshop', '20')]
         self.sources['bestprice'].return_value = [listing('bestprice', '30', 'Logitech Other Mouse')]
         self.assertTrue(self.scrape(['skroutz', 'bestprice']))
         snapshot = self.read('latest.json')
         self.assertIn(old, snapshot['listings'])
-        self.assertFalse(any(r['source'] == 'snif' for r in snapshot['listings']))
+        self.assertFalse(any(r['source'] == 'eshop' for r in snapshot['listings']))
         self.assertEqual(snapshot['sources']['skroutz']['updatedAt'], OLD)
         self.assertIs(snapshot['sources']['skroutz']['ok'], False)
 
     def test_malformed_shop_source_or_id_retains_previous_snapshot(self):
-        for source in ('bestprice', 'snif'):
+        for source in ('bestprice', 'shopflix'):
             for field, value in (('source', 'unknown'), ('source', 'skroutz'), ('id', ''),
                                  ('id', 'wrong:20'), ('id', None), ('id', source + ': ')):
                 with self.subTest(source=source, field=field, value=value):
@@ -189,7 +189,7 @@ class MousePipelineTests(unittest.TestCase):
         rows = [listing(source, source).to_dict() for source in self.sources]
         with patch.object(mn.shipping, 'enrich') as shipping:
             mn.enrich_shipping(CAT, rows)
-        self.assertEqual({r['source'] for r in shipping.call_args.args[1]}, {'bestprice', 'snif'})
+        self.assertEqual({r['source'] for r in shipping.call_args.args[1]}, {'bestprice'})
         self.seed_previous_source()
         with patch.object(sys, 'argv', ['main.py', '--category', 'mouse', '--history-only']), \
                 patch.object(mn.site_history, 'enrich') as history:

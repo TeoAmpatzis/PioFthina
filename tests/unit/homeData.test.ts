@@ -38,7 +38,7 @@ describe('homepage derived feed', () => {
     expect(file.updatedAt).toBe(at);
     // The hero's age is the OLDEST source that supplies listings; an empty source does not count.
     const old = '2026-11-03T00:00:00Z';
-    const aged = homeFile({ gpu: { ...latest, sources: { skroutz: { count: 1, ok: true, updatedAt: at }, snif: { count: 1, ok: true, updatedAt: old }, eshop: { count: 0, ok: false, updatedAt: '2026-10-01T00:00:00Z' } } as Latest['sources'] } }, {}, auto, slots, at);
+    const aged = homeFile({ gpu: { ...latest, sources: { skroutz: { count: 1, ok: true, updatedAt: at }, shopflix: { count: 1, ok: true, updatedAt: old }, eshop: { count: 0, ok: false, updatedAt: '2026-10-01T00:00:00Z' } } as Latest['sources'] } }, {}, auto, slots, at);
     expect(aged.updatedAt).toBe(old);
   });
 
@@ -105,10 +105,10 @@ describe('homepage derived feed', () => {
 
   it('«Τρία εργαλεία» shows a real product: offers from three sources, cheapest first, with its shipping, and its 30-day line', () => {
     const kit = (source: string, price: number, ship: number | null) => ({ ...listing, id: `${source}-kit`, source, price, shipping: ship, total: ship == null ? null : price + ship }) as BaseListing;
-    const ram = { ...entry, key: 'kit', slug: 'kit', chip: 'DDR5 32GB (2×16GB) 6000MHz', listings: [kit('snif', 120, null), kit('skroutz', 100, 0), kit('bestprice', 105, 3.5)] };
+    const ram = { ...entry, key: 'kit', slug: 'kit', chip: 'DDR5 32GB (2×16GB) 6000MHz', listings: [kit('shopflix', 120, null), kit('skroutz', 100, 0), kit('bestprice', 105, 3.5)] };
     const file = homeFile({ ram: latest }, { ram: chunks([ram]) }, auto, slots, at);
     expect(file.demo).toMatchObject({ href: '/ram/kit', name: ram.chip, price: 100, low: false, date: '2026-11-04', checkedAt: at });
-    expect(file.demo?.offers).toEqual([{ source: 'skroutz', price: 100, shipping: 0 }, { source: 'bestprice', price: 105, shipping: 3.5 }, { source: 'snif', price: 120, shipping: null }]);
+    expect(file.demo?.offers).toEqual([{ source: 'skroutz', price: 100, shipping: 0 }, { source: 'bestprice', price: 105, shipping: 3.5 }, { source: 'shopflix', price: 120, shipping: null }]);
     expect(file.demo?.pts).toEqual([...Array(29).fill(100), 80]);
     // Two sources are not enough: no demo, and the page hides that panel (never a made-up price).
     expect(homeFile({ ram: latest }, { ram: chunks([{ ...ram, listings: ram.listings.slice(1) }]) }, auto, slots, at).demo).toBeNull();

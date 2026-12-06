@@ -14,8 +14,8 @@ export const PAGE: Record<'home' | 'builder' | 'parts' | 'search' | 'compare' | 
   home: {
     title: { el: 'Τιμές εξαρτημάτων PC στην Ελλάδα', en: 'PC part prices in Greece' },
     subtitle: {
-      el: 'Σύγκρινε τιμές από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr, ή φτιάξε PC με συμβατά εξαρτήματα.',
-      en: 'Compare prices from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr, or build a PC from compatible parts.',
+      el: 'Σύγκρινε τιμές από Skroutz, BestPrice, Shopflix και e-shop.gr, ή φτιάξε PC με συμβατά εξαρτήματα.',
+      en: 'Compare prices from Skroutz, BestPrice, Shopflix and e-shop.gr, or build a PC from compatible parts.',
     },
   },
   builder: {
@@ -95,7 +95,7 @@ export const SHELL = {
   searchShort: { el: 'Ψάξε προϊόν', en: 'Search products' },
   terms: PAGE.terms.title,
   // Footer (Task 1.5).
-  footerTagline: { el: 'Σύγκρινε τιμές υπολογιστών και περιφερειακών από 5 ελληνικές πηγές τιμών.', en: 'Compare prices of PC parts and peripherals from 5 Greek price sources.' },
+  footerTagline: { el: 'Σύγκρινε τιμές υπολογιστών και περιφερειακών από 4 ελληνικές πηγές τιμών.', en: 'Compare prices of PC parts and peripherals from 4 Greek price sources.' },
   footerTools: { el: 'Εργαλεία', en: 'Tools' },
   footerSite: { el: 'PioFthina', en: 'PioFthina' },
   pricesIncludeVat: { el: 'Οι τιμές έχουν ΦΠΑ', en: 'Prices include VAT' },
@@ -107,8 +107,8 @@ export const SHELL = {
  * with the first script instead of waiting for the category's own (lazy) code; src/lib/categories.tsx
  * reads them from here.
  */
-const sources = 'Skroutz, BestPrice, Shopflix, Snif και e-shop.gr';
-const sourcesEn = 'Skroutz, BestPrice, Shopflix, Snif and e-shop.gr';
+const sources = 'Skroutz, BestPrice, Shopflix και e-shop.gr';
+const sourcesEn = 'Skroutz, BestPrice, Shopflix and e-shop.gr';
 const subtitle = (el: string, en: string): Text => ({
   el: `Οι χαμηλότερες τιμές ${el} στην Ελλάδα, από ${sources}.`,
   en: `The lowest ${en} prices in Greece, from ${sourcesEn}.`,
@@ -139,86 +139,86 @@ export const CAT_PAGE: Record<Category, { title: Text; subtitle: Text }> = {
   mobo: {
     title: { el: 'Τιμές Μητρικών', en: 'Motherboard Prices' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές για κάθε μητρική στην Ελλάδα, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest price for every motherboard in Greece, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές για κάθε μητρική στην Ελλάδα, από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest price for every motherboard in Greece, from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
   ram: {
     title: { el: 'Τιμές Μνημών RAM', en: 'Memory (RAM) Prices' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές RAM στην Ελλάδα ανά χωρητικότητα και ταχύτητα, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest RAM prices in Greece by capacity and speed, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές RAM στην Ελλάδα ανά χωρητικότητα και ταχύτητα, από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest RAM prices in Greece by capacity and speed, from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
   storage: {
     title: { el: 'Τιμές SSD & Σκληρών Δίσκων', en: 'SSD & Hard Drive Prices' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές για κάθε SSD και σκληρό δίσκο στην Ελλάδα, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest price for every SSD and hard drive in Greece, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές για κάθε SSD και σκληρό δίσκο στην Ελλάδα, από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest price for every SSD and hard drive in Greece, from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
   psu: {
     title: { el: 'Τιμές Τροφοδοτικών', en: 'Power Supply Prices' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές τροφοδοτικών PC στην Ελλάδα ανά ισχύ και πιστοποίηση, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest PC power supply prices in Greece by wattage and efficiency rating, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές τροφοδοτικών PC στην Ελλάδα ανά ισχύ και πιστοποίηση, από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest PC power supply prices in Greece by wattage and efficiency rating, from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
   case: {
     title: { el: 'Τιμές Κουτιών PC', en: 'PC Case Prices' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές για κάθε κουτί υπολογιστή στην Ελλάδα, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest price for every PC case in Greece, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές για κάθε κουτί υπολογιστή στην Ελλάδα, από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest price for every PC case in Greece, from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
   fan: {
     title: { el: 'Τιμές Ανεμιστήρων', en: 'Case Fan Prices' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές ανεμιστήρων κουτιού στην Ελλάδα, ανά μοντέλο και συσκευασία, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest case fan prices in Greece, by model and pack size, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές ανεμιστήρων κουτιού στην Ελλάδα, ανά μοντέλο και συσκευασία, από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest case fan prices in Greece, by model and pack size, from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
   cooler: {
     title: { el: 'Τιμές Ψυκτρών CPU', en: 'CPU Cooler Prices' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές για ψύκτρες αέρα και υδροψύξεις AIO στην Ελλάδα, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest prices for air coolers and AIO liquid coolers in Greece, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές για ψύκτρες αέρα και υδροψύξεις AIO στην Ελλάδα, από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest prices for air coolers and AIO liquid coolers in Greece, from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
   // Monitors are not published yet (registry: visible false); the sources are the ones that list them.
   monitor: {
     title: { el: 'Τιμές Οθονών', en: 'Monitor Prices' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές οθονών υπολογιστή στην Ελλάδα, ανά μοντέλο, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest computer monitor prices in Greece, by model, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές οθονών υπολογιστή στην Ελλάδα, ανά μοντέλο, από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest computer monitor prices in Greece, by model, from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
   mouse: {
     title: { el: 'Τιμές Ποντικιών', en: 'Mice' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές ποντικιών στην Ελλάδα, ανά μοντέλο, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest mouse prices in Greece, by model, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές ποντικιών στην Ελλάδα, ανά μοντέλο, από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest mouse prices in Greece, by model, from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
   headphones: {
     title: { el: 'Τιμές Ακουστικών', en: 'Headphones & Earphones' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές ακουστικών, ψείρων και headsets στην Ελλάδα, ανά μοντέλο, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest prices of headphones, earphones and headsets in Greece, by model, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές ακουστικών, ψείρων και headsets στην Ελλάδα, ανά μοντέλο, από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest prices of headphones, earphones and headsets in Greece, by model, from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
   laptops: {
     title: { el: 'Τιμές Laptops', en: 'Laptops' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές φορητών υπολογιστών στην Ελλάδα, ανά ακριβή διαμόρφωση (επεξεργαστής, RAM, SSD), από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest prices of laptops in Greece, by exact configuration (processor, RAM, SSD), from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές φορητών υπολογιστών στην Ελλάδα, ανά ακριβή διαμόρφωση (επεξεργαστής, RAM, SSD), από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest prices of laptops in Greece, by exact configuration (processor, RAM, SSD), from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
   mousepad: {
     title: { el: 'Τιμές Mousepads', en: 'Mousepads' },
     subtitle: {
-      el: 'Οι χαμηλότερες τιμές mousepads και desk mats στην Ελλάδα, ανά μοντέλο και μέγεθος, από Skroutz, BestPrice, Shopflix, Snif και e-shop.gr.',
-      en: 'The lowest prices of mousepads and desk mats in Greece, by model and size, from Skroutz, BestPrice, Shopflix, Snif and e-shop.gr.',
+      el: 'Οι χαμηλότερες τιμές mousepads και desk mats στην Ελλάδα, ανά μοντέλο και μέγεθος, από Skroutz, BestPrice, Shopflix και e-shop.gr.',
+      en: 'The lowest prices of mousepads and desk mats in Greece, by model and size, from Skroutz, BestPrice, Shopflix and e-shop.gr.',
     },
   },
 };

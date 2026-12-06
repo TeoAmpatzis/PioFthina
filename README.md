@@ -16,7 +16,7 @@
 
 ## Overview
 
-PioFthina collects prices from **Skroutz, BestPrice, Shopflix, Snif and e-shop.gr**, ranks every offer by what you really pay (price plus shipping), and keeps the price history. You can browse 13 categories, or tell the site your use and budget and get up to three complete PCs whose parts fit together.
+PioFthina collects prices from **Skroutz, BestPrice, Shopflix and e-shop.gr**, ranks every offer by what you really pay (price plus shipping), and keeps the price history. You can browse 13 categories, or tell the site your use and budget and get up to three complete PCs whose parts fit together.
 
 There is no database. Python workers on GitHub Actions scrape and normalise the shops several times a day and commit static JSON; a React single-page app on Vercel reads it.
 
@@ -43,7 +43,7 @@ There is no database. Python workers on GitHub Actions scrape and normalise the 
 
 ```mermaid
 flowchart LR
-    S["Skroutz · BestPrice · Shopflix · Snif · e-shop.gr"] --> P["Python scrapers (GitHub Actions)"]
+    S["Skroutz · BestPrice · Shopflix · e-shop.gr"] --> P["Python scrapers (GitHub Actions)"]
     P --> J["public/data: static JSON, price history"]
     J --> V["Vite build, Vercel CDN"]
     V --> A["React + TypeScript SPA"]
@@ -92,6 +92,6 @@ tests/               unit, compatibility and e2e tests
 
 Code is under the [PolyForm Noncommercial 1.0.0](LICENSE) license: free for personal use, education and research; commercial use needs written permission. The name *PioFthina*, its logo and marks may not be used without authorization.
 
-Product names, logos, prices and retailer marks (Skroutz, BestPrice, Shopflix, Snif, e-shop.gr) belong to their owners. PioFthina is independent and is not affiliated with or endorsed by any shop or hardware maker.
+Product names, logos, prices and retailer marks (Skroutz, BestPrice, Shopflix, e-shop.gr) belong to their owners. PioFthina is independent and is not affiliated with or endorsed by any shop or hardware maker.
 
 <p align="center"><sub>© 2026 Teo Ampatzis</sub></p>

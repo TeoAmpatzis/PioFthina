@@ -59,7 +59,7 @@ expect("requests, blocked (403 + challenge) and POSTs are counted under the call
 
 
 def other_thread():
-    http.set_label("case/snif")
+    http.set_label("case/eshop")
     t = http.session()
     t.get(base + "/429")
     t.get(base + "/503")
@@ -68,7 +68,7 @@ def other_thread():
 th = threading.Thread(target=other_thread)
 th.start()
 th.join()
-expect("the label belongs to the thread that set it", http.stats()["case/snif"], {"requests": 2, "blocked": 2, "errors": 0})
+expect("the label belongs to the thread that set it", http.stats()["case/eshop"], {"requests": 2, "blocked": 2, "errors": 0})
 expect("the first thread's counts are unchanged", http.stats()["case/bestprice"]["requests"], 5)
 
 wait_was = http.CONNECT_WAITS

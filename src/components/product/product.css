@@ -338,7 +338,6 @@
 .pdot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(var(--line-strong) / 0.5); }
 .pdot[data-src='skroutz'] { background: rgb(var(--p)); }
 .pdot[data-src='bestprice'] { background: rgb(var(--s)); }
-.pdot[data-src='snif'] { background: rgb(var(--h)); }
 .pdot[data-src='shopflix'] { background: #ff9a6b; }
 .pdot[data-src='eshop'] { background: #ffd9c2; }
 [data-theme='light'] .pdot[data-src='eshop'] { background: #f0a57e; } /* the board's peach vanishes on a white card */

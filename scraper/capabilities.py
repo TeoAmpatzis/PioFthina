@@ -17,21 +17,19 @@ UNSUPPORTED: dict[tuple[str, str], frozenset[str]] = {
     # Lists only. e-shop.gr's robots.txt disallows the `offset=` paging its lists need (Phase 0, O5): open with the owner.
     ("eshop", "monitor"): frozenset({SPECS, SHIPPING, HISTORY}),
     ("shopflix", "monitor"): frozenset({SPECS, SHIPPING, HISTORY}),
-    # Headphones: like mice. Lists from every source; the other operations only from BestPrice and Snif.
+    # Headphones: like mice. Lists from every source; the other operations only from BestPrice.
     ("skroutz", "headphones"): frozenset({SPECS, SHIPPING, HISTORY}),
     ("eshop", "headphones"): frozenset({SPECS, SHIPPING, HISTORY}),
     ("shopflix", "headphones"): frozenset({SPECS, SHIPPING, HISTORY}),
-    # Mousepads: like mice. Lists from every source; the other operations only from BestPrice and Snif.
+    # Mousepads: like mice. Lists from every source; the other operations only from BestPrice.
     ("skroutz", "mousepad"): frozenset({SPECS, SHIPPING, HISTORY}),
     ("eshop", "mousepad"): frozenset({SPECS, SHIPPING, HISTORY}),
     ("shopflix", "mousepad"): frozenset({SPECS, SHIPPING, HISTORY}),
     # Laptops: lists only, from every source (shipping and spec time unmeasured for laptops: the peripherals job already runs 56 to 67 of 90 minutes).
-    # Snif's category 191941 ("Φορητοί Η/Υ (Laptops)", 287 products, 5 pages) was checked in a real browser on 2026-12-06.
     ("skroutz", "laptops"): frozenset({SPECS, SHIPPING, HISTORY}),
     ("eshop", "laptops"): frozenset({SPECS, SHIPPING, HISTORY}),
     ("shopflix", "laptops"): frozenset({SPECS, SHIPPING, HISTORY}),
     ("bestprice", "laptops"): frozenset({SPECS, SHIPPING, HISTORY}),
-    ("snif", "laptops"): frozenset({SPECS, SHIPPING, HISTORY}),
 }
 
 

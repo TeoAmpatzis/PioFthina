@@ -21,6 +21,12 @@ from categories import CATEGORIES
 AT = '2026-11-14T12:00:00Z'
 CAT = CATEGORIES['mousepad']
 FIXTURE = json.loads((Path(__file__).parent / 'fixtures' / 'mousepad-titles.json').read_text(encoding='utf-8'))
+# Snif is no longer a source (2026-12-06): its recorded titles are dropped from the fixture.
+for _g in FIXTURE['groups']:
+    _g['listings'] = [row for row in _g['listings'] if row[0] != 'snif']
+FIXTURE['groups'] = [_g for _g in FIXTURE['groups'] if _g['listings']]
+# The Shopflix XXL reject was a conflict with a Snif listing; alone it is no conflict.
+FIXTURE['rejects'] = [row for row in FIXTURE['rejects'] if row[0] != 'snif' and 'CH-941D070-WW' not in row[2]]
 
 
 def listing(source, native_id, title, price):

@@ -1,12 +1,11 @@
 """The rules of the data workflows, read from the YAML text (the project has no YAML library).
-Plan: docs/superpowers/plans/2026-11-11-scraper-run-split.md.
 Run from the repo root: venv/Scripts/python scripts/checks/test_workflows.py"""
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path.cwd()
-SHOPS = ["bestprice", "eshop", "shopflix", "snif"]
+SHOPS = ["bestprice", "eshop", "shopflix"]
 ACTION = "uses: ./.github/actions/commit-data"
 results = []
 

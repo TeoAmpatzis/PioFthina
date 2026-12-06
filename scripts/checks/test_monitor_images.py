@@ -40,7 +40,7 @@ class MonitorImagesTests(unittest.TestCase):
     def test_candidates_follow_admission_source_priority_and_failed_source_retention(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)
-            rows = [listing("snif", "3", image="https://shop.example/snif.jpg"),
+            rows = [listing("eshop", "3", image="https://shop.example/eshop.jpg"),
                     listing("skroutz", "2", image="https://b.scdn.gr/images/sku_main_images/2.jpg"),
                     listing("bestprice", "1", image="https://a.scdn.gr/pstatic.gr/best.jpg"),
                     listing("bestprice", "4", "Dell Single Monitor Arm - MSA20", "https://example.com/arm.jpg"),
@@ -57,7 +57,7 @@ class MonitorImagesTests(unittest.TestCase):
             self.assertEqual(mn.update_history({}, rows, "2026-11-10", CAT.model_key), history)
             self.assertEqual(json.loads((out / "image_urls.json").read_text(encoding="utf-8")), {
                 key: ["https://a.scdn.gr/pstatic.gr/best.jpg", "https://b.scdn.gr/images/sku_main_images/2.jpg",
-                      "https://shop.example/snif.jpg", "https://previous.example/dell.jpg"],
+                      "https://previous.example/dell.jpg"],
                 retained: ["https://previous.example/asus.jpg"]})
             rejected = json.loads((out / "rejected.json").read_text(encoding="utf-8"))["listings"]
             self.assertEqual([row["id"] for row in rejected], ["bestprice:4"])

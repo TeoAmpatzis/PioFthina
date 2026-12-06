@@ -20,9 +20,15 @@ import urllib.parse
 import http_client as http
 from categories import Category
 from normalize import now_iso
-from sources.snif import PREFIX
 
 BASE = "https://shopflix.gr"
+# Category words some shops put first ("Κάρτα Γραφικών Gigabyte …"); stripped so the shared normalizers see "<vendor> <model> …".
+PREFIX = re.compile(
+    r"^(?:(?:Κ[άα]ρτα\s+[Γγ]ραφικ[ώω]ν|VGA|Επεξεργαστής|CPU|Μητρική(?:\s+Κάρτα)?|Motherboard|"
+    r"Μνήμη(?:\s+RAM)?|Τροφοδοτικό(?:\s+Υπολογιστή)?|PSU|Κουτί(?:\s+Υπολογιστή)?|Θήκη(?:\s+Υπολογιστή)?|"
+    r"Ανεμιστήρας(?:\s+Κουτιού)?|Case\s+Fans?|Ψύκτρα(?:\s+Επεξεργαστή)?|Υδρόψυξη(?:\s+Επεξεργαστή)?|PCI-?E)\s+)+",
+    re.I,
+)
 INDEX = "prod_GR_spryker"
 FACET = "string-facet.facet-map.categoryLinks"
 VENDOR_FACET = "string-facet.facet-map.vendorName"

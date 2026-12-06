@@ -7,7 +7,6 @@ export const SOURCES: Record<SourceName, { label: string; badge: string }> = {
   // A shop, not an aggregator: its listings are its own products and prices.
   eshop: { label: 'e-shop.gr', badge: 'bg-eshop-bg text-eshop-fg' },
   shopflix: { label: 'Shopflix', badge: 'bg-shopflix-bg text-shopflix-fg' },
-  snif: { label: 'Snif', badge: 'bg-snif-bg text-snif-fg' },
 };
 
 export const SOURCE_NAMES = Object.keys(SOURCES) as SourceName[];

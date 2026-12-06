@@ -62,7 +62,7 @@ These run over the real data of each enabled category, so a new one joins them o
 
 ## Run time
 
-Measured for mice: about 6 minutes more in the `scrape-shops` prices job (BestPrice 176 list pages, Snif 62) plus 60 BestPrice shipping pages per run, and 3.5 minutes of Skroutz list reading (84 pages). The prices job took 60 minutes of its 90 with mice.
+Measured for mice: about 6 minutes more in the `scrape-shops` prices job (BestPrice 176 list pages) plus 60 BestPrice shipping pages per run, and 3.5 minutes of Skroutz list reading (84 pages). The prices job took 60 minutes of its 90 with mice.
 
 ## Taking a category back
 

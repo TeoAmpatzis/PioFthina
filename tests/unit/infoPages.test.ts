@@ -78,9 +78,9 @@ describe('info pages', () => {
     for (const r of rows) for (const c of r as Both[]) for (const lang of ['el', 'en'] as const) expect(c[lang].split('\n')[0].length, c[lang]).toBeLessThan(260);
   });
 
-  it('About: 5 sources named, free without an account, photo removal in 1–2 days, nothing about other sites or 24 hours', () => {
+  it('About: 4 sources named, free without an account, photo removal in 1–2 days, nothing about other sites or 24 hours', () => {
     const el = all(ABOUT, 'el');
-    for (const s of ['Skroutz', 'BestPrice', 'Snif', 'Shopflix', 'e-shop.gr', 'Δωρεάν, χωρίς λογαριασμό', 'συνήθως μέσα σε 1–2 ημέρες', 'Ιστορικό τιμών έως ένα χρόνο']) expect(el).toContain(s);
+    for (const s of ['Skroutz', 'BestPrice', 'Shopflix', 'e-shop.gr', 'Δωρεάν, χωρίς λογαριασμό', 'συνήθως μέσα σε 1–2 ημέρες', 'Ιστορικό τιμών έως ένα χρόνο']) expect(el).toContain(s);
     for (const s of ['24 ώρες', 'για πάντα', 'διαφημίσεις']) expect(el).not.toContain(s);
     expect(all(ABOUT, 'en')).toContain('usually within 1–2 days');
   });

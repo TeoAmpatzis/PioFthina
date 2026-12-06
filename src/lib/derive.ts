@@ -767,7 +767,7 @@ export const MAX_DROP = 0.3;
  * the live site unreachable): about half of the 2026-10-01 counts.
  */
 export const MIN_MODELS: Record<Category, number> = {
-  laptops: 1890, // half of 3789 models from the 2026-12-06 trial (Skroutz, BestPrice, Shopflix, e-shop; Snif not reachable locally); see docs/laptops/LAPTOPS_DATA_REVIEW.md
+  laptops: 1890, // half of 3789 models from the 2026-12-06 trial (Skroutz, BestPrice, Shopflix, e-shop); see docs/laptops/LAPTOPS_DATA_REVIEW.md
   mousepad: 1716, // half of 3432 models (all five sources, data of 2026-11-16); see docs/peripherals/MOUSEPAD_DATA_REVIEW.md
   headphones: 4900, // half of 9861 models from the first four-shop scrape of 2026-11-14 (Skroutz not yet in); see docs/peripherals/HEADPHONES_DATA_REVIEW.md
   mouse: 2515, // of 5031 (first collection from the three sources, 2026-11-12: scrape 43203669607, scrape-shops 43162578473)

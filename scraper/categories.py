@@ -32,8 +32,6 @@ class Category:
     # e-shop.gr lists as (path, category name): `<path>?offset=N&table=PER&category=<name>`.
     # The path matters — the generic `ypologistes-list` ignores `offset` (see sources/eshop.py).
     eshop_categories: tuple[tuple[str, str], ...] = ()
-    # snif.gr category ids: `https://www.snif.gr/category/<id>/?page=N` (see sources/snif.py).
-    snif_categories: tuple[str, ...] = ()
     # shopflix.gr categories as their Algolia facet value, "<name>*:::*/c/<id>/<slug>" (see sources/shopflix.py).
     shopflix_categories: tuple[str, ...] = ()
     # Shopflix seller names whose listings are never fetched (see sources/shopflix.py).
@@ -72,7 +70,6 @@ CATEGORIES = {
     "gpu": Category(
         name="gpu",
         shopflix_categories=("Κάρτες Γραφικών*:::*/c/3215/kartes-grafikon",),
-        snif_categories=("192112",),
         skroutz_paths=("/c/55/kartes-grafikwn.html",),
         bestprice_paths=("/cat/2613/kartes-grafikwn.html",),
         make_listing=normalize.make_listing,
@@ -85,7 +82,6 @@ CATEGORIES = {
     "cpu": Category(
         name="cpu",
         shopflix_categories=("Επεξεργαστές*:::*/c/3147/epeksergastes",),
-        snif_categories=("192111",),
         skroutz_paths=("/c/32/cpu-epeksergastes.html",),
         bestprice_paths=("/cat/2606/epeksergastes.html",),
         make_listing=normalize_cpu.make_listing,
@@ -97,7 +93,6 @@ CATEGORIES = {
     "mobo": Category(
         name="mobo",
         shopflix_categories=("Μητρικές Κάρτες*:::*/c/3232/mitrikes-kartes",),
-        snif_categories=("192115",),
         skroutz_paths=("/c/31/motherboards-mhtrikes.html",),
         # ~850 products: sliced by RAM slot count, which also tags each board with it.
         bestprice_paths=tuple(f"/cat/2611/motherboards/f/865_{f}.html" for f, _ in MOBO_SLOTS),
@@ -113,7 +108,6 @@ CATEGORIES = {
     "ram": Category(
         name="ram",
         shopflix_categories=("Μνήμες RAM*:::*/c/3126/mnimes-ram",),
-        snif_categories=("192118",),
         skroutz_paths=("/c/56/mnhmes-pc-ram.html",),
         # ~2000 products: sliced by capacity filter (every product has one).
         bestprice_paths=tuple(
@@ -130,7 +124,6 @@ CATEGORIES = {
     "psu": Category(
         name="psu",
         shopflix_categories=("Τροφοδοτικά Υπολογιστή*:::*/c/3238/trofodotika-ypologisti",),
-        snif_categories=("192117",),
         skroutz_paths=("/c/30/psu-trofodotika.html",),
         # ~1200 products: sliced by wattage filter.
         bestprice_paths=tuple(
@@ -147,7 +140,6 @@ CATEGORIES = {
     "case": Category(
         name="case",
         shopflix_categories=("Κουτιά Υπολογιστών*:::*/c/3225/koytia-ypologiston",),
-        snif_categories=("192114",),
         skroutz_paths=("/c/28/cases-koutia.html",),
         # ~2050 products: sliced by price (BestPrice's ?min/?max are in cents).
         bestprice_paths=tuple(
@@ -163,7 +155,6 @@ CATEGORIES = {
     "fan": Category(
         name="fan",
         shopflix_categories=("Case Fans*:::*/c/4899/case-fans",),
-        snif_categories=("19211033",),
         skroutz_paths=("/c/674/case-fans.html",),
         # ~1400 products: sliced by price (cents).
         bestprice_paths=tuple(
@@ -177,7 +168,6 @@ CATEGORIES = {
     "cooler": Category(
         name="cooler",
         shopflix_categories=("Ψύκτρες Επεξεργαστών*:::*/c/4906/psyktres-epeksergaston", "Υδρόψυξη*:::*/c/4886/ydropsyksi",),
-        snif_categories=("19211032", "19211031"),
         # Air coolers + water cooling (AIOs; custom-loop parts are dropped by the normalizer).
         skroutz_paths=("/c/673/cpu-fans.html", "/c/677/water-cooling.html"),
         bestprice_paths=("/cat/2614/psyktres-epeksergaston.html", "/cat/8397/ydropsyksi.html"),
@@ -189,7 +179,6 @@ CATEGORIES = {
     "storage": Category(
         name="storage",
         shopflix_categories=("SSD Σκληροί Δίσκοι*:::*/c/5228/ssd-skliroi-diskoi", "HDD Σκληροί Δίσκοι*:::*/c/5269/hdd-skliroi-diskoi"),
-        snif_categories=("1921161", "1921162"),
         # Skroutz shows one "family" card for all capacities of most SSDs; its capacity filter pages
         # show each capacity as its own card (~1270 SSDs vs 759 cards on the plain list). The plain
         # SSD list is kept for capacities between the filters (800GB, 1.6TB…). Internal HDDs: c/1715.
@@ -230,7 +219,6 @@ CATEGORIES = {
             for q in ("max=9999", "min=10000&max=14999", "min=15000&max=19999", "min=20000&max=29999",
                       "min=30000&max=49999", "min=50000&max=99999", "min=100000")
         ),
-        snif_categories=("19197",),
         make_listing=normalize_monitor.make_listing,
         model_key=lambda l: l["chip"],
         settle=normalize_monitor.settle,
@@ -244,7 +232,6 @@ CATEGORIES = {
         name="mouse",
         skroutz_paths=("/c/1865/gaming_pontikia.html", "/c/69/mice.html"),
         skroutz_tags=({"gaming": True}, {"gaming": False}),
-        snif_categories=("1919852",),
         # Trial 2026-11-12: e-shop 636 products on 64 pages (its one list holds gaming and plain mice), Shopflix 4,036.
         eshop_categories=(("ypologistes-pontikia-list", "ΠΟΝΤΙΚΙΑ"),),
         shopflix_categories=("Ποντίκια*:::*/c/4764/pontikia", "Gaming Ποντίκια*:::*/c/3253/gaming-pontikia"),
@@ -282,7 +269,6 @@ CATEGORIES = {
                 "min=2000&max=2249", "min=2250&max=2499", "min=2500&max=2999", "min=3000&max=3999", "min=4000&max=4999",
                 "min=5000&max=7499", "min=7500&max=9999", "min=10000&max=19999", "min=20000")),
         ),
-        snif_categories=("1819012",),
         eshop_categories=(("ixos-eikona-akoustika-headphones-list", "ΑΚΟΥΣΤΙΚΑ"),
                           ("tilepikoinonies-bluetooth-handsfree-list", "BLUETOOTH HEADSET", "TEL")),
         shopflix_categories=("Ακουστικά Bluetooth*:::*/c/1807/bluetooth-handsfree", "Headphones*:::*/c/2468/headphones",
@@ -310,7 +296,6 @@ CATEGORIES = {
             "min=1000&max=1079", "min=1081&max=1199", "min=1200&max=1499", "min=1500&max=1999", "min=2000&max=2499",
             "min=2500&max=2999", "min=3000&max=3999", "min=4000&max=4999", "min=5000&max=6999", "min=7000&max=9999",
             "min=10000&max=19999", "min=20000")),
-        snif_categories=("1919853",),
         eshop_categories=(("ypologistes-mousepads-list", "MOUSEPAD"),),
         shopflix_categories=("Mousepads*:::*/c/4743/mouse-pads",),
         # Koupakoupa: 2,146 of Shopflix's 4,009 mousepads, all on 11.80 EUR.
@@ -327,14 +312,12 @@ CATEGORIES = {
     "laptops": Category(
         name="laptops",
         # Verified 2026-12-06: Skroutz c/25 has 2,204 products (60 per page); BestPrice cat/2591 is cut into price slices (cents)
-        # that each stay under 50 pages (2 to 28 pages, 160 in all); Shopflix c/2676 has 1,952; Snif 191941 (read from its URLs:
-        # snif.gr answers 403 from a desktop PC); e-shop.gr lists them under ypologistes-laptops-list.
+        # that each stay under 50 pages (2 to 28 pages, 160 in all); Shopflix c/2676 has 1,952; e-shop.gr lists them under ypologistes-laptops-list.
         skroutz_paths=("/c/25/laptop.html",),
         bestprice_paths=tuple(f"/cat/2591/laptops.html?{q}" for q in (
             "max=29999", "min=30000&max=49999", "min=50000&max=59999", "min=60000&max=69999", "min=70000&max=79999",
             "min=80000&max=99999", "min=100000&max=129999", "min=130000&max=179999", "min=180000&max=219999",
             "min=220000&max=269999", "min=270000&max=349999", "min=350000")),
-        snif_categories=("191941",),
         eshop_categories=(("ypologistes-laptops-list", "ΦΟΡΗΤΟΙ ΥΠΟΛΟΓΙΣΤΕΣ"),),
         shopflix_categories=("Laptops*:::*/c/2676/laptops",),
         make_listing=normalize_laptop.make_listing,

@@ -26,6 +26,7 @@ import { conflicts } from './src/data/validate/conflicts';
 import { compatFiles } from './src/lib/compatBuild';
 import { builderFiles, checkData, detailFile, listFile, manifest, modelChunks, searchFile, searchOffersFile, withMakerTables, type CategoryInput, type ImageLookup } from './src/lib/derive';
 import { photoId } from './src/lib/images';
+import { SOURCE_NAMES } from './src/lib/sources';
 import { aliasFile, type AliasSource, type SlugOf } from './src/data/modelAliases';
 import { nameSlug } from './src/lib/slug';
 import { modelChunkPath } from './src/lib/modelData';
@@ -47,8 +48,15 @@ const readJson = <T>(path: string, fallback: T): T => {
 function readInputs(): Partial<Record<Category, CategoryInput>> {
   const out: Partial<Record<Category, CategoryInput>> = {};
   for (const cat of CATEGORY_IDS) {
-    const latest = readJson<Latest | null>(join(DATA_DIR, cat, 'latest.json'), null);
-    if (!latest) continue;
+    const raw = readJson<Latest | null>(join(DATA_DIR, cat, 'latest.json'), null);
+    if (!raw) continue;
+    // A source that is no longer scraped (Snif, 2026-12-06) is dropped until the next scrape rewrites the file.
+    const known = new Set<string>(SOURCE_NAMES);
+    const latest: Latest = {
+      ...raw,
+      listings: raw.listings.filter((l) => known.has(l.source)),
+      sources: Object.fromEntries(Object.entries(raw.sources).filter(([s]) => known.has(s))) as Latest['sources'],
+    };
     out[cat] = {
       latest,
       history: readJson<History>(join(DATA_DIR, cat, 'history.json'), {}),

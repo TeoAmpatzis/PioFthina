@@ -10,7 +10,7 @@ import merge_history
 from categories import CATEGORIES
 from category_ids import CATEGORY_IDS
 
-SOURCE_NAMES = ("skroutz", "bestprice", "snif", "shopflix", "eshop")
+SOURCE_NAMES = ("skroutz", "bestprice", "shopflix", "eshop")
 
 
 class CapabilityTests(unittest.TestCase):
@@ -19,7 +19,7 @@ class CapabilityTests(unittest.TestCase):
         self.assertEqual(CATEGORY_IDS[-4:], ('mouse', 'headphones', 'mousepad', 'laptops'))
         for source in SOURCE_NAMES:
             for op in capabilities.OPERATIONS:
-                expected = source in ('bestprice', 'snif') or op == capabilities.LISTS
+                expected = source == 'bestprice' or op == capabilities.LISTS
                 with self.subTest(source=source, operation=op):
                     self.assertEqual(capabilities.supports(source, 'mouse', op), expected)
                     self.assertEqual(capabilities.supports(source, 'monitor', op), expected)

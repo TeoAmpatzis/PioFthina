@@ -3,7 +3,7 @@ import { CATEGORY_LIST } from './routes';
 import { SOURCE_NAMES } from './sources';
 import type { Category, SourceName } from '../types';
 
-/** `sources`: only offers of these sources (the «Πηγή» filter, `?source=skroutz&source=snif`); absent = all. */
+/** `sources`: only offers of these sources (the «Πηγή» filter, `?source=skroutz&source=eshop`); absent = all. */
 export interface SearchState { q: string; cat?: Category; sources?: SourceName[]; min?: number; max?: number; sort: 'relevance' | 'price-asc' | 'price-desc'; page: number }
 /** A result: `price` is the cheapest price of the chosen sources, `offers` and `sources` count what the filter leaves. */
 export type Row = Hit & { cat: Category; offers: number; sources: number };

@@ -3,7 +3,7 @@ name: scrape-shops
 # Every source except Skroutz, for every category except the peripherals (scrape-peripherals.yml), on GitHub's own runners (Skroutz's Cloudflare blocks them; see scrape.yml).
 # Two jobs, one after the other: prices (list pages and shipping) are committed first, spec pages after.
 # Every phase is one line of requests to BestPrice, so the jobs never run side by side and there is no
-# job per category (docs/superpowers/plans/2026-11-11-scraper-run-split.md).
+# job per category.
 # Add a new source: list it in --only in BOTH jobs (scripts/checks/test_workflows.py checks they agree).
 on:
   schedule:
@@ -66,7 +66,7 @@ jobs:
       - name: Scrape prices
         env:
           SCRAPER_PROXY: socks5h://127.0.0.1:40000
-        run: python -u scraper/main.py --only bestprice --only eshop --only shopflix --only snif --skip-category monitor --skip-category mouse --skip-category headphones --skip-category mousepad --skip-category laptops --no-shipping --specs-budget 0 --makers-budget 0
+        run: python -u scraper/main.py --only bestprice --only eshop --only shopflix --skip-category monitor --skip-category mouse --skip-category headphones --skip-category mousepad --skip-category laptops --no-shipping --specs-budget 0 --makers-budget 0
 
       - name: Commit data
         uses: ./.github/actions/commit-data
@@ -110,7 +110,7 @@ jobs:
       - name: Collect specs
         env:
           SCRAPER_PROXY: socks5h://127.0.0.1:40000
-        run: python -u scraper/main.py --specs-only --only bestprice --only eshop --only shopflix --only snif --skip-category monitor --skip-category mouse --skip-category headphones --skip-category mousepad --skip-category laptops --specs-budget 60
+        run: python -u scraper/main.py --specs-only --only bestprice --only eshop --only shopflix --skip-category monitor --skip-category mouse --skip-category headphones --skip-category mousepad --skip-category laptops --specs-budget 60
 
       - name: Commit data
         uses: ./.github/actions/commit-data
