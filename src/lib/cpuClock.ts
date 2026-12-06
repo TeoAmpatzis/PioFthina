@@ -1,6 +1,6 @@
 // Clock speed of a processor. The shops' data has no clock field, but their titles state it ("AMD Ryzen 7 5700X Tray 3.40GHz",
 // "Core i5-12400F 2.5 GHz"), so it is read from the titles of a model's listings (like threads, src/lib/cpuThreads.ts).
-// Titles state the base clock (some shops the boost); the lowest value that most listings agree on wins, null when none state one.
+// Titles state the base clock, some the boost: the spec shows what they state (a range when they differ).
 
 const GHZ = /(?<![\d.,])(\d{1,2}(?:[.,]\d{1,3})?)\s*GHz\b/i;
 
@@ -12,14 +12,9 @@ export function titleClockGhz(title: string): number | null {
   return v >= 0.8 && v <= 6.5 ? v : null;
 }
 
-/** The clock most listing titles state (ties: the lower one, the base clock); null when no title states one. */
-export function cpuClockGhz(titles: string[]): number | null {
-  const count = new Map<number, number>();
-  for (const t of titles) {
-    const v = titleClockGhz(t);
-    if (v != null) count.set(v, (count.get(v) ?? 0) + 1);
-  }
-  let best: number | null = null;
-  for (const [v, n] of count) if (best == null || n > count.get(best)! || (n === count.get(best) && v < best)) best = v;
-  return best;
+/** The clocks the titles of a model's listings state, [lowest, highest] (equal when they agree); null when no title states one.
+ *  Intel hybrids are listed with E-core, P-core and boost clocks, so disagreeing titles give a range, never a guess. */
+export function cpuClockGhz(titles: string[]): [number, number] | null {
+  const v = titles.map(titleClockGhz).filter((x): x is number => x != null);
+  return v.length ? [Math.min(...v), Math.max(...v)] : null;
 }

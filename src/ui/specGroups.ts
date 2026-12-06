@@ -148,11 +148,11 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
     const tdp = pick(ls, (l) => l.tdp);
     const cores = pick(ls, (l) => l.cores);
     const threads = threadsOf(ls, cores);
-    const clock = clockOf(ls);
+    const clock = clockOf(lang, ls);
     return [
       ['general', w(lang, 'Πυρήνες', 'Cores'), cores == null ? null : String(cores)],
       ['general', w(lang, 'Νήματα', 'Threads'), threads == null ? null : String(threads)],
-      ['general', w(lang, 'Ρολόι', 'Clock speed'), clock == null ? null : `${num(lang, clock, 2)} GHz`],
+      ['general', w(lang, 'Ρολόι', 'Clock speed'), clock],
       ['general', w(lang, 'Συσκευασία', 'Packaging'), pick(ls, (l) => l.packaging)],
       ['general', w(lang, 'Ενσωματωμένα γραφικά', 'Integrated graphics'), yesNo(lang, pick(ls, (l) => l.igpu))],
       ['general', w(lang, 'Ψύκτρα στο κουτί', 'Cooler in the box'), yesNo(lang, pick(ls, (l) => l.coolerIncluded))],

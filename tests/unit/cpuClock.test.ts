@@ -10,9 +10,9 @@ describe('cpuClock', () => {
     expect(titleClockGhz('Something 12.3456 GHz')).toBeNull();
     expect(titleClockGhz('x 123.5GHz')).toBeNull();
   });
-  it('takes the value most titles state, the lower on a tie', () => {
-    expect(cpuClockGhz(['a 3.5GHz', 'b 3.5GHz', 'c 5.0GHz'])).toBe(3.5);
-    expect(cpuClockGhz(['a 5.0GHz', 'b 3.7GHz'])).toBe(3.7);
+  it('gives one value when titles agree, a range when they differ', () => {
+    expect(cpuClockGhz(['a 3.5GHz', 'b 3.5GHz'])).toEqual([3.5, 3.5]);
+    expect(cpuClockGhz(['a 5.0GHz', 'b 3.7GHz', 'c'])).toEqual([3.7, 5]);
     expect(cpuClockGhz(['a', 'b'])).toBeNull();
   });
 });

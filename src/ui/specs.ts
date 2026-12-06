@@ -36,8 +36,11 @@ export type L<T> = T[];
 export const pick = <T, V>(ls: L<T>, f: (l: T) => V | null | undefined) => mostCommon(ls.map(f));
 /** A CPU model's threads (src/lib/cpuThreads.ts): its listings' titles, else the chip's line and the model's cores. */
 export const threadsOf = (ls: CpuListing[], cores: number | null) => (ls.length ? cpuThreads(ls[0].chip, cores, ls.map((l) => l.title)) : null);
-/** A CPU model's clock in GHz (src/lib/cpuClock.ts): what its listings' titles state. */
-export const clockOf = (ls: CpuListing[]) => (ls.length ? cpuClockGhz(ls.map((l) => l.title)) : null);
+/** "3,8 GHz" or "3,6–5,2 GHz" (src/lib/cpuClock.ts); null when no title states a clock. */
+export const clockOf = (lang: Lang, ls: CpuListing[]) => {
+  const c = ls.length ? cpuClockGhz(ls.map((l) => l.title)) : null;
+  return c == null ? null : `${c[0] === c[1] ? num(lang, c[0], 2) : `${num(lang, c[0], 2)}–${num(lang, c[1], 2)}`} GHz`;
+};
 export const w = (lang: Lang, el: string, en: string) => (lang === 'el' ? el : en);
 export const mm = (lang: Lang, n: number | null) => (n == null ? null : `${num(lang, n)} mm`);
 /** "μήκος 300 mm": a labelled value, or null when unknown. */
@@ -96,7 +99,7 @@ const SPECS: { [C in Category]: (ls: BaseListing[], lang: Lang) => Spec[] } = {
     const ls = raw as L<CpuListing>;
     const cores = pick(ls, (l) => l.cores);
     const threads = threadsOf(ls, cores);
-    const clock = clockOf(ls);
+    const clock = clockOf(lang, ls);
     const igpu = pick(ls, (l) => l.igpu);
     const tdp = pick(ls, (l) => l.tdp);
     return [
@@ -104,7 +107,7 @@ const SPECS: { [C in Category]: (ls: BaseListing[], lang: Lang) => Spec[] } = {
       { label: 'socket', value: pick(ls, (l) => l.socket) },
       { label: w(lang, 'γραφικά', 'graphics'), value: igpu == null ? null : igpu ? w(lang, 'με γραφικά', 'with graphics') : w(lang, 'χωρίς γραφικά', 'no graphics') },
       { label: 'TDP', value: tdp == null ? null : `TDP ${tdp} W` },
-      { label: w(lang, 'ρολόι', 'clock'), value: clock == null ? null : `${num(lang, clock, 2)} GHz` },
+      { label: w(lang, 'ρολόι', 'clock'), value: clock },
     ];
   },
   mobo: (raw, lang) => {
