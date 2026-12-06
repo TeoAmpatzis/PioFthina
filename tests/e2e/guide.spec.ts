@@ -250,6 +250,7 @@ test('phone: a non-empty compare tray stays out of the guide, so Πίσω and Σ
   await page.setViewportSize({ width: 360, height: 780 });
   await open(page, '/gpu');
   await page.locator('[data-product-key] [data-compare-ref]').first().click({ timeout: 20_000 });
+  await page.locator('[data-product-key] [data-compare-ref]').nth(1).click(); // on a phone the tray waits for a second item
   await expect(page.locator('[data-compare-tray]')).toBeVisible();
   await page.goto('/guide?gstep=what');
   await expect(title(page)).toHaveText('Ολόκληρο PC ή ένα εξάρτημα;');

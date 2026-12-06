@@ -49,11 +49,14 @@ jobs:
           PATHS: ${{ inputs.paths }}
         run: |
           mkdir -p shots
+          # A cold Safari makes the first openurl time out (code 60): start it, wait, and retry each open.
+          xcrun simctl launch "$UDID" com.apple.mobilesafari || true
+          sleep 20
           i=0
           for p in $PATHS; do
             i=$((i+1))
             name=$(printf "%02d" "$i")$(echo "$p" | tr '/?=&' '____')
-            xcrun simctl openurl "$UDID" "$BASE$p"
+            for try in 1 2 3; do xcrun simctl openurl "$UDID" "$BASE$p" && break; sleep 10; done || true
             sleep 12
             xcrun simctl io "$UDID" screenshot "shots/$name.png" || true
           done
