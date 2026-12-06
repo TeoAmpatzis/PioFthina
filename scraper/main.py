@@ -453,6 +453,7 @@ def main() -> int:
     ap.add_argument("--specs-budget", type=int, help="product pages per site for specs (default: specs.BUDGET)")
     ap.add_argument("--makers-budget", type=int, default=makers.BUDGET, help="makers' product pages per maker")
     ap.add_argument("--specs-only", action="store_true", help="only backfill specs into the existing latest.json")
+    ap.add_argument("--shipping-only", action="store_true", help="only refresh price + shipping on the existing latest.json (shipping.yml)")
     ap.add_argument("--history-only", action="store_true", help="only import Skroutz price history into history.json")
     ap.add_argument("--history-budget", type=int, default=site_history.BUDGET, help="price_graph requests per category")
     args = ap.parse_args()
@@ -473,6 +474,13 @@ def main() -> int:
             if data and capabilities.supports("skroutz", cat.name, capabilities.HISTORY):
                 print(f"[{cat.name}] price history…")
                 site_history.enrich(cat.name, DATA_DIR / cat.name, data["listings"], cat.model_key, args.history_budget)
+        return 0
+    if args.shipping_only:
+        for cat in cats:
+            data = load_json(DATA_DIR / cat.name / "latest.json", None)
+            if data:
+                enrich_shipping(cat, data["listings"])
+                write_atomic(DATA_DIR / cat.name / "latest.json", json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         return 0
     budget = specs.BUDGET if args.specs_budget is None else {site: args.specs_budget for site in specs.BUDGET}
     if args.specs_only:

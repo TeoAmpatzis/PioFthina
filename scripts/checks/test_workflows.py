@@ -81,5 +81,15 @@ for line in (
 expect("the action reports the data commit", action.count('echo "data_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"') == 2)
 expect("no co-author line in data commits", "Co-Authored-By" not in action)
 
+# Shipping has its own run (2026-12-06, owner: every run under 30 minutes): the list jobs apply cached totals and fetch none.
+ship = read(".github/workflows/shipping.yml")
+ship_cmd = command(ship)
+expect("the list jobs fetch no shipping page", all("--no-shipping" in c for c in (prices_cmd, per_cmds[0])), (prices_cmd, per_cmds[0]))
+expect("shipping.yml only refreshes shipping, from BestPrice", "--shipping-only" in ship_cmd and re.findall(r"--only (\w+)", ship_cmd) == ["bestprice"] and ship.count("scraper/main.py") == 1, ship_cmd)
+expect("shipping.yml uses WARP, the shared queue and the commit action", "SCRAPER_PROXY: socks5h://127.0.0.1:40000" in ship and ACTION in ship
+       and re.search(r"^concurrency:\n  group: scrape\n  cancel-in-progress: false$", ship, re.M))
+expect("shipping.yml starts from the latest main and has a time limit", "ref: main" in ship and re.search(r"^    timeout-minutes: \d+$", ship, re.M))
+expect("shipping.yml runs on a schedule", re.search(r"^    - cron: ", ship, re.M))
+
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

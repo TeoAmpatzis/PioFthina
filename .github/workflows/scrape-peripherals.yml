@@ -68,7 +68,7 @@ jobs:
       - name: Scrape prices
         env:
           SCRAPER_PROXY: socks5h://127.0.0.1:40000
-        run: python -u scraper/main.py --only bestprice --only eshop --only shopflix --only snif --category monitor --category mouse --category headphones --category mousepad --category laptops --specs-budget 0 --makers-budget 0
+        run: python -u scraper/main.py --only bestprice --only eshop --only shopflix --only snif --category monitor --category mouse --category headphones --category mousepad --category laptops --no-shipping --specs-budget 0 --makers-budget 0
 
       - name: Commit data
         uses: ./.github/actions/commit-data

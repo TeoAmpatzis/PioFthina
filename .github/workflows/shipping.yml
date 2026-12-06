@@ -1,0 +1,57 @@
+name: shipping
+
+# BestPrice price + shipping refresh (the "best total" of each model) for every category, in its own run: the list jobs
+# (scrape-shops.yml, scrape-peripherals.yml) apply the cached totals and fetch none (--no-shipping), so they stay short.
+# 150 item pages at 3-5 s are about 15 minutes; six runs a day, in the gaps between the list runs. One line of requests to
+# BestPrice at a time: it shares the "scrape" queue with every other data workflow.
+on:
+  schedule:
+    - cron: "13 2,6,10,14,18,22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  shipping:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      # The latest main when the job starts, not the commit of the moment it was triggered (2026-09-30 data loss).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r scraper/requirements.txt
+
+      - name: Cloudflare WARP in proxy mode (only the scraper uses it)
+        run: |
+          curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+          sudo apt-get update -q && sudo apt-get install -y -q cloudflare-warp
+          sudo systemctl start warp-svc || true
+          sleep 5
+          warp-cli --accept-tos registration new
+          warp-cli --accept-tos mode proxy
+          warp-cli --accept-tos connect
+          sleep 8
+          warp-cli --accept-tos status | grep -q Connected
+
+      - name: Refresh price + shipping
+        env:
+          SCRAPER_PROXY: socks5h://127.0.0.1:40000
+        run: python -u scraper/main.py --shipping-only --only bestprice
+
+      - name: Commit data
+        uses: ./.github/actions/commit-data
+        with:
+          what: update shipping
