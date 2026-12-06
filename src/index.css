@@ -301,8 +301,12 @@ main.site-main:has(> .info-wrap) {
 .info-hero {
   position: relative;
   isolation: isolate;
-  background: var(--hero-bg);
+  /* Dark: no solid band, so the page's glows run on behind it (a solid band cut them off in a straight line at its bottom edge). */
+  background: transparent;
   border-bottom: 1px solid rgb(var(--line));
+}
+[data-theme='light'] .info-hero {
+  background: var(--hero-bg);
 }
 .info-hero__bg {
   position: absolute;
