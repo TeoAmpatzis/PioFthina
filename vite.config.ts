@@ -37,8 +37,22 @@ function notFoundPage(): Plugin {
   };
 }
 
+// The deployed build's id: the page carries it (__BUILD_ID__) and /version.json says which one is live (src/lib/updates.ts compares them).
+const BUILD_ID = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? String(Date.now());
+
+function buildVersion(): Plugin {
+  return {
+    name: 'pf-build-version',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ id: BUILD_ID }) });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), dataFiles(), notFoundPage()],
+  define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
+  plugins: [react(), dataFiles(), notFoundPage(), buildVersion()],
   // dist/.vite/manifest.json: scripts/checks/js-budget.mjs reads the page chunks from it.
   build: { manifest: true },
   // The dev server is reachable from other devices only on request (phone testing): DEV_HOST=1 npm run dev.

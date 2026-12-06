@@ -15,6 +15,9 @@ redirectLegacyLink();
 // The inline script in index.html set data-theme before first paint; this makes the device choice follow the device (a chunk of its own, after the first paint).
 afterFirstPaint(() => void import('./lib/theme').then((m) => m.initTheme()));
 
+// Tells a tab left open on an old build that a new one is live (a chunk of its own, after the first paint; production only).
+if (import.meta.env.PROD) afterFirstPaint(() => void import('./shell/UpdateNotice').then((m) => m.initUpdates()));
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {Preview ? (
