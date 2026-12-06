@@ -17,6 +17,12 @@ from categories import Category
 from normalize import now_iso
 
 BASE = "https://www.skroutz.gr"
+# Pause between list pages: 0.8-1.6 s (was 1.2-2.5 s) until Skroutz blocks a request, then the old pace for the rest of the run.
+FAST, SLOW = (0.8, 1.6), (1.2, 2.5)
+
+
+def _pause() -> None:
+    http.polite_sleep(*(SLOW if http.was_blocked("www.skroutz.gr") else FAST))
 MAX_PAGES = 100  # Skroutz c/435 (Bluetooth earbuds, headphones category) takes 80+ pages of 48
 
 
@@ -219,7 +225,7 @@ def fetch(cat: Category) -> list:
         seen: dict = {}
         for i, path in enumerate(cat.skroutz_paths):
             if i:
-                http.polite_sleep()
+                _pause()
             label = cat.name if len(cat.skroutz_paths) == 1 else f"{cat.name}{i + 1}"
             found: dict = {}
             fetch_category(s, BASE + path, label, cat, scraped_at, found)
@@ -264,4 +270,4 @@ def fetch_category(s, category: str, label: str, cat: Category, scraped_at: str,
         if len(targets) != 1:
             raise RuntimeError("Ambiguous Skroutz pagination links")
         url = targets.pop()
-        http.polite_sleep()
+        _pause()
