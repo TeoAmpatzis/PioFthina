@@ -2297,7 +2297,7 @@
    "packaging": null,
    "igpu": true,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 125,
    "shipping": null,
    "total": null,
@@ -4882,7 +4882,7 @@
    "packaging": null,
    "igpu": true,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
-   "coolerIncluded": null,
+   "coolerIncluded": true,
    "tdp": 65,
    "shipping": null,
    "total": null,
@@ -7594,7 +7594,7 @@
    "packaging": null,
    "igpu": false,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
-   "coolerIncluded": null,
+   "coolerIncluded": true,
    "tdp": 219,
    "shipping": null,
    "total": null,
@@ -7850,7 +7850,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -7870,7 +7870,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -7890,7 +7890,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -7909,8 +7909,8 @@
    "packaging": null,
    "igpu": false,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": false,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -7930,7 +7930,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -7950,7 +7950,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 125,
    "shipping": 0.0,
    "total": 359.89,
    "merchant": "e-shop.gr"
@@ -7970,7 +7970,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null
+   "tdp": 125
   },
   {
    "id": "bestprice:2162728772",
@@ -8943,7 +8943,7 @@
    "packaging": null,
    "igpu": true,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
-   "coolerIncluded": null,
+   "coolerIncluded": true,
    "tdp": 219,
    "shipping": null,
    "total": null,
@@ -15780,7 +15780,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -15800,7 +15800,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -15820,7 +15820,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -15840,7 +15840,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -15860,7 +15860,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -15879,8 +15879,8 @@
    "packaging": null,
    "igpu": true,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": true,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -16764,8 +16764,8 @@
    "packaging": null,
    "igpu": true,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": false,
+   "tdp": 105,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -16785,7 +16785,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 105,
    "shipping": 0.0,
    "total": 153.0,
    "merchant": "EasyOffers"
@@ -16805,7 +16805,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 105,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -16825,7 +16825,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 105,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -16845,7 +16845,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 105,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -16865,7 +16865,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 105,
    "shipping": 0.0,
    "total": 172.9,
    "merchant": "e-shop.gr"
@@ -20297,7 +20297,7 @@
    "packaging": null,
    "igpu": false,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 105,
    "shipping": null,
    "total": null,
@@ -20591,7 +20591,7 @@
    "packaging": null,
    "igpu": true,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 65,
    "shipping": null,
    "total": null,
@@ -22404,7 +22404,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22423,8 +22423,8 @@
    "packaging": null,
    "igpu": false,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": false,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22444,7 +22444,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22464,7 +22464,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": null,
-   "tdp": null
+   "tdp": 350
   },
   {
    "id": "bestprice:2162829111",
@@ -22481,7 +22481,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22501,7 +22501,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:33:55+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22521,7 +22521,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-07T13:55:21+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
