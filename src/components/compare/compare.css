@@ -744,7 +744,7 @@ button.cmp-sugg__i:hover {
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: thin;
-    scrollbar-color: rgb(var(--line-strong)) transparent;
+    scrollbar-color: rgb(var(--brand-grad-from) / 0.6) transparent;
   }
   .cmp-table {
     flex: 1 0 auto;

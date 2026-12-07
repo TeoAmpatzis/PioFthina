@@ -1507,7 +1507,7 @@ main.site-main:has(> .home-page) {
 .home-tile > a,
 .home-build {
   box-shadow: var(--slab-shadow);
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
 .home-tile > a:hover,
 .home-build:hover {
@@ -1520,7 +1520,7 @@ main.site-main:has(> .home-page) {
 }
 .home-chip {
   box-shadow: var(--key-shadow);
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base), background-color var(--motion-base), color var(--motion-base);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
 .home-chip:hover {
   box-shadow: var(--key-shadow-hover);
@@ -1539,7 +1539,7 @@ main.site-main:has(> .home-page) {
 .home-uses button:not([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current], [aria-expanded='true']),
 .home-presets button:not([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current], [aria-expanded='true']) {
   box-shadow: var(--key-shadow);
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base), background-color var(--motion-base), color var(--motion-base);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
 .home-uses button:not([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current], [aria-expanded='true']):hover,
 .home-presets button:not([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current], [aria-expanded='true']):hover {
@@ -1555,7 +1555,7 @@ main.site-main:has(> .home-page) {
 .home-uses button[aria-checked='true'],
 .home-presets button[aria-pressed='true'] {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 20px -10px rgb(var(--brand-grad-from) / 0.7);
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
 .home-uses button:active,
 .home-presets button:active {
@@ -1567,7 +1567,7 @@ main.site-main:has(> .home-page) {
 .home-see,
 .home-banner-cta {
   box-shadow: var(--key-shadow);
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
 .home-guide:hover,
 .home-see:hover,
@@ -1583,8 +1583,16 @@ main.site-main:has(> .home-page) {
 }
 .home-finder-card {
   box-shadow: var(--slab-shadow);
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
 .home-finder-card:hover {
   box-shadow: var(--slab-shadow-hover);
+}
+
+/* Home panels: the same depth as the rest of the site. */
+.home-tool,
+.home-panel,
+.home-deal,
+.home-banner {
+  box-shadow: var(--slab-shadow);
 }

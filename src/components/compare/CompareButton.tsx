@@ -1,4 +1,4 @@
-import { Check, Scale } from 'lucide-react';
+import { Check, GitCompareArrows } from 'lucide-react';
 import { tr, useLang } from '../../lib/i18n';
 import { COMPARE_ENABLED } from '../../lib/compare/flag';
 import { encodeRef, isComparable, type CompareRef } from '../../lib/compare/refs';
@@ -20,7 +20,7 @@ export function CompareButton({ item, name, iconOnly = false }: { item: CompareR
   return (
     <Button
       size="sm"
-      icon={on ? Check : Scale}
+      icon={on ? Check : GitCompareArrows}
       iconOnly={iconOnly}
       aria-pressed={on}
       title={iconOnly ? label : undefined}

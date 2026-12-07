@@ -797,3 +797,10 @@
   box-shadow: var(--key-shadow-press);
   transition-duration: calc(var(--motion-fast) * 0.75), calc(var(--motion-fast) * 0.75), var(--motion-base), var(--motion-base), var(--motion-base);
 }
+
+/* Product panels: the same depth as the rest of the site. */
+.product-stage,
+.product-group,
+.product-stat {
+  box-shadow: var(--slab-shadow);
+}

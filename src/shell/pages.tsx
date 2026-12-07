@@ -31,8 +31,8 @@ export function Tiles({ current, counts, cats }: { current?: Current; counts?: P
             <a
               href={href.category(cat)}
               aria-current={here ? 'page' : undefined}
-              className={`flex h-full min-h-20 items-center gap-3 rounded-xl border p-4 ${
-                here ? 'border-accent bg-brand-subtle text-accent' : 'border-edge bg-panel text-fg shadow-[var(--shadow-1)] hover:border-edge-hover hover:bg-hover'
+              className={`parts-tile flex h-full min-h-20 items-center gap-3 rounded-xl border p-4 ${
+                here ? 'border-accent bg-brand-subtle text-accent' : 'border-edge bg-panel text-fg shadow-[var(--slab-shadow)] hover:border-edge-hover hover:bg-hover'
               }`}
             >
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[rgb(255_243_234)] ring-1 ring-inset ring-[rgb(var(--p)/.25)]"><CategoryArt cat={cat as ArtCategory} size={40} /></span>
@@ -57,12 +57,13 @@ export function Tiles({ current, counts, cats }: { current?: Current; counts?: P
  */
 export function PartsPage({ current, counts }: { current?: Current; counts?: Partial<Record<Category, number>> }) {
   const lang = useLang();
+  const title = tr(lang, SHELL.allCategories);
   // On phones every family starts open (13 categories one tap away); a tap folds one.
   const [closed, setClosed] = useState<Family['id'][]>([]);
   return (
     <div className="flex flex-col gap-5">
       <Breadcrumbs items={[{ label: tr(lang, UI.home), href: '/' }, { label: tr(lang, SHELL.allCategories) }]} />
-      <h1 className="text-2xl font-semibold tracking-tight">{tr(lang, SHELL.allCategories)}</h1>
+      <h1 className="disp text-3xl tracking-tight">{title.slice(0, title.lastIndexOf(' ') + 1)}<span className="ui-grad-text">{title.slice(title.lastIndexOf(' ') + 1)}</span></h1>
       {FAMILIES.map((f) => {
         const n = familyCats(f).length;
         return (
@@ -73,7 +74,7 @@ export function PartsPage({ current, counts }: { current?: Current; counts?: Par
                 aria-expanded={!closed.includes(f.id)}
                 aria-controls={`family-${f.id}`}
                 onClick={() => setClosed(closed.includes(f.id) ? closed.filter((x) => x !== f.id) : [...closed, f.id])}
-                className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-edge bg-panel px-4 text-left shadow-[var(--shadow-1)] hover:bg-hover"
+                className="parts-tile flex min-h-14 w-full items-center gap-3 rounded-xl border border-edge bg-panel px-4 text-left shadow-[var(--slab-shadow)] hover:bg-hover"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block text-base font-semibold">{tr(lang, f.title)}</span>
@@ -83,10 +84,10 @@ export function PartsPage({ current, counts }: { current?: Current; counts?: Par
               </button>
             </h2>
             <section id={`family-${f.id}`} className={`${!closed.includes(f.id) ? 'flex' : 'hidden sm:flex'} flex-col gap-3`}>
-              <h2 className="hidden text-lg font-semibold tracking-tight sm:block">{tr(lang, f.title)}</h2>
+              <h2 className="disp hidden text-xl tracking-tight sm:block">{tr(lang, f.title)}</h2>
               {f.groups.map((g) => (
                 <div key={tr('en', g.title)} className="flex flex-col gap-2">
-                  {f.groups.length > 1 && <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{tr(lang, g.title)}</h3>}
+                  {f.groups.length > 1 && <h3 className="parts-kicker">{tr(lang, g.title)}</h3>}
                   <Tiles current={current} counts={counts} cats={g.cats} />
                 </div>
               ))}
@@ -94,7 +95,7 @@ export function PartsPage({ current, counts }: { current?: Current; counts?: Par
           </div>
         );
       })}
-      <LinkButton variant="primary" icon={Wrench} href={href.builder} className="w-full sm:w-auto sm:self-start">
+      <LinkButton variant="primary" icon={Wrench} href={href.builder} className="ui-cta w-full sm:w-auto sm:self-start">
         PC Builder
       </LinkButton>
     </div>

@@ -209,7 +209,7 @@
   border: 1px solid rgb(var(--line));
   border-radius: 20px;
   background: rgb(var(--panel) / 0.8);
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--slab-shadow);
 }
 .guide-feat__icon {
   display: grid;

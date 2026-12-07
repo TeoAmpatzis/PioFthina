@@ -438,3 +438,12 @@ main.site-main:has(> .info-wrap) {
     display: none;
   }
 }
+
+/* Every scrollbar (the page, menus, sheets, tables) is the thin orange one of the filter panel instead of the grey default.
+   A class that sets scrollbar-width: none still wins (tab bars, chip rows). */
+html {
+  scrollbar-color: rgb(var(--brand-grad-from) / 0.6) transparent;
+}
+* {
+  scrollbar-width: thin;
+}

@@ -58,9 +58,9 @@ html {
 .shell-bar::before {
   content: '';
   position: absolute;
-  inset: -1px;
+  inset: 0;
   padding: 2px;
-  border-radius: 17px;
+  border-radius: 16px;
   background: conic-gradient(from var(--shell-a), transparent 0deg, transparent 190deg, rgb(var(--brand-grad-from)) 270deg, rgb(var(--brand-grad-to)) 330deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -71,7 +71,7 @@ html {
 .shell-wrap::before {
   content: '';
   position: absolute;
-  inset: -5px;
+  inset: -5px 0; /* the blur spreads the glow sideways; the box itself must not pass the window edge (no sideways scroll) */
   z-index: -1;
   border-radius: 21px;
   background: conic-gradient(from var(--shell-a), transparent 0deg, transparent 150deg, rgb(var(--brand-grad-from) / 0.7) 270deg, rgb(var(--brand-grad-to) / 0.7) 330deg, transparent 360deg);
@@ -122,8 +122,7 @@ html {
   /* The same raised key as the buttons (ui.css): a spring when it lets go, a quick dip when pressed. */
   background-image: var(--key-face);
   box-shadow: var(--key-shadow);
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift),
-    border-color var(--motion-base), background-color var(--motion-base), color var(--motion-base);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
 .shell-cat:hover,
 .shell-cat[aria-expanded='true'] {
@@ -181,7 +180,6 @@ html {
 
 /* The search box warms up when it has focus. */
 .shell-search .ui-field {
-  transition: box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base);
 }
 .shell-search .ui-field:focus-within {
   box-shadow: 0 0 0 3px rgb(var(--p) / 0.2), 0 10px 24px -14px rgb(var(--p) / 0.6);
@@ -204,7 +202,7 @@ html {
   white-space: nowrap;
 }
 .shell-link {
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), background-color var(--motion-base), color var(--motion-base);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
 .shell-link:hover {
   background: rgb(var(--p) / 0.1);
@@ -239,7 +237,7 @@ html {
   /* The same raised key as the buttons (ui.css). */
   background-image: var(--key-face);
   box-shadow: var(--key-shadow);
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
 .shell-ib:hover,
 .shell-ib[aria-expanded='true'] {
@@ -451,7 +449,7 @@ html {
 @keyframes shell-menu-in {
   from {
     opacity: 0;
-    transform: translateY(-10px) scale(0.985);
+    transform: translateY(-10px);
   }
 }
 .shell-mega {
@@ -1231,7 +1229,7 @@ main.site-main:has(> .nf) {
   box-shadow: var(--shadow-float), var(--key-shadow-edge), 0 0 30px -8px rgb(var(--p) / 0.4);
 }
 .shell-tab {
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), color var(--motion-base);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
 .shell-tab:active {
   transform: scale(0.92);
@@ -1254,7 +1252,7 @@ main.site-main:has(> .nf) {
 }
 .shell-foot__col a {
   display: inline-block;
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), color var(--motion-base);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
 .shell-foot__col a:hover {
   transform: translateX(3px);
@@ -1265,4 +1263,47 @@ main.site-main:has(> .nf) {
   .shell-wrap::before {
     animation: none;
   }
+}
+
+/* ---------- /parts (and the tiles on the home and 404): lifting tiles, a lit section label ---------- */
+.parts-tile {
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
+}
+.parts-tile:hover {
+  border-color: rgb(var(--p));
+  box-shadow: var(--slab-shadow-hover);
+}
+.parts-tile:active {
+  transform: translateY(1px) scale(0.99);
+  transition-duration: calc(var(--motion-fast) * 0.75);
+}
+.parts-tile:not([aria-current]) > span:first-child {
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
+}
+.parts-tile:hover:not([aria-current]) > span:first-child {
+  transform: scale(1.08) rotate(-3deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .parts-tile:hover {
+    transform: translateY(-3px);
+  }
+}
+.parts-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(var(--fg-soft));
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.parts-kicker::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  box-shadow: 0 0 10px rgb(var(--brand-grad-from) / 0.7);
 }

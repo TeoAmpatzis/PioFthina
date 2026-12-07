@@ -1,4 +1,4 @@
-import { Scale } from 'lucide-react';
+import { GitCompareArrows } from 'lucide-react';
 import { lazy, Suspense } from 'react';
 import { tr, useLang } from '../../lib/i18n';
 import { COMPARE_ENABLED } from '../../lib/compare/flag';
@@ -50,7 +50,7 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
           {active && (
             <div className="flex flex-wrap items-center justify-between gap-2 max-[767px]:flex-nowrap">
               <div className="flex min-w-0 flex-wrap items-center gap-2 max-[767px]:flex-nowrap max-[767px]:overflow-x-auto">
-                <Scale className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <GitCompareArrows className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 <span className="text-sm font-semibold max-[767px]:hidden">{tr(lang, CMP.trayLabel)}</span>
                 {cats.map((c) => (
                   <button

@@ -433,3 +433,9 @@
 .bld-start__art { animation: bld-float calc(var(--motion-slow) * 20) ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) { .bld-start::before, .bld-start__art { animation: none; } }
+
+/* Builder panels: the same depth as the rest of the site. */
+.bld-start__form,
+.bld-notice {
+  box-shadow: var(--slab-shadow);
+}

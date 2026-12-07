@@ -1253,3 +1253,33 @@
   transform: translateY(1px) scale(0.98);
   transition-duration: calc(var(--motion-fast) * 0.75), var(--motion-fast);
 }
+
+/* Catalogue panels: the same depth as the rest of the site. */
+.cv-help,
+.cv-bar,
+.cv-xbar {
+  box-shadow: var(--slab-shadow);
+}
+/* ---------- The list rows (tablet and phone widths): the same depth as the cards, a lighter glow so a long list stays calm ---------- */
+.catalogue-rows .cv-row:not(.catalogue-item--pick) {
+  box-shadow: var(--key-shadow);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base);
+}
+.catalogue-rows .cv-row:not(.catalogue-item--pick):hover {
+  box-shadow: var(--key-shadow-hover);
+}
+.catalogue-rows .cv-row:not(.catalogue-item--pick):active {
+  transform: translateY(1px) scale(0.995);
+  transition-duration: calc(var(--motion-fast) * 0.75), calc(var(--motion-fast) * 0.75), var(--motion-base);
+}
+
+/* The chip rows that scroll sideways (below 1024 px) fade out at their right end instead of being cut mid-chip; the padding
+   lets the last chip scroll fully clear of the fade. */
+@media (max-width: 1023px) {
+  .cv-active,
+  .cv-quick {
+    padding-inline-end: 36px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+  }
+}

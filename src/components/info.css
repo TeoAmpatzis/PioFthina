@@ -40,7 +40,7 @@
   max-width: 100%;
   padding: 14px 18px 14px 14px;
   border-radius: 28px;
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--slab-shadow);
 }
 .info-contact::before {
   content: '';
@@ -157,7 +157,7 @@
   border: 1px solid rgb(var(--line));
   border-radius: 24px;
   background: rgb(var(--panel));
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--slab-shadow);
   scroll-margin-top: 90px;
 }
 .info-heading {
@@ -472,4 +472,13 @@
     padding-inline: 14px;
     font-size: 14px;
   }
+}
+
+/* Info pages: the same depth as the rest of the site. */
+.info-section,
+.info-side,
+.info-contact,
+.info-note,
+.info-table {
+  box-shadow: var(--slab-shadow);
 }
