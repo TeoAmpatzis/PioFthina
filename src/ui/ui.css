@@ -638,6 +638,37 @@
     color: inherit;
   }
 
+  /* The physical key (same as the builder's .bld-act): a top-lit face, a bright top edge, a short contact shadow and a
+     warm glow; it lifts on hover and sinks when pressed. Tabs, chips and the secondary button share it. */
+  .ui-tab,
+  .ui-chip:not([aria-pressed='true'], .ui-chip--applied, :disabled),
+  .ui-btn--secondary {
+    background-image: linear-gradient(180deg, rgb(var(--panel)) 0%, rgb(var(--sunken)) 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 16px -10px rgb(var(--p) / 0.5);
+    transition: transform var(--motion-base) var(--ease-lift), box-shadow var(--motion-base) var(--ease-lift), border-color var(--motion-base);
+  }
+  .ui-tab:hover,
+  .ui-chip:not([aria-pressed='true'], .ui-chip--applied, :disabled):hover,
+  .ui-btn--secondary:hover:not(:disabled) {
+    border-color: rgb(var(--p));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 2px 4px rgb(0 0 0 / 0.2), 0 12px 20px -10px rgb(var(--p) / 0.65);
+  }
+  .ui-tab:active,
+  .ui-chip:not(:disabled):active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25);
+  }
+  /* The chosen tab stays the dark pill, as a pressed-in key. */
+  .ui-tab[aria-pressed='true'],
+  .ui-tab[aria-selected='true'] {
+    background-image: linear-gradient(180deg, rgb(var(--fg) / 0.88) 0%, rgb(var(--fg)) 100%);
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35), 0 8px 16px -10px rgb(var(--p) / 0.5);
+  }
+  /* The gradient button gets the same depth: a bright top edge and an orange glow under it. */
+  .ui-btn--primary {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 20px -10px rgb(var(--brand-grad-from) / 0.7);
+  }
+
   /* Segmented control (mode toggle, language, theme, min drop): equal options in a sunken well. */
   .ui-seg {
     display: grid;

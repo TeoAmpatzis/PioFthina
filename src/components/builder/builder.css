@@ -15,12 +15,24 @@
 .bld-act {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px;
   border: 1px solid rgb(var(--edge-hover)); border-radius: 14px; background-color: transparent; color: rgb(var(--fg));
-  font-size: 14px; font-weight: 800; white-space: nowrap; transition: transform var(--motion-base) var(--ease-lift);
+  font-size: 14px; font-weight: 800; white-space: nowrap;
+  transition: transform var(--motion-base) var(--ease-lift), box-shadow var(--motion-base) var(--ease-lift), border-color var(--motion-base);
+}
+/* A physical key: a soft top-lit face, a bright top edge, a short contact shadow and a warm glow under it; it lifts on hover and sinks when pressed. */
+.bld-act:not(.bld-act--cta) {
+  background-image: linear-gradient(180deg, rgb(var(--panel)) 0%, rgb(var(--sunken)) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 1px 2px rgb(0 0 0 / .2), 0 8px 16px -10px rgb(var(--p) / .5);
 }
 .bld-act:hover:not(:disabled) { border-color: rgb(var(--p)); }
+.bld-act:not(.bld-act--cta):hover:not(:disabled) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 2px 4px rgb(0 0 0 / .2), 0 12px 20px -10px rgb(var(--p) / .65);
+}
+.bld-act:not(:disabled):active { transform: translateY(1px) scale(.98); }
+.bld-act:not(.bld-act--cta):not(:disabled):active { box-shadow: inset 0 2px 4px rgb(0 0 0 / .25); }
 .bld-act:disabled { opacity: .45; cursor: not-allowed; }
 .bld-act--cta { border: 0; color: rgb(var(--on-brand)); }
 @media (prefers-reduced-motion: no-preference) {
+  .bld-act:not(.bld-act--cta):hover:not(:disabled) { transform: translateY(-2px); }
   .bld-act--cta:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); }
 }
 
