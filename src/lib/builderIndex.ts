@@ -15,10 +15,22 @@ const getJson = <T>(url: string): Promise<T> =>
 /** One retry at once: a phone's connection drops a request now and then. */
 export const getJsonRetry = <T>(url: string): Promise<T> => getJson<T>(url).catch(() => getJson<T>(url));
 
+let buildChanged = false;
+
 /** A query parameter cannot make an old static file immutable. Never label another deployment's data as this one. */
 export function requireBuild<T extends { builtAt: string }>(file: T, builtAt: string): T {
-  if (file.builtAt !== builtAt) throw new Error('Product data changed; reload to use the current build.');
+  if (file.builtAt !== builtAt) {
+    buildChanged = true;
+    throw new Error('Product data changed; reload to use the current build.');
+  }
   return file;
+}
+
+/** A retry button. After a deploy the page's `builtAt` matches no file any more, so only a reload helps; the index is
+ *  re-read past the browser cache first (max-age 300 + stale-while-revalidate), or the reload could get the old one. */
+export function retryOrReload(retry: () => void): void {
+  if (!buildChanged) retry();
+  else void fetch(INDEX_URL, { cache: 'reload' }).finally(() => location.reload());
 }
 
 /** A promise per key that is forgotten if it fails, so the next call retries. */

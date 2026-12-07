@@ -275,6 +275,23 @@ test.describe('a step file that fails (Review Focus 3)', () => {
     expect(errors).toEqual([]);
   });
 
+  test('a step file from a newer build: the retry reloads the page and the step loads', async ({ page }) => {
+    let newer = true;
+    await page.route('**/data/builder/case.json*', async (route) => {
+      if (!newer) return route.fallback();
+      const response = await route.fetch();
+      await route.fulfill({ response, json: { ...(await response.json()), builtAt: 'newer' } });
+    });
+    await fresh(page, 'en', '/builder?step=case');
+    const retry = page.getByRole('button', { name: TEXT.retry.en });
+    await expect(retry).toBeVisible({ timeout: 20_000 });
+    await page.evaluate(() => Object.assign(window, { beforeReload: true }));
+    newer = false;
+    await retry.click();
+    await expect(page.locator('main li.card').first()).toBeVisible({ timeout: 20_000 });
+    expect(await page.evaluate(() => 'beforeReload' in window)).toBe(false);
+  });
+
   test('part list: a saved case whose file fails is named, not counted as 0, and has a retry', async ({ page }) => {
     let fail = true;
     // A restored case first tries its product chunk, then the catalogue fallback.

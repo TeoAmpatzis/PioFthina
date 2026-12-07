@@ -21,6 +21,7 @@ import { CaseFansLine } from './FanAdvice';
 import PartCard from './PartCard';
 import CpuCard from './CpuCard';
 import { ErrorState } from '../../ui/states';
+import { retryOrReload } from '../../lib/builderIndex';
 import { BUILDER as B } from '../../ui/builderStrings';
 import { PageNav } from '../../ui/PageNav';
 const PAGE = 24;
@@ -274,7 +275,7 @@ export default function Picker({ slot, state, auto = null, lang, line = slot, on
         // The step's file failed (Review Focus 3): a retry here; the other steps and the summary keep working.
         <div className="rounded-xl ring-1 ring-inset ring-edge">
           <p className="px-3 pt-3 text-center text-sm font-medium">{t(B.stepFailed)}</p>
-          <ErrorState onRetry={() => wantSlot(slot)} />
+          <ErrorState onRetry={() => retryOrReload(() => wantSlot(slot))} />
         </div>
       ) : loading ? (
         // At least a screen tall while the step loads: the cards that replace it never push the Back / Next row

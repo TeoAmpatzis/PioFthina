@@ -23,6 +23,7 @@ import { CategoryArt, type ArtCategory } from '../../ui/art';
 import { DataState } from '../../ui/DataState';
 import { UI } from '../../ui/strings';
 import { BUILDER as B } from '../../ui/builderStrings';
+import { retryOrReload } from '../../lib/builderIndex';
 import { lineNotice, lineTitle } from '../../lib/copyList';
 
 /** A line of the list: a slot, or the second drive (chosen from the storage step's parts). */
@@ -103,7 +104,7 @@ export default function PartList({ state, openLine, setOpen }: { state: BuilderS
                     </>
                   ) : waiting && state.slotFailed(slot) ? (
                     // Its step file failed (Review Focus 3): not counted in the total; a retry here.
-                    <button type="button" onClick={() => state.wantSlot(slot)} className="tap inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+                    <button type="button" onClick={() => retryOrReload(() => state.wantSlot(slot))} className="tap inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
                       <RotateCw className="h-4 w-4" aria-hidden="true" /> {t(UI.retry)}
                     </button>
                   ) : waiting ? (

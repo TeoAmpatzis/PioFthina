@@ -6,6 +6,7 @@ import { formatPrice } from '../../lib/data';
 import { merchantName } from '../../lib/format';
 import { tr, type Lang } from '../../lib/i18n';
 import { BUILDER as B } from '../../ui/builderStrings';
+import { retryOrReload } from '../../lib/builderIndex';
 import { T } from '../../lib/i18n';
 import SourceBadge from '../SourceBadge';
 import { ShipNote } from './parts';
@@ -34,7 +35,7 @@ export default function ShopChoice({ state, line, model, lang }: { state: Builde
   return <div className="flex min-h-11 min-w-0 flex-col text-sm" data-shop-choice={line}>
     <button type="button" className="tap self-start px-2 text-accent hover:underline" aria-expanded={open} onClick={() => open ? setOpen(false) : load()}>{tr(lang, B.otherShop)}</button>
     {open && <div className="flex flex-col gap-1">
-      {failed ? <button type="button" className="tap text-accent" onClick={load}>{tr(lang, B.offersRetry)}</button> : rows === null ? <p role="status">{tr(lang, T.loading)}</p> : rows.length === 0 ? <p>{tr(lang, B.noOffers)}</p> : rows.map((row) => {
+      {failed ? <button type="button" className="tap text-accent" onClick={() => retryOrReload(load)}>{tr(lang, B.offersRetry)}</button> : rows === null ? <p role="status">{tr(lang, T.loading)}</p> : rows.length === 0 ? <p>{tr(lang, B.noOffers)}</p> : rows.map((row) => {
         const choice = encodeOfferChoice(row);
         const resolved = resolveLine(line, model, line === 'fan' ? state.fanQty : 1, choice, rows);
         return <div key={choice} className="flex min-w-0 flex-wrap items-center gap-2 border-t border-line py-1">
