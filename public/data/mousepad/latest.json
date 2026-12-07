@@ -23915,9 +23915,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 25.96,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:68452292",
@@ -24152,9 +24152,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 20.87,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:70404543",
@@ -24329,9 +24329,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 22.77,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:53741549",
@@ -69350,9 +69350,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.8,
+   "total": 43.79,
+   "merchant": "Nordinary"
   },
   {
    "id": "skroutz:47332787",
@@ -114743,9 +114743,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 11.04,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2155753481",
@@ -128765,9 +128765,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 30.64,
+   "merchant": "MobileHub"
   },
   {
    "id": "plaisio:4033418",
