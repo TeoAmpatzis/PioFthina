@@ -158,7 +158,7 @@ test('search combobox: typing lists suggestions, ↓ moves, Enter opens the mode
   await page.keyboard.press('ArrowDown');
   await expect(options.first()).toBeVisible();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/(gpu|cpu)\/[a-z0-9-]+$/);
+  await expect(page).toHaveURL(/\/(gpu|cpu|laptops)\/[a-z0-9-]+$/);
 });
 
 test.describe('reduced motion', () => {

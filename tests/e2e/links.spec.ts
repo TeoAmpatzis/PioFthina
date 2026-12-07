@@ -56,7 +56,7 @@ test('a global search result opens the model page', async ({ page }) => {
   await expect(option).toBeVisible({ timeout: 10_000 });
   await expect(option).toContainText(/€/); // the exact price stays in the suggestion
   await option.click();
-  await expect(page).toHaveURL(/\/gpu\/rtx-5070[a-z0-9-]*$/);
+  await expect(page).toHaveURL(/\/(gpu\/rtx-5070|laptops\/[a-z0-9-]*rtx-5070)[a-z0-9-]*$/); // laptops with an RTX 5070 are results too
   await expect(page.locator('main h1:visible').first()).toContainText('5070');
 });
 

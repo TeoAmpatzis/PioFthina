@@ -62,7 +62,7 @@ test('the headline counts prices and sources, and the source filter changes the 
   await expect(status).toHaveText(COUNT);
   const all = COUNT.exec((await status.textContent())!)!;
   expect(Number(all[2])).toBeGreaterThan(1);
-  expect(Number(all[2])).toBeLessThanOrEqual(5);
+  expect(Number(all[2])).toBeLessThanOrEqual(7); // seven sources since Plaisio, PowerPC and Kotsovolos
   const skroutz = page.locator('.search-filters fieldset label', { hasText: 'Skroutz' });
   const shown = whole((await skroutz.locator('.ui-num').textContent())!);
   await skroutz.locator('input').check();
