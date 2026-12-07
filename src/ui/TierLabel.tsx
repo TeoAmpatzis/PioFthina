@@ -82,9 +82,9 @@ function TierHelp({ kind }: { kind: 'gpu' | 'cpu' }) {
           onFocus={(e) => e.currentTarget.matches(':focus-visible') && window.matchMedia(DESKTOP).matches && setMode((m) => m ?? 'tip')}
           onBlur={() => mode === 'tip' && setMode(null)}
           // the 44 px touch target is the pseudo-element around the 24 px circle
-          className="relative inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold text-muted ring-1 ring-edge hover:bg-hover before:absolute before:-inset-2.5 before:content-['']"
+          className="relative inline-flex h-6 w-6 items-center justify-center rounded-full ui-tierhelp before:absolute before:-inset-2.5 before:content-['']"
         >
-          <span aria-hidden="true">{lang === 'el' ? ';' : '?'}</span>
+          <span aria-hidden="true">?</span>
         </button>
         {mode === 'tip' && <span id={helpId} className="sr-only">{help}</span>}
         {mode === 'tip' && (
