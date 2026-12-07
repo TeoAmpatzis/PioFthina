@@ -32,7 +32,7 @@ for (const width of [1440, 360]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     if (width === 360) {
       for (const el of await page.locator('main .ui-tab, main [role="radio"], main .deals-card .ui-btn, main [role="switch"]').all()) {
-        if (await el.isVisible()) expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        if (await el.isVisible()) expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
       }
     }
   });

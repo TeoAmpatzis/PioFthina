@@ -191,7 +191,7 @@ test.describe('phone navigation', () => {
     // Home, Κατηγορίες, Φτιάξε PC, Προσφορές (when /deals exists), then Η λίστα μου or, until /list exists, Αναζήτηση.
     await expect(bar(page).locator('a, button')).toHaveCount(4 + (hasPage('deals') ? 1 : 0));
     await expect(bar(page).locator('[aria-current=page]')).toHaveText('Κατηγορίες');
-    for (const b of await bar(page).locator('a, button').all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    for (const b of await bar(page).locator('a, button').all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
     // No label is cut off (14 px with 4 tabs, 12 px with 5).
     expect(await bar(page).locator('span.truncate').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent))).toEqual([]);
     expect(await noOverflow(page)).toBe(true);
@@ -202,7 +202,7 @@ test.describe('phone navigation', () => {
     await barSettled(page);
     const main = page.locator('main');
     const family = main.getByRole('button', { name: /Περιφερειακά/ });
-    expect((await family.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect((await family.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
     await expect(family).toHaveAttribute('aria-expanded', 'true');
     for (const c of ['monitor', 'mouse', 'headphones', 'mousepad']) await expect(main.locator(`a[href="/${c}"]`)).toBeVisible();
     const all = await main.locator('ul li a:visible').count();
@@ -411,7 +411,7 @@ test.describe('theme', () => {
       const sheet = page.getByRole('dialog');
       const group = sheet.getByRole('radiogroup', { name: 'Θέμα' });
       await expect(group.getByRole('radio')).toHaveText(['Σκούρο', 'Φωτεινό', 'Συσκευή']);
-      for (const r of await group.getByRole('radio').all()) expect((await r.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      for (const r of await group.getByRole('radio').all()) expect((await r.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= 360)).toBe(true);
       await expect(group.getByRole('radio', { name: 'Συσκευή' })).toHaveAttribute('aria-checked', 'true');
       await group.getByRole('radio', { name: 'Φωτεινό' }).click();

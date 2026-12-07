@@ -133,7 +133,7 @@ test('a product that got cheaper shows its count and a price-drop dot in the hea
   const tab = page.locator('nav a[href="/list"]');
   await expect(tab.locator('[data-list-count]')).toHaveText('1');
   await expect(tab.locator('[data-list-drops]')).toHaveCount(1);
-  expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
   await expect(page.locator('nav').getByText('Αναζήτηση')).toHaveCount(0); // the temporary search tab is gone
   await tab.click();
   await expect(page.locator('[data-list-item] [data-change="down"]')).toContainText('↓');

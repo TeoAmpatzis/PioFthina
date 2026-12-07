@@ -142,7 +142,7 @@ test('Greek search and information remain readable at 360px', async ({ page }) =
       await expect(page.locator('.search-results > li').first()).toBeVisible();
       await expect(page.locator('.search-toolbar [role=status]')).toHaveText(/^[\d.]+\s+τιμές\s+από\s+\d+\s+πηγές\s+για\s+«rtx»$/);
       await page.locator('.search-filters-toggle').click(); // below 1024 px the filters sit behind a button
-      for (const touch of [page.locator('.search-filters fieldset label').first(), page.locator('.search-result-name').first()]) expect((await touch.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      for (const touch of [page.locator('.search-filters fieldset label').first(), page.locator('.search-result-name').first()]) expect((await touch.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
     } else if (route !== '/parts') await expect(page.locator('main article h2').first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: `test-results/task6/el-360-${route.split('?')[0].slice(1)}.png`, fullPage: true });

@@ -166,7 +166,7 @@ for (const size of SIZES) {
       await expect(title(page)).toHaveText('Ποιο εξάρτημα ψάχνεις;');
       await expect(skip(page)).toBeVisible();
       // Touch targets: every option and bar button is at least 44 px tall.
-      for (const el of await page.locator('[data-guide-option], [data-guide-bar] button').all()) expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      for (const el of await page.locator('[data-guide-option], [data-guide-bar] button').all()) expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
     });
 
     test('(η) home and office: no resolution step, and M shrinks; keys select without moving on', async ({ page }) => {

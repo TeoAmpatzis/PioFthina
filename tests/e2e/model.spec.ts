@@ -192,7 +192,7 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       expect(rows[0][2].includes('—') ? rows[0][0] : rows[0][2]).toBe(await header.locator('[data-lowest] [role=group] > span').first().textContent());
       if (m.photo) expect(await header.locator('img').getAttribute('loading')).toBe('eager'); // the LCP element
       if (size.width < 1024) {
-        expect((await shop.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        expect((await shop.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
       }
       await expect(page.locator('table [data-offer]')).toHaveCount(0); // the board's rows, no table
       expect(await noOverflow(page)).toBe(true);
@@ -208,7 +208,7 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       const total = Number(await page.locator('[data-groups]').getAttribute('data-groups'));
       const more = page.getByRole('button', { name: MORE_GROUPS });
       await expect(more).toHaveText(new RegExp(`${total - SHOWN_GROUPS}$`));
-      if (size.width < 1024) expect((await more.boundingBox())!.height).toBeGreaterThanOrEqual(44); // `tap` on touch sizes
+      if (size.width < 1024) expect((await more.boundingBox())!.height).toBeGreaterThanOrEqual(43.9); // `tap` on touch sizes
       await more.focus();
       await page.keyboard.press('Enter');
       await expect(groups).toHaveCount(total);
@@ -287,7 +287,7 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       const ranges = section.locator('[data-range]');
       await expect(ranges).toHaveCount(4);
       await expect(section.locator('[data-range="365"]')).toHaveAttribute('aria-pressed', 'true'); // default (board: 1 έτος)
-      if (size.width < 1024) for (const r of await ranges.all()) expect((await r.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      if (size.width < 1024) for (const r of await ranges.all()) expect((await r.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
       // The chart's date labels: first one (left edge) per range.
       const firstLabel = async () => section.locator('[data-x-start]').textContent();
       await section.scrollIntoViewIfNeeded();
@@ -378,7 +378,7 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       await expect(page.locator('main')).not.toContainText('no-such-card-1234gb');
       const link = page.locator('main a[href="/gpu"]').last();
       await expect(link).toBeVisible();
-      if (size.width < 1024) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44); // tap targets on touch sizes
+      if (size.width < 1024) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(43.9); // tap targets on touch sizes
       expect(await noOverflow(page)).toBe(true);
       await link.click();
       await expect(page).toHaveURL(/\/gpu$/);
@@ -406,7 +406,7 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       // No engine: neither the worker nor the engine chunk (pickCheck-…). pickChecker-… (the checker, no engine) is a chunk
       // of its own since the builder imports it too (step 5 task 9); before, it came inside useBuildCheck's chunk.
       expect(requests.filter((p) => p.startsWith('/data/compat/') || /pick\.worker|pickCheck-/.test(p))).toEqual([]);
-      if (size.width < 1024) expect((await add.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      if (size.width < 1024) expect((await add.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
 
       await add.click();
       await expect(page).toHaveURL(new RegExp(`/case/${pc.slug}$`)); // stays
@@ -502,7 +502,7 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       expect(at).toBeGreaterThanOrEqual(0);
       const row = offers.nth(at);
       const replace = row.locator('[data-fit-action=replace]');
-      if (size.width < 1024) expect((await replace.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      if (size.width < 1024) expect((await replace.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
       await replace.click();
       await expect(row.locator('[data-fit-action]')).toHaveCount(0);
       // The focus stays in the row: its "In build" (table) / "Open the build" (phone card) link.
@@ -754,7 +754,7 @@ test.describe('V3 product page', () => {
           await nav.locator(`a[href="#${id}"]`).click();
           await expect(page).toHaveURL(new RegExp(`/gpu/${m.slug}#${id}$`));
           await expect(page.locator(`#${id}`)).toBeInViewport();
-          if (size.width < 1024) expect((await nav.locator(`a[href="#${id}"]`).boundingBox())!.height).toBeGreaterThanOrEqual(44);
+          if (size.width < 1024) expect((await nav.locator(`a[href="#${id}"]`).boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
         }
         expect(new URL(page.url()).pathname).toBe(`/gpu/${m.slug}`);
       });

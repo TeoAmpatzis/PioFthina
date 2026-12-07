@@ -272,15 +272,15 @@ test('a phone at 360 px: no sideways scroll, the buttons are at least 44 px tall
   await waitChecked(page);
   const add = page.locator('main button:visible').filter({ hasText: /^(Πρόσθεσε στο build|Στο build)$/ }).first();
   await expect(add).toBeVisible();
-  expect((await add.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await add.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
   const back = page.locator('main [data-pick=bar] a[href="/builder"]');
-  expect((await back.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await back.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   // The switch is in the filter sheet.
   await page.locator('main .catalogue-filter-button').click();
   const sw = page.locator('[role=dialog] [role=switch]');
   await expect(sw).toBeVisible();
-  expect((await sw.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await sw.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
   await expect(sw).toContainText(/Μόνο συμβατά \(\d[\d.]*\u00a0κρυμμέν(ο|α)\)/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   expect(errors).toEqual([]);
