@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-06T22:12:24+00:00",
+ "updatedAt": "2026-12-07T03:08:44+00:00",
  "counts": {
   "ambiguous": 37,
   "bundle": 1,
-  "no-identity": 361,
+  "no-identity": 364,
   "not-monitor": 248,
   "used": 5
  },
@@ -506,7 +506,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "ambiguous",
    "image": "https://c.scdn.gr/images/sku_main_images/049382/49382380/xlarge_20240119135406_samsung_odyssey_g55c_va_hdr_curved_gaming_monitor_32_qhd_2560by1440_165hz.jpeg"
   },
@@ -527,7 +527,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "ambiguous",
    "image": "https://d.scdn.gr/images/sku_main_images/055702/55702022/xlarge_20240902132500_samsung_odyssey_g3_g30d_va_monitor_27_fhd_1920by1080_180hz.jpeg"
   },
@@ -548,7 +548,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "ambiguous",
    "image": "https://b.scdn.gr/images/sku_main_images/057679/57679561/xlarge_20241129170515_samsung_odyssey_g5_va_hdr_monitor_27_qhd_2560by1440_165hz.jpeg"
   },
@@ -569,7 +569,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "ambiguous",
    "image": "https://d.scdn.gr/images/sku_main_images/058755/58755232/xlarge_20250213095932_samsung_essential_s4_s40gd_ips_monitor_24_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -590,9 +590,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "ambiguous",
-   "image": "https://b.scdn.gr/images/sku_main_images/061435/61435689/xlarge_20250710143707_samsung_essential_s4_s43uf_ips_monitor_24_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/061435/61435689/large_20250710143707_samsung_essential_s4_s43uf_ips_monitor_24_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:61566133",
@@ -611,16 +611,16 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "ambiguous",
    "image": "https://a.scdn.gr/images/sku_main_images/061566/61566133/xlarge_20250709123446_samsung_ls27f320gauxen_ips_monitor_27_fhd_1920x1080.jpeg"
   },
   {
-   "id": "skroutz:64677096",
+   "id": "skroutz:64828188",
    "source": "skroutz",
    "title": "Samsung Odyssey G5 G50F IPS HDR QHD 2560x1440",
-   "url": "https://www.skroutz.gr/s/64677096/samsung-odyssey-g5-g50f-ips-hdr-gaming-monitor-27-qhd-2560x1440-180hz-me-chrono-apokrisis-1ms-gtg.html",
-   "price": 164.8,
+   "url": "https://www.skroutz.gr/s/64828188/samsung-odyssey-g5-g50f-ips-hdr-gaming-monitor-31-5-qhd-2560x1440-180hz-me-chrono-apokrisis-1ms-gtg.html",
+   "price": 238.7,
    "shopCount": null,
    "brand": "Samsung",
    "chip": "",
@@ -632,9 +632,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "ambiguous",
-   "image": "https://d.scdn.gr/images/sku_main_images/064677/64677096/large_20251215131819_samsung_odyssey_g5_g50f_ips_monitor_27_qhd_2560by1440_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/064828/64828188/xlarge_20251224101127_samsung_odyssey_g5_g50f_ips_hdr_gaming_monitor_32_qhd_2560by1440_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
   {
    "id": "skroutz:65948257",
@@ -653,7 +653,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "ambiguous",
    "image": "https://b.scdn.gr/images/sku_main_images/065948/65948257/xlarge_20260311160726_samsung_s4_s40gd_ips_monitor_22_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -674,9 +674,9 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "ambiguous",
-   "image": "https://a.scdn.gr/images/sku_main_images/068409/68409502/large_20260720173143_samsung_odyssey_oled_g8_g80sh_qd_oled_hdr_gaming_monitor_32_4k_3840by2160_240hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/068409/68409502/xlarge_20260720173143_samsung_odyssey_oled_g8_g80sh_qd_oled_hdr_gaming_monitor_32_4k_3840by2160_240hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
   },
   {
    "id": "skroutz:70528920",
@@ -695,7 +695,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "ambiguous",
    "image": "https://a.scdn.gr/images/sku_main_images/070528/70528920/xlarge_20261106153455_samsung_essential_monitor_g32h_ips_gaming_monitor_27_fhd_1920by1080_144hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -716,7 +716,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "ambiguous",
    "image": "https://b.scdn.gr/images/sku_main_images/070925/70925863/xlarge_20261127160831_samsung_odyssey_g5_g55h_va_hdr_curved_gaming_monitor_32_qhd_2560by1440_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -800,7 +800,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "bundle",
    "image": "https://d.scdn.gr/images/sku_main_images/060180/60180339/xlarge_20250429150338_viewsonic_vg2448_dual_monitor_kit_ips_monitor_24_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -4516,16 +4516,16 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/015440/15440670/large_20180719104145_dell_p2419h.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/015440/15440670/xlarge_20180719104145_dell_p2419h.jpeg"
   },
   {
    "id": "skroutz:29404051",
    "source": "skroutz",
    "title": "Dell VA FHD 1920x1080",
    "url": "https://www.skroutz.gr/s/29404051/Dell-SE2722H-VA-Monitor-27-FHD-1920x1080-me-CHrono-Apokrisis-5ms-GTG.html",
-   "price": 139.06,
+   "price": 142.69,
    "shopCount": null,
    "brand": "Dell",
    "chip": "",
@@ -4537,9 +4537,9 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/029404/29404051/large_20211104100952_dell_se2722h_monitor_27_fhd_1920x1080.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/029404/29404051/xlarge_20211104100952_dell_se2722h_monitor_27_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:30925390",
@@ -4558,7 +4558,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/030925/30925390/xlarge_20210909150016_benq_pd2725u_monitor_27_4k.jpeg"
   },
@@ -4579,7 +4579,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/034614/34614368/xlarge_20220311092059_dell_p2423de_monitor_24_qhd_2560x1440.jpeg"
   },
@@ -4600,7 +4600,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/034935/34935733/xlarge_20220324113537_benq_pd2705u_monitor_27_4k_3840x2160.jpeg"
   },
@@ -4621,7 +4621,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/035346/35346826/xlarge_20240425111704_viewsonic_va2215_h_va_monitor_21_5_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -4642,9 +4642,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/036592/36592706/xlarge_20230719102628_viewsonic_vg2748a_2_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/036592/36592706/large_20230719102628_viewsonic_vg2748a_2_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:37417427",
@@ -4663,7 +4663,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/037417/37417427/xlarge_20220929123645_samsung_odyssey_g4_ips_gaming_monitor_25_fhd_1920by1080_240hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -4684,9 +4684,30 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/037417/37417776/large_20230412161313_samsung_odyssey_g4_ips_gaming_monitor_27_fhd_1920by1080_240hz_me_chrono_apokrisis_1ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/037417/37417776/xlarge_20230412161313_samsung_odyssey_g4_ips_gaming_monitor_27_fhd_1920by1080_240hz_me_chrono_apokrisis_1ms_gtg.jpeg"
+  },
+  {
+   "id": "skroutz:37856619",
+   "source": "skroutz",
+   "title": "LG UltraGear VA FHD 1920x1080",
+   "url": "https://www.skroutz.gr/s/37856619/LG-UltraGear-24GQ50F-B-VA-Gaming-Monitor-23-8-FHD-1920x1080-165Hz-me-CHrono-Apokrisis-5ms-GTG.html",
+   "price": 131.0,
+   "shopCount": null,
+   "brand": "LG",
+   "chip": "",
+   "code": null,
+   "size": null,
+   "height": 1080,
+   "width": 1920,
+   "hz": 165,
+   "panel": "VA",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
+   "reject": "no-identity",
+   "image": "https://c.scdn.gr/images/sku_main_images/037856/37856619/large_20220831150924_lg_24gq50f_b_va_gaming_monitor_24_fhd_1920by1080_165hz_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:38412255",
@@ -4705,7 +4726,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/038412/38412255/xlarge_20220929110009_dell_e2423h_va_monitor_23_8_fhd_1920by1080_me_chrono_apokrisis_8ms_gtg.jpeg"
   },
@@ -4726,9 +4747,9 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/040753/40753331/large_20230223144521_asus_tuf_gaming_vg27aqa1a_ips_hdr_gaming_monitor_27_qhd_2560by1440_170hz.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/040753/40753331/xlarge_20230223144521_asus_tuf_gaming_vg27aqa1a_ips_hdr_gaming_monitor_27_qhd_2560by1440_170hz.jpeg"
   },
   {
    "id": "skroutz:40770228",
@@ -4747,30 +4768,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/040770/40770228/xlarge_20230413101727_samsung_odyssey_g7_ips_hdr_gaming_monitor_28_4k_3840by2160_144hz_me_chrono_apokrisis_1ms_gtg.jpeg"
-  },
-  {
-   "id": "skroutz:40846730",
-   "source": "skroutz",
-   "title": "Verbatim PMT IPS HDR Touch FHD 1920x1080",
-   "url": "https://www.skroutz.gr/s/40846730/Verbatim-PMT-15-IPS-HDR-Touch-Forito-Monitor-15-6-FHD-1920x1080-me-CHrono-Apokrisis-6ms-GTG.html",
-   "price": 190.18,
-   "shopCount": null,
-   "brand": "Verbatim",
-   "chip": "",
-   "code": "PMT",
-   "size": null,
-   "height": 1080,
-   "width": 1920,
-   "hz": 60,
-   "panel": "IPS",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
-   "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/040846/40846730/xlarge_20240510160122_verbatim_pmt_15_ips_hdr_touch_forito_monitor_15_fhd_1920by1080_me_chrono_apokrisis_6ms_gtg.jpeg"
   },
   {
    "id": "skroutz:41028608",
@@ -4789,7 +4789,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/041028/41028608/xlarge_20230502164925_lg_38bq85c_w_ultrawide_ips_hdr_curved_monitor_37_5_qhd_3840by1600_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -4810,30 +4810,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/042344/42344838/large_20230510095058_benq_pd3205ua_ips_hdr_monitor_31_5_4k_3840by2160_me_chrono_apokrisis_5ms_gtg.jpeg"
-  },
-  {
-   "id": "skroutz:42433037",
-   "source": "skroutz",
-   "title": "Asus ProArt IPS HDR 4K 3840x2160",
-   "url": "https://www.skroutz.gr/s/42433037/Asus-ProArt-PA279CRV-IPS-HDR-Monitor-27-4K-3840x2160-me-CHrono-Apokrisis-5ms-GTG-Asimi.html",
-   "price": 521.9,
-   "shopCount": null,
-   "brand": "Asus",
-   "chip": "",
-   "code": null,
-   "size": null,
-   "height": 2160,
-   "width": 3840,
-   "hz": 60,
-   "panel": "IPS",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
-   "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/042433/42433037/xlarge_20230516100222_asus_proart_pa279crv_ips_hdr_monitor_27_4k_3840by2160_me_chrono_apokrisis_5ms_gtg.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/042344/42344838/xlarge_20230510095058_benq_pd3205ua_ips_hdr_monitor_31_5_4k_3840by2160_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:44368705",
@@ -4852,7 +4831,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/044368/44368705/xlarge_20230720145740_asus_zenscreen_mb17ahg_ips_forito_monitor_17_3_fhd_1920by1080_144hz_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -4873,9 +4852,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/044701/44701016/large_20230726123553_samsung_viewfinity_s8_ips_hdr_monitor_27_qhd_3840by1600_me_chrono_apokrisis_5ms_gtg.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/044701/44701016/xlarge_20230726123553_samsung_viewfinity_s8_ips_hdr_monitor_27_qhd_3840by1600_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:44701756",
@@ -4894,7 +4873,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/044701/44701756/xlarge_20230726131040_samsung_ls32cm501euxdu_va_smart_monitor_32_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -4915,7 +4894,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/048409/48409194/xlarge_20240809153956_asus_vy279hf_ips_monitor_27_fhd_1920x1080.jpeg"
   },
@@ -4936,9 +4915,9 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/049437/49437927/xlarge_20240124130629_nec_e244fl_va_monitor_24_fhd_1920by1080_me_chrono_apokrisis_6ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/049437/49437927/large_20240124130629_nec_e244fl_va_monitor_24_fhd_1920by1080_me_chrono_apokrisis_6ms_gtg.jpeg"
   },
   {
    "id": "skroutz:49457898",
@@ -4957,7 +4936,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/049457/49457898/xlarge_20240821142929_ricoh_150_oled_touch_forito_monitor_15_6_fhd_1920x1080.jpeg"
   },
@@ -4966,7 +4945,7 @@
    "source": "skroutz",
    "title": "Iiyama ProLite IPS FHD 1920x1200",
    "url": "https://www.skroutz.gr/s/50282678/Iiyama-ProLite-XUB2395WSU-B5-IPS-Monitor-22-5-FHD-1920x1200-me-CHrono-Apokrisis-4ms-GTG.html",
-   "price": 148.8,
+   "price": 162.86,
    "shopCount": null,
    "brand": "iiyama",
    "chip": "",
@@ -4978,7 +4957,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/050282/50282678/xlarge_20241014151757_iiyama_prolite_xub2395wsu_b5_ips_monitor_23_fhd_1920by1200_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -4999,7 +4978,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/050292/50292334/xlarge_20240710164955_asus_vu279cfe_m_ips_monitor_27_fhd_1920x1080.jpeg"
   },
@@ -5020,7 +4999,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/050450/50450858/xlarge_20240213144737_iiyama_prolite_t2755msc_b1_ips_touch_forito_monitor_27_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -5041,9 +5020,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/050778/50778905/xlarge_20240226125044_viewsonic_vg2708a_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/050778/50778905/large_20240226125044_viewsonic_vg2708a_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:50865954",
@@ -5062,7 +5041,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/050865/50865954/xlarge_20240229122720_waveshare_23059_ips_hdr_forito_monitor_15_6_fhd_1920x1080.jpeg"
   },
@@ -5083,7 +5062,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/051174/51174249/xlarge_20240308130037_aoc_27b3ca2_ips_hdr_monitor_27_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -5104,16 +5083,16 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/051454/51454813/large_20240320111953_dell_ultrasharp_ultrawide_ips_curved_monitor_34_qhd_3440by1440_me_chrono_apokrisis_5ms_gtg.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/051454/51454813/xlarge_20240320111953_dell_ultrasharp_ultrawide_ips_curved_monitor_34_qhd_3440by1440_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:52340631",
    "source": "skroutz",
    "title": "Dell χωρίς Βάση IPS FHD 1920x1080",
    "url": "https://www.skroutz.gr/s/52340631/Dell-P2425H-IPS-Gaming-Monitor-23-8-FHD-1920x1080-me-CHrono-Apokrisis-5ms-GTG.html",
-   "price": 129.45,
+   "price": 129.01,
    "shopCount": null,
    "brand": "Dell",
    "chip": "",
@@ -5125,7 +5104,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/052340/52340631/xlarge_20240415110051_dell_p2425h_ips_monitor_23_8_fhd_1920x1080.jpeg"
   },
@@ -5146,7 +5125,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/052402/52402743/xlarge_20240416102401_viewsonic_ips_monitor_24_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -5167,9 +5146,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/052490/52490368/xlarge_20240418094548_benq_bl2790_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/052490/52490368/large_20240418094548_benq_bl2790_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:53406011",
@@ -5188,7 +5167,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/053406/53406011/xlarge_20250522165420_asus_va27uqsb_ips_hdr_monitor_27_4k_3840by2160_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -5209,9 +5188,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/053571/53571741/xlarge_20260128161602_verbatim_pmt_15_ips_hdr_touch_forito_monitor_15_6_4k_3840x2160.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/053571/53571741/large_20260128161602_verbatim_pmt_15_ips_hdr_touch_forito_monitor_15_6_4k_3840x2160.jpeg"
   },
   {
    "id": "skroutz:53572016",
@@ -5230,9 +5209,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/053572/53572016/xlarge_20240517153637_lenovo_thinkvision_27_3d_ips_monitor_27_4k_3840by2160_me_chrono_apokrisis_4ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/053572/53572016/large_20240517153637_lenovo_thinkvision_27_3d_ips_monitor_27_4k_3840by2160_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
   {
    "id": "skroutz:53967056",
@@ -5251,7 +5230,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/053967/53967056/xlarge_20240529170044_philips_49m2c8900l_00_qd_oled_hdr_curved_monitor_48_9_5120by1440_144hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
   },
@@ -5272,7 +5251,7 @@
    "panel": "TN",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/054155/54155919/xlarge_20240605094651_samsung_sc_450_series_tn_monitor_23_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -5293,7 +5272,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/054171/54171319/xlarge_20240605163335_msi_27cq6pf_va_hdr_curved_monitor_27_qhd_2560by1440_180hz_me_chrono_apokrisis_0_5ms_gtg.jpeg"
   },
@@ -5314,7 +5293,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/054717/54717419/xlarge_20240703102859_hp_series_7_pro_ips_monitor_27_qhd_2560by1440_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -5323,7 +5302,7 @@
    "source": "skroutz",
    "title": "LG UltraGear VA HDR Curved QHD 2560x1440",
    "url": "https://www.skroutz.gr/s/54766691/LG-UltraGear-27GS60QC-B-VA-HDR-Curved-Gaming-Monitor-27-QHD-2560x1440-180Hz-me-CHrono-Apokrisis-1ms-GTG.html",
-   "price": 160.3,
+   "price": 160.45,
    "shopCount": null,
    "brand": "LG",
    "chip": "",
@@ -5335,16 +5314,16 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/054766/54766691/xlarge_20240705160534_lg_ultragear_27gs60qc_b_va_hdr_curved_gaming_monitor_27_qhd_2560by1440_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/054766/54766691/large_20240705160534_lg_ultragear_27gs60qc_b_va_hdr_curved_gaming_monitor_27_qhd_2560by1440_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
   {
    "id": "skroutz:54776103",
    "source": "skroutz",
    "title": "HP S7 Pro 24\" IPS FHD 1920x1200",
    "url": "https://www.skroutz.gr/s/54776103/HP-S7-Pro-IPS-Monitor-24-FHD-1920x1200-me-CHrono-Apokrisis-5ms-GTG.html",
-   "price": 273.36,
+   "price": 271.56,
    "shopCount": null,
    "brand": "HP",
    "chip": "",
@@ -5356,9 +5335,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/054776/54776103/xlarge_20240710164745_hp_s7_pro_ips_monitor_24_fhd_1920x1200.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/054776/54776103/large_20240710164745_hp_s7_pro_ips_monitor_24_fhd_1920x1200.jpeg"
   },
   {
    "id": "skroutz:54979495",
@@ -5377,7 +5356,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/054979/54979495/large_20250107162331_asus_rog_strix_xg32wcs_va_hdr_curved_gaming_monitor_31_5_qhd_2560by1440_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -5398,7 +5377,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/055197/55197178/xlarge_20240730102409_benq_gw2490t_ips_monitor_23_8_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -5419,7 +5398,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/055408/55408797/xlarge_20240812110412_arzopa_a1_ips_forito_monitor_15_6_fhd_1920x1080.jpeg"
   },
@@ -5428,7 +5407,7 @@
    "source": "skroutz",
    "title": "AOC VA HDR FHD 1920x1080",
    "url": "https://www.skroutz.gr/s/55499004/AOC-27G15N2-VA-HDR-Gaming-Monitor-27-FHD-1920x1080-180Hz-me-CHrono-Apokrisis-1ms-GTG.html",
-   "price": 99.9,
+   "price": 109.0,
    "shopCount": null,
    "brand": "AOC",
    "chip": "",
@@ -5440,9 +5419,9 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/055499/55499004/large_20240819125200_aoc_27g15n2_va_hdr_monitor_27_fhd_1920by1080_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/055499/55499004/xlarge_20240819125200_aoc_27g15n2_va_hdr_monitor_27_fhd_1920by1080_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
   {
    "id": "skroutz:55743511",
@@ -5461,9 +5440,9 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/055743/55743511/xlarge_20250401154729_lg_32gs95ux_b_oled_hdr_monitor_31_5_4k_3840by2160_240hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/055743/55743511/large_20250401154729_lg_32gs95ux_b_oled_hdr_monitor_31_5_4k_3840by2160_240hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
   },
   {
    "id": "skroutz:56026952",
@@ -5482,7 +5461,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/056026/56026952/xlarge_20240912121549_hp_series_3_pro_va_monitor_23_8_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -5503,9 +5482,9 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/056306/56306500/xlarge_20240918130950_dell_e2225h_va_monitor_21_5_fhd_1920x1080.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/056306/56306500/large_20240918130950_dell_e2225h_va_monitor_21_5_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:56306649",
@@ -5524,9 +5503,30 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/056306/56306649/xlarge_20240918131545_hp_s7_pro_ips_curved_monitor_39_7_5120by2160_me_chrono_apokrisis_5ms_gtg.jpeg"
+  },
+  {
+   "id": "skroutz:56584951",
+   "source": "skroutz",
+   "title": "LG UltraGear VA HDR FHD 1920x1080",
+   "url": "https://www.skroutz.gr/s/56584951/LG-UltraGear-27GS50F-B-VA-HDR-Gaming-Monitor-27-FHD-1920x1080-180Hz-me-CHrono-Apokrisis-5ms-GTG.html",
+   "price": 119.9,
+   "shopCount": null,
+   "brand": "LG",
+   "chip": "",
+   "code": null,
+   "size": null,
+   "height": 1080,
+   "width": 1920,
+   "hz": 180,
+   "panel": "VA",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
+   "reject": "no-identity",
+   "image": "https://b.scdn.gr/images/sku_main_images/056584/56584951/xlarge_20241002101758_lg_ultragear_27gs50f_b_va_gaming_monitor_27_fhd_1920by1080_180hz_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:56706115",
@@ -5545,7 +5545,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/056706/56706115/xlarge_20241008100929_aoc_u32u3cv_ips_hdr_monitor_32_4k_3840by2160_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -5566,30 +5566,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/057387/57387079/xlarge_20250124125826_hp_series_7_pro_ips_hdr_monitor_27_4k_3840by2160_me_chrono_apokrisis_5ms_gtg.jpeg"
-  },
-  {
-   "id": "skroutz:57397649",
-   "source": "skroutz",
-   "title": "LG UltraGear VA HDR FHD 1920x1080",
-   "url": "https://www.skroutz.gr/s/57397649/LG-UltraGear-24GS50F-B-VA-HDR-Gaming-Monitor-24-FHD-1920x1080-180Hz-me-CHrono-Apokrisis-5ms-GTG.html",
-   "price": 89.0,
-   "shopCount": null,
-   "brand": "LG",
-   "chip": "",
-   "code": null,
-   "size": null,
-   "height": 1080,
-   "width": 1920,
-   "hz": 180,
-   "panel": "VA",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
-   "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/057397/57397649/xlarge_20241112100836_lg_24gs50f_b_va_hdr_gaming_monitor_23_7_fhd_1920by1080_180hz_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:57450062",
@@ -5608,7 +5587,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/057450/57450062/xlarge_20250331154548_asus_vy279hgr_ips_gaming_monitor_27_fhd_1920by1080_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -5629,16 +5608,16 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/057450/57450656/xlarge_20241115101431_samsung_essential_monitor_va_hdr_curved_monitor_24_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
   {
-   "id": "skroutz:57650693",
+   "id": "skroutz:57598954",
    "source": "skroutz",
    "title": "ELO FHD 1920x1080",
-   "url": "https://www.skroutz.gr/s/57650693/ELO-E510459-Monitor-23-8-FHD-1920x1080-me-CHrono-Apokrisis-16ms-GTG.html",
-   "price": 484.62,
+   "url": "https://www.skroutz.gr/s/57598954/ELO-E511214-Monitor-21-5-FHD-1920x1080-me-CHrono-Apokrisis-14ms-GTG.html",
+   "price": 401.66,
    "shopCount": null,
    "brand": "ELO",
    "chip": "",
@@ -5650,9 +5629,51 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/057650/57650693/xlarge_20241126111825_elodie_details_e510459_monitor_23_8_fhd_1920by1080_me_chrono_apokrisis_16ms_gtg.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/057598/57598954/large_20241122112816_elodie_details_e511214_monitor_21_5_fhd_1920by1080_me_chrono_apokrisis_14ms_gtg.jpeg"
+  },
+  {
+   "id": "skroutz:57600486",
+   "source": "skroutz",
+   "title": "Iiyama ProLite IPS FHD 1920x1080",
+   "url": "https://www.skroutz.gr/s/57600486/Iiyama-ProLite-XUB2497HSN-W2-IPS-Monitor-23-8-FHD-1920x1080-me-CHrono-Apokrisis-1ms-GTG-Leyko.html",
+   "price": 196.04,
+   "shopCount": null,
+   "brand": "iiyama",
+   "chip": "",
+   "code": "PROLITE",
+   "size": null,
+   "height": 1080,
+   "width": 1920,
+   "hz": 100,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
+   "reject": "no-identity",
+   "image": "https://b.scdn.gr/images/sku_main_images/057600/57600486/xlarge_20241122120836_iiyama_prolite_xub2497hsn_w2_ips_monitor_24_fhd_1920by1080_me_chrono_apokrisis_1ms_gtg.jpeg"
+  },
+  {
+   "id": "skroutz:57715711",
+   "source": "skroutz",
+   "title": "Viewsonic IPS HDR FHD 1920x1080",
+   "url": "https://www.skroutz.gr/s/57715711/Viewsonic-VX2479J-HD-PRO-IPS-HDR-Gaming-Monitor-23-8-FHD-1920x1080-180Hz-me-CHrono-Apokrisis-1ms-GTG.html",
+   "price": 109.0,
+   "shopCount": null,
+   "brand": "ViewSonic",
+   "chip": "",
+   "code": null,
+   "size": null,
+   "height": 1080,
+   "width": 1920,
+   "hz": 180,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
+   "reject": "no-identity",
+   "image": "https://b.scdn.gr/images/sku_main_images/057715/57715711/xlarge_20241202105048_viewsonic_vx2479j_hd_pro_ips_monitor_23_8_fhd_1920by1080_180hz.jpeg"
   },
   {
    "id": "skroutz:57825233",
@@ -5671,7 +5692,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/057825/57825233/xlarge_20241206144741_benq_ma270u_ips_hdr_monitor_27_4k_3840by2160_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -5680,7 +5701,7 @@
    "source": "skroutz",
    "title": "Asus IPS FHD 1920x1080",
    "url": "https://www.skroutz.gr/s/57961701/Asus-VU279HFI-W-IPS-Monitor-27-FHD-1920x1080-me-CHrono-Apokrisis-1ms-GTG-Leyko.html",
-   "price": 188.18,
+   "price": 194.55,
    "shopCount": null,
    "brand": "Asus",
    "chip": "",
@@ -5692,30 +5713,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/057961/57961701/large_20250312122605_asus_vu279hfi_w_ips_monitor_27_fhd_1920x1080.jpeg"
-  },
-  {
-   "id": "skroutz:58078432",
-   "source": "skroutz",
-   "title": "Iiyama ProLite IPS FHD 1920x1080",
-   "url": "https://www.skroutz.gr/s/58078432/Iiyama-ProLite-XUB2797HSN-W2-IPS-Gaming-Monitor-27-FHD-1920x1080-me-CHrono-Apokrisis-1ms-GTG-Leyko.html",
-   "price": 251.9,
-   "shopCount": null,
-   "brand": "iiyama",
-   "chip": "",
-   "code": "PROLITE",
-   "size": null,
-   "height": 1080,
-   "width": 1920,
-   "hz": 100,
-   "panel": "IPS",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
-   "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/058078/58078432/large_20241220144934_iiyama_prolite_xub2797hsn_w2_ips_monitor_27_fhd_1920x1080.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/057961/57961701/xlarge_20250312122605_asus_vu279hfi_w_ips_monitor_27_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:58171410",
@@ -5734,7 +5734,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/058171/58171410/large_20250130135247_asus_va24dqfs_ips_monitor_24_fhd_1920x1080.jpeg"
   },
@@ -5743,7 +5743,7 @@
    "source": "skroutz",
    "title": "HP Series 5 Pro 23.8\" IPS FHD 1920x1080",
    "url": "https://www.skroutz.gr/s/58247626/HP-Series-5-Pro-IPS-Gaming-Monitor-23-8-FHD-1920x1080-me-CHrono-Apokrisis-5ms-GTG.html",
-   "price": 125.0,
+   "price": 160.5,
    "shopCount": null,
    "brand": "HP",
    "chip": "",
@@ -5755,9 +5755,8 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "drop": 13,
    "image": "https://a.scdn.gr/images/sku_main_images/058247/58247626/xlarge_20250110122907_hp_series_5_pro_ips_monitor_23_8_fhd_1920x1080.jpeg"
   },
   {
@@ -5777,16 +5776,16 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/058448/58448246/xlarge_20250127104306_gigabyte_gs27qca_va_hdr_curved_monitor_27_qhd_2560by1440_180hz.jpeg"
   },
   {
-   "id": "skroutz:58477691",
+   "id": "skroutz:58477839",
    "source": "skroutz",
    "title": "Asus TUF Gaming VA HDR Curved QHD 2560x1440",
-   "url": "https://www.skroutz.gr/s/58477691/Asus-TUF-Gaming-VG32WQ3B-VA-HDR-Curved-Gaming-Monitor-31-5-QHD-2560x1440-180Hz-me-CHrono-Apokrisis-1ms-GTG.html",
-   "price": 289.0,
+   "url": "https://www.skroutz.gr/s/58477839/Asus-TUF-Gaming-VG27WQ3B-VA-HDR-Curved-Gaming-Monitor-27-QHD-2560x1440-180Hz-me-CHrono-Apokrisis-1ms-GTG.html",
+   "price": 199.16,
    "shopCount": null,
    "brand": "Asus",
    "chip": "",
@@ -5798,9 +5797,9 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/058477/58477691/xlarge_20250128113651_asus_tuf_gaming_vg32wq3b_va_curved_monitor_31_5_qhd_2560by1440_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/058477/58477839/xlarge_20250128114528_asus_tuf_gaming_vg27wq3b_va_hdr_curved_gaming_monitor_27_qhd_2560by1440_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
   {
    "id": "skroutz:58613103",
@@ -5819,9 +5818,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/058613/58613103/xlarge_20250205104821_aoc_24g42e_ips_hdr_gaming_monitor_23_8_fhd_1920by1080_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/058613/58613103/large_20250205104821_aoc_24g42e_ips_hdr_gaming_monitor_23_8_fhd_1920by1080_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
   {
    "id": "skroutz:58617575",
@@ -5840,7 +5839,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/058617/58617575/xlarge_20250205114845_hp_series_5_pro_ips_monitor_23_8_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -5849,7 +5848,7 @@
    "source": "skroutz",
    "title": "Dell IPS HDR 4K 3840x2160",
    "url": "https://www.skroutz.gr/s/59276180/Dell-U3225QE-IPS-HDR-Monitor-31-5-4K-3840x2160-me-CHrono-Apokrisis-5ms-GTG.html",
-   "price": 899.0,
+   "price": 898.99,
    "shopCount": null,
    "brand": "Dell",
    "chip": "",
@@ -5861,7 +5860,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/059276/59276180/xlarge_20250317144933_dell_u3225qe_ips_hdr_monitor_31_5_4k_3840by2160_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -5882,7 +5881,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/059441/59441403/xlarge_20250326124435_alogic_clarity_pro_max_ips_hdr_monitor_32_4k_3840x2160.jpeg"
   },
@@ -5891,7 +5890,7 @@
    "source": "skroutz",
    "title": "LG Ultragear 31.5\" IPS HDR 4K 3840x2160",
    "url": "https://www.skroutz.gr/s/59465438/LG-Ultragear-IPS-HDR-Gaming-Monitor-31-5-4K-3840x2160-144Hz-me-CHrono-Apokrisis-1ms-GTG-Leyko.html",
-   "price": 492.43,
+   "price": 582.06,
    "shopCount": null,
    "brand": "LG",
    "chip": "",
@@ -5903,7 +5902,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/059465/59465438/xlarge_20250328085542_lg_32g810sa_w_aeu_ips_hdr_monitor_32.jpeg"
   },
@@ -5924,30 +5923,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/059574/59574933/xlarge_20250401113604_hp_series_5_pro_ips_gaming_monitor_27_qhd_2560by1440_me_chrono_apokrisis_5ms_gtg.jpeg"
-  },
-  {
-   "id": "skroutz:59575391",
-   "source": "skroutz",
-   "title": "Dell Pro Plus IPS QHD 2560x1440",
-   "url": "https://www.skroutz.gr/s/59575391/Dell-Pro-Plus-P2725D-IPS-Monitor-27-QHD-2560x1440-me-CHrono-Apokrisis-5ms-GTG.html",
-   "price": 251.6,
-   "shopCount": null,
-   "brand": "Dell",
-   "chip": "",
-   "code": null,
-   "size": null,
-   "height": 1440,
-   "width": 2560,
-   "hz": 100,
-   "panel": "IPS",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
-   "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/059575/59575391/xlarge_20260105092525_dell_pro_plus_p2725d_ips_monitor_27_qhd_2560by1440_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:59576113",
@@ -5966,9 +5944,51 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/059576/59576113/xlarge_20250401120237_dell_pro_plus_p2725de_ips_monitor_27_qhd_2560by1440_me_chrono_apokrisis_5ms_gtg.jpeg"
+  },
+  {
+   "id": "skroutz:59677326",
+   "source": "skroutz",
+   "title": "AOC VA HDR Curved FHD 1920x1080",
+   "url": "https://www.skroutz.gr/s/59677326/aoc-c24g42e-va-hdr-curved-gaming-monitor-23-6-fhd-1920x1080-180hz-me-chrono-apokrisis-4ms-gtg.html",
+   "price": 94.17,
+   "shopCount": null,
+   "brand": "AOC",
+   "chip": "",
+   "code": null,
+   "size": null,
+   "height": 1080,
+   "width": 1920,
+   "hz": 180,
+   "panel": "VA",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
+   "reject": "no-identity",
+   "image": "https://d.scdn.gr/images/sku_main_images/059677/59677326/xlarge_20250425153249_aoc_c24g42e_va_hdr_curved_monitor_23_6_fhd_1920by1080_180hz_me_chrono_apokrisis_1ms_gtg.jpeg"
+  },
+  {
+   "id": "skroutz:59789470",
+   "source": "skroutz",
+   "title": "Dell Pro Plus IPS QHD 2560x1440",
+   "url": "https://www.skroutz.gr/s/59789470/dell-p2425d-ips-monitor-23-8-qhd-2560x1440-me-chrono-apokrisis-5ms-gtg.html",
+   "price": 219.9,
+   "shopCount": null,
+   "brand": "Dell",
+   "chip": "",
+   "code": null,
+   "size": null,
+   "height": 1440,
+   "width": 2560,
+   "hz": 100,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
+   "reject": "no-identity",
+   "image": "https://d.scdn.gr/images/sku_main_images/059789/59789470/xlarge_20250411125737_dell_p2425d_ips_monitor_23_8_qhd_2560by1440_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:59789882",
@@ -5987,9 +6007,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/059789/59789882/large_20250411130510_viewsonic_vx2479a_hd_pro_ips_hdr_monitor_24_fhd_1920by1080_240hz_me_chrono_apokrisis_1ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/059789/59789882/xlarge_20250411130510_viewsonic_vx2479a_hd_pro_ips_hdr_monitor_24_fhd_1920by1080_240hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
   {
    "id": "skroutz:59806751",
@@ -6008,7 +6028,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/059806/59806751/xlarge_20250414112630_dell_plus_hdr_curved_monitor_34_qhd_3440by1440_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -6017,7 +6037,7 @@
    "source": "skroutz",
    "title": "Dell Plus 27\" IPS HDR 4K 3840x2160",
    "url": "https://www.skroutz.gr/s/59806868/dell-plus-ips-hdr-monitor-27-4k-3840x2160-me-chrono-apokrisis-4ms-gtg-leyko.html",
-   "price": 289.0,
+   "price": 305.37,
    "shopCount": null,
    "brand": "Dell",
    "chip": "",
@@ -6029,9 +6049,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/059806/59806868/large_20250414112746_dell_plus_ips_monitor_27_4k_3840by2160_me_chrono_apokrisis_8ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/059806/59806868/xlarge_20250414112746_dell_plus_ips_monitor_27_4k_3840by2160_me_chrono_apokrisis_8ms_gtg.jpeg"
   },
   {
    "id": "skroutz:59806910",
@@ -6050,7 +6070,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/059806/59806910/xlarge_20250414112831_dell_plus_monitor_31_5_4k_3840by2160_me_chrono_apokrisis_8ms_gtg.jpeg"
   },
@@ -6071,7 +6091,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/059807/59807150/xlarge_20250414115329_dell_plus_ips_monitor_27_4k_3840by2160_me_chrono_apokrisis_8ms_gtg.jpeg"
   },
@@ -6092,7 +6112,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/059808/59808217/xlarge_20250414115517_dell_e2225hm_va_monitor_21_5_fhd_1920x1080.jpeg"
   },
@@ -6113,7 +6133,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/060280/60280518/xlarge_20250509125138_benq_mobiuz_ex251_ips_hdr_monitor_25_fhd_1920by1080_220hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -6134,7 +6154,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/060351/60351478/xlarge_20250512141047_7star_monitor_15_6_fhd_1920x1080.jpeg"
   },
@@ -6155,7 +6175,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/060437/60437222/xlarge_20250516140303_aoc_24g4ha_ips_hdr_monitor_23_8_fhd_1920by1080_200hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -6176,7 +6196,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/060654/60654605/xlarge_20250529144303_lg_ultragear_ultrawide_oled_hdr_curved_monitor_39_qhd_3440by1440_240hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
   },
@@ -6197,7 +6217,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/060802/60802672/xlarge_20250603100439_othoni_afis_15_6_gia_tamplo_aytokinitou_me_hdmi_x00240ajbr.jpeg"
   },
@@ -6218,7 +6238,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/060863/60863012/xlarge_20250618164233_asus_va249hg_ips_gaming_monitor_23_8_fhd_1920x1080.jpeg"
   },
@@ -6239,7 +6259,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/061023/61023376/xlarge_20250617102447_viewsonic_vx27g1_hd_ips_hdr_monitor_27_fhd_1920by1080_180hz.jpeg"
   },
@@ -6260,7 +6280,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/061318/61318222/xlarge_20250624115631_aoc_27b31h_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -6281,7 +6301,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/061566/61566609/xlarge_20250710143707_aoc_27e4u_ips_hdr_monitor_27_fhd_1920x1080.jpeg"
   },
@@ -6302,9 +6322,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/061627/61627236/large_20250923172522_asus_tuf_gaming_vg259q5a_ips_hdr_monitor_24_5_fhd_1920by1080_200hz_me_chrono_apokrisis_1ms_gtg.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/061627/61627236/xlarge_20250923172522_asus_tuf_gaming_vg259q5a_ips_hdr_monitor_24_5_fhd_1920by1080_200hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
   {
    "id": "skroutz:61737064",
@@ -6323,9 +6343,30 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/061737/61737064/xlarge_20250717171626_hp_b1gm6aa_abb_monitor_27_fhd_1920x1080.jpeg"
+  },
+  {
+   "id": "skroutz:61784989",
+   "source": "skroutz",
+   "title": "MSI MAG IPS HDR FHD 1920x1080",
+   "url": "https://www.skroutz.gr/s/61784989/msi-mag-244f-ips-hdr-gaming-monitor-23-8-fhd-1920x1080-200hz-me-chrono-apokrisis-0-5ms-gtg.html",
+   "price": 94.9,
+   "shopCount": null,
+   "brand": "MSI",
+   "chip": "",
+   "code": null,
+   "size": null,
+   "height": 1080,
+   "width": 1920,
+   "hz": 200,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
+   "reject": "no-identity",
+   "image": "https://d.scdn.gr/images/sku_main_images/061784/61784989/large_20250721143229_msi_mag_244f_ips_gaming_monitor_23_8_fhd_1920by1080_200hz_me_chrono_apokrisis_0_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:61988223",
@@ -6344,7 +6385,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/061988/61988223/xlarge_20250801141624_aoc_27g4hre_ips_hdr_gaming_monitor_27_fhd_1920by1080_200hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -6353,7 +6394,7 @@
    "source": "skroutz",
    "title": "Philips Envia IPS HDR FHD 1920x1080",
    "url": "https://www.skroutz.gr/s/62390643/philips-envia-24m2n3200nf-ips-hdr-gaming-monitor-23-8-fhd-1920x1080-144hz-me-chrono-apokrisis-4ms-gtg.html",
-   "price": 81.43,
+   "price": 79.9,
    "shopCount": null,
    "brand": "Philips",
    "chip": "",
@@ -6365,9 +6406,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/062390/62390643/xlarge_20250818155659_philips_envia_24m2n3200nf_ips_hdr_monitor_24_fhd_1920by1080_144hz_me_chrono_apokrisis_4ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/062390/62390643/large_20250818155659_philips_envia_24m2n3200nf_ips_hdr_monitor_24_fhd_1920by1080_144hz_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
   {
    "id": "skroutz:62588362",
@@ -6386,7 +6427,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/062588/62588362/xlarge_20250826132302_lg_ultragear_va_hdr_curved_monitor_34_qhd_3440by1440_160hz_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -6407,7 +6448,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/062588/62588451/xlarge_20250917094719_aoc_24b36x_ips_hdr_monitor_23_8_fhd_1920by1080_144hz_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -6428,7 +6469,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/062934/62934335/xlarge_20250923172523_lg_ultrawide_ips_monitor_29_fhd_2560by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -6449,7 +6490,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/063116/63116399/xlarge_20250926104418_philips_2000_series_ips_monitor_27_qhd_2560x1440.jpeg"
   },
@@ -6470,7 +6511,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/063211/63211420/xlarge_20250926121607_ips_optimx_se70if_ips_monitor_27_fhd_1920x1080.jpeg"
   },
@@ -6491,7 +6532,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/063450/63450585/xlarge_20251008120847_lg_34gx900a_b_oled_hdr_curved_monitor_34_qhd_3440by1440_240hz.jpeg"
   },
@@ -6512,7 +6553,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/063816/63816957/xlarge_20260128161105_verbatim_light_32402_ips_hdr_touch_forito_monitor_15_6_fhd_1920by1080_me_chrono_apokrisis_10ms_gtg.jpeg"
   },
@@ -6521,7 +6562,7 @@
    "source": "skroutz",
    "title": "LG UltraGear WQHD 34\" Ultrawide VA HDR Curved QHD 3440x1440",
    "url": "https://www.skroutz.gr/s/63954563/lg-ultragear-wqhd-ultrawide-va-hdr-curved-gaming-monitor-34-qhd-3440x1440-240hz-me-chrono-apokrisis-1ms-gtg.html",
-   "price": 389.0,
+   "price": 389.38,
    "shopCount": null,
    "brand": "LG",
    "chip": "",
@@ -6533,7 +6574,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/063954/63954563/xlarge_20251031143302_lg_ultragear_wqhd_hdr_curved_monitor_34_qhd_3440by1440_240hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -6554,7 +6595,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/064068/64068821/xlarge_20251119145349_asus_vz279hg_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -6575,9 +6616,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/064189/64189459/large_20251111130640_dell_s_series_s2725hsm_ips_monitor_27_fhd_1920by1080_144hz_me_chrono_apokrisis_8ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/064189/64189459/xlarge_20251111130640_dell_s_series_s2725hsm_ips_monitor_27_fhd_1920by1080_144hz_me_chrono_apokrisis_8ms_gtg.jpeg"
   },
   {
    "id": "skroutz:64190420",
@@ -6596,7 +6637,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/064190/64190420/xlarge_20261009165843_terra_wortmann_ag_2756w_pv_v4_monitor_27_fhd_1920x1080.jpeg"
   },
@@ -6605,7 +6646,7 @@
    "source": "skroutz",
    "title": "DeTech 79006 21.5\" FHD 1920x1080",
    "url": "https://www.skroutz.gr/s/64238917/detech-79006-monitor-21-5-fhd-1920x1080-me-chrono-apokrisis-8ms-gtg.html",
-   "price": 75.0,
+   "price": 59.0,
    "shopCount": null,
    "brand": "Detech",
    "chip": "",
@@ -6617,9 +6658,9 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/064238/64238917/xlarge_20251114123754_79006_monitor_21_5_fhd_1920x1080.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/064238/64238917/large_20251114123754_79006_monitor_21_5_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:64238960",
@@ -6638,9 +6679,9 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/064238/64238960/xlarge_20251114123939_lg_ultragear_oled_hdr_gaming_monitor_27_qhd_2560by1440_280hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/064238/64238960/large_20251114123939_lg_ultragear_oled_hdr_gaming_monitor_27_qhd_2560by1440_280hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
   },
   {
    "id": "skroutz:64239014",
@@ -6659,7 +6700,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/064239/64239014/xlarge_20251114124043_79009_gaming_monitor_32_fhd_1920by1080_165hz.jpeg"
   },
@@ -6680,7 +6721,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/064379/64379672/xlarge_20251124170237_lg_ultragear_hdr_monitor_27_qhd_2560by1440_240hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
   },
@@ -6701,9 +6742,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/064380/64380062/xlarge_20251124172805_benq_gw2790tc_ips_monitor_27_fhd_1920by1080_144hz.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/064380/64380062/large_20251124172805_benq_gw2790tc_ips_monitor_27_fhd_1920by1080_144hz.jpeg"
   },
   {
    "id": "skroutz:64411891",
@@ -6722,7 +6763,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/064411/64411891/xlarge_20251224163410_lg_ultragear_ips_hdr_gaming_monitor_27_qhd_2560by1440_300hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -6743,7 +6784,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/064497/64497093/xlarge_20251203133140_asrock_cl25ffb_monitor_24_5_fhd_1920by1080_144hz.jpeg"
   },
@@ -6764,16 +6805,16 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/064951/64951667/xlarge_20260109142633_japannext_jn_md_i156fhdr_t_ips_hdr_forito_monitor_15_6_fhd_1920x1080.jpeg"
   },
   {
-   "id": "skroutz:65031994",
+   "id": "skroutz:65032049",
    "source": "skroutz",
    "title": "Alogic Edge Ultrawide IPS QHD 3440x1440",
-   "url": "https://www.skroutz.gr/s/65031994/alogic-edge-34-ultrawide-ips-monitor-34-qhd-3440x1440-me-chrono-apokrisis-14ms-gtg-gri.html",
-   "price": 1323.9,
+   "url": "https://www.skroutz.gr/s/65032049/alogic-edge-40-ultrawide-ips-monitor-40-qhd-3440x1440-me-chrono-apokrisis-14ms-gtg-gri.html",
+   "price": 1235.6,
    "shopCount": null,
    "brand": "Alogic",
    "chip": "",
@@ -6785,9 +6826,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/065031/65031994/xlarge_20260122180823_alogic_edge_34_ultrawide_monitor_34_qhd_3440x1440.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/065032/65032049/xlarge_20260122180825_alogic_edge_40_ultrawide_ips_monitor_40_5120by2160_me_chrono_apokrisis_14ms_gtg.jpeg"
   },
   {
    "id": "skroutz:65111061",
@@ -6806,7 +6847,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/065111/65111061/xlarge_20260123174357_lenovo_thinkvision_va_monitor_23_8_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -6827,9 +6868,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/065208/65208181/xlarge_20260129125509_japannext_jn_i215flfhsp_c65w_ips_hdr_monitor_21_5_fhd_1920x1080.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/065208/65208181/large_20260129125509_japannext_jn_i215flfhsp_c65w_ips_hdr_monitor_21_5_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:65208342",
@@ -6848,7 +6889,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/065208/65208342/xlarge_20260129130037_japannext_jn_ips2380uhdr_c65w_hsp_hdr_monitor_23_8_4k_3840x2160.jpeg"
   },
@@ -6869,7 +6910,7 @@
    "panel": "TN",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/065325/65325148/xlarge_20260209121518_79008_tn_gaming_monitor_27_fhd_1920by1080_165hz.jpeg"
   },
@@ -6890,7 +6931,7 @@
    "panel": "TN",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/065325/65325208/xlarge_20260209121637_79007_tn_monitor_23_fhd_1920x1080.jpeg"
   },
@@ -6911,7 +6952,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/065327/65327094/xlarge_20260209125845_dell_pro_e2726hs_ultrawide_ips_monitor_27_fhd_1920x1080.jpeg"
   },
@@ -6920,7 +6961,7 @@
    "source": "skroutz",
    "title": "Iiyama ProGraphic IPS HDR 4K 3840x2160",
    "url": "https://www.skroutz.gr/s/65331576/iiyama-prographic-hb3201uhsnp-b1-ips-hdr-monitor-31-5-4k-3840x2160-me-chrono-apokrisis-4ms-gtg.html",
-   "price": 744.66,
+   "price": 756.4,
    "shopCount": null,
    "brand": "iiyama",
    "chip": "",
@@ -6932,7 +6973,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/065331/65331576/xlarge_20260209141918_iiyama_hb3201uhsnp_b1_monitor_32_fhd_1920x1080.jpeg"
   },
@@ -6953,9 +6994,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/065334/65334763/xlarge_20260209152205_iiyama_xb2496hsc_b1_ips_monitor_24_fhd_1920by1080_144hz_me_chrono_apokrisis_3ms_gtg.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/065334/65334763/large_20260209152205_iiyama_xb2496hsc_b1_ips_monitor_24_fhd_1920by1080_144hz_me_chrono_apokrisis_3ms_gtg.jpeg"
   },
   {
    "id": "skroutz:65349026",
@@ -6974,7 +7015,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/065349/65349026/xlarge_20260210113915_japannext_jn_ips2152fhdr_t_ips_hdr_touch_monitor_21_5_fhd_1920by1080_me_chrono_apokrisis_8ms_gtg.jpeg"
   },
@@ -6983,7 +7024,7 @@
    "source": "skroutz",
    "title": "Philips 3000 Series IPS QHD 2560x1440",
    "url": "https://www.skroutz.gr/s/65467773/philips-3000-series-ips-monitor-31-5-qhd-2560x1440-me-chrono-apokrisis-4ms-gtg.html",
-   "price": 411.84,
+   "price": 454.63,
    "shopCount": null,
    "brand": "Philips",
    "chip": "",
@@ -6995,9 +7036,30 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/065467/65467773/xlarge_20260216094503_philips_3000_series_ips_monitor_32_qhd_2560by1440_me_chrono_apokrisis_4ms_gtg.jpeg"
+  },
+  {
+   "id": "skroutz:65559802",
+   "source": "skroutz",
+   "title": "Dell IPS HDR FHD 1920x1080",
+   "url": "https://www.skroutz.gr/s/65559802/dell-se2726hg-ips-hdr-gaming-monitor-27-fhd-1920x1080-240hz-me-chrono-apokrisis-0-5ms-gtg.html",
+   "price": 119.85,
+   "shopCount": null,
+   "brand": "Dell",
+   "chip": "",
+   "code": null,
+   "size": null,
+   "height": 1080,
+   "width": 1920,
+   "hz": 240,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
+   "reject": "no-identity",
+   "image": "https://c.scdn.gr/images/sku_main_images/065559/65559802/xlarge_20260218165606_dell_se2726hg_ips_hdr_gaming_monitor_27_fhd_1920by1080_240hz.jpeg"
   },
   {
    "id": "skroutz:65668616",
@@ -7016,7 +7078,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/065668/65668616/xlarge_20260225145040_qova_ips_touch_forito_monitor_15_6_fhd_1920x1080.jpeg"
   },
@@ -7037,7 +7099,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/065668/65668799/xlarge_20260226150624_philips_3000_series_ips_monitor_32_qhd_2560by1440_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -7058,7 +7120,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/065669/65669264/xlarge_20260225152713_benq_bl2790c_ips_monitor_27_fhd_1920by1080_144hz_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -7079,7 +7141,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/065830/65830755/xlarge_20260305132605_arzopa_9_3mm_hdr_touch_forito_monitor_15_6_fhd_1920x1080.jpeg"
   },
@@ -7100,9 +7162,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/065933/65933329/large_20260311102754_qova_ips_forito_monitor_23_8_fhd_1920x1080.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/065933/65933329/xlarge_20260311102754_qova_ips_forito_monitor_23_8_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:66313376",
@@ -7121,7 +7183,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/066313/66313376/xlarge_20260402135353_dell_p2726h_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -7142,7 +7204,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/066498/66498922/xlarge_20260407131350_asus_pa32ucdmr_k_qd_oled_hdr_monitor_31_5_4k_3840by2160_240hz_me_chrono_apokrisis_0_1ms_gtg.jpeg"
   },
@@ -7163,7 +7225,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/066610/66610768/xlarge_20260415131048_iiyama_prolite_xb2491hs_b1_ips_monitor_23_8_fhd_1920x1080.jpeg"
   },
@@ -7184,7 +7246,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/066616/66616943/xlarge_20260424175006_iiyama_x2491hs_b1_ips_monitor_23_8_fhd_1920by1080_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -7205,16 +7267,16 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/067009/67009092/xlarge_20260507165245_samsung_essential_monitor_s3_va_monitor_24_fhd_1920x1080.jpeg"
   },
   {
-   "id": "skroutz:67009377",
+   "id": "skroutz:67010308",
    "source": "skroutz",
    "title": "Asus ROG Strix OLED QD-OLED HDR 4K 3840x2160",
-   "url": "https://www.skroutz.gr/s/67009377/asus-rog-strix-oled-xg27uqdms-qd-oled-hdr-gaming-monitor-26-5-4k-3840x2160-240hz-me-chrono-apokrisis-0-03ms-gtg.html",
-   "price": 777.22,
+   "url": "https://www.skroutz.gr/s/67010308/asus-rog-strix-oled-xg32uqdms-qd-oled-hdr-gaming-monitor-31-5-4k-3840x2160-240hz-me-chrono-apokrisis-0-03ms-gtg.html",
+   "price": 852.26,
    "shopCount": null,
    "brand": "Asus",
    "chip": "",
@@ -7226,9 +7288,9 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/067009/67009377/large_20260504155356_asus_rog_strix_oled_xg27uqdms_qd_oled_hdr_gaming_monitor_26_5_4k_3840by2160_240hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/067010/67010308/xlarge_20260504155957_asus_rog_strix_oled_xg32uqdms_qd_oled_hdr_gaming_monitor_32_4k_3840by2160_240hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
   },
   {
    "id": "skroutz:67450525",
@@ -7247,7 +7309,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/067450/67450525/xlarge_20260522113218_japannext_fhd_forito_monitor_15_6_fhd_1920x1080.jpeg"
   },
@@ -7268,7 +7330,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/068278/68278798/xlarge_20260702155901_samsung_odyssey_g8_ips_hdr_gaming_monitor_32_6144by3456_165hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -7289,7 +7351,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/068278/68278808/xlarge_20260702160159_samsung_odyssey_g8_ips_hdr_gaming_monitor_27_5120by2880_360hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -7310,7 +7372,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/068288/68288099/xlarge_20260703125224_lg_ultragear_ips_hdr_gaming_monitor_27_fhd_1920by1080_300hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -7331,9 +7393,9 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/068616/68616618/large_20260720151035_hannspree_ht249ppb_monitor_23_8_fhd_1920x1080.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/068616/68616618/xlarge_20260720151035_hannspree_ht249ppb_monitor_23_8_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:68616779",
@@ -7352,9 +7414,9 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/068616/68616779/large_20260720151943_msi_mag_va_hdr_curved_gaming_monitor_34_qhd_3440by1440_200hz_me_chrono_apokrisis_0_5ms_gtg.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/068616/68616779/xlarge_20260720151943_msi_mag_va_hdr_curved_gaming_monitor_34_qhd_3440by1440_200hz_me_chrono_apokrisis_0_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:68617535",
@@ -7373,9 +7435,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/068617/68617535/xlarge_20260720160530_hp_pro_ips_hdr_monitor_27_qhd_2560by1440_me_chrono_apokrisis_5ms_gtg.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/068617/68617535/large_20260720160530_hp_pro_ips_hdr_monitor_27_qhd_2560by1440_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:68618364",
@@ -7394,7 +7456,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/068618/68618364/xlarge_20260720161744_msi_pro_ips_gaming_monitor_27_fhd_1920by1080_144hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -7415,9 +7477,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/068618/68618373/large_20260720161908_msi_mag_255f_x24_ips_gaming_monitor_24_fhd_1920by1080_240hz_me_chrono_apokrisis_0_5ms_gtg.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/068618/68618373/xlarge_20260720161908_msi_mag_255f_x24_ips_gaming_monitor_24_fhd_1920by1080_240hz_me_chrono_apokrisis_0_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:68618639",
@@ -7436,7 +7498,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/068618/68618639/xlarge_20260720163417_acer_nitro_ips_gaming_monitor_23_8_fhd_1920by1080_240hz.jpeg"
   },
@@ -7457,30 +7519,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/068637/68637286/xlarge_20260721154923_lg_ultragear_ips_hdr_gaming_monitor_32_qhd_2560by1440_me_chrono_apokrisis_1ms_gtg.jpeg"
-  },
-  {
-   "id": "skroutz:68638301",
-   "source": "skroutz",
-   "title": "AOC VA HDR Curved FHD 1920x1080",
-   "url": "https://www.skroutz.gr/s/68638301/aoc-c24g42fe-va-hdr-curved-gaming-monitor-23-6-fhd-1920x1080-180hz-me-chrono-apokrisis-4ms-gtg.html",
-   "price": 112.9,
-   "shopCount": null,
-   "brand": "AOC",
-   "chip": "",
-   "code": null,
-   "size": null,
-   "height": 1080,
-   "width": 1920,
-   "hz": 180,
-   "panel": "VA",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
-   "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/068638/68638301/xlarge_20260721165725_aoc_c24g42fe_va_curved_gaming_monitor_23_6_fhd_1920by1080_180hz.jpeg"
   },
   {
    "id": "skroutz:68672580",
@@ -7499,16 +7540,16 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/068672/68672580/xlarge_20260723132329_asus_va249qgs_w_ips_monitor_23_8_fhd_1920by1080_leyko.jpeg"
   },
   {
-   "id": "skroutz:69010461",
+   "id": "skroutz:69010114",
    "source": "skroutz",
    "title": "LG UltraGear G4 IPS HDR FHD 1920x1080",
-   "url": "https://www.skroutz.gr/s/69010461/lg-ultragear-g4-ips-hdr-gaming-monitor-23-8-fhd-1920x1080-144hz-me-chrono-apokrisis-5ms-gtg.html",
-   "price": 79.0,
+   "url": "https://www.skroutz.gr/s/69010114/lg-ultragear-g4-ips-hdr-gaming-monitor-27-fhd-1920x1080-144hz-me-chrono-apokrisis-5ms-gtg.html",
+   "price": 100.0,
    "shopCount": null,
    "brand": "LG",
    "chip": "",
@@ -7520,10 +7561,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "drop": 10,
-   "image": "https://b.scdn.gr/images/sku_main_images/069010/69010461/xlarge_20260819115741_lg_ultragear_g4_ips_hdr_gaming_monitor_24_fhd_1920by1080_144hz_me_chrono_apokrisis_5ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/069010/69010114/xlarge_20260819115741_lg_ultragear_g4_ips_hdr_gaming_monitor_27_fhd_1920by1080_144hz_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:69062316",
@@ -7542,7 +7582,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/069062/69062316/xlarge_20260923170215_lg_ultragear_g4_ips_hdr_gaming_monitor_27_fhd_1920by1080_144hz_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -7563,7 +7603,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/069062/69062329/xlarge_20260825111209_lg_27u411b_ips_hdr_gaming_monitor_27_fhd_1920by1080_144hz_me_chrono_apokrisis_1ms_gtg_asimi.jpeg"
   },
@@ -7584,9 +7624,30 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/069094/69094145/xlarge_20260828124602_aoc_24g50f_ips_hdr_gaming_monitor_23_8_fhd_1920by1080_180hz_me_chrono_apokrisis_4ms_gtg.jpeg"
+  },
+  {
+   "id": "skroutz:69094172",
+   "source": "skroutz",
+   "title": "AOC VA HDR Curved FHD 1920x1080",
+   "url": "https://www.skroutz.gr/s/69094172/aoc-c27g42fe-va-hdr-curved-gaming-monitor-27-fhd-1920x1080-180hz-me-chrono-apokrisis-4ms-gtg.html",
+   "price": 138.02,
+   "shopCount": null,
+   "brand": "AOC",
+   "chip": "",
+   "code": null,
+   "size": null,
+   "height": 1080,
+   "width": 1920,
+   "hz": 180,
+   "panel": "VA",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
+   "reject": "no-identity",
+   "image": "https://a.scdn.gr/images/sku_main_images/069094/69094172/large_20260826122200_aoc_c27g42fe_va_curved_gaming_monitor_27_fhd_1920by1080_180hz.jpeg"
   },
   {
    "id": "skroutz:69132587",
@@ -7605,9 +7666,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/069132/69132587/xlarge_20260828134236_samsung_odyssey_g8_ips_monitor_32_6144by3456_330hz_me_chrono_apokrisis_1ms_gtg.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/069132/69132587/large_20260828134236_samsung_odyssey_g8_ips_monitor_32_6144by3456_330hz_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
   {
    "id": "skroutz:69132599",
@@ -7626,9 +7687,9 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/069132/69132599/xlarge_20260828134428_uvy_hdr_forito_monitor_16_1_fhd_1920x1080.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/069132/69132599/large_20260828134428_uvy_hdr_forito_monitor_16_1_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:69132920",
@@ -7647,9 +7708,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/069132/69132920/large_20260828143219_arozzi_nova_ips_gaming_monitor_27_qhd_2560by1440_260hz_me_chrono_apokrisis_1ms_gtg_prasino.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/069132/69132920/xlarge_20260828143219_arozzi_nova_ips_gaming_monitor_27_qhd_2560by1440_260hz_me_chrono_apokrisis_1ms_gtg_prasino.jpeg"
   },
   {
    "id": "skroutz:69179962",
@@ -7668,7 +7729,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/069179/69179962/xlarge_20260901135336_philips_3000_series_ips_monitor_23_8_qhd_2560by1440_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -7677,7 +7738,7 @@
    "source": "skroutz",
    "title": "Asus Proart OLED QD-OLED HDR 4K 3840x2160",
    "url": "https://www.skroutz.gr/s/69316447/asus-proart-display-oled-pa279cdv-qd-oled-hdr-monitor-26-5-4k-3840x2160-me-chrono-apokrisis-0-1ms-gtg-asimi.html",
-   "price": 744.22,
+   "price": 742.66,
    "shopCount": null,
    "brand": "Asus",
    "chip": "",
@@ -7689,7 +7750,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/069316/69316447/xlarge_20260914104537_asus_proart_display_oled_pa279cdv_qd_oled_hdr_monitor_26_5_4k_3840by2160_me_chrono_apokrisis_0_1ms_gtg_asimi.jpeg"
   },
@@ -7710,7 +7771,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/069317/69317072/xlarge_20260909165029_samsung_essential_g31h_ips_monitor_24_fhd_1920by1080_144hz.jpeg"
   },
@@ -7731,7 +7792,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/069430/69430468/xlarge_20260917134405_lg_ultragear_ips_gaming_monitor_25_fhd_1920x1080.jpeg"
   },
@@ -7752,7 +7813,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/069561/69561018/xlarge_20260924134641_arzopa_a1_pro_ips_hdr_forito_monitor_15_6_fhd_1920by1080_gri.jpeg"
   },
@@ -7773,16 +7834,16 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/069617/69617682/large_20260930152301_dell_pro_e2726h_ips_monitor_27_fhd_1920x1080.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/069617/69617682/xlarge_20260930152301_dell_pro_e2726h_ips_monitor_27_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:69674832",
    "source": "skroutz",
    "title": "DeTech 79005 19\" TN FHD 1920x1080",
    "url": "https://www.skroutz.gr/s/69674832/detech-79005-tn-monitor-19-fhd-1920x1080-me-chrono-apokrisis-5ms-gtg.html",
-   "price": 49.99,
+   "price": 45.0,
    "shopCount": null,
    "brand": "Detech",
    "chip": "",
@@ -7794,7 +7855,7 @@
    "panel": "TN",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/069674/69674832/xlarge_20261001110426_detech_79005_monitor_19_fhd_1920x1080.jpeg"
   },
@@ -7815,7 +7876,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/069755/69755949/xlarge_20261005124430_samsung_odyssey_g7_oled_hdr_gaming_monitor_27_4k_3840by2160_165hz_me_chrono_apokrisis_0_03ms_gtg.jpeg"
   },
@@ -7836,16 +7897,16 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/070041/70041053/xlarge_20261013133320_iiyama_prolite_xb2497hsu_b1_ips_monitor_23_8_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/070041/70041053/large_20261013133320_iiyama_prolite_xb2497hsu_b1_ips_monitor_23_8_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
   {
    "id": "skroutz:70095842",
    "source": "skroutz",
    "title": "TCL Pro 24.5\" IPS HDR QHD 2560x1440",
    "url": "https://www.skroutz.gr/s/70095842/tcl-pro-ips-hdr-gaming-monitor-24-5-qhd-2560x1440-320hz-me-chrono-apokrisis-1ms-gtg-gri.html",
-   "price": 298.35,
+   "price": 298.34,
    "shopCount": null,
    "brand": "TCL",
    "chip": "",
@@ -7857,9 +7918,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/070095/70095842/large_20261015160522_tcl_pro_hdr_gaming_monitor_24_5_qhd_2560by1440_320hz_me_chrono_apokrisis_1ms_gtg_gri.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/070095/70095842/xlarge_20261015160522_tcl_pro_hdr_gaming_monitor_24_5_qhd_2560by1440_320hz_me_chrono_apokrisis_1ms_gtg_gri.jpeg"
   },
   {
    "id": "skroutz:70109259",
@@ -7878,7 +7939,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/070109/70109259/xlarge_20261016120141_qova_ips_forito_monitor_15_6_fhd_1920by1080_mple.jpeg"
   },
@@ -7899,7 +7960,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/070109/70109271/xlarge_20261016120154_qova_ips_hdr_forito_monitor_15_6_fhd_1920x1080.jpeg"
   },
@@ -7920,7 +7981,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://b.scdn.gr/images/sku_main_images/070298/70298875/xlarge_20261027140046_hp_series_7_pro_ips_monitor_31_5_4k_3840by2160_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -7941,7 +8002,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/070302/70302829/xlarge_20261027145218_benq_gw2791p_ips_monitor_27_fhd_1920by1080_asimi.jpeg"
   },
@@ -7962,7 +8023,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/070528/70528004/xlarge_20261106144105_philips_24b2n3200a_00_ips_monitor_23_8_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -7983,9 +8044,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://d.scdn.gr/images/sku_main_images/070528/70528700/xlarge_20261106152211_benq_bl2791p_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/070528/70528700/large_20261106152211_benq_bl2791p_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:70529118",
@@ -8004,7 +8065,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://c.scdn.gr/images/sku_main_images/070529/70529118/xlarge_20261106154408_philips_27e3c2200_00_va_hdr_curved_gaming_monitor_27_fhd_1920by1080_144hz_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -8025,7 +8086,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://a.scdn.gr/images/sku_main_images/070576/70576763/xlarge_20261110103230_hp_series_7_pro_ips_monitor_24_fhd_1920by1200_me_chrono_apokrisis_5ms_gtg_asimi.jpeg"
   },
@@ -8046,9 +8107,9 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/070576/70576883/large_20261110103648_ernitec_0070_24143_monitor_43_me_chrono_apokrisis_5ms_gtg_asimi.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/070576/70576883/xlarge_20261110103648_ernitec_0070_24143_monitor_43_me_chrono_apokrisis_5ms_gtg_asimi.jpeg"
   },
   {
    "id": "skroutz:70577049",
@@ -8067,16 +8128,16 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://c.scdn.gr/images/sku_main_images/070577/70577049/large_20261110103952_hp_series_5_pro_ips_monitor_23_8_fhd_1920by1080_asimi.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/070577/70577049/xlarge_20261110103952_hp_series_5_pro_ips_monitor_23_8_fhd_1920by1080_asimi.jpeg"
   },
   {
-   "id": "skroutz:70577263",
+   "id": "skroutz:70577297",
    "source": "skroutz",
    "title": "ASRock Challenger IPS FHD 1920x1080",
-   "url": "https://www.skroutz.gr/s/70577263/asrock-challenger-cl25ffae-ips-gaming-monitor-24-5-fhd-1920x1080-me-chrono-apokrisis-4ms-gtg.html",
-   "price": 90.12,
+   "url": "https://www.skroutz.gr/s/70577297/asrock-challenger-cl27ffae-ips-gaming-monitor-27-fhd-1920x1080-me-chrono-apokrisis-4ms-gtg.html",
+   "price": 103.52,
    "shopCount": null,
    "brand": "Asrock",
    "chip": "",
@@ -8088,9 +8149,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://b.scdn.gr/images/sku_main_images/070577/70577263/xlarge_20261110104725_asrock_cl25ffae_ips_monitor_24_5_fhd_1920by1080_me_chrono_apokrisis_1ms_gtg.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/070577/70577297/large_20261110104812_asrock_cl27ffae_ips_monitor_27_fhd_1920by1080_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
   {
    "id": "skroutz:70768632",
@@ -8109,9 +8170,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
-   "image": "https://a.scdn.gr/images/sku_main_images/070768/70768632/large_20261120113406_ed756_ips_forito_monitor_15_6_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/070768/70768632/xlarge_20261120113406_ed756_ips_forito_monitor_15_6_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
   {
    "id": "skroutz:70784289",
@@ -8130,7 +8191,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "no-identity",
    "image": "https://d.scdn.gr/images/sku_main_images/070784/70784289/xlarge_20261120171659_philips_2000_series_va_hdr_curved_gaming_monitor_27_qhd_2560by1440_144hz_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -11518,7 +11579,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://d.scdn.gr/images/sku_main_images/025492/25492877/xlarge_20211104095741_asus_zenscreen_mb14ac_monitor_14_fhd_1920x1080.jpeg"
   },
@@ -11539,7 +11600,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://c.scdn.gr/images/sku_main_images/029037/29037348/xlarge_20210521134013_asus_proart_pa148ctv_monitor_14_fhd.jpeg"
   },
@@ -11560,7 +11621,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://c.scdn.gr/images/sku_main_images/029934/29934222/xlarge_20210708161647_hp_e14_g4_portable_monitor_14_fhd.jpeg"
   },
@@ -11581,7 +11642,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://d.scdn.gr/images/sku_main_images/035026/35026848/xlarge_20220329163529_blitzwolf_bw_pcm2_forito_monitor_13_3_fhd_1920x1080.jpeg"
   },
@@ -11602,7 +11663,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/036521/36521568/xlarge_20240808155505_nec_multisync_wd551_ips_touch_monitor_55_4k_3840by2160_me_chrono_apokrisis_8ms_gtg.jpeg"
   },
@@ -11623,7 +11684,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://b.scdn.gr/images/sku_main_images/040278/40278217/xlarge_20230110093423_asus_proart_pa147cdv_ips_touch_monitor_14_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -11644,7 +11705,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/040842/40842748/xlarge_20230412165026_verbatim_pm_14_ips_forito_monitor_14_fhd_1920x1080.jpeg"
   },
@@ -11665,7 +11726,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://b.scdn.gr/images/sku_main_images/045576/45576165/xlarge_20230906113409_lenovo_thinkvision_m14d_ips_forito_monitor_14_2240by1400_me_chrono_apokrisis_6ms_gtg.jpeg"
   },
@@ -11686,7 +11747,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://c.scdn.gr/images/sku_main_images/053048/53048788/xlarge_20240429133323_vilux_vm_101m_va_monitor_10_1.jpeg"
   },
@@ -11707,9 +11768,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://c.scdn.gr/images/sku_main_images/054548/54548708/xlarge_20250815104832_misura_3m1200s1_ips_hdr_monitor_12_fhd_1920x1080.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/054548/54548708/large_20250815104832_misura_3m1200s1_ips_hdr_monitor_12_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:54663341",
@@ -11728,7 +11789,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/054663/54663341/xlarge_20240627113618_misura_3m1303s1_ips_forito_monitor_13_3_fhd_1920by1080_me_chrono_apokrisis_30ms_gtg.jpeg"
   },
@@ -11749,9 +11810,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://a.scdn.gr/images/sku_main_images/054663/54663738/xlarge_20240627115301_misura_3m1400s1_ips_forito_monitor_14_fhd_1920x1080.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/054663/54663738/large_20240627115301_misura_3m1400s1_ips_forito_monitor_14_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:54678170",
@@ -11770,7 +11831,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://c.scdn.gr/images/sku_main_images/054678/54678170/xlarge_20240628135703_vilux_vm_802m_forito_monitor_8_1024x768.jpeg"
   },
@@ -11791,7 +11852,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://b.scdn.gr/images/sku_main_images/054678/54678204/xlarge_20240628135918_vilux_vm_t101m_touch_forito_monitor_10_1.jpeg"
   },
@@ -11812,7 +11873,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/056707/56707240/xlarge_20260612140737_ag_neovo_tx100011e0100_va_touch_monitor_10_1280x800.jpeg"
   },
@@ -11833,7 +11894,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/057450/57450980/xlarge_20241115102153_vevor_bxsdnxsq14ycza95cv2_ips_monitor_14_fhd_1920x1200.jpeg"
   },
@@ -11854,7 +11915,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://b.scdn.gr/images/sku_main_images/058123/58123543/xlarge_20241227101803_lenovo_thinkvision_m14t_gen_2_ips_monitor_14_2240x1400.jpeg"
   },
@@ -11875,7 +11936,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://b.scdn.gr/images/sku_main_images/058934/58934404/xlarge_20250226105818_asus_zenscreen_fold_oled_mq149cd_oled_hdr_forito_monitor_14_fhd_1920x1200.jpeg"
   },
@@ -11896,7 +11957,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://d.scdn.gr/images/sku_main_images/059276/59276367/xlarge_20250317145423_dell_p1425_plus_ips_forito_monitor_14_fhd_1920by1200_me_chrono_apokrisis_7ms_gtg.jpeg"
   },
@@ -11917,9 +11978,9 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://b.scdn.gr/images/sku_main_images/059718/59718227/large_20250429093346_arzopa_a3c_pro_oled_hdr_forito_monitor_13_3_fhd_1920x1080.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/059718/59718227/xlarge_20250429093346_arzopa_a3c_pro_oled_hdr_forito_monitor_13_3_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:60916642",
@@ -11938,7 +11999,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://b.scdn.gr/images/sku_main_images/060916/60916642/xlarge_20250610164902_dahua_ldh65_lai400l_ips_monitor_65_4k_3840by2160_me_chrono_apokrisis_8ms_gtg.jpeg"
   },
@@ -11959,7 +12020,7 @@
    "panel": "IPS",
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://d.scdn.gr/images/sku_main_images/061488/61488756/xlarge_20250707100700_dual_extendable_laptop_monitor_14_17_inch_14_inch_ips_full_hd_1080p_screen_60hz_plug_play_usb_c_compatible_windows_macos_linux_android_portable_black.jpeg"
   },
@@ -11980,9 +12041,9 @@
    "panel": "IPS",
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://a.scdn.gr/images/sku_main_images/061538/61538748/large_20250709101015_triple_monitor_laptop_13_17_14_ips_full_hd_1080p_60hz_contrast_1000_1_windows_macos_linux_android_portable_usb_c_bag_included_black.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/061538/61538748/xlarge_20250709101015_triple_monitor_laptop_13_17_14_ips_full_hd_1080p_60hz_contrast_1000_1_windows_macos_linux_android_portable_usb_c_bag_included_black.jpeg"
   },
   {
    "id": "skroutz:61678626",
@@ -12001,7 +12062,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://d.scdn.gr/images/sku_main_images/061678/61678626/xlarge_20250715115239_benq_pvs7_ips_monitor_7_fhd_1920x1200.jpeg"
   },
@@ -12022,9 +12083,9 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://a.scdn.gr/images/sku_main_images/061737/61737052/large_20250717170717_nilox_nxm24fhd1201w_monitor_8_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/061737/61737052/xlarge_20250717170717_nilox_nxm24fhd1201w_monitor_8_fhd_1920by1080_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
   {
    "id": "skroutz:61755966",
@@ -12043,9 +12104,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://a.scdn.gr/images/sku_main_images/061755/61755966/large_20250721103218_uperfect_ustation_z14_s_forito_monitor_14_2240x1400.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/061755/61755966/xlarge_20250721103218_uperfect_ustation_z14_s_forito_monitor_14_2240x1400.jpeg"
   },
   {
    "id": "skroutz:61987977",
@@ -12064,7 +12125,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://d.scdn.gr/images/sku_main_images/061987/61987977/xlarge_20250801140129_ag_neovo_smq_4301_ips_monitor_43_4k_3840by2160_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -12085,7 +12146,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/062603/62603515/xlarge_20250828150617_verbatim_32088_ips_monitor_14_fhd_1920x1080.jpeg"
   },
@@ -12106,9 +12167,9 @@
    "panel": "IPS",
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://a.scdn.gr/images/sku_main_images/062757/62757158/large_20250901144549_dual_extendable_laptop_monitor_13_3_17_14_ips_full_hd_1080p_screen_usb_c_plug_play_portable_compatible_windows_macos_bag_included_black.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/062757/62757158/xlarge_20250901144549_dual_extendable_laptop_monitor_13_3_17_14_ips_full_hd_1080p_screen_usb_c_plug_play_portable_compatible_windows_macos_bag_included_black.jpeg"
   },
   {
    "id": "skroutz:62907565",
@@ -12127,7 +12188,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/062907/62907565/xlarge_20250905130921_verbatim_32087_touch_forito_monitor_13_3_fhd_1920x1200.jpeg"
   },
@@ -12148,7 +12209,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/063698/63698791/xlarge_20251016113229_mobile_pixels_duex_plus_ds_forito_monitor_13_3_fhd_1920x1080.jpeg"
   },
@@ -12169,9 +12230,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://a.scdn.gr/images/sku_main_images/063698/63698879/xlarge_20251016113308_mobile_pixels_duex_max_ds_forito_monitor_14_1_fhd_1920x1080.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/063698/63698879/large_20251016113308_mobile_pixels_duex_max_ds_forito_monitor_14_1_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:64930189",
@@ -12190,7 +12251,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/064930/64930189/xlarge_20260108104423_uperfect_z14_3s_ips_forito_monitor_14_2240x1400.jpeg"
   },
@@ -12211,7 +12272,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "drop": 22,
    "image": "https://c.scdn.gr/images/sku_main_images/065358/65358415/xlarge_20260210153910_mobile_pixels_trio_3_pro_monitor_14_1_2240x1400.jpeg"
@@ -12233,16 +12294,16 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://d.scdn.gr/images/sku_main_images/065892/65892236/xlarge_20260507165244_blackview_scm6_bv_ips_forito_monitor_14_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/065892/65892236/large_20260507165244_blackview_scm6_bv_ips_forito_monitor_14_fhd_1920by1080_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
   {
    "id": "skroutz:65933159",
    "source": "skroutz",
    "title": "Qova Arzopa A1S 14\" IPS HDR FHD 1920x1080",
    "url": "https://www.skroutz.gr/s/65933159/qova-arzopa-a1s-ips-hdr-forito-monitor-14-fhd-1920x1080-me-chrono-apokrisis-25ms-gtg.html",
-   "price": 105.09,
+   "price": 102.77,
    "shopCount": null,
    "brand": "Arzopa",
    "chip": "",
@@ -12254,7 +12315,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://c.scdn.gr/images/sku_main_images/065933/65933159/xlarge_20260311102419_qova_arzopa_a1s_ips_hdr_forito_monitor_14_fhd_1920by1080_me_chrono_apokrisis_25ms_gtg.jpeg"
   },
@@ -12275,7 +12336,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://d.scdn.gr/images/sku_main_images/065933/65933676/xlarge_20260311103643_qova_arzopa_z1fc_oled_hdr_forito_monitor_13_3_fhd_1920by1080_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -12296,7 +12357,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://c.scdn.gr/images/sku_main_images/066238/66238330/xlarge_20260330150731_asus_proart_pa148ctv_ips_touch_forito_monitor_14_fhd_1920x1080.jpeg"
   },
@@ -12317,7 +12378,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://c.scdn.gr/images/sku_main_images/066263/66263283/xlarge_20260331163230_corsair_xeneon_edge_ips_touch_forito_monitor_14_5_2560x720.jpeg"
   },
@@ -12338,7 +12399,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/066264/66264265/xlarge_20260331164454_corsair_xeneon_edge_ahva_touch_forito_monitor_14_5_2560x720.jpeg"
   },
@@ -12359,7 +12420,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/066899/66899185/xlarge_20260427161848_hp_b88jwaa_ips_forito_monitor_14_36_qhd_2560by1600_me_chrono_apokrisis_7ms_gtg.jpeg"
   },
@@ -12380,9 +12441,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://a.scdn.gr/images/sku_main_images/067045/67045442/xlarge_20260506135812_blackview_dcm6_ips_forito_monitor_14_fhd_1920x1080.jpeg"
+   "image": "https://d.scdn.gr/images/sku_main_images/067045/67045442/large_20260506135812_blackview_dcm6_ips_forito_monitor_14_fhd_1920x1080.jpeg"
   },
   {
    "id": "skroutz:67948593",
@@ -12401,7 +12462,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "drop": 18,
    "image": "https://a.scdn.gr/images/sku_main_images/067948/67948593/xlarge_20260624124038_zeuslap_ips_forito_monitor_14_fhd_1920by1080_asimi.jpeg"
@@ -12423,7 +12484,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "drop": 18,
    "image": "https://a.scdn.gr/images/sku_main_images/067948/67948594/xlarge_20260624124035_zeuslap_z14lite_ips_forito_monitor_14_fhd_1920x1080.jpeg"
@@ -12445,7 +12506,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://d.scdn.gr/images/sku_main_images/067948/67948826/xlarge_20260619114322_zeuslap_z10p_ips_forito_monitor_10_fhd_1920by1080_asimi.jpeg"
   },
@@ -12466,7 +12527,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/067948/67948840/xlarge_20260619114554_zeuslap_ol133ed_oled_touch_forito_monitor_13_3_fhd_1920by1080_me_chrono_apokrisis_1ms_gtg.jpeg"
   },
@@ -12487,7 +12548,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://b.scdn.gr/images/sku_main_images/068018/68018371/xlarge_20260624124039_minix_sf10t_ips_hdr_forito_monitor_10_5_1920by1280_asimi.jpeg"
   },
@@ -12508,9 +12569,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://b.scdn.gr/images/sku_main_images/068484/68484994/large_20260710105305_anmite_a140w05_ips_forito_monitor_14_fhd_1920by1200_gri.jpeg"
+   "image": "https://a.scdn.gr/images/sku_main_images/068484/68484994/xlarge_20260710105305_anmite_a140w05_ips_forito_monitor_14_fhd_1920by1200_gri.jpeg"
   },
   {
    "id": "skroutz:68485196",
@@ -12529,7 +12590,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/068485/68485196/xlarge_20260710105902_anmite_a140w04_ips_hdr_forito_monitor_14_fhd_1920by1200_gri.jpeg"
   },
@@ -12550,7 +12611,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://c.scdn.gr/images/sku_main_images/068619/68619585/xlarge_20260720170613_zeuslap_z13k_ips_hdr_forito_monitor_13_5_3840by2560_me_chrono_apokrisis_4ms_gtg.jpeg"
   },
@@ -12571,7 +12632,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://a.scdn.gr/images/sku_main_images/068619/68619757/xlarge_20260720171715_zeuslap_z14_lite_pro_ips_forito_monitor_14_fhd_1920x1200.jpeg"
   },
@@ -12592,7 +12653,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://c.scdn.gr/images/sku_main_images/069135/69135480/xlarge_20260831095120_asus_zenscreen_duo_mb14fcd_ips_hdr_forito_monitor_14_fhd_1920by1200_me_chrono_apokrisis_5ms_gtg.jpeg"
   },
@@ -12613,7 +12674,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://b.scdn.gr/images/sku_main_images/069316/69316393/xlarge_20260909162101_zenwire_amg14_ips_forito_monitor_14_fhd_1920by1200_asimi.jpeg"
   },
@@ -12634,9 +12695,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://a.scdn.gr/images/sku_main_images/070109/70109231/large_20261016115946_qova_ips_forito_monitor_14_fhd_1920by1080_mple.jpeg"
+   "image": "https://c.scdn.gr/images/sku_main_images/070109/70109231/xlarge_20261016115946_qova_ips_forito_monitor_14_fhd_1920by1080_mple.jpeg"
   },
   {
    "id": "skroutz:70561550",
@@ -12655,7 +12716,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
    "image": "https://c.scdn.gr/images/sku_main_images/070561/70561550/xlarge_20261109132548_uperfect_ucolor_o_lite_oled_hdr_forito_monitor_13_3_4k_3840by2160_gri.jpeg"
   },
@@ -12676,9 +12737,9 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-06T14:10:06+00:00",
+   "scrapedAt": "2026-12-07T03:08:44+00:00",
    "reject": "not-monitor",
-   "image": "https://d.scdn.gr/images/sku_main_images/070576/70576985/large_20261110103718_ernitec_w128950451_monitor_65_4k_3840x2160.jpeg"
+   "image": "https://b.scdn.gr/images/sku_main_images/070576/70576985/xlarge_20261110103718_ernitec_w128950451_monitor_65_4k_3840x2160.jpeg"
   },
   {
    "id": "snif:27452617",
