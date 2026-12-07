@@ -62,7 +62,7 @@ def parse(products: list[dict], cat: Category, scraped_at: str) -> list:
         if not (p.get("is_in_stock") and p.get("is_purchasable")):
             continue
         slugs = {c.get("slug") for c in p.get("categories", [])}
-        if not slugs & set(cat.powerpc_slugs):
+        if not slugs & set(cat.powerpc_slugs) or "refurbished-laptops" in slugs:  # a refurbished laptop's title does not always say so
             continue
         title = re.sub(r"\s+", " ", html.unescape(p.get("name") or "")).strip()
         price = price_of(p.get("prices") or {})
