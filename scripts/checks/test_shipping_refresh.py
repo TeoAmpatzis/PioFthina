@@ -42,4 +42,20 @@ d1 = shipping._refresh("bestprice", todo, {})
 d2 = shipping._refresh("bestprice", todo, {})
 ok3 = d1 == 3 and d2 == 0 and len(seen) == 3 and shipping.RUN_LEFT["bestprice"] == 0
 print("PASS allowance" if ok3 else f"FAIL allowance {d1} {d2} {len(seen)}")
-sys.exit(0 if ok and ok2 and ok3 else 1)
+# a blocked item page is not retried: one request, no waiting, and two in a row open the breaker
+import http_client as _h
+class _R:
+    status_code, text, headers = 403, "", {}
+    def raise_for_status(self): raise RuntimeError("HTTP 403")
+calls, slept = [], []
+_h._fetch = lambda s, method, url, **kw: calls.append(url) or _R()
+_h.time.sleep = slept.append
+_h._failed_in_a_row.clear(); _h._opened_at.clear()
+fails = 0
+for _ in range(3):
+    try: shipping.bestprice_offer(None, "https://www.bestprice.gr/to/1/x.html")
+    except _h.CircuitOpen: break
+    except RuntimeError: fails += 1
+ok4 = fails == 2 and len(calls) == 2 and not slept
+print("PASS blocked page: no retry, breaker after 2" if ok4 else f"FAIL no retry fails={fails} calls={len(calls)} slept={slept}")
+sys.exit(0 if ok and ok2 and ok3 and ok4 else 1)

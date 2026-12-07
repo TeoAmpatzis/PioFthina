@@ -8,6 +8,7 @@ product page is read (about 2.4 MB each, 2-3 s apart; `PAGE_BUDGET` per run, the
 import json
 import re
 import time
+from urllib.parse import urlsplit
 
 import http_client as http
 from categories import Category
@@ -19,6 +20,15 @@ NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
 SOLD_OUT = ("EXHAUSTED", "UNAVAILABLE", "OUT_OF_STOCK", "NOT_AVAILABLE")
 PAGE_BUDGET = 260
 PAUSE = (2.0, 3.0)
+
+
+def _image_url(value) -> str | None:
+    """The product photo (`thumbnail`), only from the shop's asset host over https: it is downloaded later by the photo job."""
+    try:
+        url = urlsplit(value) if isinstance(value, str) else None
+    except ValueError:
+        return None
+    return value if url and url.scheme == "https" and url.netloc == "asset.productmarketingcloud.com" else None
 
 
 def product_urls(sitemap: str, prefixes: tuple[str, ...]) -> list[str]:
@@ -48,8 +58,11 @@ def parse(html: str, url: str, cat: Category, scraped_at: str):
     if not name or price <= 0:
         return None
     title = name if maker.lower() in name.lower() else f"{maker} {name}".strip()
-    return cat.make_listing(source="kotsovolos", native_id=str(e.get("partNumber") or url.rsplit("/", 1)[-1].split("-")[0]),
-                            title=title, url=url, price=price, shop_count=None, scraped_at=scraped_at, specs="")
+    listing = cat.make_listing(source="kotsovolos", native_id=str(e.get("partNumber") or url.rsplit("/", 1)[-1].split("-")[0]),
+                               title=title, url=url, price=price, shop_count=None, scraped_at=scraped_at, specs="")
+    if listing and (image := _image_url(e.get("thumbnail"))):
+        listing.image = image
+    return listing
 
 
 def fetch(cat: Category) -> list:

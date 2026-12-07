@@ -47,7 +47,7 @@ def model_id(cat: str, key: str) -> str:
 
 def source_of(url: str) -> str:
     host = urlparse(url).netloc
-    for name, part in (("bestprice", "pstatic.gr"), ("skroutz", "scdn.gr"), ("shopflix", "shopflix.gr")):
+    for name, part in (("bestprice", "pstatic.gr"), ("skroutz", "scdn.gr"), ("shopflix", "shopflix.gr"), ("kotsovolos", "productmarketingcloud.com")):
         if part in host:
             return name
     return "other"

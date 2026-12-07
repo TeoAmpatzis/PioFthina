@@ -35,7 +35,7 @@ BUDGET = {"skroutz": 60, "bestprice": 60}
 # One allowance for the whole run, shared by every category (categories start in a rotating order), so the breaker never trips.
 RUN_LEFT = {"bestprice": 150}  # per run of shipping.yml, which does nothing else (the list jobs take no shipping pages: --no-shipping); main.py rotates the categories per run so the first ones don't take all of it
 PAUSE = {"skroutz": (1.2, 2.5), "bestprice": (3.0, 5.0)}
-SHIPPING_WAITS = (15.0, 45.0)  # shorter than the default: a failed item page must not eat the run's retry allowance
+SHIPPING_WAITS = ()  # no retry: a blocked item page stayed blocked through 15 s and 45 s retries in every run (2026-12-07), and each retry cost ~65 s; the page is tried again next run
 MAX_AGE = timedelta(hours=36)
 PRICE_DRIFT = 0.01  # a cached total is reused while the listing price has moved less than 1%
 ESHOP_FREE_FROM = 90.0

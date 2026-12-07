@@ -97,6 +97,12 @@ class Kotsovolos(unittest.TestCase):
         self.assertEqual((l.id, l.price, l.source), ("kotsovolos:320467", 649.99, "kotsovolos"))
         self.assertTrue(l.title.startswith("Lenovo IdeaPad"))
 
+    def test_photo_is_kept_only_from_the_shops_asset_host(self):
+        ok = "https://asset.productmarketingcloud.com/api/assetstorage/1995_x/320467.jpg"
+        self.assertEqual(kotsovolos.parse(kot_page(thumbnail=ok), self.url, self.cat, "x").image, ok)
+        for bad in ("http://asset.productmarketingcloud.com/a.jpg", "https://evil.example/a.jpg", "320467-b.jpg", None):
+            self.assertFalse(getattr(kotsovolos.parse(kot_page(thumbnail=bad), self.url, self.cat, "x"), "image", None), bad)
+
     def test_sold_out_or_unpriced_is_no_listing(self):
         self.assertIsNone(kotsovolos.parse(kot_page("LAST_PIECES_EXHAUSTED"), self.url, self.cat, "x"))
         self.assertIsNone(kotsovolos.parse(kot_page(price_EUR=""), self.url, self.cat, "x"))
