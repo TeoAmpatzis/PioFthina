@@ -447,3 +447,52 @@ html {
 * {
   scrollbar-width: thin;
 }
+/* The tick box everywhere (catalogue filters, the search page, the picker): a key that pops when ticked, the gradient and a white tick. */
+.ui-check {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgb(var(--line-strong));
+  border-radius: 7px;
+  background: var(--key-face);
+  box-shadow: var(--key-shadow-edge), 0 1px 2px rgb(0 0 0 / 0.18);
+  cursor: pointer;
+}
+.ui-check:hover:not(:disabled) {
+  border-color: rgb(var(--brand-solid));
+  box-shadow: var(--key-shadow-edge), 0 0 0 3px rgb(var(--p) / 0.18);
+}
+.ui-check:checked {
+  border-color: transparent;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 72% no-repeat,
+    linear-gradient(135deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 4px 12px -4px rgb(var(--p) / 0.7);
+}
+.ui-check:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ui-check:focus-visible {
+  outline: 2px solid rgb(var(--focus));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-check:checked {
+    animation: ui-check-pop calc(var(--motion-slow) * 1.5) var(--ease-spring);
+  }
+}
+@keyframes ui-check-pop {
+  0% {
+    transform: scale(0.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (forced-colors: active) {
+  .ui-check:checked {
+    background: Highlight;
+  }
+}

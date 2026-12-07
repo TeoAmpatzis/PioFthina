@@ -112,7 +112,7 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
   const active = activeFilterCount(f, cfg.groups);
   const check = (key: string, label: string, checked: boolean, change: () => void, count?: number, withCount = true) => (
     <label className="catalogue-filter-option cv-opt" key={key}>
-      <input type="checkbox" checked={checked} onChange={change} disabled={count === 0 && !checked} />
+      <input type="checkbox" className="ui-check" checked={checked} onChange={change} disabled={count === 0 && !checked} />
       <span>{label}</span>
       {withCount && <span className="catalogue-filter-count">{count ?? ''}</span>}
     </label>

@@ -17,7 +17,6 @@ import type { FacetCounts } from '../../lib/facets';
 import { facetsClient } from '../../lib/facetsClient';
 import { slug } from '../../lib/slug';
 import { T, tr, useLang, type Text } from '../../lib/i18n';
-import { guideHref } from '../../lib/guideAddress';
 import ActiveFilters from '../ActiveFilters';
 import FilterBar from '../FilterBar';
 import ProductList from './ProductList';
@@ -30,7 +29,7 @@ import type { RowPick } from './ProductList';
 import { useMedia } from '../../lib/useMedia';
 import { afterFirstPaint } from '../../lib/paint';
 import { StatusLine, type SourceTimes } from '../../ui/nav';
-import { countText, CV, HELP, trendSentence } from './strings';
+import { countText, CV, trendSentence } from './strings';
 
 // The phone filter and sort sheets are their own chunk, requested on the first tap.
 const BottomSheet = lazy(() => import('../BottomSheet'));
@@ -387,8 +386,6 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
     const p = moboPlatform(g);
     setFilters({ ...filters, page: 1, groups, extra: { ...filters.extra, platform: p && !groups.some((x) => moboPlatform(x) === p) ? slug(p) : '' } });
   };
-  const help = HELP[cfg.id];
-  const helpHref = cfg.id === 'gpu' || cfg.id === 'cpu' ? guideHref({ what: 'part', part: cfg.id }, 'budget') : guideHref({ what: 'pc' }, 'use');
   const offers = sheetOpen ? draftRecords.length : 0;
   // Board: «91 μοντέλα» when nothing narrows; always «x από N μοντέλα» here, so the number shown and the whole stay side by side.
   const count = waiting ? '…' : t(CV.modelsOf(num(rows.length), num(total)));
@@ -406,22 +403,6 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
       {data.trend && !picking && <Insight cat={cfg.id} trend={data.trend} />}
       {!picking && <HeroArt cat={cfg.id} />}
       <aside className="catalogue-sidebar cv-aside">
-        {!picking && help && (
-          <div className="cv-help">
-            <div className="cv-help__in">
-              <span className="cv-help__q ui-grad" aria-hidden="true">
-                ?
-              </span>
-              <div>
-                <p className="cv-help__title">{t(help.title)}</p>
-                <p className="cv-help__text">{t(help.text)}</p>
-              </div>
-            </div>
-            <a className="cv-help__cta ui-grad" href={helpHref}>
-              {t(CV.helpCta)}
-            </a>
-          </div>
-        )}
         <div className="cv-aside__scroll">
           {pick?.pending ? (
             pick.pending.filters

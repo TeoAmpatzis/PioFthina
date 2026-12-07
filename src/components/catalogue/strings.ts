@@ -43,7 +43,6 @@ export const CV = {
   noBase: { el: 'δεν έχουμε τιμή πριν από 30 ημέρες', en: 'no price from 30 days ago yet' },
   last30: { el: 'Τις τελευταίες 30 ημέρες:', en: 'In the last 30 days:' },
   isNew: { el: 'νέο', en: 'new' },
-  helpCta: { el: 'Ξεκίνα βήμα-βήμα →', en: 'Start step by step →' },
   offers: (n: number): Text => ({ el: `${n} ${n === 1 ? 'προσφορά' : 'προσφορές'}`, en: `${n} ${n === 1 ? 'offer' : 'offers'}` }),
   models: (n: number): Text => ({ el: `${n} ${n === 1 ? 'μοντέλο' : 'μοντέλα'}`, en: `${n} ${n === 1 ? 'model' : 'models'}` }),
   statedOnly: { el: 'Μόνο όσα το δηλώνουν', en: 'Only those that state it' },
@@ -91,29 +90,6 @@ export function trendSentence(t: { pct: number | null; up: number; down: number;
  * that amount; every other part has no guide of its own, so its card offers the whole-PC guide (use, screen for gaming,
  * budget; up to 3 builds). That includes storage and the peripherals (QA audit).
  */
-const PART_BUDGET = (name: Text): { title: Text; text: Text } => ({
-  title: name,
-  text: { el: 'Πες μας πόσα θες να δώσεις και σου δείχνουμε όσα κοστίζουν έως αυτό το ποσό.', en: 'Tell us how much you want to spend and we show what costs up to that.' },
-});
-const WHOLE_PC: { title: Text; text: Text } = {
-  title: { el: 'Θες να φτιάξεις ολόκληρο PC;', en: 'Want to build a whole PC?' },
-  text: { el: 'Πες μας τι θα το κάνεις και πόσα θες να δώσεις, και σου δείχνουμε έως 3 ολόκληρα PC.', en: 'Tell us what it is for and your budget, and we show up to 3 whole PCs.' },
-};
-export const HELP: Record<string, { title: Text; text: Text }> = {
-  gpu: PART_BUDGET({ el: 'Δεν ξέρεις ποια κάρτα να πάρεις;', en: 'Not sure which card to get?' }),
-  cpu: PART_BUDGET({ el: 'Δεν ξέρεις ποιον επεξεργαστή να πάρεις;', en: 'Not sure which processor to get?' }),
-  mobo: WHOLE_PC,
-  ram: WHOLE_PC,
-  psu: WHOLE_PC,
-  case: WHOLE_PC,
-  cooler: WHOLE_PC,
-  fan: WHOLE_PC,
-  storage: WHOLE_PC,
-  monitor: WHOLE_PC,
-  mouse: WHOLE_PC,
-  headphones: WHOLE_PC,
-  mousepad: WHOLE_PC,
-};
 
 /**
  * One line under a filter's heading (V4 boards), per category and filter key; `group` is the pills' heading. Here,
