@@ -63298,9 +63298,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.9,
+   "total": 22.9,
+   "merchant": "Shopmoo"
   },
   {
    "id": "bestprice:2156011780",
@@ -125596,9 +125596,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 21.73,
+   "merchant": "e-Gate"
   },
   {
    "id": "bestprice:2164107772",
@@ -131676,9 +131676,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 19.21,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2163426946",
@@ -134761,9 +134761,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 16.95,
+   "merchant": "e-Gate"
   },
   {
    "id": "skroutz:65880973",
@@ -136054,9 +136054,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 18.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "bestprice:2163629894",
@@ -139291,9 +139291,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 92.9,
+   "merchant": "Public"
   },
   {
    "id": "bestprice:2159840433",
@@ -170631,9 +170631,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 16.06,
+   "merchant": "GC-TECH"
   },
   {
    "id": "shopflix:SF-105317800",
@@ -223873,9 +223873,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.3,
+   "total": 31.15,
+   "merchant": "Spott"
   },
   {
    "id": "bestprice:2163493194",
@@ -239305,9 +239305,9 @@
    "reject": null,
    "identityTitle": null,
    "drop": 18,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 32.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "skroutz:52646940",
@@ -243524,9 +243524,9 @@
    "partNumber": null,
    "reject": null,
    "identityTitle": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 14.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "bestprice:2164107768",
