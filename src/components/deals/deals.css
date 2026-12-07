@@ -96,6 +96,7 @@
   margin: 4px 0 0;
   font-size: 48px;
   max-width: 15em;
+  text-wrap: balance;
 }
 .deals-lead {
   margin: 0;

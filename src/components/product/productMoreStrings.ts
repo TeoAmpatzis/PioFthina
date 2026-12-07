@@ -44,6 +44,7 @@ export const MORE = {
   shipFree: { el: 'δωρεάν μεταφορικά', en: 'free shipping' },
   shipUnknown: { el: 'μεταφορικά: άγνωστα', en: 'shipping: unknown' },
   moreGroups: { el: 'Δες και τις υπόλοιπες {n}', en: 'Show the other {n}' },
+  moreGroupsOne: { el: 'Δες και την υπόλοιπη 1', en: 'Show 1 more' },
   fewerGroups: { el: 'Δείξε λιγότερες', en: 'Show fewer' },
   showAllOffers: { el: 'Δείξε όλες ({n})', en: 'Show all ({n})' },
   modular: { el: 'Πλήρως αρθρωτό', en: 'Fully modular' },

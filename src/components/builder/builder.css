@@ -267,7 +267,9 @@
 }
 /* Below 560 px the three actions are 46 px icons (title + the hidden label name them); wider phones keep the words. */
 @media (max-width: 559px) {
-  .bld-acts > .bld-act, .bld-acts .builder-copy-toolbar > div > .bld-act { flex: none; width: 46px; padding: 0; }
+  .bld-acts > .bld-act, .bld-acts .builder-copy-toolbar > div > .bld-act:not(.bld-act--cta) { flex: none; width: 46px; padding: 0; }
+  /* Share keeps its words (the rule above skips it); its padding tightens so «Κοινοποίηση» fits at 320 px. */
+  .bld-acts .builder-copy-toolbar > div > .bld-act--cta { padding: 0 12px; }
   .bld-acts > .bld-act .bld-act__label, .bld-acts .builder-copy-toolbar > div > .bld-act .bld-act__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (max-width: 1023px) and (min-width: 768px) {
@@ -368,7 +370,18 @@
 .bld-peri__art { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 14px; background: rgb(255 243 234); }
 .bld-peri__name { flex: 1; min-width: 0; }
 .bld-peri__go { flex: none; color: rgb(var(--accent)); }
+/* The two-column grid is under ~215 px a tile until about 540 px of screen: art + name + arrow no longer fit in a row
+   («Headphones» was cut to 15–50 px at 320–430 px). The tile stacks: art above, the whole name below, no arrow. */
+@media (max-width: 539px) {
+  .bld-peri__tile { flex-direction: column; justify-content: center; gap: 6px; padding: 12px 8px; text-align: center; }
+  .bld-peri__name { flex: none; }
+  .bld-peri__go { display: none; }
+}
 /* Phones: 44 px wide targets for icon-only tools and resolution segments. */
 @media (pointer: coarse) {
   .bld-tool, .bld-seg__opt { min-width: 44px; justify-content: center; }
+}
+/* 320 px: the Share icon was squeezed to a dot beside «Κοινοποίηση»; the words alone fit. */
+@media (max-width: 359px) {
+  .bld-acts .builder-copy-toolbar > div > .bld-act--cta svg { display: none; }
 }

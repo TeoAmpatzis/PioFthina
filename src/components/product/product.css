@@ -719,15 +719,19 @@
   .product-chart { height: 240px; }
   .product-ranges { width: 100%; overflow-x: auto; }
   .product-ranges button { flex: 1; min-height: 44px; padding: 0 8px; }
-  /* Compact offer row (~90 px): shop + title on two lines, product price and shipping on one, the buy link beside them. */
-  .product-orow { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'src src go' 'title title go' 'price ship go'; gap: 2px 10px; padding: 8px 10px; }
+  /* Compact offer row (~110 px): shop, title, product price and shipping on four short lines, the buy link and the
+     "add to build" button beside them. Audit 2026-12-07: price and shipping shared one line, but the shipping text
+     ("δωρεάν μεταφορικά", `.num` = nowrap) is wider than its 1fr cell and ran under the buttons, and the button
+     column was as wide as its widest label, so it changed from row to row (113-166 px). The button column is now one
+     fixed width (164 px, 46vw on a 320 px phone) and the four lines fit the height the two buttons need anyway. */
+  .product-orow { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'src src go' 'title title go' 'price price go' 'ship ship go'; gap: 2px 10px; padding: 8px 10px; }
   .product-osrc { flex-direction: row; align-items: baseline; gap: 6px; }
   .product-osrc > span, .product-otitle > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .product-osrc strong { flex-shrink: 0; }
-  .product-oship { text-align: left; }
+  .product-oship { text-align: left; white-space: normal; }
   .product-oprice { justify-content: flex-start; font-size: 13px; }
-  .product-ogo { max-width: 46vw; }
-  .product-ogo > a { padding-inline: 12px; }
+  .product-ogo { width: min(164px, 46vw); max-width: none; }
+  .product-ogo > a { padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .product-chev,
@@ -746,3 +750,17 @@
 .product-cmp-room { min-height: 44px; }
 .product-heart-room { display: block; min-height: 44px; }
 .product-oplus { font-size: 12px; font-weight: 700; }
+/* The offer rows' button column is 147-164 px: a long label («Πρόσθεσε αυτή την κάρτα») wraps instead of spilling out. */
+@media (max-width: 767px) {
+  .product-ogo .ui-btn:not(a) { white-space: normal; height: auto; min-height: 44px; padding: 4px 8px; line-height: 1.2; }
+}
+/* 320 px: the version's name broke mid-word and the price bar's price ran under the heart. */
+@media (max-width: 359px) {
+  .product-grow { gap: 8px; }
+  .product-gname strong { font-size: 14px; }
+  .product-bar { gap: 8px; padding: 8px; }
+  .product-bar-price { font-size: 20px; }
+  .product-bar-heart .ui-btn { width: 44px; height: 44px; }
+  .product-bar .ui-cta { padding-inline: 10px; }
+  .product-bar .ui-cta svg { display: none; }
+}

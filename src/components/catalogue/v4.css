@@ -467,6 +467,10 @@
 .catalogue-cards .cv-item:not(.catalogue-item--pick) {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: 'photo' 'main' 'price' 'action' 'cta';
+  /* Cards of one row are as tall as the tallest, and `.catalogue-item` aligns its content to the start: a card with
+     one price line fewer ("+ μεταφορικά (δεν αναφέρονται)") had its compare button and CTA ~22 px above its
+     neighbours'. The price row takes the spare height, so compare + CTA sit on the card's bottom edge. */
+  grid-template-rows: auto auto 1fr auto auto;
   gap: 12px;
   padding: 14px;
   border-radius: 22px;

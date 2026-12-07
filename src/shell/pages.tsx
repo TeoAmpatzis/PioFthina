@@ -132,7 +132,7 @@ export function NotFoundPage({ search }: { counts?: Partial<Record<Category, num
             <LinkButton variant="secondary" icon={Wrench} className="tap" href={href.builder}>PC Builder</LinkButton>
           </div>
           <p className="nf__chips-title" aria-hidden="true">{tr(lang, UI.categories)}</p>
-          <nav aria-label={tr(lang, UI.categories)} className="nf__chips">
+          <nav aria-label={tr(lang, UI.categoryShortcuts)} className="nf__chips">
             {GROUPS.flatMap((g) => g.cats).map((cat) => <a key={cat} className="ui-chip" href={href.category(cat)}>{tr(lang, CATS[cat].name)}</a>)}
           </nav>
         </div>

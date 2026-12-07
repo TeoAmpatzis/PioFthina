@@ -181,6 +181,7 @@ export const UI = {
   searchNone: { el: 'Κανένα αποτέλεσμα για', en: 'No results for' },
   seeAllIn: { el: 'Όλα τα αποτελέσματα σε', en: 'All results in' },
   categories: { el: 'Κατηγορίες', en: 'Categories' },
+  categoryShortcuts: { el: 'Συντομεύσεις κατηγοριών', en: 'Category shortcuts' },
   maker: { el: 'Κατασκευαστής', en: 'Maker' },
   from: { el: 'από', en: 'from' },
 

@@ -97,7 +97,7 @@ const SORTS: { key: SortKey; label: Text; help?: Text; chip?: boolean }[] = [
   { key: 'price-asc', label: { el: 'Φθηνότερα', en: 'Cheapest' }, chip: true, help: { el: 'Φθηνότερα πρώτα', en: 'Cheapest first' } },
   { key: 'discount', label: { el: 'Μεγαλύτερη πτώση', en: 'Biggest drop' }, chip: true, help: { el: 'Σε σχέση με τις τελευταίες 30 ημέρες', en: 'Against the last 30 days' } },
   { key: 'value', label: { el: 'Αξία για τα λεφτά', en: 'Value for money' }, chip: true, help: { el: 'Περισσότερο προϊόν ανά ευρώ', en: 'More product per euro' } },
-  { key: 'price-desc', label: { el: 'Ακριβότερα πρώτα', en: 'Dearest first' } },
+  { key: 'price-desc', label: { el: 'Ακριβότερα πρώτα', en: 'Dearest first' }, help: { el: 'Από την υψηλότερη τιμή προς τα κάτω', en: 'Highest price first' } },
   { key: 'offers', label: { el: 'Περισσότερες τιμές', en: 'Most prices' }, help: { el: 'Τα μοντέλα με τις περισσότερες τιμές πρώτα', en: 'The models with the most prices first' } },
   { key: 'per-tb', label: T.sortPerTb },
 ];

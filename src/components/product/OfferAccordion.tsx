@@ -240,7 +240,7 @@ export function OfferGroups({
         {groups.length > SHOWN && (
           <div className="product-more">
             <button type="button" className="ui-btn ui-btn--secondary tap" data-more-groups onClick={() => setAll(!all)}>
-              {all ? tr(lang, MORE.fewerGroups) : tr(lang, MORE.moreGroups).replace('{n}', String(groups.length - SHOWN))}
+              {all ? tr(lang, MORE.fewerGroups) : tr(lang, groups.length - SHOWN === 1 ? MORE.moreGroupsOne : MORE.moreGroups).replace('{n}', String(groups.length - SHOWN))}
             </button>
           </div>
         )}

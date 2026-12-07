@@ -64,7 +64,7 @@ const lowOf = (m: Entry): { source: 'own' | 'skroutz'; date: string | null } => 
   if (imp != null && (!own || imp < own.min)) return { source: 'skroutz', date: null };
   return { source: own?.i === 1 ? 'skroutz' : 'own', date: own?.d ?? '' };
 };
-const MORE_GROUPS = /^(Δες και τις υπόλοιπες|Show the other) \d+$/;
+const MORE_GROUPS = /^(Δες και τις υπόλοιπες \d+|Δες και την υπόλοιπη 1|Show the other \d+|Show 1 more)$/;
 /** "1.234,56 €" (el) / "€1,234.56" (en) → 1234.56: the last "," or "." before two digits is the decimal mark. */
 const cents = (text: string) => {
   const digits = text.replace(/[^\d.,]/g, '');

@@ -590,6 +590,9 @@
   margin: 0;
   font-size: 44px;
 }
+.guide-results {
+  padding-top: 12px;
+}
 .guide-results .guide-chips {
   justify-content: flex-start;
 }

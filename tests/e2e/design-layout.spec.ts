@@ -130,3 +130,116 @@ test('home hero aligns with the board and its form is touch-sized', async ({ pag
     if (width < 1024) for (const h of r.controls) expect(h, `${width}px control`).toBeGreaterThanOrEqual(44);
   }
 });
+
+// UI/UX audit 2026-12-07 (F-01, F-02, F-03): the category mosaic closes its grid (the build
+// tile spans 2 of 4 columns; on phones the odd last tile takes the whole row) and a section heading keeps its gap.
+test('home category mosaic has no empty cell', async ({ page }) => {
+  for (const width of [390, 820, 1100, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.locator('#home-cats').waitFor();
+    const empty = await page.evaluate(() => {
+      const grid = document.querySelector('.home-mosaic')!;
+      const style = getComputedStyle(grid);
+      const box = grid.getBoundingClientRect();
+      const px = (list: string) => list.split(' ').map(parseFloat);
+      const cols = px(style.gridTemplateColumns);
+      const rows = px(style.gridTemplateRows);
+      const colGap = parseFloat(style.columnGap);
+      const rowGap = parseFloat(style.rowGap);
+      const tiles = [...grid.children].map((li) => li.getBoundingClientRect());
+      const missing: string[] = [];
+      let y = box.top;
+      rows.forEach((h, r) => {
+        let x = box.left;
+        cols.forEach((w, c) => {
+          const cx = x + w / 2;
+          const cy = y + h / 2;
+          if (!tiles.some((t) => cx > t.left && cx < t.right && cy > t.top && cy < t.bottom)) missing.push(`row ${r + 1} col ${c + 1}`);
+          x += w + colGap;
+        });
+        y += h + rowGap;
+      });
+      return missing;
+    });
+    expect(empty, `${width}px mosaic`).toEqual([]);
+  }
+});
+
+test('home section heading keeps a gap above its lead paragraph', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.locator('#home-tools').waitFor();
+  const gap = await page.evaluate(() => {
+    const h = document.querySelector('#home-tools')!;
+    return h.nextElementSibling!.getBoundingClientRect().top - h.getBoundingClientRect().bottom;
+  });
+  expect(gap).toBeGreaterThanOrEqual(8);
+});
+
+test('catalogue cards of one row end on the same line, whatever their price lines', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/gpu');
+  await page.locator('ul.catalogue-cards .cv-item').first().waitFor();
+  const rows = await page.evaluate(() => {
+    const byTop = new Map<number, number[]>();
+    for (const item of [...document.querySelectorAll('ul.catalogue-cards > .cv-item')].slice(0, 12)) {
+      const card = item.getBoundingClientRect();
+      const cta = item.querySelector('.cv-cta')!.getBoundingClientRect();
+      const key = Math.round(card.top + window.scrollY);
+      byTop.set(key, [...(byTop.get(key) ?? []), Math.round(card.bottom - cta.bottom)]);
+    }
+    return [...byTop.values()];
+  });
+  expect(rows.length).toBeGreaterThan(0);
+  for (const distances of rows) expect(new Set(distances).size, `CTA distance to the card bottom ${distances}`).toBe(1);
+});
+
+// F-08: below 560 px the builder's Copy list / Copy link / New PC are 46 px icons, but Share keeps its words (the icon
+// rule used to match the Share button too, squeezing «Κοινοποίηση» into a 46 px square).
+test('builder Share button keeps its label on a phone', async ({ page }) => {
+  for (const width of [320, 390, 540]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/builder?mode=quick&v=2&cpu=missing&n.cpu=Old%20CPU');
+    const share = page.locator('.bld-acts [data-share-open]').first();
+    await expect(share).toBeVisible();
+    // The words must fit inside the button: the text's own box ends before the button's right edge.
+    const fit = await share.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const text = range.getBoundingClientRect();
+      const box = el.getBoundingClientRect();
+      return { width: box.width, spare: box.right - text.right };
+    });
+    expect(fit.width, `Share width at ${width}`).toBeGreaterThan(90);
+    expect(fit.spare, `Share label inside the button at ${width}`).toBeGreaterThanOrEqual(0);
+  }
+});
+
+// F-09: the deal badge's help bubble (role=tooltip) was only `visibility:hidden`, so it still took room: on a 320 px
+// phone the catalogue scrolled sideways by up to ~30 px because of the bubbles of the right-hand column's cards.
+test('catalogue and home do not scroll sideways on a 320 px phone (hidden help bubbles take no room)', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const route of ['/gpu', '/deals']) {
+    await page.goto(route);
+    await expect(page.locator('main h1').first()).toBeVisible();
+    await expect(page.getByRole('tooltip', { includeHidden: true }).first()).toBeAttached();
+    const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(extra, `sideways scroll on ${route}`).toBeLessThanOrEqual(0);
+  }
+});
+
+// F-10: the builder's «Peripherals» tiles (art + name + arrow in a 2-column grid) left 15–50 px for the name on a phone:
+// «Headphones» was cut and the tiles pushed the page ~2 px sideways at 320 px.
+test('builder peripheral tiles show their whole name and do not scroll the page on phones', async ({ page }) => {
+  for (const width of [320, 390, 430, 520]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/builder?mode=quick');
+    const names = page.locator('.bld-peri__name');
+    await expect(names.first()).toBeVisible();
+    const cut = await names.evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent));
+    expect(cut, `cut peripheral names at ${width}`).toEqual([]);
+    const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(extra, `sideways scroll at ${width}`).toBeLessThanOrEqual(0);
+  }
+});

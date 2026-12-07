@@ -1,7 +1,7 @@
 // The home page below the hero's left column (Main board 267–536), one lazy chunk loaded after the first paint:
 // the stage, stats, «Τρία εργαλεία», «Πέφτουν τώρα», the category mosaic, the ready builds, my list + recently viewed
 // and the guide banner. Home.tsx keeps the hero form and passes home.json once it has loaded.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { AlertCircle, ArrowRight, Boxes, Check, Gamepad2, History, House, PenLine, RefreshCw, Store, Tags, type LucideIcon } from 'lucide-react';
 import { useEntries, type Loaded } from '../components/mylist/useDrops';
 import { HeartButton } from '../components/mylist/HeartButton';
@@ -215,12 +215,16 @@ function Deals({ deals, now, t }: { deals: HomeDeal[] | undefined; now: number; 
   );
 }
 
-/** Board order and spans (Main 717–724): the cards' tile is big and gradient, monitors wide, the builder tile spans 3. */
+/** Board order and spans (Main 717–724): the cards' tile is big and gradient, monitors wide, the builder tile fills the last row. */
 const MOSAIC: Category[] = ['gpu', 'cpu', 'ram', 'storage', 'mobo', 'monitor', 'psu', 'case', 'cooler', 'fan', 'mouse', 'headphones', 'mousepad', 'laptops'];
 function Mosaic({ data, prices, now, t }: { data: HomeFile | null; prices: number | undefined; now: number; t: T }) {
   const lang = useLang();
   const fresh = (data?.deals ?? []).filter((d) => dealIsFresh(d, now));
   const cats = MOSAIC.filter((id) => CATEGORY_LIST.includes(id));
+  // 4 columns: gpu takes 4 cells and a wide monitor 2, so any number of categories closes the grid. Monitors give up the
+  // wide tile when the build tile would be left with a single column.
+  const wide = cats.includes('monitor') && cats.length % 4 !== 3;
+  const buildSpan = 4 - ((cats.length + 3 + Number(wide)) % 4);
   return (
     <section className="home-wrap" aria-labelledby="home-cats">
       <div className="home-head">
@@ -232,7 +236,7 @@ function Mosaic({ data, prices, now, t }: { data: HomeFile | null; prices: numbe
           const c = data?.categories.find((x) => x.id === id);
           const drop = Math.max(0, ...fresh.filter((d) => d.cat === id).map((d) => d.percent));
           return (
-            <li key={id} className={`home-tile home-tile--${id}`}>
+            <li key={id} className={`home-tile home-tile--${id}${id === 'monitor' && wide ? ' home-tile--wide' : ''}`}>
               <a href={`/${id}`} data-home-category={id} className={id === 'gpu' ? 'ui-grad' : undefined}>
                 <CategoryArt cat={id as ArtCategory} className="art" />
                 <span className="home-tile-pills">
@@ -244,7 +248,7 @@ function Mosaic({ data, prices, now, t }: { data: HomeFile | null; prices: numbe
             </li>
           );
         })}
-        <li className="home-tile home-tile--build">
+        <li className="home-tile home-tile--build" style={{ '--build-span': buildSpan } as CSSProperties}>
           <a href="/builder">
             <span><strong className="disp">{t('buildOwn')}</strong><span>{t('buildOwnP')}</span></span>
             <span className="ui-cta ui-grad">{t('openBuilder')}<Arrow /></span>

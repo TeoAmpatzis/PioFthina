@@ -33,6 +33,12 @@ main.site-main:has(> .home-page) {
   max-width: 44em;
   text-wrap: pretty;
 }
+/* `.home-page h2 { margin: 0 }` outranks `.home-h2`, so the 8 px under a heading that is followed straight by its lead
+   (tools, laptop finder) was lost and the 58 px display line touched the paragraph. The deals and categories heads
+   keep their own gap (flex gap in `.home-head`). */
+.home-wrap > .home-h2 + .home-lead {
+  margin-top: 8px;
+}
 .home-head {
   display: flex;
   justify-content: space-between;
@@ -763,6 +769,8 @@ main.site-main:has(> .home-page) {
 .home-deal-bot small {
   font-size: 13px;
   color: rgb(var(--muted));
+  /* The sentence carries `.num` (figures never wrap): at 320 px it ran past the card edge and was clipped. The &nbsp; keeps "289,89 €" together. */
+  white-space: normal;
 }
 .home-deal-acts {
   display: flex;
@@ -892,18 +900,19 @@ main.site-main:has(> .home-page) {
 .home-tile--gpu .home-tile-text strong { font-size: 46px; line-height: 1; }
 .home-tile--gpu .home-tile-text > span { color: rgb(26 15 11 / 0.88); }
 .home-tile--gpu .home-pill-drop { background: #1a0f0b; color: #7cf0b4; }
-.home-tile--monitor {
+.home-tile--wide {
   grid-column: span 2;
 }
-.home-tile--monitor .art {
+.home-tile--wide .art {
   right: 20px;
   top: 14px;
   width: 140px;
   height: 140px;
 }
-.home-tile--monitor .home-tile-text { max-width: 56%; }
+.home-tile--wide .home-tile-text { max-width: 56%; }
+/* HomeSections counts the cells before this tile and gives it what is left of the last row. */
 .home-tile--build {
-  grid-column: span 3;
+  grid-column: span var(--build-span, 2);
 }
 .home-tile--build > a {
   flex-direction: row;
@@ -934,6 +943,29 @@ main.site-main:has(> .home-page) {
   align-items: center;
   gap: 8px;
   font-weight: 800;
+}
+.home-tile--build strong {
+  text-wrap: balance;
+}
+/* Tablet (4 columns, the tile is 340-510 px wide): text and button stack, the one-line note goes (it did not fit the 168 px row). */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .home-tile--build > a {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 20px;
+  }
+  .home-tile--build strong {
+    font-size: 24px;
+  }
+  .home-tile--build > a > span:first-child > span {
+    display: none;
+  }
+  .home-tile--build .ui-cta {
+    height: 46px;
+    padding: 0 18px;
+  }
 }
 
 /* ---------- Ready builds ---------- */
@@ -1362,6 +1394,11 @@ main.site-main:has(> .home-page) {
   .home-tile--build {
     grid-column: 1 / -1;
   }
+  /* After the full-width GPU tile the others pair up; when their count is odd the last one (just before the build tile)
+     stood alone beside an empty cell. It takes the whole row instead. */
+  .home-tile:nth-last-child(2):nth-child(even) {
+    grid-column: 1 / -1;
+  }
   .home-tile-text strong,
   .home-tile--gpu .home-tile-text strong,
   .home-tile--build strong {
@@ -1435,6 +1472,28 @@ main.site-main:has(> .home-page) {
   }
 }
 @media (max-width: 379px) {
+  /* 320 px: the photo, the −N% badge and the name shared 230 px, so a name like "Thermaltake H590" lost letters. */
+  .home-deal {
+    padding: 16px;
+    gap: 12px;
+  }
+  .home-deal-top {
+    gap: 12px;
+  }
+  .home-deal-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+  }
+  .home-deal-img img,
+  .home-deal-img svg {
+    width: 52px;
+    height: 52px;
+  }
+  .home-deal-drop {
+    font-size: 18px;
+    padding: 4px 7px;
+  }
   .home-stats-grid .disp {
     font-size: 30px;
   }

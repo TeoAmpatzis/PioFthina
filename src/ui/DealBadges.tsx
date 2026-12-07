@@ -38,7 +38,7 @@ export function DealBadge(p: Props & { align?: 'start' | 'end'; short?: boolean 
         id={id}
         role="tooltip"
         data-dismissed={dismissed ? '' : undefined}
-        className={`absolute bottom-full z-30 w-max max-w-64 pb-2 ${p.align === 'end' ? 'right-0' : 'left-0'} ${dismissed ? 'invisible' : 'invisible group-hover:visible group-focus-within:visible'}`}
+        className={`absolute bottom-full z-30 w-max max-w-64 pb-2 ${p.align === 'end' ? 'right-0' : 'left-0'} ${dismissed ? 'hidden' : 'hidden group-hover:block group-focus-within:block'}`}
       >
         <span className="ui-tooltip">{help}</span>
       </span>
