@@ -562,7 +562,7 @@ export const LAPTOPS: CategoryConfig<LaptopListing> = {
   searchPlaceholder: search('Vivobook, ThinkPad E14'),
   groupLabel: { el: 'Οθόνη', en: 'Screen' },
   groupParam: 'screen',
-  groupDot: { '≤13"': 'bg-idle', '14"': 'bg-idle', '15–16"': 'bg-idle', '17"+': 'bg-idle', [OTHER]: 'bg-idle' },
+  groupDot: { '<13.3"': 'bg-idle', '13.3–13.9"': 'bg-idle', '14–14.9"': 'bg-idle', '15–15.9"': 'bg-idle', '16–17.2"': 'bg-idle', '17.3"+': 'bg-idle', [OTHER]: 'bg-idle' },
   sortByGroup: false,
   // No tier or quality score: the desktop tier tables do not cover laptop chips, and a laptop RTX 4060 is not a desktop 4060.
   tierScore: () => 0,

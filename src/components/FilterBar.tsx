@@ -233,9 +233,9 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
           </Section>
         )}
         {cfg.extraFilters
-          .filter((x) => !x.hidden)
+          .filter((x) => !x.hidden && ((options[x.key]?.length ?? 1) > 0 || extraValues(f.extra[x.key]).length > 0))
           .map((x, i) => (
-            <Section key={x.key} title={t(x.label)} help={FILTER_HELP[cfg.id]?.[x.key] && t(FILTER_HELP[cfg.id][x.key])} picked={extraValues(f.extra[x.key]).length} closed={x.closed || i >= 4}>
+            <Section key={x.key} title={t(x.label)} help={FILTER_HELP[cfg.id]?.[x.key] && t(FILTER_HELP[cfg.id][x.key])} picked={extraValues(f.extra[x.key]).length} closed={x.closed ?? i >= 4}>
               {extraRows(x)}
             </Section>
           ))}

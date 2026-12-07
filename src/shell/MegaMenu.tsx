@@ -62,7 +62,7 @@ export const QUICK: Partial<Record<Category, { g: string; label: Text; q: string
   monitor: [{ g: '≤24"', label: '≤24"', q: 'size=24' }, { g: '25–27"', label: '25–27"', q: 'size=25-27' }, { g: '28–32"', label: '28–32"', q: 'size=28-32' }],
   mouse: [{ g: 'wireless', label: { el: 'Ασύρματα', en: 'Wireless' }, q: 'connection=wireless' }, { g: 'wired', label: { el: 'Ενσύρματα', en: 'Wired' }, q: 'connection=wired' }],
   headphones: [{ g: 'over-ear', label: 'Over-ear', q: 'type=over-ear' }, { g: 'in-ear', label: { el: 'In-ear / ψείρες', en: 'In-ear / earbuds' }, q: 'type=in-ear-earbuds' }],
-  laptops: [{ g: '14"', label: '14"', q: 'screen=14' }, { g: '15–16"', label: '15–16"', q: 'screen=15-16' }],
+  laptops: [{ g: '14–14.9"', label: '14–14.9"', q: 'screen=14-14.9' }, { g: '15–15.9"', label: '15–15.9"', q: 'screen=15-15.9' }],
   mousepad: [{ g: 'xl', label: 'XL', q: 'size=xl' }, { g: 'large', label: 'Large', q: 'size=large' }, { g: 'medium', label: 'Medium', q: 'size=medium' }],
 };
 

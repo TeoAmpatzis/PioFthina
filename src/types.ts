@@ -186,12 +186,17 @@ export interface LaptopListing extends BaseListing {
   gpu: string | null; // dedicated only, e.g. "rtx 5060"
   gpuIntegrated: boolean | null;
   os: 'Windows' | 'macOS' | 'ChromeOS' | 'Linux' | 'None' | null; // "None" = the title says no OS / FreeDOS
-  layout: 'GR' | 'US' | 'UK' | null;
+  layout: 'GR' | 'US' | 'UK' | 'INTL' | null;
   touch: boolean | null;
   refreshHz: number | null;
   colour: string | null;
   partNumber: string | null;
   reject?: string | null;
+  // Stated by the title only (scraper/normalize_laptop.py); absent from data scraped before 2026-12-07.
+  resolutionW?: number | null; // 1920 FHD/WUXGA, 2560 QHD, 2880 2.8K, 3840 4K
+  panel?: 'OLED' | 'IPS' | null;
+  osEdition?: string | null; // "Windows 11 Home"
+  laptopType?: 'Gaming' | '2in1' | 'Workstation' | 'Chromebook' | 'Notebook' | null;
 }
 
 // A monitor offer (scraper/models.py MonitorListing). Every spec is what THIS listing states; null = not stated.

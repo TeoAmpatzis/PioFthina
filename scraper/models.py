@@ -370,6 +370,10 @@ class MousepadListing:
     partNumber: str | None = None
     reject: str | None = None
     identityTitle: str | None = None
+    resolutionW: int | None = None  # pixel width of the stated class: 1920 FHD/WUXGA, 2560 QHD, 2880 2.8K, 3840 4K
+    panel: str | None = None  # OLED | IPS
+    osEdition: str | None = None  # "Windows 11 Home", "Windows 11 Pro", ...
+    laptopType: str | None = None  # Gaming | 2in1 | Workstation | Chromebook | Notebook (the rest, derived)
 
     def to_dict(self) -> dict:
         return listing_dict(self)
@@ -399,13 +403,17 @@ class LaptopListing:
     gpu: str | None = None  # dedicated GPU only, "rtx 5060"
     gpuIntegrated: bool | None = None  # the title says the graphics are integrated
     os: str | None = None  # Windows | macOS | ChromeOS | Linux | None (a stated "no OS" / FreeDOS)
-    layout: str | None = None  # GR | US | UK
+    layout: str | None = None  # GR | US | UK | INTL
     touch: bool | None = None
     refreshHz: int | None = None
     colour: str | None = None
     partNumber: str | None = None
     reject: str | None = None
     identityTitle: str | None = None
+    resolutionW: int | None = None  # pixel width of the stated class: 1920 FHD/WUXGA, 2560 QHD, 2880 2.8K, 3840 4K
+    panel: str | None = None  # OLED | IPS
+    osEdition: str | None = None  # "Windows 11 Home", "Windows 11 Pro", ...
+    laptopType: str | None = None  # Gaming | 2in1 | Workstation | Chromebook | Notebook (the rest, derived)
 
     def to_dict(self) -> dict:
         return listing_dict(self)

@@ -860,16 +860,61 @@ export const MOUSEPAD_RULES: CategoryRules<MousepadListing> = {
 // dedicated GPU). Pills are the screen size. Every filter reads only what a title states: an unknown value matches no
 // choice. OS, layout and colour are specs of a listing, not identity (docs/laptops/LAPTOPS_DESIGN.md).
 
-const LAPTOP_GROUPS = ['≤13"', '14"', '15–16"', '17"+', OTHER];
-const laptopGroup = (l: LaptopListing) =>
-  l.screenInch == null ? OTHER : l.screenInch < 14 ? '≤13"' : l.screenInch < 15 ? '14"' : l.screenInch < 17 ? '15–16"' : '17"+';
+// Pills = the screen-size choices of the shops' boards, contiguous so no size falls between two of them.
+const LAPTOP_SIZES: [string, number, number][] = [
+  ['<13.3"', 0, 13.3],
+  ['13.3–13.9"', 13.3, 14],
+  ['14–14.9"', 14, 15],
+  ['15–15.9"', 15, 16],
+  ['16–17.2"', 16, 17.3],
+  ['17.3"+', 17.3, Infinity],
+];
+const LAPTOP_GROUPS = [...LAPTOP_SIZES.map(([g]) => g), OTHER];
+const laptopGroup = (l: LaptopListing) => (l.screenInch == null ? OTHER : LAPTOP_SIZES.find(([, lo, hi]) => l.screenInch! >= lo && l.screenInch! < hi)![0]);
 
 /** The maker of a laptop's CPU, from its folded name (scraper: "ryzen 7 7840hs", "i5 12450h", "ultra 5 125h", "m4 pro"). */
 export const laptopCpuMaker = (cpu: string | null) =>
-  cpu == null ? null : /^ryzen|^athlon/.test(cpu) ? 'AMD' : /^m\d|^a1\d/.test(cpu) ? 'Apple' : /^snapdragon/.test(cpu) ? 'Qualcomm' : 'Intel';
+  cpu == null ? null : /^ryzen|^athlon/.test(cpu) ? 'AMD' : /^m\d|^a1\d/.test(cpu) ? 'Apple' : /^snapdragon/.test(cpu) ? 'Qualcomm' : /^n1x/.test(cpu) ? 'NVIDIA' : 'Intel';
 
 /** A folded CPU name as shown: "ryzen 7 7840hs" → "Ryzen 7 7840HS". */
 export const laptopCpuName = (cpu: string) => cpu.split(' ').map((t) => (/\d/.test(t) && t.length > 1 ? t.toUpperCase() : t.charAt(0).toUpperCase() + t.slice(1))).join(' ');
+
+/** The product family the shops' boards list ("Intel Core Ultra 7", "AMD Ryzen 5", "Apple M5 Pro"); null when the name fits none. */
+export const laptopCpuFamily = (cpu: string | null): string | null => {
+  if (cpu == null) return null;
+  let m: RegExpMatchArray | null;
+  if ((m = cpu.match(/^ultra x?(\d)\b/))) return `Intel Core Ultra ${m[1]}`;
+  if ((m = cpu.match(/^i([3579])\b/))) return `Intel Core i${m[1]}`;
+  if ((m = cpu.match(/^core (\d)\b/))) return `Intel Core ${m[1]}`;
+  if ((m = cpu.match(/^ryzen ai (\d)\b/))) return `AMD Ryzen AI ${m[1]}`;
+  if ((m = cpu.match(/^ryzen (\d)\b/))) return `AMD Ryzen ${m[1]}`;
+  if ((m = cpu.match(/^(m\d)( pro| max| ultra)?\b/))) return `Apple ${m[1].toUpperCase()}${m[2] ? m[2].replace(/^ (.)/, (_, c: string) => ` ${c.toUpperCase()}`) : ''}`;
+  if (/^ryzen ai max/.test(cpu)) return 'AMD Ryzen AI Max';
+  if (/^ryzen ai/.test(cpu)) return 'AMD Ryzen AI'; // "Ryzen AI 350" states no 3/5/7/9 tier: not guessed from the number
+  if (/^a1\d/.test(cpu)) return `Apple ${cpu.split(' ').map((t, i) => (i ? t.charAt(0).toUpperCase() + t.slice(1) : t.toUpperCase())).join(' ')}`;
+  if (/^n\d{3,4}$/.test(cpu)) return 'Intel N-series';
+  if (/^snapdragon/.test(cpu)) return 'Qualcomm Snapdragon';
+  if (/^n1x/.test(cpu)) return 'NVIDIA N1X';
+  return null;
+};
+
+/** The graphics maker: the dedicated chip's, else (the title says integrated) the CPU maker's; Apple and Qualcomm have no choice here. */
+export const laptopGpuMaker = (l: LaptopListing): string | null => {
+  if (l.gpu) return /^(rtx|gtx)/.test(l.gpu) ? 'NVIDIA' : /^rx/.test(l.gpu) ? 'AMD' : /^arc/.test(l.gpu) ? 'Intel' : null;
+  if (l.gpuIntegrated !== true) return null;
+  const maker = laptopCpuMaker(l.cpu);
+  return maker === 'Intel' || maker === 'AMD' ? maker : null;
+};
+
+/** The product lines shown as choices (order = priority when two match: the first one in the name). */
+const LAPTOP_SERIES = [
+  'MacBook Air', 'MacBook Pro', 'MacBook Neo', 'ThinkPad', 'ThinkBook', 'IdeaPad', 'Legion', 'LOQ', 'Yoga', 'Vivobook', 'Zenbook', 'ExpertBook', 'ProArt',
+  'ROG', 'TUF', 'Inspiron', 'XPS', 'Latitude', 'Vostro', 'Precision', 'Alienware', 'Pavilion', 'OmniBook', 'EliteBook', 'ProBook', 'Envy', 'Spectre', 'Omen',
+  'Victus', 'Aspire', 'Swift', 'Nitro', 'Predator', 'TravelMate', 'Extensa', 'Chromebook', 'Katana', 'Thin', 'Modern', 'Prestige', 'Raider', 'Stealth', 'Cyborg',
+  'Vector', 'Gram', 'Galaxy Book', 'Surface',
+];
+const SERIES_RE = LAPTOP_SERIES.map((name) => [name, new RegExp(`(?<![\\w-])${name.replace(' ', '\\s+')}(?![\\w-])`, 'i')] as const);
+export const laptopSeries = (chip: string): string | null => SERIES_RE.find(([, re]) => re.test(chip))?.[0] ?? null;
 
 export const LAPTOP_OS: Record<NonNullable<LaptopListing['os']>, Text> = {
   Windows: 'Windows',
@@ -878,6 +923,26 @@ export const LAPTOP_OS: Record<NonNullable<LaptopListing['os']>, Text> = {
   Linux: 'Linux',
   None: { el: 'Χωρίς λειτουργικό', en: 'No OS' },
 };
+/** What the OS choices read: the stated Windows edition, else the other systems; a Windows title with no edition matches none. */
+const laptopOsChoice = (l: LaptopListing) => l.osEdition ?? (l.os === 'Windows' ? null : l.os);
+
+const LAPTOP_TYPES: Record<string, Text> = {
+  Gaming: 'Gaming',
+  Notebook: 'Notebook',
+  '2in1': '2 in 1',
+  Workstation: 'Workstation',
+  Chromebook: 'Chromebook',
+};
+const LAPTOP_LAYOUTS: Record<string, Text> = {
+  GR: { el: 'Ελληνικό (GR)', en: 'Greek (GR)' },
+  US: { el: 'Αγγλικό (US)', en: 'English (US)' },
+  UK: { el: 'Αγγλικό (UK)', en: 'English (UK)' },
+  INTL: { el: 'Διεθνές Αγγλικό', en: 'International English' },
+};
+const upperGpu = (g: string) => g.replace(/\b(rtx|gtx|rx|arc|ti|xt)\b/g, (w) => w.toUpperCase()).replace(/\b(a\d{3,4}m?|b\d{3}|\d{4}m?s?)\b/g, (w) => w.toUpperCase());
+
+/** A filter that shows only when some listing states what it reads (data scraped before a spec was read shows no empty choices). */
+const whenStated = <L extends BaseListing>(f: ExtraFilter<L>, has: (l: L) => boolean): ExtraFilter<L> => ({ ...f, options: (ls) => (ls.some(has) ? f.options(ls) : []) });
 
 export const LAPTOP_RULES: CategoryRules<LaptopListing> = {
   id: 'laptops',
@@ -888,22 +953,40 @@ export const LAPTOP_RULES: CategoryRules<LaptopListing> = {
   searchText: (l) => l.chip, // the list rows carry no shop title (derive.ts LIST_SKIP_BY_CATEGORY); the chip is brand + family + CPU + memory
   extraFilters: [
     vendorFilter(),
-    oneOf('cpuMaker', { el: 'Επεξεργαστής', en: 'Processor' }, (l) => laptopCpuMaker(l.cpu), { fixed: ['Intel', 'AMD', 'Apple', 'Qualcomm'] }),
-    threshold('ramGB', atLeastLabel('RAM'), (l) => l.ramGB, (v) => `≥ ${v} GB`, { fixed: [8, 16, 32, 64] }),
-    threshold('ssdGB', atLeastLabel({ el: 'Αποθήκευση', en: 'Storage' }), (l) => l.ssdGB, (v) => (v >= 1000 ? `≥ ${v / 1000} TB` : `≥ ${v} GB`), { fixed: [256, 512, 1000, 2000] }),
+    oneOf('cpu', { el: 'Επεξεργαστής', en: 'Processor' }, (l) => laptopCpuFamily(l.cpu)),
+    exact('ramGB', 'RAM', (l) => l.ramGB, { unit: 'gb', fmt: (v) => `${v}GB`, legacyFmt: (v) => `≥ ${v} GB`, minCount: 20 }),
+    exact('ssdGB', { el: 'Σκληρός δίσκος', en: 'Storage' }, (l) => l.ssdGB, {
+      unit: 'gb',
+      fmt: (v) => (v >= 1000 ? `${v / 1000}TB` : `${v}GB`),
+      le: { at: 256, label: { el: 'Έως 256GB', en: 'Up to 256GB' } },
+      gt: { at: 1000, label: { el: 'Άνω του 1TB', en: 'Over 1TB' } },
+      legacyFmt: (v) => (v >= 1000 ? `≥ ${v / 1000} TB` : `≥ ${v} GB`),
+      minCount: 20,
+    }),
+    { ...oneOf<LaptopListing>('gpuBrand', { el: 'Κάρτα γραφικών', en: 'Graphics' }, laptopGpuMaker, { fixed: ['NVIDIA', 'AMD', 'Intel'] }), closed: false },
     {
       key: 'gpu',
-      label: { el: 'Κάρτα γραφικών', en: 'Graphics' },
+      closed: false,
+      label: { el: 'Τύπος γραφικών', en: 'Graphics type' },
       options: () => [
-        { value: 'dedicated', label: { el: 'Αποκλειστική', en: 'Dedicated' } },
+        { value: 'dedicated', label: { el: 'Ανεξάρτητη κάρτα γραφικών', en: 'Dedicated graphics card' } },
         { value: 'integrated', label: { el: 'Ενσωματωμένη', en: 'Integrated' } },
       ],
       // Only what is stated: a title that names neither matches neither choice.
       test: (l, v) => (v === 'dedicated' ? l.gpu != null : v === 'integrated' && l.gpu == null && l.gpuIntegrated === true),
     },
-    oneOf('os', { el: 'Λειτουργικό', en: 'Operating system' }, (l) => l.os, { fixed: ['Windows', 'macOS', 'ChromeOS', 'Linux', 'None'], fmt: (v) => LAPTOP_OS[v as keyof typeof LAPTOP_OS] ?? v }),
+    { ...oneOf<LaptopListing>('gpuModel', { el: 'Μοντέλο κάρτας γραφικών', en: 'Graphics card model' }, (l) => l.gpu, { minCount: 3, fmt: upperGpu }), closed: true },
+    { ...oneOf<LaptopListing>('laptopType', { el: 'Τύπος laptop', en: 'Laptop type' }, (l) => l.laptopType, { fixed: Object.keys(LAPTOP_TYPES), fmt: (v) => LAPTOP_TYPES[v] ?? v }), closed: false },
+    oneOf('os', { el: 'Λειτουργικό σύστημα', en: 'Operating system' }, laptopOsChoice, { fmt: (v) => LAPTOP_OS[v as keyof typeof LAPTOP_OS] ?? v }),
+    whenStated(
+      threshold('resolutionW', atLeastLabel({ el: 'Ανάλυση οθόνης', en: 'Screen resolution' }), (l) => l.resolutionW, (v) => (v >= 3840 ? '4K UHD' : v >= 2560 ? 'QHD' : 'FHD'), { fixed: [1920, 2560, 3840] }),
+      (l) => l.resolutionW != null,
+    ),
+    oneOf('panel', { el: 'Τύπος οθόνης', en: 'Panel type' }, (l) => l.panel, { fixed: ['OLED', 'IPS'] }),
     threshold('refreshHz', atLeastLabel({ el: 'Συχνότητα οθόνης', en: 'Refresh rate' }), (l) => l.refreshHz, (v) => `≥ ${v} Hz`, { fixed: [90, 120, 144, 165] }),
     stated('touch', { el: 'Οθόνη αφής', en: 'Touchscreen' }, (l) => l.touch),
+    oneOf('series', { el: 'Δημοφιλείς σειρές', en: 'Popular series' }, (l) => laptopSeries(l.chip), { minCount: 5 }),
+    oneOf('layout', { el: 'Γλώσσα πληκτρολογίου', en: 'Keyboard language' }, (l) => l.layout, { fixed: Object.keys(LAPTOP_LAYOUTS), fmt: (v) => LAPTOP_LAYOUTS[v] ?? v }),
   ],
 };
 

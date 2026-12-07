@@ -110,8 +110,8 @@ const LIST_SKIP_BY_CATEGORY: Partial<Record<Category, string[]>> = {
   // A headphone list row shows the model name (chip); the shops' titles are read from the model chunk. This saves about 226 KB gzip of the list file.
   // A mousepad list row shows the model name (chip); the shops' titles, part number and the rarely stated specs are read from the model chunk.
   mousepad: ['title', 'partNumber', 'thicknessMm', 'surface', 'usbPort', 'wirelessCharging', 'antiSlip', 'stitchedEdges', 'shape', 'extended'],
-  // A laptop list row shows the model name (chip); the shops' titles, part number, layout and colour are read from the model chunk.
-  laptops: ['title', 'partNumber', 'identityTitle', 'layout', 'colour', 'family', 'cpu'],
+  // A laptop list row shows the model name (chip); the shops' titles, part number, colour and family are read from the model chunk. The CPU and the keyboard layout stay: the processor and layout filters read them.
+  laptops: ['title', 'partNumber', 'identityTitle', 'colour', 'family'],
   headphones: ['title', 'partNumber', 'connector', 'rf', 'multipoint', 'transparency', 'spatialAudio', 'driverMm', 'waterResistance', 'foldable'],
 };
 // 'formConflict' stays in list.v2.json on purpose: the pick view runs `usable` on those listings (a few dozen boards).

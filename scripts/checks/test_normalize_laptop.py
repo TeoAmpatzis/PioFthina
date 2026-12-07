@@ -200,5 +200,34 @@ class SettleTests(unittest.TestCase):
         self.assertEqual(rows, before)
 
 
+class SpecTests(unittest.TestCase):
+    """What the filters read; real titles of 2026-12-07. A title that does not state a spec leaves it None."""
+
+    def test_resolution_panel_type(self):
+        r = row('Asus Pro Art P16 H7606WP-SR229X 16" OLED UHD Ryzen AI 300 Series-9 HX 370/64GB/2TB SSD/Ge Force RTX 5070/W11 Pro Nano Black International English Keyboard')
+        self.assertEqual((r.resolutionW, r.panel, r.osEdition, r.layout, r.laptopType), (3840, "OLED", "Windows 11 Pro", "INTL", "Notebook"))
+        self.assertEqual(row("LAPTOP DELL XPS 14 DA14260 14.0 2.8K TOUCH,ULTRA X7 358H,32GB,1TB ,WIN11 PRO").resolutionW, 2880)
+        r = row('Acer Aspire Go 15 AG15-21P-R5YG 15.6" IPS FHD (Ryzen 3/8GB/128GB SSD/W11 S) (US Keyboard)', "skroutz")
+        self.assertEqual((r.resolutionW, r.panel, r.osEdition, r.layout), (1920, "IPS", "Windows 11 S", "US"))
+
+    def test_intel_igpu_is_not_a_4k_screen(self):
+        self.assertIsNone(row("Acer Chromebook CB315-3H-C2C3 (N4000/4GB/32GB Flash/UHD 600/Chrome OS)").resolutionW)
+        self.assertIsNone(row('Acer Aspire 3 15.6" (i5-1235U/16GB/512GB SSD/Intel UHD Graphics/W11 Home)').resolutionW)
+
+    def test_laptop_types(self):
+        self.assertEqual(row('Dell Precision 3590 15.6" FHD (Ultra 7-165H/16GB/512GB SSD/RTX 500 Ada/W11 Pro) Grey (GR Keyboard)').laptopType, "Workstation")
+        self.assertEqual(row("Asus Chromebook Flip CM14 CM1402FM2A-DS84FT-S (MediaTek 520/8GB/64GB Flash/Mali-G57 MC2/ChromeOS)").laptopType, "Chromebook")
+        self.assertEqual(row('MSI Thin 15 B12VE 15.6" (i5-12450H/16GB/1TB)').laptopType, "Notebook")
+        self.assertEqual(row('Lenovo Legion 5 15IRX10 15.6" (i7-14650HX/16GB/1TB SSD/RTX 5060/No OS)').laptopType, "Gaming")
+
+    def test_blackwell_core_count_is_not_a_gpu(self):
+        r = row("Asus ProArt P14 H7407BA-SM080X 14\" OLED Touchscreen 120Hz RTX Spark N1X-N1X/32GB/1.0TB SSD/Blackwell RTX 6144/")
+        self.assertIsNone(r.gpu)
+
+    def test_specs_survive_settle(self):
+        rows = settled(("skroutz", 'Acer Aspire Go 15 AG15-21P-R5YG 15.6" IPS FHD (Ryzen 3/8GB/128GB SSD/W11 S) (US Keyboard)'))
+        self.assertEqual((rows[0]["resolutionW"], rows[0]["panel"], rows[0]["osEdition"]), (1920, "IPS", "Windows 11 S"))
+
+
 if __name__ == "__main__":
     unittest.main()

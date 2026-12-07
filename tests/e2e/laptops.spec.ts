@@ -40,7 +40,7 @@ test.describe('published laptops', () => {
     const errs = errors(page);
     await open(page, '/laptops?per=20');
     const all = await page.locator(rows).count();
-    await open(page, '/laptops?screen=15-16&per=20');
+    await open(page, '/laptops?screen=15-15.9&per=20');
     expect(await page.locator(rows).count()).toBeGreaterThan(0);
     expect(all).toBeGreaterThan(0);
     await page.locator(`${rows} a`).first().click();

@@ -65,7 +65,7 @@ APPLE_CPU = (
     re.compile(r"(?<![\w-])(a1[0-9])(?:\s*(pro))?(?![\w-])"),
 )
 GPU_PATTERNS = (
-    (re.compile(r"(?:nvidia\s*)?(?:geforce\s*)?(rtx|gtx)\s*(a?\d{3,4})(?:\s*(ti|super))?(?:\s*(?:max-?q|laptop(?:\s*gpu)?))?(?:\s*\d{1,2}\s*gb)?(?:\s*gddr\d\w?)?"),
+    (re.compile(r"(?:nvidia\s*)?(?:geforce\s*)?(rtx|gtx)\s*(a?(?!6144\b|5120\b)\d{3,4})(?:\s*(ti|super))?(?:\s*(?:max-?q|laptop(?:\s*gpu)?))?(?:\s*\d{1,2}\s*gb)?(?:\s*gddr\d\w?)?"),
      lambda m: " ".join(x for x in (m.group(1), m.group(2), m.group(3)) if x)),
     (re.compile(r"(?:amd\s*)?radeon\s*(?:pro\s*)?(rx)\s*(\d{4}m?s?)(?:\s*xt)?(?:\s*\d{1,2}\s*gb)?"), lambda m: f"rx {m.group(2)}" + (" xt" if "xt" in m.group(0) else "")),
     (re.compile(r"(?:intel\s*)?arc\s*(a\d{3}m?|b\d{3})(?![\w])"), lambda m: f"arc {m.group(1)}"),
@@ -103,6 +103,50 @@ ACCESSORY = re.compile(r"τσαντα|(?<![\w-])(?:bag|backpack|sleeve|case|char
 BUNDLE = re.compile(r"(?<![\w-])bundle(?![\w-])|\+\s*(?:mouse|ποντικι|τσαντα|bag|backpack|headset|ακουστικ)|\bμε\s+δωρο\s+τσαντα", re.I)
 NOT_LAPTOP = re.compile(r"(?<![\w-])(?:tablet|ipad|galaxy\s*tab|desktop|all[-\s]?in[-\s]?one|mini\s*pc|monitor|workstation\s*tower)(?![\w-])|tablet|επιτραπεζι|οθονη\s+\d|(?<![\w-])cm[45](?![\w-])|raspberry", re.I)
 DERIVED_REJECTS = {"no-identity", "identity-conflict"}
+TITLE_SPECS = ("resolutionW", "panel", "osEdition", "laptopType", "layout")
+
+
+# ---- stated specs the filters read (every one None when the title does not say) ---------------------------------------
+# Resolution is the width in pixels of the named class: FHD / FHD+ / WUXGA 1920, QHD / 2.5K / WQXGA 2560, 2.8K / 3K 2880,
+# 4K / UHD 3840. "2K" is left out (shops mean 1920 or 2560 by it); "UHD Graphics" / "UHD 600" is Intel's iGPU, not a screen.
+RESOLUTIONS = (
+    (re.compile(r"(?<![\w-])(?:4k|uhd(?!\s*(?:graphics|\d))|3840\s*x\s*2[14]\d\d)(?![\w-])"), 3840),
+    (re.compile(r"(?<![\w-])(?:2\.8k|3k|2880\s*x\s*\d{4}|3072\s*x\s*\d{4}|wqxga\+)(?![\w-])"), 2880),
+    (re.compile(r"(?<![\w-])(?:qhd\+?|wqhd|wqxga|2\.5k|2560\s*x\s*1[46]\d\d)(?![\w-])"), 2560),
+    (re.compile(r"(?<![\w-])(?:fhd\+?|wuxga|full\s*hd|1920\s*x\s*1[02]\d\d)(?![\w-])"), 1920),
+)
+WIN_EDITIONS = (
+    (re.compile(r"(?:windows|(?<![\w-])win)\s*11\s*home|(?<![\w-])w11\s*h(?:ome)?(?![\w-])|win11h"), "Windows 11 Home"),
+    (re.compile(r"(?:windows|(?<![\w-])win)\s*11\s*pro|(?<![\w-])w11\s*p(?:ro)?(?![\w-])|win11p"), "Windows 11 Pro"),
+    (re.compile(r"(?:windows|(?<![\w-])win)\s*11\s*s(?:\s*mode)?(?![\w-])|(?<![\w-])w11\s*s(?![\w-])"), "Windows 11 S"),
+    (re.compile(r"(?:windows|(?<![\w-])win)\s*10\s*pro|(?<![\w-])w10\s*p(?:ro)?(?![\w-])"), "Windows 10 Pro"),
+    (re.compile(r"(?:windows|(?<![\w-])win)\s*10\s*home|(?<![\w-])w10\s*h(?:ome)?(?![\w-])"), "Windows 10 Home"),
+)
+TYPE_WORKSTATION = re.compile(r"workstation|zbook|precision|thinkpad\s*p\d|proart\s*studiobook")
+TYPE_2IN1 = re.compile(r"(?<![\w-])2\s*-?\s*in\s*-?\s*1(?![\w-])|x360|flip|convertible|detachable|yoga(?!\s*(?:slim|pro|air))")
+TYPE_GAMING = re.compile(r"gaming|legion|nitro|(?<![\w-])rog(?![\w-])|(?<![\w-])tuf(?![\w-])|katana|victus|(?<![\w-])loq(?![\w-])|predator|alienware|(?<![\w-])omen(?![\w-])|raider|stealth|cyborg|vector|helios|zephyrus|strix|(?<![\w-])scar(?![\w-])")
+
+
+def _resolution(folded: str) -> int | None:
+    return next((width for pattern, width in RESOLUTIONS if pattern.search(folded)), None)
+
+
+def _windows_edition(folded: str) -> str | None:
+    return next((label for pattern, label in WIN_EDITIONS if pattern.search(folded)), None)
+
+
+def _laptop_type(folded: str) -> str:
+    """Gaming / 2in1 / Workstation / Chromebook by what the title or family names; every other laptop is a Notebook
+    (derived: "none of the others", the shops' own split)."""
+    if TYPE_WORKSTATION.search(folded):
+        return "Workstation"
+    if "chromebook" in folded:
+        return "Chromebook"
+    if TYPE_2IN1.search(folded):
+        return "2in1"
+    if TYPE_GAMING.search(folded):
+        return "Gaming"
+    return "Notebook"
 
 
 def _canon(value: float) -> int:
@@ -218,7 +262,11 @@ def _identity(title: str) -> dict:
         "screenInch": screen, "os": _os(folded, brand), "part": part, "colour": "-".join(colours) or None,
         "touch": True if re.search(r"touch|αφης", folded) else None,
         "layout": "GR" if re.search(r"(?<![\w-])gr(?![\w-])|ελληνικ\w*\s+πληκτρ|greek\s*kb|greek\s*keyboard", folded) else
-                  ("US" if re.search(r"(?<![\w-])us\s*(?:kb|keyboard|layout)", folded) else None),
+                  ("US" if re.search(r"(?<![\w-])us\s*(?:kb|keyboard|layout)", folded) else
+                   ("UK" if re.search(r"(?<![\w-])uk\s*(?:kb|keyboard|layout)", folded) else
+                    ("INTL" if re.search(r"(?<![\w-])(?:intl|international)(?![\w-])", folded) else None))),
+        "resolutionW": _resolution(folded), "panel": "OLED" if "oled" in folded else ("IPS" if re.search(r"(?<![\w-])ips(?![\w-])", folded) else None),
+        "osEdition": _windows_edition(folded), "laptopType": _laptop_type(folded),
         "refreshHz": int(r.group(1)) if (r := re.search(r"(?<![\d])(60|90|120|144|165|240|360)\s*hz", folded)) else None,
     }
 
@@ -255,7 +303,8 @@ def make_listing(*, source: str, native_id: str, title: str, url: str, price: fl
         chip="", scrapedAt=scraped_at, family=ident["family"], screenInch=ident["screenInch"], cpu=ident["cpu"], ramGB=ident["ramGB"],
         ssdGB=ident["ssdGB"], gpu=ident["gpu"], gpuIntegrated=ident["gpuIntegrated"], os=ident["os"], layout=ident["layout"],
         touch=ident["touch"], refreshHz=ident["refreshHz"], colour=ident["colour"], partNumber=ident["part"], reject=reason,
-        identityTitle=identity_title)
+        identityTitle=identity_title, resolutionW=ident["resolutionW"], panel=ident["panel"], osEdition=ident["osEdition"],
+        laptopType=ident["laptopType"])
 
 
 # ---- settle -----------------------------------------------------------------------------------------------------
@@ -282,6 +331,7 @@ def settle(listings: list[dict]) -> None:
         seen = row.get("identityTitle") or row["title"]
         parsed[row["id"]] = p = _identity(seen)
         row["chip"] = ""
+        row.update({k: p[k] for k in TITLE_SPECS})  # specs the filters read: re-read from the title, so older rows gain them too
         if row.get("reject") in DERIVED_REJECTS:
             row["reject"] = None
         row["reject"] = row.get("reject") or rejection_reason(seen)

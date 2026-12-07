@@ -131,7 +131,7 @@ export const CHECKS: [Text, Text, boolean][] = [
 /** The laptop finder's presets: a title, a line, and the /laptops filters they open (filter keys of LAPTOP_RULES). */
 export const FINDER: { title: Text; line: Text; query: string }[] = [
   { title: { el: 'Καθημερινή χρήση', en: 'Everyday use' }, line: { el: 'Διαδίκτυο, γραφείο, σειρές. Τουλάχιστον 8 GB RAM και 256 GB δίσκος.', en: 'Web, office, streaming. At least 8 GB RAM and a 256 GB drive.' }, query: 'ramGB=8&ssdGB=256' },
-  { title: { el: 'Ελαφρύ για μετακινήσεις', en: 'Light for travel' }, line: { el: 'Οθόνη 14 ιντσών και τουλάχιστον 16 GB RAM.', en: '14-inch screen and at least 16 GB RAM.' }, query: 'screen=14&ramGB=16' },
+  { title: { el: 'Ελαφρύ για μετακινήσεις', en: 'Light for travel' }, line: { el: 'Οθόνη 14 ιντσών και τουλάχιστον 16 GB RAM.', en: '14-inch screen and at least 16 GB RAM.' }, query: 'screen=14-14.9&ramGB=16' },
   { title: { el: 'Gaming', en: 'Gaming' }, line: { el: 'Αποκλειστική κάρτα γραφικών, οθόνη 120 Hz ή παραπάνω, 16 GB RAM.', en: 'Dedicated graphics, a 120 Hz screen or more, 16 GB RAM.' }, query: 'gpu=dedicated&refreshHz=120&ramGB=16' },
   { title: { el: 'Δουλειά και δημιουργία', en: 'Work and creative' }, line: { el: '32 GB RAM και 1 TB δίσκος για βαριά προγράμματα.', en: '32 GB RAM and a 1 TB drive for heavy software.' }, query: 'ramGB=32&ssdGB=1000' },
   { title: { el: 'Apple MacBook', en: 'Apple MacBook' }, line: { el: 'Όλα τα MacBook με macOS.', en: 'Every MacBook with macOS.' }, query: 'os=macos' },
