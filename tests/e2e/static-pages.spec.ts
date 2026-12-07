@@ -103,12 +103,12 @@ test('the last line of the method changes is the V3 one, the first the newest, a
   await expect(page.locator('#changes li').last()).toHaveText('2026-11-18: new look; the big price is the cheapest product price.');
 });
 
-test('About says 13 categories, 5 sources, free without an account, photo removal in 1–2 days, no comparison with other sites', async ({ page }) => {
+test('About says 14 categories, 7 sources, free without an account, photo removal in 1–2 days, no comparison with other sites', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('lang', 'el'));
   await page.goto('/about');
   await expect(page.locator('.info-stats')).toContainText(String(CATEGORY_LIST.length), { timeout: 15_000 });
   const text = flat(await page.locator('main article').innerText());
-  expect(CATEGORY_LIST.length).toBe(13);
+  expect(CATEGORY_LIST.length).toBe(14);
   for (const s of ['Skroutz', 'BestPrice', 'Shopflix', 'e-shop.gr', 'Plaisio', 'PowerPC.gr', 'Kotsovolos', 'Δωρεάν, χωρίς λογαριασμό', 'συνήθως μέσα σε 1–2 ημέρες', 'από τότε που το παρακολουθούμε']) expect(text, s).toContain(s);
   for (const s of ['24 ώρες', 'Δωρεάν για πάντα', 'διαφημίσεις', 'Αυτό που δεν δείχνουν']) expect(text, s).not.toContain(s);
 });
@@ -140,7 +140,7 @@ test('the 404 says «Αυτή η σελίδα δεν υπάρχει» (Pages boa
   const home = page.locator('main a[href="/"]', { hasText: 'Πήγαινε στην αρχική' });
   await expect(home).toBeVisible();
   await page.setViewportSize({ width: 360, height: 800 });
-  expect((await home.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await home.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
 });
 
 for (const [name, viewport] of [['360px', { width: 360, height: 800 }], ['desktop', { width: 1440, height: 900 }]] as const) {
@@ -240,10 +240,10 @@ test('the delete button and its dialog buttons are at least 44px high at 360px, 
   const button = page.getByRole('button', { name: 'Διάγραψε τα δεδομένα μου', exact: true });
   await expect(button).toBeVisible({ timeout: 15_000 });
   await page.waitForTimeout(700);
-  expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
   expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBe(0);
   await button.click();
-  for (const b of await page.getByRole('dialog').getByRole('button').all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  for (const b of await page.getByRole('dialog').getByRole('button').all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

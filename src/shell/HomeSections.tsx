@@ -22,7 +22,7 @@ import { Sparkline } from '../ui/Sparkline';
 import { TierLabel } from '../ui/TierLabel';
 import { CATS } from './nav';
 import { NAV } from './navLinks';
-import { CHECKS, S, TAB_NAME, USE_NAME } from './home/texts';
+import { CHECKS, FINDER, S, TAB_NAME, USE_NAME } from './home/texts';
 import { preview } from './home/Stage';
 
 export { HomeStage } from './home/Stage';
@@ -45,6 +45,7 @@ export function HomeSections({ data, error, retry }: { data: HomeFile | null; er
       {error && <div className="home-wrap"><div className="home-error" role="alert"><p>{t('loadFailed')}</p><button type="button" className="ui-btn ui-btn--secondary" onClick={retry}>{t('retry')}</button></div></div>}
       <Stats data={data} prices={prices} t={t} />
       <Tools demo={data?.demo ?? null} now={now} t={t} />
+      {CATEGORY_LIST.includes('laptops') && <LaptopFinder t={t} />}
       <Deals deals={data?.deals} now={now} t={t} />
       <Mosaic data={data} prices={prices} now={now} t={t} />
       <Builds builds={data?.builds} t={t} />
@@ -158,6 +159,25 @@ function Tools({ demo, now, t }: { demo: HomeDemo | null; now: number; t: T }) {
   );
 }
 
+/** A separate block under the tools (owner, 2026-12-06): presets that open /laptops with filters already set. */
+function LaptopFinder({ t }: { t: T }) {
+  const lang = useLang();
+  return (
+    <section className="home-wrap" aria-labelledby="home-finder">
+      <h2 id="home-finder" className="disp home-h2">{t('finderA')}<span className="ui-grad-text">{t('finderB')}</span></h2>
+      <p className="home-lead">{t('finderP')}</p>
+      <div className="home-tools">
+        {FINDER.map((f) => (
+          <a key={f.query} href={`/laptops?${f.query}`} className="home-tool home-finder-card" data-finder={f.query}>
+            <h3>{tr(lang, f.title)}</h3><p>{tr(lang, f.line)}</p>
+            <span className="home-finder-go">{t('finderGo')}<Arrow size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 type Tab = 'all' | keyof typeof TAB_NAME;
 function Deals({ deals, now, t }: { deals: HomeDeal[] | undefined; now: number; t: T }) {
   const lang = useLang();
@@ -196,7 +216,7 @@ function Deals({ deals, now, t }: { deals: HomeDeal[] | undefined; now: number; 
 }
 
 /** Board order and spans (Main 717–724): the cards' tile is big and gradient, monitors wide, the builder tile spans 3. */
-const MOSAIC: Category[] = ['gpu', 'cpu', 'ram', 'storage', 'mobo', 'monitor', 'psu', 'case', 'cooler', 'fan', 'mouse', 'headphones', 'mousepad'];
+const MOSAIC: Category[] = ['gpu', 'cpu', 'ram', 'storage', 'mobo', 'monitor', 'psu', 'case', 'cooler', 'fan', 'mouse', 'headphones', 'mousepad', 'laptops'];
 function Mosaic({ data, prices, now, t }: { data: HomeFile | null; prices: number | undefined; now: number; t: T }) {
   const lang = useLang();
   const fresh = (data?.deals ?? []).filter((d) => dealIsFresh(d, now));

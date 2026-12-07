@@ -63,8 +63,8 @@ test('(γ) the sections follow the board order, the ready builds have 4 differen
   await page.goto('/');
   await expect(page.locator('[data-home-build]')).toHaveCount(4);
   const order = await page.locator('main h2[id^="home-"]').evaluateAll((hs) => hs.map((h) => h.id));
-  expect(order.filter((id) => id !== 'home-drops')).toEqual(['home-tools', 'home-cats', 'home-ready', 'home-banner']); // the drops section is absent when no drop is trusted today
-  if (order.includes('home-drops')) expect(order.indexOf('home-drops')).toBe(1);
+  expect(order.filter((id) => id !== 'home-drops')).toEqual(['home-tools', 'home-finder', 'home-cats', 'home-ready', 'home-banner']); // the drops section is absent when no drop is trusted today
+  if (order.includes('home-drops')) expect(order.indexOf('home-drops')).toBe(2); // after the tools and the laptop finder
   expect(await page.locator('.home-hero').evaluate((n) => n.nextElementSibling?.className)).toContain('home-stats');
   const names = await page.locator('[data-home-build] h3').allTextContents();
   expect(names).toEqual(['Σπίτι και γραφείο', 'Gaming 1080p', 'Gaming 1440p', 'Δημιουργία και streaming']);

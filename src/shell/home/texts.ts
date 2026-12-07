@@ -37,6 +37,10 @@ export const S = {
     el: 'Σε κάθε προϊόν βλέπεις αν η τιμή είναι καλή, πού κοστίζει λιγότερο και αν ταιριάζει με τα υπόλοιπα κομμάτια.',
     en: 'On every product you see if the price is good, where it costs least, and whether it fits your other parts.',
   },
+  finderA: { el: 'Βρες το laptop σου, ', en: 'Find your laptop, ' },
+  finderB: { el: 'με ένα κλικ', en: 'in one click' },
+  finderP: { el: 'Διάλεξε τι θα το κάνεις και σε πάμε στα laptops που ταιριάζουν, με τις χαμηλότερες τιμές.', en: 'Pick what it is for and we take you to the matching laptops, at the lowest prices.' },
+  finderGo: { el: 'Δες τα laptops', en: 'See the laptops' },
   history: { el: 'Ιστορικό τιμής', en: 'Price history' },
   historyP: { el: 'Έως ένας χρόνος τιμών για κάθε προϊόν.', en: 'Up to a year of prices for every product.' },
   days30: { el: '30 ημέρες', en: '30 days' },
@@ -122,4 +126,14 @@ export const CHECKS: [Text, Text, boolean][] = [
   [{ el: 'Μήκος κάρτας 249 mm, κουτί 360 mm', en: 'Card length 249 mm, case 360 mm' }, { el: 'χωράει', en: 'fits' }, true],
   [{ el: 'Τροφοδοτικό 650 W, χρειάζεται 550 W', en: '650 W power supply, needs 550 W' }, { el: 'αρκεί', en: 'is enough' }, true],
   [{ el: 'Ύψος ψύκτρας στο κουτί', en: 'Cooler height in the case' }, { el: 'πιθανό', en: 'likely' }, false],
+];
+
+/** The laptop finder's presets: a title, a line, and the /laptops filters they open (filter keys of LAPTOP_RULES). */
+export const FINDER: { title: Text; line: Text; query: string }[] = [
+  { title: { el: 'Καθημερινή χρήση', en: 'Everyday use' }, line: { el: 'Διαδίκτυο, γραφείο, σειρές. Τουλάχιστον 8 GB RAM και 256 GB δίσκος.', en: 'Web, office, streaming. At least 8 GB RAM and a 256 GB drive.' }, query: 'ramGB=8&ssdGB=256' },
+  { title: { el: 'Ελαφρύ για μετακινήσεις', en: 'Light for travel' }, line: { el: 'Οθόνη 14 ιντσών και τουλάχιστον 16 GB RAM.', en: '14-inch screen and at least 16 GB RAM.' }, query: 'screen=14&ramGB=16' },
+  { title: { el: 'Gaming', en: 'Gaming' }, line: { el: 'Αποκλειστική κάρτα γραφικών, οθόνη 120 Hz ή παραπάνω, 16 GB RAM.', en: 'Dedicated graphics, a 120 Hz screen or more, 16 GB RAM.' }, query: 'gpu=dedicated&refreshHz=120&ramGB=16' },
+  { title: { el: 'Δουλειά και δημιουργία', en: 'Work and creative' }, line: { el: '32 GB RAM και 1 TB δίσκος για βαριά προγράμματα.', en: '32 GB RAM and a 1 TB drive for heavy software.' }, query: 'ramGB=32&ssdGB=1000' },
+  { title: { el: 'Apple MacBook', en: 'Apple MacBook' }, line: { el: 'Όλα τα MacBook με macOS.', en: 'Every MacBook with macOS.' }, query: 'os=macos' },
+  { title: { el: 'Χωρίς λειτουργικό', en: 'Without an OS' }, line: { el: 'Χωρίς Windows ή με Linux: φθηνότερα, για όσους βάζουν δικό τους.', en: 'No Windows, or Linux: cheaper, for those who install their own.' }, query: 'os=none,linux' },
 ];

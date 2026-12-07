@@ -33,8 +33,8 @@ describe('homepage derived feed', () => {
     // 2026-11-04 is before every peripheral went public: nothing is «Νέα» yet.
     expect(file.categories.filter((c) => c.isNew)).toEqual([]);
     const later = homeFile({}, {}, auto, slots, '2026-12-12T12:00:00Z');
-    // monitor 2026-11-11 is 31 days old, mouse (11-12) 30 days: out; headphones (11-14) and mousepads (11-17) are in.
-    expect(later.categories.filter((c) => c.isNew).map((c) => c.id)).toEqual(['headphones', 'mousepad']);
+    // monitor 2026-11-11 is 31 days old, mouse (11-12) 30 days: out; headphones (11-14), mousepads (11-17) and laptops (12-06) are in.
+    expect(later.categories.filter((c) => c.isNew).map((c) => c.id)).toEqual(['headphones', 'mousepad', 'laptops']);
     expect(file.updatedAt).toBe(at);
     // The hero's age is the OLDEST source that supplies listings; an empty source does not count.
     const old = '2026-11-03T00:00:00Z';

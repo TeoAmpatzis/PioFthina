@@ -36,7 +36,7 @@ export const REGISTRY = {
   // Mousepads: public since 2026-11-17 with the owner's approval (docs/peripherals/MOUSEPAD_DESIGN.md).
   mousepad: { domain: 'peripherals', enabled: true, visible: true },
   // Laptops: hidden until the owner approves the data review (docs/laptops/LAPTOPS_DESIGN.md). Not a part, not a peripheral.
-  laptops: { domain: 'laptops', enabled: false, visible: false },
+  laptops: { domain: 'laptops', enabled: true, visible: true },
 } as const satisfies Record<string, CategoryEntry>;
 
 export type Category = keyof typeof REGISTRY;

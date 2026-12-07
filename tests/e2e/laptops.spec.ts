@@ -49,4 +49,15 @@ test.describe('published laptops', () => {
     await expect(page.locator('main')).toContainText('€');
     expect(errs).toEqual([]);
   });
+
+  test('every laptop finder card on the home page opens a list with models', async ({ page }) => {
+    const errs = errors(page);
+    await page.goto('/');
+    const cards = page.locator('[data-finder]');
+    await expect(cards.first()).toBeVisible({ timeout: 20_000 });
+    const queries = await cards.evaluateAll((els) => els.map((e) => e.getAttribute('href')!));
+    expect(queries.length).toBeGreaterThanOrEqual(4);
+    for (const href of queries) await open(page, href);
+    expect(errs).toEqual([]);
+  });
 });

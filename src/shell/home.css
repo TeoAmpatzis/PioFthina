@@ -486,6 +486,23 @@ main.site-main:has(> .home-page) {
   color: rgb(var(--success-fg));
 }
 
+/* ---------- Laptop finder (a separate block under the tools) ---------- */
+.home-finder-card {
+  color: inherit;
+  text-decoration: none;
+}
+.home-finder-card:hover {
+  border-color: rgb(var(--accent));
+}
+.home-finder-go {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: rgb(var(--accent));
+}
+
 /* ---------- Τρία εργαλεία ---------- */
 .home-tools {
   display: grid;

@@ -28,7 +28,7 @@ const READY: [BuilderUseKey, number][] = (['everyday', 'gaming-1080p', 'gaming-1
 /** «Νέα» on a mosaic tile for this many days after the category went public (SINCE). */
 export const NEW_DAYS = 30;
 /** The day each category went public (the registry's comments; only the recent ones matter). */
-export const SINCE: Partial<Record<Category, string>> = { monitor: '2026-11-11', mouse: '2026-11-12', headphones: '2026-11-14', mousepad: '2026-11-17' };
+export const SINCE: Partial<Record<Category, string>> = { monitor: '2026-11-11', mouse: '2026-11-12', headphones: '2026-11-14', mousepad: '2026-11-17', laptops: '2026-12-06' };
 /** The deal tabs' categories (board «Πέφτουν τώρα»): each keeps up to DEALS_SHOWN of its own deals besides the overall ones. */
 export const DEAL_TAB_CATS: Category[] = ['gpu', 'cpu', 'ram', 'storage', 'cooler'];
 export const DEALS_SHOWN = 6;

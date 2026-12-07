@@ -7,7 +7,7 @@
   },
   "rewrites": [
     {
-      "source": "/:page(gpu|cpu|mobo|ram|storage|psu|case|fan|cooler|monitor|mouse|headphones|mousepad|builder|parts|compare|search|deals|list|guide|about|contact|privacy|how-prices|terms)",
+      "source": "/:page(gpu|cpu|mobo|ram|storage|psu|case|fan|cooler|monitor|mouse|headphones|mousepad|laptops|builder|parts|compare|search|deals|list|guide|about|contact|privacy|how-prices|terms)",
       "destination": "/index.html"
     },
     {
