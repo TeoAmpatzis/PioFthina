@@ -844,3 +844,30 @@ button.cmp-sugg__i:hover {
     font-size: 24px;
   }
 }
+
+/* ---------- The same depth as the buttons ---------- */
+.cmp-one__card,
+.cmp-note-box {
+  box-shadow: var(--slab-shadow);
+}
+
+/* ---------- Compare buttons: the raised key (tokens.css --key-*), spring on release, dip on press ---------- */
+.cmp-act--soft:not([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current], [aria-expanded='true']),
+.cmp-chip:not([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current], [aria-expanded='true']) {
+  background-image: var(--key-face);
+}
+.cmp-act--soft,
+.cmp-chip {
+  box-shadow: var(--key-shadow);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base), background-color var(--motion-base), color var(--motion-base);
+}
+.cmp-act--soft:hover,
+.cmp-chip:hover {
+  box-shadow: var(--key-shadow-hover);
+}
+.cmp-act--soft:active,
+.cmp-chip:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: var(--key-shadow-press);
+  transition-duration: calc(var(--motion-fast) * 0.75), calc(var(--motion-fast) * 0.75), var(--motion-base), var(--motion-base), var(--motion-base);
+}

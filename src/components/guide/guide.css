@@ -785,3 +785,116 @@
     min-height: 110px;
   }
 }
+
+/* ---------- The same depth as the buttons ---------- */
+.guide-card {
+  box-shadow: var(--slab-shadow);
+}
+.guide-tile,
+.guide-btile {
+  box-shadow: var(--key-shadow);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base);
+}
+.guide-tile:hover,
+.guide-btile:hover {
+  box-shadow: var(--key-shadow-hover);
+}
+.guide-tile:active,
+.guide-btile:active {
+  transform: translateY(1px) scale(0.98);
+  transition-duration: calc(var(--motion-fast) * 0.75), calc(var(--motion-fast) * 0.75), var(--motion-base);
+}
+
+/* ---------- Guide buttons: the raised key (tokens.css --key-*), spring on release, dip on press ---------- */
+.guide-close:not([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current], [aria-expanded='true']),
+.guide-ghost:not([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current], [aria-expanded='true']),
+.guide-chip:not([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current], [aria-expanded='true']) {
+  background-image: var(--key-face);
+}
+.guide-close,
+.guide-ghost,
+.guide-chip,
+.guide-start {
+  box-shadow: var(--key-shadow);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base), background-color var(--motion-base), color var(--motion-base);
+}
+.guide-close:hover,
+.guide-ghost:hover,
+.guide-chip:hover,
+.guide-start:hover {
+  box-shadow: var(--key-shadow-hover);
+}
+.guide-close:active,
+.guide-ghost:active,
+.guide-chip:active,
+.guide-start:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: var(--key-shadow-press);
+  transition-duration: calc(var(--motion-fast) * 0.75), calc(var(--motion-fast) * 0.75), var(--motion-base), var(--motion-base), var(--motion-base);
+}
+
+/* Back and Next: the same keys as the rest of the guide. */
+.guide-back {
+  background-image: var(--key-face);
+  box-shadow: var(--key-shadow);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base);
+}
+.guide-back:hover {
+  box-shadow: var(--key-shadow-hover);
+}
+.guide-back:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: var(--key-shadow-press);
+  transition-duration: calc(var(--motion-fast) * 0.75), calc(var(--motion-fast) * 0.75), var(--motion-base);
+}
+.guide-next {
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), filter var(--motion-base);
+}
+.guide-next:not(:disabled) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 20px -10px rgb(var(--brand-grad-from) / 0.7);
+}
+.guide-next:not(:disabled):active {
+  transform: translateY(1px) scale(0.98);
+  transition-duration: calc(var(--motion-fast) * 0.75), var(--motion-fast), var(--motion-fast);
+}
+
+/* The small grey texts, in the site's voice: the darker soft colour (--fg-soft, a stronger pair than --muted), heavier, and
+   the hint with a little brand light in front of it. */
+.guide-sub {
+  font-weight: 600;
+}
+.guide-other,
+.guide-other label {
+  color: rgb(var(--fg-soft));
+  font-weight: 700;
+}
+.guide-why {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  color: rgb(var(--fg-soft));
+  font-weight: 700;
+}
+.guide-why::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
+  box-shadow: 0 0 10px rgb(var(--brand-grad-from) / 0.7);
+}
+.guide-chip__k {
+  color: rgb(var(--fg-soft));
+  font-weight: 700;
+}
+.guide-chip {
+  font-weight: 800;
+}
+
+.guide-other input::placeholder {
+  color: rgb(var(--fg-soft));
+  opacity: 0.8;
+  font-weight: 700;
+}

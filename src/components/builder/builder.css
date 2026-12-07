@@ -16,19 +16,19 @@
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px;
   border: 1px solid rgb(var(--edge-hover)); border-radius: 14px; background-color: transparent; color: rgb(var(--fg));
   font-size: 14px; font-weight: 800; white-space: nowrap;
-  transition: transform var(--motion-base) var(--ease-lift), box-shadow var(--motion-base) var(--ease-lift), border-color var(--motion-base);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base);
 }
 /* A physical key: a soft top-lit face, a bright top edge, a short contact shadow and a warm glow under it; it lifts on hover and sinks when pressed. */
 .bld-act:not(.bld-act--cta) {
-  background-image: linear-gradient(180deg, rgb(var(--panel)) 0%, rgb(var(--sunken)) 100%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 1px 2px rgb(0 0 0 / .2), 0 8px 16px -10px rgb(var(--p) / .5);
+  background-image: var(--key-face);
+  box-shadow: var(--key-shadow);
 }
 .bld-act:hover:not(:disabled) { border-color: rgb(var(--p)); }
 .bld-act:not(.bld-act--cta):hover:not(:disabled) {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 2px 4px rgb(0 0 0 / .2), 0 12px 20px -10px rgb(var(--p) / .65);
+  box-shadow: var(--key-shadow-hover);
 }
-.bld-act:not(:disabled):active { transform: translateY(1px) scale(.98); }
-.bld-act:not(.bld-act--cta):not(:disabled):active { box-shadow: inset 0 2px 4px rgb(0 0 0 / .25); }
+.bld-act:not(:disabled):active { transform: translateY(1px) scale(.98); transition-duration: calc(var(--motion-fast) * .75), calc(var(--motion-fast) * .75), var(--motion-base); }
+.bld-act:not(.bld-act--cta):not(:disabled):active { box-shadow: var(--key-shadow-press); }
 .bld-act:disabled { opacity: .45; cursor: not-allowed; }
 .bld-act--cta { border: 0; color: rgb(var(--on-brand)); }
 @media (prefers-reduced-motion: no-preference) {
@@ -397,3 +397,39 @@
 @media (max-width: 359px) {
   .bld-acts .builder-copy-toolbar > div > .bld-act--cta svg { display: none; }
 }
+
+/* ---------- The start card, alive: a light that runs round its border (--shell-a and shell-spin are the header's, shell.css),
+   raised keys for the choices and chips, a glow on the chosen one, and the case floating gently. ---------- */
+.bld-start::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 2px;
+  border-radius: 26px;
+  background: conic-gradient(from var(--shell-a), transparent 0deg, transparent 190deg, rgb(var(--brand-grad-from)) 270deg, rgb(var(--brand-grad-to)) 330deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: shell-spin calc(var(--motion-slow) * 30) linear infinite;
+}
+.bld-use, .bld-chip {
+  background-image: var(--key-face);
+  box-shadow: var(--key-shadow);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-slow) var(--ease-lift), border-color var(--motion-base);
+}
+.bld-use:hover, .bld-chip:hover { box-shadow: var(--key-shadow-hover); }
+.bld-use:not(:disabled):active, .bld-chip:not(:disabled):active {
+  transform: translateY(1px) scale(.98); box-shadow: var(--key-shadow-press);
+  transition-duration: calc(var(--motion-fast) * .75), calc(var(--motion-fast) * .75), var(--motion-base);
+}
+/* The chosen use glows like a lit key; the chosen chip stays the dark pill, pressed in. */
+.bld-use[aria-pressed='true'] { background-image: linear-gradient(180deg, rgb(var(--p) / .14), rgb(var(--p) / .06)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 0 0 1px rgb(var(--p) / .5), 0 0 22px -4px rgb(var(--p) / .55); }
+.bld-chip[aria-pressed='true'] { background-image: linear-gradient(180deg, rgb(var(--fg) / .88), rgb(var(--fg))); box-shadow: inset 0 2px 4px rgb(0 0 0 / .35), 0 8px 16px -10px rgb(var(--p) / .5); }
+.bld-use .bld-slot-icon { transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring); }
+.bld-use:hover .bld-slot-icon, .bld-use[aria-pressed='true'] .bld-slot-icon { transform: scale(1.1) rotate(-4deg); }
+@keyframes bld-float { 50% { transform: translateY(-8px); } }
+.bld-start__art { animation: bld-float calc(var(--motion-slow) * 20) ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) { .bld-start::before, .bld-start__art { animation: none; } }

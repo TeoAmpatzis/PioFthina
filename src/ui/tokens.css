@@ -204,6 +204,15 @@
   --shadow-glow: 0 18px 40px -18px rgb(255 106 43 / 0.55); /* card lift, CTA glow */
   --shadow-dialog: 0 40px 80px -30px rgb(0 0 0 / 0.75);
   --card-shadow: var(--shadow-1); /* v1 name; the boards' cardShadow (none in dark) */
+  /* The raised key (buttons, tabs, chips, icon buttons) and the glass slab (heroes, panels): a top-lit face, a bright top
+     edge, a short contact shadow and a warm glow. One definition; the light set swaps the whites and blacks for warm tones. */
+  --key-face: linear-gradient(180deg, rgb(var(--panel)) 0%, rgb(var(--sunken)) 100%);
+  --key-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 16px -10px rgb(var(--p) / 0.5);
+  --key-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 2px 4px rgb(0 0 0 / 0.2), 0 12px 20px -10px rgb(var(--p) / 0.65);
+  --key-shadow-press: inset 0 2px 4px rgb(0 0 0 / 0.25);
+  --key-shadow-edge: inset 0 1px 0 rgb(255 255 255 / 0.12); /* the bright top edge alone, for windows and menus */
+  --slab-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 3px rgb(0 0 0 / 0.16), 0 22px 44px -28px rgb(var(--p) / 0.5);
+  --slab-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 2px 6px rgb(0 0 0 / 0.2), 0 26px 50px -26px rgb(var(--p) / 0.65);
 
   /* v1's other colour names, mapped to the meanings above (so v1 pages keep working until Phases 3–4
      replace them). Sources are not meanings: their badges are neutral. */
@@ -240,6 +249,7 @@
   --ease-out: cubic-bezier(0.2, 0, 0, 1); /* things appearing */
   --ease-in: cubic-bezier(0.4, 0, 1, 1); /* things leaving */
   --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1); /* card lift .25s */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* a button letting go: a small overshoot, then rest */
   --radius-xs: 4px;
   --radius-sm: 6px; /* badges (v3) */
   --radius-md: 8px; /* buttons, fields, chips (v3) */
@@ -375,6 +385,12 @@
   --shadow-header: 0 16px 40px -20px rgb(74 40 20 / 0.25);
   --shadow-dialog: 0 40px 80px -30px rgb(74 40 20 / 0.4);
   --card-shadow: 0 1px 2px rgb(120 50 20 / 0.06), 0 12px 30px -18px rgb(120 50 20 / 0.28); /* board cardShadow */
+  --key-shadow: inset 0 1px 0 rgb(255 255 255 / 0.75), 0 1px 2px rgb(74 40 20 / 0.18), 0 8px 16px -10px rgb(var(--p) / 0.45);
+  --key-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.85), 0 2px 4px rgb(74 40 20 / 0.2), 0 12px 20px -10px rgb(var(--p) / 0.6);
+  --key-shadow-press: inset 0 2px 4px rgb(74 40 20 / 0.22);
+  --key-shadow-edge: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --slab-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 1px 3px rgb(74 40 20 / 0.1), 0 22px 44px -28px rgb(var(--p) / 0.45);
+  --slab-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 2px 6px rgb(74 40 20 / 0.14), 0 26px 50px -26px rgb(var(--p) / 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {

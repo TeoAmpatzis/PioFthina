@@ -510,3 +510,9 @@ p.list-dlg-note {
     width: 100%;
   }
 }
+
+/* ---------- The same depth as the buttons ---------- */
+.list-item,
+.list-where-card {
+  box-shadow: var(--slab-shadow);
+}
