@@ -213,5 +213,14 @@ expect("OEM part number only 'Intel E97379-003' is no cooler",
 expect("a short model number 'Enermax 360' stays",
        cooler("bestprice", "Enermax 360", "https://www.bestprice.gr/item/3/enermax-360.html") is not None, True)
 
+# --- 25. Plaisio's fan titles have no mm: Noctua's series name gives the size (NF-A12x25 / NF-S12A = 120, NF-A14x25 = 140)
+for title, chip in (("Noctua Fan NF-A12x25 G2 PWM", "Noctua NF-A12x25 G2 PWM 120mm"),
+                    ("Noctua Fan NF-A14x25 G2 PWM Sx2-PP", "Noctua NF-A14x25 G2 PWM Sx2-PP 140mm"),
+                    ("Noctua Fan NF-S12A PWM", "Noctua NF-S12A PWM 120mm")):
+    l = fan("plaisio", title, "https://www.plaisio.gr/anavathmisi-diktia/anavathmisi-pc/anemistirakia-psiktres/x_1")
+    expect(f"Plaisio '{title}' is a fan of the series' size", getattr(l, "chip", l), chip)
+expect("no size and no known series stays no fan (Corsair LX360: the pack is not stated)",
+       fan("plaisio", "CORSAIR Case Fan LX360 RGB iCUE Black", "https://www.plaisio.gr/x/corsair-case-fan-lx360-rgb-icue-black_5346584"), None)
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

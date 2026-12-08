@@ -36,10 +36,10 @@ import ranges
 import specs
 from normalize import now_iso
 
-from . import asus, corsair, fractal, gigabyte, lianli, msi, noctua, thermaltake
+from . import arctic, asus, bequiet, corsair, endorfy, fractal, gigabyte, lianli, msi, noctua, thermaltake
 
 # In the owner's order (most unmeasured models first).
-MAKERS = [gigabyte, lianli, thermaltake, asus, noctua, msi, corsair, fractal]
+MAKERS = [gigabyte, lianli, thermaltake, asus, noctua, msi, corsair, fractal, arctic, bequiet, endorfy]
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "public" / "data" / "makers"
 BUDGET = 150  # product pages per maker per run
 PAUSE = (2.0, 4.0)
@@ -68,7 +68,8 @@ def _needy(maker, listings: dict[str, list[dict]]) -> dict[str, list[dict]]:
         field = "partner" if cat == "gpu" else "brand"
         out[cat] = [
             l for l in listings.get(cat, [])
-            if l.get(field) in brands and any(l.get(f) is None for f in specs.NEEDED.get(cat, ()))
+            if l.get(field) in brands and (any(l.get(f) is None for f in specs.NEEDED.get(cat, ()))
+                                            or (cat == "cooler" and l.get("type") == "Air" and l.get("heightMm") is None))
         ]
     return out
 

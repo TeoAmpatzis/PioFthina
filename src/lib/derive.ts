@@ -72,6 +72,7 @@ import {
   builderRow,
   candidates,
   caseGpuMax,
+  coolerHeight,
   coolerSockets,
   cpuSocket,
   fitContext,
@@ -441,7 +442,12 @@ export function builderFiles(all: Partial<Record<Category, Latest>>, builtAt: st
   const coverage = {
     gpu: share((models.gpu ?? []).filter((m) => !m.pro) as Model<GpuListing>[], (m) => gpuLength(m) != null),
     case: share((models.case ?? []) as Model<CaseListing>[], (m) => caseGpuMax(m) != null),
-    cooler: share((models.cooler ?? []) as Model<CoolerListing>[], (m) => coolerSockets(m).length > 0),
+    // Sockets and the size the case check needs (air: height, AIO: radiator), as the notice says.
+    // Of the coolers the builder offers (no accessories, no case fans filed under coolers).
+    cooler: share(
+      candidates('cooler', (models.cooler ?? []) as Model<CoolerListing>[]) as Model<CoolerListing>[],
+      (m) => coolerSockets(m).length > 0 && (m.cheapest.type === 'AIO' ? m.cheapest.radiator != null : coolerHeight(m) != null),
+    ),
   };
   // Rule 6 estimates: fitContext over the offered cards (the gpu step file's rows; the browser reads them from the index).
   const chipLengths = Object.fromEntries(fitContext(offeredGpus).chips);

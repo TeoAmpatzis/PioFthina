@@ -128,3 +128,34 @@ def mm(text: str | None) -> float | None:
 def number(text: str | None, unit: str) -> float | None:
     m = re.search(rf"(\d+(?:\.\d+)?)\s*{unit}", text or "", re.I)
     return float(m.group(1)) if m else None
+
+
+def page_lines(html: str) -> list[str]:
+    """The page's visible text, one non-empty line per element (scripts and styles left out)."""
+    from selectolax.parser import HTMLParser
+
+    tree = HTMLParser(html)
+    tree.strip_tags(["script", "style", "noscript"])
+    return [t for t in (re.sub(r"\s+", " ", x).strip() for x in tree.text(separator="\n").split("\n")) if t]
+
+
+def value_after(lines: list[str], label: str) -> str | None:
+    """The line after the first line that is exactly `label` (regex, whole line), None when absent."""
+    pattern = re.compile(label + r"$", re.I)
+    for i, line in enumerate(lines[:-1]):
+        if pattern.match(line):
+            return lines[i + 1]
+    return None
+
+
+def bare_key(text: str, brand: str, noise: re.Pattern) -> str | None:
+    """A cooler's name as letters and digits only, without the brand, bracketed words, wattage and the
+    maker's/shops' extra words (`noise`): the same on the maker's page title and the shop's name."""
+    t = re.sub(rf"^(?:{brand})\s+", "", text.strip(), flags=re.I)
+    t = re.sub(r"\([^)]*\)|\b\d{2,3}\s*W\b|\bTDP\b", " ", t, flags=re.I)
+    return alnum(noise.sub(" ", t)) or None
+
+
+def dimensions(text: str | None) -> list[float]:
+    """"147 x 140 x 169" / "123.6 x 98.8 x 159.5 mm" -> [147, 140, 169]."""
+    return [float(x) for x in re.findall(r"\d+(?:\.\d+)?", re.sub(r"\([^)]*\)", " ", text or ""))]

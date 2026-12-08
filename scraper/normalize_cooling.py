@@ -51,6 +51,9 @@ NAME_SIZE = re.compile(r"(?<!\d)(40|50|60|70|80|92|120|140|180|200|230)(?!\d)")
 # Arctic encodes it in centimetres: P12/F12 = 120mm, P14 = 140mm, P8 = 80mm, P9 = 92mm (Shopflix titles).
 ARCTIC_SIZE = re.compile(r"\bArctic\s+(?:BioniX\s+)?[PF](8|9|12|14)\b", re.I)
 ARCTIC_MM = {"8": 80, "9": 92, "12": 120, "14": 140}
+# Noctua's series names carry the size in centimetres too: NF-A12x25 / NF-S12A / NF-P12 = 120 mm, NF-A14x25 = 140 mm
+# (Plaisio's titles have no mm: "Noctua Fan NF-A12x25 G2 PWM").
+NOCTUA_SIZE = re.compile(r"\bNoctua\b.*?\bNF-[AFPS](8|9|12|14)(?!\d)", re.I)
 PACK = re.compile(r"(?<!\d)(\d{1,2})\s*(?:τμχ|tmch|pcs\b|-?Pack\b|x\s*Fans?\b)", re.I)
 PACK_WORD = {"dual": 2, "triple": 3}
 PACK_WORDS = re.compile(r"\b(Dual|Triple)\s+Pack\b", re.I)
@@ -105,7 +108,7 @@ def make_fan_listing(
         size = int(size_m.group(1)) * 10
     elif size_m := NAME_SIZE.search(title):
         size = int(size_m.group(1))
-    elif size_m := ARCTIC_SIZE.search(title):
+    elif size_m := ARCTIC_SIZE.search(title) or NOCTUA_SIZE.search(title):
         size = ARCTIC_MM[size_m.group(1)]
     else:
         return None

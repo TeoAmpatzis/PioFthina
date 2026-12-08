@@ -31,9 +31,15 @@ def catalogue(s) -> list[dict]:
             for u in re.findall(r"<loc>([^<]+)</loc>", xml) if (m := PRODUCT.match(u))]
 
 
+# Words shops add around the model name (e-shop: "NH-D15 G2 (140 MM)", "NH-L9I INTEL CPU-COOLER 92MM",
+# "NH-D12L FAN FOR SOCKET 1155/…"); variant words (HBC, LBC, CHROMAX, BLACK, DX-4677) stay: the key must still
+# equal a real slug, so NH-D15 / NH-D15S / NH-D15 G2 stay apart.
+SHOP_WORDS = re.compile(r"\(\s*\d{2,3}\s*mm\s*\)|\b(?:fan\s+)?for\s+socket\b.*|\bcpu[\s-]*cooler\b|\b(?:legendary|dual[\s-]*tower|intel/amd|amd/intel|intel|amd)\b", re.I)
+
+
 def listing_key(cat: str, l: dict) -> str | None:
-    bare = re.sub(r"^Noctua\s+", "", l["chip"], flags=re.I)
-    return alnum(re.sub(r"\s*\d{2,3}\s*mm(?:\s*×\s*\d+)?\s*$", "", bare)) or None
+    bare = SHOP_WORDS.sub(" ", re.sub(r"^Noctua\s+", "", l["chip"], flags=re.I))
+    return alnum(re.sub(r"\s*\d{2,3}\s*mm(?:\s*×\s*\d+)?\s*$", "", bare.strip(), flags=re.I)) or None
 
 
 def listing_parts(cat: str, l: dict) -> list[str]:

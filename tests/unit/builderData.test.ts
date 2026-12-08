@@ -220,6 +220,20 @@ describe('junk coolers (finding #21)', () => {
   it('coolers stay', () => {
     for (const n of ['Thermalright Peerless Assassin 120 SE', 'Noctua NH-D15', 'Arctic Liquid Freezer III 360']) expect(usable.cooler(slotModels('cooler', [cooler(n)])[0])).toBe(true);
   });
+  it('case fans filed under coolers are not offered (real Plaisio names), real coolers with "fan" in the name stay', () => {
+    for (const n of ['Noctua Fan NF-A12X25 PWM', 'Be Quiet Light Wings 120mm PWM', 'Lian Li UNI FAN CL Wireless 120mm', 'Corsair Case Fan RX360 II', 'Asus Fan Prime MR120', 'Fazn Fan 120mm', 'Turbo-X Nemesis Fan NF120 120mm']) {
+      expect(usable.cooler(slotModels('cooler', [cooler(n)])[0])).toBe(false);
+    }
+    for (const n of ['Deepcool AG620 BK V2 Dual Fan', 'Akasa AK-CC6503BP01 COOLER FOR INTEL LGA2011 & LGA2066 1U COOLER PWM FAN', 'SAVIO FROST BLACK X2 120MM FAN', 'Cooler Master MasterLiquid 240 Atmos II VRM Fan']) {
+      expect(usable.cooler(slotModels('cooler', [cooler(n)])[0])).toBe(true);
+    }
+  });
+  it('a case-fan name whose page gave sockets is a cooler and stays', () => {
+    const withSockets = { ...cooler('Endorfy Fera 5 Dual Fan'), sockets: 'AM5,LGA1700' } as CoolerListing;
+    expect(usable.cooler(slotModels('cooler', [withSockets])[0])).toBe(true);
+    const fanWithSockets = { ...cooler('Noctua Fan NF-A12X25 PWM'), sockets: 'AM5' } as CoolerListing;
+    expect(usable.cooler(slotModels('cooler', [fanWithSockets])[0])).toBe(true);
+  });
 });
 
 describe('the step files on real data (validated, as the site)', () => {

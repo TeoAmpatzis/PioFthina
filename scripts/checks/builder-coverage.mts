@@ -89,7 +89,8 @@ const out: Record<string, Record<string, number>> = {};
 const before = arg('--compare') ? JSON.parse(readFileSync(arg('--compare')!, 'utf8')) : null;
 
 for (const slot of B.SLOTS as string[]) {
-  const models = (B.slotModels(slot, read(slot).listings) as any[]).filter((m) => !m.pro);
+  // Coolers: only those the builder offers (as the notice counts them: no accessories, no case fans filed under coolers).
+  const models = (B.slotModels(slot, read(slot).listings) as any[]).filter((m) => !m.pro && (slot !== 'cooler' || B.usable.cooler(m)));
   const listed = (m: any) => m.listings.length;
   let popular: Set<any>;
   if (slot === 'gpu') {

@@ -397,7 +397,13 @@ export function cpuCards<M extends Model<CpuListing>>(models: M[]): CpuCard<M>[]
 
 /** Accessories the shops list as coolers: socket adapters ("μετατροπέας"), brackets, mounting kits, stands ("βάση"). */
 const ACCESSORY = /μετατροπ[εέ]ας|adapter|bracket|mounting\s*kit|β[αά]ση/iu;
-export const junkCooler = (m: Model<CoolerListing>): boolean => ACCESSORY.test(m.chip);
+// Case fans Plaisio files under coolers (its fan and cooler lists are one page): "Noctua Fan NF-A12x25 PWM", "Lian Li UNI
+// FAN CL …", "Be Quiet Light Wings …". Only an air "cooler" no page gave sockets for, and never a name that says it cools a CPU.
+const CASE_FAN = /\b(?:case\s+fan|uni[\s-]?fan|(?:pure|silent|light)\s+wings|eurux)\b|\bfan\s+(?:nf-?|prime|tuf|rs\d|rx\d|lx\d|\d{2,3}\s*mm)|\bnf-[afsp]\d/i;
+const CPU_COOLER_WORD = /dual\s+fan|cpu|cooler|heat|hydroshift|atmos/i;
+export const junkCooler = (m: Model<CoolerListing>): boolean =>
+  ACCESSORY.test(m.chip) ||
+  (m.cheapest.type === 'Air' && coolerSockets(m).length === 0 && CASE_FAN.test(m.chip) && !CPU_COOLER_WORD.test(m.chip));
 
 // ---------- The listing a builder row shows (task 7, owner answer 11) ----------
 
