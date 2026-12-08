@@ -155,8 +155,14 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
   const priceMax = bounds?.price?.[1] ?? fallback?.price[1] ?? 2000;
   const { edges, bars } = priceBins(prices ?? [], priceMin, priceMax);
   // Square-root heights: one 900-offer bar no longer flattens the rest, and the shape still shows (V4 R2).
-  const peak = Math.sqrt(Math.max(1, ...bars));
+  // The last bar («X € +») holds every dear offer, so it can dwarf the rest: its height stops at the tallest other bar,
+  // its tooltip and its click keep the real count.
+  const peak = Math.sqrt(Math.max(1, ...bars.slice(0, -1)));
   const anyPrice = f.minPrice == null && f.maxPrice == null;
+  // The real ends of the prices shown (the slider's span stops at about the 97th percentile, `prices` is sorted): the first
+  // bar means «up to X» and the last «X and above», so the label, the bar titles and the caption name these ends.
+  const cheapest = prices?.length ? prices[0] : priceMin;
+  const dearest = prices?.length ? prices[prices.length - 1] : priceMax;
   const money = (n: number) => formatPrice(n, lang).replace(/[.,]00(?=\D*$)/, '');
 
   return (
@@ -183,7 +189,7 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
         <section className="cv-sec cv-price">
           <div className="cv-price__head">
             <h2>{t(CV.price)}</h2>
-            <span>{anyPrice ? t(CV.allPrices) : `${f.minPrice != null ? money(f.minPrice) : money(priceMin)} – ${f.maxPrice != null ? money(f.maxPrice) : money(priceMax)}`}</span>
+            <span>{anyPrice ? t(CV.allPrices) : `${f.minPrice != null ? money(f.minPrice) : money(cheapest)} – ${f.maxPrice != null ? money(f.maxPrice) : money(dearest)}`}</span>
           </div>
           {prices && prices.length > 0 && (
             // A pointer shortcut over the slider (the slider and its two fields are the accessible control): not in the tab order.
@@ -204,12 +210,18 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
                     tabIndex={-1}
                     className="cv-hist__bar"
                     data-state={n === 0 ? 'none' : on ? 'on' : anyPrice ? 'all' : 'off'}
-                    style={{ height: n === 0 ? '3px' : `${Math.max(8, Math.round((100 * Math.sqrt(n)) / peak))}%` }}
-                    title={`${first ? `≤ ${money(hi)}` : last ? `${money(lo)} +` : t(CV.priceBar(money(lo), money(hi)))} · ${t(priceUnit === 'models' ? CV.models(n) : CV.offers(n))}`}
+                    style={{ height: n === 0 ? '3px' : `${Math.min(100, Math.max(8, Math.round((100 * Math.sqrt(n)) / peak)))}%` }}
+                    title={`${first ? `${money(cheapest)} – ${money(hi)}` : last ? `${money(lo)} – ${money(dearest)}` : t(CV.priceBar(money(lo), money(hi)))} · ${t(priceUnit === 'models' ? CV.models(n) : CV.offers(n))}`}
                     onClick={() => onChange(f.minPrice === bottom && f.maxPrice === top ? { ...f, minPrice: null, maxPrice: null } : { ...f, minPrice: bottom, maxPrice: top })}
                   />
                 );
               })}
+            </div>
+          )}
+          {prices && prices.length > 0 && (
+            <div className="cv-hist__ends" aria-hidden="true">
+              <span>{money(cheapest)}</span>
+              <span>{money(dearest)}</span>
             </div>
           )}
           <RangeSlider

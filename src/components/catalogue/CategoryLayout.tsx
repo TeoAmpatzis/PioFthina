@@ -314,7 +314,10 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
     // The list counts models, so a bar counts models too (each at its cheapest price); pick mode lists offers.
     const cheapest = new Map<string, { price: number; pro: boolean }>();
     for (const l of data.latest.listings) {
-      if (typeof l.price === 'number' && Number.isFinite(l.price) && l.price > 0) {
+      // The bars count the parts the list shows: with the Desktop view on, the server / HEDT ones are not in them (they
+      // used to fill the last bar), and the Server view gets its own scale. 'all' counts everything.
+      const inView = !cfg.segments || filters.segment === 'all' || (cfg.segmentOf?.(l) ?? (cfg.isPro(l) ? 'pro' : 'main')) === filters.segment;
+      if (inView && typeof l.price === 'number' && Number.isFinite(l.price) && l.price > 0) {
         if (picking) {
           prices.push(l.price);
           if (!cfg.isPro(l)) main.push(l.price);
@@ -345,7 +348,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
         numeric: minN <= maxN ? ([Math.floor(minN), Math.ceil(maxN)] as [number, number]) : undefined,
       },
     };
-  }, [data.latest.listings, cfg, picking]);
+  }, [data.latest.listings, cfg, picking, filters.segment]);
   const openSheet = () => {
     setDraft({
       ...filters,
