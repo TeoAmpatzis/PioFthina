@@ -68,7 +68,7 @@ if (process.argv.includes('--icons')) {
 await shot(
   join(PUBLIC, 'og.png'),
   page(
-    `<div class="og">${wordmark(96, C.ink)}<p class="t">Τιμές εξαρτημάτων PC στην Ελλάδα · PC Builder</p><p class="f">Σύγκρινε τιμές από 5 ελληνικές πηγές τιμών.</p></div>`,
+    `<div class="og">${wordmark(96, C.ink)}<p class="t">Τιμές εξαρτημάτων PC στην Ελλάδα · PC Builder</p><p class="f">Σύγκρινε τιμές από 7 ελληνικές πηγές τιμών.</p></div>`,
     `.og{width:1200px;height:630px;box-sizing:border-box;padding:0 96px;display:flex;flex-direction:column;justify-content:center;gap:28px;color:${C.ink};background:radial-gradient(900px 600px at 0% 0%,rgba(255,138,0,.26),transparent 62%),radial-gradient(700px 500px at 100% 100%,rgba(233,30,99,.22),transparent 62%),${C.page}}.og p{margin:0}.t{font-size:44px;font-weight:700;line-height:1.2}.f{font-size:30px;color:#E0CFC4}`,
   ),
   1200,

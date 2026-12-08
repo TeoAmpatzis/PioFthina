@@ -48,7 +48,7 @@ There is no database. Python workers on GitHub Actions scrape and normalise the 
   </tr>
   <tr>
     <td width="50%"><img src="docs/assets/readme/deals-en.jpg" alt="Deals"><br><sub><b>Deals</b>: only real price drops</sub></td>
-    <td width="50%"><img src="docs/assets/readme/home-en.jpg" alt="Home"><br><sub><b>Home</b>: tell us the budget, we find the PC</sub></td>
+    <td width="50%"><img src="docs/assets/readme/product-en.jpg" alt="Product page with price history"><br><sub><b>Product page</b>: price history and the usual 30-day price</sub></td>
   </tr>
 </table>
 

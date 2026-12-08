@@ -48,7 +48,7 @@
   </tr>
   <tr>
     <td width="50%"><img src="docs/assets/readme/deals-el.jpg" alt="Προσφορές"><br><sub><b>Προσφορές</b>: μόνο πραγματικές πτώσεις τιμής</sub></td>
-    <td width="50%"><img src="docs/assets/readme/home-el.jpg" alt="Αρχική σελίδα"><br><sub><b>Αρχική</b>: πες το budget, βρίσκουμε το PC</sub></td>
+    <td width="50%"><img src="docs/assets/readme/product-el.jpg" alt="Σελίδα προϊόντος με ιστορικό τιμής"><br><sub><b>Σελίδα προϊόντος</b>: ιστορικό τιμής και συνηθισμένη τιμή 30 ημερών</sub></td>
   </tr>
 </table>
 
