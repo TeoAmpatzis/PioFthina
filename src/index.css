@@ -301,12 +301,13 @@ main.site-main:has(> .info-wrap) {
 .info-hero {
   position: relative;
   isolation: isolate;
-  /* Dark: no solid band, so the page's glows run on behind it (a solid band cut them off in a straight line at its bottom edge). */
-  background: transparent;
-  border-bottom: 1px solid rgb(var(--line));
-}
-[data-theme='light'] .info-hero {
+  /* A rounded card like the category hero (same --hero-bg, border and radius), inside the 1200 px frame. */
+  width: min(1136px, calc(100% - 64px));
+  margin: 16px auto 20px;
+  border-radius: var(--radius-hero, 28px);
   background: var(--hero-bg);
+  border: 1px solid rgb(var(--line));
+  overflow: hidden;
 }
 .info-hero__bg {
   position: absolute;
@@ -328,9 +329,7 @@ main.site-main:has(> .info-wrap) {
   mask-image: none;
 }
 .info-hero__in {
-  max-width: 1200px;
-  margin-inline: auto;
-  padding: 28px 32px 44px;
+  padding: 26px 32px 32px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -356,13 +355,16 @@ main.site-main:has(> .info-wrap) {
   display: none;
 }
 @media (max-width: 767px) {
-  .info-wrap > :not(.info-hero),
-  .info-hero__in {
+  .info-wrap > :not(.info-hero) {
     padding-inline: 16px;
   }
+  .info-hero {
+    width: calc(100% - 32px);
+    margin-top: 8px;
+    margin-bottom: 12px;
+  }
   .info-hero__in {
-    padding-top: 18px;
-    padding-bottom: 28px;
+    padding: 18px 16px 22px;
   }
   .info-hero h1 {
     font-size: clamp(30px, 9.4vw, 40px);
