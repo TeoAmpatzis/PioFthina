@@ -1,5 +1,5 @@
 import { CircleCheck, Info, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { onBackdrop } from '../lib/backdrop';
 import { tr, useLang, type Text } from '../lib/i18n';
 import { Button } from './Button';
@@ -198,8 +198,24 @@ export function Tooltip({ content, children, open: forced }: { content: string; 
   const [open, setOpen] = useState(false);
   const id = useId();
   const shown = forced ?? open;
+  const wrap = useRef<HTMLSpanElement>(null);
+  const tip = useRef<HTMLSpanElement>(null);
+  const [shift, setShift] = useState(0);
+  // Keep the box inside the screen (8 px margin): it is centred on its trigger, which sits near an edge on phones.
+  useLayoutEffect(() => {
+    const w = wrap.current;
+    const t = tip.current;
+    if (!shown || !w || !t) return;
+    const r = w.getBoundingClientRect();
+    const half = t.offsetWidth / 2;
+    const vw = document.documentElement.clientWidth;
+    const left = r.left + r.width / 2 - half;
+    const right = r.left + r.width / 2 + half;
+    setShift(left < 8 ? 8 - left : right > vw - 8 ? vw - 8 - right : 0);
+  }, [shown, content]);
   return (
     <span
+      ref={wrap}
       className="relative inline-flex"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
@@ -212,8 +228,10 @@ export function Tooltip({ content, children, open: forced }: { content: string; 
         {children}
       </span>
       <span
+        ref={tip}
         id={id}
         role="tooltip"
+        style={{ marginLeft: shift, maxWidth: 'min(16rem, calc(100vw - 1rem))' }}
         className={`ui-tooltip absolute bottom-full left-1/2 z-50 mb-2 w-max -translate-x-1/2 ${shown ? 'ui-enter-pop' : 'sr-only'}`}
       >
         {content}

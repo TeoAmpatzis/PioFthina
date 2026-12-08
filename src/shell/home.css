@@ -1472,6 +1472,26 @@ main.site-main:has(> .home-page) {
   }
 }
 @media (max-width: 379px) {
+  /* The pill's two lines (EN «93,657 prices from 7 sources», EL «Ενημέρωση πριν από 19 ώρες») were cut at 320-360 px: smaller dots and type give the text the room. */
+  .home-live {
+    gap: 8px;
+    padding-right: 12px;
+  }
+  .home-dots > span {
+    width: 22px;
+    height: 22px;
+    margin-left: -13px;
+    font-size: 10px;
+  }
+  .home-live-text > .num {
+    font-size: 13px;
+  }
+  .home-live-n {
+    font-size: 16px;
+  }
+  .home-live-age {
+    font-size: 12px;
+  }
   /* 320 px: the photo, the −N% badge and the name shared 230 px, so a name like "Thermaltake H590" lost letters. */
   .home-deal {
     padding: 16px;

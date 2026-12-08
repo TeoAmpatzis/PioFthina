@@ -1058,6 +1058,12 @@
     text-wrap: balance;
   }
 }
+/* 320 px: the 30-day pill goes under the price, so the price keeps the whole column (it was 54 px wide, one word a line). */
+@media (max-width: 379px) {
+  .catalogue-rows .cv-row:not(.catalogue-item--pick) {
+    grid-template-areas: 'photo main main action' 'photo price price action' 'photo chg chg action';
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .catalogue-cards .cv-item:not(.catalogue-item--pick):hover,
   .catalogue-rows .cv-row:not(.catalogue-item--pick):hover,

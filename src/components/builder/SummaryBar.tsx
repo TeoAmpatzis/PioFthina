@@ -143,7 +143,7 @@ export default function Summary({ state, onSlot, back, next }: Props) {
             <span className="truncate text-xs text-muted">
               {t(S.total)} · {plural(lang, core.filter((s) => build[s]).length, N.parts)}
             </span>
-            <span className="disp num ui-grad-text text-2xl">
+            <span className="disp num ui-grad-text text-2xl max-[379px]:text-xl">
               {formatPrice(total, lang)}
               {notLoaded && ' + …'}
             </span>
