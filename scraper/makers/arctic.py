@@ -20,7 +20,7 @@ NAME = "arctic"
 BRANDS = {"cooler": {"Arctic"}}
 BASE = "https://www.arctic.de"
 LISTS = ("desktop-pc-cooling/cpu-air-coolers/", "desktop-pc-cooling/cpu-water-coolers/", "workstation-server-cooling/cpu-air-coolers/")
-LINK = re.compile(r'href="https://www\.arctic\.de/en/([^"#?/]+)/(AC[A-Z]{3}\d{5}[A-Z]?)"')
+LINK = re.compile(r'href="(?:https?://(?:www\.)?arctic\.de)?/en/([^"#?/]+)/(AC[A-Z]{3}\d{5}[A-Z]?)"')
 CODE = re.compile(r"\bAC[A-Z]{3}\d{5}[A-Z]?\b", re.I)
 NOISE = re.compile(
     r"\bARCTIC\b|\bCOOLING\b|\bMULTI[\s-]*COMPATIBLE\b|\bALL[- ]IN[- ]ONE\b|\bCPU\b|\bWATER\b|\bCOOLER\b|\bTOWER\b|\bCOMPACT\b|"
@@ -30,7 +30,10 @@ NOISE = re.compile(
 def catalogue(s) -> list[dict]:
     out: dict[str, dict] = {}
     for path in LISTS:
-        for name, code in LINK.findall(fetch(s, f"{BASE}/en/products/{path}")):
+        html = fetch(s, f"{BASE}/en/products/{path}")
+        found = LINK.findall(html)
+        print(f"  makers arctic: {path}: {len(found)} product links ({len(html) // 1000} KB)")  # a runner sees fewer links than a PC (12 of 44 on 2026-12-08)
+        for name, code in found:
             out.setdefault(f"{BASE}/en/{name}/{code}", {"url": f"{BASE}/en/{name}/{code}", "slug": name, "code": code})
     return list(out.values())
 

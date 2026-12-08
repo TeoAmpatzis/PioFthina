@@ -117,9 +117,11 @@ def collect(listings: dict[str, list[dict]], budget: int = BUDGET) -> None:
             try:
                 items = maker.parse(p["url"], http.get(s, p["url"]).text)
             except Exception as e:
-                failures += 1
                 print(f"  makers {maker.NAME}: {type(e).__name__}: {str(e)[:120]} ({p['url']})")
                 cache[p["url"]] = {"failed": date.today().isoformat()}
+                if "HTTP Error 404" in str(e):
+                    continue  # a sitemap lists pages that are gone (Be Quiet "pure-loop-3-360mm-1"): no sign the maker is blocking us
+                failures += 1
                 if failures >= MAX_FAILURES:
                     print(f"  makers {maker.NAME}: {failures} failures in a row, stopping for this run")
                     break
