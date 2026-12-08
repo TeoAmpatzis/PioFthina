@@ -32,7 +32,9 @@ def catalogue(s) -> list[dict]:
     for path in LISTS:
         html = fetch(s, f"{BASE}/en/products/{path}")
         found = LINK.findall(html)
-        print(f"  makers arctic: {path}: {len(found)} product links ({len(html) // 1000} KB)")  # a runner sees fewer links than a PC (12 of 44 on 2026-12-08)
+        codes = re.findall(r"AC[A-Z]{3}\d{5}[A-Z]?", html)
+        sample = re.findall(r".{0,40}" + re.escape(codes[0]) + r".{0,10}", html)[:2] if codes else []
+        print(f"  makers arctic: {path}: {len(found)} product links, {len(set(codes))} part numbers in the page, sample {sample} ({len(html) // 1000} KB)")  # a runner sees fewer links than a PC (12 of 44 on 2026-12-08)
         for name, code in found:
             out.setdefault(f"{BASE}/en/{name}/{code}", {"url": f"{BASE}/en/{name}/{code}", "slug": name, "code": code})
     return list(out.values())
