@@ -30,7 +30,7 @@ export default function ToastHost({ lifted = false }: { lifted?: boolean }) {
           <Toast
             text={tr(lang, toast.text)}
             action={
-              <>
+              <span className="ml-auto flex items-center gap-3">
                 {toast.undo && (
                   <button type="button" className="ui-btn ui-btn--secondary tap shrink-0" data-toast-undo onClick={undoToast}>
                     {tr(lang, UI.undo)}
@@ -39,7 +39,7 @@ export default function ToastHost({ lifted = false }: { lifted?: boolean }) {
                 <button type="button" className="tap shrink-0" onClick={dismissToast} aria-label={tr(lang, UI.close)}>
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
-              </>
+              </span>
             }
           />
         </div>

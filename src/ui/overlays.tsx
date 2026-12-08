@@ -158,9 +158,9 @@ export function Dialog({
 export function Toast({ tone = 'info', text, action }: { tone?: 'info' | 'success'; text: string; action?: ReactNode }) {
   const Icon = tone === 'success' ? CircleCheck : Info;
   return (
-    <div className="ui-pop ui-enter-toast flex w-full max-w-sm items-center gap-3 px-4 py-3">
+    <div className="ui-pop ui-enter-toast flex w-full max-w-sm flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
       <Icon className={`h-5 w-5 shrink-0 ${tone === 'success' ? 'text-success-solid' : 'text-info-solid'}`} aria-hidden="true" />
-      <p className="min-w-0 flex-1 text-sm text-fg">{text}</p>
+      <p className="min-w-0 flex-1 basis-40 text-sm text-fg">{text}</p>
       {action}
     </div>
   );
