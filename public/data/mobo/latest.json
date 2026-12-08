@@ -6550,7 +6550,7 @@
    "rgbHeader": true,
    "clearCmos": false,
    "shipping": 0.0,
-   "total": 109.61,
+   "total": 112.74,
    "merchant": "Digital Master"
   },
   {
@@ -6764,9 +6764,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 115.1,
+   "merchant": "PcLoot"
   },
   {
    "id": "skroutz:43798707",
@@ -6936,9 +6936,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.2,
+   "total": 139.48,
+   "merchant": "Shop13"
   },
   {
    "id": "eshop:PER.606980",
@@ -15192,9 +15192,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 307.6,
+   "merchant": "PcLoot"
   },
   {
    "id": "eshop:PER.261118",
@@ -22105,9 +22105,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 190.9,
+   "merchant": "PcLoot"
   },
   {
    "id": "skroutz:61681748",
@@ -24026,9 +24026,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 228.32,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-104301730",
@@ -26044,9 +26044,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 225.38,
+   "merchant": "MobileHub"
   },
   {
    "id": "plaisio:5390702",
@@ -34582,9 +34582,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 110.0,
+   "merchant": "PcLoot"
   },
   {
    "id": "skroutz:68536782",
@@ -34797,9 +34797,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 166.85,
+   "merchant": "Mg Manager"
   },
   {
    "id": "skroutz:57587767",
@@ -35055,9 +35055,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 187.15,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "skroutz:44422299",
@@ -35614,9 +35614,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.2,
+   "total": 169.36,
+   "merchant": "Shop13"
   },
   {
    "id": "shopflix:SF-07383491",
@@ -35829,9 +35829,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 135.15,
+   "merchant": "Mg Manager"
   },
   {
    "id": "bestprice:2158458224",
@@ -37764,9 +37764,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 178.9,
+   "merchant": "PcLoot"
   },
   {
    "id": "bestprice:2160735288",
@@ -37807,9 +37807,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 189.1,
+   "merchant": "PcLoot"
   },
   {
    "id": "bestprice:2164124448",
@@ -44644,9 +44644,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 205.5,
+   "merchant": "PcLoot"
   },
   {
    "id": "skroutz:35836825",
@@ -44816,9 +44816,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 225.5,
+   "merchant": "PcLoot"
   },
   {
    "id": "skroutz:60813867",
@@ -44945,9 +44945,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 796.9,
+   "merchant": "Msystems"
   },
   {
    "id": "skroutz:49461000",
@@ -46107,7 +46107,7 @@
    "rgbHeader": true,
    "clearCmos": true,
    "shipping": 0.0,
-   "total": 522.6,
+   "total": 524.6,
    "merchant": "PcLoot"
   },
   {
@@ -48084,9 +48084,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 413.8,
+   "merchant": "PcLoot"
   },
   {
    "id": "bestprice:2160496905",
@@ -51630,9 +51630,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 239.1,
+   "merchant": "PcLoot"
   },
   {
    "id": "bestprice:2158207813",
@@ -51802,9 +51802,9 @@
    "boardRgb": true,
    "rgbHeader": false,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 281.9,
+   "merchant": "PcLoot"
   },
   {
    "id": "bestprice:2163843510",
@@ -57776,9 +57776,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 135.22,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2158557348",
@@ -57820,7 +57820,7 @@
    "rgbHeader": true,
    "clearCmos": false,
    "shipping": 0.0,
-   "total": 108.5,
+   "total": 109.4,
    "merchant": "PcLoot"
   },
   {
@@ -59668,9 +59668,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 151.4,
+   "merchant": "PcLoot"
   },
   {
    "id": "skroutz:40876283",
@@ -60141,9 +60141,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 268.38,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:60688418",
@@ -60657,9 +60657,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 231.18,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2160272438",
@@ -60743,9 +60743,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 264.69,
+   "merchant": "e-Gate"
   },
   {
    "id": "bestprice:2162471473",
@@ -61087,9 +61087,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 218.18,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2160297438",
@@ -62245,9 +62245,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 224.6,
+   "merchant": "PcLoot"
   },
   {
    "id": "plaisio:5081386",
@@ -63060,9 +63060,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.99,
+   "total": 57.17,
+   "merchant": "Houseshop"
   },
   {
    "id": "skroutz:57909026",
@@ -63834,9 +63834,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 7.0,
+   "total": 75.86,
+   "merchant": "Gatoulis"
   },
   {
    "id": "skroutz:67612047",
@@ -65427,9 +65427,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 95.5,
+   "merchant": "t-Support"
   },
   {
    "id": "shopflix:SF-10263996",
@@ -65900,9 +65900,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.9,
+   "total": 62.8,
+   "merchant": "Buychoice"
   },
   {
    "id": "shopflix:SF-12719019",
@@ -66718,9 +66718,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 98.56,
+   "merchant": "Dexter"
   },
   {
    "id": "eshop:PER.527613",
@@ -67271,9 +67271,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 93.77,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-202496831",
@@ -67357,9 +67357,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 63.33,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-202497345",
@@ -69584,9 +69584,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 102.0,
+   "merchant": "Zevgaras"
   },
   {
    "id": "skroutz:59317870",
@@ -69713,9 +69713,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 131.39,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:58483343",
@@ -70184,7 +70184,7 @@
    "rgbHeader": true,
    "clearCmos": false,
    "shipping": 0.0,
-   "total": 127.4,
+   "total": 129.5,
    "merchant": "PcLoot"
   },
   {
@@ -71427,9 +71427,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 97.16,
+   "merchant": "MobileHub"
   },
   {
    "id": "eshop:PER.347133",
@@ -71857,9 +71857,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 91.12,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2159233028",
@@ -71900,9 +71900,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 315.39,
+   "merchant": "Mg Manager"
   },
   {
    "id": "skroutz:48099949",
@@ -73141,9 +73141,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.99,
+   "total": 161.55,
+   "merchant": "Houseshop"
   },
   {
    "id": "skroutz:69390962",
@@ -73357,7 +73357,7 @@
    "rgbHeader": true,
    "clearCmos": false,
    "shipping": 0.0,
-   "total": 145.5,
+   "total": 146.8,
    "merchant": "PcLoot"
   },
   {
@@ -73697,9 +73697,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 146.55,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:39197690",
@@ -74640,9 +74640,9 @@
    "boardRgb": false,
    "rgbHeader": false,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 144.86,
+   "merchant": "TowerShop"
   },
   {
    "id": "eshop:PER.607695",
@@ -75027,9 +75027,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 110.89,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:62514753",
@@ -77429,9 +77429,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 131.4,
+   "merchant": "PcLoot"
   },
   {
    "id": "skroutz:62540112",
@@ -80600,9 +80600,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 303.3,
+   "merchant": "PcLoot"
   },
   {
    "id": "shopflix:SF-107127034",
@@ -93146,9 +93146,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 365.83,
+   "merchant": "TechMobile"
   },
   {
    "id": "bestprice:2162830750",
@@ -102312,9 +102312,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 123.43,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:70601023",
@@ -112394,9 +112394,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 75.4,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2164093118",
@@ -115319,9 +115319,9 @@
    "boardRgb": false,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 7262.36,
+   "merchant": "Mg Manager"
   },
   {
    "id": "bestprice:2163844071",
