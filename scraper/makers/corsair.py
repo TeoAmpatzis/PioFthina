@@ -25,7 +25,8 @@ from categories import CATEGORIES
 from .common import NO_FANS, alnum, fans, fetch, included_fans, model_key, radiators
 
 NAME = "corsair"
-VERSION = 2  # 2: "Included Fans" read ("None" = no fans, a count, or a series name = fans, count not stated)
+VERSION = 3  # 2: "Included Fans" read ("None" = no fans, a count, or a series name = fans, count not stated)
+# 3 (2026-12-08): a card length / cooler height without "mm" is read (16 case pages had none)
 BRANDS = {"case": {"Corsair"}, "fan": {"Corsair"}}
 SITEMAP = "https://www.corsair.com/us-sitemap-products-1.xml"
 PRODUCT = re.compile(r"https://www\.corsair\.com/us/en/p/(pc-cases|case-fans)/([a-z0-9-]+)/([a-z0-9-]+)$", re.I)
@@ -60,6 +61,8 @@ def listing_key(cat: str, l: dict) -> str | None:
 def _max(text: str | None, unit: str) -> float | None:
     """The largest number before `unit` ("16.44 – 63.1 CFM" -> 63.1)."""
     nums = [float(x) for x in re.findall(rf"(\d+(?:\.\d+)?)\s*(?=[^\d]*{unit})", text or "", re.I)]
+    if not nums and unit == "mm" and re.fullmatch(r"\s*\d+(?:\.\d+)?\s*", text or ""):
+        nums = [float(text)]  # "Maximum GPU Length": "360" (4000D, 2000D, 5000X …) states no unit
     return max(nums) if nums else None
 
 

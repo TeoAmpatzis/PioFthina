@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, "scraper")
-from makers import arctic as A, bequiet as B, endorfy as E  # noqa: E402
+from makers import arctic as A, bequiet as B, corsair as CO, endorfy as E  # noqa: E402
 
 bad = 0
 
@@ -87,4 +87,7 @@ check("Endorfy: the dual-fan version stays apart from Fera 5", (E.listing_key("c
 check("Arctic code in a title or URL", A.listing_parts("cooler", l("x", "Arctic Freezer 36 ACFRE00123A", "https://shopflix.gr/p/x")), ["ACFRE00123A"])
 check("Arctic shop name = page name (CO stays apart)", (A.listing_key("cooler", l("Arctic FREEZER 36 CO MULTI COMPATIBLE TOWER")), A.listing_key("cooler", l("Arctic FREEZER 36-S - DIRECT TOUCH"))),
       ("FREEZER36CO", "FREEZER36S"))
+# --- Corsair: a card length / cooler height may come without a unit (4000D "360"), fan airflow never does
+check("Corsair _max: '360' and '165mm' and '175 mm' are lengths, a bare number is no airflow, text is none",
+      [CO._max(x, "mm") for x in ("360", "165mm", "175 mm", "N/A", None)] + [CO._max("16", "CFM")], [360.0, 165.0, 175.0, None, None, None])
 sys.exit(1 if bad else 0)
