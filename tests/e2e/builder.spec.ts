@@ -255,7 +255,8 @@ test.describe('a step file that fails (Review Focus 3)', () => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     let fail = true;
-    await page.route('**/data/builder/case.json*', (route) => (fail ? route.abort() : route.fallback()));
+    let aborted = 0;
+    await page.route('**/data/builder/case.json*', (route) => (fail ? (aborted++, route.abort()) : route.fallback()));
     await fresh(page, 'en', '/builder?step=case');
     const retry = page.getByRole('button', { name: TEXT.retry.en });
     await expect(retry).toBeVisible({ timeout: 20_000 });
@@ -266,7 +267,11 @@ test.describe('a step file that fails (Review Focus 3)', () => {
     await page.locator('main li.card button:not([disabled])').filter({ hasText: 'Choose' }).first().click();
     await expect(page.locator('main aside')).toContainText('1 part');
     // Back on the case step its file is asked again and still fails: the retry stays; then the network recovers.
+    const before = aborted;
     await page.getByRole('button', { name: 'Previous step' }).click();
+    // The retry button of the first failure is still on screen while the step asks again (two tries): wait until both
+    // were refused, or a slow machine flips `fail` before the request is routed, the step loads and the button is gone.
+    await expect.poll(() => aborted, { timeout: 20_000 }).toBeGreaterThanOrEqual(before + 2);
     await expect(page.getByRole('button', { name: TEXT.retry.en })).toBeVisible({ timeout: 20_000 });
     await page.waitForLoadState('networkidle');
     fail = false;
