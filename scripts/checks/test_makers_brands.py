@@ -51,6 +51,23 @@ r = one(A.parse("https://www.arctic.de/en/Liquid-Freezer-III-Pro-360/ACFRE00180A
 check("Arctic Liquid Freezer III Pro 360 (water: sockets, no height, the radiator is not the cooler)", (r["parts"], r["heightMm"], r["sockets"]),
       (["ACFRE00180A"], None, "AM4,AM5,LGA1700,LGA1851"))
 
+# --- cases: only the card length and the cooler height are read; two card lengths -> the larger (cage removed, as the shops state it)
+r = B.parse("https://www.bequiet.com/en-eur/products/dark-base-pro-901-black", page("bequiet-darkbasepro901.html"))[0]
+check("Be Quiet Dark Base Pro 901: cage installed 350 / removed 495 -> 495, cooler 190, sku BGW50, key without colour",
+      (r["cat"], r["gpuMaxMm"], r["coolerMaxMm"], r["parts"], r["key"]), ("case", 495.0, 190.0, ["BGW50"], "bequietdarkbasepro901"))
+check("Be Quiet accessory pages (side panels) are no case pages", [bool(B.CASE_SLUG.search(s)) for s in ("window-side-panel-pure-base-501", "pure-base-501-airflow-black", "silent-base-802")],
+      [False, True, True])
+check("a Be Quiet case page carries no fan, radiator or socket fields (they would replace the shops' values)",
+      sorted(r), ["cat", "coolerMaxMm", "gpuMaxMm", "key", "name", "parts"])
+r = B.parse("https://www.bequiet.com/en-eur/products/pure-base-501-airflow-black", page("bequiet-purebase501airflow.html"))[0]
+check("Be Quiet Pure Base 501 Airflow: 368 / 178, sku BG074", (r["gpuMaxMm"], r["coolerMaxMm"], r["parts"], r["key"]), (368.0, 178.0, ["BG074"], "bequietpurebase501airflow"))
+r = E.parse("https://endorfy.com/en-en/products/arx-500-argb", page("endorfy-arx500argb.html"))[0]
+check("Endorfy Arx 500 ARGB: GPU 350, cooler 179, sku EY2A011, ARGB dropped from the key",
+      (r["cat"], r["gpuMaxMm"], r["coolerMaxMm"], r["parts"], r["key"]), ("case", 350.0, 179.0, ["EY2A011"], "endorfyarx500"))
+check("a case page with no card length is no item (nothing half-measured)",
+      B.parse("https://www.bequiet.com/en-eur/products/pure-base-501-airflow-black",
+              page("bequiet-purebase501airflow.html").replace("(mm)", "")), [])
+
 # --- matching: part numbers first, else the name without brand and shop words
 def l(chip, title=None, url=""):
     return {"chip": chip, "title": title or chip, "url": url}
@@ -59,6 +76,11 @@ def l(chip, title=None, url=""):
 check("Be Quiet code in an e-shop title", B.listing_parts("cooler", l("x", "BE QUIET CPU AIR COOLER PURE ROCK 3 LX BK040 190W")), ["BK040"])
 check("Be Quiet name without codes, wattage and shop words",
       B.listing_key("cooler", l("Be Quiet LIGHT LOOP 360MM PROCESSOR ALL-IN-ONE")), "LIGHTLOOP360MM")
+check("Be Quiet case codes BGW75 / BG039 / BGW39 in e-shop and Shopflix titles",
+      [B.listing_parts("case", l("x", t)) for t in ("Be Quiet PURE BASE 501 AIRFLOW BGW75", "Be Quiet Silent Base 802 BG039", "Be Quiet SILENT BASE 802 BGW39")],
+      [["BGW75"], ["BG039"], ["BGW39"]])
+check("a case listing is keyed as the shops group cases (colour and code words are part of the name, so no false match)",
+      B.listing_key("case", {"chip": "Be Quiet Pure Base 501 Airflow", "title": "x", "url": ""}), "bequietpurebase501airflow")
 check("Endorfy code in brackets", E.listing_parts("cooler", l("x", "ENDORFY FERA 5 (EY3A005)")), ["EY3A005"])
 check("Endorfy: the dual-fan version stays apart from Fera 5", (E.listing_key("cooler", l("Endorfy FERA 5 DUAL FAN EY3A006")), E.listing_key("cooler", l("Endorfy FERA 5 (EY3A007)"))),
       ("FERA5DUALFAN", "FERA5"))

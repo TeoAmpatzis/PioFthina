@@ -1,4 +1,12 @@
-"""BE QUIET! CPU coolers (bequiet.com, Shopify).
+"""BE QUIET! CPU coolers and cases (bequiet.com, Shopify).
+
+Cases (slugs "…-base-…"): the page lists, under "Graphics card", the card length "HDD cage (in height of graphics
+card) installed (mm)" / "… removed (mm)" and "Max.construction height of CPU cooler unit (mm)"; its sku is
+"BG074" / "BGW50". The larger value (cage removed, the cage is removable) is kept: it is the maker's headline figure
+and the one the shops state (Pure Base 600: 280 / 425, shops 425); the smaller one would turn a working fit into
+"does not fit" for 46 listings. Only those two fields are read (the maker's fan and radiator lists replace the
+shops' ones, so a loose read there would overwrite good data).
+
 
 Catalogue: https://www.bequiet.com/sitemap.xml -> `sitemap_products_N.xml` (the language folders are skipped),
 one `/en-eur/products/<slug>` page per product (the English one: the page language follows the visitor) ("dark-rock-pro-6"). The page has a Product JSON-LD with the part
@@ -17,14 +25,18 @@ import re
 
 import specs
 
-from .common import alnum, bare_key, dimensions, fetch, page_lines, value_after
+from categories import CATEGORIES
+
+from .common import alnum, bare_key, dimensions, fetch, model_key, page_lines, value_after
 
 NAME = "bequiet"
-BRANDS = {"cooler": {"Be Quiet"}}
+BRANDS = {"cooler": {"Be Quiet"}, "case": {"Be Quiet"}}
 ROOT = "https://www.bequiet.com/sitemap.xml"
 PRODUCT = re.compile(r"https://www\.bequiet\.com/products/([a-z0-9-]+)$", re.I)
 COOLER_SLUG = re.compile(r"(?:^|-)(?:rock|loop)(?:-|$)")
-CODE = re.compile(r"\bB[A-Z]\d{3}\b", re.I)
+CASE_SLUG = re.compile(r"^(?!.*(?:panel|window-side|accessor)).*(?:^|-)base(?:-|$)")
+# Coolers BK034 / BW025, cases BG039 / BGW39 / BGW75.
+CODE = re.compile(r"\bB(?:[KW]\d{3}|GW?\d{2,3})\b", re.I)
 # The shops write "CPU HYDRO COOLER SILENT LOOP 360MM", "… PROCESSOR ALL-IN-ONE", "… 160W".
 NOISE = re.compile(r"\bCPU\s+HYDRO\s+COOLER\b|\bPROCESSOR\b|\bALL[- ]IN[- ]ONE\b|\bAIO\b|\bCPU\s+COOLER\b|\bB[A-Z]\d{3}\b", re.I)
 
@@ -37,13 +49,14 @@ def catalogue(s) -> list[dict]:
     for part in parts:
         for u in re.findall(r"<loc>([^<]+)</loc>", fetch(s, part)):
             m = PRODUCT.match(u)
-            if m and COOLER_SLUG.search(m.group(1)):
+            if m and (COOLER_SLUG.search(m.group(1)) or CASE_SLUG.search(m.group(1))):
                 out.append({"url": f"https://www.bequiet.com/en-eur/products/{m.group(1)}", "slug": m.group(1)})  # English whatever the visitor's country
     return out
 
 
 def rank(product: dict, needy: dict[str, list[dict]]) -> int:
-    return len(needy.get("cooler", []))  # the page's sku is only known once it is read
+    # The page's sku is only known once it is read: a page is worth reading while its kind has unmeasured listings.
+    return len(needy.get("case" if CASE_SLUG.search(product["slug"]) else "cooler", []))
 
 
 def listing_parts(cat: str, l: dict) -> list[str]:
@@ -51,7 +64,33 @@ def listing_parts(cat: str, l: dict) -> list[str]:
 
 
 def listing_key(cat: str, l: dict) -> str | None:
+    if cat == "case":
+        return CATEGORIES["case"].model_key(l)  # as the shops' cases are grouped (colours dropped)
     return bare_key(l["chip"], "Be Quiet", NOISE)
+
+
+def _case(product: dict, lines: list[str]) -> list[dict]:
+    """The card length under "Graphics card" (larger of the cage installed/removed) and the cooler height."""
+    start = next((i for i, x in enumerate(lines) if x == "Graphics card"), None)
+    cards = []
+    for i in range(start + 1 if start is not None else len(lines), len(lines) - 1):
+        if re.match(r"Maximum PCIe|Drive bay", lines[i]):
+            break
+        if lines[i].endswith("(mm)") and re.fullmatch(r"\d+", lines[i + 1]):
+            cards.append(float(lines[i + 1]))
+    cooler = value_after(lines, r"Max\.\s*construction height of CPU cooler unit \(mm\)")
+    key = model_key("case", f"Be Quiet {product['name'].replace('|', ' ')} PC Case")
+    if not cards or not key:
+        return []
+    sku = str(product.get("sku") or "").upper()
+    return [{
+        "cat": "case",
+        "name": product["name"],
+        "parts": [sku] if CODE.fullmatch(sku) else [],
+        "key": key,
+        "gpuMaxMm": max(cards),
+        "coolerMaxMm": float(cooler) if cooler and re.fullmatch(r"\d+(?:\.\d+)?", cooler) else None,
+    }]
 
 
 def _product(html: str) -> dict | None:
@@ -70,6 +109,8 @@ def parse(url: str, html: str) -> list[dict]:
     if not product or not product.get("name"):
         return []
     lines = page_lines(html)
+    if CASE_SLUG.search(url.rsplit("/", 1)[-1]):
+        return _case(product, lines)
     sockets = specs._sockets(f"{value_after(lines, r'Socket compatibility Intel') or ''} / {value_after(lines, r'Socket compatibility AMD') or ''}")
     if not sockets:
         return []
