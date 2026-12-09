@@ -4001,8 +4001,8 @@
    "partner": "Palit",
    "memType": "GDDR6",
    "scrapedAt": "2026-12-09T03:03:40+00:00",
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 162.0,
+   "minPsu": 550,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -25210,8 +25210,8 @@
    "partner": "PowerColor",
    "memType": "GDDR6",
    "scrapedAt": "2026-12-09T03:03:40+00:00",
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 338.0,
+   "minPsu": 900,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -25229,8 +25229,8 @@
    "partner": "PowerColor",
    "memType": "GDDR6",
    "scrapedAt": "2026-12-09T02:47:28+00:00",
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 338.0,
+   "minPsu": 900,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -29618,8 +29618,8 @@
    "partner": "PowerColor",
    "memType": "GDDR6",
    "scrapedAt": "2026-12-09T03:03:40+00:00",
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 327.0,
+   "minPsu": 800,
    "shipping": null,
    "total": null,
    "merchant": null
