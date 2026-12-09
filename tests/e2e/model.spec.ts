@@ -180,7 +180,15 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       // Every row adds up: price + shipping = total (to the cent); a row with unknown shipping (a quiet «—», R2) shows
       // the product price «+ μεταφ.» instead of a total.
       const rows = await page.locator('[data-offer]').evaluateAll((els) =>
-        els.map((e) => [...['price', 'shipping', 'total'].map((c) => e.querySelector(`[data-cell="${c}"]`)!.textContent ?? ''), e.querySelector('[data-cell="total"][data-unknown]') ? 'u' : '']),
+        els.map((e) => [
+          ...['price', 'shipping', 'total'].map((c) => {
+            // The price cell also holds the shop's «−N%» badge (drop ≥ 5): read the price without it.
+            const cell = e.querySelector(`[data-cell="${c}"]`)!.cloneNode(true) as Element;
+            cell.querySelectorAll('.badge').forEach((b) => b.remove());
+            return cell.textContent ?? '';
+          }),
+          e.querySelector('[data-cell="total"][data-unknown]') ? 'u' : '',
+        ]),
       );
       for (const [p, s, t, u] of rows) {
         if (u) {
@@ -711,7 +719,12 @@ test.describe('V3 product page', () => {
         await expect(big).toHaveText(/\d/, { timeout: 20_000 });
         const first = page.locator('[data-offer]').first();
         const total = (await first.locator('[data-cell=total]').textContent()) ?? '';
-        const price = (await first.locator('[data-cell=price]').textContent()) ?? '';
+        // Without the shop's «−N%» badge (drop ≥ 5) that sits in the same cell.
+        const price = await first.locator('[data-cell=price]').evaluate((e) => {
+          const c = e.cloneNode(true) as Element;
+          c.querySelectorAll('.badge').forEach((b) => b.remove());
+          return c.textContent ?? '';
+        });
         // Unknown shipping: the row's button carries its product price (board), marked data-unknown.
         if ((await first.locator('[data-cell=total]').getAttribute('data-unknown')) != null) {
           expect(cents((await big.textContent())!)).toBe(cents(price));
