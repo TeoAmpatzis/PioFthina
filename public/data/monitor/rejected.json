@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-10T07:25:32+00:00",
+ "updatedAt": "2026-12-10T11:08:41+00:00",
  "counts": {
-  "ambiguous": 30,
+  "ambiguous": 29,
   "bundle": 1,
-  "no-identity": 340,
-  "not-monitor": 243,
+  "no-identity": 343,
+  "not-monitor": 246,
   "used": 5
  },
  "listings": [
@@ -25,7 +25,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://bbpcdn.pstatic.gr/bpimg34/fi7M6/1XqHeS_SX710Y533/1794299398/acer-vero-b247y-gbmiqprzx-ips-monitor-238-75hz-4ms-um-qb7ee-g25.webp"
   },
@@ -46,7 +46,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous"
   },
   {
@@ -66,7 +66,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/4655877.jpg"
   },
@@ -87,30 +87,9 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/4687981.jpg"
-  },
-  {
-   "id": "plaisio:4695291",
-   "source": "plaisio",
-   "title": "LG Monitor 34\" 34BA75QE-B",
-   "url": "https://www.plaisio.gr/product/pc-perifereiaka/othones/oles-oi-othones/lg-monitor-34-34ba75qe-b_4695291",
-   "price": 499.0,
-   "shopCount": null,
-   "brand": "LG",
-   "chip": "",
-   "code": "34BA75QEB",
-   "size": 34.0,
-   "height": null,
-   "width": null,
-   "hz": null,
-   "panel": null,
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
-   "reject": "ambiguous",
-   "image": "https://res.plaisio.gr/Shared/Product/Images/4695291.jpg"
   },
   {
    "id": "plaisio:4979893",
@@ -129,7 +108,7 @@
    "panel": null,
    "colour": null,
    "revision": "2026",
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/4979893.jpg"
   },
@@ -150,7 +129,7 @@
    "panel": null,
    "colour": null,
    "revision": "2026",
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/4995066.jpg"
   },
@@ -171,7 +150,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5044057.jpg"
   },
@@ -192,7 +171,7 @@
    "panel": null,
    "colour": null,
    "revision": "2026",
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5078784.jpg"
   },
@@ -213,7 +192,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5129508.jpg"
   },
@@ -234,7 +213,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5142490.jpg"
   },
@@ -255,7 +234,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5155908.jpg"
   },
@@ -276,7 +255,7 @@
    "panel": null,
    "colour": null,
    "revision": "2026",
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5160553.jpg"
   },
@@ -297,7 +276,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5216958.jpg"
   },
@@ -318,7 +297,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5304156.jpg"
   },
@@ -339,7 +318,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5304202.jpg"
   },
@@ -360,7 +339,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5313651.jpg"
   },
@@ -381,7 +360,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5315360.jpg"
   },
@@ -402,7 +381,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5315409.jpg"
   },
@@ -423,7 +402,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T05:23:21+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://powerpc.gr/wp-content/uploads/2026/04/LG.png"
   },
@@ -444,7 +423,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "ambiguous",
    "image": "https://cdn.shopflix.gr/products/SFA-103816766/images/530/1728965164_mgmanager_128583.webp"
   },
@@ -675,7 +654,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg3/aEvvB/1ShiJX_SX482Y362/1718178593/led-monitor-19.webp"
   },
@@ -696,7 +675,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg33/bpRBL/1T5uoS_SX411Y308/1730139814/waveshare-156inch-dual-monitor.webp"
   },
@@ -717,7 +696,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg16/e9npe/1Wrq1W_SX269Y202/1779695240/touchdisplays-touch-monitor-15.webp"
   },
@@ -738,7 +717,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg58/epvmi/1WgIUL_SX424Y319/1777146223/forhth-othonh-156-123ink-m16s-me-bash.webp"
   },
@@ -759,7 +738,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg59/epvmj/1WgIUL_SX423Y318/1777146223/forhth-othonh-156-m16c-123ink-me-kalymma.webp"
   },
@@ -780,7 +759,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg10/66PeG/1XrRMX_SX599Y449/1794578279/xiaomi-mi-2k-gaming-monitor-27-ips-hdr-gaming-monitor-27-2560x1440-qhd-165hz-4ms-bhr5039gl.webp"
   },
@@ -801,7 +780,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg27/9e3Vx/1SYzV1_SX900Y675/1728492731/lenovo-ips-monitor-238-1920x1080-fhd-60hz-6ms-63d7uat3eu.webp"
   },
@@ -822,7 +801,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg15/c7d9B/1XzJvc_SX528Y396/1796453050/arzopa-s1-ips-hdr-forhto-monitor-156-1920x1080-fhd-60hz-6975114120095.webp"
   },
@@ -843,7 +822,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg36/eXDPC/1Xwyti_SX900Y675/1795695664/arzopa-a1-ips-hdr-forhto-monitor-156-1920x1080-fhd-60hz-5906168436338.webp"
   },
@@ -864,7 +843,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg55/2m854b/1RcEaK_SX544Y408/1702293002/arzopa-g1-ips-forhto-monitor-156-1920x1080-fhd-144hz-5ms.webp"
   },
@@ -885,7 +864,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg34/2maATM/1SGKHZ_SX640Y480/1724244303/ricoh-150-oled-forhto-monitor-156-1920x1080-fhd-60hz-1ms.webp"
   },
@@ -895,7 +874,7 @@
    "title": "Lenovo ThinkVision 27 3D IPS HDR Monitor 27\" 3840x2160 4K UHD 60Hz 6ms",
    "url": "https://www.bestprice.gr/item/2159879191/lenovo-thinkvision-27-3d-ips-hdr-monitor-27-3840x2160-4k-uhd-60hz-6ms.html",
    "price": 1799.0,
-   "shopCount": 35,
+   "shopCount": 34,
    "brand": "Lenovo",
    "chip": "",
    "code": null,
@@ -906,7 +885,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg23/2maDf9/1SIyMr_SX450Y338/1724675107/lenovo-thinkvision-27-3d-ips-hdr-monitor-27-3840x2160-4k-uhd-60hz-6ms-63f1uat3eu-262-80-lvm273d.webp"
   },
@@ -927,7 +906,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg7/2mcxiD/1TFkJy_SX450Y338/1738682464/samsung-odyssey-g6-oled-hdr-gaming-monitor-27-2560x1440-qhd-240hz-003ms-ls27dg612suxen.webp"
   },
@@ -948,7 +927,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg22/2mq1tY/1VKFG1_SX450Y338/1769507281/oem-7star-ips-forhto-monitor-156-1920x1080-fhd-60hz-0660982711679.webp"
   },
@@ -969,7 +948,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg48/6duIo/1Xa56b_SX504Y378/1790339539/eos-full-monitor-27-qhd-5ms-led272kn.webp"
   },
@@ -990,7 +969,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg9/fij1v/1Xa5X8_SX450Y338/1790342822/allnet-ips-monitor-21.webp"
   },
@@ -1011,7 +990,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg27/719TZ/1XrOuP_SX428Y322/1794565623/oem-waveshare-lcd-ips-monitor-156-1920x1080-fhd.webp"
   },
@@ -1032,7 +1011,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg49/bnPMd/1Xa56b_SX585Y439/1790339539/eos-full-lcd-monitor-24-qhd-5ms-led242kn.webp"
   },
@@ -1053,7 +1032,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg31/fhVp5/1Xa8ct_SX678Y509/1790351461/elo-lcd-monitor-19.webp"
   },
@@ -1074,7 +1053,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg44/2mucZ6/1X9Flr_SX640Y480/1790240541/arzopa-a1-pro-ips-hdr-forhto-monitor-156-1920x1080-fhd-60hz.webp"
   },
@@ -1095,7 +1074,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg47/2mw6qH/1XqkYd_SX466Y350/1794213797/uperfect-ips-hdr-forhto-monitor-16-3840x2400-60hz-25ms-m160t06.webp"
   },
@@ -1116,9 +1095,30 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg48/2mw6qI/1XqkYd_SX480Y360/1794213797/uperfect-ips-hdr-forhto-monitor-22-2560x1440-60hz-20ms-m220t01.webp"
+  },
+  {
+   "id": "bestprice:2165022042",
+   "source": "bestprice",
+   "title": "Acer IPS HDR Gaming Monitor 31.5\" 3840x2160 4K UHD 240Hz 1ms",
+   "url": "https://www.bestprice.gr/item/2165022042/acer-ips-hdr-gaming-monitor-31-5-3840x2160-4k-uhd-240hz-1ms.html",
+   "price": 578.51,
+   "shopCount": 1,
+   "brand": "Acer",
+   "chip": "",
+   "code": null,
+   "size": 31.5,
+   "height": 2160,
+   "width": 3840,
+   "hz": 240,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
+   "reject": "no-identity",
+   "image": "https://bbpcdn.pstatic.gr/bpimg31/fB8B1/1XzAeO_SX521Y391/1796417438/acer-ips-hdr-gaming-monitor-315-3840x2160-4k-uhd-240hz-1ms-xb323qkxbmiiprx.webp"
   },
   {
    "id": "bestprice:2165203282",
@@ -1137,7 +1137,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg63/fjqA7/1Xxcyr_SX511Y383/1795849743/mobile-pixels-pixcase-2-smart-monitor-27.webp"
   },
@@ -1158,7 +1158,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg44/fi6xS/1XyyfX_SX347Y261/1796171493/elo-lcd-monitor-e448346.webp"
   },
@@ -1179,7 +1179,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg54/fHDhA/1XzuFI_SX631Y473/1796396042/apple-studio-display-monitor-27-5k.webp"
   },
@@ -1200,7 +1200,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg44/2mxx5q/1XBipm_SX636Y477/1796825556/japannext-ips-gaming-monitor-238-1920x1080-fhd-120hz-05ms-jn-ips238g120f-bb.webp"
   },
@@ -1208,7 +1208,7 @@
    "id": "bestprice:227669182",
    "source": "bestprice",
    "title": "TOUCHDISPLAYS TOUCH MONITOR 15\" (4:3) ME EΠITPAΠEZIA BAΣH",
-   "url": "https://www.bestprice.gr/to/227669182/touchdisplays-touch-monitor-15-me-epitpapezia-bash.html?seq=416",
+   "url": "https://www.bestprice.gr/to/227669182/touchdisplays-touch-monitor-15-me-epitpapezia-bash.html?seq=432",
    "price": 325.0,
    "shopCount": null,
    "brand": "Touchdisplays",
@@ -1221,7 +1221,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg62/fph9A/1XgUx1_SX900Y675/1791967215/touchdisplays-touch-monitor-15-me-epitpapezia-bash.webp"
   },
@@ -1242,7 +1242,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg49/5Z3Hj/1RPODC_SX452Y339/1711628024/ae-led17a-led-monitor-17.webp"
   },
@@ -1263,7 +1263,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://bbpcdn.pstatic.gr/bpimg42/6CflE/1Sfw2J_SX589Y442/1717753073/othonh-ae-led19a.webp"
   },
@@ -1284,7 +1284,7 @@
    "panel": null,
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity"
   },
   {
@@ -1304,7 +1304,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity"
   },
   {
@@ -1324,7 +1324,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity"
   },
   {
@@ -1344,7 +1344,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/4754417.jpg"
   },
@@ -1365,7 +1365,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/4755693.jpg"
   },
@@ -1386,7 +1386,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5089077.jpg"
   },
@@ -1407,7 +1407,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5089085.jpg"
   },
@@ -1428,7 +1428,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5089093.jpg"
   },
@@ -1449,7 +1449,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5089107.jpg"
   },
@@ -1470,7 +1470,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5093015.jpg"
   },
@@ -1491,7 +1491,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5093023.jpg"
   },
@@ -1512,7 +1512,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5093031.jpg"
   },
@@ -1533,7 +1533,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5093058.jpg"
   },
@@ -1554,7 +1554,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5093066.jpg"
   },
@@ -1575,7 +1575,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5093074.jpg"
   },
@@ -1596,7 +1596,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5096138.jpg"
   },
@@ -1617,7 +1617,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5096162.jpg"
   },
@@ -1638,7 +1638,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5293251.jpg"
   },
@@ -1659,7 +1659,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5355702.jpg"
   },
@@ -1680,7 +1680,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5359023.jpg"
   },
@@ -1701,7 +1701,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-100054500/images/530/1722257242_SF_100054500.webp"
   },
@@ -1722,7 +1722,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-100087079/images/530/4961311975028.webp"
   },
@@ -1743,7 +1743,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-100096712/images/530/4711387005811.webp"
   },
@@ -1764,7 +1764,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-101786389/images/530/1720532667_terracloud_3000519.webp"
   },
@@ -1785,7 +1785,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-102520974/images/530/1725005694_0197532306363.webp"
   },
@@ -1806,7 +1806,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-102682677/images/530/1725433403_mgmanager_127967.webp"
   },
@@ -1827,7 +1827,7 @@
    "panel": "TN",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-102872196/images/530/1725722623_5711603068049.webp"
   },
@@ -1848,7 +1848,7 @@
    "panel": "OLED",
    "colour": "silver",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-102872221/images/530/1725722623_8712581803926.webp"
   },
@@ -1857,7 +1857,7 @@
    "source": "shopflix",
    "title": "Οθόνη Υπολογιστή Verbatim 32239 IPS Touch Φορητό 17.3\" 4K 3840x2160 με Χρόνο Απόκρισης 6ms GTG",
    "url": "https://shopflix.gr/p/SF-104279648/o8oni-ypologisth-verbatim-32239-4k-ultra-hd-17-3",
-   "price": 493.83,
+   "price": 493.86,
    "shopCount": 2,
    "brand": "Verbatim",
    "chip": "",
@@ -1869,7 +1869,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-104279648/images/530/1733296985_0023942322399.webp"
   },
@@ -1890,7 +1890,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-104477104/images/530/1734888962_8806095585321.webp"
   },
@@ -1911,7 +1911,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-104819505/images/530/1739286813_terracloud_63F1UAT3EU.webp"
   },
@@ -1932,9 +1932,30 @@
    "panel": "OLED",
    "colour": "silver",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-104950229/images/530/20230731112140_samsung_odyssey_oled_g9_g95sc_oled_hdr_curved_monitor_49_5120by1440_240hz_me_chrono_apokrisis_0_03ms_gtg.webp"
+  },
+  {
+   "id": "shopflix:SF-10518767",
+   "source": "shopflix",
+   "title": "Samsung Odyssey G5 VA Curved Gaming Monitor 32\" QHD 2560x1440 144Hz",
+   "url": "https://shopflix.gr/p/SF-10518767/samsung-odyssey-g5-va-curved-gaming-monitor-32-qhd-2560x1440-144hz",
+   "price": 432.16,
+   "shopCount": 1,
+   "brand": "Samsung",
+   "chip": "",
+   "code": null,
+   "size": 32.0,
+   "height": 1440,
+   "width": 2560,
+   "hz": 144,
+   "panel": "VA",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
+   "reject": "no-identity",
+   "image": "https://cdn.shopflix.gr/products/SFA-10518767/images/530/eurosupplies_78427.jpg"
   },
   {
    "id": "shopflix:SF-105326833",
@@ -1953,7 +1974,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-105326833/images/530/1754661950_197961404357.webp"
   },
@@ -1974,7 +1995,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-105474065/images/530/1744382103_niotisservices_S55270622.webp"
   },
@@ -1984,7 +2005,7 @@
    "title": "Dell Plus Monitor 31.5\" 4K 3840x2160 με Χρόνο Απόκρισης 8ms GTG",
    "url": "https://shopflix.gr/p/SF-105869685/dell-plus-monitor-31-5-4k-3840x2160-me-khrono-apokrises-8ms-gtg",
    "price": 379.0,
-   "shopCount": 16,
+   "shopCount": 15,
    "brand": "Dell",
    "chip": "",
    "code": null,
@@ -1995,7 +2016,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-105869685/images/530/1747990824_stocktools_2986757.webp"
   },
@@ -2016,7 +2037,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-105887190/images/530/1747990832_stocktools_1612999.webp"
   },
@@ -2037,7 +2058,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-106045315/images/530/1747990909_flexin_DI138541.webp"
   },
@@ -2047,6 +2068,27 @@
    "title": "Dell Plus IPS Monitor 27\" 4K 3840x2160 με Χρόνο Απόκρισης 8ms GTG",
    "url": "https://shopflix.gr/p/SF-106101815/dell-plus-ips-monitor-27-4k-3840x2160-me-khrono-apokrises-8ms-gtg",
    "price": 321.9,
+   "shopCount": 14,
+   "brand": "Dell",
+   "chip": "",
+   "code": null,
+   "size": 27.0,
+   "height": 2160,
+   "width": 3840,
+   "hz": null,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
+   "reject": "no-identity",
+   "image": "https://cdn.shopflix.gr/products/SFA-106101815/images/530/1748613566_5397184962350.webp"
+  },
+  {
+   "id": "shopflix:SF-106102065",
+   "source": "shopflix",
+   "title": "Dell PLUS IPS Monitor 27\" 4K 3840x2160 με Χρόνο Απόκρισης 8ms GTG",
+   "url": "https://shopflix.gr/p/SF-106102065/dell-plus-ips-monitor-27-4k-3840x2160-me-khrono-apokrises-8ms-gtg",
+   "price": 376.6,
    "shopCount": 15,
    "brand": "Dell",
    "chip": "",
@@ -2058,28 +2100,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
-   "reject": "no-identity",
-   "image": "https://cdn.shopflix.gr/products/SFA-106101815/images/530/1748613566_5397184962350.webp"
-  },
-  {
-   "id": "shopflix:SF-106102065",
-   "source": "shopflix",
-   "title": "Dell PLUS IPS Monitor 27\" 4K 3840x2160 με Χρόνο Απόκρισης 8ms GTG",
-   "url": "https://shopflix.gr/p/SF-106102065/dell-plus-ips-monitor-27-4k-3840x2160-me-khrono-apokrises-8ms-gtg",
-   "price": 376.6,
-   "shopCount": 16,
-   "brand": "Dell",
-   "chip": "",
-   "code": null,
-   "size": 27.0,
-   "height": 2160,
-   "width": 3840,
-   "hz": null,
-   "panel": "IPS",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-106102065/images/530/1748613566_5397184962367.webp"
   },
@@ -2100,7 +2121,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-106103089/images/530/1748613566_allaboutoffice_291970.webp"
   },
@@ -2121,7 +2142,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-106187775/images/530/1749816782_197961409727.webp"
   },
@@ -2142,7 +2163,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-106205057/images/530/1749816800_stocktools_1686387.webp"
   },
@@ -2163,7 +2184,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-106328354/images/530/1750427186_0660982711679.webp"
   },
@@ -2184,7 +2205,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-106460262/images/530/1752243750_5397184962398.webp"
   },
@@ -2205,7 +2226,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-106657446/images/530/1754661944_8806096433102.webp"
   },
@@ -2226,7 +2247,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "drop": 23,
    "image": "https://cdn.shopflix.gr/products/SFA-106871265/images/530/1757084937_24M_c500730.webp"
@@ -2248,7 +2269,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-107067451/images/530/1760097092_8806096483992.webp"
   },
@@ -2269,7 +2290,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-107124352/images/530/1760097112_niotisservices_S5633987.webp"
   },
@@ -2290,7 +2311,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-11544038/images/530/images_by_date_2023_October_23_10_fullcat_mains_SF_11544038.jpeg"
   },
@@ -2311,7 +2332,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-11766394/images/530/1722257242_SF_11766394.webp"
   },
@@ -2332,7 +2353,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-12739593/images/530/images_by_date_2023_October_23_10_fullcat_mains_SF_12739593.jpeg"
   },
@@ -2342,7 +2363,7 @@
    "title": "Samsung Odyssey G6 VA HDR Curved Gaming Monitor 32\" QHD 2560x1440 240Hz με Χρόνο Απόκρισης 1ms GTG",
    "url": "https://shopflix.gr/p/SF-12987786/samsung-odyssey-g6-va-hdr-curved-gaming-monitor-32-qhd-2560x1440-240hz-me-khrono-apokrises-1ms-gtg",
    "price": 315.62,
-   "shopCount": 5,
+   "shopCount": 7,
    "brand": "Samsung",
    "chip": "",
    "code": null,
@@ -2353,9 +2374,30 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-12987786/images/530/1722249313_SF_12987786.webp"
+  },
+  {
+   "id": "shopflix:SF-14003153",
+   "source": "shopflix",
+   "title": "Samsung Odyssey G4 IPS Gaming Monitor 25\" FHD 1920x1080 240Hz με Χρόνο Απόκρισης 1ms GTG",
+   "url": "https://shopflix.gr/p/SF-14003153/samsung-odyssey-g4-ips-gaming-monitor-25-fhd-1920x1080-240hz-me-khrono-apokrises-1ms-gtg",
+   "price": 435.38,
+   "shopCount": 1,
+   "brand": "Samsung",
+   "chip": "",
+   "code": null,
+   "size": 25.0,
+   "height": 1080,
+   "width": 1920,
+   "hz": 240,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
+   "reject": "no-identity",
+   "image": "https://cdn.shopflix.gr/products/SFA-14003153/images/530/images_by_date_2023_August_23_08_main_images_viralstore_SAMLS25BG400EUXEN.jpeg"
   },
   {
    "id": "shopflix:SF-14071220",
@@ -2374,30 +2416,9 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-14071220/images/530/1745398869_SF_14071220.webp"
-  },
-  {
-   "id": "shopflix:SF-15204822",
-   "source": "shopflix",
-   "title": "Samsung Odyssey G9 Ultrawide OLED HDR Curved Gaming Monitor 49\" 5120x1440 240Hz με Χρόνο Απόκρισης 0.03ms GTG",
-   "url": "https://shopflix.gr/p/SF-15204822/samsung-odyssey-g9-ultrawide-oled-hdr-curved-gaming-monitor-49-5120x1440-240hz-me-khrono-apokrises-0-03ms-gtg",
-   "price": 1100.0,
-   "shopCount": 1,
-   "brand": "Samsung",
-   "chip": "",
-   "code": null,
-   "size": 49.0,
-   "height": 1440,
-   "width": 5120,
-   "hz": 240,
-   "panel": "OLED",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
-   "reject": "no-identity",
-   "image": "https://cdn.shopflix.gr/products/SFA-15204822/images/530/images_by_date_2023_October_23_10_fullcat_mains_SF_15204822.jpeg"
   },
   {
    "id": "shopflix:SF-15459507",
@@ -2405,7 +2426,7 @@
    "title": "Gaming Οθόνη Υπολογιστή Samsung Odyssey G6 VA HDR Curved 32\" QHD 2560x1440 240Hz με Χρόνο Απόκρισης 1ms GTG",
    "url": "https://shopflix.gr/p/SF-15459507/gaming-o8onh-ypologisth-samsung-odyssey-g6-va-hdr-curved-32-qhd-2560x1440-240hz-1ms-gtg",
    "price": 409.06,
-   "shopCount": 1,
+   "shopCount": 2,
    "brand": "Samsung",
    "chip": "",
    "code": null,
@@ -2416,7 +2437,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-15459507/images/530/images_by_date_2023_October_24_10_main_images_mgmanager_122982.jpeg"
   },
@@ -2426,7 +2447,7 @@
    "title": "LG UltraWide IPS Οθόνη Υπολογιστή 29\" FHD 2560x1080 5ms GTG",
    "url": "https://shopflix.gr/p/SF-200067866/lg-ultrawide-ips-othone-upologiste-29-fhd-2560x1080-5ms-gtg",
    "price": 139.0,
-   "shopCount": 15,
+   "shopCount": 14,
    "brand": "LG",
    "chip": "",
    "code": null,
@@ -2437,7 +2458,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200067866/images/530/1762244222_8806096534601.webp"
   },
@@ -2447,7 +2468,7 @@
    "title": "HP Series 5 Pro IPS Gaming Οθόνη Υπολογιστή 27\" QHD 2560x1440 5ms GTG",
    "url": "https://shopflix.gr/p/SF-200084802/hp-series-5-pro-ips-gaming-othone-upologiste-27-qhd-2560x1440-5ms-gtg",
    "price": 418.1,
-   "shopCount": 5,
+   "shopCount": 6,
    "brand": "HP",
    "chip": "",
    "code": null,
@@ -2458,7 +2479,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200084802/images/530/1762244224_0198122920570.webp"
   },
@@ -2467,8 +2488,8 @@
    "source": "shopflix",
    "title": "Philips 2000 Series IPS Οθόνη Υπολογιστή 27\" QHD 2560x1440",
    "url": "https://shopflix.gr/p/SF-200107895/philips-2000-series-ips-othone-upologiste-27-qhd-2560x1440",
-   "price": 142.7,
-   "shopCount": 10,
+   "price": 136.99,
+   "shopCount": 11,
    "brand": "Philips",
    "chip": "",
    "code": null,
@@ -2479,7 +2500,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200107895/images/530/1763740328_8721038004472.webp"
   },
@@ -2500,7 +2521,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200263510/images/530/1766151267_stocktools_3322580.webp"
   },
@@ -2521,7 +2542,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200779011/images/530/1770990430_4711404024702.webp"
   },
@@ -2530,7 +2551,7 @@
    "source": "shopflix",
    "title": "Philips 3000 Series IPS Οθόνη Υπολογιστή 27\" QHD 2560x1440 4ms GTG",
    "url": "https://shopflix.gr/p/SF-200903323/philips-3000-series-ips-othone-upologiste-27-qhd-2560x1440-4ms-gtg",
-   "price": 253.55,
+   "price": 253.47,
    "shopCount": 3,
    "brand": "Philips",
    "chip": "",
@@ -2542,30 +2563,9 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200903324/images/530/1772807862_8721038002423.webp"
-  },
-  {
-   "id": "shopflix:SF-200944586",
-   "source": "shopflix",
-   "title": "LG UltraGear IPS HDR Gaming Οθόνη Υπολογιστή 27\" QHD 2560x1440 300Hz 1ms GTG",
-   "url": "https://shopflix.gr/p/SF-200944586/lg-ultragear-ips-hdr-gaming-othone-upologiste-27-qhd-2560x1440-300hz-1ms-gtg",
-   "price": 375.61,
-   "shopCount": 2,
-   "brand": "LG",
-   "chip": "",
-   "code": null,
-   "size": 27.0,
-   "height": 1440,
-   "width": 2560,
-   "hz": 300,
-   "panel": "IPS",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
-   "reject": "no-identity",
-   "image": "https://cdn.shopflix.gr/products/SFA-200944587/images/530/20260408150937_sf_200944587_28965.webp"
   },
   {
    "id": "shopflix:SF-200948779",
@@ -2584,7 +2584,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200948780/images/530/20260408152143_sf_200948780_30734.webp"
   },
@@ -2605,7 +2605,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200956593/images/530/20260408162258_sf_200956593_19894.webp"
   },
@@ -2626,7 +2626,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200967196/images/530/20260408171859_sf_200967196_40374.webp"
   },
@@ -2647,7 +2647,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200979641/images/530/20260408185608_sf_200979641_51394.webp"
   },
@@ -2668,7 +2668,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200984514/images/530/20260408190448_sf_200984514_59566.webp"
   },
@@ -2689,7 +2689,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-200993867/images/530/20260408202933_sf_200993867_27306.webp"
   },
@@ -2710,7 +2710,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201048435/images/530/20260408215702_sf_201048435_98833.webp"
   },
@@ -2731,7 +2731,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201061473/images/530/20260408221159_sf_201061473_10216.webp"
   },
@@ -2741,7 +2741,7 @@
    "title": "Lenovo ThinkVision VA Οθόνη Υπολογιστή 23.8\" FHD 1920x1080 4ms GTG",
    "url": "https://shopflix.gr/p/SF-201117402/lenovo-thinkvision-va-othone-upologiste-23-8-fhd-1920x1080-4ms-gtg",
    "price": 89.0,
-   "shopCount": 19,
+   "shopCount": 18,
    "brand": "Lenovo",
    "chip": "",
    "code": null,
@@ -2752,7 +2752,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201117403/images/530/20260409022809_sf_201117403_59890.webp"
   },
@@ -2761,7 +2761,7 @@
    "source": "shopflix",
    "title": "Samsung Odyssey G6 IPS Gaming Οθόνη Υπολογιστή 27\" QHD 2560x1440 1ms GTG",
    "url": "https://shopflix.gr/p/SF-201132342/samsung-odyssey-g6-ips-gaming-othone-upologiste-27-qhd-2560x1440-1ms-gtg",
-   "price": 263.14,
+   "price": 262.96,
    "shopCount": 8,
    "brand": "Samsung",
    "chip": "",
@@ -2773,7 +2773,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201132343/images/530/20260409042526_sf_201132343_64340.webp"
   },
@@ -2794,7 +2794,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201149599/images/530/20260409023710_sf_201149599_18816.webp"
   },
@@ -2815,7 +2815,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201151326/images/530/20260409010735_sf_201151326_88749.webp"
   },
@@ -2836,7 +2836,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201247231/images/530/20260424115938_sf_201247231_50887.webp"
   },
@@ -2845,7 +2845,7 @@
    "source": "shopflix",
    "title": "Japannext VA HDR Gaming Οθόνη Υπολογιστή 31.5\" 4K 3840x2160",
    "url": "https://shopflix.gr/p/SF-201344368/japannext-va-hdr-gaming-othone-upologiste-31-5-4k-3840x2160",
-   "price": 398.9,
+   "price": 397.9,
    "shopCount": 1,
    "brand": "Japannext",
    "chip": "",
@@ -2857,7 +2857,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201344369/images/530/20260515155811_sf_201344369_40963.webp"
   },
@@ -2878,7 +2878,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201345233/images/530/20260515154958_sf_201345233_76470.webp"
   },
@@ -2899,7 +2899,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201637155/images/530/20260612133033_sf_201637155_51233.webp"
   },
@@ -2920,7 +2920,7 @@
    "panel": "TN",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201638740/images/530/20260612135102_sf_201638740_77638.webp"
   },
@@ -2941,7 +2941,7 @@
    "panel": "TN",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201660587/images/530/20260612152241_sf_201660587_28205.webp"
   },
@@ -2962,7 +2962,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201704145/images/530/20260612184707_sf_201704145_24765.webp"
   },
@@ -2983,7 +2983,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201814054/images/530/20260626153724_sf_201814054_50336.webp"
   },
@@ -3004,7 +3004,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201816826/images/530/20260626154403_sf_201816826_68608.webp"
   },
@@ -3025,7 +3025,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201922171/images/530/20260717134411_sf_201922171_19078.webp"
   },
@@ -3046,7 +3046,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201927569/images/530/20260717134919_sf_201927569_91863.webp"
   },
@@ -3067,7 +3067,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-201963171/images/530/20260717143538_sf_201963171_72692.webp"
   },
@@ -3088,7 +3088,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202027409/images/530/20260717155820_sf_202027409_11690.webp"
   },
@@ -3109,7 +3109,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202027788/images/530/20260717160921_sf_202027788_74818.webp"
   },
@@ -3130,7 +3130,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202027927/images/530/20260717160938_sf_202027927_72197.webp"
   },
@@ -3151,7 +3151,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202028644/images/530/20260717161130_sf_202028644_96987.webp"
   },
@@ -3161,7 +3161,7 @@
    "title": "Gigabyte IPS HDR Gaming Οθόνη Υπολογιστή 23.8\" FHD 1920x1080 144Hz",
    "url": "https://shopflix.gr/p/SF-202084681/gigabyte-ips-hdr-gaming-othone-upologiste-23-8-fhd-1920x1080-144hz",
    "price": 110.69,
-   "shopCount": 5,
+   "shopCount": 4,
    "brand": "Gigabyte",
    "chip": "",
    "code": null,
@@ -3172,7 +3172,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202084684/images/530/20260717155937_sf_202084684_52407.webp"
   },
@@ -3193,7 +3193,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202084799/images/530/20260717161228_sf_202084799_63466.webp"
   },
@@ -3202,7 +3202,7 @@
    "source": "shopflix",
    "title": "Zeuslap Φορητή Οθόνη Υπολογιστή 15.6\" FHD 1920x1080 4ms GTG",
    "url": "https://shopflix.gr/p/SF-202126214/zeuslap-phorete-othone-upologiste-15-6-fhd-1920x1080-4ms-gtg",
-   "price": 65.97,
+   "price": 66.01,
    "shopCount": 7,
    "brand": "Zeuslap",
    "chip": "",
@@ -3214,7 +3214,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202126219/images/530/20260731091924_sf_202126219_88242.webp"
   },
@@ -3223,8 +3223,8 @@
    "source": "shopflix",
    "title": "Zeuslap IPS Φορητή Οθόνη Υπολογιστή 18.5\" FHD 1920x1080 4ms GTG",
    "url": "https://shopflix.gr/p/SF-202144318/zeuslap-ips-phorete-othone-upologiste-18-5-fhd-1920x1080-4ms-gtg",
-   "price": 138.87,
-   "shopCount": 4,
+   "price": 137.24,
+   "shopCount": 6,
    "brand": "Zeuslap",
    "chip": "",
    "code": null,
@@ -3235,7 +3235,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202144320/images/530/20260731094519_sf_202144320_18062.webp"
   },
@@ -3244,7 +3244,7 @@
    "source": "shopflix",
    "title": "Zeuslap IPS Touch Φορητή Οθόνη Υπολογιστή 22\" QHD 2560x1440",
    "url": "https://shopflix.gr/p/SF-202260180/zeuslap-ips-touch-phorete-othone-upologiste-22-qhd-2560x1440",
-   "price": 345.86,
+   "price": 364.74,
    "shopCount": 6,
    "brand": "Zeuslap",
    "chip": "",
@@ -3256,7 +3256,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202260183/images/530/20260731141703_sf_202260183_79054.webp"
   },
@@ -3265,7 +3265,7 @@
    "source": "shopflix",
    "title": "Minix Φορητή Οθόνη Υπολογιστή 16\" FHD 1920x1200 Ασημί",
    "url": "https://shopflix.gr/p/SF-202260421/minix-phorete-othone-upologiste-16-fhd-1920x1200-asemi",
-   "price": 206.66,
+   "price": 208.38,
    "shopCount": 6,
    "brand": "Minix",
    "chip": "",
@@ -3277,7 +3277,7 @@
    "panel": null,
    "colour": "silver",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202260426/images/530/20260731121029_sf_202260426_15301.webp"
   },
@@ -3298,7 +3298,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202321452/images/530/20260731110207_sf_202321452_45920.webp"
   },
@@ -3307,7 +3307,7 @@
    "source": "shopflix",
    "title": "Zeuslap IPS Φορητή Οθόνη Υπολογιστή 16\" QHD 2560x1600 3ms GTG",
    "url": "https://shopflix.gr/p/SF-202334800/zeuslap-ips-phorete-othone-upologiste-16-qhd-2560x1600-3ms-gtg",
-   "price": 206.15,
+   "price": 208.31,
    "shopCount": 6,
    "brand": "Zeuslap",
    "chip": "",
@@ -3319,7 +3319,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202334803/images/530/20260731141656_sf_202334803_94228.webp"
   },
@@ -3328,7 +3328,7 @@
    "source": "shopflix",
    "title": "Zeuslap IPS HDR Φορητή Οθόνη Υπολογιστή 15.6\" FHD 1920x1080 Ασημί",
    "url": "https://shopflix.gr/p/SF-202335476/zeuslap-ips-hdr-phorete-othone-upologiste-15-6-fhd-1920x1080-asemi",
-   "price": 131.59,
+   "price": 149.56,
    "shopCount": 7,
    "brand": "Zeuslap",
    "chip": "",
@@ -3340,7 +3340,7 @@
    "panel": "IPS",
    "colour": "silver",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202335481/images/530/20260731132911_sf_202335481_33692.webp"
   },
@@ -3361,7 +3361,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202336550/images/530/20260731141406_sf_202336550_61567.webp"
   },
@@ -3371,7 +3371,7 @@
    "title": "Philips IPS HDR Οθόνη Υπολογιστή 23.8\" FHD 1920x1080 260Hz 1ms GTG",
    "url": "https://shopflix.gr/p/SF-202338099/philips-ips-hdr-othone-upologiste-23-8-fhd-1920x1080-260hz-1ms-gtg",
    "price": 104.89,
-   "shopCount": 19,
+   "shopCount": 18,
    "brand": "Philips",
    "chip": "",
    "code": null,
@@ -3382,7 +3382,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202338103/images/530/20260731111135_sf_202338103_80536.webp"
   },
@@ -3403,7 +3403,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202338252/images/530/20260731121052_sf_202338252_36518.webp"
   },
@@ -3424,7 +3424,7 @@
    "panel": "IPS",
    "colour": "silver",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202342392/images/530/20260731114954_sf_202342392_66035.webp"
   },
@@ -3434,7 +3434,7 @@
    "title": "Zeuslap IPS Φορητή Οθόνη Υπολογιστή 15.6\" FHD 1920x1080 3ms GTG",
    "url": "https://shopflix.gr/p/SF-202396179/zeuslap-ips-phorete-othone-upologiste-15-6-fhd-1920x1080-3ms-gtg",
    "price": 75.33,
-   "shopCount": 7,
+   "shopCount": 6,
    "brand": "Zeuslap",
    "chip": "",
    "code": null,
@@ -3445,7 +3445,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202396184/images/530/20260731112921_sf_202396184_48574.webp"
   },
@@ -3454,8 +3454,8 @@
    "source": "shopflix",
    "title": "Zeuslap IPS Touch Φορητή Οθόνη Υπολογιστή 16\" QHD 2560x1600 144Hz",
    "url": "https://shopflix.gr/p/SF-202398345/zeuslap-ips-touch-phorete-othone-upologiste-16-qhd-2560x1600-144hz",
-   "price": 249.54,
-   "shopCount": 4,
+   "price": 231.61,
+   "shopCount": 5,
    "brand": "Zeuslap",
    "chip": "",
    "code": null,
@@ -3466,7 +3466,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202398348/images/530/20260731122655_sf_202398348_69928.webp"
   },
@@ -3487,7 +3487,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202462856/images/530/20260821061949_sf_202462856_58089.webp"
   },
@@ -3508,7 +3508,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202477178/images/530/20260821064145_sf_202477178_59987.webp"
   },
@@ -3529,7 +3529,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202477678/images/530/20260821064143_sf_202477678_36384.webp"
   },
@@ -3550,7 +3550,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "drop": 43,
    "image": "https://cdn.shopflix.gr/products/SFA-202485433/images/530/20260821070116_sf_202485433_31399.webp"
@@ -3572,7 +3572,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202486115/images/530/20260821071243_sf_202486115_54609.webp"
   },
@@ -3593,7 +3593,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202506399/images/530/20260821070136_sf_202506399_99413.webp"
   },
@@ -3614,7 +3614,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202509452/images/530/20260821075619_sf_202509452_87599.webp"
   },
@@ -3635,7 +3635,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202515270/images/530/20260821073141_sf_202515270_45440.webp"
   },
@@ -3656,7 +3656,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202533092/images/530/20260821083805_sf_202533092_31282.webp"
   },
@@ -3677,7 +3677,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202558056/images/530/20260821072749_sf_202558056_99349.webp"
   },
@@ -3698,7 +3698,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202596938/images/530/20260821071719_sf_202596938_11736.webp"
   },
@@ -3719,7 +3719,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202753480/images/530/20260910150857_sf_202753480_91352.webp"
   },
@@ -3740,7 +3740,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202754482/images/530/20260910150847_sf_202754482_99744.webp"
   },
@@ -3761,7 +3761,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202782977/images/530/20260910155952_sf_202782977_30368.webp"
   },
@@ -3782,7 +3782,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202807548/images/530/20260910170503_sf_202807548_60522.webp"
   },
@@ -3803,7 +3803,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202866253/images/530/20260910170535_sf_202866253_39526.webp"
   },
@@ -3824,7 +3824,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202914480/images/530/20260924131657_sf_202914480_71996.webp"
   },
@@ -3845,7 +3845,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202923108/images/530/20260924132249_sf_202923108_88209.webp"
   },
@@ -3866,7 +3866,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202923678/images/530/20260924135615_sf_202923678_96569.webp"
   },
@@ -3887,7 +3887,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202927364/images/530/20260924135540_sf_202927364_27391.webp"
   },
@@ -3908,7 +3908,7 @@
    "panel": null,
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202972223/images/530/20261001104127_grodysseyg427g40bls27bg400euxen535294937.webp"
   },
@@ -3929,9 +3929,30 @@
    "panel": "OLED",
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-202972966/images/530/20261007074820_samsung_ls27hg702suxen.webp"
+  },
+  {
+   "id": "shopflix:SF-202972983",
+   "source": "shopflix",
+   "title": "HP Series 5 Pro QHD IPS 27\" Gaming Οθόνη Υπολογιστή με Χρόνο Απόκρισης 5ms GTG",
+   "url": "https://shopflix.gr/p/SF-202972983/hp-series-5-pro-qhd-ips-27-gaming-othoni-ypologisti-me-chrono-apokrisis-5ms-gtg",
+   "price": 476.43,
+   "shopCount": 1,
+   "brand": "HP",
+   "chip": "",
+   "code": null,
+   "size": 27.0,
+   "height": 1440,
+   "width": null,
+   "hz": null,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
+   "reject": "no-identity",
+   "image": "https://cdn.shopflix.gr/products/SFA-202972983/images/530/20261007083422_hp_series_5_pro_27inch_qhd_usb_c_monitor_527pu_jetblack_catalog_scrnsh_whitebg_frontleft_m2855375.webp"
   },
   {
    "id": "shopflix:SF-203063442",
@@ -3950,7 +3971,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203063442/images/530/00002608552780_sf_203063442_2608552780.webp"
   },
@@ -3971,7 +3992,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203104549/images/530/00004460140313_sf_203104549_4460140313.webp"
   },
@@ -3992,9 +4013,30 @@
    "panel": "OLED",
    "colour": "silver",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203150438/images/530/00001830964993_sf_203150438_1830964993.webp"
+  },
+  {
+   "id": "shopflix:SF-203150440",
+   "source": "shopflix",
+   "title": "Philips 3000 Series IPS Οθόνη Υπολογιστή 27\" QHD 2560x1440 4ms GTG",
+   "url": "https://shopflix.gr/p/SF-203150440/philips-3000-series-ips-othone-upologiste-27-qhd-2560x1440-4ms-gtg",
+   "price": 555.34,
+   "shopCount": 1,
+   "brand": "Philips",
+   "chip": "",
+   "code": null,
+   "size": 27.0,
+   "height": 1440,
+   "width": 2560,
+   "hz": null,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
+   "reject": "no-identity",
+   "image": "https://cdn.shopflix.gr/products/SFA-203150440/images/530/00003324944192_sf_203150440_3324944192.webp"
   },
   {
    "id": "shopflix:SF-203289772",
@@ -4013,7 +4055,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203289772/images/530/00002503026550_sf_203289772_2503026550.webp"
   },
@@ -4034,7 +4076,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203323358/images/530/00005526784566_sf_203323358_5526784566.webp"
   },
@@ -4055,7 +4097,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203386782/images/530/00009543612128_sf_203386782_9543612128.webp"
   },
@@ -4076,7 +4118,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203405901/images/530/00004723210947_sf_203405901_4723210947.webp"
   },
@@ -4097,7 +4139,7 @@
    "panel": "IPS",
    "colour": "silver",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203422891/images/530/00005266894218_sf_203422891_5266894218.webp"
   },
@@ -4118,7 +4160,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203456410/images/530/00001376647214_sf_203456410_1376647214.webp"
   },
@@ -4127,7 +4169,7 @@
    "source": "shopflix",
    "title": "Rampage IPS Οθόνη Υπολογιστή 27\" QHD 2560x1440 1ms GTG",
    "url": "https://shopflix.gr/p/SF-203470906/rampage-ips-othone-upologiste-27-qhd-2560x1440-1ms-gtg",
-   "price": 376.9,
+   "price": 292.9,
    "shopCount": 1,
    "brand": "Rampage",
    "chip": "",
@@ -4139,7 +4181,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203470906/images/530/00008621264651_sf_203470906_8621264651.webp"
   },
@@ -4160,7 +4202,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203509187/images/530/00006935690325_sf_203509187_6935690325.webp"
   },
@@ -4181,7 +4223,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203509487/images/530/00004485685445_sf_203509487_4485685445.webp"
   },
@@ -4202,7 +4244,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "drop": 43,
    "image": "https://cdn.shopflix.gr/products/SFA-203524772/images/530/00005786567380_sf_203524772_5786567380.webp"
@@ -4224,7 +4266,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "drop": 43,
    "image": "https://cdn.shopflix.gr/products/SFA-203531290/images/530/00005789058988_sf_203531290_5789058988.webp"
@@ -4246,7 +4288,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203555724/images/530/00005161833192_sf_203555724_5161833192.webp"
   },
@@ -4267,7 +4309,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203641853/images/530/00003870108738_sf_203641853_3870108738.webp"
   },
@@ -4288,7 +4330,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "no-identity",
    "image": "https://cdn.shopflix.gr/products/SFA-203641857/images/530/00006093974720_sf_203641857_6093974720.webp"
   },
@@ -7819,7 +7861,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg11/7vTOr/1PoZS0_SX533Y400/1675683672/aevision-ae-led19a-monitor-cctv-19-led-full-hd-me-vga-hdmi-kai-rca.webp"
   },
@@ -7840,7 +7882,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg49/c9p8B/1TPQCM_SX396Y297/1741188332/swit-bm-h215-215-4k-input-fhd-broadcast-monitor.webp"
   },
@@ -7861,7 +7903,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg59/dVuKn/1VKGGr_SX600Y450/1769511151/teamgee-laptop-monitor-extension-proektash-othonhs-14-inch-fhd-1080p-ips-suitable-for-mac-wins-android.webp"
   },
@@ -7871,7 +7913,7 @@
    "title": "Asus ZenScreen MB14AC IPS Φορητό Monitor 14\" 1920x1080 FHD 60Hz 5ms",
    "url": "https://www.bestprice.gr/item/2156378356/asus-zenscreen-mb14ac-ips-forito-monitor-14-1920x1080-fhd-60hz-5ms.html",
    "price": 128.0,
-   "shopCount": 36,
+   "shopCount": 35,
    "brand": "Asus",
    "chip": "",
    "code": "MB14AC",
@@ -7882,7 +7924,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg29/f3mih/1Xz6N0_SX900Y675/1796304238/asus-zenscreen-mb14ac-ips-forhto-monitor-14-1920x1080-fhd-60hz-5ms.webp"
   },
@@ -7892,7 +7934,7 @@
    "title": "Lenovo ThinkVision M14t IPS Φορητό Monitor 14\" 1920x1080 FHD 60Hz",
    "url": "https://www.bestprice.gr/item/2156380102/lenovo-thinkvision-m14t-ips-forito-monitor-14-1920x1080-fhd-60hz.html",
    "price": 329.0,
-   "shopCount": 6,
+   "shopCount": 5,
    "brand": "Lenovo",
    "chip": "",
    "code": "M14T",
@@ -7903,7 +7945,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg39/ep4oL/1XAS55_SX854Y641/1796724355/lenovo-thinkvision-m14t-ips-forhto-monitor-14-1920x1080-fhd-60hz.webp"
   },
@@ -7924,7 +7966,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg34/2lXVNE/1TgBTf_SX698Y524/1732790213/hp-e14-g4-ips-forhto-monitor-14-1920x1080-fhd-5ms.webp"
   },
@@ -7945,7 +7987,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg25/2lZaUV/1SDMWq_SX900Y675/1723537902/asus-proart-pa148ctv-ips-forhto-monitor-14-1920x1080-fhd-60hz-5ms.webp"
   },
@@ -7966,7 +8008,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg24/fi9KM/1Xa78Q_SX512Y384/1790347392/mobile-pixels-duex-plus-monitor-133-1920x1080-fhd-60hz.webp"
   },
@@ -7987,7 +8029,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg35/fiGyv/1Xaf66_SX574Y431/1790377974/mobile-pixels-duex-max-forhto-monitor-141-1920x1080-fhd-60hz.webp"
   },
@@ -7997,7 +8039,7 @@
    "title": "Asus ProArt PA147CDV IPS Monitor 14\" 1920x550 60Hz 5ms",
    "url": "https://www.bestprice.gr/item/2158319154/asus-proart-pa147cdv-ips-monitor-14-1920x550-60hz-5ms.html",
    "price": 602.5,
-   "shopCount": 2,
+   "shopCount": 3,
    "brand": "Asus",
    "chip": "",
    "code": "PA147CDV",
@@ -8008,7 +8050,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg55/awOV1/1XyEe7_SX450Y338/1796194443/asus-proart-pa147cdv-ips-monitor-14-1920x550-60hz-5ms-90lm0720-b01170.webp"
   },
@@ -8029,7 +8071,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg41/8V9NL/1WGIFZ_SX714Y536/1783341835/verbatim-pmt-14-ips-hdr-forhto-monitor-14-1920x1080-fhd-60hz-6ms.webp"
   },
@@ -8039,7 +8081,7 @@
    "title": "Verbatim PM-14 IPS HDR Φορητό Monitor 14\" 1920x1080 FHD 60Hz 6ms",
    "url": "https://www.bestprice.gr/item/2158466065/verbatim-pm-14-ips-hdr-forito-monitor-14-1920x1080-fhd-60hz-6ms.html",
    "price": 105.07,
-   "shopCount": 18,
+   "shopCount": 17,
    "brand": "Verbatim",
    "chip": "",
    "code": "PM14",
@@ -8050,7 +8092,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg48/cwB8I/1WGIFZ_SX605Y454/1783341835/verbatim-pm-14-ips-hdr-forhto-monitor-14-1920x1080-fhd-60hz-6ms.webp"
   },
@@ -8071,7 +8113,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg41/fKBsd/1XAydH_SX900Y675/1796648009/powertech-pt-1108-ips-monitor-8-1024x768-70hz-8ms.webp"
   },
@@ -8081,7 +8123,7 @@
    "title": "Lenovo ThinkVision M14D IPS Φορητό Monitor 14\" 2240x1400 60Hz 6ms",
    "url": "https://www.bestprice.gr/item/2159337647/lenovo-thinkvision-m14d-ips-forito-monitor-14-2240x1400-60hz-6ms.html",
    "price": 257.74,
-   "shopCount": 27,
+   "shopCount": 26,
    "brand": "Lenovo",
    "chip": "",
    "code": "M14D",
@@ -8092,7 +8134,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg47/2m8mmz/1RrWp3_SX450Y338/1705938001/lenovo-thinkvision-m14d-ips-forhto-monitor-14-2240x1400-60hz-6ms-63aauat6wl.webp"
   },
@@ -8113,7 +8155,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg37/2mamlD/1SyJXB_SX554Y416/1722334803/benq-gw2490t-ips-tv-monitor-238-1920x1080-fhd-100hz-5ms.webp"
   },
@@ -8123,7 +8165,7 @@
    "title": "Asus ZenScreen Duo MQ149CD OLED HDR Φορητό Monitor 14\" 1920x1200 FHD 60Hz 1ms",
    "url": "https://www.bestprice.gr/item/2160831849/asus-zenscreen-duo-mq149cd-oled-hdr-forito-monitor-14-1920x1200-fhd-60hz-1ms.html",
    "price": 476.75,
-   "shopCount": 34,
+   "shopCount": 32,
    "brand": "Asus",
    "chip": "",
    "code": "MQ149CD",
@@ -8134,7 +8176,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg41/2meD4B/1UwWeX_SX450Y338/1751458023/asus-zenscreen-duo-mq149cd-oled-hdr-forhto-monitor-14-1920x1200-fhd-60hz-1ms.webp"
   },
@@ -8144,7 +8186,7 @@
    "title": "Dell Pro P1425 Plus IPS Φορητό Monitor 14\" 1920x1200 FHD 60Hz 7ms",
    "url": "https://www.bestprice.gr/item/2160831851/dell-pro-p1425-plus-ips-forito-monitor-14-1920x1200-fhd-60hz-7ms.html",
    "price": 219.85,
-   "shopCount": 36,
+   "shopCount": 35,
    "brand": "Dell",
    "chip": "",
    "code": "P1425",
@@ -8155,7 +8197,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg43/2meD4D/1UwWeX_SX900Y675/1751458023/dell-pro-p1425-plus-ips-forhto-monitor-14-1920x1200-fhd-60hz-7ms.webp"
   },
@@ -8164,7 +8206,7 @@
    "source": "bestprice",
    "title": "Arzopa A3C Pro OLED HDR Φορητό Monitor 13.3\" 1920x1080 FHD 60Hz 1ms",
    "url": "https://www.bestprice.gr/item/2160879933/arzopa-a3c-pro-oled-hdr-forito-monitor-13-3-1920x1080-fhd-60hz-1ms.html",
-   "price": 112.99,
+   "price": 114.82,
    "shopCount": 24,
    "brand": "Arzopa",
    "chip": "",
@@ -8176,7 +8218,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg61/2mePA9/1UCJmK_SX450Y338/1752838502/arzopa-a3c-pro-oled-hdr-forhto-monitor-133-1920x1080-fhd-60hz-1ms-5907085524689.webp"
   },
@@ -8197,7 +8239,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg21/2mmXKl/1V9Int_SX410Y308/1760699527/uperfect-ustation-z14-s-ips-hdr-forhto-monitor-14-2240x1400-60hz-25ms-m140g13.webp"
   },
@@ -8206,7 +8248,7 @@
    "source": "bestprice",
    "title": "Verbatim Light Series 32400 IPS Φορητό Monitor 14\" 1920x1080 FHD 60Hz 20ms",
    "url": "https://www.bestprice.gr/item/2162858141/verbatim-light-series-32400-ips-forito-monitor-14-1920x1080-fhd-60hz-20ms.html",
-   "price": 111.66,
+   "price": 113.47,
    "shopCount": 12,
    "brand": "Verbatim",
    "chip": "",
@@ -8218,7 +8260,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg48/dvcli/1WGIFZ_SX729Y547/1783341835/verbatim-light-series-32400-ips-forhto-monitor-14-1920x1080-fhd-60hz-20ms-ver60105-32400.webp"
   },
@@ -8239,7 +8281,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg27/ebd6H/1WCm1q_SX609Y457/1782301440/blackview-dcm6-dual-ips-forhto-monitor-14-1920x1080-fhd-60hz-1v1blv-dcm6-6931548325642.webp"
   },
@@ -8260,7 +8302,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg38/dKQjs/1WanHX_SX450Y338/1775634737/blackview-scm6-ips-forhto-monitor-14-1920x1080-fhd-60hz-1v1blv-scm6-6931548325635.webp"
   },
@@ -8269,7 +8311,7 @@
    "source": "bestprice",
    "title": "Verbatim Touchscreen Monitor + Power Bank 5000mAh IPS HDR Φορητό Monitor 13.3\" 1920x1200 FHD 60Hz 6ms",
    "url": "https://www.bestprice.gr/item/2163394049/verbatim-touchscreen-monitor-plus-power-bank-5000mah-ips-hdr-forito-monitor-13-3-1920x1200-fhd-60hz-6ms.html",
-   "price": 181.72,
+   "price": 181.73,
    "shopCount": 4,
    "brand": "Verbatim",
    "chip": "",
@@ -8281,7 +8323,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg1/2mpnCp/1VvOvL_SX450Y338/1765966321/verbatim-touchscreen-monitor-power-bank-5000mah-ips-hdr-forhto-monitor-133-1920x1200-fhd-60hz-6ms-32087.webp"
   },
@@ -8302,7 +8344,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg19/ftzB9/1XlJ14_SX478Y359/1793114590/vevor-dr145-ips-forhto-monitor-14-1920x1200-fhd-60hz-bxsdnxsq14ycza95cv2.webp"
   },
@@ -8323,7 +8365,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg57/2mpEx3/1VFAD8_SX450Y338/1768296242/vevor-dr145-dual-ips-forhto-monitor-14-1920x1200-fhd-60hz-bxsdnxsq14ycaki6cv2.webp"
   },
@@ -8344,7 +8386,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg26/2mq25c/1VKJqj_SX675Y506/1769521683/verbatim-touchscreen-monitor-power-bank-5000mah-ips-hdr-forhto-monitor-14-1920x1080-fhd-60hz-6ms-32088.webp"
   },
@@ -8365,7 +8407,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg12/2mqWHG/1W10ar_SX529Y397/1773399295/iiyama-pos-tf1215mc-b2-ips-forhto-monitor-12-1920x1080-fhd-60hz-14ms-4948570118007.webp"
   },
@@ -8386,7 +8428,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg44/etfUE/1XcwF0_SX398Y299/1790922142/extralink-smart-life-s350-2-screen-ips-forhto-monitor-133-1920x1200-fhd-60hz-ex21557.webp"
   },
@@ -8407,7 +8449,7 @@
    "panel": null,
    "colour": "white",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg30/2mrgU6/1W66qB_SX450Y338/1774615001/corsair-xeneon-edge-ultrawide-ahva-forhto-monitor-145-2560x720-60hz-white-cc-9011311-ww.webp"
   },
@@ -8428,7 +8470,7 @@
    "panel": null,
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg31/2mrgU7/1W66qq_SX450Y338/1774614990/corsair-xeneon-edge-ultrawide-ahva-forhto-monitor-145-2560x720-60hz-black-cc-9011306-ww.webp"
   },
@@ -8437,7 +8479,7 @@
    "source": "bestprice",
    "title": "Lian Li US88v1 Ultrawide IPS Φορητό Monitor 8.8\" 1920x480 60Hz Black",
    "url": "https://www.bestprice.gr/item/2163855693/lian-li-us88v1-ultrawide-ips-forito-monitor-8-8-1920x480-60hz-black.html",
-   "price": 86.5,
+   "price": 86.22,
    "shopCount": 5,
    "brand": "Lian",
    "chip": "",
@@ -8449,7 +8491,7 @@
    "panel": "IPS",
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg13/2mrjIh/1W7v94_SX659Y494/1774948342/lian-li-us88v1-ultrawide-ips-forhto-monitor-88-1920x480-60hz-black-4718466020550.webp"
   },
@@ -8470,16 +8512,16 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
-   "image": "https://bbpcdn.pstatic.gr/bpimg56/fgHws/1Xylav_SX475Y356/1796121183/blackview-scm5-ips-forhto-monitor-14-1920x1080-fhd-60hz.webp"
+   "image": "https://bbpcdn.pstatic.gr/bpimg56/fgHws/1XBAqz_SX475Y356/1796894823/blackview-scm5-ips-forhto-monitor-14-1920x1080-fhd-60hz.webp"
   },
   {
    "id": "bestprice:2164029179",
    "source": "bestprice",
    "title": "HP Series 5 Pro 514pn IPS Φορητό Monitor 14.36\" 2560x1600 QHD 75Hz 7ms",
    "url": "https://www.bestprice.gr/item/2164029179/hp-series-5-pro-514pn-ips-forito-monitor-14-36-2560x1600-qhd-75hz-7ms.html",
-   "price": 332.22,
+   "price": 332.0,
    "shopCount": 5,
    "brand": "HP",
    "chip": "",
@@ -8491,7 +8533,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg59/2ms2Qr/1Wq2VV_SX450Y338/1779368127/hp-series-5-pro-514pn-ips-forhto-monitor-1436-2560x1600-qhd-75hz-7ms-b88jwaaabb.webp"
   },
@@ -8500,8 +8542,8 @@
    "source": "bestprice",
    "title": "Lian Li US88v1 Ultrawide IPS Φορητό Monitor 8.8\" 1920x480 60Hz White",
    "url": "https://www.bestprice.gr/item/2164038236/lian-li-us88v1-ultrawide-ips-forito-monitor-8-8-1920x480-60hz-white.html",
-   "price": 79.48,
-   "shopCount": 25,
+   "price": 80.95,
+   "shopCount": 24,
    "brand": "Lian",
    "chip": "",
    "code": "US88V1",
@@ -8512,7 +8554,7 @@
    "panel": "IPS",
    "colour": "white",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg28/2ms5cw/1Wrr8i_SX900Y675/1779699478/lian-li-us88v1-ultrawide-ips-forhto-monitor-88-1920x480-60hz-white-4718466020567.webp"
   },
@@ -8533,7 +8575,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg30/2msyNU/1WBDPA_SX526Y395/1782131570/minix-sf10t-ips-hdr-forhto-monitor-105-1920x1080-fhd-60hz-25ms.webp"
   },
@@ -8554,7 +8596,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg31/2msyNV/1WBDPA_SX575Y431/1782131570/zeuslap-ol133ed-oled-hdr-forhto-monitor-133-1920x1080-fhd-60hz-1ms-6974065451890.webp"
   },
@@ -8563,8 +8605,8 @@
    "source": "bestprice",
    "title": "ZEUSLAP Z10T IPS Φορητό Monitor 10.5\" 1920x1080 FHD 60Hz 3ms",
    "url": "https://www.bestprice.gr/item/2164157149/zeuslap-z10t-ips-forito-monitor-10-5-1920x1080-fhd-60hz-3ms.html",
-   "price": 129.0,
-   "shopCount": 6,
+   "price": 128.86,
+   "shopCount": 7,
    "brand": "Zeuslap",
    "chip": "",
    "code": "Z10T",
@@ -8575,7 +8617,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg29/2msA8t/1WBYJL_SX601Y451/1782211933/zeuslap-z10t-ips-forhto-monitor-105-1920x1080-fhd-60hz-3ms.webp"
   },
@@ -8596,7 +8638,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg36/2msA8A/1WBYJN_SX611Y458/1782211935/zeuslap-z14-lite-ips-hdr-forhto-monitor-14-1920x1200-fhd-60hz-4ms-z14lite.webp"
   },
@@ -8617,7 +8659,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg29/2msAcB/1WBZ02_SX505Y379/1782212942/zeuslap-z14p-ips-forhto-monitor-14-1920x1080-fhd-60hz.webp"
   },
@@ -8627,7 +8669,7 @@
    "title": "ZEUSLAP ZB14 Dual IPS Φορητό Monitor 14\" 1920x1080 FHD 60Hz 5ms",
    "url": "https://www.bestprice.gr/item/2164198791/zeuslap-zb14-dual-ips-forito-monitor-14-1920x1080-fhd-60hz-5ms.html",
    "price": 183.77,
-   "shopCount": 4,
+   "shopCount": 7,
    "brand": "Zeuslap",
    "chip": "",
    "code": "ZB14",
@@ -8638,7 +8680,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg20/eJQQQ/1Xocmf_SX751Y563/1793704035/zeuslap-zb14-dual-ips-forhto-monitor-14-1920x1080-fhd-60hz-5ms-ips60hz.webp"
   },
@@ -8659,7 +8701,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg56/fhVqw/1XpQt1_SX450Y338/1794096543/elo-touch-2295l-lcd-forhto-monitor-215-1920x1080-fhd-60hz-22ms-e146083.webp"
   },
@@ -8680,7 +8722,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg50/fGIFQ/1XwpCc_SX874Y656/1795661620/asus-zenscreen-duo-mb14fcd-ips-hdr-forhto-monitor-14-1920x1200-fhd-60hz-5ms.webp"
   },
@@ -8701,7 +8743,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg43/2mt2Nd/1WLPh8_SX711Y533/1784558842/oem-anmite-a140w05-ips-forhto-monitor-14-1920x1200-fhd-60hz-5ms.webp"
   },
@@ -8722,7 +8764,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg57/2mt3G9/1WM929_SX811Y608/1784634793/oem-anmite-a140w04-ips-hdr-forhto-monitor-14-1920x1200-fhd-60hz-6920233414211.webp"
   },
@@ -8731,7 +8773,7 @@
    "source": "bestprice",
    "title": "Blackview DCM6 Pro Dual IPS Φορητό Monitor 14\" 1920x1080 FHD 60Hz",
    "url": "https://www.bestprice.gr/item/2164276401/blackview-dcm6-pro-dual-ips-forito-monitor-14-1920x1080-fhd-60hz.html",
-   "price": 274.0,
+   "price": 273.0,
    "shopCount": 7,
    "brand": "Blackview",
    "chip": "",
@@ -8743,7 +8785,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg49/2mt59T/1WMv67_SX900Y675/1784719607/blackview-dcm6-pro-dual-ips-forhto-monitor-14-1920x1080-fhd-60hz-dcm6probv.webp"
   },
@@ -8764,7 +8806,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg57/fGHgd/1XztdJ_SX818Y614/1796390463/ag-neovo-tx-10-ips-forhto-monitor-101-1280x800-60hz-5ms-tx100011e0100va.webp"
   },
@@ -8785,59 +8827,9 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg22/2mtMwu/1X1FUc_SX455Y341/1788336072/corsair-xeneon-edge-ultrawide-ahva-forhto-monitor-145-2560x720-60hz-atomic-purple-cc-9011337-ww.webp"
-  },
-  {
-   "id": "bestprice:2164454754",
-   "source": "bestprice",
-   "title": "LG UltraGear 45GX950B-B Ultrawide OLED HDR Curved Gaming Monitor 445\" 5120x2160 (WUHD 5K) 165Hz 0.03ms",
-   "url": "https://www.bestprice.gr/item/2164454754/lg-ultragear-45gx950b-b-ultrawide-oled-hdr-curved-gaming-monitor-445-5120x2160-165hz-0-03ms.html",
-   "price": 2179.94,
-   "shopCount": 1,
-   "brand": "LG",
-   "chip": "",
-   "code": "45GX950BB",
-   "size": null,
-   "height": 2160,
-   "width": 5120,
-   "hz": 165,
-   "panel": "OLED",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
-   "reject": "not-monitor",
-   "shipping": null,
-   "total": null,
-   "merchant": null,
-   "gtin": "8806096881347",
-   "pgSize": 445.0,
-   "pgWidth": 5120,
-   "pgHeight": 2160,
-   "pgHz": 165,
-   "pgResponseMs": 0.03,
-   "pgNits": 275,
-   "pgContrast": 1500000,
-   "pgPanel": "OLED",
-   "pgAspect": "21:9",
-   "pgHdr": true,
-   "pgUltrawide": true,
-   "pgCurved": true,
-   "pgVesa": "100x100",
-   "pgConnectors": [
-    "USB",
-    "DisplayPort",
-    "HDMI 2.1"
-   ],
-   "pgFeatures": [
-    "FreeSync",
-    "G-Sync",
-    "Ενσωματωμένα Ηχεία",
-    "USB Hub"
-   ],
-   "pgEnergy": "G",
-   "pgColour": "Μαύρο"
   },
   {
    "id": "bestprice:2164502480",
@@ -8856,7 +8848,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg11/fJ9l9/1XARtu_SX900Y675/1796722024/powertech-pt-1514-lcd-monitor-101-1024x600-hdmi.webp"
   },
@@ -8877,7 +8869,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg57/fij1f/1Xa6Ta_SX805Y604/1790346420/terra-2465w-pv-ips-tv-monitor-238-5ms.webp"
   },
@@ -8898,7 +8890,7 @@
    "panel": null,
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg51/eg4x5/1X9gVI_SX486Y365/1790146690/elo-et1004l-touchscreen-monitor-101-1280x800-60hz-mayro-e968703.webp"
   },
@@ -8919,7 +8911,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg57/2muco9/1XgMeT_SX900Y675/1791935339/elo-2794l-touchscreen-monitor-27-1920x1080-fhd-e493591.webp"
   },
@@ -8940,7 +8932,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg16/fs79S/1Xk80t_SX838Y629/1792733997/ocypus-sigma-es916-ips-monitor-916.webp"
   },
@@ -8961,7 +8953,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg14/fhQR0/1XbPke_SX450Y338/1790755562/mobile-pixels-trio-3-pro-dual-ips-forhto-monitor-141-2240x1400-60hz-101-1004p06.webp"
   },
@@ -8971,7 +8963,7 @@
    "title": "Lenovo ThinkVision M14t Gen 2 IPS Φορητό Monitor 14\" 2240x1400 60Hz 8ms",
    "url": "https://www.bestprice.gr/item/2164721438/lenovo-thinkvision-m14t-gen-2-ips-forito-monitor-14-2240x1400-60hz-8ms.html",
    "price": 307.72,
-   "shopCount": 24,
+   "shopCount": 23,
    "brand": "Lenovo",
    "chip": "",
    "code": "M14T",
@@ -8982,7 +8974,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg14/dEal0/1XwSVS_SX807Y605/1795774316/lenovo-thinkvision-m14t-gen-2-ips-forhto-monitor-14-2240x1400-60hz-8ms-63fduat6wl-197531619877.webp"
   },
@@ -9003,7 +8995,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg22/2mva6i/1XiZTt_SX308Y231/1792464483/elo-touchsystems-1099l-touchscreen-monitor-10-e354792.webp"
   },
@@ -9024,7 +9016,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg59/2mvW1J/1Xp6j8_SX450Y338/1793919106/elo-touchsystems-2799l-othonh-afhs-27-full-hd-e399052.webp"
   },
@@ -9045,7 +9037,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg3/fi6lR/1Xp5wM_SX468Y351/1793916108/elo-touchsystems-e-series-all-in-one-ypologisths-156-e850098.webp"
   },
@@ -9066,7 +9058,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg26/fxZkC/1Xpccf_SX900Y675/1793941743/uperfect-m133j03-ucolor-o-lite-othonh-133.webp"
   },
@@ -9087,7 +9079,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg40/fmIB2/1Xsozg_SX511Y383/1794704282/elo-1093l-touch-monitor-101-1280x800-e321195.webp"
   },
@@ -9108,7 +9100,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg7/fi6zl/1Xsozg_SX469Y352/1794704282/elo-touchsystems-2495l-open-frame-othonh-ypologisth-238-fhd-600nit-e506980.webp"
   },
@@ -9129,7 +9121,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg23/fDls3/1XxcsD_SX447Y336/1795849383/waveshare-116inch-capacitive-touch-display-ips-monitor-116-1768x828-hdmitype-c.webp"
   },
@@ -9137,7 +9129,7 @@
    "id": "bestprice:227077204",
    "source": "bestprice",
    "title": "Οθόνη AG SX-19G 19\" Μαύρη CCTV",
-   "url": "https://www.bestprice.gr/to/227077204/othoni-ag-sx-19g-19-mavri-cctv.html?seq=368",
+   "url": "https://www.bestprice.gr/to/227077204/othoni-ag-sx-19g-19-mavri-cctv.html?seq=384",
    "price": 935.1,
    "shopCount": null,
    "brand": "AG",
@@ -9150,7 +9142,7 @@
    "panel": null,
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://bbpcdn.pstatic.gr/bpimg20/fmN9y/1Xeuhl_SX780Y585/1791389643/othonh-ag-sx-19g-19-mayrh-cctv.webp"
   },
@@ -9171,7 +9163,7 @@
    "panel": null,
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9191,7 +9183,7 @@
    "panel": null,
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9211,7 +9203,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9231,7 +9223,7 @@
    "panel": "IPS",
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9251,7 +9243,7 @@
    "panel": null,
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9271,7 +9263,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9291,7 +9283,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9311,7 +9303,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9331,7 +9323,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9351,7 +9343,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9371,7 +9363,27 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
+   "reject": "not-monitor"
+  },
+  {
+   "id": "eshop:PER.298946",
+   "source": "eshop",
+   "title": "ΟΘΟΝΗ ΦΟΡΗΤΗ ZEUSLAP ZB14 14\" IPS FHD 60HZ",
+   "url": "https://www.e-shop.gr/othoni-foriti-zeuslap-zb14-14-ips-fhd-60hz-p-PER.298946",
+   "price": 253.22,
+   "shopCount": null,
+   "brand": "Zeuslap",
+   "chip": "",
+   "code": "ZB14",
+   "size": 14.0,
+   "height": 1080,
+   "width": null,
+   "hz": 60,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9391,7 +9403,67 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
+   "reject": "not-monitor"
+  },
+  {
+   "id": "eshop:PER.298949",
+   "source": "eshop",
+   "title": "ΟΘΟΝΗ ΦΟΡΗΤΗ ZEUSLAP Z10T 10\" IPS FHD 60HZ",
+   "url": "https://www.e-shop.gr/othoni-foriti-zeuslap-z10t-10-ips-fhd-60hz-p-PER.298949",
+   "price": 122.52,
+   "shopCount": null,
+   "brand": "Zeuslap",
+   "chip": "",
+   "code": "Z10T",
+   "size": 10.0,
+   "height": 1080,
+   "width": null,
+   "hz": 60,
+   "panel": "IPS",
+   "colour": null,
+   "revision": null,
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
+   "reject": "not-monitor"
+  },
+  {
+   "id": "eshop:PER.300223",
+   "source": "eshop",
+   "title": "LIAN-LI TFJB-001 JONSBO DS339 3.3' IPS SECONDARY MONITOR FOR THE DESK - BLACK",
+   "url": "https://www.e-shop.gr/lian-li-tfjb-001-jonsbo-ds339-33-ips-secondary-monitor-for-the-desk-black-p-PER.300223",
+   "price": 31.91,
+   "shopCount": null,
+   "brand": "Lian-li",
+   "chip": "",
+   "code": "TFJB001",
+   "size": 3.3,
+   "height": null,
+   "width": null,
+   "hz": null,
+   "panel": "IPS",
+   "colour": "black",
+   "revision": null,
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
+   "reject": "not-monitor"
+  },
+  {
+   "id": "eshop:PER.300224",
+   "source": "eshop",
+   "title": "LIAN-LI TFJB-002 JONSBO DS339 3.3' IPS SECONDARY MONITOR FOR THE DESK - WHITE",
+   "url": "https://www.e-shop.gr/lian-li-tfjb-002-jonsbo-ds339-33-ips-secondary-monitor-for-the-desk-white-p-PER.300224",
+   "price": 32.55,
+   "shopCount": null,
+   "brand": "Lian-li",
+   "chip": "",
+   "code": "TFJB002",
+   "size": 3.3,
+   "height": null,
+   "width": null,
+   "hz": null,
+   "panel": "IPS",
+   "colour": "white",
+   "revision": null,
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9411,7 +9483,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9431,7 +9503,7 @@
    "panel": null,
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9451,7 +9523,7 @@
    "panel": null,
    "colour": "white",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9471,7 +9543,7 @@
    "panel": "OLED",
    "colour": "grey",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9491,7 +9563,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor"
   },
   {
@@ -9511,7 +9583,7 @@
    "panel": null,
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5095247.jpg"
   },
@@ -9532,7 +9604,7 @@
    "panel": null,
    "colour": "white",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5095255.jpg"
   },
@@ -9553,7 +9625,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5096197.jpg"
   },
@@ -9574,7 +9646,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5096200.jpg"
   },
@@ -9595,7 +9667,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5254469.jpg"
   },
@@ -9616,7 +9688,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5254477.jpg"
   },
@@ -9637,7 +9709,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5318432.jpg"
   },
@@ -9658,7 +9730,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://res.plaisio.gr/Shared/Product/Images/5355699.jpg"
   },
@@ -9679,7 +9751,7 @@
    "panel": "IPS",
    "colour": "black",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-100170054/images/530/gadget_363232.webp"
   },
@@ -9700,7 +9772,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-105180765/images/530/1742572781_4710739596274.webp"
   },
@@ -9710,7 +9782,7 @@
    "title": "Lenovo ThinkVision M14t Gen 2 IPS Monitor 14\" 2240x1400",
    "url": "https://shopflix.gr/p/SF-105193179/lenovo-thinkvision-m14t-gen-2-ips-monitor-14-2240x1400",
    "price": 346.5,
-   "shopCount": 8,
+   "shopCount": 7,
    "brand": "Lenovo",
    "chip": "",
    "code": "M14T",
@@ -9721,7 +9793,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-105193179/images/530/1742572781_0197531619877.webp"
   },
@@ -9742,7 +9814,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-105966660/images/530/1747990885_stocktools_2527660.webp"
   },
@@ -9752,7 +9824,7 @@
    "title": "Asus ZenScreen Fold OLED MQ149CD OLED HDR Φορητό Monitor 14\" FHD 1920x1200",
    "url": "https://shopflix.gr/p/SF-105967718/asus-zenscreen-fold-oled-mq149cd-oled-hdr-phoreto-monitor-14-fhd-1920x1200",
    "price": 617.62,
-   "shopCount": 13,
+   "shopCount": 12,
    "brand": "Asus",
    "chip": "",
    "code": "MQ149CD",
@@ -9763,7 +9835,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-105967718/images/530/1747990885_stocktools_2979161.webp"
   },
@@ -9784,7 +9856,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-106021597/images/530/1747990902_stocktools_2512334.webp"
   },
@@ -9794,7 +9866,7 @@
    "title": "Arzopa A3C Pro OLED HDR Φορητό Monitor 13.3\" FHD 1920x1080",
    "url": "https://shopflix.gr/p/SF-106021906/arzopa-a3c-pro-oled-hdr-phoreto-monitor-13-3-fhd-1920x1080",
    "price": 120.85,
-   "shopCount": 16,
+   "shopCount": 15,
    "brand": "Arzopa",
    "chip": "",
    "code": "A3C",
@@ -9805,7 +9877,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-106021906/images/530/1747990902_5907085524689.webp"
   },
@@ -9826,7 +9898,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-106045266/images/530/1747990909_stocktools_2527659.webp"
   },
@@ -9847,7 +9919,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-106094875/images/530/1748613563_5397184962565.webp"
   },
@@ -9868,7 +9940,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-106599204/images/530/1753966701_stocktools_2645054.webp"
   },
@@ -9889,7 +9961,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-10692634/images/530/images_by_date_2023_October_23_10_fullcat_mains_SF_10692634.jpeg"
   },
@@ -9898,7 +9970,7 @@
    "source": "shopflix",
    "title": "Φορητή Οθόνη Υπολογιστή UPERFECT Ustation Z14-S 14\" 2240x1400",
    "url": "https://shopflix.gr/p/SF-106961409/phorete-othone-upologiste-uperfect-ustation-z14-s-14-2240x1400",
-   "price": 151.1,
+   "price": 154.22,
    "shopCount": 7,
    "brand": "Uperfect",
    "chip": "",
@@ -9910,7 +9982,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-106961409/images/530/1758887684_6926316300358.webp"
   },
@@ -9931,7 +10003,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-12987416/images/530/1722249313_SF_12987416.webp"
   },
@@ -9952,7 +10024,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-13023774/images/530/images_by_date_2023_October_23_10_fullcat_mains_SF_13023774.jpeg"
   },
@@ -9973,7 +10045,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-17534488/images/530/23942495901.jpeg"
   },
@@ -9983,7 +10055,7 @@
    "title": "Verbatim PMT-14 IPS HDR Touch Φορητό Monitor 14\" FHD 1920x1080 με Χρόνο Απόκρισης 6ms GTG",
    "url": "https://shopflix.gr/p/SF-17534491/verbatim-pmt-14-ips-hdr-touch-phoreto-monitor-14-fhd-1920x1080-me-khrono-apokrises-6ms-gtg",
    "price": 177.02,
-   "shopCount": 14,
+   "shopCount": 13,
    "brand": "Verbatim",
    "chip": "",
    "code": "PMT14",
@@ -9994,7 +10066,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-17534491/images/530/23942495918.jpeg"
   },
@@ -10015,7 +10087,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-18189652/images/530/196380023057.jpeg"
   },
@@ -10036,7 +10108,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-200059050/images/530/1762244217_4718755093975.webp"
   },
@@ -10057,7 +10129,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-200077180/images/530/1762244222_stocktools_2528109.webp"
   },
@@ -10078,7 +10150,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-200077196/images/530/1762244222_BXSDNXSQ14YCZA95CV2.webp"
   },
@@ -10099,7 +10171,7 @@
    "panel": "VA",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-200078024/images/530/1762244224_4948570125685.webp"
   },
@@ -10108,7 +10180,7 @@
    "source": "shopflix",
    "title": "Verbatim 32087 Touch Φορητή Οθόνη Υπολογιστή 13.3\" FHD 1920x1200",
    "url": "https://shopflix.gr/p/SF-200101058/verbatim-32087-touch-phorete-othone-upologiste-13-3-fhd-1920x1200",
-   "price": 181.72,
+   "price": 181.73,
    "shopCount": 7,
    "brand": "Verbatim",
    "chip": "",
@@ -10120,7 +10192,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-200101058/images/530/1762244229_023942320876.webp"
   },
@@ -10141,7 +10213,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-200924359/images/530/20260327130905_sf_200924359_51574.webp"
   },
@@ -10162,7 +10234,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-200994984/images/530/20260408193108_sf_200994984_51094.webp"
   },
@@ -10183,7 +10255,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-201041837/images/530/20260409085340_sf_201041837_33576.webp"
   },
@@ -10204,7 +10276,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-201067864/images/530/20260408233913_sf_201067864_63455.webp"
   },
@@ -10214,7 +10286,7 @@
    "title": "Verbatim Light 32400 IPS HDR Touch Φορητή Οθόνη Υπολογιστή 14\" FHD 1920x1080 10ms GTG",
    "url": "https://shopflix.gr/p/SF-201107485/verbatim-light-32400-ips-hdr-touch-phorete-othone-upologiste-14-fhd-1920x1080-10ms-gtg",
    "price": 122.08,
-   "shopCount": 6,
+   "shopCount": 4,
    "brand": "Verbatim",
    "chip": "",
    "code": "LIGHT",
@@ -10225,7 +10297,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-201107486/images/530/20260408234200_sf_201107486_85769.webp"
   },
@@ -10246,7 +10318,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-201395632/images/530/20260527143450_sf_201395632_78132.webp"
   },
@@ -10267,7 +10339,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-201405699/images/530/20260530085114_sf_201405699_18846.webp"
   },
@@ -10288,7 +10360,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-201451638/images/530/20260530113819_sf_201451638_58896.webp"
   },
@@ -10309,7 +10381,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-201489567/images/530/20260530164531_sf_201489567_21102.webp"
   },
@@ -10330,7 +10402,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-201821573/images/530/20260626154249_sf_201821573_97338.webp"
   },
@@ -10351,7 +10423,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202027527/images/530/20260717160848_sf_202027527_47894.webp"
   },
@@ -10372,7 +10444,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202032473/images/530/20260717160650_sf_202032473_20549.webp"
   },
@@ -10393,7 +10465,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202183625/images/530/20260731124800_sf_202183625_65378.webp"
   },
@@ -10414,7 +10486,7 @@
    "panel": "IPS",
    "colour": "silver",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202201933/images/530/20260731101328_sf_202201933_50345.webp"
   },
@@ -10423,7 +10495,7 @@
    "source": "shopflix",
    "title": "Zeuslap IPS Φορητή Οθόνη Υπολογιστή 10\" FHD 1920x1080 Ασημί",
    "url": "https://shopflix.gr/p/SF-202335492/zeuslap-ips-phorete-othone-upologiste-10-fhd-1920x1080-asemi",
-   "price": 113.97,
+   "price": 115.32,
    "shopCount": 7,
    "brand": "Zeuslap",
    "chip": "",
@@ -10435,7 +10507,7 @@
    "panel": "IPS",
    "colour": "silver",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202335494/images/530/20260731132902_sf_202335494_92227.webp"
   },
@@ -10444,7 +10516,7 @@
    "source": "shopflix",
    "title": "Zeuslap OLED Touch Φορητή Οθόνη Υπολογιστή 13.3\" FHD 1920x1080 1ms GTG",
    "url": "https://shopflix.gr/p/SF-202336329/zeuslap-oled-touch-phorete-othone-upologiste-13-3-fhd-1920x1080-1ms-gtg",
-   "price": 239.0,
+   "price": 245.72,
    "shopCount": 6,
    "brand": "Zeuslap",
    "chip": "",
@@ -10456,7 +10528,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202336331/images/530/20260731132907_sf_202336331_30761.webp"
   },
@@ -10465,7 +10537,7 @@
    "source": "shopflix",
    "title": "Minix SF10T IPS HDR Φορητή Οθόνη Υπολογιστή 10.5\" 1920x1280 Ασημί",
    "url": "https://shopflix.gr/p/SF-202381268/minix-sf10t-ips-hdr-phorete-othone-upologiste-10-5-1920x1280-asemi",
-   "price": 124.99,
+   "price": 132.3,
    "shopCount": 7,
    "brand": "Minix",
    "chip": "",
@@ -10477,7 +10549,7 @@
    "panel": "IPS",
    "colour": "silver",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202381272/images/530/20260806124355_sf_202381272_13689.webp"
   },
@@ -10486,8 +10558,8 @@
    "source": "shopflix",
    "title": "Zeuslap Z10T IPS HDR Φορητή Οθόνη Υπολογιστή 10\" 1920x1280",
    "url": "https://shopflix.gr/p/SF-202399204/zeuslap-z10t-ips-hdr-phorete-othone-upologiste-10-1920x1280",
-   "price": 132.77,
-   "shopCount": 6,
+   "price": 132.58,
+   "shopCount": 7,
    "brand": "Zeuslap",
    "chip": "",
    "code": "Z10T",
@@ -10498,7 +10570,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202399208/images/530/20260731132954_sf_202399208_40397.webp"
   },
@@ -10519,7 +10591,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202461212/images/530/20260821061816_sf_202461212_89080.webp"
   },
@@ -10528,7 +10600,7 @@
    "source": "shopflix",
    "title": "Anmite A140W05 IPS Φορητή Οθόνη Υπολογιστή 14\" FHD 1920x1200 Γκρι",
    "url": "https://shopflix.gr/p/SF-202467047/anmite-a140w05-ips-phorete-othone-upologiste-14-fhd-1920x1200-gkri",
-   "price": 87.56,
+   "price": 92.46,
    "shopCount": 7,
    "brand": "Anmite",
    "chip": "",
@@ -10540,7 +10612,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202467047/images/530/20260821062556_sf_202467047_50163.webp"
   },
@@ -10561,7 +10633,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202468894/images/530/20260821062812_sf_202468894_27175.webp"
   },
@@ -10582,7 +10654,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202477558/images/530/20260821064149_sf_202477558_67318.webp"
   },
@@ -10603,7 +10675,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202822555/images/530/20260910173604_sf_202822555_93784.webp"
   },
@@ -10624,7 +10696,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-202920034/images/530/20260924134242_sf_202920034_69306.webp"
   },
@@ -10645,7 +10717,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-203098362/images/530/00002552893547_sf_203098362_2552893547.webp"
   },
@@ -10654,7 +10726,7 @@
    "source": "shopflix",
    "title": "Asus EyeCare VY249HG2 IPS Οθόνη Υπολογιστή 8\" FHD 1920x1080 144Hz 1ms GTG Μπλε",
    "url": "https://shopflix.gr/p/SF-203128232/asus-eyecare-vy249hg2-ips-othone-upologiste-8-fhd-1920x1080-144hz-1ms-gtg-mple",
-   "price": 103.84,
+   "price": 103.23,
    "shopCount": 4,
    "brand": "Asus",
    "chip": "",
@@ -10666,7 +10738,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-203128232/images/530/00005596468731_sf_203128232_5596468731.webp"
   },
@@ -10687,7 +10759,7 @@
    "panel": null,
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-203232465/images/530/00004955808526_sf_203232465_4955808526.webp"
   },
@@ -10708,7 +10780,7 @@
    "panel": "IPS",
    "colour": "white",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-203366719/images/530/00008933077781_sf_203366719_8933077781.webp"
   },
@@ -10729,7 +10801,7 @@
    "panel": "IPS",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-203490589/images/530/00008897159639_sf_203490589_8897159639.webp"
   },
@@ -10750,7 +10822,7 @@
    "panel": "IPS",
    "colour": "silver",
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-203523262/images/530/00006025639265_sf_203523262_6025639265.webp"
   },
@@ -10759,7 +10831,7 @@
    "source": "shopflix",
    "title": "UPERFECT UColor O Lite OLED HDR Φορητή Οθόνη Υπολογιστή 13.3\" 4K 3840x2160 Γκρι",
    "url": "https://shopflix.gr/p/SF-203569119/uperfect-ucolor-o-lite-oled-hdr-phorete-othone-upologiste-13-3-4k-3840x2160-gkri",
-   "price": 264.91,
+   "price": 269.37,
    "shopCount": 6,
    "brand": "Uperfect",
    "chip": "",
@@ -10771,7 +10843,7 @@
    "panel": "OLED",
    "colour": null,
    "revision": null,
-   "scrapedAt": "2026-12-09T22:23:45+00:00",
+   "scrapedAt": "2026-12-10T11:08:41+00:00",
    "reject": "not-monitor",
    "image": "https://cdn.shopflix.gr/products/SFA-203569119/images/530/00007433715550_sf_203569119_7433715550.webp"
   },
