@@ -57412,9 +57412,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 69.5,
    "pressureMm": 2.6,
-   "shipping": 2.9,
-   "total": 25.8,
-   "merchant": "Metrostore"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2160061075",
@@ -68836,9 +68836,9 @@
    "connector": "3-pin",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 0.0,
-   "total": 16.41,
-   "merchant": "Cableworks"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:17815810",
@@ -87496,9 +87496,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 1.9,
-   "total": 43.8,
-   "merchant": "e-Gate"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2160786421",
@@ -91567,9 +91567,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 3.0,
-   "total": 33.0,
-   "merchant": "t-Support"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2164447162",
@@ -92008,9 +92008,9 @@
    "connector": "9-Pin (USB 2.0)",
    "airflowCfm": 53.75,
    "pressureMm": null,
-   "shipping": 6.0,
-   "total": 143.22,
-   "merchant": "Mg Manager"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2157255672",
@@ -95851,9 +95851,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 2.99,
-   "total": 9.42,
-   "merchant": "Houseshop"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2163831667",
