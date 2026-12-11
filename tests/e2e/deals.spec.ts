@@ -145,3 +145,19 @@ for (const width of [360, 320]) {
     await expect(page.getByRole('navigation', { name: 'Κύριο μενού' }).getByRole('link', { name: 'Προσφορές', exact: true })).toHaveAttribute('aria-current', 'page');
   });
 }
+
+test('«Πιο πρόσφατες»: the sort menu offers it, the address keeps it, the cards follow the file\'s start days', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/deals');
+  await expect(cards(page).first()).toBeVisible({ timeout: 20_000 });
+  await page.getByLabel('Ταξινόμηση').selectOption('new');
+  await expect(page).toHaveURL(/sort=new/);
+  const rows = await rowsOf(page);
+  const want = ordered(rows, '?sort=new').slice(0, 5).map((r) => `${r.cat}/${r.slug}`);
+  const got = await cards(page).evaluateAll((els) => els.slice(0, 5).map((e) => e.querySelector('a')?.getAttribute('href')?.replace(/^\//, '') ?? ''));
+  expect(got).toEqual(want);
+  // Confirmed rows carry their start day, newest first.
+  const starts = ordered(rows, '?sort=new').filter((r) => r.kind === 'confirmed').map((r) => r.since ?? '');
+  expect(starts.every((s) => /^\d{4}-\d{2}-\d{2}$/.test(s))).toBe(true);
+  expect([...starts].sort().reverse()).toEqual(starts);
+});

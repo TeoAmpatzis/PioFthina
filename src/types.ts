@@ -574,6 +574,8 @@ export type DealRow = {
   img?: string | null;
   ref?: number | null;
   pro?: boolean;
+  /** The first day of the deal that runs today (confirmed rows only, else absent): the «Πιο πρόσφατες» sort. */
+  since?: string;
 };
 
 /** /data/deals.json — every confirmed and declared deal of the build (the deals page). */

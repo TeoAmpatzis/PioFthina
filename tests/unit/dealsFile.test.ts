@@ -59,3 +59,22 @@ describe('deals.json rows (dealRows)', () => {
     expect(row).toMatchObject({ source: 'skroutz', shops: null });
   });
 });
+
+describe('deals.json rows: since', () => {
+  const deal = { ...listing, dealPct: 20, dealRef: 100 } as BaseListing;
+  const other = { ...listing, id: 'bestprice:1', source: 'bestprice', price: 90, shopCount: 4 } as BaseListing;
+  it('a confirmed row starts at the first day of the run of deal days before today', () => {
+    const run = history.map((p, i) => (i >= 36 ? { ...p, min: 80 } : p));
+    const [row] = dealRows(chunks({ ...entry, listings: [deal, other], history: run }), at);
+    expect(row.since).toBe(day(3));
+  });
+  it('a confirmed row of a deal that began today starts today', () => {
+    const [row] = dealRows(chunks({ ...entry, listings: [deal, other] }), at);
+    expect(row.since).toBe(day(0));
+  });
+  it('a declared row has no start date', () => {
+    const declared = { ...listing, source: 'bestprice', shopCount: 3, drop: 10 } as BaseListing;
+    const [row] = dealRows(chunks({ ...entry, listings: [declared] }), at);
+    expect(row.since).toBeUndefined();
+  });
+});

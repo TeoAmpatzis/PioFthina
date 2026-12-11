@@ -3,7 +3,7 @@
 import type { BaseListing, Category, DealRow, ModelChunk } from '../types';
 import { rulesOf } from './categoryRules';
 import { saleOf } from './data';
-import { HOME_MAX_DROP, REFERENCE_DAYS } from './deals';
+import { dealSince, HOME_MAX_DROP, REFERENCE_DAYS } from './deals';
 import { untrustedPoints } from './dips';
 import { photoId } from './images';
 import { CATEGORY_LIST } from './routes';
@@ -64,6 +64,7 @@ export function dealRows(chunks: Partial<Record<Category, ModelChunk[]>>, builtA
       img: model.photo ? `${cat}/${photoId(cat, model.key)}` : null,
       ref: sale && row.dealRef ? Math.round(row.dealRef * 100) / 100 : null,
       pro: isProRow(cat, row),
+      ...(sale && { since: dealSince(model.history, today) }),
     });
   }
   return rows;

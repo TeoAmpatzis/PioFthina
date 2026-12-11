@@ -146,7 +146,7 @@ export default function DealsPage() {
   const first = (current - 1) * PAGE_SIZE;
   const visible = ordered.slice(first, first + PAGE_SIZE);
   const num = (n: number) => n.toLocaleString(lang);
-  const sortName: Record<Sort, Text> = { pct: DEALS.sortPct, eur: DEALS.sortEur, cheap: DEALS.sortCheap };
+  const sortName: Record<Sort, Text> = { pct: DEALS.sortPct, eur: DEALS.sortEur, new: DEALS.sortNew, cheap: DEALS.sortCheap };
   const countLine = [
     fill(tr(lang, DEALS.showingRange), { from: num(first + 1), to: num(first + visible.length), total: num(ordered.length) }),
     tr(lang, DEALS[`by_${f.sort}`]),

@@ -2,7 +2,7 @@
 // of the 30 days before today, with enough history and at least two shops; "lowest" is strictly under every earlier
 // low and at least 3% under that reference. A shop's own claim, a flat price, a one-day spike never make one.
 import { describe, expect, it } from 'vitest';
-import { DEAL_THRESHOLD, LOWEST_MARGIN, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS, dealOf, lowestOf } from '../../src/lib/deals';
+import { DEAL_THRESHOLD, LOWEST_MARGIN, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS, dealOf, dealSince, lowestOf } from '../../src/lib/deals';
 
 const TODAY = '2026-11-08';
 const day = (back: number) => new Date(Date.parse(TODAY) - back * 864e5).toISOString().slice(0, 10);
@@ -81,5 +81,21 @@ describe('lowestOf', () => {
   it('undefined or short history gives null', () => {
     expect(lowestOf(undefined, undefined, 10, TODAY)).toBeNull();
     expect(lowestOf([], undefined, 10, TODAY)).toBeNull();
+  });
+});
+
+describe('dealSince (the first day of the deal that runs today)', () => {
+  it('a deal that starts today starts today', () => {
+    expect(dealSince(series(30, () => 100), TODAY)).toBe(TODAY);
+  });
+  it('days just before today that were deals too move the start back, up to the first day that was not', () => {
+    const pts = series(40, (age) => (age <= 3 ? 90 : 100)); // ages 3, 2, 1 at 90: each was 10% under its own 30-day median
+    expect(dealSince(pts, TODAY)).toBe(day(3));
+  });
+  it('a dip that was not a deal yet (under 10 days of reference) does not count', () => {
+    expect(dealSince(series(5, () => 90), TODAY)).toBe(TODAY);
+  });
+  it('no history: today', () => {
+    expect(dealSince(undefined, TODAY)).toBe(TODAY);
   });
 });

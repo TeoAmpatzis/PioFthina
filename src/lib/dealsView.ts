@@ -6,8 +6,8 @@ import { CATEGORY_LIST } from './routes';
 export const MINS = [7, 15, 25, 35] as const;
 export type Min = (typeof MINS)[number];
 export type Kind = 'all' | 'confirmed' | 'declared';
-/** V4 board sort: biggest drop in %, biggest drop in €, cheapest. (The board's «Πιο πρόσφατες» needs a deal start date we do not keep.) */
-export const SORTS = ['pct', 'eur', 'cheap'] as const;
+/** V4 board sort: biggest drop in %, biggest drop in €, most recent (the deal's start day, confirmed rows), cheapest. */
+export const SORTS = ['pct', 'eur', 'new', 'cheap'] as const;
 export type Sort = (typeof SORTS)[number];
 export interface DealFilters {
   min: Min;
@@ -29,6 +29,7 @@ export const dropEur = (r: DealRow): number => (r.ref != null ? r.ref - r.price 
 const ORDER: Record<Sort, (a: DealRow, b: DealRow) => number> = {
   pct: (a, b) => b.pct - a.pct,
   eur: (a, b) => dropEur(b) - dropEur(a),
+  new: (a, b) => (b.since ?? '').localeCompare(a.since ?? '') || b.pct - a.pct,
   cheap: (a, b) => a.price - b.price,
 };
 

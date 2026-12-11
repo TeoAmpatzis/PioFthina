@@ -86,6 +86,23 @@ export function dealOf(points: Point[] | undefined, price: number, shops: number
   return { pct: Math.round((1 - price / ref) * 100), reference: ref, days: REFERENCE_DAYS };
 }
 
+/**
+ * The first day of the deal that runs today: the run of days just before today whose own daily low was a deal too (7% under
+ * the median of the 30 days before that day), stopping at the first day that was not, at most REFERENCE_DAYS back. Today
+ * when yesterday was no deal. Only the page's «Πιο πρόσφατες» sort reads it.
+ */
+export function dealSince(points: Point[] | undefined, today: string): string {
+  const bad = untrustedPoints(points ?? []);
+  const limit = new Date(Date.parse(today) - REFERENCE_DAYS * DAY).toISOString().slice(0, 10);
+  let since = today;
+  for (const p of [...(points ?? [])].filter((p) => p.d < today && p.d >= limit && !bad.has(p)).sort((a, b) => b.d.localeCompare(a.d))) {
+    const ref = reference(points, p.d);
+    if (ref == null || p.min > ref * (1 - DEAL_THRESHOLD)) break;
+    since = p.d;
+  }
+  return since;
+}
+
 export function lowestOf(points: Point[] | undefined, imp: Imported[string] | undefined, price: number, today: string): Lowest | null {
   const ref = reference(points, today);
   if (ref == null || price > ref * (1 - LOWEST_MARGIN)) return null;

@@ -40,12 +40,24 @@ describe('deals page filters (filterDeals)', () => {
 describe('deals page address', () => {
   it('reads valid values and drops the rest', () => {
     expect(parseDealsQuery('?cat=gpu&min=15&low=1&two=1&kind=declared&sort=eur')).toEqual({ cat: 'gpu', min: 15, lowOnly: true, twoSources: true, kind: 'declared', noPro: false, sort: 'eur' });
-    expect(parseDealsQuery('?cat=nope&min=9&kind=x&sort=new')).toEqual({ cat: null, ...all });
+    expect(parseDealsQuery('?cat=nope&min=9&kind=x&sort=nope')).toEqual({ cat: null, ...all });
   });
   it('writes only what differs from the defaults, and round-trips', () => {
     expect(dealsQuery({ cat: null, ...all })).toBe('/deals');
     const f = { cat: 'gpu', min: 15, lowOnly: false, twoSources: true, kind: 'confirmed', noPro: true, sort: 'cheap' } as const;
     expect(dealsQuery(f)).toBe('/deals?cat=gpu&min=15&two=1&kind=confirmed&nopro=1&sort=cheap');
     expect(parseDealsQuery(dealsQuery(f).slice('/deals'.length))).toEqual(f);
+  });
+});
+
+describe('sort «Πιο πρόσφατες»', () => {
+  const r = (name: string, pct: number, since: string | null): DealRow => ({ ...row(name, pct, since ? 'confirmed' : 'declared', 1), ...(since && { since }) });
+  it('newest start first, then the bigger drop; a row without a start date comes last', () => {
+    const list = [r('old', 30, '2026-11-01'), r('new-small', 10, '2026-11-08'), r('none', 50, null), r('new-big', 20, '2026-11-08')];
+    expect(names(filterDeals(list, { ...all, sort: 'new' }))).toEqual(['new-big', 'new-small', 'old', 'none']);
+  });
+  it('?sort=new is read and written back', () => {
+    expect(parseDealsQuery('?sort=new').sort).toBe('new');
+    expect(dealsQuery({ ...parseDealsQuery('?sort=new'), cat: null })).toContain('sort=new');
   });
 });
