@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { T, tr, useLang } from '../lib/i18n';
+import { useLeave } from '../ui/useLeave';
+import { lockScroll } from '../lib/scrollLock';
 
 interface Props {
   open: boolean;
@@ -21,17 +23,17 @@ export default function BottomSheet({ open, onClose, title, footer, headerAction
   const sheet = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState(0); // px dragged down
   const start = useRef<number | null>(null);
+  const { leaving, close } = useLeave(onClose);
 
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlock = lockScroll(); // the page behind must not scroll while the sheet is open
     sheet.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        close();
       }
       if (e.key !== 'Tab') return;
       const stops = [
@@ -54,12 +56,12 @@ export default function BottomSheet({ open, onClose, title, footer, headerAction
     };
     document.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = overflow;
+      unlock();
       document.removeEventListener('keydown', onKey);
       previous?.focus();
       setDrag(0);
     };
-  }, [open, onClose]);
+  }, [open, close]);
 
   if (!open) return null;
 
@@ -72,14 +74,14 @@ export default function BottomSheet({ open, onClose, title, footer, headerAction
     if (start.current != null) setDrag(Math.max(0, e.clientY - start.current));
   };
   const onPointerUp = () => {
-    if (drag > 90) onClose();
+    if (drag > 90) close();
     else setDrag(0);
     start.current = null;
   };
 
   return (
     <div className="fixed inset-0 z-50">
-      <div className="absolute inset-0 bg-black/60 motion-safe:animate-[fadeIn_150ms_ease-out]" onClick={onClose} />
+      <div className={`ui-scrim absolute inset-0 ${leaving ? 'ui-leave-fade pointer-events-none' : 'ui-enter-fade'}`} onClick={close} />
       <div
         ref={sheet}
         role="dialog"
@@ -88,7 +90,7 @@ export default function BottomSheet({ open, onClose, title, footer, headerAction
         tabIndex={-1}
         style={{ transform: drag ? `translateY(${drag}px)` : undefined }}
         className={`catalogue-bottom-sheet absolute inset-x-0 bottom-0 flex h-[calc(100dvh-96px)] max-h-[calc(100dvh-96px)] flex-col rounded-t-2xl bg-panel shadow-[0_-8px_30px_rgb(0_0_0/0.2)] ring-1 ring-edge focus:outline-none ${
-          drag ? '' : 'transition-transform duration-200 motion-safe:animate-[sheetUp_200ms_ease-out]'
+          drag ? '' : leaving ? 'ui-leave-sheet pointer-events-none' : 'ui-enter-sheet'
         }`}
       >
         <div
@@ -104,7 +106,7 @@ export default function BottomSheet({ open, onClose, title, footer, headerAction
             <div onPointerDown={(e) => e.stopPropagation()}>{headerAction}</div>
             <button
               type="button"
-              onClick={onClose}
+              onClick={close}
               onPointerDown={(e) => e.stopPropagation()}
               aria-label={tr(lang, T.close)}
               className="tap-square grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-hover hover:text-fg"

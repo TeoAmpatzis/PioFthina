@@ -3,7 +3,9 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } f
 import { onBackdrop } from '../lib/backdrop';
 import { tr, useLang, type Text } from '../lib/i18n';
 import { Button } from './Button';
+import { lockScroll } from '../lib/scrollLock';
 import { UI } from './strings';
+import { closeDialogAfterExit, useLeave } from './useLeave';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -33,14 +35,14 @@ export function BottomSheet({
   const lang = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const { leaving, close } = useLeave(onClose);
   useEffect(() => {
     if (!open || inline) return;
     const opener = document.activeElement as HTMLElement | null;
-    const overflow = document.body.style.overflow; // the page behind must not scroll while the sheet is open
-    document.body.style.overflow = 'hidden';
+    const unlock = lockScroll(); // the page behind must not scroll while the sheet is open
     ref.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') close();
       if (e.key !== 'Tab' || !ref.current) return;
       const els = [...ref.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
       if (!els.length) return;
@@ -54,10 +56,10 @@ export function BottomSheet({
     document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = overflow;
+      unlock();
       opener?.focus();
     };
-  }, [open, inline, onClose]);
+  }, [open, inline, close]);
   if (!open) return null;
   const panel = (
     <div
@@ -66,7 +68,11 @@ export function BottomSheet({
       aria-modal={inline ? undefined : true}
       aria-labelledby={titleId}
       className={`flex flex-col ${drawer ? 'ui-drawer w-[min(640px,100%)]' : 'ui-sheet max-h-[85vh]'} ${
-        inline ? (drawer ? 'h-[28rem]' : '') : drawer ? 'ui-enter-drawer fixed inset-y-0 right-0 z-50' : 'ui-enter-sheet fixed inset-x-0 bottom-0 z-50'
+        inline
+          ? drawer ? 'h-[28rem]' : ''
+          : drawer
+            ? `${leaving ? 'ui-leave-drawer pointer-events-none' : 'ui-enter-drawer'} fixed inset-y-0 right-0 z-50`
+            : `${leaving ? 'ui-leave-sheet pointer-events-none' : 'ui-enter-sheet'} fixed inset-x-0 bottom-0 z-50`
       }`}
     >
       {!drawer && (
@@ -78,7 +84,7 @@ export function BottomSheet({
         <h2 id={titleId} className="disp text-2xl">
           {title}
         </h2>
-        <Button variant="ghost" icon={X} iconOnly onClick={onClose}>
+        <Button variant="ghost" icon={X} iconOnly onClick={close}>
           {tr(lang, UI.close)}
         </Button>
       </div>
@@ -89,7 +95,7 @@ export function BottomSheet({
   if (inline) return panel;
   return (
     <>
-      <div className="ui-scrim ui-enter-fade fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
+      <div className={`ui-scrim ${leaving ? 'ui-leave-fade pointer-events-none' : 'ui-enter-fade'} fixed inset-0 z-40`} onClick={close} aria-hidden="true" />
       {panel}
     </>
   );
@@ -123,7 +129,7 @@ export function Dialog({
       d.showModal();
       d.querySelector<HTMLElement>('[data-autofocus]')?.focus(); // the useful field first, not the Close button
     }
-    if (!open && d.open) d.close();
+    if (!open && d.open) return closeDialogAfterExit(d, 'ui-enter-pop', 'ui-leave-pop pointer-events-none');
   }, [open, inline]);
   const box = (
     <>
@@ -146,6 +152,10 @@ export function Dialog({
       ref={ref}
       aria-labelledby={titleId}
       onClose={onClose}
+      onCancel={(e) => {
+        e.preventDefault(); // Esc: the parent sets open=false, then the exit plays and close() follows
+        onClose();
+      }}
       onClick={(e) => onBackdrop(e, onClose)}
       className="ui-dialog ui-enter-pop w-[min(28rem,calc(100vw-2rem))] p-[22px]"
     >

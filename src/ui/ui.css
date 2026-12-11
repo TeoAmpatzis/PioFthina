@@ -536,6 +536,40 @@
       transform: translateY(8px);
     }
   }
+  /* Exits mirror the enters (useLeave keeps the overlay mounted for the same token time). */
+  .ui-leave-pop {
+    animation: ui-pop-out var(--motion-base) var(--ease-out) both;
+  }
+  .ui-leave-fade {
+    animation: ui-fade-out var(--motion-base) var(--ease-out) both;
+  }
+  .ui-leave-sheet {
+    animation: ui-sheet-out var(--motion-base) var(--ease-in) both;
+  }
+  .ui-leave-drawer {
+    animation: ui-drawer-out var(--motion-base) var(--ease-in) both;
+  }
+  @keyframes ui-pop-out {
+    to {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes ui-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes ui-sheet-out {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes ui-drawer-out {
+    to {
+      transform: translateX(100%);
+    }
+  }
   .ui-enter-drawer {
     animation: ui-drawer-in var(--motion-slow) var(--ease-out) both;
   }

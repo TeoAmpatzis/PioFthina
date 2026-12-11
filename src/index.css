@@ -275,14 +275,6 @@ body {
   }
 }
 
-/* Bottom sheet (BottomSheet.tsx): backdrop fade and slide up; only when motion is allowed. */
-@keyframes fadeIn {
-  from { opacity: 0; }
-}
-@keyframes sheetUp {
-  from { transform: translateY(100%); }
-}
-
 /* V4 text pages (App.tsx, Pages board doc layout): main goes full width so the hero band reaches the window edges; the
    hero's content and everything under it keep the board's 1200 px frame. Painted with the first script, so the full
    bleed is there from the first frame (CLS 0). InfoPage (lazy, components/info.css) fills #info-hero-x. */

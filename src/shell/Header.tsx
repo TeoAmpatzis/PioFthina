@@ -7,6 +7,7 @@ import { Button } from '../ui/Button';
 import { Wordmark } from '../ui/logos';
 import { SearchBox, type SearchSetup } from '../ui/SearchBox';
 import { UI } from '../ui/strings';
+import { closeDialogAfterExit, useLeave } from '../ui/useLeave';
 import { LangSwitch, SettingsMenu, ThemeToggle } from './controls';
 import type { Current } from './MegaMenu';
 import { href } from './nav';
@@ -53,6 +54,8 @@ export function Header({
   const lang = useLang();
   const [menu, setMenu] = useState(initialMenu);
   const [phoneSearch, setPhoneSearch] = useState(phoneSearchOpen);
+  const [phoneShown, setPhoneShown] = useState(phoneSearchOpen); // the panel's content stays until the dialog has closed (its exit plays)
+  const { leaving: menuLeaving, close: closeMenu, cancel: keepMenu } = useLeave(() => setMenu(false));
   const [more, setMore] = useState(false);
   const [byKeys, setByKeys] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -67,8 +70,7 @@ export function Header({
     const dialog = phoneDialogRef.current;
     if (!dialog) return;
     if (!phoneSearch) {
-      if (dialog.open) dialog.close();
-      return;
+      return dialog.open ? closeDialogAfterExit(dialog, 'ui-enter-fade', 'ui-leave-fade pointer-events-none') : undefined;
     }
     dialog.showModal();
     dialog.querySelector('input')?.focus();
@@ -86,18 +88,18 @@ export function Header({
     if (!menu) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setMenu(false);
+        closeMenu();
         btnRef.current?.focus();
       }
     };
-    const away = (e: PointerEvent) => !boxRef.current?.contains(e.target as Node) && setMenu(false);
+    const away = (e: PointerEvent) => !boxRef.current?.contains(e.target as Node) && closeMenu();
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', away);
     return () => {
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', away);
     };
-  }, [menu]);
+  }, [menu, closeMenu]);
 
   const openMenuWithKeys = (e: React.KeyboardEvent) => {
     if (e.key !== 'ArrowDown') return;
@@ -108,6 +110,7 @@ export function Header({
   /** The tablet icon and the phone field open the same search panel; focus goes back to the one that opened it. */
   const openSearch = (e: React.MouseEvent<HTMLButtonElement>) => {
     searchBtn.current = e.currentTarget;
+    setPhoneShown(true);
     setPhoneSearch(true);
   };
 
@@ -117,7 +120,7 @@ export function Header({
         {tr(lang, UI.skip)}
       </a>
       {/* Below the bar, above the page: the page dims while the menu is open (Cats line 231). */}
-      {menu && <div className="shell-scrim" aria-hidden="true" />}
+      {menu && <div className={`shell-scrim${menuLeaving ? ' ui-leave-fade' : ''}`} aria-hidden="true" />}
       <div ref={boxRef} className="shell-wrap">
         <div className="shell-bar">
           <a href={href.home} aria-label={tr(lang, UI.homeLink)} className="shell-logo">
@@ -131,7 +134,9 @@ export function Header({
             aria-controls={menuId}
             onClick={(e) => {
               setByKeys(e.detail === 0);
-              setMenu(!menu);
+              if (!menu) setMenu(true);
+              else if (menuLeaving) keepMenu();
+              else closeMenu();
             }}
             onKeyDown={openMenuWithKeys}
             onPointerEnter={loadMenu}
@@ -187,14 +192,14 @@ export function Header({
         {menu && (
           <div
             ref={panelRef}
-            className="shell-menu ui-enter-pop"
+            className={`shell-menu ${menuLeaving ? 'ui-leave-pop pointer-events-none' : 'ui-enter-pop'}`}
             onBlur={(e) => {
               const to = e.relatedTarget as Node | null;
-              if (to && !panelRef.current?.contains(to) && to !== btnRef.current) setMenu(false);
+              if (to && !panelRef.current?.contains(to) && to !== btnRef.current) closeMenu();
             }}
           >
             <Suspense fallback={<div className="shell-mega" style={{ height: 380 }} />}>
-              <MegaMenu id={menuId} current={current} prices={prices} onPick={() => setMenu(false)} focus={byKeys} />
+              <MegaMenu id={menuId} current={current} prices={prices} onPick={closeMenu} focus={byKeys} />
             </Suspense>
           </div>
         )}
@@ -210,6 +215,7 @@ export function Header({
         ref={phoneDialogRef}
         aria-label={tr(lang, UI.search)}
         onClose={() => {
+          setPhoneShown(false);
           setPhoneSearch(false);
           searchBtn.current?.focus();
         }}
@@ -231,7 +237,7 @@ export function Header({
         }}
         className="shell-search-dialog ui-enter-fade bg-page text-fg backdrop:bg-page/80"
       >
-        {phoneSearch && <>
+        {phoneShown && <>
           <div className="flex items-start gap-1 border-b border-line bg-panel p-2">
             <Button variant="ghost" icon={ArrowLeft} iconOnly onClick={() => setPhoneSearch(false)}>
               {tr(lang, UI.back)}
