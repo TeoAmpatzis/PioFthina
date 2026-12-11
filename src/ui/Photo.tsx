@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import type { ProductImage } from '../lib/images';
 
-const PX = { sm: 40, md: 56, lg: 160 } as const;
+const PX = { sm: 40, md: 56, tile: 60, hero: 110, lg: 160 } as const;
 
 /**
  * Product photo with fixed size (no layout shift), lazy-loaded. While it loads the tile is the neutral

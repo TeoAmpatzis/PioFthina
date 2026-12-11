@@ -8,7 +8,7 @@ import { CATEGORIES, CATEGORY_IDS, type CategoryConfig } from '../../src/lib/cat
 import { chunkOf } from '../../src/lib/compatChunks';
 import { slotModels } from '../../src/lib/builderData';
 import { allTimeLow, decodeList, groupModels, saleOf } from '../../src/lib/data';
-import { checkData, listFile, manifest, modelChunks, sameKind, searchFile, type CategoryInput } from '../../src/lib/derive';
+import { checkData, listFile, manifest, modelChunks, sameKind, searchFile, searchPhotosFile, type CategoryInput } from '../../src/lib/derive';
 import { importGlitches, sharedImportedDays, sharedImportedLows, untrustedPoints } from '../../src/lib/dips';
 import { photoId } from '../../src/lib/images';
 import { MODEL_CHUNKS, loadModel, modelChunkOf, modelChunkPath } from '../../src/lib/modelData';
@@ -413,6 +413,32 @@ describe('the search index opens canonical addresses (task 13)', () => {
       const hits = index.cats[cat]!.m.map(([name, , slug]) => slug ?? nameSlug(name));
       expect(hits.length).toBe(slugs.size);
       for (const s of hits) expect(slugs.has(s)).toBe(true);
+    });
+  }
+});
+
+describe('the search photo files line up with the search index', () => {
+  const all = Object.fromEntries(CATEGORY_IDS.filter((c) => inputs[c]).map((c) => [c, inputs[c]!.latest])) as Partial<Record<Category, Latest>>;
+  const index = searchFile(all, BUILT);
+  // A photo for about half the models, chosen by the id itself, so a shifted or reordered file would show.
+  const image = (cat: Category, key: string) => (photoId(cat, key).charCodeAt(0) % 2 ? `${cat}/${photoId(cat, key)}` : undefined);
+  const files = searchPhotosFile(all, BUILT, image);
+  for (const cat of CATEGORY_IDS) {
+    if (!inputs[cat]) continue;
+    it(`${cat}: the id at each rank is the photo id of the model the index lists there`, () => {
+      const keyOfSlug = new Map(chunks[cat]!.flatMap((c) => Object.values(c.models).map((e) => [e.slug, e.key] as const)));
+      const models = index.cats[cat]!.m;
+      const p = files[cat]!.p;
+      expect(files[cat]!.builtAt).toBe(BUILT);
+      expect(p.length).toBe(models.length * 12);
+      let withPhoto = 0;
+      models.forEach(([name, , slug], i) => {
+        const key = keyOfSlug.get(slug ?? nameSlug(name))!;
+        const want = image(cat, key)?.slice(cat.length + 1) ?? '-'.repeat(12);
+        if (want !== '-'.repeat(12)) withPhoto++;
+        expect(p.slice(i * 12, i * 12 + 12)).toBe(want);
+      });
+      expect(withPhoto).toBeGreaterThan(0);
     });
   }
 });

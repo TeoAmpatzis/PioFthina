@@ -862,6 +862,20 @@ export function searchFile(all: Partial<Record<Category, Latest>>, builtAt: stri
   return { builtAt, cats };
 }
 
+/**
+ * The search page's photo ids, one file per category (src/lib/searchPhotos.ts): for each model of `searchFile`, same order, the 12-character
+ * photo id (images.photoId) or twelve dashes. `builtAt` is the index's, so a file of another build is never read against it.
+ */
+export function searchPhotosFile(all: Partial<Record<Category, Latest>>, builtAt: string, image?: ImageLookup): Partial<Record<Category, { builtAt: string; p: string }>> {
+  const files: Partial<Record<Category, { builtAt: string; p: string }>> = {};
+  for (const cat of CATEGORY_IDS) {
+    const latest = all[cat];
+    if (!latest || !REGISTRY[cat].visible) continue;
+    files[cat] = { builtAt, p: searchModels(latest, cat).map(({ m }) => image?.(cat, m.key)?.slice(cat.length + 1) ?? '-'.repeat(12)).join('') };
+  }
+  return files;
+}
+
 /** The search page's offers (`SearchOffersFile`, src/lib/search.ts): per model of `searchFile`, same order, listings and cheapest price per source. */
 export function searchOffersFile(all: Partial<Record<Category, Latest>>, builtAt: string): SearchOffersFile {
   const cats: SearchOffersFile['cats'] = {};

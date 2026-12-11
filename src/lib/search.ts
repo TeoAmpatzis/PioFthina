@@ -52,11 +52,14 @@ interface Entry {
   compact: string; // letters and digits only, for "990pro" / "rtx5070"
 }
 export interface PreparedIndex {
+  /** The index file's build: the photo files must carry the same one. */
+  builtAt?: string;
   cats: { cat: Category; entries: Entry[]; makers: string[] }[];
 }
 
 export function prepare(file: SearchIndexFile): PreparedIndex {
   return {
+    builtAt: file.builtAt,
     cats: (Object.entries(file.cats) as [Category, { m: SearchModel[]; mk: string[] }][]).map(([cat, c]) => ({
       cat,
       makers: c.mk,

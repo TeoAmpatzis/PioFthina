@@ -24,7 +24,7 @@ import { withDeals } from './src/lib/deals';
 import { VALIDATION_MODE, validateLatest } from './src/data/validate';
 import { conflicts } from './src/data/validate/conflicts';
 import { compatFiles } from './src/lib/compatBuild';
-import { builderFiles, checkData, detailFile, listFile, manifest, modelChunks, searchFile, searchOffersFile, withMakerTables, type CategoryInput, type ImageLookup } from './src/lib/derive';
+import { builderFiles, checkData, detailFile, listFile, manifest, modelChunks, searchFile, searchOffersFile, searchPhotosFile, withMakerTables, type CategoryInput, type ImageLookup } from './src/lib/derive';
 import { photoId } from './src/lib/images';
 import { SOURCE_NAMES } from './src/lib/sources';
 import { aliasFile, type AliasSource, type SlugOf } from './src/data/modelAliases';
@@ -187,6 +187,7 @@ export function derive(
   files['data/aliases.json'] = aliasesJson(models, builtAt, readJson<AliasSource>(ALIASES_PATH, {}));
   files['data/search.json'] = JSON.stringify(searchFile(latest, builtAt));
   files['data/search-offers.json'] = JSON.stringify(searchOffersFile(latest, builtAt));
+  for (const [cat, f] of Object.entries(searchPhotosFile(latest, builtAt, image))) files[`data/search-photos/${cat}.json`] = JSON.stringify(f);
   // One deal computation for the deals page and the home page (gate G4).
   const deals = dealRows(models, builtAt);
   files['data/deals.json'] = JSON.stringify({ builtAt, rows: deals } satisfies DealsFile);

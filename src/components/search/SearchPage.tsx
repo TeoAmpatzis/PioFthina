@@ -10,6 +10,8 @@ import { navigate, useQuery } from '../../lib/router';
 import { CATEGORY_LIST } from '../../lib/routes';
 import type { PreparedIndex, SearchOffersFile } from '../../lib/search';
 import { greekLayoutToLatin } from '../../lib/searchLayout';
+import { loadSearchPhotos, photoAt } from '../../lib/searchPhotos';
+import { Photo } from '../../ui/Photo';
 import { makerOptions, parseSearch, searchResults, searchUrl, type Row, type SearchState } from '../../lib/searchResults';
 import { SOURCES, SOURCE_NAMES } from '../../lib/sources';
 import { plural } from '../../lib/text';
@@ -53,8 +55,11 @@ function Marked({ name, q }: { name: string; q: string }) {
   return <>{name.split(/(\s+)/).map((p, i) => (i % 2 === 0 && words.some((w) => p.toLowerCase().includes(w)) ? <mark key={i} className="search-mark">{p}</mark> : p))}</>;
 }
 
-function Tile({ cat, big }: { cat: Category; big?: boolean }) {
+/** The model's photo when the category's id file has loaded and lists one; the category icon until then (the box is the same size, nothing moves). */
+function Tile({ cat, rank, photos, big }: { cat: Category; rank: number; photos: Partial<Record<Category, string>>; big?: boolean }) {
   const Icon = CATS[cat].icon;
+  const image = photoAt(cat, photos[cat], rank);
+  if (image) return <span className={big ? 'search-tile search-tile--big' : 'search-tile'}><Photo image={image} size={big ? 'hero' : 'tile'} icon={Icon} alt="" /></span>;
   return <span className={big ? 'search-tile search-tile--big' : 'search-tile'} aria-hidden="true"><Icon strokeWidth={1.5} /></span>;
 }
 
@@ -93,13 +98,13 @@ const isStrong = (name: string, q: string) => {
 };
 
 /** «Αυτό ψάχνεις;» = the first result, «Μήπως εννοείς» = the next two (relevance order, first page). */
-function Best({ rows }: { rows: Row[] }) {
+function Best({ rows, photos }: { rows: Row[]; photos: Partial<Record<Category, string>> }) {
   const lang = useLang();
   const [top, ...rest] = rows;
   return (
     <>
       <div className="search-best ui-tint">
-        <Tile cat={top.cat} big />
+        <Tile cat={top.cat} rank={top.rank} photos={photos} big />
         <div className="search-best-text">
           <span className="search-kicker">{tr(lang, SEARCH.best)}</span>
           <a className="search-best-name disp" href={href.model(top.cat, top.slug)}>{top.name}</a>
@@ -127,7 +132,7 @@ function Best({ rows }: { rows: Row[] }) {
   );
 }
 
-function None({ state, filtered, clearUrl, nearest }: { state: SearchState; filtered: boolean; clearUrl: string; nearest: { q: string; rows: Row[] } | null }) {
+function None({ state, filtered, clearUrl, nearest, photos }: { state: SearchState; filtered: boolean; clearUrl: string; nearest: { q: string; rows: Row[] } | null; photos: Partial<Record<Category, string>> }) {
   const lang = useLang();
   const cats = [...new Set(nearest?.rows.map((r) => r.cat))];
   return (
@@ -143,7 +148,7 @@ function None({ state, filtered, clearUrl, nearest }: { state: SearchState; filt
               {nearest.rows.map((r) => (
                 <li key={`${r.cat}-${r.slug}`}>
                   <a className="ui-gt" href={href.model(r.cat, r.slug)}>
-                    <Tile cat={r.cat} />
+                    <Tile cat={r.cat} rank={r.rank} photos={photos} />
                     <span className="search-maybe-text"><strong>{r.name}</strong><span className="search-meta num">{plural(lang, r.offers, PRICES)}</span></span>
                     <span className="search-maybe-price"><span className="search-from">{tr(lang, SEARCH.from)}</span><strong className="num">{formatPrice(r.price, lang)}</strong></span>
                   </a>
@@ -225,6 +230,16 @@ export default function SearchPage() {
     }
     return null;
   }, [data, result, filtered, shownQ]);
+  // The photo ids of the categories on screen, fetched once the rows are there (icons until then).
+  const [photos, setPhotos] = useState<Partial<Record<Category, string>>>({});
+  const shownCats = [...new Set([...(result?.hits ?? []), ...(nearest?.rows ?? [])].map((h) => h.cat))].join();
+  const builtAt = data?.index.builtAt;
+  useEffect(() => {
+    let alive = true;
+    for (const cat of shownCats ? (shownCats.split(',') as Category[]) : [])
+      void loadSearchPhotos(cat, builtAt).then((ids) => alive && ids && setPhotos((p) => (p[cat] === ids ? p : { ...p, [cat]: ids })));
+    return () => { alive = false; };
+  }, [shownCats, builtAt]);
   // The best-match card, only for a strong first hit (page 1, relevance order); that hit is not listed again below it.
   const best = result && result.page === 1 && state.sort === 'relevance' && result.hits[0] && isStrong(result.hits[0].name, shownQ) ? result.hits.slice(0, 3) : null;
   const groups = result ? result.hits.filter((h) => h !== best?.[0]).reduce<Row[][]>((acc, hit) => { if (acc.at(-1)?.[0].cat === hit.cat) acc.at(-1)!.push(hit); else acc.push([hit]); return acc; }, []) : [];
@@ -284,7 +299,7 @@ export default function SearchPage() {
         <div className="search-main">
           {error ? <div className="ui-gt"><ErrorState onRetry={() => { setError(false); setAttempt(attempt + 1); }} /></div>
             : !result ? <div aria-busy="true" className="ui-gt"><SkeletonRows rows={6} /></div>
-            : !result.total ? <None state={state} filtered={filtered} clearUrl={clearUrl} nearest={nearest} />
+            : !result.total ? <None state={state} filtered={filtered} clearUrl={clearUrl} nearest={nearest} photos={photos} />
             : <>
               {/* The first thing of the results column, which holds a skeleton until the results replace it: the banner moves nothing that was already on screen. */}
               {found?.typed && (
@@ -293,7 +308,7 @@ export default function SearchPage() {
                   <a className="search-clear tap" href={searchUrl({ ...state, exact: true, page: 1 })}>{fill(tr(lang, SEARCH.typoExact), { typed: found.typed })}</a>
                 </p>
               )}
-              {best && <Best rows={best} />}
+              {best && <Best rows={best} photos={photos} />}
               <div className="search-toolbar">
                 <p role="status" className="num">{fill(tr(lang, SEARCH.count), { offers: plural(lang, result.offers, PRICES), sources: plural(lang, result.sources, UI.sourceForms), q: quoted })}</p>
                 <label>{tr(lang, SEARCH.sort)}<select className="ui-field" value={state.sort} onChange={(e) => update({ sort: e.target.value as SearchState['sort'] })}>
@@ -309,7 +324,7 @@ export default function SearchPage() {
                     <div className="search-group-head"><h2>{tr(lang, CATS[cat].name)} <span className="num">· {plural(lang, counts[cat] ?? rows.length, MODELS)}</span></h2><a className="tap search-clear" href={href.category(cat)}>{tr(lang, SEARCH.inCat)}</a></div>
                     <ul className="search-results">{rows.map((hit) => (
                       <li key={`${hit.cat}-${hit.slug}`} className="ui-gt">
-                        <Tile cat={hit.cat} />
+                        <Tile cat={hit.cat} rank={hit.rank} photos={photos} />
                         <div className="min-w-0">
                           <a className="search-result-name" href={href.model(hit.cat, hit.slug)}><Marked name={hit.name} q={shownQ} /></a>
                           <p className="search-meta num">{plural(lang, hit.offers, PRICES)} {tr(lang, UI.from)} {plural(lang, hit.sources, UI.sourceForms)}</p>
