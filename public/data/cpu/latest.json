@@ -1544,8 +1544,8 @@
    "packaging": null,
    "igpu": true,
    "scrapedAt": "2026-12-11T16:48:32+00:00",
-   "coolerIncluded": null,
-   "tdp": 182,
+   "coolerIncluded": false,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -23112,7 +23112,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-11T16:31:28+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 350,
    "shipping": 6.0,
    "total": 4132.99,
    "merchant": "OneThing"
@@ -23131,8 +23131,8 @@
    "packaging": null,
    "igpu": false,
    "scrapedAt": "2026-12-11T16:48:32+00:00",
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": false,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -23152,7 +23152,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-11T16:31:28+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -23172,7 +23172,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-11T16:31:28+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -23192,7 +23192,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-11T16:31:28+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
