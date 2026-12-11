@@ -1,14 +1,14 @@
 // "My list" (/list, gates G1 + G2; V4 board MyList.dc.html full|move|empty): the products this browser keeps, each with
 // its price today and what it did since it was saved, plus the saved PC builds and the comparison this browser holds.
 // `?items=…` opens someone else's list read-only: nothing is written to this browser until the button is pressed.
-import { Heart, Info, Lock, MonitorSmartphone, Share2, TrendingDown, X } from 'lucide-react';
+import { Download, Heart, Info, Lock, MonitorSmartphone, Share2, TrendingDown, Upload, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { onBackdrop } from '../../lib/backdrop';
 import { CATEGORY_LIST } from '../../lib/routes';
 import { formatPrice } from '../../lib/format';
 import { fill, tr, useLang } from '../../lib/i18n';
 import { productImage } from '../../lib/images';
-import { allFresh, LIST_MAX, useMyList, type ListItem } from '../../lib/myList';
+import { allFresh, exportList, LIST_MAX, parseListFile, useMyList, type ListItem, type MergeResult } from '../../lib/myList';
 import { showToast } from '../../lib/toast';
 import { parseShare, shareSearch } from '../../lib/myListShare';
 import { headlinePrice } from '../../lib/priceHeadline';
@@ -127,36 +127,76 @@ function Item({ item, saved, loaded, onRemove, mine, pick }: { item: Pick<ListIt
   );
 }
 
-function MoveDialog({ url, onClose }: { url: string; onClose: () => void }) {
+/** A list file is a few KB (50 items); anything past this is not one. */
+const FILE_MAX = 64 * 1024;
+
+/** «move»: the link and the file to take to another device. «import»: only the file to load (the list may be empty here, a new device). */
+function MoveDialog({ mode, url, items, importFile, onClose }: { mode: 'move' | 'import'; url: string; items: ListItem[]; importFile: (incoming: ListItem[]) => MergeResult; onClose: () => void }) {
   const lang = useLang();
   const ref = useRef<HTMLDialogElement>(null);
+  const picker = useRef<HTMLInputElement>(null);
   const [copied, setCopied] = useState<'copied' | 'failed' | null>(null);
+  const [result, setResult] = useState<{ text: string; bad: boolean } | null>(null);
   useEffect(() => {
     const d = ref.current;
     if (d && !d.open) {
       d.showModal();
-      d.querySelector<HTMLElement>('.list-dlg-link input')?.focus(); // the link first, not the Close button
+      d.querySelector<HTMLElement>(mode === 'move' ? '.list-dlg-link input' : '.list-dlg-file button')?.focus(); // the first thing to use, not the Close button
     }
-  }, []);
+  }, [mode]);
+  const download = () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const u = URL.createObjectURL(new Blob([exportList(items, today)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = u;
+    a.download = `piofthina-list-${today}.json`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 4000);
+  };
+  const load = (file: File | undefined) => {
+    if (!file) return;
+    if (file.size > FILE_MAX) return setResult({ text: tr(lang, PAGE_LIST.fileBig), bad: true });
+    void file.text().then((text) => {
+      const incoming = parseListFile(text);
+      if (!incoming) return setResult({ text: tr(lang, PAGE_LIST.fileBad), bad: true });
+      const r = importFile(incoming);
+      const parts = [r.added ? fill(tr(lang, PAGE_LIST.fileAdded), { n: r.added }) : tr(lang, PAGE_LIST.fileNothing)];
+      if (r.already) parts.push(fill(tr(lang, PAGE_LIST.fileAlready), { n: r.already }));
+      if (r.noRoom) parts.push(fill(tr(lang, PAGE_LIST.fileNoRoom), { n: r.noRoom, max: LIST_MAX }));
+      setResult({ text: parts.join(' · '), bad: false });
+    }, () => setResult({ text: tr(lang, PAGE_LIST.fileBad), bad: true }));
+  };
   useEffect(() => {
     if (!copied) return;
     const t = setTimeout(() => setCopied(null), 3000);
     return () => clearTimeout(t);
   }, [copied]);
-  const copy = () => (navigator.clipboard?.writeText(url) ?? Promise.reject(new Error('no clipboard'))).then(() => setCopied('copied'), () => setCopied('failed'));
+  const copy = () => {
+    setResult(null);
+    return (navigator.clipboard?.writeText(url) ?? Promise.reject(new Error('no clipboard'))).then(() => setCopied('copied'), () => setCopied('failed'));
+  };
   return (
     <dialog ref={ref} aria-labelledby="list-move-t" onClose={onClose} onClick={(e) => onBackdrop(e, onClose)} className="ui-dialog ui-enter-pop list-dlg">
       <div className="list-dlg-head">
-        <h2 id="list-move-t" className="disp">{tr(lang, PAGE_LIST.moveTitle)}</h2>
+        <h2 id="list-move-t" className="disp">{tr(lang, mode === 'move' ? PAGE_LIST.moveTitle : PAGE_LIST.importTitle)}</h2>
         <button type="button" className="ui-btn ui-btn--secondary ui-btn--icon tap-square" aria-label={tr(lang, PAGE_LIST.close)} onClick={() => ref.current?.close()}><X aria-hidden="true" className="h-4 w-4" /></button>
       </div>
-      <p>{tr(lang, PAGE_LIST.moveText)}</p>
-      <div className="list-dlg-link">
-        <input className="ui-field" readOnly value={url} aria-label={tr(lang, PAGE_LIST.link)} onFocus={(e) => e.currentTarget.select()} />
-        <button type="button" className="ui-btn ui-btn--primary ui-cta tap" onClick={copy}>{tr(lang, PAGE_LIST.copy)}</button>
+      <p>{mode === 'move' ? tr(lang, PAGE_LIST.moveText) : fill(tr(lang, PAGE_LIST.importText), { max: LIST_MAX })}</p>
+      {mode === 'move' && (
+        <div className="list-dlg-link">
+          <input className="ui-field" readOnly value={url} aria-label={tr(lang, PAGE_LIST.link)} onFocus={(e) => e.currentTarget.select()} />
+          <button type="button" className="ui-btn ui-btn--primary ui-cta tap" onClick={copy}>{tr(lang, PAGE_LIST.copy)}</button>
+        </div>
+      )}
+      <div className="list-dlg-file">
+        {mode === 'move' && <button type="button" className="ui-btn ui-btn--secondary tap" onClick={download}><Download aria-hidden="true" className="h-4 w-4" />{tr(lang, PAGE_LIST.fileDownload)}</button>}
+        <button type="button" className={`ui-btn ${mode === 'import' ? 'ui-btn--primary ui-cta' : 'ui-btn--secondary'} tap`} onClick={() => picker.current?.click()}><Upload aria-hidden="true" className="h-4 w-4" />{tr(lang, PAGE_LIST.fileUpload)}</button>
+        <input ref={picker} type="file" accept=".json,application/json" hidden tabIndex={-1} aria-label={tr(lang, PAGE_LIST.fileUpload)} onChange={(e) => { load(e.currentTarget.files?.[0]); e.currentTarget.value = ''; }} />
       </div>
-      <span role="status" className="list-dlg-status">{copied && tr(lang, copied === 'copied' ? LIST.copied : LIST.copyFailed)}</span>
-      <p className="list-dlg-note"><Lock aria-hidden="true" className="h-4 w-4 shrink-0" />{tr(lang, PAGE_LIST.linkNote)}</p>
+      <span role="status" className={`list-dlg-status${result?.bad ? ' list-dlg-status--bad' : ''}`}>{result ? result.text : copied && tr(lang, copied === 'copied' ? LIST.copied : LIST.copyFailed)}</span>
+      <p className="list-dlg-note"><Lock aria-hidden="true" className="h-4 w-4 shrink-0" />{tr(lang, mode === 'move' ? PAGE_LIST.linkNote : PAGE_LIST.fileNote)}</p>
     </dialog>
   );
 }
@@ -167,7 +207,7 @@ type Order = 'saved' | 'fall' | 'cheap';
 export default function MyListPage() {
   const lang = useLang();
   const query = useQuery();
-  const { items, has, remove, add } = useMyList();
+  const { items, has, remove, add, importFile } = useMyList();
   const shared = useMemo(() => parseShare(query), [query]);
   const rows: Pick<ListItem, 'cat' | 'slug'>[] = shared ?? items;
   const get = useEntries(rows);
@@ -178,7 +218,8 @@ export default function MyListPage() {
     return () => clearTimeout(t);
   }, [copy]);
   const [now] = useState(() => Date.now());
-  const [moving, setMoving] = useState(false);
+  const [dialog, setDialog] = useState<'move' | 'import' | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const [tab, setTab] = useState<Tab>('all');
   const [order, setOrder] = useState<Order>('saved');
   const [onlyFell, setOnlyFell] = useState(false);
@@ -304,18 +345,24 @@ export default function MyListPage() {
       <div className="list-top">
         <div className="list-intro">
           <Breadcrumbs items={[{ label: tr(lang, UI.home), href: '/' }, { label: tr(lang, PAGE_LIST.title) }]} />
-          <h1 className="disp list-h1"><Heart aria-hidden="true" className="list-h1-heart" />{tr(lang, PAGE_LIST.title)}</h1>
+          <h1 ref={heading} tabIndex={-1} className="disp list-h1"><Heart aria-hidden="true" className="list-h1-heart" />{tr(lang, PAGE_LIST.title)}</h1>
           <p className="list-where"><MonitorSmartphone aria-hidden="true" className="h-4 w-4 shrink-0" />{tr(lang, PAGE_LIST.where)}</p>
         </div>
         {!shared && items.length > 0 && (
           <div className="list-top-actions">
-            <button type="button" className="ui-btn ui-btn--primary ui-cta tap" aria-haspopup="dialog" onClick={() => setMoving(true)}><MonitorSmartphone aria-hidden="true" className="h-4 w-4" />{tr(lang, PAGE_LIST.move)}</button>
+            <button type="button" className="ui-btn ui-btn--primary ui-cta tap" aria-haspopup="dialog" onClick={() => setDialog('move')}><MonitorSmartphone aria-hidden="true" className="h-4 w-4" />{tr(lang, PAGE_LIST.move)}</button>
             <Button variant="secondary" icon={Share2} className="tap" onClick={copyLink}>{tr(lang, LIST.copy)}</Button>
             <span role="status" className="list-copy-status">{copy && tr(lang, copy === 'copied' ? LIST.copied : LIST.copyFailed)}</span>
           </div>
         )}
+        {!shared && items.length === 0 && !empty && (
+          <div className="list-top-actions">
+            <button type="button" className="ui-btn ui-btn--secondary tap" aria-haspopup="dialog" onClick={() => setDialog('import')}><MonitorSmartphone aria-hidden="true" className="h-4 w-4" />{tr(lang, PAGE_LIST.haveElsewhere)}</button>
+          </div>
+        )}
       </div>
-      {moving && <MoveDialog url={shareUrl} onClose={() => setMoving(false)} />}
+      {/* Outside the empty / full branches: a first import turns the empty page into a full one, and the result line must stay. */}
+      {dialog && <MoveDialog mode={dialog} url={shareUrl} items={items} importFile={importFile} onClose={() => { setDialog(null); setTimeout(() => { if (document.activeElement === document.body) heading.current?.focus(); }, 0); }} />}
 
       {shared === null && <p role="alert" className="list-bad">{tr(lang, LIST.badLink)}</p>}
       {shared && (
@@ -350,6 +397,7 @@ export default function MyListPage() {
           <div className="list-empty-actions">
             <a className="ui-btn ui-btn--primary ui-cta tap" href="/deals">{tr(lang, PAGE_LIST.toDeals)}</a>
             <a className="ui-btn ui-btn--secondary tap" href={href.parts}>{tr(lang, PAGE_LIST.toParts)}</a>
+            <button type="button" className="ui-btn ui-btn--secondary tap" aria-haspopup="dialog" onClick={() => setDialog('import')}><MonitorSmartphone aria-hidden="true" className="h-4 w-4" />{tr(lang, PAGE_LIST.haveElsewhere)}</button>
           </div>
           <p className="list-muted">{tr(lang, LIST.note)}</p>
         </section>

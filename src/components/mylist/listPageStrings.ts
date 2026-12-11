@@ -68,4 +68,22 @@ export const PAGE_LIST = {
   },
   toDeals: { el: 'Δες τις προσφορές', en: 'See the deals' },
   toParts: { el: 'Όλες οι κατηγορίες', en: 'All categories' },
+  fileDownload: { el: 'Κατέβασε αρχείο λίστας', en: 'Download the list file' },
+  fileUpload: { el: 'Φόρτωσε αρχείο', en: 'Load a file' },
+  fileNote: {
+    el: 'Το αρχείο κρατά ποια προϊόντα έχεις, πότε τα αποθήκευσες και σε τι τιμή. Δημιουργείται και διαβάζεται στον browser σου, δεν στέλνεται πουθενά.',
+    en: 'The file holds which products you have, when you saved them and at what price. It is made and read in your browser and sent nowhere.',
+  },
+  haveElsewhere: { el: 'Έχω λίστα σε άλλη συσκευή', en: 'I have a list on another device' },
+  importTitle: { el: 'Φόρτωσε τη λίστα από άλλη συσκευή', en: 'Load the list from another device' },
+  importText: {
+    el: 'Διάλεξε το αρχείο λίστας που κατέβασες στην άλλη συσκευή. Τα προϊόντα μπαίνουν μαζί με τα ήδη υπάρχοντα (έως {max}), με την ημερομηνία και την τιμή που είχαν όταν τα αποθήκευσες. Δεν σβήνεται τίποτα.',
+    en: 'Choose the list file you downloaded on the other device. The products join the ones already here (up to {max}), with the date and price they had when you saved them. Nothing is removed.',
+  },
+  fileAdded: { el: 'Προστέθηκαν: {n}', en: 'Added: {n}' },
+  fileNothing: { el: 'Δεν προστέθηκε τίποτα', en: 'Nothing was added' },
+  fileAlready: { el: 'Υπήρχαν ήδη: {n}', en: 'Already there: {n}' },
+  fileNoRoom: { el: 'Δεν χωρούσαν (όριο {max}): {n}', en: 'No room (limit {max}): {n}' },
+  fileBad: { el: 'Αυτό το αρχείο δεν είναι λίστα του PioFthina ή δεν έχει προϊόντα που μπορούμε να διαβάσουμε. Η λίστα σου έμεινε όπως ήταν.', en: 'This file is not a PioFthina list, or holds no products we can read. Your list is unchanged.' },
+  fileBig: { el: 'Το αρχείο είναι πολύ μεγάλο για λίστα. Η λίστα σου έμεινε όπως ήταν.', en: 'The file is too big to be a list. Your list is unchanged.' },
 } satisfies Record<string, Text>;

@@ -81,6 +81,37 @@ export function addItems(items: ListItem[], news: Omit<ListItem, 'savedAt'>[], n
   return [...fresh, ...items];
 }
 
+/** The list as a file to keep or move: the stored shape plus `app` and the day, so `readList` reads it back with the same checks. */
+export const exportList = (items: ListItem[], today: string): string => JSON.stringify({ app: 'PioFthina', v: 1, exported: today, items }, null, 2);
+
+/** The items of a list file, or null when it is not a v1 list or holds no usable item. A date must start YYYY-MM-DD and parse, a day or a full timestamp as the store holds them (the page's "since you saved it" text reads it). */
+export function parseListFile(text: string): ListItem[] | null {
+  const items = readList({ getItem: () => text }).filter((i) => /^\d{4}-\d{2}-\d{2}/.test(i.savedAt) && !Number.isNaN(Date.parse(i.savedAt)));
+  return items.length ? items : null;
+}
+
+export type MergeResult = { next: ListItem[]; added: number; already: number; noRoom: number };
+
+/**
+ * Adds a file's items keeping their own date and price (`addItems` would stamp today). What is on the list stays as it is, an item
+ * already there is skipped, only the room left is used (the newest of the file first; nothing saved is ever pushed out), and each
+ * added item goes where its date puts it, since the "saved" order is the array order.
+ */
+export function mergeItems(items: ListItem[], incoming: ListItem[]): MergeResult {
+  const key = (i: Pick<ListItem, 'cat' | 'slug'>) => `${i.cat}/${i.slug}`;
+  const local = new Set(items.map(key));
+  const seen = new Set<string>();
+  const file = incoming.filter((i) => !seen.has(key(i)) && seen.add(key(i)));
+  const fresh = file.filter((i) => !local.has(key(i))).sort((a, b) => b.savedAt.localeCompare(a.savedAt));
+  const take = fresh.slice(0, Math.max(LIST_MAX - items.length, 0));
+  const next = [...items];
+  for (const t of take) {
+    const at = next.findIndex((i) => i.savedAt < t.savedAt);
+    next.splice(at < 0 ? next.length : at, 0, t);
+  }
+  return { next, added: take.length, already: file.length - fresh.length, noRoom: fresh.length - take.length };
+}
+
 const storage = (): Storage | undefined => {
   try {
     return typeof localStorage === 'undefined' ? undefined : localStorage;
@@ -144,6 +175,13 @@ export const removeWithUndo = (item: ListItem): (() => void) => {
   return () => commit(restoreItem(state, gone ?? item, Math.max(index, 0)));
 };
 
+/** Merges a list file (see `mergeItems`) and keeps the result; the tabs and the header badge follow through `commit`. */
+const importItems = (incoming: ListItem[]): MergeResult => {
+  const r = mergeItems(state, incoming);
+  if (r.added) commit(r.next);
+  return r;
+};
+
 const add = (news: Omit<ListItem, 'savedAt'>[]) => commit(addItems(state, news, new Date().toISOString().slice(0, 10)));
 
 export function useMyList(): {
@@ -153,7 +191,9 @@ export function useMyList(): {
   /** Removes `item`; the returned function puts it back at its place. */
   remove(item: ListItem): () => void;
   add(news: Omit<ListItem, 'savedAt'>[]): void;
+  /** Adds the items of a list file with their own dates and prices. */
+  importFile(incoming: ListItem[]): MergeResult;
 } {
   const items = useSyncExternalStore(subscribe, () => state);
-  return useMemo(() => ({ items, has: (cat, slug) => items.some((i) => i.cat === cat && i.slug === slug), toggle: toggleList, remove: removeWithUndo, add }), [items]);
+  return useMemo(() => ({ items, has: (cat, slug) => items.some((i) => i.cat === cat && i.slug === slug), toggle: toggleList, remove: removeWithUndo, add, importFile: importItems }), [items]);
 }

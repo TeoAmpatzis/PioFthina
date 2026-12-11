@@ -709,3 +709,11 @@ p.list-dlg-note {
     width: 100%;
   }
 }
+.list-dlg-file {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.list-dlg-status--bad {
+  color: rgb(var(--danger-fg));
+}
