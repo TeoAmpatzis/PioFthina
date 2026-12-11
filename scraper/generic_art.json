@@ -1,5 +1,5 @@
 {
- "_note": "Pictures that are never a model's main photo: shop logo art, not the product (owner 2026-12-11; rule of 2026-10-01). h = images.dhash of the stored 320 px square; a candidate within GENERIC_BITS of one is skipped. Add one: python scraper/images.py --hash <file> (example = a model id that showed it).",
+ "_note": "Pictures that are never a model's main photo: shop logo art and stock drawings, not the product (owner 2026-12-11; rule of 2026-10-01). h = images.dhash of the stored 320 px square; a candidate within GENERIC_BITS of one is skipped. Add one: python scraper/images.py --hash <file> (example = a model id that showed it).",
  "cpu": [
   {
    "h": "1131841939f40001",
@@ -65,6 +65,38 @@
    "h": "0f031b797133030f",
    "label": "Intel stock chip drawing (same for every model)",
    "example": "e3b80f3d8a4a",
+   "date": "2026-12-11"
+  }
+ ],
+ "storage": [
+  {
+   "h": "e0b22cb4ce66b059",
+   "label": "Stock drawing of an open hard drive, angled (no label)",
+   "example": "155d287d3442",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "8e27636b33df7a3e",
+   "label": "Stock drawing of an open 2.5\" drive, top view",
+   "example": "f2cf6821d6e4",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "e0b12cb4ce66b059",
+   "label": "Stock drawing of an open 3.5\" drive, angled",
+   "example": "154e82f7c232",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "8e1371311b5b7b9a",
+   "label": "Stock drawing of an open drive, grey, top view",
+   "example": "611549032de7",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "0b3371730f5c7a48",
+   "label": "Stock drawing of an open drive, white platter, top view",
+   "example": "1444ee8342fe",
    "date": "2026-12-11"
   }
  ]

@@ -55,8 +55,12 @@ def ref_hash(img: Image.Image) -> str:
 class HashTests(unittest.TestCase):
     def test_list_file_loads_and_every_entry_is_a_hash(self):
         art = images.load_generic(images.GENERIC_ART)
-        self.assertIn("cpu", art)
-        self.assertEqual(len(art["cpu"]), 11)
+        self.assertEqual({cat: len(h) for cat, h in art.items()}, {"cpu": 11, "storage": 5})
+
+    def test_each_category_uses_only_its_own_entries(self):
+        art = {"storage": [int(ref_hash(LOGO), 16)]}
+        self.assertTrue(images.is_generic(png(padded(LOGO)), "storage", art))
+        self.assertFalse(images.is_generic(png(padded(LOGO)), "cpu", art))
 
     def test_padded_and_rescaled_logo_matches_its_reference(self):
         art = {"cpu": [int(ref_hash(LOGO), 16)]}
