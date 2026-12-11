@@ -87,7 +87,8 @@ export function OfferGroups({
   const [maker, setMaker] = useState<string | null>(null);
   const by = groupField(cat, offers) as keyof typeof SUB;
   const chips = makerChips(by, allGroups);
-  const groups = useMemo(() => (maker ? allGroups.filter((g) => g.key === maker) : allGroups), [allGroups, maker]);
+  const active = maker && chips?.includes(maker) ? maker : null; // a maker the offers no longer have counts as «Όλοι»
+  const groups = useMemo(() => (active ? allGroups.filter((g) => g.key === active) : allGroups), [allGroups, active]);
   const shorts = useMemo(() => {
     const s = shortTitles(offers.map((l) => l.title), chip, titleOptions(cat));
     return new Map(offers.map((l, i) => [l, s[i]]));
@@ -99,7 +100,7 @@ export function OfferGroups({
   const price = (n: number) => formatPrice(n, lang);
   const head = cat in COL3_HEAD ? COL3_HEAD[cat as keyof typeof COL3_HEAD] : null;
   const shown = all ? groups : groups.slice(0, SHOWN);
-  const one = groups.length === 1;
+  const one = allGroups.length === 1; // the section's chrome follows the product, not the chip
 
   const name = (g: OfferGroup) => (g.key == null ? tr(lang, by === 'colour' ? MORE.groupUnstated : MORE.groupOther) : by === 'colour' ? tr(lang, mouseColourName(g.key)) : g.key);
   const tags = (g: OfferGroup) =>
@@ -129,7 +130,7 @@ export function OfferGroups({
     });
 
   return (
-    <section aria-labelledby="offers-title" className="product-offers" data-groups={groups.length} data-offers={offers.length}>
+    <section aria-labelledby="offers-title" className="product-offers" data-groups={allGroups.length} data-shown={groups.length} data-offers={offers.length}>
       <div className="product-sec-head">
         <div>
           {/* tabIndex −1: a graphics card's "Pick a card from the shops" (header) moves the focus here. */}
@@ -145,7 +146,7 @@ export function OfferGroups({
       {chips && (
         <div className="product-makers" role="group" aria-label={tr(lang, MORE.makersLabel)}>
           {[null, ...chips].map((c) => (
-            <button key={c ?? '*'} type="button" className="ui-chip tap" aria-pressed={maker === c} onClick={() => { setMaker(c); setOpen(new Set([0])); setAll(false); }}>
+            <button key={c ?? '*'} type="button" className="ui-chip tap" aria-pressed={active === c} onClick={() => { setMaker(c); setOpen(new Set(openAll && !c ? allGroups.map((_, j) => j) : [0])); setAll(openAll && !c); setFull(new Set()); }}>
               {c ?? tr(lang, MORE.makersAll)}
             </button>
           ))}
