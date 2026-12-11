@@ -1,8 +1,9 @@
-import { ArrowRight, Search, X, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Clock, Search, X, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { tr, useLang, type Text } from '../lib/i18n';
 import { formatPrice } from '../lib/format';
 import { matchCategories, search, type Group, type PreparedIndex } from '../lib/search';
+import { clearSearches, completions, forgetSearch, readSearches, recordSearch } from '../lib/searchHistory';
 import type { Category } from '../types';
 import { UI, num } from './strings';
 import { useLeave } from './useLeave';
@@ -24,10 +25,14 @@ export interface SearchSetup {
 interface Opt {
   id: string;
   href: string;
-  kind: 'section' | 'model' | 'all' | 'maker';
+  kind: 'section' | 'model' | 'all' | 'maker' | 'completion' | 'recent';
   label: string;
   meta?: string;
   icon?: LucideIcon;
+  /** The search to remember when this is chosen (a submitted search: a completion, a recent one, «all in …»); none for a page or a maker. */
+  rec?: string;
+  /** A completion shows what was typed dimmer and the rest bold. */
+  typed?: string;
 }
 
 /**
@@ -53,6 +58,8 @@ export function SearchBox({
   const [open, setOpen] = useState(initialOpen);
   const [index, setIndex] = useState<PreparedIndex | null>(null);
   const [active, setActive] = useState(-1);
+  // «Πρόσφατα»: read when the box gets focus, or at mount for a box that starts open (the phone panel), never at load: this box is in the first download.
+  const [recent, setRecent] = useState<string[]>(() => (initialOpen ? readSearches() : []));
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -94,6 +101,20 @@ export function SearchBox({
 
   const sectionOf = (id: Category | 'builder') => setup.sections.find((s) => s.id === id)!;
   const opts: { title?: string; icon?: LucideIcon; items: Opt[] }[] = [];
+  const typing = q.trim().length > 0;
+  const searchHref = (s: string) => `/search?q=${encodeURIComponent(s)}`;
+  if (!typing && recent.length) {
+    // The title and the «Καθαρισμός» button sit above the listbox, not in it (a button is not an option).
+    opts.push({ items: recent.map((r, i) => ({ id: `r-${i}`, href: searchHref(r), kind: 'recent', label: r, icon: Clock, rec: r })) });
+  }
+  const suggested = typing ? completions(q, groups.flatMap((g) => g.hits.map((h) => h.name))) : [];
+  if (suggested.length) {
+    const typed = q.trim();
+    opts.push({
+      title: tr(lang, UI.searchSuggest),
+      items: suggested.map((s, i) => ({ id: `c-${i}`, href: searchHref(s), kind: 'completion', label: s, icon: Search, rec: s, typed: s.toLowerCase().startsWith(typed.toLowerCase()) ? s.slice(0, typed.length) : '' })),
+    });
+  }
   if (sectionHits.length) {
     opts.push({
       title: tr(lang, UI.categories),
@@ -115,14 +136,26 @@ export function SearchBox({
           meta: `${tr(lang, UI.from)} ${formatPrice(h.price, lang)}`,
         })),
         ...(g.total > g.hits.length
-          ? [{ id: `a-${g.cat}`, href: setup.href.all(g.cat, q), kind: 'all' as const, label: `${tr(lang, UI.seeAllIn)} ${tr(lang, s.name)} (${num(lang, g.total)})` }]
+          ? [{ id: `a-${g.cat}`, href: setup.href.all(g.cat, q), kind: 'all' as const, rec: q.trim(), label: `${tr(lang, UI.seeAllIn)} ${tr(lang, s.name)} (${num(lang, g.total)})` }]
           : []),
       ],
     });
   }
   const flat = opts.flatMap((g) => g.items);
-  const shown = open && q.trim().length > 0;
+  const shown = open && (typing || recent.length > 0);
   const activeOpt = active >= 0 && active < flat.length ? flat[active] : null;
+
+  /** Opens a choice; a submitted search is remembered first. */
+  const choose = (o: { href: string; rec?: string }) => {
+    if (o.rec) recordSearch(o.rec);
+    setOpen(false);
+    setup.go(o.href);
+  };
+  const forget = (r: string) => {
+    forgetSearch(r);
+    setRecent(readSearches());
+    setActive(-1);
+  };
 
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -131,16 +164,19 @@ export function SearchBox({
       if (!flat.length) return;
       setActive((a) => (e.key === 'ArrowDown' ? (a + 1) % flat.length : a <= 0 ? flat.length - 1 : a - 1));
     } else if (e.key === 'Enter') {
-      const target = activeOpt ?? (q.trim() ? { href: `/search?q=${encodeURIComponent(q.trim())}` } : null);
+      const target: { href: string; rec?: string } | null = activeOpt ?? (typing ? { href: searchHref(q.trim()), rec: q.trim() } : null);
       if (target) {
         e.preventDefault();
-        setOpen(false);
-        setup.go(target.href);
+        choose(target);
       }
+    } else if (e.key === 'Delete' && activeOpt?.kind === 'recent' && shown) {
+      // The ✕ on a row is pointer-only (a button inside an option is not allowed): Delete is its keyboard way.
+      e.preventDefault();
+      forget(activeOpt.rec!);
     } else if (e.key === 'Escape') {
       // A search field clears itself on Esc in Chrome; the first Esc should only close the suggestions.
       e.preventDefault();
-      if (open && q) closeBox();
+      if (open && (q || recent.length)) closeBox();
       else setQ('');
       setActive(-1);
     }
@@ -165,6 +201,7 @@ export function SearchBox({
           value={q}
           onFocus={() => {
             warm();
+            setRecent(readSearches());
             openBox();
           }}
           onChange={(e) => {
@@ -193,14 +230,35 @@ export function SearchBox({
         <div
           className={`ui-pop ${leaving ? 'ui-leave-pop pointer-events-none' : 'ui-enter-pop'} z-40 mt-2 overflow-y-auto p-1.5 ${variant === 'panel' ? 'relative max-h-none border-0 shadow-none' : 'absolute inset-x-0 max-h-[min(70vh,32rem)]'}`}
         >
-          <ul id={listId} role="listbox" aria-label={tr(lang, UI.search)}>
+          {!typing && (
+            <div className="flex items-center justify-between px-2.5 pb-1 pt-2">
+              <span id={`${listId}-recent`} className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-faint">{tr(lang, UI.searchRecent)}</span>
+              <button
+                type="button"
+                aria-label={tr(lang, UI.searchRecentClearAll)}
+                onPointerDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  clearSearches();
+                  setRecent([]);
+                  setActive(-1);
+                  inputRef.current?.focus();
+                }}
+                className="tap rounded px-1 text-xs font-semibold uppercase tracking-wide text-muted hover:text-fg"
+              >
+                {tr(lang, UI.searchRecentClear)}
+              </button>
+            </div>
+          )}
+          <ul id={listId} role="listbox" aria-label={tr(lang, UI.search)} {...(!typing && { 'aria-labelledby': `${listId}-recent` })}>
             {opts.map((g, gi) => (
               <li key={gi} role="presentation" className={gi > 0 ? 'mt-1 border-t border-line pt-1' : ''}>
-                <div id={`${listId}-g${gi}`} className="flex items-center gap-1.5 px-2.5 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-faint" role="presentation">
-                  {g.icon && <g.icon className="h-3.5 w-3.5" aria-hidden="true" />}
-                  {g.title}
-                </div>
-                <ul role="group" aria-labelledby={`${listId}-g${gi}`}>
+                {g.title && (
+                  <div id={`${listId}-g${gi}`} className="flex items-center gap-1.5 px-2.5 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-faint" role="presentation">
+                    {g.icon && <g.icon className="h-3.5 w-3.5" aria-hidden="true" />}
+                    {g.title}
+                  </div>
+                )}
+                <ul role="group" {...(g.title ? { 'aria-labelledby': `${listId}-g${gi}` } : { 'aria-label': tr(lang, UI.searchRecent) })}>
                   {g.items.map((o) => {
                     const i = flat.indexOf(o);
                     const isActive = i === active;
@@ -212,14 +270,27 @@ export function SearchBox({
                         aria-selected={isActive}
                         onPointerEnter={() => setActive(i)}
                         onPointerDown={(e) => e.preventDefault()}
-                        onClick={() => {
-                          setOpen(false);
-                          setup.go(o.href);
-                        }}
+                        onClick={() => choose(o)}
                         className={`tap flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm ${isActive ? 'bg-brand-subtle text-accent' : 'text-fg'}`}
                       >
                         {o.icon && <o.icon className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />}
-                        <span className={`min-w-0 flex-1 ${o.kind === 'all' ? 'font-medium text-accent' : 'truncate'}`}>{o.label}</span>
+                        <span className={`min-w-0 flex-1 ${o.kind === 'all' ? 'font-medium text-accent' : 'truncate'}`}>
+                          {o.kind === 'completion' ? <><span className="text-muted">{o.typed}</span><strong>{o.label.slice((o.typed ?? '').length)}</strong></> : o.label}
+                        </span>
+                        {o.kind === 'recent' && (
+                          <span
+                            aria-hidden="true"
+                            title={tr(lang, UI.searchRecentRemove)}
+                            onPointerDown={(e) => e.preventDefault()}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              forget(o.rec!);
+                            }}
+                            className="grid h-6 w-6 shrink-0 place-items-center rounded text-faint hover:text-fg"
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </span>
+                        )}
                         {o.meta && <span className="ui-num shrink-0 text-xs text-muted">{o.meta}</span>}
                         {(o.kind === 'all' || o.kind === 'section') && <ArrowRight className="h-4 w-4 shrink-0 text-faint" aria-hidden="true" />}
                       </li>
@@ -229,12 +300,12 @@ export function SearchBox({
               </li>
             ))}
           </ul>
-          {!(index && !flat.length) && (
-            <a href={`/search?q=${encodeURIComponent(q.trim())}`} tabIndex={-1} className="tap flex items-center justify-between rounded-md px-2.5 py-3 text-sm font-semibold text-accent" onClick={() => setOpen(false)}>{tr(lang, { el: 'Όλα τα αποτελέσματα', en: 'View all results' })}<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          {typing && !(index && !flat.length) && (
+            <a href={searchHref(q.trim())} tabIndex={-1} className="tap flex items-center justify-between rounded-md px-2.5 py-3 text-sm font-semibold text-accent" onClick={() => { recordSearch(q.trim()); setOpen(false); }}>{tr(lang, { el: 'Όλα τα αποτελέσματα', en: 'View all results' })}<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
           )}
 
-          {!index && <p className="px-2.5 py-2 text-sm text-faint">{tr(lang, UI.searchLoading)}</p>}
-          {index && !flat.length && (
+          {typing && !index && <p className="px-2.5 py-2 text-sm text-faint">{tr(lang, UI.searchLoading)}</p>}
+          {typing && index && !flat.length && (
             <p className="px-2.5 py-2 text-sm text-muted">
               {tr(lang, UI.searchNone)} «{q.trim()}»
             </p>

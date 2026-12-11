@@ -445,6 +445,10 @@ export const PRIVACY: InfoPageContent = {
           el: '«Είδες πρόσφατα» στην αρχική: τα τελευταία 8 προϊόντα που άνοιξες, για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), το όνομά του και η ημερομηνία· όχι τιμές.\nΜένει μόνο στον browser σου· το κουμπί «Καθάρισε» στην αρχική το σβήνει, όπως και το καθάρισμα των δεδομένων του site στον browser.',
           en: '"Recently viewed" on the home page: the last 8 products you opened, for each its page address (category and address name), its name and the date; no prices.\nIt stays only in your browser; the "Clear" button on the home page deletes it, as does clearing the site\'s data in your browser.',
           }, keep],
+          [{ el: 'Πρόσφατες αναζητήσεις `pfSearches:v1`', en: 'Recent searches `pfSearches:v1`' }, {
+          el: '«Πρόσφατα» στο πεδίο αναζήτησης: οι τελευταίες 8 αναζητήσεις που έστειλες από το πεδίο (το κείμενο της αναζήτησης, έως 80 χαρακτήρες).\nΜένει μόνο στον browser σου· το κουμπί «Καθαρισμός» στο πεδίο και το «Διάγραψε τα δεδομένα μου» το σβήνουν, όπως και το καθάρισμα των δεδομένων του site στον browser.',
+          en: '"Recent" in the search box: the last 8 searches you submitted from the box (the search text, up to 80 characters).\nIt stays only in your browser; the "Clear" button in the box and "Delete my data" remove it, as does clearing the site\'s data in your browser.',
+          }, keep],
         ],
       },
     },

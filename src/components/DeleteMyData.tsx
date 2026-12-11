@@ -11,10 +11,10 @@ const S = {
   // Pages board: the note beside the button and the dialog's second line.
   note: { el: 'Σβήνει όλα τα παραπάνω από αυτόν τον browser. Θα σε ρωτήσουμε πρώτα.', en: 'Deletes all of the above from this browser. We ask you first.' },
   confirm: { el: 'Διάγραψε', en: 'Delete' },
-  // Names what STORED_KEYS holds now: lang, theme, pcBuild, pcBuilds, pfCompare:v1, bdCompare:v1, pfList:v1, pfRecent:v1 (a new key is added here too).
+  // Names what STORED_KEYS holds now: lang, theme, pcBuild, pcBuilds, pfCompare:v1, bdCompare:v1, pfList:v1, pfRecent:v1, pfSearches:v1 (a new key is added here too).
   body: {
-    el: 'Θα σβηστούν η γλώσσα, το θέμα, το PC που φτιάχνεις, τα αποθηκευμένα builds, η σύγκριση, η λίστα σου και τα προϊόντα που είδες πρόσφατα από αυτόν τον browser. Δεν αναιρείται.',
-    en: 'This deletes the language, the theme, the PC you are building, the saved builds, the comparison, your list and the products you recently viewed from this browser. It cannot be undone.',
+    el: 'Θα σβηστούν η γλώσσα, το θέμα, το PC που φτιάχνεις, τα αποθηκευμένα builds, η σύγκριση, η λίστα σου, τα προϊόντα που είδες πρόσφατα και οι πρόσφατες αναζητήσεις σου από αυτόν τον browser. Δεν αναιρείται.',
+    en: 'This deletes the language, the theme, the PC you are building, the saved builds, the comparison, your list, the products you recently viewed and your recent searches from this browser. It cannot be undone.',
   },
   others: { el: 'Σε άλλες συσκευές και browsers τα δεδομένα μένουν όπως είναι.', en: 'On other devices and browsers the data stays as it is.' },
 };

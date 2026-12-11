@@ -157,6 +157,8 @@ test('search combobox: typing lists suggestions, ↓ moves, Enter opens the mode
   await expect(box).toBeFocused();
   await page.keyboard.press('ArrowDown');
   await expect(options.first()).toBeVisible();
+  // Completions of the typed word come first (they open the search); ↓ on to the first model, then Enter opens its page.
+  for (let i = 0; i < 12 && !(await box.getAttribute('aria-activedescendant'))?.includes('-m-'); i++) await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/(gpu|cpu|laptops)\/[a-z0-9-]+$/);
 });
