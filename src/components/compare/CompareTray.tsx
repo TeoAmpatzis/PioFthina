@@ -44,8 +44,8 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
           </Suspense>
         )}
       </div>
-      <div aria-hidden="true" className={`h-24 max-[767px]:h-16 ${few}`} />
-      <aside aria-label={tr(lang, CMP.trayLabel)} data-compare-tray className={`fixed inset-x-0 bottom-0 z-30 ${few} border-t border-edge bg-panel pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(0_0_0/0.25)]`}>
+      {/* Sticky, not fixed: at the end of the page it sits right under the footer and takes exactly its own height. */}
+      <aside aria-label={tr(lang, CMP.trayLabel)} data-compare-tray className={`sticky bottom-0 z-30 ${few} border-t border-edge bg-panel pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(0_0_0/0.25)]`}>
         <div className="site-container flex flex-col gap-2 py-2">
           {active && (
             <div className="flex flex-wrap items-center justify-between gap-2 max-[767px]:flex-nowrap">
