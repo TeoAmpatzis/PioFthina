@@ -1,5 +1,5 @@
 // The site's one toast (src/lib/toast.ts), shown by ToastSlot (App.tsx) while a message exists. Announced by the slot's own
-// live region, so this one is silent. It never takes the focus; the time stops while the pointer or the focus is on it;
+// live region, so this one is silent. It never takes the focus; the time stops while the keyboard focus is in it (not the pointer);
 // Ctrl/Cmd+Z undoes it from anywhere outside a text field (the toast sits last in the page, a long way from a Tab).
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
@@ -26,7 +26,7 @@ export default function ToastHost({ lifted = false }: { lifted?: boolean }) {
   return (
     <ToastRegion className={lifted ? 'bottom-40' : 'max-[1023px]:bottom-24'} silent>
       {toast && (
-        <div key={toast.id} onMouseEnter={holdToast} onMouseLeave={releaseToast} onFocus={holdToast} onBlur={releaseToast} className="w-full max-w-sm">
+        <div key={toast.id} onFocus={holdToast} onBlur={releaseToast} className="w-full max-w-sm">
           <Toast
             text={tr(lang, toast.text)}
             action={

@@ -35,21 +35,28 @@ describe('toast', () => {
   it('stays at least 10 s', () => {
     expect(TOAST_MS).toBeGreaterThanOrEqual(10_000);
   });
-  it('while the pointer or the focus is on it the time stops; after both leave it has at least 4 s left', () => {
+  it('while the focus is in it the time stops; after it leaves it has at least 4 s left', () => {
     const undo = vi.fn();
     showToast({ el: 'α', en: 'a' }, undo);
     vi.advanceTimersByTime(TOAST_MS - 1000);
-    holdToast(); // pointer
-    holdToast(); // focus
+    holdToast();
     vi.advanceTimersByTime(60_000);
-    releaseToast(); // pointer leaves, the focus is still there
-    vi.advanceTimersByTime(60_000);
-    releaseToast(); // focus leaves
+    releaseToast();
     vi.advanceTimersByTime(3900);
     undoToast(); // still there
     expect(undo).toHaveBeenCalledTimes(1);
   });
-  it('after both leave it does go away', () => {
+  it('a repeated focus (Undo → ✕ inside the toast) needs only one blur to let it go', () => {
+    const undo = vi.fn();
+    showToast({ el: 'α', en: 'a' }, undo);
+    holdToast();
+    holdToast();
+    releaseToast();
+    vi.advanceTimersByTime(TOAST_MS + 1);
+    undoToast();
+    expect(undo).not.toHaveBeenCalled();
+  });
+  it('after the focus leaves it does go away', () => {
     const undo = vi.fn();
     showToast({ el: 'α', en: 'a' }, undo);
     holdToast();
