@@ -25,14 +25,14 @@ test('/monitor lists monitors with their title-derived specs and a Compare butto
 test('a brand filter in the URL narrows the list and survives a reload', async ({ page }) => {
   await page.goto('/monitor?per=20');
   await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
-  const all = (await page.locator('main').innerText()).match(/([\d.,]+)\s+of\s+[\d.,]+/)?.[1];
+  const all = (await page.locator('main').innerText()).match(/(\d[\d.,]*)\s+of\s+[\d.,]+\s+models/)?.[1];
   await page.goto('/monitor?brand=samsung&per=20');
   await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
-  const some = (await page.locator('main').innerText()).match(/([\d.,]+)\s+of\s+[\d.,]+/)?.[1];
+  const some = (await page.locator('main').innerText()).match(/(\d[\d.,]*)\s+of\s+[\d.,]+\s+models/)?.[1];
   expect(Number(some?.replace(/\D/g, ''))).toBeLessThan(Number(all?.replace(/\D/g, '')));
   await page.reload();
   await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
-  expect((await page.locator('main').innerText()).match(/([\d.,]+)\s+of\s+[\d.,]+/)?.[1]).toBe(some);
+  expect((await page.locator('main').innerText()).match(/(\d[\d.,]*)\s+of\s+[\d.,]+\s+models/)?.[1]).toBe(some);
 });
 
 test('a monitor page opens from the list, shows its spec group and no PC-builder fit block', async ({ page }) => {
