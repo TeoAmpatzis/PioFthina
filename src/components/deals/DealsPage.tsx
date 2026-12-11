@@ -105,10 +105,16 @@ export default function DealsPage() {
   const lang = useLang();
   const query = useQuery();
   const f = useMemo(() => parseDealsQuery(query), [query]);
+  // The cards fade in after a change the visitor made (a tab, a chip, a switch, a page), never on the first load.
+  const [changed, setChanged] = useState(false);
   // Every filter change starts again at page 1; only the pager passes a page.
-  const set = (next: Partial<DealsQuery>) => navigate(dealsQuery({ ...f, ...next }), { replace: true });
+  const set = (next: Partial<DealsQuery>) => {
+    setChanged(true);
+    navigate(dealsQuery({ ...f, ...next }), { replace: true });
+  };
   const page = dealsPage(query);
   const goPage = (p: number) => {
+    setChanged(true);
     navigate(dealsQuery(f, p), { replace: true });
     document.querySelector('.deals-count')?.scrollIntoView({ block: 'start' });
   };
@@ -237,7 +243,7 @@ export default function DealsPage() {
         <>
           <p className="deals-count" aria-live="polite">{countLine}</p>
           <section aria-label={tr(lang, DEALS.crumb)}>
-            <ul className="deals-grid">{visible.map((r) => <Card key={`${r.cat}/${r.slug}`} row={r} />)}</ul>
+            <ul key={`${f.cat}|${f.min}|${f.lowOnly}|${f.twoSources}|${f.noPro}|${f.sort}|${current}`} className={`deals-grid${changed ? ' ui-enter-fade' : ''}`}>{visible.map((r) => <Card key={`${r.cat}/${r.slug}`} row={r} />)}</ul>
           </section>
           <PageNav page={current} pages={pages} onPage={goPage} />
         </>

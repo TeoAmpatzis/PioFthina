@@ -23,6 +23,7 @@ import { PriceBlock } from '../../ui/PriceBlock';
 import { PillTabs } from '../../ui/Segmented';
 import { Sparkline } from '../../ui/Sparkline';
 import { UI } from '../../ui/strings';
+import { useLeave } from '../../ui/useLeave';
 import { listCompare } from '../../lib/listCompare';
 import { builderKey, listToBuilder } from '../../lib/listToBuilder';
 import { PAGE_LIST } from './listPageStrings';
@@ -70,6 +71,8 @@ export function Row({ item, saved, loaded, onRemove }: { item: Pick<ListItem, 'c
 /** The page's row (board): photo, name, when and at what price it was saved, the line since then, today's price. */
 function Item({ item, saved, loaded, onRemove, mine, pick }: { item: Pick<ListItem, 'cat' | 'slug'>; saved?: ListItem; loaded?: Loaded; onRemove?: () => void; mine?: boolean; pick?: { checked: boolean; onToggle: () => void } }) {
   const lang = useLang();
+  // Removing fades the row out first (180 ms), then removes it; Undo cannot start before it is gone.
+  const { leaving, close: remove } = useLeave(() => onRemove?.());
   const entry = loaded?.status === 'ok' ? loaded.entry : null;
   const name = entry?.chip ?? item.slug.replace(/-/g, ' ');
   const change = saved && loaded?.status === 'ok' ? fall(saved, loaded.price) : null;
@@ -78,7 +81,7 @@ function Item({ item, saved, loaded, onRemove, mine, pick }: { item: Pick<ListIt
   const date = saved ? new Date(saved.savedAt).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-IE', { day: 'numeric', month: 'short' }) : '';
   const link = href.model(item.cat, entry?.slug ?? item.slug);
   return (
-    <li className={`ui-gt list-item${pick ? ' list-item--pick' : ''}`} data-list-item={`${item.cat}/${item.slug}`}>
+    <li className={`ui-gt list-item${pick ? ' list-item--pick' : ''}${leaving ? ' ui-leave-fade pointer-events-none' : ''}`} data-list-item={`${item.cat}/${item.slug}`}>
       {pick && (
         <label className="list-check">
           <input type="checkbox" className="ui-check" checked={pick.checked} disabled={!entry} onChange={pick.onToggle} aria-label={fill(tr(lang, PAGE_LIST.selLabel), { name })} />
@@ -114,7 +117,7 @@ function Item({ item, saved, loaded, onRemove, mine, pick }: { item: Pick<ListIt
         <span className="list-actions">
           <a className="ui-btn ui-btn--primary ui-cta tap list-cta" href={link} aria-label={fill(tr(lang, PAGE_LIST.pricesOf), { name })}>{tr(lang, PAGE_LIST.prices)}</a>
           {onRemove && (
-            <Button variant="ghost" icon={X} iconOnly className="tap-square shrink-0" title={fill(tr(lang, LIST.removeOf), { name })} aria-label={fill(tr(lang, LIST.removeOf), { name })} onClick={onRemove}>
+            <Button variant="ghost" icon={X} iconOnly className="tap-square shrink-0" title={fill(tr(lang, LIST.removeOf), { name })} aria-label={fill(tr(lang, LIST.removeOf), { name })} onClick={remove}>
               {tr(lang, LIST.removeFrom)}
             </Button>
           )}
