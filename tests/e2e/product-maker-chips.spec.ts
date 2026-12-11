@@ -35,7 +35,11 @@ for (const width of [360, 1366]) {
 }
 
 test('a processor page has no maker chips', async ({ page }) => {
-  await page.goto('/cpu/athlon-3000g');
+  const manifest = await (await page.request.get('/data/manifest.json')).json();
+  const cpu = (id: string, packaging: string | null) => ({ id, source: 'skroutz', title: `Chip ${id}`, url: `https://example.com/${id}`, price: 100, shipping: null, total: null, merchant: null, chip: 'Chip', brand: 'AMD', socket: 'AM4', packaging, cores: 4, shopCount: 1, scrapedAt: '' });
+  const entry = { key: 'cpu-test', chip: 'Chip', slug: 'cpu-test', photo: false, listings: [cpu('a', 'Box'), cpu('b', 'Tray'), cpu('c', null)], history: [], dips: [], imported: null, parts: {}, variants: [], variantLabel: null, variantOrder: null, alternatives: [] };
+  await page.route(/\/data\/cpu\/model\/\d+\.json/, (route) => route.fulfill({ json: { builtAt: manifest.builtAt, sources: {}, models: { 'cpu-test': entry } } }));
+  await page.goto('/cpu/cpu-test');
   await expect(page.locator('.product-offers')).toBeVisible();
   await expect(page.locator('.product-makers')).toHaveCount(0);
 });
