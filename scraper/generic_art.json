@@ -66,6 +66,54 @@
    "label": "Intel stock chip drawing (same for every model)",
    "example": "e3b80f3d8a4a",
    "date": "2026-12-11"
+  },
+  {
+   "h": "737d7973692973e2",
+   "label": "Intel Xeon Silver 'inside' badge (variant)",
+   "example": "0f78ad4b0d7e",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "0e02327262020e8c",
+   "label": "Intel stock chip drawing (variant)",
+   "example": "3fef85d2972f",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "1038941b39f4af86",
+   "label": "Intel Xeon tile (variant)",
+   "example": "5084fb560377",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "0e02327272020e9c",
+   "label": "Intel stock chip drawing (variant 2)",
+   "example": "b0414cbf6d25",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "9038941b39b4aea6",
+   "label": "Intel Xeon tile (variant 2)",
+   "example": "b63389df4252",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "0e02327272020e8c",
+   "label": "Intel stock chip drawing (variant 3)",
+   "example": "e7ff929adc13",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "3b3b697b77737333",
+   "label": "Intel Core i7 'inside' badge (variant)",
+   "example": "fb5375ba075e",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "237b797369697333",
+   "label": "Intel Xeon Platinum 'inside' badge",
+   "example": "e314f1b7a9d8",
+   "date": "2026-12-11"
   }
  ],
  "storage": [
