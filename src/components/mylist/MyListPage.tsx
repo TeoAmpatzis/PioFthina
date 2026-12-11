@@ -23,6 +23,7 @@ import { PriceBlock } from '../../ui/PriceBlock';
 import { PillTabs } from '../../ui/Segmented';
 import { Sparkline } from '../../ui/Sparkline';
 import { UI } from '../../ui/strings';
+import { listCompare } from '../../lib/listCompare';
 import { PAGE_LIST } from './listPageStrings';
 import { LIST } from './myListStrings';
 import { fall, useEntries, type Loaded } from './useDrops';
@@ -66,7 +67,7 @@ export function Row({ item, saved, loaded, onRemove }: { item: Pick<ListItem, 'c
 }
 
 /** The page's row (board): photo, name, when and at what price it was saved, the line since then, today's price. */
-function Item({ item, saved, loaded, onRemove, mine }: { item: Pick<ListItem, 'cat' | 'slug'>; saved?: ListItem; loaded?: Loaded; onRemove?: () => void; mine?: boolean }) {
+function Item({ item, saved, loaded, onRemove, mine, pick }: { item: Pick<ListItem, 'cat' | 'slug'>; saved?: ListItem; loaded?: Loaded; onRemove?: () => void; mine?: boolean; pick?: { checked: boolean; onToggle: () => void } }) {
   const lang = useLang();
   const entry = loaded?.status === 'ok' ? loaded.entry : null;
   const name = entry?.chip ?? item.slug.replace(/-/g, ' ');
@@ -76,7 +77,12 @@ function Item({ item, saved, loaded, onRemove, mine }: { item: Pick<ListItem, 'c
   const date = saved ? new Date(saved.savedAt).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-IE', { day: 'numeric', month: 'short' }) : '';
   const link = href.model(item.cat, entry?.slug ?? item.slug);
   return (
-    <li className="ui-gt list-item" data-list-item={`${item.cat}/${item.slug}`}>
+    <li className={`ui-gt list-item${pick ? ' list-item--pick' : ''}`} data-list-item={`${item.cat}/${item.slug}`}>
+      {pick && (
+        <label className="list-check">
+          <input type="checkbox" className="ui-check" checked={pick.checked} disabled={!entry} onChange={pick.onToggle} aria-label={fill(tr(lang, PAGE_LIST.selLabel), { name })} />
+        </label>
+      )}
       <span className="list-photo"><Photo image={entry ? productImage(item.cat, entry.key, entry.photo) : null} size="md" icon={CATS[item.cat].icon} alt="" /></span>
       <span className="list-head">
         <span className="list-cat">{tr(lang, CATS[item.cat].one ?? CATS[item.cat].name)}</span>
@@ -172,6 +178,9 @@ export default function MyListPage() {
   const [tab, setTab] = useState<Tab>('all');
   const [order, setOrder] = useState<Order>('saved');
   const [onlyFell, setOnlyFell] = useState(false);
+  // The products ticked for «Σύγκρινε τα επιλεγμένα», by `cat/slug`. Kept across sorting and the «only these» filter; an item that is
+  // removed, gone or not loaded simply stops counting (see `picked`).
+  const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
   // Read once per visit: the builder and the compare tray write these keys on their own pages.
   // The saved builds (lib/savedBuilds.ts, key pcBuilds), read here without the builder's store code (+4.6 KB); opening one loads it.
   const builds = useMemo(() => {
@@ -231,6 +240,37 @@ export default function MyListPage() {
   const shown = shared
     ? rows
     : (onlyFell ? fell : items).slice().sort((a, b) => (order === 'fall' ? cmp(fallPct(b), fallPct(a)) : order === 'cheap' ? cmp(priceOf(a), priceOf(b)) : 0));
+  const keyOf = (r: Pick<ListItem, 'cat' | 'slug'>) => `${r.cat}/${r.slug}`;
+  // Two saved items can resolve to the same model (an old alias): one ref, or the comparison link would be refused as a duplicate.
+  const picked = items
+    .flatMap((i) => {
+      const l = get(i);
+      return ticked.has(keyOf(i)) && l?.status === 'ok' ? [{ cat: i.cat, slug: l.entry.slug }] : [];
+    })
+    .filter((p, n, all) => all.findIndex((q) => q.cat === p.cat && q.slug === p.slug) === n);
+  const verdict = listCompare(picked.map((p) => p.cat));
+  const toggle = (r: Pick<ListItem, 'cat' | 'slug'>) =>
+    setTicked((t) => { const n = new Set(t); if (!n.delete(keyOf(r))) n.add(keyOf(r)); return n; });
+  const compareThem = () => {
+    if (verdict.kind !== 'ok') return;
+    // The refs code pulls the category registry (+10 KB), so it loads on this click, like the saved builds' button.
+    void import('../../lib/compare/refs').then((m) => {
+      const q = m.shareSearch(verdict.cat, picked);
+      if (q) navigate(`/compare${q}`);
+    });
+  };
+  const pickedCats = new Set(picked.map((p) => p.cat)).size;
+  const selection = (cls: string) => (
+    <section className={`list-sel ui-gt ${cls}`} data-picked={picked.length} aria-label={tr(lang, PAGE_LIST.selCompare)}>
+      <strong className="list-sel-text">
+        {picked.length === 0 ? tr(lang, PAGE_LIST.selEmpty) : (picked.length === 1 ? tr(lang, PAGE_LIST.selOne) : fill(tr(lang, PAGE_LIST.selMany), { n: picked.length })) + (pickedCats > 1 ? fill(tr(lang, PAGE_LIST.selCats), { k: pickedCats }) : '')}
+      </strong>
+      <button type="button" className="ui-btn ui-btn--primary ui-cta tap" disabled={verdict.kind !== 'ok'} onClick={compareThem}>{tr(lang, PAGE_LIST.selCompare)}</button>
+      <span className="list-sel-hint">{verdict.kind === 'many' ? tr(lang, PAGE_LIST.selTooMany) : verdict.kind === 'ok' ? ' ' : tr(lang, PAGE_LIST.selNeed)}</span>
+      <button type="button" className="list-sel-clear" disabled={picked.length === 0} onClick={() => setTicked(new Set())}>{tr(lang, PAGE_LIST.selClear)}</button>
+      <span className="list-sel-note">{tr(lang, PAGE_LIST.selNote)}</span>
+    </section>
+  );
   const empty = !shared && items.length === 0 && builds.length === 0 && compares.length === 0;
   // A tab with nothing in it is not offered (owner 2026-11-29); one that was open and emptied falls back to "All".
   const tabs = ([
@@ -321,10 +361,11 @@ export default function MyListPage() {
               {show('products') && rows.length > 0 && (
                 <section aria-labelledby="list-products-t">
                   <div className="list-sec-head"><h2 id="list-products-t" className="disp">{tr(lang, PAGE_LIST.products)}</h2>{!shared && <span className="list-muted num">{fill(tr(lang, LIST.count), { n: items.length })}</span>}</div>
+                  {!shared && selection('list-sel--inline')}
                   <ul className="list-items">
                     {shown.map((r) => {
                       const saved = shared ? undefined : items.find((i) => i.cat === r.cat && i.slug === r.slug);
-                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} mine={!!shared && (has(r.cat, r.slug) || has(r.cat, (() => { const l = get(r); return l?.status === 'ok' ? l.entry.slug : r.slug; })()))} onRemove={saved ? () => { const l = get(r); const name = l?.status === 'ok' ? l.entry.chip : r.slug.replace(/-/g, ' '); showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved)); } : undefined} />;
+                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} mine={!!shared && (has(r.cat, r.slug) || has(r.cat, (() => { const l = get(r); return l?.status === 'ok' ? l.entry.slug : r.slug; })()))} pick={saved ? { checked: ticked.has(keyOf(r)), onToggle: () => toggle(r) } : undefined} onRemove={saved ? () => { const l = get(r); const name = l?.status === 'ok' ? l.entry.chip : r.slug.replace(/-/g, ' '); showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved)); } : undefined} />;
                     })}
                   </ul>
                 </section>
@@ -365,6 +406,7 @@ export default function MyListPage() {
             </div>
             {!shared && (
               <aside className="list-aside">
+                {show('products') && items.length > 0 && selection('list-sel--aside')}
                 <section className="list-where-card">
                   <h2>{tr(lang, PAGE_LIST.whereTitle)}</h2>
                   <p>{tr(lang, LIST.note)}</p>

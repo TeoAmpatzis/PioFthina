@@ -2,6 +2,16 @@
 import type { Text } from '../../lib/i18n';
 
 export const PAGE_LIST = {
+  selEmpty: { el: 'Επίλεξε προϊόντα για να τα συγκρίνεις', en: 'Pick products to compare them' },
+  selOne: { el: '1 επιλεγμένο', en: '1 selected' },
+  selMany: { el: '{n} επιλεγμένα', en: '{n} selected' },
+  selCats: { el: ' · από {k} κατηγορίες', en: ' · from {k} categories' },
+  selCompare: { el: 'Σύγκρινε τα επιλεγμένα', en: 'Compare the selected' },
+  selNeed: { el: 'Διάλεξε 2 έως 4 της ίδιας κατηγορίας.', en: 'Pick 2 to 4 of the same category.' },
+  selTooMany: { el: 'Έως 4 προϊόντα μαζί. Βγάλε μερικά.', en: 'Up to 4 products at once. Deselect a few.' },
+  selNote: { el: 'Σύγκριση μόνο μεταξύ προϊόντων της ίδιας κατηγορίας.', en: 'Only products of the same category can be compared.' },
+  selClear: { el: 'Καθάρισε την επιλογή', en: 'Clear the selection' },
+  selLabel: { el: 'Επίλεξε για σύγκριση: {name}', en: 'Select to compare: {name}' },
   title: { el: 'Η λίστα μου', en: 'My list' },
   where: { el: 'Αποθηκεύεται μόνο σε αυτόν τον browser · χωρίς λογαριασμό', en: 'Kept only in this browser · no account' },
   move: { el: 'Στείλ’ τη σε άλλη συσκευή', en: 'Send it to another device' },

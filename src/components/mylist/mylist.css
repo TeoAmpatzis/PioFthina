@@ -606,3 +606,106 @@ p.list-dlg-note {
     transform: translateY(-2px);
   }
 }
+
+/* ---------- «Σύγκρινε τα επιλεγμένα» (board MyList): a checkbox column, and the selection card ---------- */
+@media (min-width: 768px) {
+  .list-item--pick {
+    grid-template-columns: 28px auto minmax(0, 1fr) auto;
+    grid-template-areas: 'check photo head price' 'check photo since price';
+  }
+  .list-item--pick .list-check {
+    grid-area: check;
+  }
+}
+.list-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  min-height: 44px;
+  min-width: 28px;
+  cursor: pointer;
+}
+.list-check .ui-check {
+  width: 22px;
+  height: 22px;
+}
+.list-sel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  min-height: 11.5rem; /* the text and the hint change length, the card must not (CLS 0) */
+}
+.list-sel[data-picked]:not([data-picked='0']) {
+  border-color: rgb(var(--p) / 0.55);
+}
+.list-sel-text {
+  font-size: 15px;
+}
+.list-sel-hint,
+.list-sel-note {
+  font-size: 13px;
+  color: rgb(var(--muted));
+  min-height: 1.3em;
+}
+.list-sel-clear {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgb(var(--accent));
+  text-decoration: underline;
+  cursor: pointer;
+}
+.list-sel-clear:disabled {
+  visibility: hidden;
+}
+.list-sel .ui-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Wide: the side column stays in view while the rows scroll (the aside sticks inside the grid row, not the card inside the aside);
+   narrow: the card sits above the products. */
+@media (min-width: 1024px) {
+  .list-aside {
+    position: sticky;
+    top: calc(var(--nav-top, 70px) + 12px);
+  }
+}
+.list-sel--inline {
+  display: none;
+  margin-bottom: 12px;
+}
+@media (max-width: 1023px) {
+  .list-sel--aside {
+    display: none;
+  }
+  .list-sel--inline {
+    display: flex;
+    min-height: 0;
+  }
+  .list-sel--inline .list-sel-note {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  /* The row keeps its two columns; the checkbox sits on the photo's corner (a 44 px target) instead of taking a column. */
+  .list-item--pick {
+    position: relative;
+  }
+  .list-item--pick .list-check {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+  }
+  .list-sel--inline .ui-btn {
+    width: 100%;
+  }
+}
