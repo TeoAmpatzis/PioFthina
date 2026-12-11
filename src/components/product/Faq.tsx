@@ -198,7 +198,7 @@ export function Faq({ cat, entry }: { cat: Category; entry: ModelEntry }) {
                 </span>
               </button>
               {on && (
-                <p id={`${id}-${i}`} className="product-faq-a">
+                <p id={`${id}-${i}`} className="product-faq-a ui-enter-fade">
                   {tr(lang, a)}
                 </p>
               )}

@@ -29,7 +29,8 @@ export function BottomSheet({
   footer?: ReactNode;
   side?: 'bottom' | 'right';
   inline?: boolean;
-  children: ReactNode;
+  /** A function gets the animated close, for content that closes the sheet itself (a pick). */
+  children: ReactNode | ((close: () => void) => ReactNode);
 }) {
   const drawer = side === 'right';
   const lang = useLang();
@@ -88,7 +89,7 @@ export function BottomSheet({
           {tr(lang, UI.close)}
         </Button>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">{children}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">{typeof children === 'function' ? children(close) : children}</div>
       {footer && <div className="flex flex-wrap gap-2 border-t border-line px-4 py-3 [&>*]:grow">{footer}</div>}
     </div>
   );

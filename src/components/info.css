@@ -103,7 +103,7 @@
   font-weight: 700;
   line-height: 1.35;
   color: rgb(var(--muted));
-  transition: background-color var(--motion-base, 0.15s);
+  transition: background-color var(--motion-base);
 }
 .info-contents a:hover {
   background: rgb(var(--hover));

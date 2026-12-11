@@ -539,7 +539,7 @@
 /* The heart is the bare icon: soft by default, pink on hover, pink and filled once saved (aria-pressed). */
 .catalogue-heart .ui-btn {
   background: transparent;
-  transition: color 0.2s ease;
+  transition: color var(--motion-base) ease;
 }
 .cv-item .catalogue-heart .ui-btn {
   color: inherit;
@@ -906,6 +906,78 @@
 .cv-xbar .cv-view button {
   width: 38px;
   height: 36px;
+}
+/* Wide screens: «all sort orders» opens a popover under its button instead of the phone sheet. */
+.cv-sortmenu {
+  position: relative;
+  display: inline-flex;
+}
+.cv-sortmenu .cv-sort--more {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  gap: 4px;
+  padding: 0 10px;
+}
+.cv-sortmenu .cv-sort--more[aria-expanded='true'] .cv-sortmenu__chev {
+  transform: rotate(180deg);
+}
+.cv-sortmenu__chev {
+  transition: transform var(--motion-base);
+}
+.cv-sortmenu__pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  width: min(360px, calc(100vw - 32px));
+  padding: 6px;
+  transform-origin: top right;
+}
+.cv-sortmenu__title {
+  padding: 8px 12px 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(var(--faint));
+}
+.cv-sortmenu__row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: rgb(var(--fg));
+  text-align: left;
+  cursor: pointer;
+}
+.cv-sortmenu__row:hover,
+.cv-sortmenu__row:focus-visible {
+  background: rgb(var(--hover));
+}
+.cv-sortmenu__row > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cv-sortmenu__row strong {
+  font-size: 15px;
+}
+.cv-sortmenu__row small {
+  font-size: 12px;
+  color: rgb(var(--muted));
+}
+.cv-sortmenu__row[aria-checked='true'] {
+  background: rgb(var(--p) / 0.1);
+}
+.cv-sortmenu__row[aria-checked='true'] strong,
+.cv-sortmenu__row[aria-checked='true'] svg {
+  color: rgb(var(--accent));
 }
 .cv-sorts {
   display: flex;

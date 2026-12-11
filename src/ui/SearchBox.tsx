@@ -5,6 +5,7 @@ import { formatPrice } from '../lib/format';
 import { matchCategories, search, type Group, type PreparedIndex } from '../lib/search';
 import type { Category } from '../types';
 import { UI, num } from './strings';
+import { useLeave } from './useLeave';
 
 export interface SearchSetup {
   /** Starts loading the index (called on hover, focus or touch); resolves to the prepared index. */
@@ -56,6 +57,17 @@ export function SearchBox({
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const loading = useRef(false);
+  // The header's dropdown fades out on Esc and an outside click; the in-flow 'panel' closes at once. Every open goes through openBox.
+  const { leaving, close: fadeOut, cancel } = useLeave(() => setOpen(false));
+  const openBox = () => {
+    cancel();
+    setOpen(true);
+  };
+  const closeBox = variant === 'panel' ? () => setOpen(false) : fadeOut;
+  const closeRef = useRef(closeBox);
+  useEffect(() => {
+    closeRef.current = closeBox;
+  });
 
   const warm = useCallback(() => {
     if (loading.current) return;
@@ -69,7 +81,7 @@ export function SearchBox({
     if (initialOpen || initialQuery) warm();
   }, [initialOpen, initialQuery, warm]);
   useEffect(() => {
-    const away = (e: PointerEvent) => !wrapRef.current?.contains(e.target as Node) && setOpen(false);
+    const away = (e: PointerEvent) => !wrapRef.current?.contains(e.target as Node) && closeRef.current();
     document.addEventListener('pointerdown', away);
     return () => document.removeEventListener('pointerdown', away);
   }, []);
@@ -115,7 +127,7 @@ export function SearchBox({
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      setOpen(true);
+      openBox();
       if (!flat.length) return;
       setActive((a) => (e.key === 'ArrowDown' ? (a + 1) % flat.length : a <= 0 ? flat.length - 1 : a - 1));
     } else if (e.key === 'Enter') {
@@ -128,7 +140,7 @@ export function SearchBox({
     } else if (e.key === 'Escape') {
       // A search field clears itself on Esc in Chrome; the first Esc should only close the suggestions.
       e.preventDefault();
-      if (open && q) setOpen(false);
+      if (open && q) closeBox();
       else setQ('');
       setActive(-1);
     }
@@ -143,7 +155,7 @@ export function SearchBox({
           ref={inputRef}
           type="search"
           role="combobox"
-          aria-expanded={shown}
+          aria-expanded={shown && !leaving}
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={shown && activeOpt ? `${listId}-${activeOpt.id}` : undefined}
@@ -153,11 +165,11 @@ export function SearchBox({
           value={q}
           onFocus={() => {
             warm();
-            setOpen(true);
+            openBox();
           }}
           onChange={(e) => {
             setQ(e.target.value);
-            setOpen(true);
+            openBox();
             setActive(-1);
           }}
           onKeyDown={onKey}
@@ -179,7 +191,7 @@ export function SearchBox({
       </div>
       {shown && (
         <div
-          className={`ui-pop ui-enter-pop z-40 mt-2 overflow-y-auto p-1.5 ${variant === 'panel' ? 'relative max-h-none border-0 shadow-none' : 'absolute inset-x-0 max-h-[min(70vh,32rem)]'}`}
+          className={`ui-pop ${leaving ? 'ui-leave-pop pointer-events-none' : 'ui-enter-pop'} z-40 mt-2 overflow-y-auto p-1.5 ${variant === 'panel' ? 'relative max-h-none border-0 shadow-none' : 'absolute inset-x-0 max-h-[min(70vh,32rem)]'}`}
         >
           <ul id={listId} role="listbox" aria-label={tr(lang, UI.search)}>
             {opts.map((g, gi) => (

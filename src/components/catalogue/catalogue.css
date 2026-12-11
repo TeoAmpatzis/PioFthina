@@ -308,7 +308,7 @@
   color: rgb(var(--fg));
   font-variant-numeric: tabular-nums;
   font-size: 14px;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--motion-fast) ease;
 }
 /* iOS Safari zooms into a field under 16 px when it gets focus (QA audit, mobile). */
 @media (pointer: coarse) {

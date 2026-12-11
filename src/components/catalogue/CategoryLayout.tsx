@@ -20,6 +20,7 @@ import { T, tr, useLang, type Text } from '../../lib/i18n';
 import ActiveFilters from '../ActiveFilters';
 import FilterBar from '../FilterBar';
 import ProductList from './ProductList';
+import SortMenu from './SortMenu';
 import { anyDealIn, discountSort, filterCatalogue, filterWithout, sortCatalogue, numericValue, type CatalogueRecord } from '../../lib/catalogueFilters';
 import type { ArtCategory } from '../../ui/art';
 import { encodeOfferChoice } from '../../lib/productSelection';
@@ -425,7 +426,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
           )}
         </div>
       </aside>
-      {sheet && (
+      {sheet && !(sheet === 'sort' && wide) && (
         <Suspense fallback={null}>
           {sheet === 'filters' ? (
             <BottomSheet
@@ -562,9 +563,17 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
                     {t(s.label)}
                   </button>
                 ))}
-              <button type="button" className="cv-sort cv-sort--more" aria-haspopup="dialog" aria-label={`${t(CV.sortBy)}: ${sortLabel}`} onClick={() => setSheet('sort')}>
-                <ArrowDownUp size={16} aria-hidden="true" />
-              </button>
+              <SortMenu
+                open={sheet === 'sort'}
+                onOpen={() => setSheet('sort')}
+                onClose={closeSheet}
+                title={t(CV.sortBy)}
+                current={filters.sort}
+                currentLabel={sortLabel}
+                sorts={sorts}
+                onPick={(key) => setSort(key as SortKey)}
+                onKeys={(e) => radioKeys(e, false)}
+              />
             </div>
           )}
           <strong className="catalogue-count" aria-live="polite">

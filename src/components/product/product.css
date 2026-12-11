@@ -281,7 +281,7 @@
   height: 22px;
   border-radius: 11px;
   background: rgb(var(--line-strong)) radial-gradient(circle 8px at 11px 50%, #fff4ea 99%, transparent) no-repeat;
-  transition: background-position var(--motion-fast, 0.15s);
+  transition: background-position var(--motion-fast);
 }
 .product-cmp button[aria-pressed='true'] { background: rgb(var(--p) / 0.1); }
 .product-cmp button[aria-pressed='true']::before {
@@ -298,7 +298,7 @@
   gap: 6px;
   font-size: 13px;
   color: rgb(var(--muted));
-  transition: color var(--motion-fast, 0.15s);
+  transition: color var(--motion-fast);
 }
 .product-report-link:hover,
 .product-report-link:focus-visible { color: rgb(var(--fg)); text-decoration: underline; text-underline-offset: 3px; }
@@ -393,7 +393,7 @@
 .product-gbest { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .product-gbest .disp { font-size: 24px; }
 .product-gbest > span + span { font-size: 12px; color: rgb(var(--muted)); }
-.product-chev { width: 20px; height: 20px; color: rgb(var(--muted)); transition: transform var(--motion-base, 0.2s); }
+.product-chev { width: 20px; height: 20px; color: rgb(var(--muted)); transition: transform var(--motion-base); }
 .product-grow[aria-expanded='true'] .product-chev { transform: rotate(180deg); }
 .product-olist { list-style: none; margin: 0; padding: 0 16px 16px 96px; display: flex; flex-direction: column; gap: 8px; }
 .product-grow + .product-olist { padding-top: 12px; }
@@ -499,7 +499,7 @@
   border: 1px solid rgb(var(--glass-line) / var(--glass-line-a));
   background: linear-gradient(155deg, rgb(var(--p) / 0.07), rgb(var(--s) / 0.03) 45%, rgb(var(--panel) / 0.9));
   box-shadow: 0 1px 0 rgb(var(--glass-line) / var(--glass-line-a)) inset;
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform var(--motion-slow) cubic-bezier(0.2, 0.8, 0.2, 1);
   min-width: 0;
 }
 .product-spec-group:hover,
@@ -538,7 +538,7 @@
 .product-spec-gt { flex: 1; min-width: 0; }
 .product-spec-n,
 .product-alt-n { font-size: 12px; font-weight: 800; color: rgb(var(--muted)); padding: 2px 8px; border-radius: 9px; background: rgb(var(--sunken) / 0.7); }
-.product-spec-chev { color: rgb(var(--muted)); transition: transform 0.2s; }
+.product-spec-chev { color: rgb(var(--muted)); transition: transform var(--motion-base); }
 .product-spec-group:not([open]) .product-spec-chev { transform: rotate(-90deg); }
 .product-spec-rows { margin: 0; padding: 0 8px 10px; display: flex; flex-direction: column; }
 .product-spec-row {
@@ -578,7 +578,7 @@
 }
 .product-faq-q { flex: 1; min-width: 0; }
 .product-faq-ico { background: rgb(var(--sunken)); color: rgb(var(--accent)); }
-.product-faq-plus { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgb(var(--sunken)); transition: transform var(--motion-base, 0.2s); }
+.product-faq-plus { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgb(var(--sunken)); transition: transform var(--motion-base); }
 /* The board shows the open question on the toggle (gradient, turned into ×); every icon tile stays the same. */
 .product-faq-item button[aria-expanded='true'] .product-faq-plus { transform: rotate(45deg); background: linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to))); color: rgb(var(--on-brand)); }
 .product-faq-a { margin: 0; padding: 0 16px 16px 60px; font-size: 15px; line-height: 1.55; color: rgb(var(--fg-soft)); }
@@ -619,7 +619,7 @@
 .product-alt-diff[data-dir='down'] { background: rgb(var(--drop-tick)); color: rgb(var(--on-ok)); }
 .product-alt-diff[data-dir='up'] { background: rgb(var(--s) / 0.16); color: rgb(var(--fg)); }
 .product-alt-open { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; color: rgb(var(--p-text)); }
-.product-alt-open svg { transition: transform 0.2s; }
+.product-alt-open svg { transition: transform var(--motion-base); }
 .product-alt-link:hover .product-alt-open svg { transform: translateX(3px); }
 .product-alt-cmp {
   display: flex;

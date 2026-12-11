@@ -315,7 +315,7 @@
   border-radius: 12px;
   background: transparent;
   color: rgb(26 15 11 / 0.7); /* sits on the light photo tile in both themes */
-  transition: color 0.2s ease;
+  transition: color var(--motion-base) ease;
 }
 @media (hover: hover) {
   .deals-heart .ui-btn:hover {

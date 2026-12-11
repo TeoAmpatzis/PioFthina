@@ -75,7 +75,7 @@ main.site-main:has(> .home-page) {
 .home-build,
 .home-recent a {
   box-shadow: var(--card-shadow);
-  transition: transform 0.25s var(--ease-lift);
+  transition: transform var(--motion-slow) var(--ease-lift);
 }
 .home-tool:hover,
 .home-deal:hover,
@@ -283,7 +283,7 @@ main.site-main:has(> .home-page) {
   font-weight: 700;
   font-size: 14px;
   cursor: pointer;
-  transition: transform 0.18s;
+  transition: transform var(--motion-base);
 }
 .home-uses button {
   height: 74px;
@@ -341,7 +341,7 @@ main.site-main:has(> .home-page) {
   background: rgb(var(--fg));
   border: 6px solid rgb(var(--p));
   box-shadow: 0 0 0 6px rgb(var(--p-glow) / var(--p-glow-a));
-  transition: transform 0.15s;
+  transition: transform var(--motion-fast);
 }
 .home-budget input[type='range']::-webkit-slider-thumb:hover {
   transform: scale(1.12);
@@ -814,7 +814,7 @@ main.site-main:has(> .home-page) {
   align-items: center;
   gap: 8px;
   font-weight: 700;
-  transition: transform 0.18s;
+  transition: transform var(--motion-base);
 }
 .home-chip:hover {
   border-color: rgb(var(--p));

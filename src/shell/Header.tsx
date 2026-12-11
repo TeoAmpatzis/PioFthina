@@ -105,6 +105,7 @@ export function Header({
     if (e.key !== 'ArrowDown') return;
     e.preventDefault();
     setByKeys(true);
+    keepMenu(); // a menu that is still leaving stays open
     setMenu(true);
   };
   /** The tablet icon and the phone field open the same search panel; focus goes back to the one that opened it. */

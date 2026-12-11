@@ -1169,7 +1169,7 @@ html[data-switching] *::after {
   justify-content: center;
   gap: 6px;
   cursor: pointer;
-  transition: transform 0.15s;
+  transition: transform var(--motion-fast);
 }
 .ui-pager__n:hover,
 .ui-pager__step:not(:disabled):hover {

@@ -2,6 +2,7 @@
 // drive after the first, the fans with their quantity last; each line with photo, name, specs, price, shop and label,
 // and the step picker shared with the guided walk (task 12) in a sheet. A saved part whose step file failed shows a retry.
 
+import { useEffect, useState } from 'react';
 import { ArrowLeftRight, ExternalLink, Plus, RotateCw, X } from 'lucide-react';
 import type { Category, StorageListing } from '../../types';
 import { CATEGORIES } from '../../lib/categories';
@@ -47,8 +48,15 @@ const PICK: Record<Line, Text> = {
 
 
 /** `openLine`: the line whose picker is open, held by the workbench so Review's missing lines can open it. */
+// The rows rise in once per visit to the page, not again on every step or mode change (memory only, nothing stored).
+let risen = false;
+
 export default function PartList({ state, openLine, setOpen }: { state: BuilderState; openLine: Line | null; setOpen: (l: Line | null) => void }) {
   const lang = useLang();
+  const [rise] = useState(() => !risen);
+  useEffect(() => {
+    risen = true;
+  }, []);
   const t = (x: Text) => tr(lang, x);
   const { build, update } = state;
   const findings = state.findings ?? [];
@@ -56,7 +64,7 @@ export default function PartList({ state, openLine, setOpen }: { state: BuilderS
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <section className="builder-parts bld-parts" aria-label={t(B.partsLabel)}>
+      <section className="builder-parts bld-parts" data-rise={rise || undefined} aria-label={t(B.partsLabel)}>
         <div className="builder-table-head label" aria-hidden="true"><span>{t(B.colPart)}</span><span>{t(B.colChoice)}</span><span>{t(B.colPrice)}</span></div>
         {LINES.map((line) => {
           const slot = slotOf(line);
@@ -188,8 +196,12 @@ export default function PartList({ state, openLine, setOpen }: { state: BuilderS
               )}
               {slot === 'fan' && !m && waiting && <div className="builder-part-qty" />}
               {isOpen && <BottomSheet open side="right" title={name} onClose={() => setOpen(null)}>
-                {slot === 'fan' && <FanPlanPanel state={state} lang={lang} />}
-                <Picker state={state} slot={slot} line={line} lang={lang} onPicked={() => setOpen(null)} />
+                {(close) => (
+                  <>
+                    {slot === 'fan' && <FanPlanPanel state={state} lang={lang} />}
+                    <Picker state={state} slot={slot} line={line} lang={lang} onPicked={close} />
+                  </>
+                )}
               </BottomSheet>}
             </div>
           );
