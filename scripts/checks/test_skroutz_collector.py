@@ -86,6 +86,60 @@ class CollectorTests(unittest.TestCase):
                 self.assertEqual(result[0].price, 18)
                 self.assertIs(result[0].gaming, True)
 
+    def test_connection_filter_tag_survives_the_cheaper_plain_list_in_either_order(self):
+        # The plain gaming list has the product cheaper: its listing wins the price, the filter list's value must stay.
+        cat = replace(CATEGORIES['mouse'], skroutz_paths=('/gaming', '/both', '/wired'),
+                      skroutz_tags=({'gaming': True}, {'gaming': True, 'facetConnection': 'both'},
+                                    {'gaming': True, 'facetConnection': 'wired'}))
+        lists = {'/gaming': {'a': 18, 'b': 18, 'c': 18}, '/both': {'a': 20, 'c': 20}, '/wired': {'c': 20}}
+        for reverse in (False, True):
+            current = replace(cat, skroutz_paths=cat.skroutz_paths[::-1], skroutz_tags=cat.skroutz_tags[::-1]) if reverse else cat
+
+            def fill(session, url, label, category, at, seen):
+                for native_id, price in lists[url[len(skroutz.BASE):]].items():
+                    listing = cat.make_listing(source='skroutz', native_id=native_id, title='Razer Viper V3 Pro Ασύρματο',
+                                               url=f'https://www.skroutz.gr/s/{native_id}/mouse.html', price=price,
+                                               shop_count=1, scraped_at=AT)
+                    seen[listing.id] = listing
+
+            with self.subTest(reverse=reverse), patch.object(skroutz.http, 'session', return_value=Mock()), \
+                    patch.object(skroutz, '_pause'), patch.object(skroutz, 'fetch_category', side_effect=fill), \
+                    patch('builtins.print'):
+                result = {l.id: l for l in skroutz.fetch(current)}
+                self.assertEqual({i: l.price for i, l in result.items()}, {'skroutz:a': 18, 'skroutz:b': 18, 'skroutz:c': 18})
+                self.assertEqual(result['skroutz:a'].facetConnection, 'both')
+                self.assertIsNone(result['skroutz:b'].facetConnection)  # on no filter list
+                self.assertIsNone(result['skroutz:c'].facetConnection)  # on two different filter lists: states nothing
+
+    def test_a_failed_filter_list_is_skipped_but_a_failed_plain_list_fails_the_scrape(self):
+        cat = replace(CATEGORIES['mouse'], skroutz_paths=('/gaming', '/both'),
+                      skroutz_tags=({'gaming': True}, {'gaming': True, 'facetConnection': 'both'}))
+
+        def fill(session, url, label, category, at, seen, broken='/both'):
+            if url.endswith(broken):
+                seen['partial'] = None  # a half-read list must not leak into the result
+                raise RuntimeError('Skroutz page 2: no usable product cards')
+            listing = cat.make_listing(source='skroutz', native_id='a', title='Razer Viper V3 Pro Ασύρματο',
+                                       url='https://www.skroutz.gr/s/1/mouse.html', price=18, shop_count=1, scraped_at=AT)
+            seen[listing.id] = listing
+
+        with patch.object(skroutz.http, 'session', return_value=Mock()), patch.object(skroutz, '_pause'), \
+                patch('builtins.print'):
+            with patch.object(skroutz, 'fetch_category', side_effect=fill):
+                result = skroutz.fetch(cat)
+            self.assertEqual([l.id for l in result], ['skroutz:a'])
+            self.assertIsNone(result[0].facetConnection)
+            with patch.object(skroutz, 'fetch_category', side_effect=lambda *a: fill(*a, broken='/gaming')):
+                with self.assertRaises(RuntimeError):
+                    skroutz.fetch(cat)
+
+    def test_mouse_connection_filter_paths_are_tagged(self):
+        cat = CATEGORIES['mouse']
+        tagged = {p: t['facetConnection'] for p, t in zip(cat.skroutz_paths, cat.skroutz_tags) if 'facetConnection' in t}
+        self.assertEqual(sorted(tagged.values()), ['both', 'both', 'wired'])
+        for path, value in tagged.items():
+            self.assertIn({'both': 'asyrmato-ensyrmato', 'wired': '/ensyrmato'}[value], path)
+
     def test_office_only_mouse_tag_is_explicit_false(self):
         cat = replace(CATEGORIES['mouse'], skroutz_paths=('/office',), skroutz_tags=({'gaming': False},))
         listing = cat.make_listing(source='skroutz', native_id='1', title='Logitech M171 Wireless Mouse',

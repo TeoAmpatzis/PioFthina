@@ -2,7 +2,7 @@
 // pill counts use the same rule as the filter.
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, type CategoryConfig } from '../../src/lib/categories';
-import { matchesGroup, MOUSE_RULES, mouseColourName, OTHER, RULES } from '../../src/lib/categoryRules';
+import { matchesGroup, MOUSE_RULES, mouseColourName, mouseConnection, OTHER, RULES } from '../../src/lib/categoryRules';
 import { filterCatalogue } from '../../src/lib/catalogueFilters';
 import { type Filters } from '../../src/lib/data';
 import { defaultFilters } from '../../src/lib/filtering';
@@ -36,6 +36,22 @@ describe('mouse connection pills', () => {
     expect(matchesGroup(MOUSE_RULES, mouse({ connection: 'wireless' }), 'both')).toBe(false);
     expect(matchesGroup(MOUSE_RULES, mouse({ connection: null }), 'both')).toBe(false);
     expect(MOUSE_RULES.group(mouse({ connection: null }))).toBe(OTHER);
+  });
+
+  it("Skroutz's connection filter (statedConnection) decides the pills; old data without it falls back to the title", () => {
+    const tagged = mouse({ connection: 'wireless', statedConnection: 'both' });
+    expect(mouseConnection(tagged)).toBe('both');
+    for (const g of ['wireless', 'wired', 'both']) expect(matchesGroup(MOUSE_RULES, tagged, g)).toBe(true);
+    const filled = mouse({ connection: null, statedConnection: 'wired' });
+    expect(MOUSE_RULES.group(filled)).toBe('wired');
+    expect(matchesGroup(MOUSE_RULES, filled, 'wireless')).toBe(false);
+    // Written before 2026-12-11: no field at all, the title's word decides.
+    expect(mouseConnection(mouse({ connection: 'wired' }))).toBe('wired');
+    // An explicit null (a model Skroutz files under two values, title silent) stays unknown.
+    expect(MOUSE_RULES.group(mouse({ connection: null, statedConnection: null }))).toBe(OTHER);
+    const all = [tagged, filled, mouse({ connection: 'wireless', statedConnection: 'wireless' })];
+    expect(ids(all, { groups: ['both'] })).toEqual([tagged.id]);
+    expect(ids(all, { groups: ['wired'] })).toEqual([tagged.id, filled.id].sort());
   });
 
   it('the filter and the pill counts agree; both pills together list a row once; All keeps the unknown', () => {

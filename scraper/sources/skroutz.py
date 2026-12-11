@@ -226,21 +226,43 @@ def fetch(cat: Category) -> list:
     try:
         scraped_at = now_iso()
         seen: dict = {}
+        facets: dict = {}  # listing id -> the filter values of the tagged lists it was found on
         for i, path in enumerate(cat.skroutz_paths):
             if i:
                 _pause()
             label = cat.name if len(cat.skroutz_paths) == 1 else f"{cat.name}{i + 1}"
             found: dict = {}
-            fetch_category(s, BASE + path, label, cat, scraped_at, found)
+            tags = cat.skroutz_tags[i] if cat.skroutz_tags else {}
+            if 'facetConnection' in tags:
+                # A filter list only labels products the plain lists already hold: if it fails (a renumbered filter id,
+                # a block), skip it and keep the product data; those products fall back to their title's connection.
+                try:
+                    fetch_category(s, BASE + path, label, cat, scraped_at, found)
+                except Exception as error:  # noqa: BLE001 - any failure of an optional list
+                    print(f"  skroutz {label}: filter list skipped ({type(error).__name__}: {str(error)[:120]})")
+                    continue
+            else:
+                fetch_category(s, BASE + path, label, cat, scraped_at, found)
             for listing in found.values():
-                for field, value in (cat.skroutz_tags[i] if cat.skroutz_tags else {}).items():
+                for field, value in tags.items():
                     setattr(listing, field, value)
+                if 'facetConnection' in tags:
+                    facets.setdefault(listing.id, set()).add(tags['facetConnection'])
                 previous = seen.get(listing.id)
                 winner = previous if previous is not None and previous.price <= listing.price else listing
                 # Overlapping gaming/office lists describe one source product, even when office is cheaper.
                 if getattr(previous, 'gaming', None) is True or getattr(listing, 'gaming', None) is True:
                     winner.gaming = True
                 seen[listing.id] = winner
+            if 'facetConnection' in tags:
+                print(f"  skroutz {label}: {len(found)} products on the «{tags['facetConnection']}» filter list")
+        # A filter value survives whichever list's price won; a product on two different filter lists states nothing.
+        clashes = 0
+        for listing_id, values in facets.items():
+            seen[listing_id].facetConnection = next(iter(values)) if len(values) == 1 else None
+            clashes += len(values) > 1
+        if facets:
+            print(f"  skroutz {cat.name}: {len(facets)} products tagged by a filter list, {clashes} on two different ones")
         return list(seen.values())
     finally:
         s.close()

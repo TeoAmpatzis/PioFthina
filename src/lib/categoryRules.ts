@@ -745,15 +745,23 @@ export const MOUSE_CONNECTION: Record<NonNullable<MouseListing['connection']>, T
   both: { el: 'Ασύρματο και ενσύρματο', en: 'Wireless and wired' },
 };
 
+/** A mouse's stated connection: the title's word completed by Skroutz's connection filter, as the filter, pills, cards
+ *  and spec rows all show it (`connection` alone stays the title's word, which names the model). */
+export const mouseConnection = (l: Pick<MouseListing, 'connection' | 'statedConnection'>): MouseListing['connection'] =>
+  l.statedConnection === undefined ? l.connection : l.statedConnection;
+
 const MOUSE_DPI = [1600, 3200, 6400, 8000, 12000, 16000, 26000, 30000];
 const MOUSE_HZ = [125, 500, 1000, 2000, 4000, 8000];
 
 export const MOUSE_RULES: CategoryRules<MouseListing> = {
   id: 'mouse',
   groups: ['wireless', 'wired', 'both'],
-  group: (l) => l.connection ?? OTHER,
+  group: (l) => mouseConnection(l) ?? OTHER,
   // A mouse that works both ways is in the wireless and the wired pills and has its own «both» pill; one with no stated connection is in none.
-  matchesGroup: (l, g) => (g === 'both' ? l.connection === 'both' : l.connection === g || l.connection === 'both'),
+  matchesGroup: (l, g) => {
+    const c = mouseConnection(l);
+    return g === 'both' ? c === 'both' : c === g || c === 'both';
+  },
   modelKey: (l) => productKey(l.chip),
   isPro: () => false,
   searchText: (l) => `${l.chip} ${l.title}`,

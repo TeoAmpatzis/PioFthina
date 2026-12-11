@@ -107,7 +107,7 @@ const V2_ONLY = [
 const LIST_SKIP_BY_CATEGORY: Partial<Record<Category, string[]>> = {
   monitor: ['code', 'width', 'colour', 'revision'],
   // A mouse's colour stays: the colour filter reads it. Its part number and the stored page name are only for the model page.
-  mouse: ['partNumber', 'identityTitle'],
+  mouse: ['partNumber', 'identityTitle', 'facetConnection'], // statedConnection stays: the connection filter reads it
   // A headphone list row shows the model name (chip); the shops' titles are read from the model chunk. This saves about 226 KB gzip of the list file.
   // A mousepad list row shows the model name (chip); the shops' titles, part number and the rarely stated specs are read from the model chunk.
   mousepad: ['title', 'partNumber', 'thicknessMm', 'surface', 'usbPort', 'wirelessCharging', 'antiSlip', 'stitchedEdges', 'shape', 'extended'],

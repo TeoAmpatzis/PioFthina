@@ -251,8 +251,17 @@ CATEGORIES = {
         name="mouse",
         plaisio_paths=('pc-perifereiaka/perifereiaka-pc/pontikia-mousepads',),
         powerpc_slugs=('pliktrologia-pontikia',),
-        skroutz_paths=("/c/1865/gaming_pontikia.html", "/c/69/mice.html"),
-        skroutz_tags=({"gaming": True}, {"gaming": False}),
+        # The last three are Skroutz's «Τρόπος Σύνδεσης» filter lists (checked 2026-12-11: gaming both 238, gaming wired 1,101,
+        # office both 17): shop titles rarely state a cable mode, the filter does (plan 2026-12-11-mouse-connection-from-specs).
+        # The gaming wireless list is left out: those titles already say «Ασύρματο»; keeps the Skroutz run about +29 pages.
+        skroutz_paths=("/c/1865/gaming_pontikia.html", "/c/69/mice.html",
+                       "/c/1865/gaming_pontikia/f/534771/asyrmato-ensyrmato.html",
+                       "/c/1865/gaming_pontikia/f/534772/ensyrmato.html",
+                       "/c/69/mice/f/2225676/asyrmato-ensyrmato.html"),
+        skroutz_tags=({"gaming": True}, {"gaming": False},
+                      {"gaming": True, "facetConnection": "both"},
+                      {"gaming": True, "facetConnection": "wired"},
+                      {"gaming": False, "facetConnection": "both"}),
         # Trial 2026-11-12: e-shop 636 products on 64 pages (its one list holds gaming and plain mice), Shopflix 4,036.
         eshop_categories=(("ypologistes-pontikia-list", "ΠΟΝΤΙΚΙΑ"),),
         shopflix_categories=("Ποντίκια*:::*/c/4764/pontikia", "Gaming Ποντίκια*:::*/c/3253/gaming-pontikia"),

@@ -110,7 +110,10 @@ export interface RamListing extends BaseListing {
 // A mouse offer (scraper/models.py MouseListing). Null means the source did not state the spec.
 export interface MouseListing extends BaseListing {
   identityTitle?: string | null; // exact list-page Product.name used only when the card lacks a model
-  connection: 'wired' | 'wireless' | 'both' | null;
+  connection: 'wired' | 'wireless' | 'both' | null; // the shop title's own word (part of the model's identity)
+  // The title's connection completed by Skroutz's connection filter (scraper normalize_mouse.stated_connection); read it
+  // through `mouseConnection` (categoryRules.ts). Missing in data written before 2026-12-11.
+  statedConnection?: 'wired' | 'wireless' | 'both' | null;
   dpi: number | null;
   pollingHz: number | null;
   buttons: number | null;

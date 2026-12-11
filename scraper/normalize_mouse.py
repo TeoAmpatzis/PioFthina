@@ -345,3 +345,32 @@ def settle(listings: list[dict]) -> None:
         taken.add(names.model_key(final))
         for row in family:
             row["chip"] = final
+    stated_connection(listings)
+
+
+def stated_connection(listings: list[dict]) -> None:
+    """`statedConnection` per listing: its title's `connection`, completed by the Skroutz filter lists its model is on
+    (`facetConnection`, plan 2026-12-11). Stated-only: a filter value fills a title that says nothing, turns a single
+    mode into 'both' (the filter says it also works the other way), and never overrides a title that states the
+    opposite mode; a model that Skroutz files under two values gets nothing from it. Reads, never changes, the chip."""
+    facets: dict[str, set[str]] = defaultdict(set)
+    for row in listings:
+        if row.get("chip") and not row.get("reject") and row.get("facetConnection"):
+            facets[row["chip"]].add(row["facetConnection"])
+    disagree = conflicts = 0
+    for row in listings:
+        title = row.get("connection")
+        values = facets.get(row.get("chip") or "", set()) if not row.get("reject") else set()
+        stated = title
+        if len(values) == 1:
+            value = next(iter(values))
+            if title is None or title == value or value == "both":
+                stated = "both" if title == "both" else value
+            else:
+                conflicts += title != "both"
+        elif len(values) > 1:
+            disagree += 1
+        row["statedConnection"] = stated
+    if disagree or conflicts:
+        print(f"  mouse connection: {conflicts} listings whose title states the opposite of the Skroutz filter (title kept), "
+              f"{disagree} on models that Skroutz files under two values (title kept)")

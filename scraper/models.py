@@ -290,6 +290,11 @@ class MouseListing:
     partNumber: str | None = None
     reject: str | None = None
     identityTitle: str | None = None  # exact linked Product.name from the same list page, when the card lacks a model
+    # Skroutz's own «Τρόπος Σύνδεσης» filter list this product sits on (categories.py tags); never part of the identity.
+    facetConnection: str | None = None
+    # What the site's connection filter shows: the title's connection completed by the model's Skroutz filter value
+    # (normalize_mouse.stated_connection). `connection` stays the title's own word, so model keys never change.
+    statedConnection: str | None = None
 
     def to_dict(self) -> dict:
         return listing_dict(self)

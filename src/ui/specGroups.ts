@@ -1,7 +1,7 @@
 // The product page's full specs (ui/specs.ts's spec line has the shared helpers). Its own module so the product
 // page loads it with the specs section, after the first paint (the spec line stays in the page's first script).
 import { tr, type Lang } from '../lib/i18n';
-import { GROUP_NAMES, HEADPHONES_TYPE, LAPTOP_OS, MOUSE_CONNECTION, laptopCpuName, padSize } from '../lib/categoryRules';
+import { GROUP_NAMES, HEADPHONES_TYPE, LAPTOP_OS, MOUSE_CONNECTION, laptopCpuName, mouseConnection, padSize } from '../lib/categoryRules';
 import type {
   Category,
   BaseListing,
@@ -127,7 +127,7 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
   // Only what a source states: an unknown value has no row, an explicit "no" is shown as No.
   mouse: (raw, lang) => {
     const ls = raw as L<MouseListing>;
-    const connection = pick(ls, (l) => l.connection);
+    const connection = pick(ls, mouseConnection);
     const gaming = pick(ls, (l) => l.gaming);
     const dpi = pick(ls, (l) => l.dpi);
     const hz = pick(ls, (l) => l.pollingHz);

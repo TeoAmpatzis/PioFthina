@@ -1,7 +1,7 @@
-import type { BaseListing, Category } from '../../types';
+import type { BaseListing, Category, MouseListing } from '../../types';
 import { tr, type Lang, type Text } from '../../lib/i18n';
 import { cpuThreads } from '../../lib/cpuThreads';
-import { MODULAR_LABEL, laptopCpuName, padSize } from '../../lib/categoryRules';
+import { MODULAR_LABEL, laptopCpuName, mouseConnection, padSize } from '../../lib/categoryRules';
 
 interface Spec {
   label: Text;
@@ -51,7 +51,7 @@ export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): S
       ];
     }
     case 'mouse': {
-      const connection = { wireless: ['Ασύρματο', 'Wireless'], wired: ['Ενσύρματο', 'Wired'], both: ['Ασύρματο και ενσύρματο', 'Wireless and wired'] }[String(l.connection)];
+      const connection = { wireless: ['Ασύρματο', 'Wireless'], wired: ['Ενσύρματο', 'Wired'], both: ['Ασύρματο και ενσύρματο', 'Wireless and wired'] }[String(mouseConnection(listing as unknown as MouseListing))];
       return [
         spec('Σύνδεση', 'Connection', connection ? connection[lang === 'el' ? 0 : 1] : null),
         spec('DPI', 'DPI', number('dpi', ' DPI')),

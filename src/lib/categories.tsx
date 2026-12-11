@@ -40,6 +40,7 @@ import {
   LAPTOP_OS,
   padSize,
   MOUSE_CONNECTION,
+  mouseConnection,
   MOUSE_RULES,
   NO_RATING,
   OTHER,
@@ -480,7 +481,10 @@ export const MOUSE: CategoryConfig<MouseListing> = {
     {
       header: { el: 'Σύνδεση', en: 'Connection' },
       className: 'hidden sm:table-cell',
-      cell: (m, lang) => (m.cheapest.connection ? tr(lang, MOUSE_CONNECTION[m.cheapest.connection]) : '—'),
+      cell: (m, lang) => {
+        const c = mouseConnection(m.cheapest);
+        return c ? tr(lang, MOUSE_CONNECTION[c]) : '—';
+      },
     },
   ],
   after: [

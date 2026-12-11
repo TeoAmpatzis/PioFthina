@@ -3,7 +3,7 @@
 // skipped, so the order stays the same from row to row. Values are the most common across a model's
 // listings (as v1's builder takes them).
 import { tr, type Lang } from '../lib/i18n';
-import { GROUP_NAMES, MOUSE_CONNECTION, padSize, laptopCpuName } from '../lib/categoryRules';
+import { GROUP_NAMES, MOUSE_CONNECTION, mouseConnection, padSize, laptopCpuName } from '../lib/categoryRules';
 import { mostCommon } from '../lib/data';
 import { cpuThreads } from '../lib/cpuThreads';
 import { cpuClockGhz } from '../lib/cpuClock';
@@ -89,7 +89,7 @@ const SPECS: { [C in Category]: (ls: BaseListing[], lang: Lang) => Spec[] } = {
   },
   mouse: (raw, lang) => {
     const ls = raw as L<MouseListing>;
-    const connection = pick(ls, (l) => l.connection);
+    const connection = pick(ls, mouseConnection);
     const dpi = pick(ls, (l) => l.dpi);
     const hz = pick(ls, (l) => l.pollingHz);
     const buttons = pick(ls, (l) => l.buttons);

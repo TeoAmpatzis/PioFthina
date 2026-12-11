@@ -426,5 +426,65 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(key(reduced[0]), key(reduced[1]))
 
 
+class StatedConnectionTests(unittest.TestCase):
+    """Skroutz's connection filter (facetConnection) completes the title's connection in statedConnection only."""
+
+    def settled(self, *specs):
+        data = []
+        for i, (title, source, facet) in enumerate(specs):
+            r = row(title, source=source, native_id=str(i))
+            r["facetConnection"] = facet
+            data.append(r)
+        nm.settle(data)
+        return data
+
+    def test_the_filter_completes_the_title_and_never_renames_the_model(self):
+        cases = (
+            # (title, facet, expected stated); the title alone decides the chip
+            ("Razer Viper V3 Pro Ασύρματο Μαύρο", "both", "both"),
+            ("Razer DeathAdder Essential Μαύρο", "wired", "wired"),
+            ("Razer DeathAdder Essential Μαύρο", "both", "both"),
+            ("Logitech G102 Ενσύρματο Μαύρο", "both", "both"),
+            ("Razer Viper V3 Pro Ασύρματο Μαύρο", "wired", "wireless"),  # opposite single mode: the title wins
+            ("Cherry M64 Ασύρματο & Ενσύρματο Λευκό", "wired", "both"),  # the title's both is never narrowed
+            ("Razer Viper V3 Pro Ασύρματο Μαύρο", None, "wireless"),
+            ("Razer Basilisk V3 Μαύρο", None, None),
+        )
+        for title, facet, expected in cases:
+            with self.subTest(title=title, facet=facet):
+                plain = self.settled((title, "skroutz", None))
+                tagged = self.settled((title, "skroutz", facet))
+                self.assertEqual(tagged[0]["chip"], plain[0]["chip"])
+                self.assertEqual(tagged[0]["connection"], plain[0]["connection"])
+                self.assertEqual(tagged[0]["statedConnection"], expected)
+
+    def test_a_model_takes_its_skroutz_value_on_every_shop_listing(self):
+        data = self.settled(("Razer Viper V3 Pro Ασύρματο Μαύρο", "skroutz", "both"),
+                            ("Razer Viper V3 Pro Wireless Black", "bestprice", None))
+        self.assertEqual(len({key(r) for r in data}), 1)
+        self.assertEqual([r["statedConnection"] for r in data], ["both", "both"])
+
+    def test_two_filter_values_in_one_model_state_nothing(self):
+        data = self.settled(("Razer Basilisk V3 Μαύρο", "skroutz", "wired"),
+                            ("Razer Basilisk V3 Λευκό", "skroutz", "both"))
+        self.assertEqual(len({key(r) for r in data}), 1)
+        self.assertEqual([r["statedConnection"] for r in data], [None, None])
+
+    def test_settling_twice_and_a_kept_row_change_nothing(self):
+        data = self.settled(("Razer Viper V3 Pro Ασύρματο Μαύρο", "skroutz", "both"),
+                            ("Razer DeathAdder Essential Μαύρο", "skroutz", "wired"))
+        once = copy.deepcopy(data)
+        nm.settle(data)
+        self.assertEqual(data, once)
+        kept = json.loads(json.dumps(data))  # a kept listing comes back from latest.json
+        nm.settle(kept)
+        self.assertEqual(kept, once)
+
+    def test_a_rejected_listing_takes_no_filter_value(self):
+        data = self.settled(("Razer Viper Mouse Bungee Μαύρο", "skroutz", "both"))
+        if data[0]["reject"]:
+            self.assertEqual(data[0]["statedConnection"], data[0]["connection"])
+
+
 if __name__ == "__main__":
     unittest.main()
