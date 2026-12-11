@@ -1,6 +1,6 @@
 // V4 product page: the offers accordion's versions (src/components/product/offerGroups.ts).
 import { describe, expect, it } from 'vitest';
-import { offerGroups } from '../../src/components/product/offerGroups';
+import { makerChips, offerGroups } from '../../src/components/product/offerGroups';
 import type { BaseListing } from '../../src/types';
 
 let n = 0;
@@ -48,5 +48,19 @@ describe('offerGroups', () => {
     ]);
     expect(offerGroups('ram', [offer(1, { brand: 'Kingston', cas: 36 }), offer(2, { brand: 'Kingston', cas: 30 })])[0].col3).toEqual([30, 36]);
     expect(offerGroups('case', [offer(1, { brand: 'Lian Li' }), offer(2, { brand: 'Lian Li' })])).toHaveLength(1);
+  });
+});
+
+describe('makerChips', () => {
+  const gpu = (partner: string | null) => offer(100, { partner });
+  it('lists the makers in group order when a maker field splits 3 or more groups', () => {
+    const g = offerGroups('gpu', [gpu('Zotac'), gpu('MSI'), gpu('Zotac'), gpu('Gigabyte')]);
+    expect(makerChips('partner', g)).toEqual(['Zotac', 'MSI', 'Gigabyte']);
+  });
+  it('gives none for 2 groups, an unstated maker, or versions that are not makers', () => {
+    expect(makerChips('partner', offerGroups('gpu', [gpu('Zotac'), gpu('MSI')]))).toBeNull();
+    expect(makerChips('partner', offerGroups('gpu', [gpu('Zotac'), gpu('MSI'), gpu(null)]))).toBeNull();
+    const cpu = offerGroups('cpu', [offer(1, { packaging: 'Box' }), offer(2, { packaging: 'Tray' }), offer(3, { packaging: null })]);
+    expect(makerChips('packaging', cpu)).toBeNull();
   });
 });

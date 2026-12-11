@@ -45,6 +45,8 @@ export const MORE = {
   shipUnknown: { el: 'μεταφορικά: άγνωστα', en: 'shipping: unknown' },
   moreGroups: { el: 'Δες και τις υπόλοιπες {n}', en: 'Show the other {n}' },
   moreGroupsOne: { el: 'Δες και την υπόλοιπη 1', en: 'Show 1 more' },
+  makersLabel: { el: 'Κατασκευαστής', en: 'Maker' },
+  makersAll: { el: 'Όλοι', en: 'All' },
   fewerGroups: { el: 'Δείξε λιγότερες', en: 'Show fewer' },
   showAllOffers: { el: 'Δείξε όλες ({n})', en: 'Show all ({n})' },
   modular: { el: 'Πλήρως αρθρωτό', en: 'Fully modular' },

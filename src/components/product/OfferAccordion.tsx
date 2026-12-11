@@ -22,7 +22,7 @@ import { SwitchRow } from '../../ui/SwitchRow';
 import { seeOn } from '../../ui/sourceStrings';
 import { UI } from '../../ui/strings';
 import { Checked } from './OffersTable';
-import { COL3, groupField, offerGroups, type OfferGroup } from './offerGroups';
+import { COL3, groupField, offerGroups, makerChips, type OfferGroup } from './offerGroups';
 import { MORE } from './productMoreStrings';
 
 /** Versions shown before «Δες και τις υπόλοιπες N» (the ProductAny board). */
@@ -83,8 +83,11 @@ export function OfferGroups({
   const lang = useLang();
   const wide = useMedia('(min-width: 1024px)');
   const phone = useMedia('(max-width: 767px)');
-  const groups = useMemo(() => offerGroups(cat, offers), [cat, offers]);
+  const allGroups = useMemo(() => offerGroups(cat, offers), [cat, offers]);
+  const [maker, setMaker] = useState<string | null>(null);
   const by = groupField(cat, offers) as keyof typeof SUB;
+  const chips = makerChips(by, allGroups);
+  const groups = useMemo(() => (maker ? allGroups.filter((g) => g.key === maker) : allGroups), [allGroups, maker]);
   const shorts = useMemo(() => {
     const s = shortTitles(offers.map((l) => l.title), chip, titleOptions(cat));
     return new Map(offers.map((l, i) => [l, s[i]]));
@@ -139,6 +142,15 @@ export function OfferGroups({
           <SwitchRow className="product-ship tap" on={ship} onChange={setShip} label={tr(lang, MORE.withShipping)} />
         )}
       </div>
+      {chips && (
+        <div className="product-makers" role="group" aria-label={tr(lang, MORE.makersLabel)}>
+          {[null, ...chips].map((c) => (
+            <button key={c ?? '*'} type="button" className="ui-chip tap" aria-pressed={maker === c} onClick={() => { setMaker(c); setOpen(new Set([0])); setAll(false); }}>
+              {c ?? tr(lang, MORE.makersAll)}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="product-groups">
         {!one && (
           <div className="product-grow product-grow--head" aria-hidden="true">

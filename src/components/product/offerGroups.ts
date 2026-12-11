@@ -52,3 +52,9 @@ export function offerGroups<L extends BaseListing>(cat: Category, offers: readon
   for (const g of groups.values()) g.col3.sort((a, b) => (typeof a === 'number' && typeof b === 'number' ? a - b : String(a).localeCompare(String(b))));
   return [...groups.values()];
 }
+
+/** The maker names for the filter chips: only when the versions are makers (card maker / brand) and there are 3 or more, all named. */
+export function makerChips(by: string, groups: readonly OfferGroup[]): string[] | null {
+  if ((by !== 'partner' && by !== 'brand') || groups.length < 3 || groups.some((g) => g.key == null)) return null;
+  return groups.map((g) => g.key as string);
+}

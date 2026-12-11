@@ -821,3 +821,6 @@
 .product-stat {
   box-shadow: var(--slab-shadow);
 }
+.product-makers { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; min-height: 36px; }
+.product-makers .ui-chip { flex: none; }
+@media (max-width: 767px) { .product-makers .ui-chip { min-height: 44px; } }
