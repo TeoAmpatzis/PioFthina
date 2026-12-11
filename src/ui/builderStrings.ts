@@ -27,7 +27,7 @@ export const BUILDER = {
   // The start screen (task 11).
   useQ: { el: 'Για τι θα χρησιμοποιηθεί ο υπολογιστής;', en: 'What is the PC for?' },
   resQ: { el: 'Ανάλυση οθόνης', en: 'Screen resolution' },
-  budgetQ: { el: 'Προϋπολογισμός', en: 'Budget' },
+  budgetQ: { el: 'Budget', en: 'Budget' },
   budgetOther: { el: 'Άλλο ποσό', en: 'Other amount' },
   // Opens from the guide (V3 Task 3.8): {amount} is the build's budget, else its total; the guide's tier name is not in the address.
   fromGuide: { el: 'Ήρθες από τον οδηγό: {amount}. Άλλαξε ό,τι θέλεις.', en: 'You came from the guide: {amount}. Change anything you like.' },

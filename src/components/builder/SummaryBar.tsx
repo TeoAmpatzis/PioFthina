@@ -24,7 +24,7 @@ const S = {
   clear: { el: 'Καθαρισμός', en: 'Clear build' },
   summary: { el: 'Το build σου', en: 'Your build' },
   details: { el: 'Λεπτομέρειες', en: 'Details' },
-  budget: { el: 'Προϋπολογισμός', en: 'Budget' },
+  budget: { el: 'Budget', en: 'Budget' },
   missing: { el: 'Λείπουν', en: 'Missing' },
   noShip: { el: 'Χωρίς μεταφορικά.', en: 'Shipping not included.' },
   shared: {

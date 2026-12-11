@@ -23,7 +23,7 @@ export const PAGE_LIST = {
   sortFall: { el: 'Μεγαλύτερη πτώση (%) από τότε', en: 'Biggest fall (%) since' },
   sortCheap: { el: 'Φθηνότερα πρώτα', en: 'Cheapest first' },
   saved: { el: 'Αποθηκεύτηκε {date} στα {price}', en: 'Saved {date} at {price}' },
-  cheaper: { el: 'Φθήνυνε', en: 'Cheaper' },
+  cheaper: { el: 'Έπεσε', en: 'Cheaper' },
   dearer: { el: 'Ανέβηκε', en: 'Pricier' },
   spark: { el: 'Τιμή από τότε που το αποθήκευσες, από {a} σε {b}', en: 'Price since you saved it, from {a} to {b}' },
   prices: { el: 'Τιμές', en: 'Prices' },

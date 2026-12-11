@@ -5,7 +5,7 @@ import type { Text } from '../lib/i18n';
  * 7 fans, 8 PSU, 9 the board step's own text (task 14, #29); wizard.GUIDE_INDEX). */
 export const GUIDE_STEPS: { title: Text; body: Text }[] = [
   {
-    title: { el: 'Προϋπολογισμός και χρήση', en: 'Budget and use' },
+    title: { el: 'Budget και χρήση', en: 'Budget and use' },
     body: {
       el: 'Αποφάσισε πόσα θέλεις να δώσεις και για τι θα χρησιμοποιηθεί ο υπολογιστής. Για gaming η κάρτα γραφικών παίρνει συνήθως το 35–45% του ποσού· για γραφείο και σπουδές αρκούν επεξεργαστής με ενσωματωμένα γραφικά και καλή μνήμη.',
       en: 'Decide how much to spend and what the PC is for. For gaming the graphics card usually takes 35–45% of the budget; for office and study, a CPU with integrated graphics and enough memory is plenty.',
