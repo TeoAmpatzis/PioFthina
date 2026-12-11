@@ -9,7 +9,7 @@
 .cv-aside {
   position: sticky;
   top: 82px; /* the header bar ends at 66px (8 + 58): a 16px gap under it */
-  max-height: calc(100vh - 98px);
+  max-height: calc(100vh - 98px - var(--tray-h, 0px)); /* --tray-h: the compare bar's height while it shows (CompareTray) */
   display: flex;
   flex-direction: column;
   gap: 16px;

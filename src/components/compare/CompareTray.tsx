@@ -28,7 +28,7 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
   const state = useCompare();
   const notice = useNotice();
   const visible = useTrayVisible(hidden);
-  // The tray's height as --tray-h, so the site toast sits right above it (the bar wraps on narrow screens, is hidden on phones with one item).
+  // The tray's height as --tray-h, so the site toast sits right above it and the category filters end above it (the bar wraps on narrow screens, is hidden on phones with one item).
   const trayRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = trayRef.current;
