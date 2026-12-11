@@ -1,5 +1,5 @@
 import { GitCompareArrows } from 'lucide-react';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { tr, useLang } from '../../lib/i18n';
 import { COMPARE_ENABLED } from '../../lib/compare/flag';
 import { compareActivate, compareClearUndoable, dismissNotice, useCompare, useNotice } from '../../lib/compare/session';
@@ -28,6 +28,19 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
   const state = useCompare();
   const notice = useNotice();
   const visible = useTrayVisible(hidden);
+  // The tray's height as --tray-h, so the site toast sits right above it (the bar wraps on narrow screens, is hidden on phones with one item).
+  const trayRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = trayRef.current;
+    if (!visible || !el) return;
+    const root = document.documentElement.style;
+    const ro = new ResizeObserver(() => root.setProperty('--tray-h', `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.removeProperty('--tray-h');
+    };
+  }, [visible]);
   if (!visible) return null;
   const cats = Object.keys(state.groups) as Category[];
   const active = state.active;
@@ -45,7 +58,7 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
         )}
       </div>
       {/* Sticky, not fixed: at the end of the page it sits right under the footer and takes exactly its own height. */}
-      <aside aria-label={tr(lang, CMP.trayLabel)} data-compare-tray className={`sticky bottom-0 z-30 ${few} border-t border-edge bg-panel pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(0_0_0/0.25)]`}>
+      <aside ref={trayRef} aria-label={tr(lang, CMP.trayLabel)} data-compare-tray className={`sticky bottom-0 z-30 ${few} border-t border-edge bg-panel pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(0_0_0/0.25)]`}>
         <div className="site-container flex flex-col gap-2 py-2">
           {active && (
             <div className="flex flex-wrap items-center justify-between gap-2 max-[767px]:flex-nowrap">

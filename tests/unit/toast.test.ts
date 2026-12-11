@@ -1,6 +1,6 @@
 // The site's one toast (src/lib/toast.ts): one at a time, Undo runs once, it goes away by itself.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { dismissToast, holdToast, isTyping, releaseToast, showToast, TOAST_MS, undoToast } from '../../src/lib/toast';
+import { dismissToast, holdToast, isTyping, releaseToast, showToast, TOAST_MS, TOAST_OUT_MS, undoToast } from '../../src/lib/toast';
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => {
@@ -55,6 +55,18 @@ describe('toast', () => {
     vi.advanceTimersByTime(TOAST_MS + 1);
     undoToast();
     expect(undo).not.toHaveBeenCalled();
+  });
+  it('a closing toast (exit animation) does nothing, and a new toast during it works at once', () => {
+    const first = vi.fn();
+    const second = vi.fn();
+    showToast({ el: 'α', en: 'a' }, first);
+    dismissToast(); // leaving for TOAST_OUT_MS
+    undoToast();
+    expect(first).not.toHaveBeenCalled();
+    showToast({ el: 'β', en: 'b' }, second);
+    vi.advanceTimersByTime(TOAST_OUT_MS + 1); // the old exit timer must not remove the new toast
+    undoToast();
+    expect(second).toHaveBeenCalledTimes(1);
   });
   it('after the focus leaves it does go away', () => {
     const undo = vi.fn();

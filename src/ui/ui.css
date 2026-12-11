@@ -526,6 +526,16 @@
       transform: translateY(8px);
     }
   }
+  /* A closed toast (src/lib/toast.ts `leaving`): fades and slides down; its buttons already do nothing. */
+  .ui-leave-toast {
+    animation: ui-toast-out var(--motion-base) var(--ease-out) both;
+  }
+  @keyframes ui-toast-out {
+    to {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
   .ui-enter-drawer {
     animation: ui-drawer-in var(--motion-slow) var(--ease-out) both;
   }

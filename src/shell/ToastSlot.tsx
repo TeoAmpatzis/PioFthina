@@ -6,14 +6,15 @@ import { useToast } from '../lib/toast';
 
 const ToastHost = lazy(() => import('./ToastHost'));
 
-/** `lifted`: a full-width bar (compare tray, builder summary, price bar, guide bar) is on screen: the toast goes above it. */
-export function ToastSlot({ lifted = false }: { lifted?: boolean }) {
+/** `lifted`: a full-width bar is on screen and the toast goes above it: 'bar' = builder summary, price bar or guide bar;
+ *  'tray' = only the compare tray: the toast sits just above it (its height is --tray-h, set by CompareTray). */
+export function ToastSlot({ lifted = false }: { lifted?: 'bar' | 'tray' | false }) {
   const toast = useToast();
   const lang = useLang();
   return (
     <>
       <div role="status" aria-live="polite" className="sr-only">
-        {toast ? tr(lang, toast.text) : ''}
+        {toast && !toast.leaving ? tr(lang, toast.text) : ''}
       </div>
       {toast && (
         <Suspense fallback={null}>

@@ -8,7 +8,7 @@ import { dismissToast, holdToast, isTyping, releaseToast, undoToast, useToast } 
 import { Toast, ToastRegion } from '../ui/overlays';
 import { UI } from '../ui/strings';
 
-export default function ToastHost({ lifted = false }: { lifted?: boolean }) {
+export default function ToastHost({ lifted = false }: { lifted?: 'bar' | 'tray' | false }) {
   const toast = useToast();
   const lang = useLang();
   const hasUndo = !!toast?.undo;
@@ -24,9 +24,9 @@ export default function ToastHost({ lifted = false }: { lifted?: boolean }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [hasUndo]);
   return (
-    <ToastRegion className={lifted ? 'bottom-40' : 'max-[1023px]:bottom-24'} silent>
+    <ToastRegion className={lifted === 'bar' ? 'bottom-40' : lifted === 'tray' ? 'bottom-[calc(var(--tray-h,57px)+8px)]' : 'max-[1023px]:bottom-24'} silent>
       {toast && (
-        <div key={toast.id} onFocus={holdToast} onBlur={releaseToast} className="w-full max-w-sm">
+        <div key={toast.id} onFocus={holdToast} onBlur={releaseToast} className={`w-full max-w-sm ${toast.leaving ? 'ui-leave-toast' : ''}`}>
           <Toast
             text={tr(lang, toast.text)}
             action={
