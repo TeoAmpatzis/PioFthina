@@ -65,6 +65,19 @@ export function prepare(file: SearchIndexFile): PreparedIndex {
   };
 }
 
+const finders = new WeakMap<object, { m: string; f: string }[]>();
+/**
+ * The longest maker of the category the model's name starts with (mobo "Gigabyte B850 …" → Gigabyte), undefined for spec-named
+ * models ("DDR5 32GB …", "850W Gold", "RTX 5070"). Asked per result by the search page only, never in `prepare`: the header's search
+ * box prepares the same index and would pay about 80 ms for makers it never shows.
+ */
+export function makerOf(cat: { makers: string[] }, name: string): string | undefined {
+  let list = finders.get(cat);
+  if (!list) finders.set(cat, (list = cat.makers.map((m) => ({ m, f: fold(m) })).sort((a, b) => b.f.length - a.f.length)));
+  const f = fold(name);
+  return list.find((k) => f === k.f || f.startsWith(`${k.f} `))?.m;
+}
+
 export interface Hit {
   name: string;
   price: number;

@@ -9,7 +9,8 @@ import { loadManifest } from '../../lib/manifest';
 import { navigate, useQuery } from '../../lib/router';
 import { CATEGORY_LIST } from '../../lib/routes';
 import type { PreparedIndex, SearchOffersFile } from '../../lib/search';
-import { parseSearch, searchResults, searchUrl, type Row, type SearchState } from '../../lib/searchResults';
+import { greekLayoutToLatin } from '../../lib/searchLayout';
+import { makerOptions, parseSearch, searchResults, searchUrl, type Row, type SearchState } from '../../lib/searchResults';
 import { SOURCES, SOURCE_NAMES } from '../../lib/sources';
 import { plural } from '../../lib/text';
 import { CATS, href } from '../../shell/nav';
@@ -196,28 +197,40 @@ export default function SearchPage() {
     Promise.all([loadSearchIndex(), loadSearchOffers()]).then(([index, offers]) => { if (alive) { setData({ index, offers }); setError(false); } }, () => { if (alive) setError(true); });
     return () => { alive = false; };
   }, [attempt, hasQ]);
-  const result = useMemo(() => (data && state.q ? searchResults(data.index, state, data.offers) : null), [data, state]);
-  useEffect(() => { document.title = `${state.q ? `${state.q} — ` : ''}${tr(lang, SEARCH.title)} — PioFthina`; }, [state.q, lang]);
+  // A query that finds nothing but reads as Latin keys typed on the Greek layout («ρτχ 5060») shows the Latin reading's results (board «typo»); `exact=1` turns that off.
+  const found = useMemo(() => {
+    if (!data || !state.q) return null;
+    const literal = searchResults(data.index, state, data.offers);
+    const latin = !literal.total && !state.exact ? greekLayoutToLatin(state.q) : null;
+    if (latin) {
+      const fixed = searchResults(data.index, { ...state, q: latin }, data.offers);
+      if (fixed.total) return { result: fixed, q: latin, typed: state.q };
+    }
+    return { result: literal, q: state.q, typed: null };
+  }, [data, state]);
+  const result = found?.result ?? null;
+  const shownQ = found?.q ?? state.q; // the query the results are for (the Latin reading when the Greek text found nothing)
+  useEffect(() => { document.title = `${shownQ ? `${shownQ} — ` : ''}${tr(lang, SEARCH.title)} — PioFthina`; }, [shownQ, lang]);
   const update = (patch: Partial<SearchState>) => navigate(searchUrl({ ...state, ...patch, page: 1 }));
   const clearUrl = searchUrl({ q: state.q, sort: 'relevance', page: 1 });
-  const filtered = !!(state.cat || state.sources || state.min != null || state.max != null);
+  const filtered = !!(state.cat || state.sources || state.makers || state.min != null || state.max != null);
   /** No result and no filter: the same query with its last words dropped, until something matches. */
   const nearest = useMemo(() => {
     if (!data || !result || result.total || filtered) return null;
-    const words = state.q.split(/\s+/);
+    const words = shownQ.split(/\s+/);
     for (let n = words.length - 1; n > 0; n--) {
       const q = words.slice(0, n).join(' ');
       const r = searchResults(data.index, { q, sort: 'relevance', page: 1 }, data.offers);
       if (r.total) return { q, rows: r.hits.slice(0, 3) };
     }
     return null;
-  }, [data, result, filtered, state.q]);
+  }, [data, result, filtered, shownQ]);
   // The best-match card, only for a strong first hit (page 1, relevance order); that hit is not listed again below it.
-  const best = result && result.page === 1 && state.sort === 'relevance' && result.hits[0] && isStrong(result.hits[0].name, state.q) ? result.hits.slice(0, 3) : null;
+  const best = result && result.page === 1 && state.sort === 'relevance' && result.hits[0] && isStrong(result.hits[0].name, shownQ) ? result.hits.slice(0, 3) : null;
   const groups = result ? result.hits.filter((h) => h !== best?.[0]).reduce<Row[][]>((acc, hit) => { if (acc.at(-1)?.[0].cat === hit.cat) acc.at(-1)!.push(hit); else acc.push([hit]); return acc; }, []) : [];
   const counts = result?.counts ?? {};
   const scopeCats = CATEGORY_LIST.filter((c) => counts[c] || c === state.cat);
-  const quoted = fill(tr(lang, SEARCH.quoted), { q: state.q });
+  const quoted = fill(tr(lang, SEARCH.quoted), { q: shownQ });
   const crumbs = <Breadcrumbs items={[{ label: tr(lang, UI.home), href: '/' }, { label: tr(lang, SEARCH.crumb) }]} />;
 
   if (!state.q) {
@@ -235,7 +248,7 @@ export default function SearchPage() {
   return (
     <section className="search-page">
       {crumbs}
-      <h1 ref={heading} tabIndex={-1} className="disp search-h1">{fill(tr(lang, SEARCH.results), { q: state.q })}</h1>
+      <h1 ref={heading} tabIndex={-1} className="disp search-h1">{fill(tr(lang, SEARCH.results), { q: shownQ })}</h1>
       <p className="search-sub num">{result ? `${plural(lang, modelsTotal, MODELS)} · ${tr(lang, SEARCH.note)}` : ' '}</p>
       <PillTabs
         label={tr(lang, SEARCH.scope)}
@@ -261,12 +274,25 @@ export default function SearchPage() {
             <div className="search-bounds">{(['min', 'max'] as const).map((key) => <label key={key}>{tr(lang, SEARCH[key])}<input className="ui-field" name={key} type="number" min="0" step="0.01" defaultValue={state[key] ?? ''} /></label>)}</div>
             <button className="ui-btn ui-btn--secondary tap" type="submit">{tr(lang, SEARCH.apply)}</button>
           </form>
+          {result && (Object.keys(result.makerCounts).length > 0 || state.makers) && <CheckList
+            title={tr(lang, SEARCH.maker)}
+            options={makerOptions(result.makerCounts, state.makers)}
+            selected={new Set(state.makers)}
+            onToggle={(m) => { const on = new Set<string>(state.makers); if (!on.delete(m)) on.add(m); update({ makers: on.size ? [...on] : undefined }); }}
+          />}
         </aside>
         <div className="search-main">
           {error ? <div className="ui-gt"><ErrorState onRetry={() => { setError(false); setAttempt(attempt + 1); }} /></div>
             : !result ? <div aria-busy="true" className="ui-gt"><SkeletonRows rows={6} /></div>
             : !result.total ? <None state={state} filtered={filtered} clearUrl={clearUrl} nearest={nearest} />
             : <>
+              {/* The first thing of the results column, which holds a skeleton until the results replace it: the banner moves nothing that was already on screen. */}
+              {found?.typed && (
+                <p className="search-typo ui-tint" role="status">
+                  <span>{fill(tr(lang, SEARCH.typo), { typed: found.typed, q: found.q })}</span>
+                  <a className="search-clear tap" href={searchUrl({ ...state, exact: true, page: 1 })}>{fill(tr(lang, SEARCH.typoExact), { typed: found.typed })}</a>
+                </p>
+              )}
               {best && <Best rows={best} />}
               <div className="search-toolbar">
                 <p role="status" className="num">{fill(tr(lang, SEARCH.count), { offers: plural(lang, result.offers, PRICES), sources: plural(lang, result.sources, UI.sourceForms), q: quoted })}</p>
@@ -285,7 +311,7 @@ export default function SearchPage() {
                       <li key={`${hit.cat}-${hit.slug}`} className="ui-gt">
                         <Tile cat={hit.cat} />
                         <div className="min-w-0">
-                          <a className="search-result-name" href={href.model(hit.cat, hit.slug)}><Marked name={hit.name} q={state.q} /></a>
+                          <a className="search-result-name" href={href.model(hit.cat, hit.slug)}><Marked name={hit.name} q={shownQ} /></a>
                           <p className="search-meta num">{plural(lang, hit.offers, PRICES)} {tr(lang, UI.from)} {plural(lang, hit.sources, UI.sourceForms)}</p>
                           {hit.cat === 'gpu' && <span className="search-tier"><Suspense fallback={null}><TierLabel kind="gpu" chip={hit.name.replace(/ \d+GB$/, '')} res="1440p" vram={Number(/-(\d+)gb$/.exec(hit.slug)?.[1]) || undefined} /></Suspense></span>}
                         </div>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { prepare } from '../../src/lib/search';
-import { parseSearch, searchResults as run, searchUrl } from '../../src/lib/searchResults';
+import { makerOptions, parseSearch, searchResults as run, searchUrl } from '../../src/lib/searchResults';
 import type { SearchOffersFile } from '../../src/lib/search';
 
 const index = prepare({ cats: { gpu: { m: Array.from({ length: 31 }, (_, i) => [`Κάρτα RTX 5070 ${i}`, 100 + i, `card-${i}`]), mk: [] }, cpu: { m: [['RTX processor', 50]], mk: [] } } });
@@ -58,5 +58,48 @@ describe('complete family search', () => {
     expect(state.sources).toEqual(['skroutz', 'shopflix']);
     expect(searchUrl(state)).toBe('/search?q=rtx&source=skroutz&source=shopflix');
     expect(parseSearch('?q=rtx').sources).toBeUndefined();
+  });
+});
+
+describe('the «Κατασκευαστής» filter', () => {
+  const boards = prepare({ cats: { mobo: { m: [['Gigabyte B850 Eagle', 150], ['Asus B850 Prime', 160], ['Gigabyte B650 Gaming', 120], ['Acer Predator B850', 170], ['Acer B850', 130]], mk: ['Acer', 'Acer Predator', 'Asus', 'Gigabyte'] }, gpu: { m: [['RTX 5070', 600]], mk: ['Asus'] } } });
+  const bo: SearchOffersFile = { cats: { mobo: [[0, 1, 150], [0, 1, 160], [0, 1, 120], [0, 1, 170], [0, 1, 130]], gpu: [[0, 1, 600]] } };
+  it('names the maker of a row by the longest maker its name starts with, and counts makers with the other filters on', () => {
+    const r = searchResults(boards, parseSearch('?q=b850'), bo);
+    expect(r.hits.map((h) => h.maker)).toEqual(['Gigabyte', 'Asus', 'Acer Predator', 'Acer']);
+    expect(r.makerCounts).toEqual({ Gigabyte: 1, Asus: 1, 'Acer Predator': 1, Acer: 1 });
+  });
+  it('keeps only the ticked makers, while the counts keep showing every maker', () => {
+    const r = searchResults(boards, parseSearch('?q=b850&maker=Asus&maker=Acer'), bo);
+    expect(r.hits.map((h) => h.name)).toEqual(['Asus B850 Prime', 'Acer B850']);
+    expect(r.makerCounts.Gigabyte).toBe(1);
+    expect(r.total).toBe(2);
+  });
+  it('a category whose names do not start with a maker has no maker rows and no counts', () => {
+    const r = searchResults(boards, parseSearch('?q=rtx'), bo);
+    expect(r.hits[0].maker).toBeUndefined();
+    expect(r.makerCounts).toEqual({});
+  });
+  it('is read from and written to the address, and round trips', () => {
+    const state = parseSearch('?q=b850&maker=Asus&maker=Gigabyte');
+    expect(state.makers).toEqual(['Asus', 'Gigabyte']);
+    expect(parseSearch(new URL(searchUrl(state), 'https://builddraft.gr').search)).toEqual(state);
+    expect(searchUrl(state)).toBe('/search?q=b850&maker=Asus&maker=Gigabyte');
+  });
+});
+
+describe('«Ψάξε ακριβώς» (exact=1)', () => {
+  it('is read and written; absent by default', () => {
+    expect(parseSearch('?q=a&exact=1').exact).toBe(true);
+    expect(parseSearch('?q=a').exact).toBeUndefined();
+    expect(searchUrl(parseSearch('?q=a&exact=1'))).toBe('/search?q=a&exact=1');
+  });
+});
+
+describe('makerOptions', () => {
+  it('lists makers by count, and keeps a ticked maker the other filters left empty (with 0) so it can be unticked', () => {
+    expect(makerOptions({ Asus: 3, Acer: 3, MSI: 1 }).map((o) => `${o.value}:${o.count}`)).toEqual(['Acer:3', 'Asus:3', 'MSI:1']);
+    expect(makerOptions({ Asus: 3 }, ['Gigabyte']).map((o) => `${o.value}:${o.count}`)).toEqual(['Asus:3', 'Gigabyte:0']);
+    expect(makerOptions({}, ['Gigabyte'])).toEqual([{ value: 'Gigabyte', label: 'Gigabyte', count: 0 }]);
   });
 });
