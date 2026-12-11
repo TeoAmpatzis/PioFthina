@@ -203,6 +203,15 @@ type ProductProps = {
   selection?: ProductSelection;
 };
 
+/** A section link glides to its section (the bar's scroll margin still applies); reduced motion keeps the browser's jump. */
+function glideTo(e: React.MouseEvent, id: string) {
+  const el = document.getElementById(id);
+  if (!el || e.metaKey || e.ctrlKey || e.shiftKey || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  history.replaceState(history.state, '', `#${id}`);
+}
+
 /** The model's page proper (V4 board Product): hero, the «Ενότητες» bar, offers, history, fit with the build, specs, FAQ. */
 function Product({ cat, entry, sources, crumbs, fit, selection }: ProductProps & { fit: ProductFitView | null }) {
   const lang = useLang();
@@ -294,7 +303,7 @@ function Product({ cat, entry, sources, crumbs, fit, selection }: ProductProps &
       <nav aria-label={tr(lang, PRODUCT.tabs)} data-product-tabs className="product-nav">
         <div className="product-nav-bar">
           {tabs.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="tap">
+            <a key={id} href={`#${id}`} className="tap" onClick={(e) => glideTo(e, id)}>
               {tr(lang, label)}
             </a>
           ))}
