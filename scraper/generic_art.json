@@ -1,0 +1,71 @@
+{
+ "_note": "Pictures that are never a model's main photo: shop logo art, not the product (owner 2026-12-11; rule of 2026-10-01). h = images.dhash of the stored 320 px square; a candidate within GENERIC_BITS of one is skipped. Add one: python scraper/images.py --hash <file> (example = a model id that showed it).",
+ "cpu": [
+  {
+   "h": "1131841939f40001",
+   "label": "Intel Xeon W tile (w3/w5/w7/w9)",
+   "example": "04c7d6c04a57",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "637b7973293372c6",
+   "label": "Intel Xeon Gold 'inside' badge",
+   "example": "0096ae8c44ba",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "f6564f372bc18181",
+   "label": "Intel Xeon tile with dots",
+   "example": "08fa67938d89",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "1030044509180405",
+   "label": "Intel Core i5/i7/i9 tile",
+   "example": "0ac644649fc7",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "1038941b39f45959",
+   "label": "Intel Xeon Scalable tier tile (Bronze/Silver/Gold)",
+   "example": "0de7570ff986",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "7b7b6973236b7373",
+   "label": "Intel Xeon 'inside' badge",
+   "example": "0091e3407fda",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "f6564e4e57a15d4d",
+   "label": "Intel Core Ultra tile",
+   "example": "033b858d342b",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "1039841b39d46f07",
+   "label": "Intel Xeon plain tile",
+   "example": "3876919cb94a",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "7b7b797b75756b33",
+   "label": "Intel Core 'inside' badge (8th/9th gen)",
+   "example": "fbceb4e57057",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "69c6c6c4cec6cc73",
+   "label": "Intel Celeron 'inside' badge",
+   "example": "535d2efaf7db",
+   "date": "2026-12-11"
+  },
+  {
+   "h": "0f031b797133030f",
+   "label": "Intel stock chip drawing (same for every model)",
+   "example": "e3b80f3d8a4a",
+   "date": "2026-12-11"
+  }
+ ]
+}

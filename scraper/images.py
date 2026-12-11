@@ -17,6 +17,10 @@ Runs in the images repo's own workflow (github.com/TeoAmpatzis/PioFthina-Images,
 - Order: the least covered category first (build_queue), so a new category is not starved by an older backlog.
   --minutes stops the loop cleanly before the job timeout, so the commit step always runs.
 - A model whose candidates all fail is retried after RETRY_FAILED_DAYS (failed.json).
+- generic_art.json (next to this file, code-owned): per category the dhash of shop logo art (Intel "inside"
+  badges, Xeon/Core tiles…) that is not a photo of the product. A candidate within NEAR_BITS of one is skipped
+  before anything is written, and a stored main photo that matches is removed and chosen again in the same run;
+  a model with only logo art gets no photo (the site shows the category icon). New art: images.py --hash <file>.
 """
 
 import argparse
@@ -30,7 +34,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 import http_client as http
 from categories import CATEGORIES
@@ -39,6 +43,8 @@ SIZES = (96, 320)
 QUALITY = 80
 PAUSE = (0.3, 0.7)  # seconds between downloads (image CDNs, not the shops' pages)
 RETRY_FAILED_DAYS = 7
+NEAR_BITS = 6  # difference-hash bits two photos may differ by and still be one photo (padding, size, compression)
+GENERIC_ART = Path(__file__).parent / "generic_art.json"  # logo art that is never a main photo (see that file)
 
 
 def model_id(cat: str, key: str) -> str:
@@ -71,6 +77,43 @@ def write_sizes(raw: bytes, out_dir: Path, name: str) -> None:
     files = {size: square_webp(raw, size) for size in SIZES}  # convert both before writing either
     for size, data in files.items():
         (out_dir / f"{name}-{size}.webp").write_bytes(data)
+
+
+def dhash(raw: bytes) -> int:
+    """64-bit difference hash of the photo flattened on white, cut to its content (near-white borders trimmed, so one
+    press photo framed differently by two shops hashes alike), greyscale 9×8."""
+    img = Image.open(io.BytesIO(raw))
+    img.load()
+    img = img.convert("RGBA")
+    flat = Image.new("RGB", img.size, "white")
+    flat.paste(img, (0, 0), img)
+    grey = flat.convert("L")
+    box = ImageOps.invert(grey).point(lambda v: 255 if v > 12 else 0).getbbox()
+    if box:
+        grey = grey.crop(box)
+    px = list(grey.resize((9, 8), Image.LANCZOS).getdata())
+    bits = 0
+    for row in range(8):
+        for col in range(8):
+            bits = bits << 1 | (px[row * 9 + col] > px[row * 9 + col + 1])
+    return bits
+
+
+def near(a: int, b: int) -> bool:
+    return bin(a ^ b).count("1") <= NEAR_BITS
+
+
+def load_generic(path: Path) -> dict[str, list[int]]:
+    """{cat: [dhash, …]} from generic_art.json; keys starting with "_" are notes."""
+    return {cat: [int(e["h"], 16) for e in entries] for cat, entries in load(path, {}).items() if not cat.startswith("_")}
+
+
+def is_generic(raw: bytes, cat: str, art: dict[str, list[int]]) -> bool:
+    """Logo art listed for this category. Hashed as stored (the 320 px square), the form the list was taken from."""
+    if not art.get(cat):
+        return False
+    h = dhash(square_webp(raw, 320))
+    return any(near(h, g) for g in art[cat])
 
 
 def load(path: Path, default):
@@ -132,6 +175,9 @@ def main() -> int:
     if len(sys.argv) == 4 and sys.argv[1] == "--id":  # images.py --id gpu "RTX 5060 8GB" -> its photo id
         print(model_id(sys.argv[2], sys.argv[3]))
         return 0
+    if len(sys.argv) == 3 and sys.argv[1] == "--hash":  # images.py --hash <photo> -> its generic_art.json "h"
+        print(format(dhash(square_webp(Path(sys.argv[2]).read_bytes(), 320)), "016x"))
+        return 0
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True, type=Path, help="the main repo's public/data")
     ap.add_argument("--out", required=True, type=Path, help="the images repo")
@@ -158,6 +204,19 @@ def main() -> int:
             (out / "img" / cat / f"{mid}-{size}.webp").unlink(missing_ok=True)
         print(f"removed {cat}/{mid} (no photo agrees with the listings)")
 
+    art = load_generic(GENERIC_ART)
+    for mid in [m for m, e in index.items() if art.get(e["c"])]:  # stored logo art: removed, chosen again below
+        cat = index[mid]["c"]
+        try:
+            stored = (out / "img" / cat / f"{mid}-320.webp").read_bytes()
+        except FileNotFoundError:
+            continue
+        if any(near(dhash(stored), g) for g in art[cat]):
+            index.pop(mid)
+            for size in SIZES:
+                (out / "img" / cat / f"{mid}-{size}.webp").unlink(missing_ok=True)
+            print(f"removed {cat}/{mid} (logo art, not the product)")
+
     todo = build_queue(args.data, index, failed, blocked)
     print(f"{len(index)} photos stored, {len(todo)} models without one, {len(blocked)} blocked; budget {args.budget}")
 
@@ -171,6 +230,9 @@ def main() -> int:
             try:
                 time.sleep(random.uniform(*PAUSE))
                 raw = http.get(s, url).content
+                if is_generic(raw, cat, art):  # all logo art -> failed.json, re-downloaded every RETRY_FAILED_DAYS (few models)
+                    print(f"  {cat} {key[:40]}: logo art, skipped ({url[:70]})")
+                    continue
                 write_sizes(raw, out / "img" / cat, mid)
             except Exception as e:  # unreachable, not an image…: try the next candidate
                 print(f"  {cat} {key[:40]}: {type(e).__name__} {str(e)[:80]} ({url[:70]})")
