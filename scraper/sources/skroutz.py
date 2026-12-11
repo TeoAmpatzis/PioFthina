@@ -241,6 +241,11 @@ def fetch(cat: Category) -> list:
                 except Exception as error:  # noqa: BLE001 - any failure of an optional list
                     print(f"  skroutz {label}: filter list skipped ({type(error).__name__}: {str(error)[:120]})")
                     continue
+                # A filter id Skroutz no longer knows can answer with the whole unfiltered list: every product would get this value.
+                same_kind = sum(1 for l in seen.values() if getattr(l, 'gaming', None) == tags.get('gaming'))
+                if same_kind >= 100 and len(found) > 0.85 * same_kind:
+                    print(f"  skroutz {label}: filter list skipped ({len(found)} of {same_kind} products: looks unfiltered)")
+                    continue
             else:
                 fetch_category(s, BASE + path, label, cat, scraped_at, found)
             for listing in found.values():

@@ -73,3 +73,5 @@ Also watch: scheduled `scrape-shops` run 43091153663 (2026-11-11 19:52 UTC) fail
 4. Tasks 6–9: filters, colour selector, derived-data tests, visible preview. Public visibility is a separate approval (Gate C).
 
 Execution ledger: `.superpowers/sdd/2026-11-11-mouse-category/progress.md`.
+
+**Update 2026-12-11:** the connection shown on the site is `statedConnection`: the title's word completed by Skroutz's «Τρόπος Σύνδεσης» filter lists (3 tagged paths in `categories.py`, about +29 pages per Skroutz run). Models with «both» 27 → 246. A filter list is best-effort: a failed one, or one that answers with the whole unfiltered list (over 85% of the products already read), is skipped and logged ("filter list skipped"). Plan: `docs/superpowers/plans/2026-12-11-mouse-connection-from-specs.md`.

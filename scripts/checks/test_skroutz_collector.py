@@ -133,6 +133,22 @@ class CollectorTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     skroutz.fetch(cat)
 
+    def test_a_filter_list_that_answers_with_the_whole_list_is_skipped(self):
+        cat = replace(CATEGORIES['mouse'], skroutz_paths=('/gaming', '/both'),
+                      skroutz_tags=({'gaming': True}, {'gaming': True, 'facetConnection': 'both'}))
+
+        def fill(session, url, label, category, at, seen):
+            for n in range(120):  # the filter address is unknown, so it serves the same 120 products
+                listing = cat.make_listing(source='skroutz', native_id=str(n), title='Razer Viper V3 Pro Ασύρματο',
+                                           url=f'https://www.skroutz.gr/s/{n}/mouse.html', price=18, shop_count=1, scraped_at=AT)
+                seen[listing.id] = listing
+
+        with patch.object(skroutz.http, 'session', return_value=Mock()), patch.object(skroutz, '_pause'), \
+                patch.object(skroutz, 'fetch_category', side_effect=fill), patch('builtins.print'):
+            result = skroutz.fetch(cat)
+        self.assertEqual(len(result), 120)
+        self.assertTrue(all(l.facetConnection is None for l in result))
+
     def test_mouse_connection_filter_paths_are_tagged(self):
         cat = CATEGORIES['mouse']
         tagged = {p: t['facetConnection'] for p, t in zip(cat.skroutz_paths, cat.skroutz_tags) if 'facetConnection' in t}
