@@ -24,6 +24,7 @@ import { PillTabs } from '../../ui/Segmented';
 import { Sparkline } from '../../ui/Sparkline';
 import { UI } from '../../ui/strings';
 import { listCompare } from '../../lib/listCompare';
+import { builderKey, listToBuilder } from '../../lib/listToBuilder';
 import { PAGE_LIST } from './listPageStrings';
 import { LIST } from './myListStrings';
 import { fall, useEntries, type Loaded } from './useDrops';
@@ -245,10 +246,21 @@ export default function MyListPage() {
   const picked = items
     .flatMap((i) => {
       const l = get(i);
-      return ticked.has(keyOf(i)) && l?.status === 'ok' ? [{ cat: i.cat, slug: l.entry.slug }] : [];
+      return ticked.has(keyOf(i)) && l?.status === 'ok' ? [{ cat: i.cat, slug: l.entry.slug, bKey: builderKey(i.cat, l.entry), name: l.entry.chip }] : [];
     })
     .filter((p, n, all) => all.findIndex((q) => q.cat === p.cat && q.slug === p.slug) === n);
   const verdict = listCompare(picked.map((p) => p.cat));
+  // «Βάλ' τα στο PC Builder»: the ticked parts open as a shared build (the visitor's own build stays until they edit it).
+  const toBuilder = listToBuilder(picked.map((p) => ({ cat: p.bKey ? p.cat : '-', key: p.bKey ?? '', name: p.name })));
+  const toBuilderNow = () => {
+    if (toBuilder.kind !== 'ok') return;
+    // The share code and the build store load on this click, not with the page.
+    void import('../../lib/share').then((m) => {
+      const { storage2, ...rest } = toBuilder.parts;
+      const names = Object.fromEntries(Object.entries(toBuilder.parts).map(([l, v]) => [l, v!.name]));
+      navigate(m.encodeShare({ parts: Object.fromEntries(Object.entries(rest).map(([l, v]) => [l, { key: v!.key }])), ...(storage2 && { storage2: { key: storage2.key } }) }, names));
+    });
+  };
   const toggle = (r: Pick<ListItem, 'cat' | 'slug'>) =>
     setTicked((t) => { const n = new Set(t); if (!n.delete(keyOf(r))) n.add(keyOf(r)); return n; });
   const compareThem = () => {
@@ -261,12 +273,14 @@ export default function MyListPage() {
   };
   const pickedCats = new Set(picked.map((p) => p.cat)).size;
   const selection = (cls: string) => (
-    <section className={`list-sel ui-gt ${cls}`} data-picked={picked.length} aria-label={tr(lang, PAGE_LIST.selCompare)}>
+    <section className={`list-sel ui-gt ${cls}`} data-picked={picked.length} aria-label={tr(lang, PAGE_LIST.selTitle)}>
       <strong className="list-sel-text">
         {picked.length === 0 ? tr(lang, PAGE_LIST.selEmpty) : (picked.length === 1 ? tr(lang, PAGE_LIST.selOne) : fill(tr(lang, PAGE_LIST.selMany), { n: picked.length })) + (pickedCats > 1 ? fill(tr(lang, PAGE_LIST.selCats), { k: pickedCats }) : '')}
       </strong>
       <button type="button" className="ui-btn ui-btn--primary ui-cta tap" disabled={verdict.kind !== 'ok'} onClick={compareThem}>{tr(lang, PAGE_LIST.selCompare)}</button>
       <span className="list-sel-hint">{verdict.kind === 'many' ? tr(lang, PAGE_LIST.selTooMany) : verdict.kind === 'ok' ? ' ' : tr(lang, PAGE_LIST.selNeed)}</span>
+      <button type="button" className="ui-btn ui-btn--secondary tap" disabled={toBuilder.kind !== 'ok'} onClick={toBuilderNow}>{tr(lang, PAGE_LIST.selBuilder)}</button>
+      <span className="list-sel-hint">{toBuilder.kind === 'bad' ? tr(lang, toBuilder.why === 'dup' ? PAGE_LIST.selBuilderDup : PAGE_LIST.selBuilderCat) : ' '}</span>
       <button type="button" className="list-sel-clear" disabled={picked.length === 0} onClick={() => setTicked(new Set())}>{tr(lang, PAGE_LIST.selClear)}</button>
       <span className="list-sel-note">{tr(lang, PAGE_LIST.selNote)}</span>
     </section>

@@ -635,7 +635,7 @@ p.list-dlg-note {
   flex-direction: column;
   gap: 10px;
   padding: 16px 18px;
-  min-height: 11.5rem; /* the text and the hint change length, the card must not (CLS 0) */
+  min-height: 16rem; /* the text and the hint change length, the card must not (CLS 0) */
 }
 .list-sel[data-picked]:not([data-picked='0']) {
   border-color: rgb(var(--p) / 0.55);
