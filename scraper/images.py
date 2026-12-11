@@ -205,6 +205,7 @@ def main() -> int:
         print(f"removed {cat}/{mid} (no photo agrees with the listings)")
 
     art = load_generic(GENERIC_ART)
+    print(f"logo art: {sum(map(len, art.values()))} fingerprints ({', '.join(art) or 'none'})")
     for mid in [m for m, e in index.items() if art.get(e["c"])]:  # stored logo art: removed, chosen again below
         cat = index[mid]["c"]
         try:
