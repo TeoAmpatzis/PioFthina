@@ -5,7 +5,7 @@
 // price (the product price when shipping is unknown). The first version is open; with a saved build (graphics cards:
 // every offer has its verdict and button) all are. Six versions, then «Δες και τις υπόλοιπες N».
 // «Με μεταφορικά» changes only the versions' «Από» figure: the lowest known final price, or the lowest product price.
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, type LucideIcon } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { mouseColourName } from '../../lib/categoryRules';
 import { formatPrice } from '../../lib/data';
@@ -17,7 +17,6 @@ import { DIRECT_SHOPS, SOURCES } from '../../lib/sources';
 import { shortTitles, titleOptions } from '../../lib/titles';
 import { useMedia } from '../../lib/useMedia';
 import type { BaseListing, Category, Latest } from '../../types';
-import { CategoryArt } from '../../ui/art';
 import { isStale } from '../../ui/PriceCell';
 import { SwitchRow } from '../../ui/SwitchRow';
 import { seeOn } from '../../ui/sourceStrings';
@@ -59,6 +58,7 @@ function shopText(lang: Lang, l: BaseListing): string {
 
 export function OfferGroups({
   cat,
+  icon: Icon,
   chip,
   offers,
   sources,
@@ -67,6 +67,8 @@ export function OfferGroups({
   openAll = false,
 }: {
   cat: Category;
+  /** The category's icon (cfg.icon), shown on each group's row. */
+  icon: LucideIcon;
   chip: string;
   /** In the page's order (lib/offers.sortOffers). */
   offers: BaseListing[];
@@ -158,7 +160,7 @@ export function OfferGroups({
               {!one && (
                 <button type="button" className="product-grow" aria-expanded={isOpen} aria-controls={isOpen ? panel : undefined} onClick={() => toggle(i)}>
                   <span className="product-thumb" aria-hidden="true">
-                    <CategoryArt cat={cat} width={58} height={48} white={g.white && cat === 'gpu'} />
+                    <Icon size={24} strokeWidth={2} />
                   </span>
                   <span className="product-gname">
                     <strong>{name(g)}</strong>

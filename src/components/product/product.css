@@ -150,6 +150,12 @@
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .product-stage:hover > img { transform: translateY(-4px) scale(1.015); }
+/* With a photo: the board's warm-white stage (Product.dc.html), the photo's white square melted into it (multiply),
+   no dots or halo (they would show through the photo's white). The files are 320 px, so the photo keeps its size. */
+.product-stage[data-photo]:has(> img) { background: radial-gradient(circle at 50% 40%, #fff, rgb(var(--tile))); border-color: transparent; }
+.product-stage[data-photo]:has(> img)::before,
+.product-stage[data-photo]:has(> img)::after { display: none; }
+.product-stage[data-photo] > img { mix-blend-mode: multiply; box-shadow: none; border-radius: 0; background: none !important; }
 .product-stage-art { display: grid; place-items: center; }
 .product-stage[data-photo] .product-stage-art { display: none; }
 /* A photo that failed to load (ProductPhoto's icon tile): the category art takes the photo's place, as without one. */
@@ -281,11 +287,21 @@
 .product-cmp button[aria-pressed='true']::before {
   background: radial-gradient(circle 8px at 27px 50%, #fff4ea 99%, transparent) no-repeat, linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
 }
-.product-report { min-height: 40px; } /* = the lazy link (ui-btn 40 px): CLS 0 */
-@media (max-width: 1023px) { .product-report { min-height: 44px; } }
-.product-hero-main .product-correction { padding: 0; background: none; border: 0; box-shadow: none; display: block; }
-.product-hero-main .product-correction p { display: none; }
-.product-hero-main [data-report-error] { font-size: 13px; color: rgb(var(--muted)); padding: 0; background: none; box-shadow: none; }
+/* The board's quiet "report a mistake" link under the price card; the placeholder keeps its height (CLS 0). */
+.product-report,
+.product-report-link { min-height: 40px; }
+@media (max-width: 1023px) { .product-report, .product-report-link { min-height: 44px; } }
+.product-report-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgb(var(--muted));
+  transition: color var(--motion-fast, 0.15s);
+}
+.product-report-link:hover,
+.product-report-link:focus-visible { color: rgb(var(--fg)); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- «Ενότητες» bar ---- */
 .product-nav { position: sticky; top: var(--nav-top); z-index: 40; padding-top: 8px; }
@@ -368,7 +384,8 @@
 .product-group { border-radius: 20px; border: 1px solid rgb(var(--line)); background: rgb(var(--panel)); overflow: hidden; }
 .product-group[data-open] { border-color: rgb(var(--p) / 0.4); }
 .product-group[data-open] > .product-grow { background: rgb(var(--sunken) / 0.6); }
-.product-thumb { width: 64px; height: 52px; border-radius: 12px; background: rgb(var(--tile)); display: grid; place-items: center; overflow: hidden; }
+/* The group's category icon in the page's icon-tile look (as the FAQ icons), not the multicolour category drawing. */
+.product-thumb { width: 64px; height: 52px; border-radius: 12px; background: rgb(var(--sunken)); color: rgb(var(--accent)); display: grid; place-items: center; overflow: hidden; }
 .product-gname { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .product-gname strong { font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
 .product-gname span { font-size: 13px; color: rgb(var(--muted)); }
@@ -561,9 +578,9 @@
 }
 .product-faq-q { flex: 1; min-width: 0; }
 .product-faq-ico { background: rgb(var(--sunken)); color: rgb(var(--accent)); }
-.product-faq-item[data-open] .product-faq-ico { background: linear-gradient(130deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to))); color: rgb(var(--on-brand)); }
 .product-faq-plus { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgb(var(--sunken)); transition: transform var(--motion-base, 0.2s); }
-.product-faq-item button[aria-expanded='true'] .product-faq-plus { transform: rotate(45deg); }
+/* The board shows the open question on the toggle (gradient, turned into ×); every icon tile stays the same. */
+.product-faq-item button[aria-expanded='true'] .product-faq-plus { transform: rotate(45deg); background: linear-gradient(110deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to))); color: rgb(var(--on-brand)); }
 .product-faq-a { margin: 0; padding: 0 16px 16px 60px; font-size: 15px; line-height: 1.55; color: rgb(var(--fg-soft)); }
 
 /* Alternatives: group heads, then a grid of photo cards (a snapping sideways row on phones). */
@@ -585,7 +602,7 @@
   place-items: center;
   overflow: hidden;
 }
-.product-alt-photo > img { width: auto !important; height: 116px !important; max-width: 92%; object-fit: contain; box-shadow: none; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.product-alt-photo > img { width: auto !important; height: 116px !important; max-width: 92%; object-fit: contain; box-shadow: none; mix-blend-mode: multiply; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .product-alt-photo > span { width: 100% !important; height: 100% !important; background: none !important; box-shadow: none !important; color: rgb(var(--on-brand) / 0.55); }
 .product-alt:hover .product-alt-photo > img { transform: scale(1.05); }
 .product-alt-name { font-size: 15px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
@@ -690,7 +707,7 @@
   /* Key chips (plain text, nothing focusable) go below the price card: the price is what a phone visitor came for. Tab order stays the DOM order. */
   .product-hero-main > .product-keys { order: 5; }
   .product-stage { height: 176px; padding: 12px; border-radius: 22px; }
-  .product-stage > img { height: 152px !important; border-radius: 16px; }
+  .product-stage > img { height: 152px !important; }
   .product-stage:not([data-photo]) .product-stage-art svg { width: 140px; height: auto; }
   .product-h1 { font-size: clamp(30px, 9vw, 40px); }
   .product-price-card { padding: 16px; }

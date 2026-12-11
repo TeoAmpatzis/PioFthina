@@ -135,7 +135,7 @@ export const UI = {
   specDimensions: { el: 'Διαστάσεις', en: 'Dimensions' },
   specPower: { el: 'Ισχύς', en: 'Power' },
   specConnections: { el: 'Συνδέσεις', en: 'Connections' },
-  reportError: { el: 'Βρήκες λάθος;', en: 'Found a mistake?' },
+  reportError: { el: 'Βλέπεις λάθος τιμή ή στοιχείο; Ανάφερέ το', en: 'See a wrong price or spec? Report it' },
   openShop: { el: 'Άνοιγμα στο κατάστημα', en: 'Open at the shop' },
   newTab: { el: 'ανοίγει σε νέα καρτέλα', en: 'opens in a new tab' },
   // Price history (product page)

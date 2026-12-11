@@ -318,6 +318,7 @@ function Product({ cat, entry, sources, crumbs, fit, selection }: ProductProps &
               <OfferGroups
                 key={entry.key}
                 cat={cat}
+                icon={cfg.icon}
                 chip={entry.chip}
                 offers={offers}
                 sources={sources}

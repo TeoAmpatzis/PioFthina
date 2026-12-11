@@ -83,5 +83,4 @@ export const MORE = {
   siblings: { el: 'Άλλες καταχωρίσεις της οικογένειας', en: 'Other family listings' },
   siblingsNote: { el: 'Εναλλακτικά προϊόντα της ίδιας οικογένειας. Δεν έχουν επαληθευτεί ως το ίδιο ακριβώς προϊόν.', en: 'Alternative products in this family. These are not verified offers for the same exact product.' },
   view: { el: 'Προβολή προϊόντος', en: 'View product' },
-  correction: { el: 'Βρήκες λάθος σε τιμή ή χαρακτηριστικό;', en: 'Found a mistake in a price or a spec?' },
 } satisfies Record<string, Text>;
