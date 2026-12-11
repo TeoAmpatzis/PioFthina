@@ -112,7 +112,7 @@ async function main(base) {
   console.log(`Playwright artifacts: ${output}`);
   const require = createRequire(import.meta.url);
   const code = await new Promise((done, reject) => {
-    const child = spawn(process.execPath, [require.resolve('@playwright/test/cli'), 'test', 'tests/e2e/smoke.spec.ts', 'tests/e2e/urls.spec.ts', '--max-failures=1', '--output', output], {
+    const child = spawn(process.execPath, [require.resolve('@playwright/test/cli'), 'test', 'tests/e2e/smoke.spec.ts', 'tests/e2e/urls.spec.ts', '--project=chromium', '--max-failures=1', '--output', output], {
       cwd: fileURLToPath(new URL('../../', import.meta.url)),
       env: { ...process.env, E2E_BASE_URL: base },
       stdio: 'inherit',

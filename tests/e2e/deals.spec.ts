@@ -38,7 +38,7 @@ for (const width of [1440, 360]) {
   });
 }
 
-test('the filters change the list and the address', async ({ page }) => {
+test('the filters change the list and the address', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/deals');
   await expect(cards(page).first()).toBeVisible();
   const rows = await rowsOf(page);

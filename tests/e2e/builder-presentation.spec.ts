@@ -74,7 +74,7 @@ for (const lang of ['el', 'en'] as const) {
   const W = lang === 'el'
     ? { one: '1 σημείωση', fit: 'Ταιριάζουν', fitRe: /ταιριάζ/i, missing: 'Λείπουν', parts: '1 από 8 κομμάτια', noProblems: 'Κανένα πρόβλημα συμβατότητας.' }
     : { one: '1 note', fit: 'Fit together', fitRe: /\bfit/i, missing: 'Missing', parts: '1 of 8 parts', noProblems: 'No compatibility problems.' };
-  test.describe(`summary verdict and tier card, ${lang}`, () => {
+  test.describe(`summary verdict and tier card, ${lang}`, { tag: '@desktop' }, () => {
     test.beforeEach(async ({ page }) => {
       await page.addInitScript((l) => localStorage.setItem('lang', l), lang);
     });

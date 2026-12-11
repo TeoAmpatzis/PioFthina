@@ -73,7 +73,7 @@ for (const pageId of ['about', 'contact', 'privacy', 'how-prices']) {
   });
 }
 
-test('home shows search, the guide and the category tiles', async ({ page }) => {
+test('home shows search, the guide and the category tiles', { tag: '@desktop' }, async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('/');
   await expect(page.locator('header input[role=combobox]:visible')).toBeVisible(); // V4: the search is the header's (the board has none in the hero)

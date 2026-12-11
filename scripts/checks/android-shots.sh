@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Runs inside android-emulator-runner (android-sim.yml): opens each page in the emulator's real Chrome and saves two
-# screenshots per page (top, and one screen further down) into shots/. Never fails the run.
+# Runs inside android-emulator-runner (android-sim.yml): opens each page in the emulator's real Chrome and saves four
+# screenshots per page (top, then after 1, 2 and 3 swipes of one screen each) into shots/. Never fails the run.
 # Usage: BASE=https://site PATHS="/ /gpu" bash scripts/checks/android-shots.sh
 set -u
 mkdir -p shots
@@ -24,8 +24,10 @@ for p in $PATHS; do
   adb shell am start -a android.intent.action.VIEW -d "$BASE$p" com.android.chrome >/dev/null || true
   sleep 15
   adb exec-out screencap -p > "shots/$name-top.png" || true
-  adb shell input swipe 540 1700 540 600 400 || true
-  sleep 2
-  adb exec-out screencap -p > "shots/$name-down.png" || true
+  for n in 1 2 3; do
+    adb shell input swipe 540 1900 540 500 400 || true  # Pixel 7 is 1080x2400: one swipe = 1400 px, x = centre
+    sleep 2
+    adb exec-out screencap -p > "shots/$name-down$n.png" || true
+  done
 done
 ls -la shots

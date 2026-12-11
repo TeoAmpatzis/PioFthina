@@ -1,11 +1,14 @@
 name: Android Emulator screenshots
 
-# Manual only. Opens pages of a site in the real Chrome of an Android emulator (Pixel 7, Google APIs image, on a GitHub
-# Linux runner with KVM) and uploads two screenshots per page (top and one screen down) as an artifact:
+# Nightly (03:11 UTC) and manual. Opens pages of a site in the real Chrome of an Android emulator (Pixel 7, Google APIs
+# image, on a GitHub Linux runner with KVM) and uploads four screenshots per page (top, then 1, 2 and 3 screens down):
 #   gh workflow run android-sim.yml; gh run download <id>
+# A scheduled run has no inputs, so every input falls back to its default below.
 # Read only, nothing is committed, it is not in the `scrape` concurrency group, and the job never fails the run
 # (continue-on-error), so it sends no failure emails. Same idea as ios-sim.yml.
 on:
+  schedule:
+    - cron: "11 3 * * *"
   workflow_dispatch:
     inputs:
       base:
@@ -36,10 +39,10 @@ jobs:
       - name: Screenshots in the emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
-          BASE: ${{ inputs.base }}
-          PATHS: ${{ inputs.paths }}
+          BASE: ${{ inputs.base || 'https://gpu-prices-gr.vercel.app' }}
+          PATHS: ${{ inputs.paths || '/ /gpu /gpu/rx-9070-xt-16gb /compare /builder /guide /deals /search?q=ssd /parts' }}
         with:
-          api-level: ${{ inputs.api }}
+          api-level: ${{ inputs.api || '34' }}
           target: google_apis
           arch: x86_64
           profile: pixel_7
@@ -51,3 +54,4 @@ jobs:
           name: android-shots
           path: shots
           if-no-files-found: warn
+          retention-days: 14

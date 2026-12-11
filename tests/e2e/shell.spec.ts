@@ -25,7 +25,7 @@ const focused = (page: Page) =>
     return { name, outline: outline || ring };
   });
 
-test('desktop header: Tab order, visible focus on every stop', async ({ page }) => {
+test('desktop header: Tab order, visible focus on every stop', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/');
   await page.locator('main h1').waitFor();
   const stops: { name: string; outline: boolean }[] = [];
@@ -49,7 +49,7 @@ test('desktop header: Tab order, visible focus on every stop', async ({ page }) 
   for (const s of stops) expect(s, s.name).toMatchObject({ outline: true });
 });
 
-test('desktop header: the links of this build, one language button, no dead link', async ({ page }) => {
+test('desktop header: the links of this build, one language button, no dead link', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/');
   await page.locator('main h1').waitFor();
   const header = page.locator('header');
@@ -79,7 +79,7 @@ test('the header marks the page you are on; the guide link opens /guide, whose r
   await expect(header.locator('a[aria-current=page]')).toHaveCount(0);
 });
 
-test('Κατηγορίες menu: ↓ opens it on its filter, ↓ again reaches the first link, Esc closes it back to its button', async ({ page }) => {
+test('Κατηγορίες menu: ↓ opens it on its filter, ↓ again reaches the first link, Esc closes it back to its button', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/');
   await page.locator('main h1').waitFor();
   const btn = page.locator('header button[aria-controls]');
@@ -108,7 +108,7 @@ test('Κατηγορίες menu: ↓ opens it on its filter, ↓ again reaches t
   await expect(btn).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Κατηγορίες menu: three groups (V4: Εξαρτήματα PC, Περιφερειακά, Εργαλεία), the filter finds a category by its words, Esc closes it back to its button', async ({ page }) => {
+test('Κατηγορίες menu: three groups (V4: Εξαρτήματα PC, Περιφερειακά, Εργαλεία), the filter finds a category by its words, Esc closes it back to its button', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/');
   await page.locator('main h1').waitFor();
   const btn = page.locator('header button[aria-controls]');
@@ -138,7 +138,7 @@ test('Κατηγορίες menu: three groups (V4: Εξαρτήματα PC, Πε
   await expect(btn).toBeFocused();
 });
 
-test('search combobox: typing lists suggestions, ↓ moves, Enter opens the model page, Esc closes', async ({ page }) => {
+test('search combobox: typing lists suggestions, ↓ moves, Enter opens the model page, Esc closes', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/');
   await page.locator('main h1').waitFor();
   // The header's search box for desktop widths (the tablet one sits in a row hidden here).
@@ -163,7 +163,7 @@ test('search combobox: typing lists suggestions, ↓ moves, Enter opens the mode
   await expect(page).toHaveURL(/\/(gpu|cpu|laptops)\/[a-z0-9-]+$/);
 });
 
-test.describe('reduced motion', () => {
+test.describe('reduced motion', { tag: '@desktop' }, () => {
   test.use({ reducedMotion: 'reduce' });
   test('shell animations compute to 0 s', async ({ page }) => {
     await page.goto('/');
@@ -323,7 +323,7 @@ test.describe('theme', () => {
     await expect(page.locator('html')).not.toHaveClass(/dark/);
   });
 
-  test('the header theme button: one click from dark to light, stored, kept after a reload, and set before the first paint (no flash)', async ({ page }) => {
+  test('the header theme button: one click from dark to light, stored, kept after a reload, and set before the first paint (no flash)', { tag: '@desktop' }, async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     // From the start of every load: the value at DOMContentLoaded and every change of data-theme after it was first set.
     await page.addInitScript(() => {
@@ -426,7 +426,7 @@ test.describe('theme', () => {
 });
 
 // ---- Review fixes (Phase 1): hover intent, touch, focus, label widths.
-test.describe('mega menu pointer and focus', () => {
+test.describe('mega menu pointer and focus', { tag: '@desktop' }, () => {
   const open = async (page: Page) => {
     await page.goto('/');
     await page.locator('main h1').waitFor();

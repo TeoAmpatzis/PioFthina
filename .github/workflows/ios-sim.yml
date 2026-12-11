@@ -1,10 +1,14 @@
 name: iOS Simulator screenshots
 
-# Manual only. Opens pages of a site in real mobile Safari (iOS Simulator on a GitHub macOS runner) and uploads one
-# screenshot per page as an artifact: gh workflow run ios-sim.yml; gh run download <id>. Read only, nothing is committed,
-# it is not in the `scrape` concurrency group, and the job never fails the run (continue-on-error), so it sends no
-# failure emails. Pages are the top of each address (the simulator cannot scroll from the command line).
+# Nightly (03:41 UTC) and manual. Opens pages of a site in real mobile Safari (iOS Simulator on a GitHub macOS runner)
+# and uploads screenshots as an artifact: gh workflow run ios-sim.yml; gh run download <id>. Read only, nothing is
+# committed, it is not in the `scrape` concurrency group, and the job never fails the run (continue-on-error).
+# Limit: simctl cannot scroll, so the first shot of a page is its top and the parts below it come from URL anchors only
+# (`anchors` input); an anchor shot shows the top again when the page has no such id. shots/INDEX.txt lists every file.
+# A scheduled run has no inputs, so every input falls back to its default below.
 on:
+  schedule:
+    - cron: "41 3 * * *"
   workflow_dispatch:
     inputs:
       base:
@@ -16,6 +20,9 @@ on:
       device:
         description: "Device name part (first match of `simctl list devices available`)"
         default: "iPhone 16"
+      anchors:
+        description: "Space separated path#anchor entries; each is shot after the top of its path (only if that path is in `paths`)"
+        default: "/#home-cats /#home-drops /#home-tools /gpu/rx-9070-xt-16gb#prices /gpu/rx-9070-xt-16gb#history /gpu/rx-9070-xt-16gb#specs /gpu/rx-9070-xt-16gb#faq"
 
 permissions:
   contents: read
@@ -28,7 +35,7 @@ jobs:
     steps:
       - name: Boot the simulator
         env:
-          DEVICE: ${{ inputs.device }}
+          DEVICE: ${{ inputs.device || 'iPhone 16' }}
         run: |
           xcrun simctl list devices available | grep -i "iPhone" || true
           UDID=$(xcrun simctl list devices available -j | python3 -c "
@@ -45,25 +52,45 @@ jobs:
           xcrun simctl status_bar "$UDID" override --time "9:41" || true
       - name: Screenshots
         env:
-          BASE: ${{ inputs.base }}
-          PATHS: ${{ inputs.paths }}
+          BASE: ${{ inputs.base || 'https://gpu-prices-gr.vercel.app' }}
+          PATHS: ${{ inputs.paths || '/ /gpu /gpu/rx-9070-xt-16gb /compare /builder /guide /deals /search?q=ssd /parts' }}
+          ANCHORS: ${{ inputs.anchors || '/#home-cats /#home-drops /#home-tools /gpu/rx-9070-xt-16gb#prices /gpu/rx-9070-xt-16gb#history /gpu/rx-9070-xt-16gb#specs /gpu/rx-9070-xt-16gb#faq' }}
         run: |
           mkdir -p shots
-          # A cold Safari makes the first openurl time out (code 60): start it, wait, and retry each open.
+          # shot <url> <file name> <page> <anchor>: open the url (a cold Safari makes the first openurl time out, code 60,
+          # so retry), wait for the page, screenshot, and note it for INDEX.txt (written by the last step).
+          shot() {
+            for try in 1 2 3; do xcrun simctl openurl "$UDID" "$1" && break; sleep 10; done || true
+            sleep 12
+            xcrun simctl io "$UDID" screenshot "shots/$2.png" || true
+            printf '%s\t%s\t%s\n' "$2.png" "$3" "$4" >> index.tmp
+          }
           xcrun simctl launch "$UDID" com.apple.mobilesafari || true
           sleep 20
           i=0
           for p in $PATHS; do
             i=$((i+1))
             name=$(printf "%02d" "$i")$(echo "$p" | tr '/?=&' '____')
-            for try in 1 2 3; do xcrun simctl openurl "$UDID" "$BASE$p" && break; sleep 10; done || true
-            sleep 12
-            xcrun simctl io "$UDID" screenshot "shots/$name.png" || true
+            # First shot of every page = its top. An anchor shot is a different URL (#fragment), so Safari loads it
+            # and scrolls to the id; a page without that id just shows its top again.
+            shot "$BASE$p" "$name" "$p" "(top)"
+            for e in $ANCHORS; do
+              [ "${e%%#*}" = "$p" ] || continue
+              a="${e#*#}"
+              shot "$BASE$p#$a" "${name}__$a" "$p" "#$a"
+            done
           done
           ls -la shots
+      - name: Index
+        if: always()
+        run: |
+          mkdir -p shots
+          { printf 'file\tpage\tanchor\n'; cat index.tmp 2>/dev/null; } > shots/INDEX.txt || true
+          cat shots/INDEX.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: ios-shots
           path: shots
           if-no-files-found: warn
+          retention-days: 14

@@ -34,4 +34,11 @@ Development checks (not part of the site or the scraper runs). Run from the repo
 | Lighthouse | `npx lighthouse@12 <url>/#gpu --output=json --output-path=<dir>/x-gpu-mobile.json` (add `--preset=desktop`), then `node scripts/checks/lighthouse-summary.mjs <dir> x` | scores, LCP/CLS/FCP, bytes downloaded, which data files load |
 | First-load JS budget | `npm run build && node scripts/checks/js-budget.mjs` (tests: `node --test scripts/checks/js-budget.test.mjs`, not in `npm run check`; CI runs both after it) | gzip KB of each page's static first load (entry + page chunk) for home, category, product, builder, search, compare, info; exit 1 over the limit: 110 KB, builder 150 KB (G9) |
 
+## Device gallery and breakpoint overflow
+
+`node scripts/checks/device-gallery.mjs [baseUrl] [--out dir] [--only deviceName] [--overflow]` (baseUrl defaults to the live site, `--out` to the ignored `gallery-out`).
+
+- Gallery (default): 8 devices (iPhone SE, iPhone 15 with a 47/34 px safe-area override, Pixel 7, Galaxy S24, iPad Mini portrait, iPad Pro 11 landscape = touch without hover, a 1100 px laptop, a 1440 px desktop) x dark/light x 9 pages (`/`, `/gpu`, the first product of `/gpu`, `/builder`, `/guide`, `/deals`, `/compare`, `/search?q=ssd`, `/parts`) x 3 viewport-sized PNGs (top, one and two viewports down; not full page, so the fixed header and bottom bar sit where they really are). Files `<out>/<device>/<theme>/<nn>-<page>-<top|down1|down2>.png` and `<out>/index.html`, a self-contained contact sheet with theme and device switches. A page that fails is logged and skipped. Reduced motion, `el-GR`, Chromium only.
+- `--overflow`: no screenshots; horizontal overflow of the same pages at 319, 320, 359, 360, 379, 380, 479, 480, 767, 768, 1023, 1024, 1099, 1100, 1279 and 1280 px (800 px high, mobile emulation below 1024). Prints a page x width table and the offending elements; exit 1 when any page overflows.
+
 The browser checks need Chrome installed; they use ports 9333 (layout audit) and 9345 (site check).

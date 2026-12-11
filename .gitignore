@@ -27,3 +27,6 @@ AGENTS.md
 
 # Local working data that is never committed (the exact-photo review store: ledger, index, staged and verified images)
 local/
+
+# Output of scripts/checks/device-gallery.mjs
+gallery-out/

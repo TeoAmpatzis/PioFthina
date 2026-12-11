@@ -179,7 +179,7 @@ test('mobile filters isolate drafts, trap focus, cancel on Escape, and apply one
   await expect(page).not.toHaveURL(/max=300/);
 });
 
-test('no-build pick mode adds the exact individual product with a qualified pin', async ({ page }) => {
+test('no-build pick mode adds the exact individual product with a qualified pin', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/about');
   await page.evaluate(() => {
     localStorage.clear();
