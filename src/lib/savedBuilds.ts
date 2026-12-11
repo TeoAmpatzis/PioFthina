@@ -22,14 +22,14 @@ export const MAX_BUILDS = 30;
 const STORAGE_KEY = 'pcBuilds';
 
 export const FULL_TEXT: Text = {
-  el: `Έχεις ήδη ${MAX_BUILDS} αποθηκευμένες συνθέσεις. Σβήσε μία για να αποθηκεύσεις καινούρια.`,
+  el: `Έχεις ήδη ${MAX_BUILDS} αποθηκευμένα builds. Σβήσε ένα για να αποθηκεύσεις καινούριο.`,
   en: `You already have ${MAX_BUILDS} saved builds. Delete one to save a new one.`,
 };
 export const NOT_STORED_TEXT: Text = {
-  el: 'Ο browser δεν επέτρεψε την αποθήκευση (ο χώρος είναι γεμάτος ή η αποθήκευση είναι κλειστή). Η σύνθεση μένει ανοιχτή σε αυτή τη σελίδα.',
+  el: 'Ο browser δεν επέτρεψε την αποθήκευση (ο χώρος είναι γεμάτος ή η αποθήκευση είναι κλειστή). Το build μένει ανοιχτό σε αυτή τη σελίδα.',
   en: "Your browser didn't allow saving (storage is full or turned off). The build stays open on this page.",
 };
-export const NOT_FOUND_TEXT: Text = { el: 'Η σύνθεση δεν βρέθηκε.', en: 'Build not found.' };
+export const NOT_FOUND_TEXT: Text = { el: 'Το build δεν βρέθηκε.', en: 'Build not found.' };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const empty = (): SavedBuilds => ({ v: 1, active: null, builds: {} });

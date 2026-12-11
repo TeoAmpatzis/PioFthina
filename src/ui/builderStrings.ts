@@ -79,7 +79,7 @@ export const BUILDER = {
   left: { el: 'απομένουν {x}', en: '{x} left' },
   over: { el: 'υπέρβαση {x}', en: '{x} over' },
   // Review, Copy list and the share link (task 13).
-  myBuild: { el: 'Η σύνθεσή μου', en: 'My build' },
+  myBuild: { el: 'Το build μου', en: 'My build' },
   total: { el: 'Σύνολο', en: 'Total' },
   pricesOf: { el: 'Τιμές της', en: 'Prices of' },
   noShipping: { el: 'χωρίς μεταφορικά', en: 'shipping not included' },
@@ -103,9 +103,9 @@ export const BUILDER = {
   },
   copyLink: { el: 'Αντιγραφή συνδέσμου', en: 'Copy link' },
   copied: { el: 'Αντιγράφηκε', en: 'Copied' },
-  link: { el: 'Σύνδεσμος της σύνθεσης', en: 'Link to this build' },
+  link: { el: 'Σύνδεσμος του build', en: 'Link to this build' },
   linkHint: {
-    el: 'Όποιος τον ανοίξει βλέπει αυτή τη σύνθεση, με τα καταστήματα που διάλεξες. Η δική του σύνθεση δεν αλλάζει.',
+    el: 'Όποιος τον ανοίξει βλέπει αυτό το build, με τα καταστήματα που διάλεξες. Το δικό του build δεν αλλάζει.',
     en: 'Anyone who opens it sees this build with your chosen shops. Their own build does not change.',
   },
   errors: { el: 'Ασυμβατότητες', en: 'Incompatible' },
@@ -124,8 +124,8 @@ export const BUILDER = {
   savedBuilds: { el: 'Αποθηκευμένες', en: 'Saved builds' },
   saveAs: { el: 'Αποθήκευση ως νέα', en: 'Save as new' },
   name: { el: 'Όνομα', en: 'Name' },
-  nameRequired: { el: 'Γράψε ένα όνομα για τη σύνθεση.', en: 'Enter a name for the build.' },
-  defaultName: { el: 'Σύνθεση {n}', en: 'Build {n}' },
+  nameRequired: { el: 'Γράψε ένα όνομα για το build.', en: 'Enter a name for the build.' },
+  defaultName: { el: 'Build {n}', en: 'Build {n}' },
   open: { el: 'Άνοιγμα', en: 'Open' },
   rename: { el: 'Μετονομασία', en: 'Rename' },
   duplicate: { el: 'Αντίγραφο', en: 'Duplicate' },
@@ -134,10 +134,10 @@ export const BUILDER = {
   continue: { el: 'Συνέχεια', en: 'Continue' },
   isOpen: { el: 'ανοιχτή', en: 'open' },
   changed: { el: 'αλλαγή', en: 'changed' },
-  noSaved: { el: 'Δεν έχεις αποθηκευμένες συνθέσεις ακόμα.', en: 'No saved builds yet.' },
+  noSaved: { el: 'Δεν έχεις αποθηκευμένα builds ακόμα.', en: 'No saved builds yet.' },
   confirmDelete: { el: 'Διαγραφή της «{name}»; Δεν αναιρείται.', en: 'Delete "{name}"? This can\'t be undone.' },
   confirmReplace: {
-    el: 'Η σύνθεση που έχεις ανοιχτή δεν είναι αποθηκευμένη με όνομα και θα αντικατασταθεί. Αποθήκευσέ την πρώτα αν τη θέλεις.',
+    el: 'Το build που έχεις ανοιχτό δεν είναι αποθηκευμένο με όνομα και θα αντικατασταθεί. Αποθήκευσέ το πρώτα αν το θέλεις.',
     en: "Your current build isn't saved under a name and will be replaced. Save it first if you want to keep it.",
   },
   savedToast: { el: 'Αποθηκεύτηκε: {name}', en: 'Saved: {name}' },
@@ -146,7 +146,7 @@ export const BUILDER = {
   renamedToast: { el: 'Μετονομάστηκε: {name}', en: 'Renamed: {name}' },
   autoTitle: { el: 'Νέο αυτόματο build', en: 'New automatic build' },
   autoKeeps: {
-    el: 'Τα κομμάτια της «{name}» μένουν αποθηκευμένα· το αυτόματο build ανοίγει ως νέα σύνθεση χωρίς όνομα.',
+    el: 'Τα κομμάτια της «{name}» μένουν αποθηκευμένα· το αυτόματο build ανοίγει ως νέο build χωρίς όνομα.',
     en: 'The parts of "{name}" stay saved; the automatic build opens as a new, unnamed build.',
   },
 
@@ -194,7 +194,7 @@ export const USE_TEXT = {
     label: { el: 'Δημιουργία', en: 'Creating' },
     desc: { el: 'Μοντάζ, 3D, φωτογραφία· επεξεργαστής και μνήμη μετράνε.', en: 'Video, 3D, photos; CPU and memory matter.' },
   },
-  unsure: { label: { el: 'Δεν ξέρω ακόμα', en: 'Not sure' }, desc: { el: 'Μια ισορροπημένη σύνθεση.', en: 'A balanced build.' } },
+  unsure: { label: { el: 'Δεν ξέρω ακόμα', en: 'Not sure' }, desc: { el: 'Ένα ισορροπημένο build.', en: 'A balanced build.' } },
 } satisfies Record<string, { label: Text; desc: Text }>;
 
 /** Fills a string's placeholders: fill('Step {n}/{total}', { n: 2, total: 9 }). */

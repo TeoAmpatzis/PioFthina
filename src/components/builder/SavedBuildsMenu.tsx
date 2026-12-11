@@ -174,7 +174,7 @@ export default function SavedBuildsMenu({ state, lang }: { state: BuilderState; 
         )}
         {mode?.kind === 'list' && (
           <div className="builder-saved flex flex-col gap-3">
-            <p className="rounded-lg bg-sunken p-3 text-sm">{t({ el: 'Σε αυτή τη συσκευή μόνο. Οι συνθέσεις αποθηκεύονται στον browser σου. Για άλλη συσκευή, κοινοποίησε τον σύνδεσμο.', en: 'This device only. Builds are stored in your browser. To use another device, share the link.' })}</p>
+            <p className="rounded-lg bg-sunken p-3 text-sm">{t({ el: 'Σε αυτή τη συσκευή μόνο. Τα builds αποθηκεύονται στον browser σου. Για άλλη συσκευή, κοινοποίησε τον σύνδεσμο.', en: 'This device only. Builds are stored in your browser. To use another device, share the link.' })}</p>
             <Button variant="primary" onClick={() => setMode({ kind: 'name', value: fill(t(B.defaultName), { n: builds.length + 1 }) })}>
               {t(B.saveAs)}
             </Button>

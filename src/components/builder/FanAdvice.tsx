@@ -9,9 +9,9 @@ import { fanPlan, includedText, planText } from '../../lib/fanPlan';
 import { tr, type Lang, type Text } from '../../lib/i18n';
 
 const F = {
-  title: { el: 'Ανεμιστήρες για αυτή τη σύνθεση', en: 'Fans for this build' },
+  title: { el: 'Ανεμιστήρες για αυτό το build', en: 'Fans for this build' },
   base: {
-    el: 'Βάση: τουλάχιστον 2 εισαγωγής μπροστά και 1 εξαγωγής πίσω· σε σύνθεση υψηλής ισχύος 3 μπροστά, 1 πίσω και 2 πάνω.',
+    el: 'Βάση: τουλάχιστον 2 εισαγωγής μπροστά και 1 εξαγωγής πίσω· σε build υψηλής ισχύος 3 μπροστά, 1 πίσω και 2 πάνω.',
     en: 'Base: at least 2 front intake and 1 rear exhaust; for a high-power build 3 front, 1 rear and 2 top.',
   },
   sizes: {

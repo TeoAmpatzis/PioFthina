@@ -222,7 +222,7 @@ export default function Workbench({ view, onView }: { view: Exclude<View, 'start
         </div>
       </header>
       {tools}
-      {state.shared && <div className="bld-alert builder-shared-banner">{t({ el: 'Κοινόχρηστη σύνθεση, με τις τρέχουσες τιμές. Η δική σου λίστα μένει όπως είναι μέχρι να αλλάξεις κάτι.', en: 'Shared build, with current prices. Your own list stays as it is until you edit this one.' })}</div>}
+      {state.shared && <div className="bld-alert builder-shared-banner">{t({ el: 'Κοινόχρηστο build, με τις τρέχουσες τιμές. Η δική σου λίστα μένει όπως είναι μέχρι να αλλάξεις κάτι.', en: 'Shared build, with current prices. Your own list stays as it is until you edit this one.' })}</div>}
       {/* The compatibility strip: there from the first render whenever the list has parts, one fixed height per width,
           so the first incompatibility arriving with the checks moves nothing under it (CLS 0). The full text of every
           finding stays in the checks below (#builder-checks). */}

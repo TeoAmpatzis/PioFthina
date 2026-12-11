@@ -138,7 +138,7 @@ export function planText(p: FanPlan): Text {
     pos === 'front' ? (el ? 'εισαγωγή μπροστά' : 'front intake') : pos === 'rear' ? (el ? 'εξαγωγή πίσω' : 'rear exhaust') : el ? 'εξαγωγή πάνω' : 'top exhaust';
   const items = (el: boolean) => p.add.map((a) => `${a.n} × ${a.size} mm ${role(a.pos, el)}`);
   const lead = p.high
-    ? { el: 'Σύνθεση υψηλής ισχύος: ', en: 'High-power build: ' }
+    ? { el: 'Build υψηλής ισχύος: ', en: 'High-power build: ' }
     : { el: '', en: '' };
   if (p.total === 0)
     return {

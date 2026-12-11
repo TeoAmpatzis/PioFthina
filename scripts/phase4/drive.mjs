@@ -22,7 +22,7 @@ const L = {
   el: {
     use: { gaming: /^Gaming/, everyday: /^Καθημερινή χρήση/, creating: /^Δημιουργία/ },
     stepByStep: 'Βήμα-βήμα', partList: 'Λίστα εξαρτημάτων', choose: 'Επιλογή', pickRow: /^(Διάλεξε|Πρόσθεσε) /, nextStep: 'Επόμενο βήμα',
-    search: 'Αναζήτηση', fits: 'Χωράει', copyTitle: 'PioFthina · Η σύνθεσή μου',
+    search: 'Αναζήτηση', fits: 'Χωράει', copyTitle: 'PioFthina · Το build μου',
   },
   en: {
     use: { gaming: /^Gaming/, everyday: /^Everyday/, creating: /^Creating/ },

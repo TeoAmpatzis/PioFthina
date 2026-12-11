@@ -22,13 +22,13 @@ const S = {
   total: { el: 'Σύνολο', en: 'Total' },
   psuNeeded: { el: 'Προτεινόμενο τροφοδοτικό', en: 'Recommended PSU' },
   clear: { el: 'Καθαρισμός', en: 'Clear build' },
-  summary: { el: 'Η σύνθεσή σου', en: 'Your build' },
+  summary: { el: 'Το build σου', en: 'Your build' },
   details: { el: 'Λεπτομέρειες', en: 'Details' },
   budget: { el: 'Προϋπολογισμός', en: 'Budget' },
   missing: { el: 'Λείπουν', en: 'Missing' },
   noShip: { el: 'Χωρίς μεταφορικά.', en: 'Shipping not included.' },
   shared: {
-    el: 'Βλέπεις μια σύνθεση από σύνδεσμο. Η δική σου μένει όπως ήταν μέχρι να αλλάξεις κάτι εδώ.',
+    el: 'Βλέπεις ένα build από σύνδεσμο. Το δικό σου μένει όπως ήταν μέχρι να αλλάξεις κάτι εδώ.',
     en: 'You are viewing a build from a link. Your own build stays as it was until you change something here.',
   },
 } satisfies Record<string, Text>;
