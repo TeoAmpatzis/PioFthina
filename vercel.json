@@ -12,7 +12,7 @@
     },
     {
       "source": "/img/:path*",
-      "destination": "https://teoampatzis.github.io/builddraft-images/img/:path*"
+      "destination": "https://teoampatzis.github.io/PioFthina-Images/img/:path*"
     }
   ],
   "headers": [

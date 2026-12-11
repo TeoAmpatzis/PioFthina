@@ -10,7 +10,7 @@ const img = {
   '/img': {
     target: 'https://teoampatzis.github.io',
     changeOrigin: true,
-    rewrite: (path: string) => `/builddraft-images${path}`,
+    rewrite: (path: string) => `/PioFthina-Images${path}`,
   },
 };
 

@@ -1,6 +1,6 @@
 """Product photos: one per model, downloaded once, stored as WebP in the images repo.
 
-Runs in the images repo's own workflow (github.com/TeoAmpatzis/builddraft-images,
+Runs in the images repo's own workflow (github.com/TeoAmpatzis/PioFthina-Images,
 .github/workflows/images.yml), never inside the price scrape, with the main repo checked out:
 
   python <main>/scraper/images.py --data <main>/public/data --out <images repo> [--budget 3000] [--minutes 100]

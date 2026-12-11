@@ -68,7 +68,7 @@ function readInputs(): Partial<Record<Category, CategoryInput>> {
 }
 
 /** The images repo's index (scraper/images.py): photo id → {c: category, s: source, d: date}. */
-const IMAGES_INDEX = 'https://teoampatzis.github.io/builddraft-images/index.json';
+const IMAGES_INDEX = 'https://teoampatzis.github.io/PioFthina-Images/index.json';
 
 /** A remote JSON file the build reads, tried twice (one slow answer must not change what is published); null = unreachable. */
 async function remoteJson<T>(url: string): Promise<T | null> {
