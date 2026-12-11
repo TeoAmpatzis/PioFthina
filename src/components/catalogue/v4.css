@@ -972,9 +972,7 @@
   font-size: 12px;
   color: rgb(var(--muted));
 }
-.cv-sortmenu__row[aria-checked='true'] {
-  background: rgb(var(--p) / 0.1);
-}
+
 .cv-sortmenu__row[aria-checked='true'] strong,
 .cv-sortmenu__row[aria-checked='true'] svg {
   color: rgb(var(--accent));
@@ -1002,7 +1000,18 @@
 .cv-sorts__row:active {
   background: rgb(var(--hover));
 }
-.cv-sorts__row[aria-checked='true'] {
+.cv-sorts__row,
+.cv-sortmenu__row {
+  position: relative;
+  isolation: isolate;
+}
+.cv-sorts__row[aria-checked='true']::before,
+.cv-sortmenu__row[aria-checked='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   background: rgb(var(--p) / 0.1);
 }
 .cv-sorts__row[aria-checked='true'] svg {
