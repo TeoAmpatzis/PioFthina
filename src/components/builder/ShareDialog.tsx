@@ -14,7 +14,7 @@ const S = {
   title: { el: 'Κοινοποίησε το PC σου', en: 'Share this build' },
   link: { el: 'Σύνδεσμος σύνθεσης', en: 'Build link' },
   intro: { el: 'Όποιος ανοίξει τον σύνδεσμο βλέπει τα ίδια κομμάτια, με τις τιμές που ισχύουν όταν τον ανοίξει. Μπορεί να τα αλλάξει χωρίς να πειράξει το δικό σου.', en: 'Anyone who opens the link sees the same parts, at the prices current when they open it. They can change them without touching yours.' },
-  content: { el: 'Τα εξαρτήματα και οι επιλογές προσφορών είναι κωδικοποιημένα στον σύνδεσμο. Οι τιμές και οι έλεγχοι ενημερώνονται από τα διαθέσιμα στοιχεία όταν ανοίγει.', en: 'Parts and offer choices are encoded in the link. Prices and checks use available data when it opens.' },
+  content: { el: 'Τα εξαρτήματα και τα καταστήματα που διάλεξες είναι κωδικοποιημένα στον σύνδεσμο. Οι τιμές και οι έλεγχοι ενημερώνονται από τα διαθέσιμα στοιχεία όταν ανοίγει.', en: 'Parts and offer choices are encoded in the link. Prices and checks use available data when it opens.' },
   local: { el: 'Δεν αποθηκεύεται στο cloud. Κράτησε ολόκληρο τον σύνδεσμο· ένα ελλιπές αντίγραφο μπορεί να μην ανοίξει σωστά.', en: 'No cloud storage. Keep the whole link; an incomplete copy may not open correctly.' },
   copy: { el: 'Αντιγραφή', en: 'Copy' },
   copied: { el: 'Αντιγράφηκε.', en: 'Copied.' },

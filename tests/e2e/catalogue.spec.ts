@@ -210,7 +210,7 @@ test('honest empty results and a failed data request can be retried', async ({ p
   await expect(page.locator(products).first()).toBeVisible();
   await page.route('**/data/cpu/list.v2.json*', (route) => route.fulfill({ status: 503, body: 'Unavailable' }));
   await page.goto('/cpu');
-  const retry = page.getByRole('button', { name: /Δοκιμή ξανά|Try again/ });
+  const retry = page.getByRole('button', { name: /Δοκίμασε ξανά|Try again/ });
   await expect(retry).toBeVisible();
   await page.unroute('**/data/cpu/list.v2.json*');
   await retry.click();

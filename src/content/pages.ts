@@ -11,6 +11,7 @@ import { MEDIAN_DAYS, MEDIAN_MIN_POINTS } from '../lib/priceSummary';
 import { CONTACT_EMAIL, OWNER_LOCATION, OWNER_NAME, PRIVACY_UPDATED, REPO_URL, TERMS_UPDATED } from '../lib/site';
 import { TIER_HELP } from '../lib/tierText';
 import { DEAL, DEAL_NAME } from '../ui/dealStrings';
+import { SOURCE_NAMES } from '../lib/sources';
 import { PRICE } from '../ui/priceStrings';
 import { PAGE } from '../shell/texts';
 
@@ -54,7 +55,7 @@ export const HOW_PRICES: InfoPageContent = {
     {
       id: 'sources',
       icon: Database,
-      heading: { el: 'Οι 7 πηγές μας', en: 'Our 7 sources' },
+      heading: { el: `Οι ${SOURCE_NAMES.length} πηγές μας`, en: `Our ${SOURCE_NAMES.length} sources` },
       paragraphs: [
         {
           el: 'Διαβάζουμε τις δημόσιες σελίδες αυτών των sites. Κάθε γραμμή στις τιμές δείχνει τη φθηνότερη τιμή που έχει η πηγή για το προϊόν και, όπου η πηγή το δίνει, πόσα καταστήματα το πουλάνε εκεί.',
@@ -80,21 +81,21 @@ export const HOW_PRICES: InfoPageContent = {
       heading: { el: 'Η μεγάλη τιμή', en: 'The big price' },
       paragraphs: [
         {
-          el: 'Η μεγάλη τιμή είναι η τιμή προϊόντος της φθηνότερης προσφοράς. Οι τιμές έχουν ΦΠΑ. Ο πίνακας των τιμών ταξινομείται με την τιμή προϊόντος, ώστε η πρώτη γραμμή να συμφωνεί πάντα με τη μεγάλη τιμή.',
+          el: 'Η μεγάλη τιμή είναι η τιμή προϊόντος του φθηνότερου καταστήματος. Οι τιμές περιλαμβάνουν ΦΠΑ. Ο πίνακας των τιμών ταξινομείται με την τιμή προϊόντος, ώστε η πρώτη γραμμή να συμφωνεί πάντα με τη μεγάλη τιμή.',
           en: 'The big price is the product price of the cheapest offer. Prices include VAT. The table of prices is sorted by product price, so its first row always agrees with the big price.',
         },
       ],
       bullets: [
         {
-          el: `Όταν ξέρουμε τα μεταφορικά αυτής της προσφοράς, η μεγάλη τιμή είναι η «${PRICE.finalPrice.el}» (τιμή προϊόντος + μεταφορικά). Από κάτω γράφουμε χωριστά την τιμή προϊόντος και τα μεταφορικά.`,
+          el: `Όταν ξέρουμε τα μεταφορικά αυτού του καταστήματος, η μεγάλη τιμή είναι η «${PRICE.finalPrice.el}» (τιμή προϊόντος + μεταφορικά). Από κάτω γράφουμε χωριστά την τιμή προϊόντος και τα μεταφορικά.`,
           en: `When we know the shipping of that offer, the big price is the "${PRICE.finalPrice.en}" (product price + shipping). Below it we show the product price and the shipping separately.`,
         },
         {
-          el: `Όταν δεν τα ξέρουμε, δείχνουμε την τιμή προϊόντος με «${PRICE.plusShipping.el}». Δεν γράφουμε τίμημα άλλου καταστήματος: κάθε ποσό που βλέπεις ανήκει στην ίδια προσφορά.`,
+          el: `Όταν δεν τα ξέρουμε, δείχνουμε την τιμή προϊόντος με «${PRICE.plusShipping.el}». Δεν γράφουμε τίμημα άλλου καταστήματος: κάθε ποσό που βλέπεις ανήκει στο ίδιο κατάστημα.`,
           en: `When we do not, we show the product price with "${PRICE.plusShipping.en}". We do not write another shop's total: every amount you see belongs to the same offer.`,
         },
         {
-          el: 'Άγνωστα μεταφορικά δεν σημαίνουν δωρεάν. Τα μεταφορικά τα ελέγχουμε για τις φθηνότερες προσφορές κάθε προϊόντος και, όπου δεν τα ξέρουμε, το γράφουμε. Το e-shop.gr δίνει δωρεάν μεταφορικά από 90 €· κάτω από αυτό τα θεωρούμε άγνωστα.',
+          el: 'Άγνωστα μεταφορικά δεν σημαίνουν δωρεάν. Τα μεταφορικά τα ελέγχουμε για τις φθηνότερες τιμές κάθε προϊόντος και, όπου δεν τα ξέρουμε, το γράφουμε. Το e-shop.gr δίνει δωρεάν μεταφορικά από 90 €· κάτω από αυτό τα θεωρούμε άγνωστα.',
           en: 'Unknown shipping does not mean free. We check shipping for the cheapest offers of each product and, where we do not know it, we say so. e-shop.gr gives free shipping from €90; below that we treat it as unknown.',
         },
         { el: 'Πριν αγοράσεις, έλεγξε το τελικό ποσό και τη διαθεσιμότητα στο κατάστημα.', en: 'Before you buy, check the final amount and availability at the shop.' },
@@ -131,7 +132,7 @@ export const HOW_PRICES: InfoPageContent = {
           en: `**${DEAL_NAME.confirmed.en}**: ${DEAL.confirmedHelp.en} Specifically, the price is at least ${percent(DEAL_THRESHOLD)} below the median of the daily lowest prices of the previous ${REFERENCE_DAYS} days (not counting today) and we have at least ${MIN_POINTS} days of data in that window. We do not call it that when the drop is above ${HOME_MAX_DROP}% (usually a wrong listing), when fewer than ${MIN_SHOPS} sources sell the product, or when we have followed it ourselves for less than ${CONFIRMED_MIN_DAYS} days.`,
         },
         {
-          el: `**${DEAL_NAME.declared.el}**: δείχνουμε την έκπτωση που δείχνει η ίδια η πηγή στη φθηνότερη προσφορά του προϊόντος. Παράδειγμα: «${declared.el}» Αν ισχύουν και τα δύο, δείχνουμε την «${DEAL_NAME.confirmed.el}».`,
+          el: `**${DEAL_NAME.declared.el}**: δείχνουμε την έκπτωση που δείχνει η ίδια η πηγή στη φθηνότερη τιμή του προϊόντος. Παράδειγμα: «${declared.el}» Αν ισχύουν και τα δύο, δείχνουμε την «${DEAL_NAME.confirmed.el}».`,
           en: `**${DEAL_NAME.declared.en}**: we show the discount the source itself shows on the product's cheapest offer. Example: "${declared.en}" If both apply, we show "${DEAL_NAME.confirmed.en}".`,
         },
         {
@@ -285,8 +286,8 @@ export const ABOUT: InfoPageContent = {
       heading: { el: 'Ανεξαρτησία', en: 'Independence' },
       paragraphs: [
         {
-          el: 'Το PioFthina **δεν συνδέεται** με τα Skroutz, BestPrice, Shopflix και e-shop.gr, ούτε με κάποιον κατασκευαστή ή κατάστημα, και δεν χρηματοδοτείται από αυτούς. Τα εμπορικά σήματα ανήκουν στους κατόχους τους.',
-          en: 'PioFthina is **not affiliated** with Skroutz, BestPrice, Shopflix or e-shop.gr, nor with any manufacturer or shop, and is not funded by them. Trademarks belong to their owners.',
+          el: 'Το PioFthina **δεν σχετίζεται** με τα Skroutz, BestPrice, Shopflix, e-shop.gr, Plaisio, PowerPC.gr και Kotsovolos, ούτε με κάποιον κατασκευαστή ή κατάστημα, και δεν χρηματοδοτείται από αυτούς. Τα εμπορικά σήματα ανήκουν στους κατόχους τους.',
+          en: 'PioFthina is **not affiliated** with Skroutz, BestPrice, Shopflix, e-shop.gr, Plaisio, PowerPC.gr or Kotsovolos, nor with any manufacturer or shop, and is not funded by them. Trademarks belong to their owners.',
         },
       ],
     },
@@ -464,8 +465,8 @@ export const PRIVACY: InfoPageContent = {
       heading: { el: 'Σύνδεσμοι προς πηγές και καταστήματα', en: 'Links to sources and shops' },
       paragraphs: [
         {
-          el: 'Οι σύνδεσμοι οδηγούν σε sites τρίτων (Skroutz, BestPrice, Shopflix, e-shop.gr), που έχουν τις δικές τους πολιτικές απορρήτου και cookies. Δεν παίρνουμε προμήθεια και δεν προσθέτουμε κωδικούς παρακολούθησης στους συνδέσμους.',
-          en: 'Links lead to third-party sites (Skroutz, BestPrice, Shopflix, e-shop.gr), which have their own privacy and cookie policies. We take no commission and add no tracking codes to the links.',
+          el: 'Οι σύνδεσμοι οδηγούν σε sites τρίτων (Skroutz, BestPrice, Shopflix, e-shop.gr, Plaisio, PowerPC.gr και Kotsovolos), που έχουν τις δικές τους πολιτικές απορρήτου και cookies. Δεν παίρνουμε προμήθεια και δεν προσθέτουμε κωδικούς παρακολούθησης στους συνδέσμους.',
+          en: 'Links lead to third-party sites (Skroutz, BestPrice, Shopflix, e-shop.gr, Plaisio, PowerPC.gr and Kotsovolos), which have their own privacy and cookie policies. We take no commission and add no tracking codes to the links.',
         },
       ],
     },
@@ -575,7 +576,7 @@ export const TERMS: InfoPageContent = {
       heading: { el: 'Εμπορικά σήματα', en: 'Trademarks' },
       paragraphs: [
         {
-          el: 'Τα ονόματα, τα εμπορικά σήματα και οι φωτογραφίες των προϊόντων ανήκουν στους κατόχους τους. Το PioFthina δεν συνδέεται με κανένα κατάστημα, πηγή τιμών ή κατασκευαστή.',
+          el: 'Τα ονόματα, τα εμπορικά σήματα και οι φωτογραφίες των προϊόντων ανήκουν στους κατόχους τους. Το PioFthina δεν σχετίζεται με κανένα κατάστημα, πηγή τιμών ή κατασκευαστή.',
           en: 'Names, trademarks and product photos belong to their owners. PioFthina is not affiliated with any shop, price source or manufacturer.',
         },
         {

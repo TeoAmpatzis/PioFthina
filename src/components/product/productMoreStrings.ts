@@ -5,7 +5,7 @@ import type { Text } from '../../lib/i18n';
 export const MORE = {
   specsSub: { el: 'Ό,τι δηλώνουν οι πηγές για αυτό το μοντέλο· όπου διαφωνούν, η πιο συχνή τιμή.', en: 'What the sources state for this model; where they differ, the most common value.' },
   // Alternatives (R2)
-  altSub: { el: 'Από την ίδια κατηγορία, που μπαίνουν στη θέση του, με τη χαμηλότερη τιμή τους τώρα.', en: 'From the same category, parts that can take its place, at their lowest price now.' },
+  altSub: { el: 'Κομμάτια της ίδιας κατηγορίας που μπορούν να το αντικαταστήσουν, στη χαμηλότερη τιμή τους τώρα.', en: 'From the same category, parts that can take its place, at their lowest price now.' },
   alt_cheaper: { el: 'Φθηνότερες', en: 'Cheaper' },
   alt_similar: { el: 'Παρόμοιας τιμής', en: 'Similar price' },
   alt_stronger: { el: 'Ισχυρότερες', en: 'Stronger' },
@@ -67,9 +67,9 @@ export const MORE = {
   statHighYear: { el: 'Υψηλότερη του έτους', en: 'Highest of the year' },
   statLowSince: { el: 'Χαμηλότερη από {d}', en: 'Lowest since {d}' },
   statHighSince: { el: 'Υψηλότερη από {d}', en: 'Highest since {d}' },
-  nowAbove: { el: 'τώρα είσαι {n}% πάνω από τη συνηθισμένη τιμή', en: 'now {n}% above the usual price' },
-  nowBelow: { el: 'τώρα είσαι {n}% κάτω από τη συνηθισμένη τιμή', en: 'now {n}% below the usual price' },
-  nowEqual: { el: 'τώρα είσαι στη συνηθισμένη τιμή', en: 'now at the usual price' },
+  nowAbove: { el: 'τώρα είναι {n}% πάνω από τη συνηθισμένη τιμή', en: 'now {n}% above the usual price' },
+  nowBelow: { el: 'τώρα είναι {n}% κάτω από τη συνηθισμένη τιμή', en: 'now {n}% below the usual price' },
+  nowEqual: { el: 'τώρα είναι στη συνηθισμένη τιμή', en: 'now at the usual price' },
   medianFew: { el: 'Δεν υπάρχει ακόμα αρκετό ιστορικό', en: 'Not enough history yet' },
   tracking: { el: 'Παρακολούθηση από {d} ({n} ημέρες)', en: 'Tracking since {d} ({n} days)' },
   collectingTitle: { el: 'Μαζεύουμε ιστορικό', en: 'Collecting history' },

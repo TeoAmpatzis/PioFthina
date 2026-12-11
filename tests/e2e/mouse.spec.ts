@@ -32,7 +32,7 @@ test.describe('published mice', () => {
     await open(page, '/mouse?per=20');
     await expect(page.locator(`${rows} [data-compare-ref]`)).toHaveCount(await page.locator(rows).count());
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/mouse$/);
-    expect(await page.title()).toMatch(/Mice|Ποντίκια|Ποντικιών/i);
+    expect(await page.title()).toMatch(/Mouse Prices|Mice|Ποντίκια|Ποντικιών/i);
     await page.setViewportSize({ width: 360, height: 700 });
     await open(page, '/mouse?per=20&lang=el');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

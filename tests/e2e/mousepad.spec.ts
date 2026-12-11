@@ -32,7 +32,7 @@ test.describe('published mousepads', () => {
     await open(page, '/mousepad?per=20');
     await expect(page.locator(`${rows} [data-compare-ref]`)).toHaveCount(await page.locator(rows).count());
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/mousepad$/);
-    expect(await page.title()).toMatch(/Mouse ?pads|Mousepads|Επιφάνειες|Πατάκια/i);
+    expect(await page.title()).toMatch(/Mouse ?pads?|Mousepads|Επιφάνειες|Πατάκια/i);
     await page.setViewportSize({ width: 360, height: 700 });
     await open(page, '/mousepad?per=20&lang=el');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

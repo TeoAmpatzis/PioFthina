@@ -5,7 +5,7 @@ export const LIST = {
   add: { el: 'Πρόσθεσε στη λίστα μου', en: 'Add to my list' },
   remove: { el: 'Βγάλε από τη λίστα μου', en: 'Remove from my list' },
   countSr: { el: '{n} στη λίστα μου', en: '{n} on my list' },
-  dropped: { el: '{n} προϊόντα της λίστας μου έχουν φθηνύνει', en: '{n} products on my list got cheaper' },
+  dropped: { el: 'Έπεσε η τιμή σε {n} προϊόντα της λίστας μου', en: '{n} products on my list got cheaper' },
   note: {
     el: 'Η λίστα σου ζει μόνο σε αυτόν τον browser. Αν καθαρίσεις τα δεδομένα του, χάνεται.',
     en: 'Your list lives only in this browser. Clearing its data removes it.',

@@ -44,7 +44,7 @@ export const SEARCH = {
   fewer: { el: 'Με λιγότερες λέξεις: «{q}»', en: 'With fewer words: “{q}”' },
   inCategory: { el: 'Ψάξε σε κατηγορία', en: 'Search a category' },
   allCats: { el: 'Όλες οι κατηγορίες', en: 'All categories' },
-  help: { el: 'Βοηθάει να γράψεις', en: 'Tips' },
+  help: { el: 'Συμβουλές αναζήτησης', en: 'Tips' },
   tipModel: { el: 'Γράψε μόνο το μοντέλο, π.χ. «5090» αντί για «rtx 5090 ti super oc».', en: 'Type only the model, e.g. “5090” instead of “rtx 5090 ti super oc”.' },
   tipWords: { el: 'Δοκίμασε λιγότερες λέξεις.', en: 'Try fewer words.' },
   missing: { el: 'Πιστεύεις ότι υπάρχει και δεν το βρίσκουμε;', en: 'Think it exists and we can’t find it?' },

@@ -42,7 +42,7 @@ export const FIT = {
   openBuild: { el: 'Άνοιξε το build', en: 'Open the build' },
   pickCard: { el: 'Διάλεξε κάρτα από τα καταστήματα', en: 'Pick a card from the shops' },
   perCard: {
-    el: 'Κάθε κάρτα ελέγχεται χωριστά, σε κάθε προσφορά του πίνακα τιμών.',
+    el: 'Κάθε κάρτα ελέγχεται χωριστά, σε κάθε γραμμή του πίνακα τιμών.',
     en: 'Each card is checked on its own, on every offer in the prices table.',
   },
   addCardLabel: { el: 'Πρόσθεσε αυτή την κάρτα στο build', en: 'Add this card to your build' },

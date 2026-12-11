@@ -10,8 +10,8 @@ export const BUILDER = {
   semiModular: { el: 'Ημι-αρθρωτό', en: 'Semi-modular' },
   nonModular: { el: 'Μη αρθρωτό', en: 'Non-modular' },
   otherShop: { el: 'Άλλο κατάστημα', en: 'Other shop' },
-  offersRetry: { el: 'Οι προσφορές δεν φόρτωσαν. Δοκίμασε ξανά.', en: 'Offers did not load. Try again.' },
-  noOffers: { el: 'Δεν βρέθηκαν προσφορές για αυτή την έκδοση.', en: 'No offers found for this version.' },
+  offersRetry: { el: 'Οι τιμές δεν φόρτωσαν. Δοκίμασε ξανά.', en: 'Offers did not load. Try again.' },
+  noOffers: { el: 'Δεν βρέθηκαν τιμές για αυτή την έκδοση.', en: 'No offers found for this version.' },
   shopLink: { el: 'Κατάστημα', en: 'Shop' },
   fewerFans: { el: 'Οι επιλεγμένοι ανεμιστήρες είναι λιγότεροι από την πρόταση.', en: 'The chosen fans are fewer than the plan.' },
 
@@ -21,7 +21,7 @@ export const BUILDER = {
   seeMinimum: { el: 'Δες αυτό το build', en: 'See that build' },
   overPlan: { el: '+{n} πάνω από το σχέδιο για αυτό το εξάρτημα', en: '+{n} over the plan for this part' },
   aboveRange: {
-    el: 'Για προϋπολογισμό πάνω από {max} δεν φτιάχνουμε αυτόματο build· διάλεξε τα εξαρτήματα ένα ένα.',
+    el: 'Για budget πάνω από {max} δεν φτιάχνουμε αυτόματο build· διάλεξε τα εξαρτήματα ένα ένα.',
     en: "Above {max} we don't make an automatic build; choose the parts one by one.",
   },
   // The start screen (task 11).
@@ -40,7 +40,7 @@ export const BUILDER = {
   stepByStep: { el: 'Βήμα-βήμα', en: 'Step by step' },
   partList: { el: 'Λίστα εξαρτημάτων', en: 'Part list' },
   needUseBudget: {
-    el: 'Για αυτόματο build διάλεξε χρήση και προϋπολογισμό.',
+    el: 'Για αυτόματο build διάλεξε χρήση και budget.',
     en: 'For an automatic build choose a use and a budget.',
   },
   // What the automatic build is (audit P3-001): said instead of spending the whole budget.
@@ -61,7 +61,7 @@ export const BUILDER = {
   knownCooler: { el: 'ψύκτρες', en: 'coolers' },
   // The steps and the part list (task 11).
   mode: { el: 'Τρόπος συναρμολόγησης', en: 'Builder mode' },
-  useBudget: { el: 'Χρήση και προϋπολογισμός', en: 'Use and budget' },
+  useBudget: { el: 'Χρήση και budget', en: 'Use and budget' },
   stepOf: { el: 'Βήμα {n}/{total}', en: 'Step {n}/{total}' },
   steps: { el: 'Βήματα', en: 'Steps' },
   prevStep: { el: 'Προηγούμενο βήμα', en: 'Previous step' },
@@ -84,7 +84,7 @@ export const BUILDER = {
   pricesOf: { el: 'Τιμές της', en: 'Prices of' },
   noShipping: { el: 'χωρίς μεταφορικά', en: 'shipping not included' },
   offerGone: {
-    el: 'Η προσφορά που διάλεξες δεν υπάρχει πια. Διάλεξε διαθέσιμη εναλλακτική.',
+    el: 'Η τιμή του καταστήματος που διάλεξες δεν υπάρχει πια. Διάλεξε διαθέσιμη εναλλακτική.',
     en: 'The offer you chose is no longer listed. Choose an available alternative.',
   },
   offerLoading: { el: 'Φόρτωση του καταστήματος που διάλεξες…', en: 'Loading the shop you chose…' },
@@ -174,7 +174,7 @@ export const BUILDER = {
   checksTitle: { el: 'Έλεγχος συμβατότητας', en: 'Compatibility check' },
   powerDraw: { el: 'Κατανάλωση ρεύματος', en: 'Power draw' },
   buyTitle: { el: 'Πού θα τα αγοράσεις', en: 'Where you buy them' },
-  buyHint: { el: 'Η προσφορά που διάλεξες για κάθε κομμάτι. Άλλαξέ την από το «Άλλο κατάστημα» στη λίστα.', en: 'The offer you chose for each part. Change it with "Other shop" in the list.' },
+  buyHint: { el: 'Το κατάστημα που διάλεξες για κάθε κομμάτι. Άλλαξέ το από το «Άλλο κατάστημα» στη λίστα.', en: 'The offer you chose for each part. Change it with "Other shop" in the list.' },
   buyNone: { el: 'Διάλεξε κομμάτια για να δεις πού θα τα αγοράσεις.', en: 'Choose parts to see where to buy them.' },
   buyShip: { el: 'Μεταφορικά: {price}', en: 'Shipping: {price}' },
   buyShipUnknown: { el: 'Άγνωστα μεταφορικά', en: 'Shipping unknown' },

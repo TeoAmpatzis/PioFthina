@@ -14,14 +14,14 @@ export const GUIDE_STEPS: { title: Text; body: Text }[] = [
   {
     title: { el: 'Επεξεργαστής και μητρική (μαζί)', en: 'Processor and motherboard (together)' },
     body: {
-      el: 'Είναι ζευγάρι: το socket πρέπει να ταιριάζει (π.χ. AM5 με AM5, LGA1851 με LGA1851· AMD δεν μπαίνει σε Intel μητρική). Ξεκίνα από τον επεξεργαστή και ο builder θα δείξει μόνο συμβατές μητρικές. Νέες πλατφόρμες (AM5, LGA1851) δίνουν δυνατότητα αναβάθμισης. Αν δεν θα πάρεις κάρτα γραφικών, ο επεξεργαστής χρειάζεται ενσωματωμένα γραφικά (iGPU). Πρόσεξε αν έχει ψύκτρα στο κουτί.',
+      el: 'Είναι ζευγάρι: το socket πρέπει να ταιριάζει (π.χ. AM5 με AM5, LGA1851 με LGA1851· ένας επεξεργαστής AMD δεν μπαίνει σε μητρική Intel). Ξεκίνα από τον επεξεργαστή και ο builder θα δείξει μόνο συμβατές μητρικές. Νέες πλατφόρμες (AM5, LGA1851) δίνουν δυνατότητα αναβάθμισης. Αν δεν θα πάρεις κάρτα γραφικών, ο επεξεργαστής χρειάζεται ενσωματωμένα γραφικά (iGPU). Πρόσεξε αν έχει ψύκτρα στο κουτί.',
       en: 'They are a pair: the socket must match (e.g. AM5 with AM5, LGA1851 with LGA1851; an AMD CPU never fits an Intel board). Start with the processor and the builder will only show matching boards. Current platforms (AM5, LGA1851) leave room to upgrade. Without a graphics card, the CPU needs integrated graphics (iGPU). Check whether a cooler is included.',
     },
   },
   {
     title: { el: 'Μνήμη RAM', en: 'Memory (RAM)' },
     body: {
-      el: 'Ο τύπος πρέπει να είναι αυτός της μητρικής (DDR4 ή DDR5) — δεν ταιριάζουν μεταξύ τους. Πάρε σετ 2 τεμαχίων (dual channel): 16GB για βασική χρήση, 32GB (2×16GB) για gaming. Για AM5, DDR5 6000MHz CL30 είναι η ιδανική επιλογή.',
+      el: 'Ο τύπος πρέπει να είναι αυτός της μητρικής (DDR4 ή DDR5) — δεν ταιριάζουν μεταξύ τους. Πάρε σετ 2 τεμαχίων (dual channel): 16GB για βασική χρήση, 32GB (2×16GB) για gaming. Για AM5, DDR5 6000MHz CL30 είναι η καλύτερη σχέση τιμής/απόδοσης.',
       en: 'The type must match the board (DDR4 or DDR5) — they are not interchangeable. Get a 2-stick kit (dual channel): 16GB for basic use, 32GB (2×16GB) for gaming. On AM5, DDR5 6000MHz CL30 is the sweet spot.',
     },
   },

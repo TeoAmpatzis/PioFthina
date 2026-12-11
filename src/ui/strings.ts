@@ -13,7 +13,7 @@ export const UI = {
   catalogueFrom: { el: "Από", en: "From" },
   catalogueTo: { el: "Έως", en: "To" },
   catalogueFamilyLow: {
-    el: "Χαμηλό οικογένειας μοντέλου",
+    el: "Χαμηλό της οικογένειας",
     en: "Model-family low",
   },
 
@@ -65,13 +65,13 @@ export const UI = {
   sortAsc: { el: 'αύξουσα', en: 'ascending' },
   sortDesc: { el: 'φθίνουσα', en: 'descending' },
   sortBy: { el: 'Ταξινόμηση κατά', en: 'Sort by' },
-  offers: { el: 'Προσφορές τιμής', en: 'Offers' },
+  offers: { el: 'Τιμές', en: 'Offers' },
   model: { el: 'Μοντέλο', en: 'Model' },
   price: { el: 'Τιμή', en: 'Price' },
   change: { el: 'Αλλαγή', en: 'Change' },
   remove: { el: 'Αφαίρεση', en: 'Remove' },
   choose: { el: 'Επιλογή', en: 'Choose' },
-  offerForms: { el: ['προσφορά τιμής', 'προσφορές τιμής'], en: ['offer', 'offers'] } as { el: [string, string]; en: [string, string] },
+  offerForms: { el: ['τιμή', 'τιμές'], en: ['offer', 'offers'] } as { el: [string, string]; en: [string, string] },
   sourceForms: { el: ['πηγή', 'πηγές'], en: ['source', 'sources'] } as { el: [string, string]; en: [string, string] },
   partForms: { el: ['εξάρτημα', 'εξαρτήματα'], en: ['part', 'parts'] } as { el: [string, string]; en: [string, string] },
   less: { el: 'Μείωση ποσότητας', en: 'Decrease quantity' },
@@ -95,7 +95,7 @@ export const UI = {
   close: { el: 'Κλείσιμο', en: 'Close' },
   cancel: { el: 'Άκυρο', en: 'Cancel' },
   undo: { el: 'Αναίρεση', en: 'Undo' },
-  retry: { el: 'Δοκιμή ξανά', en: 'Try again' },
+  retry: { el: 'Δοκίμασε ξανά', en: 'Try again' },
   details: { el: 'Τεχνικές λεπτομέρειες', en: 'Technical details' },
   loadErrorTitle: { el: 'Δεν φόρτωσαν οι τιμές', en: "The prices didn't load" },
   loadErrorText: {
@@ -143,7 +143,7 @@ export const UI = {
   // The low's origin: our own record (5 shops) or only Skroutz's own history (its import has no date for the low).
   historyLowOwn: {
     el: 'Χαμηλότερη τιμή που έχουμε καταγράψει: {p} ({d}) · από τις {n} πηγές μας, από {s}',
-    en: "Lowest price we've recorded: {p} ({d}) · from our {n} shops since {s}",
+    en: "Lowest price we've recorded: {p} ({d}) · from our {n} sources since {s}",
   },
   historyLowSkroutz: {
     el: 'Χαμηλότερη τιμή: {p} στο Skroutz, πριν ξεκινήσουμε την καταγραφή',
@@ -202,7 +202,7 @@ export const UI = {
   contact: { el: 'Επικοινωνία', en: 'Contact' },
   privacy: { el: 'Απόρρητο', en: 'Privacy' },
   notAffiliated: {
-    el: 'Δεν συνδέεται με τα καταστήματα ή τις πηγές τιμών.',
+    el: 'Δεν σχετίζεται με τα καταστήματα ή τις πηγές τιμών.',
     en: 'Not affiliated with the shops or price sources.',
   },
 } as const;

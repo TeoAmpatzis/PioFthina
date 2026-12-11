@@ -39,7 +39,7 @@ export const GUIDE = {
   featFitText: { el: `Έως 3 έτοιμα PC με τις φθηνότερες τιμές από ${SOURCE_NAMES.length} πηγές.`, en: `Up to 3 ready PCs at the lowest prices from ${SOURCE_NAMES.length} sources.` },
   // The questions.
   whatQ: { el: 'Ολόκληρο PC ή ένα εξάρτημα;', en: 'A whole PC or one part?' },
-  whatSub: { el: 'Ένα εξάρτημα σε πάει στη λίστα του, με τιμή έως το budget σου.', en: 'One part takes you to its list, priced up to your budget.' },
+  whatSub: { el: 'Για ένα εξάρτημα πας κατευθείαν στη λίστα του, με τιμή έως το budget σου.', en: 'One part takes you to its list, priced up to your budget.' },
   whatSkip: { el: 'Δεν ξέρω (θα πάμε σε ολόκληρο PC)', en: 'Not sure (we’ll go with a whole PC)' },
   whatKey: { el: 'Αγορά', en: 'Buying' },
   pc: { el: 'Ολόκληρο PC', en: 'A whole PC' },

@@ -291,7 +291,7 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
       const section = page.locator('[data-price-history]');
       // The 30-day usual price card (V4 board): "now N% above / below", or "at the usual price".
-      await expect(section.locator('[data-median]')).toHaveText(/τώρα είσαι (\d+% (κάτω|πάνω) από τη|στη) συνηθισμένη τιμή|now (\d+% (below|above)|at) the usual price/);
+      await expect(section.locator('[data-median]')).toHaveText(/τώρα είναι (\d+% (κάτω|πάνω) από τη|στη) συνηθισμένη τιμή|now (\d+% (below|above)|at) the usual price/);
       const ranges = section.locator('[data-range]');
       await expect(ranges).toHaveCount(4);
       await expect(section.locator('[data-range="365"]')).toHaveAttribute('aria-pressed', 'true'); // default (board: 1 έτος)

@@ -81,7 +81,7 @@ test('AM5 CPU in the build: /mobo?pick=1 hides AM4 boards; switched off they are
   await expect(addButtons(page)).toHaveCount(0);
 
   // pick=1 and compat=0 survive a filter change, a sort change and a page change.
-  await sortBy(page, /^(Ακριβότερα πρώτα|Dearest first)/);
+  await sortBy(page, /^(Ακριβότερα πρώτα|Most expensive first)/);
   await expect.poll(() => new URL(page.url()).searchParams.get('sort')).toBe('price-desc');
   await page.locator('main aside input[type=search]').first().fill('b550 asus');
   await expect.poll(() => new URL(page.url()).searchParams.get('q')).toBe('b550 asus');

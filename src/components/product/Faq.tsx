@@ -34,7 +34,7 @@ function questions(cat: Category, entry: ModelEntry, lang: Lang): QA[] {
   const now =
     s.kind === 'ok'
       ? s.dir === 'equal'
-        ? t('Τώρα η χαμηλότερη τιμή είναι στη συνηθισμένη τιμή των τελευταίων 30 ημερών.', 'Right now the lowest price is at the usual price of the last 30 days.')
+        ? t('Τώρα η χαμηλότερη τιμή είναι ίδια με τη συνηθισμένη των τελευταίων 30 ημερών.', 'Right now the lowest price is at the usual price of the last 30 days.')
         : t(
             `Τώρα η χαμηλότερη τιμή είναι ${s.pct}% ${s.dir === 'below' ? 'κάτω' : 'πάνω'} από τη συνηθισμένη τιμή των τελευταίων 30 ημερών.`,
             `Right now the lowest price is ${s.pct}% ${s.dir === 'below' ? 'below' : 'above'} the usual price of the last 30 days.`,

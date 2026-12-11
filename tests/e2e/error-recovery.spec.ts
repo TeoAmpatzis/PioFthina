@@ -7,7 +7,7 @@ test('a failed page chunk shows the error; Back and header links leave it withou
   await expect(link).toBeVisible({ timeout: 20_000 });
   await page.route('**/assets/ModelPage-*.js', (route) => route.abort());
   await link.click();
-  const retry = page.getByRole('button', { name: /Δοκιμή ξανά|Try again/ });
+  const retry = page.getByRole('button', { name: /Δοκίμασε ξανά|Try again/ });
   await expect(retry).toBeVisible({ timeout: 20_000 });
   await page.locator('header a[href="/builder"]').first().click();
   await expect(retry).toBeHidden();

@@ -37,13 +37,13 @@ export const CV = {
   see: (n: number): Text => (n === 1 ? { el: 'Δες την τιμή →', en: 'See the price →' } : { el: `Δες τις ${n} τιμές →`, en: `See the ${n} prices →` }),
   filters: { el: 'Φίλτρα', en: 'Filters' },
   show: (n: string): Text => ({ el: `Δείξε ${n} μοντέλα`, en: `Show ${n} models` }),
-  offersLine: (n: string): Text => ({ el: `${n} προσφορές · το πλήθος αλλάζει καθώς διαλέγεις`, en: `${n} offers · the number changes as you pick` }),
+  offersLine: (n: string): Text => ({ el: `${n} τιμές · το πλήθος αλλάζει καθώς διαλέγεις`, en: `${n} offers · the number changes as you pick` }),
   day30: { el: '30 ημέρες', en: '30 days' },
   day30Short: { el: '30ημ.', en: '30d' },
   noBase: { el: 'δεν έχουμε τιμή πριν από 30 ημέρες', en: 'no price from 30 days ago yet' },
   last30: { el: 'Τις τελευταίες 30 ημέρες:', en: 'In the last 30 days:' },
   isNew: { el: 'νέο', en: 'new' },
-  offers: (n: number): Text => ({ el: `${n} ${n === 1 ? 'προσφορά' : 'προσφορές'}`, en: `${n} ${n === 1 ? 'offer' : 'offers'}` }),
+  offers: (n: number): Text => ({ el: `${n} ${n === 1 ? 'τιμή' : 'τιμές'}`, en: `${n} ${n === 1 ? 'offer' : 'offers'}` }),
   models: (n: number): Text => ({ el: `${n} ${n === 1 ? 'μοντέλο' : 'μοντέλα'}`, en: `${n} ${n === 1 ? 'model' : 'models'}` }),
   statedOnly: { el: 'Μόνο όσα το δηλώνουν', en: 'Only those that state it' },
   /** The page's one note on missing values (V4 R2: no per-row «δεν δηλώνεται»). */
@@ -75,7 +75,7 @@ export function trendSentence(t: { pct: number | null; up: number; down: number;
     const kind = t.up > t.n / 2 ? 'up' : t.down > t.n / 2 ? 'down' : same > t.n / 2 ? 'same' : 'mixed';
     const of = lang === 'el' ? `${one ? 'από το' : 'από τα'} ${c(t.n)} ${one ? 'μοντέλο' : 'μοντέλα'} με ιστορικό 30 ημερών.` : `of ${c(t.n)} ${one ? 'model' : 'models'} with 30 days of history.`;
     if (lang === 'el') {
-      const head = { up: `ακρίβυναν ${c(t.up)}`, down: `φθήνυναν ${c(t.down)}`, same: `οι τιμές έμειναν σταθερές στα ${c(same)}`, mixed: `ακρίβυναν ${c(t.up)} και φθήνυναν ${c(t.down)}` }[kind];
+      const head = { up: `ανέβηκε η τιμή σε ${c(t.up)}`, down: `έπεσε η τιμή σε ${c(t.down)}`, same: `οι τιμές έμειναν σταθερές στα ${c(same)}`, mixed: `ανέβηκε η τιμή σε ${c(t.up)} και έπεσε σε ${c(t.down)}` }[kind];
       return `${head} ${of}`;
     }
     const head = { up: `${c(t.up)} got dearer`, down: `${c(t.down)} got cheaper`, same: `prices held steady on ${c(same)}`, mixed: `${c(t.up)} got dearer and ${c(t.down)} cheaper,` }[kind];
@@ -132,6 +132,6 @@ export const GROUP_HELP: Record<string, Text> = {
   psu: { el: 'Gold ή καλύτερο = λιγότερη σπατάλη ρεύματος και ζέστη.', en: 'Gold or better = less wasted power and heat.' },
   case: { el: 'Midi Tower = το πιο συνηθισμένο μέγεθος.', en: 'Midi Tower = the most common size.' },
   fan: { el: '120 και 140 mm είναι τα πιο συνηθισμένα.', en: '120 and 140 mm are the most common.' },
-  cooler: { el: 'Οι ψύκτρες αέρα είναι απλές και φθηνές. Η υδρόψυξη για δυνατούς επεξεργαστές.', en: 'Air coolers are simple and cheap. Water cooling is for strong processors.' },
+  cooler: { el: 'Οι ψύκτρες αέρα είναι απλές και φθηνές. Η υδρόψυξη είναι για δυνατούς επεξεργαστές.', en: 'Air coolers are simple and cheap. Water cooling is for strong processors.' },
   storage: { el: 'Τα NVMe είναι τα πιο γρήγορα. Οι HDD είναι φθηνοί για πολλά αρχεία.', en: 'NVMe drives are the fastest. HDDs are cheap for many files.' },
 };

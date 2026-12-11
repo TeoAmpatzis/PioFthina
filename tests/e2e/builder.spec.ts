@@ -12,7 +12,7 @@ const TEXT = {
   choose: { el: 'Επιλογή', en: 'Choose' },
   next: { el: /^\s*(Επόμενο|Παράλειψη)\s*$/, en: /^\s*(Next|Skip)\s*$/ },
   review: { el: 'Σύνοψη', en: 'Review' },
-  retry: { el: 'Δοκιμή ξανά', en: 'Try again' },
+  retry: { el: 'Δοκίμασε ξανά', en: 'Try again' },
   // Budget chips in whole euros, the sign on the language's side (task 14, #30).
   // Budget row of the guide (Task 4.1 BUDGET_PRESETS): 900 / 1.300 / 1.800 / 2.500 / 2.500 € +.
   b1800: { el: '1.800 €', en: '€1,800' },

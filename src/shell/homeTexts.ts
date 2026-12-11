@@ -11,10 +11,10 @@ export const HOME_TEXT = {
   titleA: { el: 'Πες μας το budget.', en: 'Tell us your budget.' },
   titleB: { el: 'Βρίσκουμε το PC.', en: 'We find the PC.' },
   intro: {
-    el: 'Κομμάτια που ταιριάζουν μεταξύ τους, με τη χαμηλότερη τιμή από Skroutz, BestPrice, Shopflix και e-shop.gr.',
-    en: 'Parts that fit together, at the lowest price from Skroutz, BestPrice, Shopflix and e-shop.gr.',
+    el: 'Κομμάτια που ταιριάζουν μεταξύ τους, με τη χαμηλότερη τιμή από Skroutz, BestPrice, Shopflix, e-shop.gr και άλλα ελληνικά καταστήματα.',
+    en: 'Parts that fit together, at the lowest price from Skroutz, BestPrice, Shopflix, e-shop.gr and other Greek shops.',
   },
-  formTitle: { el: 'Φτιάξε το PC σου', en: 'Plan your PC' },
+  formTitle: { el: 'Φτιάξε το PC σου', en: 'Build your PC' },
   useQ: { el: 'Για τι θα το χρησιμοποιήσεις;', en: 'What will you use it for?' },
   gaming: { el: 'Gaming', en: 'Gaming' },
   everyday: { el: 'Σπίτι', en: 'Home' },

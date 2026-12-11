@@ -963,7 +963,7 @@ export const LAPTOP_RULES: CategoryRules<LaptopListing> = {
     vendorFilter(),
     oneOf('cpu', { el: 'Επεξεργαστής', en: 'Processor' }, (l) => laptopCpuFamily(l.cpu)),
     exact('ramGB', 'RAM', (l) => l.ramGB, { unit: 'gb', fmt: (v) => `${v}GB`, legacyFmt: (v) => `≥ ${v} GB`, minCount: 20 }),
-    exact('ssdGB', { el: 'Σκληρός δίσκος', en: 'Storage' }, (l) => l.ssdGB, {
+    exact('ssdGB', { el: 'Αποθήκευση', en: 'Storage' }, (l) => l.ssdGB, {
       unit: 'gb',
       fmt: (v) => (v >= 1000 ? `${v / 1000}TB` : `${v}GB`),
       le: { at: 256, label: { el: 'Έως 256GB', en: 'Up to 256GB' } },

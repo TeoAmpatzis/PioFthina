@@ -7,7 +7,7 @@ export const STATE = {
   empty: { el: 'Δεν βρήκαμε προϊόντα με αυτά τα φίλτρα.', en: "We didn't find any products with these filters." },
   emptyAction: { el: 'Καθάρισε τα φίλτρα', en: 'Clear the filters' },
   error: { el: 'Δεν φόρτωσαν οι τιμές. Δοκίμασε ξανά.', en: "The prices didn't load. Try again." },
-  errorAction: { el: 'Ξαναδοκίμασε', en: 'Try again' },
+  errorAction: { el: 'Δοκίμασε ξανά', en: 'Try again' },
   gone: {
     el: `Δεν βρήκαμε αυτό το προϊόν: δεν πωλείται αυτή τη στιγμή σε καμία από τις ${SOURCE_NAMES.length} πηγές ή η διεύθυνση δεν είναι σωστή.`,
     en: `We couldn't find this product: it is not on sale right now at any of the ${SOURCE_NAMES.length} sources, or the address is wrong.`,

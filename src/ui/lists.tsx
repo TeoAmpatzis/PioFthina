@@ -48,7 +48,7 @@ export function SortHeader({
   );
 }
 
-/** "12 προσφορές τιμής από 4 πηγές". */
+/** "12 τιμές από 4 πηγές". */
 function OfferCount({ offers, sources, inline = false }: { offers: number; sources: number; inline?: boolean }) {
   const lang = useLang();
   return (

@@ -5,8 +5,8 @@ import { tr, type Lang } from './text';
 
 export const SITE = 'https://gpu-prices-gr.vercel.app';
 const SITE_DESC: Record<Lang, string> = {
-  el: 'Σύγκριση τιμών για κάρτες γραφικών, επεξεργαστές, μητρικές, μνήμες RAM, SSD, τροφοδοτικά, κουτιά και ψύξη από Skroutz, BestPrice, Shopflix και e-shop.gr, με ιστορικό τιμών και συναρμολόγηση PC.',
-  en: 'Price comparison for graphics cards, processors, motherboards, RAM, SSDs, power supplies, cases and cooling from Skroutz, BestPrice, Shopflix and e-shop.gr, with price history and a PC builder.',
+  el: 'Σύγκριση τιμών για κάρτες γραφικών, επεξεργαστές, μητρικές, μνήμες RAM, SSD, τροφοδοτικά, κουτιά και ψύξη από Skroutz, BestPrice, Shopflix, e-shop.gr και άλλα ελληνικά καταστήματα, με ιστορικό τιμών και συναρμολόγηση PC.',
+  en: 'Price comparison for graphics cards, processors, motherboards, RAM, SSDs, power supplies, cases and cooling from Skroutz, BestPrice, Shopflix, e-shop.gr and other Greek shops, with price history and a PC builder.',
 };
 
 export type ModelMeta = { name: string; low: number; high?: number; shops: number };
