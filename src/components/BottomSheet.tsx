@@ -11,6 +11,8 @@ interface Props {
   /** Sticky bottom area, e.g. the "Show N results" button. */
   footer?: ReactNode;
   headerAction?: ReactNode;
+  /** Height of its content (a short list) instead of nearly the whole screen. */
+  fit?: boolean;
   children: ReactNode;
 }
 
@@ -18,7 +20,7 @@ interface Props {
  * Filter sheet sliding up from the bottom. Closes on Esc, a tap on the backdrop, the × button,
  * or dragging the handle/header down. Locks page scroll while open and returns focus afterwards.
  */
-export default function BottomSheet({ open, onClose, title, footer, headerAction, children }: Props) {
+export default function BottomSheet({ open, onClose, title, footer, headerAction, fit = false, children }: Props) {
   const lang = useLang();
   const sheet = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState(0); // px dragged down
@@ -89,7 +91,7 @@ export default function BottomSheet({ open, onClose, title, footer, headerAction
         aria-label={title}
         tabIndex={-1}
         style={{ transform: drag ? `translateY(${drag}px)` : undefined }}
-        className={`catalogue-bottom-sheet absolute inset-x-0 bottom-0 flex h-[calc(100dvh-96px)] max-h-[calc(100dvh-96px)] flex-col rounded-t-2xl bg-panel shadow-[0_-8px_30px_rgb(0_0_0/0.2)] ring-1 ring-edge focus:outline-none ${
+        className={`catalogue-bottom-sheet absolute inset-x-0 bottom-0 flex ${fit ? '' : 'h-[calc(100dvh-96px)]'} max-h-[calc(100dvh-96px)] flex-col rounded-t-2xl bg-panel shadow-[0_-8px_30px_rgb(0_0_0/0.2)] ring-1 ring-edge focus:outline-none ${
           drag ? '' : leaving ? 'ui-leave-sheet pointer-events-none' : 'ui-enter-sheet'
         }`}
       >
@@ -115,7 +117,7 @@ export default function BottomSheet({ open, onClose, title, footer, headerAction
             </button>
           </div>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4 scrollbar-none">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(1rem,env(safe-area-inset-bottom))] scrollbar-none">{children}</div>
         {footer && <div className="shrink-0 border-t border-line px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">{footer}</div>}
       </div>
     </div>

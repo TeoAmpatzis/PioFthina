@@ -983,18 +983,30 @@
   display: flex;
   flex-direction: column;
 }
+.cv-sorts {
+  gap: 4px;
+}
 .cv-sorts__row {
-  min-height: 56px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 4px;
+  padding: 10px 14px;
   text-align: left;
   background: none;
   border: 0;
-  border-bottom: 1px solid rgb(var(--line));
+  border-radius: 14px;
   color: rgb(var(--fg));
   cursor: pointer;
+}
+.cv-sorts__row:active {
+  background: rgb(var(--hover));
+}
+.cv-sorts__row[aria-checked='true'] {
+  background: rgb(var(--p) / 0.1);
+}
+.cv-sorts__row[aria-checked='true'] svg {
+  color: rgb(var(--accent));
 }
 .cv-sorts__row > span {
   flex: 1;

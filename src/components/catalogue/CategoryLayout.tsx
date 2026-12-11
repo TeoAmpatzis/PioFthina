@@ -468,7 +468,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
               />
             </BottomSheet>
           ) : (
-            <BottomSheet open onClose={closeSheet} title={t(CV.sortBy)}>
+            <BottomSheet open fit onClose={closeSheet} title={t(CV.sortBy)}>
               <div role="radiogroup" aria-label={t(CV.sortBy)} className="cv-sorts" onKeyDown={(e) => radioKeys(e, false)}>
                 {sorts.map((s, i) => (
                   <button

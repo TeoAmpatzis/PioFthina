@@ -61,7 +61,7 @@ export default function SortMenu({
         ref={button}
         type="button"
         className="cv-sort cv-sort--more"
-        aria-haspopup="true"
+        aria-haspopup="dialog"
         aria-expanded={open && !leaving}
         aria-label={`${title}: ${currentLabel}`}
         onClick={() => (!open ? onOpen() : leaving ? cancel() : close())}
@@ -70,7 +70,7 @@ export default function SortMenu({
         <ChevronDown size={14} aria-hidden="true" className="cv-sortmenu__chev" />
       </button>
       {open && (
-        <div className={`cv-sortmenu__pop ui-pop ${leaving ? 'ui-leave-pop pointer-events-none' : 'ui-enter-pop'}`}>
+        <div role="dialog" aria-label={title} className={`cv-sortmenu__pop ui-pop ${leaving ? 'ui-leave-pop pointer-events-none' : 'ui-enter-pop'}`}>
           <div className="cv-sortmenu__title">{title}</div>
           <div
             role="radiogroup"
