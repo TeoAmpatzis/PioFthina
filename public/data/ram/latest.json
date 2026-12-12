@@ -349,9 +349,9 @@
    "cas": null,
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-12T08:49:25+00:00",
-   "shipping": 5.0,
-   "total": 15.0,
-   "merchant": "Easytechnology"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:52211584",
@@ -121809,9 +121809,9 @@
    "cas": 40,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-12T08:49:25+00:00",
-   "shipping": 4.0,
-   "total": 142.85,
-   "merchant": "MobileHub"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2163395323",
