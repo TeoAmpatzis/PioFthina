@@ -3,7 +3,8 @@
 // baseUrl defaults to the live site. Gallery (default): per device x theme (dark, light) x page, three viewport-sized PNGs
 // (not fullPage, so the fixed header / bottom bar stay where they really are): top, one and two viewports down.
 // Output `<out>/<device>/<theme>/<nn>-<page>-<top|down1|down2>.png` and `<out>/index.html` (a static contact sheet, theme and
-// device switches in plain CSS). --out defaults to `gallery-out` (git-ignored). A page that throws or times out is logged and skipped.
+// device switches in plain CSS). --out defaults to `gallery-out` (git-ignored). A page that throws, times out, answers with an error or
+// has an empty <main> (reloaded once first) gets no PNG, is logged, listed in red in index.html and makes the exit code 1.
 // --overflow: no screenshots; per page and width (319 ... 1280) horizontal overflow like mobile-audit.mjs (document wider than the
 // window, the offending element, elements clipped by an overflow ancestor ignored). Table on stdout, exit code 1 when any page overflows.
 // Emulation: Chromium for all; phones / tablets are touch + isMobile (the iPad Pro has no hover), iPhone 15 gets a 47 / 34 px safe area.
@@ -42,6 +43,8 @@ const SHOTS = ['top', 'down1', 'down2'];
 // Runs `fn` over `items`, `n` at a time.
 const pool = async (items, n, fn) => { const q = [...items]; await Promise.all(Array.from({ length: n }, async () => { for (let it; (it = q.shift()); ) await fn(it); })); };
 const settle = async (page, ms) => { await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {}); await page.waitForTimeout(ms); };
+// True when <main> has real text (every page, empty states included, says more than 40 characters).
+const rendered = (page) => page.waitForFunction(() => (document.querySelector('main')?.innerText.trim().length ?? 0) > 40, null, { timeout: 15000 }).then(() => true, () => false);
 
 // Runs in the page; same overflow rule as mobile-audit.mjs.
 function measure() {
@@ -129,8 +132,12 @@ await pool(devices.flatMap((d) => THEMES.map((theme) => ({ d, theme }))), CONCUR
     const page = await ctx.newPage();
     try {
       if (d.safe) await (await ctx.newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride', { insets: d.safe });
-      await page.goto(BASE + p.path, { waitUntil: 'load', timeout: 45000 });
+      const res = await page.goto(BASE + p.path, { waitUntil: 'load', timeout: 45000 });
+      if (!res?.ok()) throw new Error(`HTTP ${res?.status()}`);
       await settle(page, 1500);
+      // A page that has not rendered (a lazy chunk or data that was slow under load) would be saved as a blank PNG: reload once, else fail it.
+      if (!(await rendered(page))) { await page.reload({ waitUntil: 'load', timeout: 45000 }); await settle(page, 1500); }
+      if (!(await rendered(page))) throw new Error('page did not render (main is empty)');
       for (const [i, pos] of SHOTS.entries()) {
         if (i) { await page.evaluate((y) => window.scrollTo(0, y), i * d.h); await settle(page, 700); } // scrolling wakes lazy sections
         const file = `${p.nn}-${p.slug}-${pos}.png`;
@@ -172,3 +179,4 @@ const nav = `<nav>${radio('th', 'th-dark', 'dark', true)}${radio('th', 'th-light
 const note = failures.length ? `<p style="padding:0 16px;color:#f88">${failures.length} page(s) failed: ${failures.join('; ').replace(/</g, '&lt;')}</p>` : '';
 writeFileSync(join(OUT, 'index.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Device gallery</title><style>${css}</style>${nav}${note}${sections}</html>`);
 console.log(`${shots.length} PNGs, ${failures.length} failed pages, ${Math.round((Date.now() - t0) / 1000)} s -> ${join(OUT, 'index.html')}`);
+process.exit(failures.length ? 1 : 0); // like --overflow: a page with no screenshot is a failure, not a pass
