@@ -10,7 +10,8 @@ const errors = (page: Page): string[] => {
   page.on('pageerror', (e) => list.push(e.message));
   return list;
 };
-const count = async (page: Page) => Number(((await page.locator('main').innerText()).match(/([\d.,]+)\s+(?:of|από)\s+[\d.,]+/)?.[1] ?? '').replace(/\D/g, ''));
+// A digit must start the number: the trend sentence ("965 cheaper, of 4,710 models") has ", of" before the count line.
+const count = async (page: Page) => Number(((await page.locator('main').innerText()).match(/(\d[\d.,]*)\s+(?:of|από)\s+\d/)?.[1] ?? '').replace(/\D/g, ''));
 const open = async (page: Page, url: string) => {
   await page.goto(url);
   await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
