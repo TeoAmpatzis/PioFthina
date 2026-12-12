@@ -4,6 +4,11 @@ Owner's decisions: both tests that fail and a screenshot gallery; devices iPhone
 desktop; a small mobile subset on every push, real iOS / Android engines nightly; real iOS Safari first as screenshots
 with scroll (Appium only if needed). €0/month: no paid device cloud.
 
+**Changed later the same day (owner):** the point is to run these checks LOCALLY and look at the finished site for UI
+flaws; he does not want extra CI load. So the CI jobs `e2e-mobile`, `breakpoints`, `gallery` and both real-device workflows
+are now `workflow_dispatch` only (no push, no nightly cron). The "every push / nightly" wording below is the original
+decision and the first validation run, not the current schedule.
+
 ## Why
 
 The 573 desktop e2e tests run as `Desktop Chrome` (DPR 1, no touch, `hover: hover`, `pointer: fine`), so at 360 / 390 px
@@ -40,7 +45,7 @@ overflow: 9 pages x 16 widths all ok.
 - Android (real Chrome): the 3 swipes per page move the page.
 - The orange outline round the header in the gallery is the intended "living light" (`shell.css` `.shell-bar::before`,
   a conic gradient arc); under `prefers-reduced-motion` (the gallery sets it) it stays at its start angle. Not a bug.
-- Still unproven: the nightly cron triggers themselves (only `workflow_dispatch` has run); a flaky Linux run would show there first.
+- The nightly crons were removed afterwards (see the note at the top): everything runs by hand.
 
 ## Rules learned
 

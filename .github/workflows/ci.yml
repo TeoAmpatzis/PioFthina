@@ -67,8 +67,10 @@ jobs:
 
   # Touch devices (iPhone, Pixel, iPad portrait and landscape): the same engine with their screen, pixel density, touch and
   # no hover, on a subset of the specs (playwright.config.ts, `npm run e2e:mobile`). One job per device, in parallel, so
-  # the desktop `e2e` job above keeps its time. Real Safari and Android Chrome: ios-sim.yml and android-sim.yml (nightly).
+  # the desktop `e2e` job above keeps its time. Real Safari and Android Chrome: ios-sim.yml and android-sim.yml.
+  # Manual only (2026-12-12, owner: not on every push): gh workflow run ci.yml.
   e2e-mobile:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -90,7 +92,9 @@ jobs:
       - run: npx playwright test --project=${{ matrix.project }}
 
   # Horizontal overflow at 16 widths around the site's breakpoints (319 to 1280) on 9 pages: an assert, no pictures.
+  # Manual only, like e2e-mobile.
   breakpoints:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -111,10 +115,10 @@ jobs:
           for i in $(seq 60); do curl -sf http://localhost:4176 >/dev/null && break; sleep 1; done
           node scripts/checks/device-gallery.mjs http://localhost:4176 --overflow
 
-  # The screenshot gallery (8 devices, dark and light, 9 pages, three scroll positions) on the same data every night and
-  # on demand, uploaded as an artifact with an index.html contact sheet: `gh run download <id>`. Not on every push (~110 MB).
+  # The screenshot gallery (8 devices, dark and light, 9 pages, three scroll positions) on demand only, uploaded as an
+  # artifact with an index.html contact sheet: `gh run download <id>`. Not on a push or nightly (~110 MB).
   gallery:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
