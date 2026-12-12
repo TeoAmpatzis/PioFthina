@@ -244,6 +244,11 @@
   max-width: 15em;
   font-size: 48px;
 }
+/* The gradient words ("βήμα-βήμα", "step by step") wrap as a whole, never split across two lines. */
+.guide-h1 .ui-grad-text,
+.guide-intro__h .ui-grad-text {
+  white-space: nowrap;
+}
 .guide-sub {
   margin: 0;
   max-width: 34em;
@@ -657,6 +662,12 @@
   .guide-top__bar {
     gap: 8px;
     padding: 0 6px 0 10px;
+    /* shell.css flattens every .shell-bar on a phone (square, no border); the guide's own glass bar stays the rounded
+       slab its ::before outline is drawn for (16 px), as on a tablet. */
+    border: 1px solid rgb(var(--glass-line) / var(--glass-line-a));
+    border-radius: 16px;
+    background: rgb(var(--glass-strong) / 0.95);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), var(--shadow-header), 0 0 28px -4px rgb(var(--p) / 0.4), 0 0 2px rgb(var(--p) / 0.35);
   }
   .guide-top__title {
     display: none;

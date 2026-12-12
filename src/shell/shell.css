@@ -1087,6 +1087,8 @@ html {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    /* A link that wraps to two lines must not touch the next one (the two read as one group). */
+    padding-block: 6px;
   }
 }
 @media (max-width: 767px) {
