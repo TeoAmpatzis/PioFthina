@@ -29,10 +29,18 @@ First touch run of the subset: 149 passed, 16 failed; all 16 were desktop-defaul
 After tagging: mobile 594 passed / 2 skipped in 12 min (4 projects); desktop 574 passed / 6 skipped in 18 min; unit 2296;
 overflow: 9 pages x 16 widths all ok.
 
-## Only GitHub can validate
+## Validated on GitHub (2026-12-12, pushed as ac619349)
 
-The three new CI jobs, the iOS anchors (does Safari reach `#prices` etc. on a fresh open?), the Android swipes, the
-nightly schedules. After the first push run `gh workflow run ios-sim.yml` and `android-sim.yml` once and read the artifacts.
+- Push run: `check`, `e2e`, `breakpoints`, `e2e-mobile` x4 all green on Linux; `gallery` skipped (schedule / dispatch only). Live `site-check.mjs` passed.
+- Manual dispatch of `ci.yml` (gallery job), `android-sim.yml`, `ios-sim.yml`: all green. Gallery artifact `device-gallery`:
+  432 PNGs (8 devices x 2 themes x 9 pages x 3 positions), no failed page, Greek fonts render on Linux.
+- iOS (real Safari in a Simulator): every `#anchor` shot differs from the page's top shot and lands on its section
+  (`#home-drops` "Falling now", `#faq` "Questions"); Appium is not needed for this. Only the first shot of the run
+  (`01_.png`) is covered by Safari's one-time "View Bookmarks, Share Menu, and Open Tabs" popup.
+- Android (real Chrome): the 3 swipes per page move the page.
+- The orange outline round the header in the gallery is the intended "living light" (`shell.css` `.shell-bar::before`,
+  a conic gradient arc); under `prefers-reduced-motion` (the gallery sets it) it stays at its start angle. Not a bug.
+- Still unproven: the nightly cron triggers themselves (only `workflow_dispatch` has run); a flaky Linux run would show there first.
 
 ## Rules learned
 
