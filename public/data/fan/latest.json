@@ -5481,9 +5481,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 2.99,
-   "total": 8.49,
-   "merchant": "Poweruser"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2156294294",
@@ -9883,9 +9883,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 2.0,
-   "total": 6.48,
-   "merchant": "Ggalaxy"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "shopflix:SF-107082112",
@@ -21394,9 +21394,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 2.9,
-   "total": 26.02,
-   "merchant": "Buychoice"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2159517842",
@@ -43864,9 +43864,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 1.9,
-   "total": 7.16,
-   "merchant": "e-Gate"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2157273560",
@@ -52167,9 +52167,9 @@
    "connector": null,
    "airflowCfm": 90.1,
    "pressureMm": null,
-   "shipping": 3.95,
-   "total": 31.14,
-   "merchant": "4TECH"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:50656841",
@@ -54990,9 +54990,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 59.2,
    "pressureMm": null,
-   "shipping": 0.0,
-   "total": 129.55,
-   "merchant": "EasyOffers"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2164597964",
@@ -55936,9 +55936,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 63.0,
    "pressureMm": null,
-   "shipping": 0.0,
-   "total": 118.78,
-   "merchant": "EasyOffers"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2164616484",
@@ -62404,9 +62404,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 3.0,
-   "total": 22.0,
-   "merchant": "t-Support"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2159378659",
@@ -78673,9 +78673,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 2.9,
-   "total": 12.7,
-   "merchant": "Buychoice"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2160305717",
@@ -85363,9 +85363,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 94.95,
    "pressureMm": 2.54,
-   "shipping": 4.0,
-   "total": 60.09,
-   "merchant": "MobileHub"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2160150238",
@@ -89876,9 +89876,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 4.0,
-   "total": 79.78,
-   "merchant": "MobileHub"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2158977498",
@@ -95634,9 +95634,9 @@
    "connector": "3-pin",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 3.0,
-   "total": 14.0,
-   "merchant": "Gnet Plus"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:70124640",

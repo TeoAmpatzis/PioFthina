@@ -36071,9 +36071,9 @@
    "scrapedAt": "2026-12-13T01:17:02+00:00",
    "sockets": "AM4,AM5,LGA1200,LGA1700,LGA1851",
    "heightMm": null,
-   "shipping": 4.0,
-   "total": 112.68,
-   "merchant": "MobileHub"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "shopflix:SF-106028970",
@@ -36765,9 +36765,9 @@
    "scrapedAt": "2026-12-13T01:17:02+00:00",
    "sockets": "LGA775",
    "heightMm": 76.0,
-   "shipping": 3.0,
-   "total": 32.9,
-   "merchant": "GC-TECH"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2153609555",
@@ -36784,9 +36784,9 @@
    "scrapedAt": "2026-12-13T01:17:02+00:00",
    "sockets": "LGA754,LGA939,LGA940",
    "heightMm": 60.0,
-   "shipping": 3.0,
-   "total": 32.9,
-   "merchant": "GC-TECH"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "shopflix:SF-105570155",
@@ -55466,9 +55466,9 @@
    "scrapedAt": "2026-12-13T01:17:02+00:00",
    "sockets": "LGA1156,LGA1366,LGA2011",
    "heightMm": 125.0,
-   "shipping": 3.0,
-   "total": 70.8,
-   "merchant": "Digital Master"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2154475172",
@@ -76403,9 +76403,9 @@
    "scrapedAt": "2026-12-13T01:17:02+00:00",
    "sockets": "AM2,LGA754,LGA775,LGA939,LGA940",
    "heightMm": 143.0,
-   "shipping": 3.0,
-   "total": 53.8,
-   "merchant": "GC-TECH"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2155250473",
