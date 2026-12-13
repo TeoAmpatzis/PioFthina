@@ -6346,7 +6346,7 @@
    "packaging": null,
    "igpu": false,
    "scrapedAt": "2026-12-13T01:35:59+00:00",
-   "coolerIncluded": null,
+   "coolerIncluded": true,
    "tdp": 65,
    "shipping": null,
    "total": null,
