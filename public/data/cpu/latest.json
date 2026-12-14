@@ -18247,7 +18247,7 @@
    "packaging": null,
    "igpu": false,
    "scrapedAt": "2026-12-14T06:01:25+00:00",
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 105,
    "shipping": null,
    "total": null,
@@ -21998,7 +21998,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-14T05:45:44+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22018,7 +22018,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-14T05:45:44+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 350,
    "shipping": 0.0,
    "total": 1529.0,
    "merchant": "e-shop.gr"
@@ -22038,7 +22038,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-14T06:01:25+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22058,7 +22058,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-14T05:45:44+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22078,7 +22078,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-14T05:45:44+00:00",
    "coolerIncluded": null,
-   "tdp": null
+   "tdp": 350
   },
   {
    "id": "bestprice:2163242382",
@@ -22095,7 +22095,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-14T05:45:44+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22115,7 +22115,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-14T05:45:44+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22134,8 +22134,8 @@
    "packaging": null,
    "igpu": false,
    "scrapedAt": "2026-12-14T06:01:25+00:00",
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": false,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22155,7 +22155,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-14T05:45:44+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 350,
    "shipping": null,
    "total": null,
    "merchant": null
