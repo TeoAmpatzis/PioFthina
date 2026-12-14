@@ -54,12 +54,12 @@ describe('info pages', () => {
     expect(rule.en).toContain(`${LOW_MIN_DAYS} days`);
   });
 
-  it('Terms makes exactly the four points of the brief (el and en)', () => {
+  it('Terms makes exactly the six points: prices, buying, objectivity and reliability, PC Builder compatibility, license, trademarks (el and en)', () => {
     const el = all(TERMS, 'el');
     const en = all(TERMS, 'en');
-    for (const s of ['χωρίς εγγύηση', 'στο κατάστημα', 'PolyForm Noncommercial', 'εμπορικά σήματα']) expect(el).toContain(s);
-    for (const s of ['no guarantee', 'at the shop', 'PolyForm Noncommercial', 'trademarks']) expect(en).toContain(s);
-    expect(TERMS.sections.length).toBe(4);
+    for (const s of ['χωρίς εγγύηση', 'στο κατάστημα', 'Αντικειμενικότητα και αξιοπιστία', 'ενημερωτικό χαρακτήρα', 'PolyForm Noncommercial', 'εμπορικά σήματα']) expect(el).toContain(s);
+    for (const s of ['no guarantee', 'at the shop', 'Objectivity and reliability', 'for information only', 'PolyForm Noncommercial', 'trademarks']) expect(en).toContain(s);
+    expect(TERMS.sections.length).toBe(6);
   });
 
   it('Terms links to Privacy and Contact and has a date; Contact links the privacy policy and names the address only in the hero', () => {
@@ -82,6 +82,6 @@ describe('info pages', () => {
     const el = all(ABOUT, 'el');
     for (const s of ['Skroutz', 'BestPrice', 'Shopflix', 'e-shop.gr', 'Plaisio', 'PowerPC.gr', 'Kotsovolos', 'Δωρεάν, χωρίς λογαριασμό', 'το συντομότερο δυνατό', 'Ιστορικό τιμών έως ένα χρόνο']) expect(el).toContain(s);
     for (const s of ['24 ώρες', 'για πάντα', 'διαφημίσεις']) expect(el).not.toContain(s);
-    expect(all(ABOUT, 'en')).toContain('as soon as we can');
+    expect(all(ABOUT, 'en')).toContain('as soon as possible');
   });
 });

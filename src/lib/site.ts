@@ -9,10 +9,10 @@ export const OWNER_NAME = { el: 'Θεόδωρος Αμπατζής', en: 'Theodo
 /** A postal address or city is optional for a non-commercial site. */
 export const OWNER_LOCATION = { el: 'Ελλάδα', en: 'Greece' };
 
-export const REPO_URL = 'https://github.com/TeoAmpatzis/gpu-prices-gr';
+export const REPO_URL = 'https://github.com/TeoAmpatzis/PioFthina';
 
 /** Date of the current privacy policy text (YYYY-MM-DD); update it whenever the policy changes. */
-export const PRIVACY_UPDATED = '2026-12-12';
+export const PRIVACY_UPDATED = '2026-12-14';
 
 /** Date of the current terms text (YYYY-MM-DD); update it whenever the terms change. */
-export const TERMS_UPDATED = '2026-12-05';
+export const TERMS_UPDATED = '2026-12-14';

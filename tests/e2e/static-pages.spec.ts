@@ -109,7 +109,7 @@ test('About says 14 categories, 7 sources, free without an account, photo remova
   await expect(page.locator('.info-stats')).toContainText(String(CATEGORY_LIST.length), { timeout: 15_000 });
   const text = flat(await page.locator('main article').innerText());
   expect(CATEGORY_LIST.length).toBe(14);
-  for (const s of ['Skroutz', 'BestPrice', 'Shopflix', 'e-shop.gr', 'Plaisio', 'PowerPC.gr', 'Kotsovolos', 'Δωρεάν, χωρίς λογαριασμό', 'το συντομότερο δυνατό', 'από τότε που το παρακολουθούμε']) expect(text, s).toContain(s);
+  for (const s of ['Skroutz', 'BestPrice', 'Shopflix', 'e-shop.gr', 'Plaisio', 'PowerPC.gr', 'Kotsovolos', 'Δωρεάν, χωρίς λογαριασμό', 'το συντομότερο δυνατό', 'από τη στιγμή που παρακολουθείται']) expect(text, s).toContain(s);
   for (const s of ['24 ώρες', 'Δωρεάν για πάντα', 'διαφημίσεις', 'Αυτό που δεν δείχνουν']) expect(text, s).not.toContain(s);
 });
 
@@ -272,7 +272,7 @@ test('Contact: the address shows once, «Copy» says Copied for 3 s, and a block
 test('Terms shows its date and links Privacy and Contact', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('lang', 'en'));
   await page.goto('/terms');
-  await expect(page.locator('.info-meta')).toHaveText('Last updated: 5 December 2026', { timeout: 15_000 });
+  await expect(page.locator('.info-meta')).toHaveText('Last updated: 14 December 2026', { timeout: 15_000 });
   await expect(page.locator('main article a[href="/privacy"]')).toBeVisible();
   await expect(page.locator('main article a[href="/contact"]').first()).toBeVisible();
 });

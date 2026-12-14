@@ -109,8 +109,8 @@ tests/               unit, compatibility and e2e tests
 
 ## License and notice
 
-Code is under the [PolyForm Noncommercial 1.0.0](LICENSE) license: free for personal use, education and research; commercial use needs written permission. The name *PioFthina*, its logo and marks may not be used without authorization.
+Code is under the [PolyForm Noncommercial 1.0.0](LICENSE) license: free for personal use, education and research; commercial use requires the written permission of the creator. The name *PioFthina*, its logo and marks may not be used without authorization.
 
-Product names, logos, prices and retailer marks (Skroutz, BestPrice, Shopflix, e-shop.gr, Plaisio, PowerPC.gr, Kotsovolos) belong to their owners. PioFthina is independent and is not affiliated with or endorsed by any shop or hardware maker.
+Product names, logos, prices and retailer marks (Skroutz, BestPrice, Shopflix, e-shop.gr, Plaisio, PowerPC.gr, Kotsovolos) belong to their respective holders. PioFthina is independent and is not affiliated with or endorsed by any shop or hardware maker. Prices and data are collected from publicly accessible third-party pages, are indicative and are provided without guarantee; the final price and the terms of purchase are determined by the shop.
 
 <p align="center"><sub>© 2026 Θεόδωρος Αμπατζής (Theodoros Ampatzis)</sub></p>
