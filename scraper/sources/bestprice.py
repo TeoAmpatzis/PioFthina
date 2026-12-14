@@ -15,7 +15,7 @@ from normalize import now_iso
 BASE = "https://www.bestprice.gr"
 MAX_PAGES = 80
 # List pages: 0.6-1.2 s between pages (was 1.2-2.5 s, which was most of the ~25 min of lists); the old pace for the rest of
-# the run once BestPrice has blocked a request (owner, 2026-12-06: the run must take under 30 minutes).
+# the run once a request has failed (owner, 2026-12-06: the run must take under 30 minutes).
 FAST, SLOW = (0.6, 1.2), (1.2, 2.5)
 
 

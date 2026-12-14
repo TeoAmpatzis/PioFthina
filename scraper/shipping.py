@@ -29,9 +29,7 @@ from normalize import now_iso
 # sites in parallel), which keeps a whole run under the workflow's 60-minute limit. Four runs a day
 # refresh the most-listed models daily; the long tail of cases/fans/coolers/boards fills in over days.
 BUDGET = {"skroutz": 60, "bestprice": 60}
-# Seconds between two item pages of a source. BestPrice's item pages passed at 5-8 s in the specs job and got
-# 403 after ~20 pages at 1.2-2.5 s here (2026-11-29 runs); 3-5 s is the starting guess, tuned by the trial run.
-# BestPrice answers 403 after about 180 item pages in one run, whatever the pace or the IP (runs 2026-11-29, with and without WARP).
+# Seconds between two item pages of a source (PAUSE below, tuned by trial runs). The per-run page allowance of BestPrice is RUN_LEFT.
 # One allowance for the whole run, shared by every category (categories start in a rotating order), so the breaker never trips.
 RUN_LEFT = {"bestprice": 150}  # per run of shipping.yml, which does nothing else (the list jobs take no shipping pages: --no-shipping); main.py rotates the categories per run so the first ones don't take all of it
 PAUSE = {"skroutz": (1.2, 2.5), "bestprice": (3.0, 5.0)}

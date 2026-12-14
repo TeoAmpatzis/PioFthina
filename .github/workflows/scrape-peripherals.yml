@@ -69,8 +69,7 @@ jobs:
 
       - run: pip install -r scraper/requirements.txt
 
-      # Always through Cloudflare WARP, as in scrape.yml: BestPrice answers GitHub's IPs with 403 (owner, 2026-12-06:
-      # no scraper, no products). The trial switch SHOPS_WARP (2026-11-29) is gone.
+      # Every request of the scraper goes through Cloudflare WARP, as in scrape.yml. The trial switch SHOPS_WARP (2026-11-29) is gone.
       - name: Cloudflare WARP in proxy mode (only the scraper uses it)
         run: |
           curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
