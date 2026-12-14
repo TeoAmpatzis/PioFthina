@@ -55,15 +55,15 @@ export const HOW_PRICES: InfoPageContent = {
     {
       id: 'sources',
       icon: Database,
-      heading: { el: `Οι ${SOURCE_NAMES.length} πηγές μας`, en: `Our ${SOURCE_NAMES.length} sources` },
+      heading: { el: `Οι ${SOURCE_NAMES.length} πηγές`, en: `The ${SOURCE_NAMES.length} sources` },
       paragraphs: [
         {
-          el: 'Διαβάζουμε τις δημόσιες σελίδες αυτών των sites. Κάθε γραμμή στις τιμές δείχνει τη φθηνότερη τιμή που έχει η πηγή για το προϊόν και, όπου η πηγή το δίνει, πόσα καταστήματα το πουλάνε εκεί.',
-          en: 'We read the public pages of these sites. Each line in the prices shows the cheapest price the source has for the product and, where the source gives it, how many shops sell it there.',
+          el: 'Διαβάζονται οι δημόσιες σελίδες των ιστοτόπων αυτών. Κάθε γραμμή στις τιμές δείχνει τη χαμηλότερη τιμή που διαθέτει η πηγή για το προϊόν και, όπου η πηγή το παρέχει, πόσα καταστήματα το πωλούν εκεί.',
+          en: 'The public pages of these websites are read. Each line in the prices shows the lowest price the source holds for the product and, where the source provides it, how many shops sell it there.',
         },
       ],
       table: {
-        head: [{ el: 'Πηγή', en: 'Source' }, { el: 'Τι είναι', en: 'What it is' }, { el: 'Ενημέρωση', en: 'Updated' }],
+        head: [{ el: 'Πηγή', en: 'Source' }, { el: 'Είδος', en: 'Type' }, { el: 'Ενημέρωση', en: 'Updated' }],
         rows: [
           ['[Skroutz](https://www.skroutz.gr)', compareSite, every6],
           ['[BestPrice](https://www.bestprice.gr)', compareSite, every6],
@@ -81,24 +81,24 @@ export const HOW_PRICES: InfoPageContent = {
       heading: { el: 'Η μεγάλη τιμή', en: 'The big price' },
       paragraphs: [
         {
-          el: 'Η μεγάλη τιμή είναι η τιμή προϊόντος του φθηνότερου καταστήματος. Οι τιμές περιλαμβάνουν ΦΠΑ. Ο πίνακας των τιμών ταξινομείται με την τιμή προϊόντος, ώστε η πρώτη γραμμή να συμφωνεί πάντα με τη μεγάλη τιμή.',
-          en: 'The big price is the product price of the cheapest offer. Prices include VAT. The table of prices is sorted by product price, so its first row always agrees with the big price.',
+          el: 'Η μεγάλη τιμή είναι η τιμή προϊόντος του καταστήματος με τη χαμηλότερη προσφορά. Οι τιμές περιλαμβάνουν ΦΠΑ. Ο πίνακας των τιμών ταξινομείται με βάση την τιμή προϊόντος, ώστε η πρώτη γραμμή να συμφωνεί πάντοτε με τη μεγάλη τιμή.',
+          en: 'The big price is the product price of the shop with the lowest offer. Prices include VAT. The table of prices is sorted by product price, so that its first row always agrees with the big price.',
         },
       ],
       bullets: [
         {
-          el: `Όταν ξέρουμε τα μεταφορικά αυτού του καταστήματος, η μεγάλη τιμή είναι η «${PRICE.finalPrice.el}» (τιμή προϊόντος + μεταφορικά). Από κάτω γράφουμε χωριστά την τιμή προϊόντος και τα μεταφορικά.`,
-          en: `When we know the shipping of that offer, the big price is the "${PRICE.finalPrice.en}" (product price + shipping). Below it we show the product price and the shipping separately.`,
+          el: `Όταν τα μεταφορικά του καταστήματος είναι γνωστά, η μεγάλη τιμή είναι η «${PRICE.finalPrice.el}» (τιμή προϊόντος + μεταφορικά). Από κάτω εμφανίζονται χωριστά η τιμή προϊόντος και τα μεταφορικά.`,
+          en: `When the shipping of that offer is known, the big price is the "${PRICE.finalPrice.en}" (product price + shipping). Below it the product price and the shipping are shown separately.`,
         },
         {
-          el: `Όταν δεν τα ξέρουμε, δείχνουμε την τιμή προϊόντος με «${PRICE.plusShipping.el}». Δεν γράφουμε τίμημα άλλου καταστήματος: κάθε ποσό που βλέπεις ανήκει στο ίδιο κατάστημα.`,
-          en: `When we do not, we show the product price with "${PRICE.plusShipping.en}". We do not write another shop's total: every amount you see belongs to the same offer.`,
+          el: `Όταν δεν είναι γνωστά, εμφανίζεται η τιμή προϊόντος με «${PRICE.plusShipping.el}». Δεν αναγράφεται τίμημα άλλου καταστήματος: κάθε ποσό που εμφανίζεται ανήκει στο ίδιο κατάστημα.`,
+          en: `When it is not known, the product price is shown with "${PRICE.plusShipping.en}". The total of another shop is never stated: every amount shown belongs to the same offer.`,
         },
         {
-          el: 'Άγνωστα μεταφορικά δεν σημαίνουν δωρεάν. Τα μεταφορικά τα ελέγχουμε για τις φθηνότερες τιμές κάθε προϊόντος και, όπου δεν τα ξέρουμε, το γράφουμε. Το e-shop.gr δίνει δωρεάν μεταφορικά από 90 €· κάτω από αυτό τα θεωρούμε άγνωστα.',
-          en: 'Unknown shipping does not mean free. We check shipping for the cheapest offers of each product and, where we do not know it, we say so. e-shop.gr gives free shipping from €90; below that we treat it as unknown.',
+          el: 'Τα άγνωστα μεταφορικά δεν σημαίνουν δωρεάν μεταφορά. Τα μεταφορικά ελέγχονται για τις χαμηλότερες τιμές κάθε προϊόντος και, όπου δεν είναι γνωστά, αναγράφεται σχετικά. Το e-shop.gr παρέχει δωρεάν μεταφορικά από 90 €· κάτω από αυτό το ποσό θεωρούνται άγνωστα.',
+          en: 'Unknown shipping does not mean free shipping. Shipping is checked for the lowest offers of each product and, where it is not known, this is stated. e-shop.gr provides free shipping from €90; below that amount it is treated as unknown.',
         },
-        { el: 'Πριν αγοράσεις, έλεγξε το τελικό ποσό και τη διαθεσιμότητα στο κατάστημα.', en: 'Before you buy, check the final amount and availability at the shop.' },
+        { el: 'Πριν από την αγορά, το τελικό ποσό και η διαθεσιμότητα πρέπει να επιβεβαιώνονται στο κατάστημα.', en: 'Before purchase, the final amount and the availability should be confirmed at the shop.' },
       ],
     },
     {
@@ -107,12 +107,12 @@ export const HOW_PRICES: InfoPageContent = {
       heading: { el: 'Συνηθισμένη τιμή', en: 'Usual price' },
       paragraphs: [
         {
-          el: `Στη σελίδα προϊόντος συγκρίνουμε την τιμή με τη συνηθισμένη τιμή των τελευταίων ${MEDIAN_DAYS} ημερών: τη διάμεσο των ημερήσιων χαμηλότερων τιμών, χωρίς μεταφορικά και χωρίς τιμές που είναι προφανή λάθη των πηγών. Αν το παρακολουθούμε εμείς λιγότερο από ${CONFIRMED_MIN_DAYS} ημέρες ή έχουμε λιγότερες από ${MEDIAN_MIN_POINTS} ημέρες στοιχείων, γράφουμε από πότε το παρακολουθούμε. Παράδειγμα: «${usualBelow.el}».`,
-          en: `On the product page we compare the price with the usual price of the last ${MEDIAN_DAYS} days: the median of the daily lowest prices, without shipping and without prices that are obvious mistakes of the sources. When we have followed it ourselves for less than ${CONFIRMED_MIN_DAYS} days, or have fewer than ${MEDIAN_MIN_POINTS} days of data, we say since when we track it. Example: "${usualBelow.en}".`,
+          el: `Στη σελίδα προϊόντος η τιμή συγκρίνεται με τη συνηθισμένη τιμή των τελευταίων ${MEDIAN_DAYS} ημερών, δηλαδή τη διάμεσο των ημερήσιων χαμηλότερων τιμών, χωρίς μεταφορικά και χωρίς τιμές που αποτελούν προφανή σφάλματα των πηγών. Όταν το προϊόν παρακολουθείται από τον ιστότοπο λιγότερο από ${CONFIRMED_MIN_DAYS} ημέρες ή υπάρχουν λιγότερες από ${MEDIAN_MIN_POINTS} ημέρες στοιχείων, αναγράφεται από πότε παρακολουθείται. Παράδειγμα: «${usualBelow.el}».`,
+          en: `On the product page the price is compared with the usual price of the last ${MEDIAN_DAYS} days, that is, the median of the daily lowest prices, without shipping and without prices that are obvious errors of the sources. Where the product has been tracked by the website for less than ${CONFIRMED_MIN_DAYS} days, or there are fewer than ${MEDIAN_MIN_POINTS} days of data, the date from which it is tracked is stated. Example: "${usualBelow.en}".`,
         },
         {
-          el: 'Το ιστορικό αφορά οικογένειες μοντέλων, όχι απαραίτητα ένα συγκεκριμένο προϊόν.',
-          en: 'The history describes model families, not necessarily one exact product.',
+          el: 'Το ιστορικό αφορά οικογένειες μοντέλων και όχι αναγκαστικά ένα συγκεκριμένο προϊόν.',
+          en: 'The history relates to model families and not necessarily to one specific product.',
         },
       ],
     },
@@ -122,22 +122,22 @@ export const HOW_PRICES: InfoPageContent = {
       heading: { el: 'Προσφορές', en: 'Deals' },
       paragraphs: [
         {
-          el: 'Μια προσφορά βγαίνει από το ιστορικό τιμών που κρατάμε, όχι από τις ετικέτες των καταστημάτων. Υπάρχουν δύο σήματα:',
-          en: 'A deal comes from the price history we keep, not from the shops\' own labels. There are two badges:',
+          el: 'Η προσφορά προκύπτει από το ιστορικό τιμών που τηρείται και όχι από τις ετικέτες των καταστημάτων. Υπάρχουν δύο σήματα:',
+          en: 'A deal results from the price history that is kept and not from the shops\' own labels. There are two badges:',
         },
       ],
       bullets: [
         {
-          el: `**${DEAL_NAME.confirmed.el}**: ${DEAL.confirmedHelp.el} Συγκεκριμένα, η τιμή είναι τουλάχιστον ${percent(DEAL_THRESHOLD)} κάτω από τη διάμεσο των ημερήσιων χαμηλότερων τιμών των ${REFERENCE_DAYS} προηγούμενων ημερών (χωρίς τη σημερινή) και έχουμε τουλάχιστον ${MIN_POINTS} ημέρες στοιχείων σε αυτό το διάστημα. Δεν την ανακηρύσσουμε αν η πτώση είναι πάνω από ${HOME_MAX_DROP}% (συνήθως είναι λάθος καταχώριση), αν το προϊόν το πουλούν λιγότερες από ${MIN_SHOPS} πηγές, ή αν το παρακολουθούμε εμείς λιγότερο από ${CONFIRMED_MIN_DAYS} ημέρες.`,
-          en: `**${DEAL_NAME.confirmed.en}**: ${DEAL.confirmedHelp.en} Specifically, the price is at least ${percent(DEAL_THRESHOLD)} below the median of the daily lowest prices of the previous ${REFERENCE_DAYS} days (not counting today) and we have at least ${MIN_POINTS} days of data in that window. We do not call it that when the drop is above ${HOME_MAX_DROP}% (usually a wrong listing), when fewer than ${MIN_SHOPS} sources sell the product, or when we have followed it ourselves for less than ${CONFIRMED_MIN_DAYS} days.`,
+          el: `**${DEAL_NAME.confirmed.el}**: ${DEAL.confirmedHelp.el} Συγκεκριμένα, η τιμή είναι τουλάχιστον ${percent(DEAL_THRESHOLD)} κάτω από τη διάμεσο των ημερήσιων χαμηλότερων τιμών των ${REFERENCE_DAYS} προηγούμενων ημερών (χωρίς τη σημερινή) και υπάρχουν τουλάχιστον ${MIN_POINTS} ημέρες στοιχείων στο διάστημα αυτό. Δεν χαρακτηρίζεται ως τέτοια όταν η πτώση υπερβαίνει το ${HOME_MAX_DROP}% (συνήθως πρόκειται για εσφαλμένη καταχώριση), όταν το προϊόν πωλείται από λιγότερες από ${MIN_SHOPS} πηγές ή όταν παρακολουθείται από τον ιστότοπο λιγότερο από ${CONFIRMED_MIN_DAYS} ημέρες.`,
+          en: `**${DEAL_NAME.confirmed.en}**: ${DEAL.confirmedHelp.en} Specifically, the price is at least ${percent(DEAL_THRESHOLD)} below the median of the daily lowest prices of the previous ${REFERENCE_DAYS} days (not counting today) and we have at least ${MIN_POINTS} days of data in that window. It is not designated as such when the drop exceeds ${HOME_MAX_DROP}% (usually an erroneous listing), when fewer than ${MIN_SHOPS} sources sell the product, or when the product has been tracked by the website for less than ${CONFIRMED_MIN_DAYS} days.`,
         },
         {
-          el: `**${DEAL_NAME.declared.el}**: δείχνουμε την έκπτωση που δείχνει η ίδια η πηγή στη φθηνότερη τιμή του προϊόντος. Παράδειγμα: «${declared.el}» Αν ισχύουν και τα δύο, δείχνουμε την «${DEAL_NAME.confirmed.el}».`,
-          en: `**${DEAL_NAME.declared.en}**: we show the discount the source itself shows on the product's cheapest offer. Example: "${declared.en}" If both apply, we show "${DEAL_NAME.confirmed.en}".`,
+          el: `**${DEAL_NAME.declared.el}**: εμφανίζεται η έκπτωση που αναγράφει η ίδια η πηγή στη χαμηλότερη τιμή του προϊόντος. Παράδειγμα: «${declared.el}» Όταν ισχύουν και τα δύο, εμφανίζεται η «${DEAL_NAME.confirmed.el}».`,
+          en: `**${DEAL_NAME.declared.en}**: the discount stated by the source itself on the product's lowest offer is shown. Example: "${declared.en}" Where both apply, "${DEAL_NAME.confirmed.en}" is shown.`,
         },
         {
-          el: `Δεν δείχνουμε πουθενά πτώση πάνω από ${HOME_MAX_DROP}%: συνήθως είναι λάθος καταχώριση. Στην αρχική και στη σελίδα «Προσφορές» μια «${DEAL_NAME.confirmed.el}» μπαίνει εκεί μόνο όταν είναι εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS) και τη στηρίζει δεύτερη προσφορά (η επόμενη φθηνότερη τιμή δεν είναι πάνω από το διπλάσιο).`,
-          en: `We show no drop above ${HOME_MAX_DROP}% anywhere: it is usually a wrong listing. On the home page and the Deals page a "${DEAL_NAME.confirmed.en}" deal appears there only when it is a part of the category's default view (not workstation, server or NAS) and a second offer backs it up (the next cheapest price is not more than double).`,
+          el: `Πτώση πάνω από ${HOME_MAX_DROP}% δεν εμφανίζεται πουθενά: συνήθως πρόκειται για εσφαλμένη καταχώριση. Στην αρχική και στη σελίδα «Προσφορές» μια «${DEAL_NAME.confirmed.el}» περιλαμβάνεται μόνο όταν αφορά εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS) και τεκμηριώνεται από δεύτερη προσφορά (η επόμενη χαμηλότερη τιμή δεν υπερβαίνει το διπλάσιο).`,
+          en: `A drop above ${HOME_MAX_DROP}% is not shown anywhere: it is usually an erroneous listing. On the home page and the Deals page a "${DEAL_NAME.confirmed.en}" deal is included only when it concerns a part of the category's default view (not workstation, server or NAS) and is supported by a second offer (the next lowest price does not exceed double).`,
         },
       ],
     },
@@ -147,8 +147,8 @@ export const HOW_PRICES: InfoPageContent = {
       heading: DEAL.low,
       paragraphs: [
         {
-          el: `Δύο κανόνες, ανάλογα με τη σελίδα. Στη σελίδα «Προσφορές» και στην αρχική η ετικέτα «${DEAL.low.el}» σημαίνει ότι η τιμή είναι χαμηλότερη από κάθε προηγούμενη τιμή που ξέρουμε (τη δική μας και, όπου υπάρχει, του Skroutz για το μοντέλο), τουλάχιστον ${percent(LOWEST_MARGIN)} κάτω από τη συνηθισμένη τιμή των ${REFERENCE_DAYS} ημερών, και ότι έχουμε ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών.`,
-          en: `Two rules, depending on the page. On the Deals page and the home page the "${DEAL.low.en}" label means the price is lower than every earlier price we know (ours and, where there is one, Skroutz's for the model), at least ${percent(LOWEST_MARGIN)} below the usual price of ${REFERENCE_DAYS} days, and that we have at least ${LOWEST_MIN_DAYS} days of history.`,
+          el: `Ισχύουν δύο κανόνες, ανάλογα με τη σελίδα. Στη σελίδα «Προσφορές» και στην αρχική η ετικέτα «${DEAL.low.el}» σημαίνει ότι η τιμή είναι χαμηλότερη από κάθε προηγούμενη τιμή που ξέρουμε (την καταγεγραμμένη από τον ιστότοπο και, όπου υπάρχει, του Skroutz για το μοντέλο), τουλάχιστον ${percent(LOWEST_MARGIN)} κάτω από τη συνηθισμένη τιμή των ${REFERENCE_DAYS} ημερών, και ότι υπάρχει ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών.`,
+          en: `Two rules apply, depending on the page. On the Deals page and the home page the "${DEAL.low.en}" label means the price is lower than every earlier price known (the one recorded by the website and, where there is one, Skroutz's for the model), at least ${percent(LOWEST_MARGIN)} below the usual price of ${REFERENCE_DAYS} days, and that there are at least ${LOWEST_MIN_DAYS} days of history.`,
         },
         {
           el: `Στις λίστες κατηγοριών και στη σελίδα προϊόντος ο κανόνας είναι πιο απλός: η σημερινή τιμή είναι ίση ή χαμηλότερη από κάθε προηγούμενη ημερήσια χαμηλή, με ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών, χωρίς το περιθώριο του ${percent(LOWEST_MARGIN)}.`,
@@ -164,8 +164,8 @@ export const HOW_PRICES: InfoPageContent = {
         TIER_HELP.gpu,
         TIER_HELP.cpu,
         {
-          el: "Τα επίπεδα απόδοσης (1–10) επεξεργαστών και καρτών γραφικών είναι δική μας ομαδοποίηση, με βάση τις δημοσιευμένες κατατάξεις των Tom's Hardware ([επεξεργαστές](https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html), [κάρτες γραφικών](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html)), PC Games Hardware ([επεξεργαστές](https://www.pcgameshardware.de/CPU-CPU-154106/Tests/Rangliste-Bestenliste-1143392/2/), [κάρτες γραφικών](https://www.pcgameshardware.de/Grafikkarten-Grafikkarte-97980/Specials/Rangliste-GPU-Grafikchip-Benchmark-1174201/)) και ComputerBase ([επεξεργαστές](https://www.computerbase.de/artikel/prozessoren/rangliste.89909/), [κάρτες γραφικών](https://www.computerbase.de/artikel/grafikkarten/rangliste.2487/)), και, για επεξεργαστές που λείπουν από αυτές, τις δοκιμές μεμονωμένων επεξεργαστών των PC Games Hardware και ComputerBase. Ένας επεξεργαστής F ή KF παίρνει το επίπεδο του ίδιου μοντέλου χωρίς F μόνο όταν οι πίνακες χαρακτηριστικών της αγγλικής Wikipedia ([Intel Core](https://en.wikipedia.org/wiki/List_of_Intel_Core_processors), [Arrow Lake](https://en.wikipedia.org/wiki/Arrow_Lake_%28microprocessor%29)) δείχνουν ίδιους πυρήνες, νήματα, συχνότητες και cache· τα στοιχεία αυτά της Wikipedia διατίθενται με την άδεια [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
-          en: "The performance tiers (1–10) of processors and graphics cards are our own grouping, based on the published rankings of Tom's Hardware ([processors](https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html), [graphics cards](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html)), PC Games Hardware ([processors](https://www.pcgameshardware.de/CPU-CPU-154106/Tests/Rangliste-Bestenliste-1143392/2/), [graphics cards](https://www.pcgameshardware.de/Grafikkarten-Grafikkarte-97980/Specials/Rangliste-GPU-Grafikchip-Benchmark-1174201/)) and ComputerBase ([processors](https://www.computerbase.de/artikel/prozessoren/rangliste.89909/), [graphics cards](https://www.computerbase.de/artikel/grafikkarten/rangliste.2487/)), and, for processors those rankings lack, on single-processor reviews by PC Games Hardware and ComputerBase. An F or KF processor takes the tier of the same model without the F only when English Wikipedia's specification tables ([Intel Core](https://en.wikipedia.org/wiki/List_of_Intel_Core_processors), [Arrow Lake](https://en.wikipedia.org/wiki/Arrow_Lake_%28microprocessor%29)) show the same cores, threads, clock speeds and cache; that Wikipedia data is available under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.",
+          el: "Τα επίπεδα απόδοσης (1–10) επεξεργαστών και καρτών γραφικών αποτελούν ομαδοποίηση του ιστότοπου, με βάση τις δημοσιευμένες κατατάξεις των Tom's Hardware ([επεξεργαστές](https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html), [κάρτες γραφικών](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html)), PC Games Hardware ([επεξεργαστές](https://www.pcgameshardware.de/CPU-CPU-154106/Tests/Rangliste-Bestenliste-1143392/2/), [κάρτες γραφικών](https://www.pcgameshardware.de/Grafikkarten-Grafikkarte-97980/Specials/Rangliste-GPU-Grafikchip-Benchmark-1174201/)) και ComputerBase ([επεξεργαστές](https://www.computerbase.de/artikel/prozessoren/rangliste.89909/), [κάρτες γραφικών](https://www.computerbase.de/artikel/grafikkarten/rangliste.2487/)), και, για επεξεργαστές που λείπουν από αυτές, τις δοκιμές μεμονωμένων επεξεργαστών των PC Games Hardware και ComputerBase. Ένας επεξεργαστής F ή KF παίρνει το επίπεδο του ίδιου μοντέλου χωρίς F μόνο όταν οι πίνακες χαρακτηριστικών της αγγλικής Wikipedia ([Intel Core](https://en.wikipedia.org/wiki/List_of_Intel_Core_processors), [Arrow Lake](https://en.wikipedia.org/wiki/Arrow_Lake_%28microprocessor%29)) δείχνουν ίδιους πυρήνες, νήματα, συχνότητες και cache· τα στοιχεία αυτά της Wikipedia διατίθενται με την άδεια [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
+          en: "The performance tiers (1–10) of processors and graphics cards are a grouping made by the website, based on the published rankings of Tom's Hardware ([processors](https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html), [graphics cards](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html)), PC Games Hardware ([processors](https://www.pcgameshardware.de/CPU-CPU-154106/Tests/Rangliste-Bestenliste-1143392/2/), [graphics cards](https://www.pcgameshardware.de/Grafikkarten-Grafikkarte-97980/Specials/Rangliste-GPU-Grafikchip-Benchmark-1174201/)) and ComputerBase ([processors](https://www.computerbase.de/artikel/prozessoren/rangliste.89909/), [graphics cards](https://www.computerbase.de/artikel/grafikkarten/rangliste.2487/)), and, for processors those rankings lack, on single-processor reviews by PC Games Hardware and ComputerBase. An F or KF processor takes the tier of the same model without the F only when English Wikipedia's specification tables ([Intel Core](https://en.wikipedia.org/wiki/List_of_Intel_Core_processors), [Arrow Lake](https://en.wikipedia.org/wiki/Arrow_Lake_%28microprocessor%29)) show the same cores, threads, clock speeds and cache; that Wikipedia data is available under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.",
         },
       ],
     },
@@ -187,21 +187,21 @@ export const HOW_PRICES: InfoPageContent = {
     {
       id: 'limits',
       icon: TriangleAlert,
-      heading: { el: 'Τι δεν μπορούμε να εγγυηθούμε', en: 'What we cannot guarantee' },
+      heading: { el: 'Περιορισμοί και αποποίηση εγγυήσεων', en: 'Limitations and disclaimer' },
       mark: 'dot',
       bullets: [
         {
-          el: 'Η τιμή μπορεί να άλλαξε από την τελευταία ενημέρωση, και μια αποτυχημένη συλλογή μπορεί να αφήσει παλιότερα στοιχεία. Η τελική τιμή είναι αυτή του καταστήματος. Οι ώρες ενημέρωσης κάθε πηγής φαίνονται στο κάτω μέρος κάθε σελίδας.',
-          en: 'The price may have changed since the last update, and a failed collection can leave older data. The final price is the shop\'s. The update times of each source are shown at the bottom of every page.',
+          el: 'Η τιμή ενδέχεται να έχει μεταβληθεί μετά την τελευταία ενημέρωση και μια αποτυχημένη συλλογή ενδέχεται να αφήσει παλαιότερα στοιχεία. Η τελική τιμή είναι αυτή που ορίζει το κατάστημα. Οι ώρες ενημέρωσης κάθε πηγής εμφανίζονται στο κάτω μέρος κάθε σελίδας.',
+          en: 'The price may have changed since the last update, and a failed collection may leave older data. The final price is the one set by the shop. The update times of each source are shown at the bottom of every page.',
         },
-        { el: 'Δεν ξέρουμε πάντα αν ένα προϊόν είναι διαθέσιμο αμέσως.', en: 'We do not always know whether a product is available right away.' },
+        { el: 'Η άμεση διαθεσιμότητα ενός προϊόντος δεν είναι πάντοτε γνωστή.', en: 'The immediate availability of a product is not always known.' },
         {
-          el: `Μια οικογένεια μοντέλων μπορεί να έχει διαφορετικές εκδόσεις· παρόμοια ονόματα δεν αποδεικνύουν ότι είναι το ίδιο προϊόν. Αν δεις δύο προϊόντα ενωμένα λάθος, πες μας: ${mail}.`,
-          en: `A model family can include different variants; similar names do not prove an exact product match. If you see two products joined by mistake, tell us: ${mail}.`,
+          el: `Μια οικογένεια μοντέλων μπορεί να περιλαμβάνει διαφορετικές εκδόσεις· παρόμοιες ονομασίες δεν αποδεικνύουν ότι πρόκειται για το ίδιο προϊόν. Σε περίπτωση εσφαλμένης ενοποίησης δύο προϊόντων, μπορείτε να ενημερώσετε στο ${mail}.`,
+          en: `A model family may include different variants; similar names do not prove that products are identical. In case of an erroneous matching of two products, this may be reported to the website at ${mail}.`,
         },
         {
-          el: 'Τα χαρακτηριστικά προέρχονται από τις πηγές και τους κατασκευαστές· όσα λείπουν μένουν άγνωστα. Ο builder ξεχωρίζει την επιβεβαιωμένη συμβατότητα, τις εκτιμήσεις, τα μη επαληθευμένα στοιχεία και την ασυμβατότητα. Η κατανάλωση είναι εκτίμηση.',
-          en: 'Specifications come from the sources and manufacturers; missing values remain unknown. The builder distinguishes verified fit, estimates, unverified data and incompatibility. Power usage is an estimate.',
+          el: 'Τα χαρακτηριστικά προέρχονται από τις πηγές και τους κατασκευαστές· όσα λείπουν παραμένουν άγνωστα. Ο PC Builder διακρίνει την επιβεβαιωμένη συμβατότητα, τις εκτιμήσεις, τα μη επαληθευμένα στοιχεία και την ασυμβατότητα. Η κατανάλωση ισχύος αποτελεί εκτίμηση.',
+          en: 'Specifications come from the sources and manufacturers; missing values remain unknown. The PC Builder distinguishes verified fit, estimates, unverified data and incompatibility. Power consumption is an estimate.',
         },
       ],
     },
@@ -211,8 +211,8 @@ export const HOW_PRICES: InfoPageContent = {
       heading: { el: 'Αλλαγές μεθόδου', en: 'Method changes' },
       paragraphs: [
         {
-          el: 'Όταν αλλάζει ο τρόπος που βγαίνει μια τιμή ή ένα σήμα (όριο προσφοράς, κανόνας συμβατότητας), το γράφουμε εδώ με ημερομηνία. Η πιο πρόσφατη αλλαγή είναι πρώτη.',
-          en: 'When the way a price or a badge is worked out changes (the deal threshold, a compatibility rule), we write it here with its date. The newest change is first.',
+          el: 'Όταν μεταβάλλεται ο τρόπος διαμόρφωσης μιας τιμής ή ενός σήματος (όριο προσφοράς, κανόνας συμβατότητας), η αλλαγή καταγράφεται εδώ με ημερομηνία. Η πιο πρόσφατη αλλαγή εμφανίζεται πρώτη.',
+          en: 'When the way a price or a badge is worked out changes (the deal threshold, a compatibility rule), the change is recorded here with its date. The newest change comes first.',
         },
       ],
       mark: 'dot',
@@ -230,9 +230,9 @@ export const HOW_PRICES: InfoPageContent = {
     },
   ],
   side: contactSide(
-    { el: 'Είδες λάθος τιμή;', en: 'Seen a wrong price?' },
-    { el: 'Τα καταστήματα αλλάζουν τιμές συνέχεια. Πες μας και το ελέγχουμε.', en: 'Shops change prices all the time. Tell us and we will check it.' },
-    { el: 'Γράψε μας', en: 'Write to us' },
+    { el: 'Εντοπίστηκε λανθασμένη τιμή;', en: 'Has an incorrect price been found?' },
+    { el: 'Τα καταστήματα μεταβάλλουν συχνά τις τιμές τους. Η αναφορά εξετάζεται και ελέγχεται.', en: 'Shops change their prices frequently. A report is examined and checked.' },
+    { el: 'Επικοινωνία', en: 'Contact' },
   ),
 };
 

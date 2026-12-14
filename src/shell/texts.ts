@@ -9,7 +9,7 @@ export const PAGE: Record<'home' | 'builder' | 'parts' | 'search' | 'compare' | 
   search: { title: { el: 'Αναζήτηση', en: 'Search' } },
   'how-prices': {
     title: { el: 'Πώς βγαίνουν οι τιμές', en: 'How prices work' },
-    subtitle: { el: 'Από πού έρχεται κάθε αριθμός που βλέπεις, πόσο φρέσκος είναι και πότε λέμε ότι κάτι είναι «προσφορά».', en: 'Where every number you see comes from, how fresh it is and when we call something a "deal".' },
+    subtitle: { el: 'Η προέλευση των στοιχείων που εμφανίζονται, η συχνότητα ενημέρωσής τους και τα κριτήρια για τον χαρακτηρισμό μιας τιμής ως «προσφορά».', en: 'Where the data shown comes from, how often it is updated and the criteria for designating a price as a «deal».' },
   },
   home: {
     title: { el: 'Τιμές εξαρτημάτων PC στην Ελλάδα', en: 'PC part prices in Greece' },
