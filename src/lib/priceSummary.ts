@@ -7,8 +7,30 @@ import { untrustedPoints } from './dips';
 // the deal badge never disagree).
 
 export type HistoryRange = '365' | '180' | '90' | '30';
+/** Longest first, the order of the buttons. */
 export const RANGES: HistoryRange[] = ['365', '180', '90', '30'];
-export const DEFAULT_RANGE: HistoryRange = '365';
+
+/** Calendar days the points cover, both ends counted (0 without points). */
+export function historyDays(points: readonly DailyLow[]): number {
+  if (!points.length) return 0;
+  let first = points[0].d;
+  let last = first;
+  for (const p of points) {
+    if (p.d < first) first = p.d;
+    if (p.d > last) last = p.d;
+  }
+  return daysBetween(first, last) + 1;
+}
+
+/**
+ * The ranges worth a button, longest first: the 30-day one always, a longer one only when the history is longer than
+ * the range below it, so a model with 80 days offers 3 months and 1 month and never "1 year" for data that is not a
+ * year. The first one is the default: it shows all the history there is.
+ */
+export function availableRanges(points: readonly DailyLow[]): HistoryRange[] {
+  const days = historyDays(points);
+  return RANGES.filter((_, i) => i === RANGES.length - 1 || days > Number(RANGES[i + 1]));
+}
 
 /** The median covers this many days before the last point (deals.ts REFERENCE_DAYS)... */
 export const MEDIAN_DAYS = 30;

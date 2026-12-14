@@ -1,5 +1,5 @@
-// A product page's price history (V4 board Product «Ιστορικό τιμής»): a card with the four ranges (1 year default)
-// and the chart (PriceChart: area, gradient line, the day all 5 sources start as a dashed line, low / high marks), and
+// A product page's price history (V4 board Product «Ιστορικό τιμής»): a card with the ranges the history reaches (of
+// 1 year / 6 months / 3 months / 1 month; the longest is the default, none when only one is left) and the chart (PriceChart: area, gradient line, the day all 5 sources start as a dashed line, low / high marks), and
 // beside it four figures: today, the 30-day usual price (lib/priceSummary, the Confirmed-deal window), the lowest and
 // highest daily low we hold (dips and import glitches left out, src/lib/dips.ts). Under 14 days of history (board
 // ProductAny): «Μαζεύουμε ιστορικό» with the date and the list heart instead. The all-time low sentence stays under
@@ -10,7 +10,7 @@ import { CONFIRMED_MIN_DAYS } from '../../lib/deals';
 import { untrustedPoints } from '../../lib/dips';
 import { tr, useLang, type Text } from '../../lib/i18n';
 import { lowSentence } from '../../lib/lowSentence';
-import { DEFAULT_RANGE, medianSummary, RANGES, rangeStart, type HistoryRange } from '../../lib/priceSummary';
+import { availableRanges, medianSummary, rangeStart, type HistoryRange } from '../../lib/priceSummary';
 import { SOURCES } from '../../lib/sources';
 import type { Category, ModelEntry } from '../../types';
 import { dayText } from '../../lib/dayText';
@@ -28,7 +28,7 @@ const DAY = 864e5;
 export function PriceHistory({ cat, entry }: { cat: Category; entry: ModelEntry }) {
   const lang = useLang();
   const titleId = useId();
-  const [range, setRange] = useState<HistoryRange>(DEFAULT_RANGE);
+  const [picked, setPicked] = useState<HistoryRange | null>(null);
   const chart = useRef<HTMLDivElement>(null);
   const [chartReady, setChartReady] = useState(false);
   useEffect(() => {
@@ -50,6 +50,9 @@ export function PriceHistory({ cat, entry }: { cat: Category; entry: ModelEntry 
   const low = useMemo(() => historyLow(entry.history, entry.imported ?? undefined), [entry]);
   const summary = useMemo(() => medianSummary(entry.history, entry.listings[0]), [entry]);
   const h = entry.history;
+  // Only the ranges the history reaches; a pick that this model does not offer (chosen on another product) falls back to the longest.
+  const ranges = useMemo(() => availableRanges(h), [h]);
+  const range = picked && ranges.includes(picked) ? picked : ranges[0];
   const days = useMemo(() => new Set(h.map((p) => p.d)).size, [h]);
   const first = h.length ? h.reduce((m, p) => (p.d < m ? p.d : m), h[0].d) : null;
   // The figures: trusted daily lows only, in date order.
@@ -100,9 +103,9 @@ export function PriceHistory({ cat, entry }: { cat: Category; entry: ModelEntry 
           <h2 id={titleId} className="disp product-h2">
             {tr(lang, MORE.historyTitle)}
           </h2>
-          {!collecting && (
+          {!collecting && ranges.length > 1 && (
             <div role="group" aria-label={tr(lang, MORE.historyRanges)} className="product-ranges">
-              {RANGES.map((r) => (
+              {ranges.map((r) => (
                 <button
                   key={r}
                   type="button"
@@ -110,7 +113,7 @@ export function PriceHistory({ cat, entry }: { cat: Category; entry: ModelEntry 
                   data-range={r}
                   className="tap"
                   onClick={() => {
-                    setRange(r);
+                    setPicked(r);
                     setChartReady(true);
                   }}
                 >

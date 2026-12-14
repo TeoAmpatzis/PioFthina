@@ -29,8 +29,7 @@ for (const lang of ['en', 'el']) {
       await expect(siblings).not.toContainText(listings[1].title);
       await expect(siblings.locator('a[href*="source=skroutz"]')).toHaveCount(1);
       await expect(page.locator('[data-price-history]')).toContainText(lang === 'en' ? 'Price history' : 'Ιστορικό τιμής'); // V4 board title
-      await page.locator('[data-range="30"]').click();
-      await expect(page.locator('[data-range="30"]')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('[data-range]')).toHaveCount(0); // no history here: one range is left, so no buttons
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.screenshot({ path: `.superpowers/sdd/2026-11-03-claude-design-website/task4-${lang}-${width}.png`, fullPage: true });
       await siblings.locator('a[href*="source=skroutz"]').click();

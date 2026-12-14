@@ -39,8 +39,18 @@ describe('product evidence presentation', () => {
     expect(html).toContain('Price history'); // A2-9 (V4 board title: «Ιστορικό τιμής»)
     expect(html).toContain('not the selected listing');
     expect(html).toContain('without shipping');
+  });
+
+  it('offers only the ranges the history reaches', () => {
+    const day = (n: number) => new Date(Date.UTC(2026, 9, 17) - (99 - n) * 864e5).toISOString().slice(0, 10);
+    const history = Array.from({ length: 100 }, (_, n) => ({ d: day(n), min: 650, source: 'skroutz' }));
+    const entry = { chip: 'RTX 5070', listings: [], history, dips: [], imported: null } as unknown as ModelEntry;
+    const html = renderToStaticMarkup(createElement(PriceHistory, { cat: 'gpu', entry }));
+    expect(html).toContain('data-range="180"'); // 100 days: 6 months, 3 months and 1 month; not a year
     expect(html).toContain('data-range="90"');
-    expect(html).toContain('data-range="365"');
+    expect(html).toContain('data-range="30"');
+    expect(html).not.toContain('data-range="365"');
+    expect(html).toMatch(/aria-pressed="true"[^>]*data-range="180"/); // the longest one is the pressed default
   });
 });
 

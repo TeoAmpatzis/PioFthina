@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { allTimeLow, historyLow } from '../../src/lib/data';
 import { dealOf, MIN_POINTS, REFERENCE_DAYS } from '../../src/lib/deals';
 import { lowSentence } from '../../src/lib/lowSentence';
-import { MEDIAN_DAYS, MEDIAN_MIN_POINTS, medianSummary, rangeStart } from '../../src/lib/priceSummary';
+import { availableRanges, historyDays, MEDIAN_DAYS, MEDIAN_MIN_POINTS, medianSummary, rangeStart } from '../../src/lib/priceSummary';
 
 const DAY = 864e5;
 const day = (end: string, back: number) => new Date(Date.parse(`${end}T00:00:00Z`) - back * DAY).toISOString().slice(0, 10);
@@ -83,6 +83,30 @@ describe('rangeStart', () => {
     expect(rangeStart(pts, '180')).toBe(day('2026-10-17', 179));
     expect(pts.filter((p) => p.d >= rangeStart(pts, '90'))).toHaveLength(90);
     expect(rangeStart(pts, '365')).toBe(pts[0].d);
+  });
+});
+
+describe('availableRanges (only the ranges the history reaches)', () => {
+  const rangesOf = (n: number) => availableRanges(series(Array(n).fill(100)));
+  it('the 30-day range is always there; a longer one needs more days than the range below it', () => {
+    expect(rangesOf(0)).toEqual(['30']);
+    expect(rangesOf(20)).toEqual(['30']);
+    expect(rangesOf(30)).toEqual(['30']);
+    expect(rangesOf(31)).toEqual(['90', '30']);
+    expect(rangesOf(80)).toEqual(['90', '30']); // ~3 months of data: 3 months is the longest button, not 1 year
+    expect(rangesOf(90)).toEqual(['90', '30']);
+    expect(rangesOf(91)).toEqual(['180', '90', '30']);
+    expect(rangesOf(181)).toEqual(['365', '180', '90', '30']);
+    expect(rangesOf(400)).toEqual(['365', '180', '90', '30']);
+  });
+  it('counts calendar days, not points: a gap does not shorten the history', () => {
+    const gappy = [{ d: '2026-07-01', min: 100, source: 'skroutz' as const }, { d: '2026-10-17', min: 100, source: 'skroutz' as const }];
+    expect(historyDays(gappy)).toBe(109);
+    expect(availableRanges(gappy)).toEqual(['180', '90', '30']);
+  });
+  it('does not depend on the order of the points', () => {
+    const pts = series(Array(100).fill(100));
+    expect(availableRanges([...pts].reverse())).toEqual(availableRanges(pts));
   });
 });
 
