@@ -2,6 +2,8 @@ name: shipping
 
 # BestPrice price + shipping refresh (the "best total" of each model) for every category, in its own run: the list jobs
 # (scrape-shops.yml, scrape-peripherals.yml) apply the cached totals and fetch none (--no-shipping), so they stay short.
+# Skroutz's own shipping totals (shops_list) are refreshed here too since 2026-12-14 (owner decision), in a second step
+# with its own 150-page allowance; scrape.yml (Skroutz lists) stays --no-shipping.
 # 150 item pages at 3-5 s are about 15 minutes; six runs a day, in the gaps between the list runs. One line of requests to
 # BestPrice at a time: it shares the "scrape" queue with every other data workflow.
 on:
@@ -50,6 +52,11 @@ jobs:
         env:
           SCRAPER_PROXY: socks5h://127.0.0.1:40000
         run: python -u scraper/main.py --shipping-only --only bestprice
+
+      - name: Refresh Skroutz shipping
+        env:
+          SCRAPER_PROXY: socks5h://127.0.0.1:40000
+        run: python -u scraper/main.py --shipping-only --only skroutz
 
       - name: Commit data
         uses: ./.github/actions/commit-data
