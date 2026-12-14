@@ -67,7 +67,7 @@ def fetch(cat: Category) -> list:
     s = http.session()
     app, key = credentials(s, cat.shopflix_categories[0].split("*:::*")[1])
     url = f"https://{app}-dsn.algolia.net/1/indexes/{INDEX}/query"
-    headers = {"X-Algolia-Application-Id": app, "X-Algolia-API-Key": key, "Referer": BASE + "/", "Origin": BASE}
+    headers = {"X-Algolia-Application-Id": app, "X-Algolia-API-Key": key}
 
     def query(**params) -> dict:
         http.polite_sleep()
