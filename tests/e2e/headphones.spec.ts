@@ -10,7 +10,7 @@ const errors = (page: Page): string[] => {
   page.on('pageerror', (e) => list.push(e.message));
   return list;
 };
-const count = async (page: Page) => Number(((await page.locator('main').innerText()).match(/(\d[\d.,]*)\s+(?:of|από)\s+\d/)?.[1] ?? '').replace(/\D/g, ''));
+const count = async (page: Page) => Number(((await page.locator('.catalogue-count, strong[aria-live=polite]').first().innerText()).match(/[\d,.]+/) ?? ['0'])[0].replace(/[,.]/g, '')); // the count line, not the first "x of N" in main (the trend sentence has one)
 const open = async (page: Page, url: string) => {
   await page.goto(url);
   await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
