@@ -942,6 +942,19 @@
   text-transform: uppercase;
   color: rgb(var(--faint));
 }
+.cv-sortmenu__how,
+.cv-sorts__how {
+  display: block;
+  padding: 10px 12px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgb(var(--faint));
+  text-decoration: underline;
+}
+.cv-sortmenu__how:hover,
+.cv-sorts__how:hover {
+  color: rgb(var(--fg));
+}
 .cv-sortmenu__row {
   width: 100%;
   display: flex;

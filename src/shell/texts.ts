@@ -44,21 +44,21 @@ export const PAGE: Record<'home' | 'builder' | 'parts' | 'search' | 'compare' | 
     title: { el: 'Σχετικά', en: 'About' },
     heading: { el: 'Τι είναι το PioFthina', en: 'What PioFthina is' },
     subtitle: {
-      el: 'Ένα δωρεάν site που βρίσκει πού πουλιέται πιο φθηνά κάθε κομμάτι υπολογιστή στην Ελλάδα, και σε βοηθά να φτιάξεις PC με κομμάτια που ταιριάζουν μεταξύ τους.',
-      en: 'A free site that finds where every computer part is cheapest in Greece, and helps you build a PC from parts that fit together.',
+      el: 'Ιστότοπος που συγκεντρώνει και συγκρίνει τις τιμές εξαρτημάτων υπολογιστή στην Ελλάδα και υποστηρίζει τη συναρμολόγηση υπολογιστή από συμβατά εξαρτήματα.',
+      en: 'A website that collects and compares the prices of computer parts in Greece and supports the assembly of a PC from compatible components.',
     },
   },
   contact: {
     title: { el: 'Επικοινωνία', en: 'Contact' },
-    subtitle: { el: 'Ερωτήσεις, διορθώσεις και προτάσεις.', en: 'Questions, corrections and suggestions.' },
+    subtitle: { el: 'Ερωτήματα, διορθώσεις και προτάσεις.', en: 'Enquiries, corrections and suggestions.' },
   },
   privacy: {
     title: { el: 'Πολιτική απορρήτου', en: 'Privacy policy' },
-    subtitle: { el: 'Ποια δεδομένα επεξεργάζονται και ποια είναι τα δικαιώματά σου.', en: 'What data is processed and what your rights are.' },
+    subtitle: { el: 'Ποια δεδομένα επεξεργάζονται και ποια δικαιώματα έχουν τα υποκείμενά τους.', en: 'What data is processed and what rights data subjects have.' },
   },
   terms: {
     title: { el: 'Όροι χρήσης', en: 'Terms of use' },
-    subtitle: { el: 'Λίγοι, απλοί όροι για τη χρήση του PioFthina.', en: 'A few plain terms for using PioFthina.' },
+    subtitle: { el: 'Οι όροι που διέπουν τη χρήση του PioFthina.', en: 'The terms governing the use of PioFthina.' },
   },
 };
 
@@ -94,6 +94,7 @@ export const SHELL = {
   settingsTitle: { el: 'Ρυθμίσεις', en: 'Settings' },
   searchShort: { el: 'Ψάξε προϊόν', en: 'Search products' },
   terms: PAGE.terms.title,
+  reportPhoto: { el: 'Αναφορά φωτογραφίας', en: 'Report a photo' },
   // Footer (Task 1.5).
   footerTagline: { el: `Σύγκρινε τιμές υπολογιστών και περιφερειακών από ${SOURCE_NAMES.length} ελληνικές πηγές τιμών.`, en: `Compare prices of PC parts and peripherals from ${SOURCE_NAMES.length} Greek price sources.` },
   footerTools: { el: 'Εργαλεία', en: 'Tools' },

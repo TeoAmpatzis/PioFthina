@@ -18,6 +18,7 @@ export default function SortMenu({
   onOpen,
   onClose,
   title,
+  howLabel,
   current,
   currentLabel,
   sorts,
@@ -28,6 +29,7 @@ export default function SortMenu({
   onOpen: () => void;
   onClose: () => void;
   title: string;
+  howLabel: string;
   current: string;
   currentLabel: string;
   sorts: SortOption[];
@@ -102,6 +104,9 @@ export default function SortMenu({
               </button>
             ))}
           </div>
+          <a className="cv-sortmenu__how" href="/how-prices#ranking" onClick={close}>
+            {howLabel}
+          </a>
         </div>
       )}
     </span>

@@ -491,6 +491,9 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
                   </button>
                 ))}
               </div>
+              <a className="cv-sorts__how" href="/how-prices#ranking" onClick={closeSheet}>
+                {t(CV.sortHow)}
+              </a>
             </BottomSheet>
           )}
         </Suspense>
@@ -568,6 +571,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
                 onOpen={() => setSheet('sort')}
                 onClose={closeSheet}
                 title={t(CV.sortBy)}
+                howLabel={t(CV.sortHow)}
                 current={filters.sort}
                 currentLabel={sortLabel}
                 sorts={sorts}

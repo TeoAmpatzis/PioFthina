@@ -169,6 +169,7 @@ export function Footer({ sources, staleIn }: { sources: SourceTimes; staleIn?: S
     { label: UI.contact, href: '/contact' },
     { label: UI.privacy, href: '/privacy' },
     ...(has('terms') ? [{ label: SHELL.terms, href: '/terms' }] : []),
+    { label: SHELL.reportPhoto, href: '/about#photos' },
   ];
   const column = (title: Text, links: { label: Text; href: string }[]) => (
     <nav aria-label={tr(lang, title)} className="shell-foot__col">
