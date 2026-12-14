@@ -103,13 +103,13 @@ test('the last line of the method changes is the V3 one, the first the newest, a
   await expect(page.locator('#changes li').last()).toHaveText('2026-11-18: new look; the big price is the cheapest product price.');
 });
 
-test('About says 14 categories, 7 sources, free without an account, photo removal in 1–2 days, no comparison with other sites', async ({ page }) => {
+test('About says 14 categories, 7 sources, free without an account, photo removal as soon as possible, no comparison with other sites', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('lang', 'el'));
   await page.goto('/about');
   await expect(page.locator('.info-stats')).toContainText(String(CATEGORY_LIST.length), { timeout: 15_000 });
   const text = flat(await page.locator('main article').innerText());
   expect(CATEGORY_LIST.length).toBe(14);
-  for (const s of ['Skroutz', 'BestPrice', 'Shopflix', 'e-shop.gr', 'Plaisio', 'PowerPC.gr', 'Kotsovolos', 'Δωρεάν, χωρίς λογαριασμό', 'συνήθως μέσα σε 1–2 ημέρες', 'από τότε που το παρακολουθούμε']) expect(text, s).toContain(s);
+  for (const s of ['Skroutz', 'BestPrice', 'Shopflix', 'e-shop.gr', 'Plaisio', 'PowerPC.gr', 'Kotsovolos', 'Δωρεάν, χωρίς λογαριασμό', 'το συντομότερο δυνατό', 'από τότε που το παρακολουθούμε']) expect(text, s).toContain(s);
   for (const s of ['24 ώρες', 'Δωρεάν για πάντα', 'διαφημίσεις', 'Αυτό που δεν δείχνουν']) expect(text, s).not.toContain(s);
 });
 

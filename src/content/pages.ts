@@ -297,8 +297,8 @@ export const ABOUT: InfoPageContent = {
       heading: { el: 'Φωτογραφίες και ονόματα', en: 'Photos and names' },
       paragraphs: [
         {
-          el: `Οι φωτογραφίες των προϊόντων προέρχονται από τις σελίδες των BestPrice, Shopflix και Skroutz. Ανήκουν στους κατόχους τους (κατασκευαστές και καταστήματα). Αν θέλεις να αφαιρέσουμε μια φωτογραφία, γράψε στο ${mail}· συνήθως μέσα σε 1–2 ημέρες.`,
-          en: `Product photos come from the pages of BestPrice, Shopflix and Skroutz. They belong to their owners (manufacturers and shops). If you want a photo removed, write to ${mail}; usually within 1–2 days.`,
+          el: `Οι φωτογραφίες προϊόντων που εμφανίζονται στον ιστότοπο προέρχονται από δημοσίως προσβάσιμες σελίδες καταστημάτων και υπηρεσιών σύγκρισης τιμών και χρησιμοποιούνται αποκλειστικά για την αναγνώριση των προϊόντων. Τα δικαιώματα επί των φωτογραφιών ανήκουν στους αντίστοιχους δικαιούχους (κατασκευαστές, καταστήματα, φωτογράφους). Κάθε δικαιούχος ή ενδιαφερόμενος μπορεί να ζητήσει την αφαίρεση μιας φωτογραφίας στο ${mail}· το αίτημα εξετάζεται και, όπου δικαιολογείται, η φωτογραφία αφαιρείται το συντομότερο δυνατό.`,
+          en: `The product photographs shown on the website come from publicly accessible pages of shops and price-comparison services and are used solely to identify the products. The rights in the photographs belong to their respective holders (manufacturers, shops, photographers). Any rights holder or interested party may request the removal of a photograph at ${mail}; the request is examined and, where justified, the photograph is removed as soon as we can.`,
         },
       ],
     },
@@ -400,13 +400,17 @@ export const PRIVACY: InfoPageContent = {
       heading: { el: 'Φιλοξενία', en: 'Hosting' },
       paragraphs: [
         {
-          el: '**Φιλοξενία (Vercel Inc.)**: κατά την επίσκεψη ο διακομιστής καταγράφει τη διεύθυνση IP, τον τύπο του browser, την ώρα και τη σελίδα που ζητήθηκε, για την παράδοση της σελίδας και την ασφάλεια. Η Vercel μπορεί να επεξεργάζεται δεδομένα εκτός ΕΕ, με τις εγγυήσεις του EU-US Data Privacy Framework ή των τυποποιημένων συμβατικών ρητρών. Νομική βάση: έννομο συμφέρον (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ).',
-          en: '**Hosting (Vercel Inc.)**: when you visit, the server logs your IP address, browser type, time and requested page to deliver the page and keep it secure. Vercel may process data outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Legal basis: legitimate interest (Art. 6(1)(f) GDPR).',
+          el: '**Φιλοξενία (Vercel Inc.)**: κατά την πρόσβαση στον ιστότοπο, ο πάροχος φιλοξενίας καταγράφει τεχνικά δεδομένα, ιδίως τη διεύθυνση IP, τον τύπο του προγράμματος περιήγησης, την ώρα και τη σελίδα που ζητήθηκε, για την παράδοση του περιεχομένου και την ασφάλεια των συστημάτων. Η Vercel δύναται να επεξεργάζεται δεδομένα εκτός ΕΕ βάσει του EU-US Data Privacy Framework ή τυποποιημένων συμβατικών ρητρών. Νομική βάση: έννομο συμφέρον (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ). Ο ιστότοπος δεν τηρεί δικό του αρχείο επισκέψεων· η διάρκεια τήρησης των δεδομένων από τη Vercel ορίζεται στην [πολιτική απορρήτου της](https://vercel.com/legal/privacy-policy).',
+          en: '**Hosting (Vercel Inc.)**: when the website is accessed, the hosting provider records technical data, in particular the IP address, browser type, time and requested page, in order to deliver the content and secure its systems. Vercel may process data outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Legal basis: legitimate interest (Art. 6(1)(f) GDPR). The website keeps no log of visits of its own; the period for which Vercel retains the data is set out in its [privacy notice](https://vercel.com/legal/privacy-policy).',
+        },
+        {
+          el: 'Οι φωτογραφίες προϊόντων διατίθενται μέσω της διεύθυνσης του ιστότοπου, αλλά αποθηκεύονται στο GitHub Pages (GitHub Inc.). Όταν μια φωτογραφία δεν βρίσκεται στην προσωρινή μνήμη (cache) του παρόχου φιλοξενίας, το αίτημα προωθείται στο GitHub, το οποίο ενδέχεται να καταγράψει τεχνικά στοιχεία του αιτήματος, όπως τη διεύθυνση IP, για λόγους ασφαλείας, και να επεξεργάζεται δεδομένα εκτός ΕΕ με τις εγγυήσεις που προβλέπει η [πολιτική του](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).',
+          en: 'Product photographs are delivered through the address of the website but are stored on GitHub Pages (GitHub Inc.). When a photograph is not held in the hosting provider’s cache, the request is forwarded to GitHub, which may record technical details of the request, such as the IP address, for security purposes, and may process data outside the EU under the safeguards provided in its [policy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).',
         },
       ],
       note: {
-        el: 'Οι γραμματοσειρές, οι φωτογραφίες και όλα τα αρχεία φορτώνονται από τη διεύθυνση του site, όχι από τρίτους (Google, καταστήματα). Έτσι δεν βλέπουν εκείνοι τι κοιτάς.',
-        en: 'The fonts, the photos and every other file load from the site’s own address, not from third parties (Google, shops). So they do not see what you look at.',
+        el: 'Οι γραμματοσειρές και τα αρχεία του ιστότοπου φορτώνονται από τη διεύθυνση του ιστότοπου και όχι από τρίτους (Google, καταστήματα). Τα καταστήματα δεν λαμβάνουν πληροφορίες για τις σελίδες που επισκέπτεστε.',
+        en: 'The fonts and files of the website are loaded from the address of the website and not from third parties (Google, shops). The shops do not receive information about the pages you visit.',
       },
     },
     {
@@ -475,6 +479,17 @@ export const PRIVACY: InfoPageContent = {
       ],
     },
     {
+      id: 'emails',
+      icon: Mail,
+      heading: { el: 'Επικοινωνία μέσω email', en: 'Communication by email' },
+      paragraphs: [
+        {
+          el: 'Εάν αποστείλετε μήνυμα στη διεύθυνση επικοινωνίας του ιστότοπου, η διεύθυνση ηλεκτρονικού ταχυδρομείου σας και το περιεχόμενο του μηνύματος χρησιμοποιούνται αποκλειστικά για την απάντηση στο αίτημά σας. Το γραμματοκιβώτιο τηρείται σε λογαριασμό Gmail· η Google επεξεργάζεται τα μηνύματα σύμφωνα με τη δική της [Πολιτική απορρήτου](https://policies.google.com/privacy) και ενδέχεται να τα επεξεργάζεται εκτός ΕΕ με τις εγγυήσεις που αυτή προβλέπει. Νομική βάση: έννομο συμφέρον για την απάντηση σε ερώτημα που απευθύνθηκε στον ιστότοπο (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ). Το μήνυμα διατηρείται όσο απαιτείται για την εξυπηρέτηση του αιτήματος και, στη συνέχεια, για διάστημα έως 12 μηνών, εκτός εάν υφίσταται νομική υποχρέωση διατήρησης· μετά το πέρας του διαστήματος διαγράφεται.',
+          en: 'If you send a message to the contact address of the website, your email address and the content of the message are used solely to respond to your request. The mailbox is kept in a Gmail account; Google processes the messages in accordance with its own [Privacy Policy](https://policies.google.com/privacy) and may process them outside the EU under the safeguards that policy provides. Legal basis: legitimate interest in answering an enquiry addressed to the website (Art. 6(1)(f) GDPR). The message is kept for as long as needed to handle the request and thereafter for up to 12 months, unless a legal obligation requires longer retention; after that period it is deleted.',
+        },
+      ],
+    },
+    {
       id: 'rights',
       icon: ShieldCheck,
       heading: { el: 'Τα δικαιώματά σου', en: 'Your rights' },
@@ -504,8 +519,8 @@ export const PRIVACY: InfoPageContent = {
       heading: { el: 'Άσκηση δικαιωμάτων', en: 'Using your rights' },
       paragraphs: [
         {
-          el: `Επειδή το PioFthina δεν κρατά προσωπικά σου δεδομένα, τα περισσότερα αιτήματα αφορούν τα αρχεία καταγραφής της φιλοξενίας. Στείλε το αίτημά σου στο ${mail} και θα απαντήσουμε μέσα σε έναν μήνα. Τα στοιχεία που είναι αποθηκευμένα στον browser σου τα διαγράφεις εσύ, καθαρίζοντας τα δεδομένα του site από τις ρυθμίσεις του browser.`,
-          en: `Because PioFthina keeps no personal data about you, most requests concern the hosting logs. Send your request to ${mail} and we will reply within one month. You can delete what is stored in your browser yourself by clearing the site's data in your browser settings.`,
+          el: `Το PioFthina δεν συλλέγει προσωπικά δεδομένα των επισκεπτών, με εξαίρεση τα μηνύματα ηλεκτρονικού ταχυδρομείου που αποστέλλονται στον ιστότοπο· τα λοιπά αιτήματα αφορούν κυρίως τα αρχεία καταγραφής του παρόχου φιλοξενίας. Τα αιτήματα απευθύνονται στο ${mail} και απαντώνται εντός ενός μηνός. Τα δεδομένα που είναι αποθηκευμένα στο πρόγραμμα περιήγησης μπορούν να διαγραφούν από τον ίδιο τον χρήστη μέσω των ρυθμίσεων του προγράμματος περιήγησης.`,
+          en: `PioFthina does not collect personal data of visitors, except for the emails sent to the website; other requests mostly concern the logs of the hosting provider. Requests are addressed to ${mail} and are answered within one month. Data stored in the browser can be deleted by the user through the settings of the browser.`,
         },
       ],
     },
