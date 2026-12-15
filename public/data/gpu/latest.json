@@ -43,9 +43,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 169.0,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 285.64,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-105510266",
@@ -176,9 +176,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 152.0,
    "minPsu": 500,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 285.7,
+   "merchant": "ForIT"
   },
   {
    "id": "bestprice:2159082229",
@@ -442,9 +442,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 249.0,
    "minPsu": 600,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 333.9,
+   "merchant": "TechLamb"
   },
   {
    "id": "eshop:PER.245288",
@@ -499,9 +499,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 249.0,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 527.57,
+   "merchant": "Dwyn"
   },
   {
    "id": "bestprice:2163833378",
@@ -1441,9 +1441,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": null,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 34.21,
+   "merchant": "Freeender"
   },
   {
    "id": "skroutz:68543990",
@@ -1918,9 +1918,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 140.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 71.28,
+   "merchant": "T support"
   },
   {
    "id": "skroutz:8312164",
@@ -2032,9 +2032,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 69.83,
+   "merchant": "Shop13"
   },
   {
    "id": "skroutz:8312198",
@@ -2413,9 +2413,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 78.3,
+   "merchant": "Laptop.bg"
   },
   {
    "id": "eshop:PER.516978",
@@ -3097,9 +3097,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": null,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 156.95,
+   "merchant": "Vexio"
   },
   {
    "id": "eshop:PER.607011",
@@ -3250,9 +3250,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 290.12,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "eshop:PER.606819",
@@ -3290,8 +3290,8 @@
    "lengthMm": 232.0,
    "minPsu": 450,
    "shipping": 0.0,
-   "total": 289.08,
-   "merchant": "EasyOffers"
+   "total": 287.0,
+   "merchant": "Intecs"
   },
   {
    "id": "bestprice:2158809011",
@@ -3704,9 +3704,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 359.56,
+   "merchant": "Best-offer"
   },
   {
    "id": "eshop:PER.666451",
@@ -5968,9 +5968,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 242.0,
    "minPsu": 600,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 499.51,
+   "merchant": "Best-offer"
   },
   {
    "id": "bestprice:2159383580",
@@ -6044,9 +6044,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 270.0,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 577.59,
+   "merchant": "evomag"
   },
   {
    "id": "shopflix:SF-13934081",
@@ -6216,9 +6216,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 267.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 3750.16,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-07286865",
@@ -9749,9 +9749,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 220.5,
    "minPsu": 600,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 620.25,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "skroutz:60161177",
@@ -13012,9 +13012,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 291.9,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 986.79,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "bestprice:2160617918",
@@ -22160,9 +22160,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 234.92,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-200264789",
@@ -22975,9 +22975,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 3817.52,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2164532311",
@@ -23368,9 +23368,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 5495.76,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-202599447",
@@ -24516,9 +24516,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 143.9,
+   "merchant": "DiogeniStore"
   },
   {
    "id": "skroutz:43909791",
@@ -24668,9 +24668,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": null,
    "minPsu": 400,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 154.6,
+   "merchant": "JAR Computers"
   },
   {
    "id": "bestprice:2156215315",
@@ -24973,8 +24973,8 @@
    "lengthMm": 155.0,
    "minPsu": 400,
    "shipping": 0.0,
-   "total": 284.63,
-   "merchant": "evomag"
+   "total": 288.03,
+   "merchant": "Vexio"
   },
   {
    "id": "shopflix:SF-12777587",
@@ -25067,9 +25067,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 260.0,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 986.9,
+   "merchant": "Getters"
   },
   {
    "id": "bestprice:2157424168",
@@ -25144,9 +25144,9 @@
    "drop": 4,
    "lengthMm": 340.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1066.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-10783101",
@@ -25730,9 +25730,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 274.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 2283.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-105429637",
@@ -27288,9 +27288,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 288.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 866.14,
+   "merchant": "Visionstudio"
   },
   {
    "id": "bestprice:2160440767",
@@ -28619,9 +28619,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": 289.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1079.9,
+   "merchant": "TechLamb"
   },
   {
    "id": "eshop:PER.260080",
@@ -30697,9 +30697,9 @@
    "scrapedAt": "2026-12-15T04:07:10+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 897.75,
+   "merchant": "T support"
   },
   {
    "id": "bestprice:2157033893",
