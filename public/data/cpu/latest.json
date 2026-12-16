@@ -5765,7 +5765,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-16T01:16:52+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 125,
    "shipping": 0.0,
    "total": 238.9,
    "merchant": "e-shop.gr"
@@ -5785,7 +5785,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-16T01:16:52+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -5805,7 +5805,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-16T01:16:52+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -5824,8 +5824,8 @@
    "packaging": null,
    "igpu": false,
    "scrapedAt": "2026-12-16T01:33:35+00:00",
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": false,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -5845,7 +5845,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-16T01:16:52+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 125,
    "shipping": 0.0,
    "total": 264.93,
    "merchant": "e-shop.gr"
@@ -5865,7 +5865,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-16T01:33:35+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -5885,7 +5885,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-16T01:16:52+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -5905,7 +5905,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-16T01:16:52+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -19318,7 +19318,7 @@
    "packaging": null,
    "igpu": true,
    "scrapedAt": "2026-12-16T01:33:35+00:00",
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 120,
    "shipping": null,
    "total": null,
@@ -20146,7 +20146,7 @@
    "packaging": null,
    "igpu": true,
    "scrapedAt": "2026-12-16T01:33:35+00:00",
-   "coolerIncluded": null,
+   "coolerIncluded": true,
    "tdp": 65,
    "shipping": null,
    "total": null,
