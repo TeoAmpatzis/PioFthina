@@ -7995,9 +7995,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": true,
-   "shipping": 4.5,
-   "total": 229.6,
-   "merchant": "Quickshop"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "shopflix:SF-105161953",
@@ -9680,9 +9680,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": true,
-   "shipping": 0.0,
-   "total": 114.1,
-   "merchant": "PcLoot"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2160642256",
@@ -15522,9 +15522,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": true,
-   "shipping": 4.5,
-   "total": 316.46,
-   "merchant": "Quickshop"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:63929209",
@@ -17367,9 +17367,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": null,
-   "shipping": 0.0,
-   "total": 1199.0,
-   "merchant": "Plaisio"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2163830902",
@@ -18445,9 +18445,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 26.77,
+   "merchant": "ForIT"
   },
   {
    "id": "bestprice:2159584215",
@@ -18502,9 +18502,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": null,
-   "shipping": 2.9,
-   "total": 33.38,
-   "merchant": "Buychoice"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2163086300",
@@ -19300,9 +19300,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 74.1,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-03960530",
@@ -19338,9 +19338,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 90.03,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-103151825",
@@ -20155,9 +20155,9 @@
    "formFactor": "SFX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 57.96,
+   "merchant": "Dexter"
   },
   {
    "id": "skroutz:42379933",
@@ -21448,9 +21448,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": null,
-   "shipping": 2.9,
-   "total": 34.0,
-   "merchant": "Buychoice"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2159939163",
@@ -21771,9 +21771,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 20.77,
+   "merchant": "My24shop"
   },
   {
    "id": "bestprice:2160827070",
@@ -21980,9 +21980,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": null,
-   "shipping": 4.0,
-   "total": 22.1,
-   "merchant": "eTexnologia"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2159905018",
@@ -23742,9 +23742,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": null,
-   "shipping": 2.9,
-   "total": 21.73,
-   "merchant": "Buychoice"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2156058988",
@@ -26119,9 +26119,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 90.9,
+   "merchant": "Getters"
   },
   {
    "id": "bestprice:2154595449",
@@ -26309,9 +26309,9 @@
    "formFactor": "Flex",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 149.55,
+   "merchant": "Dexter"
   },
   {
    "id": "bestprice:2156479489",
@@ -32564,9 +32564,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": null,
-   "shipping": 4.5,
-   "total": 28.38,
-   "merchant": "Quickshop"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:69113422",
@@ -33573,9 +33573,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": null,
-   "shipping": 4.5,
-   "total": 70.77,
-   "merchant": "Quickshop"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2162691584",
@@ -36008,9 +36008,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 37.4,
+   "merchant": "DiogeniStore"
   },
   {
    "id": "bestprice:2160309734",
@@ -42206,9 +42206,9 @@
    "formFactor": "SFX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": null,
-   "shipping": 0.0,
-   "total": 140.2,
-   "merchant": "PcLoot"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "shopflix:SF-10736542",
@@ -42263,9 +42263,9 @@
    "formFactor": "SFX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 169.95,
+   "merchant": "Best-offer"
   },
   {
    "id": "bestprice:2156177902",
@@ -42282,9 +42282,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": null,
-   "shipping": 6.0,
-   "total": 185.33,
-   "merchant": "MobileHub"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "eshop:PER.645583",
@@ -42545,9 +42545,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 44.62,
+   "merchant": "ForIT"
   },
   {
    "id": "bestprice:2159837357",
@@ -50870,9 +50870,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 68.91,
+   "merchant": "Shop13"
   },
   {
    "id": "bestprice:2160191501",
@@ -55400,9 +55400,9 @@
    "formFactor": "SFX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 110.99,
+   "merchant": "My24shop"
   },
   {
    "id": "shopflix:SF-100055082",
@@ -59362,9 +59362,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 53.86,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:63014352",
@@ -59950,9 +59950,9 @@
    "scrapedAt": "2026-12-17T10:18:01+00:00",
    "atx3": null,
    "drop": 24,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 65.23,
+   "merchant": "Laptop.bg"
   },
   {
    "id": "skroutz:64892924",
@@ -59988,9 +59988,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-17T09:59:37+00:00",
    "atx3": true,
-   "shipping": 6.0,
-   "total": 73.08,
-   "merchant": "MobileHub"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:68241613",

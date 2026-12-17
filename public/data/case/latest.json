@@ -834,9 +834,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 51.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-202258970",
@@ -996,9 +996,9 @@
    "bays35": 2,
    "bays25": 4,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 68.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-202569239",
@@ -1644,9 +1644,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 77.79,
+   "merchant": "Dragtek"
   },
   {
    "id": "skroutz:55431454",
@@ -12302,9 +12302,9 @@
    "bays35": null,
    "bays25": null,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 75.15,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-106131569",
@@ -13653,9 +13653,9 @@
    "bays35": null,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 148.42,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-103685430",
@@ -13923,9 +13923,9 @@
    "bays35": null,
    "bays25": null,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 514.59,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-203638358",
@@ -13977,9 +13977,9 @@
    "bays35": null,
    "bays25": 2,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 210.49,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-105908974",
@@ -14058,9 +14058,9 @@
    "bays35": null,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 145.36,
+   "merchant": "Agmia"
   },
   {
    "id": "shopflix:SF-203148732",
@@ -14112,9 +14112,9 @@
    "bays35": null,
    "bays25": 1,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 239.18,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-105994563",
@@ -14166,9 +14166,9 @@
    "bays35": null,
    "bays25": 1,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 285.27,
+   "merchant": "Agmia"
   },
   {
    "id": "shopflix:SF-203566058",
@@ -14221,9 +14221,9 @@
    "bays35": null,
    "bays25": 1,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 196.47,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-106050769",
@@ -15794,9 +15794,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 64.45,
+   "merchant": "Visionstudio"
   },
   {
    "id": "bestprice:2155537178",
@@ -16415,9 +16415,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.5,
+   "total": 52.9,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:70061154",
@@ -16982,9 +16982,9 @@
    "bays35": 2,
    "bays25": null,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 87.12,
+   "merchant": "Smart PC"
   },
   {
    "id": "shopflix:SF-203339998",
@@ -19198,9 +19198,9 @@
    "bays35": 2,
    "bays25": 3,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 231.47,
+   "merchant": "Agmia"
   },
   {
    "id": "shopflix:SF-200470702",
@@ -25791,9 +25791,9 @@
    "bays35": null,
    "bays25": null,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 58.45,
+   "merchant": "Allaboutoffice"
   },
   {
    "id": "bestprice:2163502715",
@@ -40188,9 +40188,9 @@
    "bays35": 5,
    "bays25": 6,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 136.5,
+   "merchant": "Techsupport"
   },
   {
    "id": "bestprice:2155829988",
@@ -43051,9 +43051,9 @@
    "bays35": null,
    "bays25": 2,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 160.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-106050763",
@@ -45400,9 +45400,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 111.88,
+   "merchant": "Agmia"
   },
   {
    "id": "shopflix:SF-202518937",
@@ -46948,9 +46948,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 82.5,
+   "merchant": "Techsupport"
   },
   {
    "id": "shopflix:SF-202496730",
@@ -47164,9 +47164,9 @@
    "bays35": 3,
    "bays25": 6,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 226.77,
+   "merchant": "E-gate"
   },
   {
    "id": "skroutz:36807597",
@@ -49528,9 +49528,9 @@
    "bays35": null,
    "bays25": 1,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 8473.76,
+   "merchant": "Dragtek"
   },
   {
    "id": "skroutz:46232381",
@@ -60657,9 +60657,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 138.57,
+   "merchant": "Visionstudio"
   },
   {
    "id": "bestprice:2163592725",
@@ -68790,9 +68790,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 54.14,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:55033256",
@@ -72155,9 +72155,9 @@
    "bays35": 2,
    "bays25": 3,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 120.38,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-203557098",
@@ -73827,9 +73827,9 @@
    "bays35": 2,
    "bays25": 3,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 96.74,
+   "merchant": "Cosmo-market"
   },
   {
    "id": "bestprice:2165176982",
@@ -74286,9 +74286,9 @@
    "bays35": 1,
    "bays25": null,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 52.0,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-203157409",
@@ -78390,8 +78390,8 @@
    "bays35": 1,
    "bays25": 3,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
+   "shipping": 0.0,
+   "total": 130.81,
    "merchant": null
   },
   {
@@ -79524,9 +79524,9 @@
    "bays35": 2,
    "bays25": 4,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 111.11,
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2159788074",
@@ -82715,9 +82715,9 @@
    "bays35": 2,
    "bays25": null,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 63.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-203105830",
@@ -83120,9 +83120,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 76.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-202364380",
@@ -83255,9 +83255,9 @@
    "bays35": 2,
    "bays25": 1,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 144.09,
+   "merchant": "Agmia"
   },
   {
    "id": "shopflix:SF-203546849",
@@ -85967,9 +85967,9 @@
    "bays35": 4,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 339.5,
+   "merchant": "Msystems"
   },
   {
    "id": "shopflix:SF-01293025",
@@ -86164,9 +86164,9 @@
      ]
     }
    ],
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 191.42,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-203385490",
@@ -88988,9 +88988,9 @@
    "bays35": 2,
    "bays25": null,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 70.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-106989039",
@@ -90716,9 +90716,9 @@
    "bays35": 6,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 325.0,
+   "merchant": "PriveShop"
   },
   {
    "id": "bestprice:2160677395",
@@ -94702,9 +94702,9 @@
      ]
     }
    ],
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 196.54,
+   "merchant": "evomag"
   },
   {
    "id": "bestprice:2159469935",
@@ -100718,9 +100718,9 @@
    "bays35": 2,
    "bays25": 4,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 79.81,
+   "merchant": "evomag"
   },
   {
    "id": "shopflix:SF-203081287",
@@ -101231,9 +101231,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 206.92,
+   "merchant": "evomag"
   },
   {
    "id": "skroutz:38489868",
@@ -102177,9 +102177,9 @@
    "bays35": 2,
    "bays25": 3,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 38.93,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:63063080",
@@ -102393,9 +102393,9 @@
    "bays35": 2,
    "bays25": 1,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.5,
+   "total": 71.15,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:69208477",
@@ -102474,9 +102474,9 @@
    "bays35": null,
    "bays25": null,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 76.86,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-203259132",
@@ -102636,9 +102636,9 @@
    "bays35": 2,
    "bays25": null,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 65.5,
+   "merchant": "Tetrabyte"
   },
   {
    "id": "skroutz:69404209",
@@ -108200,9 +108200,9 @@
    "bays35": 2,
    "bays25": 6,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 129.95,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-203558712",
@@ -111062,9 +111062,9 @@
    "bays35": 2,
    "bays25": 3,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 73.18,
+   "merchant": "Visionstudio"
   },
   {
    "id": "skroutz:5028454",
@@ -112413,9 +112413,9 @@
    "bays35": null,
    "bays25": 3,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 43.4,
+   "merchant": "PriveShop"
   },
   {
    "id": "bestprice:2160162559",
@@ -113115,9 +113115,9 @@
    "bays35": null,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 141.15,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2155747652",
@@ -154184,9 +154184,9 @@
    "bays35": 1,
    "bays25": 1,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 81.0,
+   "merchant": "Techsupport"
   },
   {
    "id": "bestprice:2164735284",
@@ -155534,9 +155534,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.5,
+   "total": 32.41,
+   "merchant": "E-gate"
   },
   {
    "id": "bestprice:2164514094",
@@ -182255,9 +182255,9 @@
    "bays35": 2,
    "bays25": 1,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 66.8,
+   "merchant": "Smart PC"
   },
   {
    "id": "skroutz:65863213",
@@ -196102,9 +196102,9 @@
      "size": 120
     }
    ],
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 83.48,
+   "merchant": "Globi"
   },
   {
    "id": "shopflix:SF-04844192",
@@ -198893,9 +198893,9 @@
    "bays35": 1,
    "bays25": 1,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 135.6,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-201057714",
@@ -203525,9 +203525,9 @@
    "bays35": 2,
    "bays25": 3,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.5,
+   "total": 61.97,
+   "merchant": "Laptop.bg"
   },
   {
    "id": "bestprice:2160887518",
@@ -203822,8 +203822,8 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
+   "shipping": 4.5,
+   "total": 46.09,
    "merchant": null
   },
   {
@@ -204173,9 +204173,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 108.33,
+   "merchant": "TowerShop"
   },
   {
    "id": "shopflix:SF-200129320",
@@ -205631,9 +205631,9 @@
    "bays35": null,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 37.5,
+   "merchant": "Intecs"
   },
   {
    "id": "skroutz:28323199",
@@ -206442,9 +206442,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 85.34,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:51886675",
@@ -206550,9 +206550,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 78.95,
+   "merchant": "Laptop.bg"
   },
   {
    "id": "skroutz:62727206",
@@ -208116,9 +208116,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 102.09,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-106050817",
@@ -208495,9 +208495,9 @@
    "bays35": 2,
    "bays25": 4,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 210.22,
+   "merchant": "Dragtek"
   },
   {
    "id": "shopflix:SF-203534573",
