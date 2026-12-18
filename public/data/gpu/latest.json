@@ -3155,9 +3155,9 @@
    "scrapedAt": "2026-12-18T07:05:09+00:00",
    "lengthMm": null,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 150.73,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-105201010",
@@ -3270,9 +3270,9 @@
    "scrapedAt": "2026-12-18T07:05:09+00:00",
    "lengthMm": 195.0,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 176.22,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-102762149",
@@ -3347,7 +3347,7 @@
    "lengthMm": null,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 239.68,
+   "total": 240.52,
    "merchant": "Ovolt"
   },
   {
@@ -6655,7 +6655,7 @@
    "lengthMm": 267.0,
    "minPsu": 750,
    "shipping": 0.0,
-   "total": 4136.7,
+   "total": 4136.62,
    "merchant": "EasyOffers"
   },
   {
@@ -7677,7 +7677,7 @@
    "lengthMm": 262.1,
    "minPsu": 550,
    "shipping": 0.0,
-   "total": 576.19,
+   "total": 579.63,
    "merchant": "OC Tech"
   },
   {
@@ -23151,9 +23151,9 @@
    "scrapedAt": "2026-12-18T07:05:09+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1264.41,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-201700671",
@@ -31516,9 +31516,9 @@
    "scrapedAt": "2026-12-18T07:05:09+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 952.87,
+   "merchant": "T support"
   },
   {
    "id": "skroutz:33491233",
