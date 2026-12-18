@@ -86,8 +86,8 @@ for (const [w, h] of [[360, 780], [1440, 900]] as const)
       await expect(card(page)).toHaveCount(1);
       await box(page, 'gpu', gpus[0]).check();
       const hit = await page.locator(`[data-list-item="gpu/${gpus[0]}"] .list-check`).boundingBox();
-      if (w < 768) expect(hit!.width).toBeGreaterThanOrEqual(44);
-      expect(hit!.height).toBeGreaterThanOrEqual(44);
+      if (w < 768) expect(hit!.width).toBeGreaterThanOrEqual(43.99); // sub-pixel rounding, see 21bbe7b1
+      expect(hit!.height).toBeGreaterThanOrEqual(43.99);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
       const cardBox = await card(page).boundingBox();
       expect(cardBox!.x + cardBox!.width).toBeLessThanOrEqual(w + 0.5);

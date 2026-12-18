@@ -119,7 +119,8 @@ const F = {
     ram: P('DDR5 64GB', '^DDR5 64GB \\(2×32GB\\) (6400|6000|5600)MHz', { sort: 'price', fallback: '^DDR5 64GB \\(2×32GB\\)' }),
     gpu: P('5070 Ti', 'RTX 5070 ?Ti', { sort: 'price' }),
     cooler: P('Phantom Spirit 120 SE', 'Phantom Spirit 120 SE', { sort: 'price' }), // the SE is 154 mm; the plain 120 and the EVO are 157 mm and do not fit this case
-    storage: P('2TB', '(SN7100|990 Pro|NV3) 2TB', { sort: 'price', fallback: 'NVMe' }),
+    // The bare "2TB" search lists HDDs first (gate run 2026-12-16 found no NVMe), so name the drives in the query.
+    storage: P('SN7100 2TB', '(SN7100|990 Pro|NV3) 2TB', { sort: 'price', fallbackQuery: 'NV3 2TB', fallback: 'NV3 2TB' }),
     case: P('North XL RC', '^Fractal Design North XL RC( \\||$)'),
     psu: P('850W', '850W Gold', { sort: 'price' }),
     fan: { skip: true },
