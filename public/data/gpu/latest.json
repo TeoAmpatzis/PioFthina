@@ -727,9 +727,9 @@
    "scrapedAt": "2026-12-18T01:03:17+00:00",
    "lengthMm": null,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 110.3,
+   "merchant": "Shop13"
   },
   {
    "id": "eshop:PER.513970",
@@ -1461,9 +1461,9 @@
    "drop": 10,
    "lengthMm": null,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 39.74,
+   "merchant": "Shop13"
   },
   {
    "id": "shopflix:SF-203726418",
@@ -3155,9 +3155,9 @@
    "scrapedAt": "2026-12-18T01:03:17+00:00",
    "lengthMm": null,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 150.73,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-105201010",
@@ -3270,9 +3270,9 @@
    "scrapedAt": "2026-12-18T01:03:17+00:00",
    "lengthMm": 195.0,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 176.22,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-102762149",
@@ -4352,9 +4352,9 @@
    "scrapedAt": "2026-12-18T01:03:17+00:00",
    "lengthMm": 191.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 324.9,
+   "merchant": "TechLamb"
   },
   {
    "id": "skroutz:64195211",
@@ -6559,9 +6559,9 @@
    "scrapedAt": "2026-12-18T01:03:17+00:00",
    "lengthMm": 330.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 743.27,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-10782904",
@@ -25637,9 +25637,9 @@
    "scrapedAt": "2026-12-18T01:03:17+00:00",
    "lengthMm": 155.0,
    "minPsu": 400,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 288.18,
+   "merchant": "Vexio"
   },
   {
    "id": "shopflix:SF-12777587",
@@ -28977,9 +28977,9 @@
    "scrapedAt": "2026-12-18T01:03:17+00:00",
    "lengthMm": 304.0,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 811.9,
+   "merchant": "TechLamb"
   },
   {
    "id": "bestprice:2164094712",
