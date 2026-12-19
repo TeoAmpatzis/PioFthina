@@ -5451,7 +5451,7 @@
    "scrapedAt": "2026-12-19T06:48:50+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 129.53,
+   "total": 130.02,
    "merchant": null
   },
   {
@@ -14394,7 +14394,7 @@
    "scrapedAt": "2026-12-19T06:48:50+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 124.18,
+   "total": 124.11,
    "merchant": "evomag"
   },
   {
@@ -14584,7 +14584,7 @@
    "scrapedAt": "2026-12-19T06:48:50+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 131.01,
+   "total": 130.93,
    "merchant": "evomag"
   },
   {
@@ -17411,9 +17411,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-19T06:48:50+00:00",
    "atx3": true,
-   "shipping": 0.0,
-   "total": 531.09,
-   "merchant": "Laptop.bg"
+   "shipping": 7.9,
+   "total": 517.19,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-105588799",
@@ -21645,7 +21645,7 @@
    "scrapedAt": "2026-12-19T06:48:50+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 36.82,
+   "total": 36.78,
    "merchant": "Vexio"
   },
   {
@@ -30337,9 +30337,9 @@
    "formFactor": "SFX",
    "scrapedAt": "2026-12-19T06:48:50+00:00",
    "atx3": null,
-   "shipping": 0.0,
-   "total": 93.99,
-   "merchant": "Visionstudio"
+   "shipping": 5.0,
+   "total": 88.84,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-105219495",
@@ -32381,7 +32381,7 @@
    "scrapedAt": "2026-12-19T06:48:50+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 37.24,
+   "total": 37.21,
    "merchant": "INTERLINK COMPUTER SHOP"
   },
   {
@@ -60660,7 +60660,7 @@
    "scrapedAt": "2026-12-19T06:48:50+00:00",
    "atx3": null,
    "shipping": 3.5,
-   "total": 52.36,
+   "total": 52.55,
    "merchant": null
   },
   {
@@ -61784,7 +61784,7 @@
    "scrapedAt": "2026-12-19T06:48:50+00:00",
    "atx3": null,
    "shipping": 3.5,
-   "total": 76.12,
+   "total": 76.4,
    "merchant": null
   },
   {
