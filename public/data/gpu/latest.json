@@ -462,8 +462,8 @@
    "lengthMm": 249.0,
    "minPsu": 600,
    "shipping": 0.0,
-   "total": 349.74,
-   "merchant": "Best-offer"
+   "total": 349.9,
+   "merchant": "TechLamb"
   },
   {
    "id": "shopflix:SF-105150954",
@@ -576,8 +576,8 @@
    "lengthMm": 167.0,
    "minPsu": 300,
    "shipping": 0.0,
-   "total": 97.17,
-   "merchant": "Smartcell"
+   "total": 97.18,
+   "merchant": "OC Tech"
   },
   {
    "id": "bestprice:2155065896",
@@ -613,9 +613,9 @@
    "scrapedAt": "2026-12-19T06:43:51+00:00",
    "lengthMm": 230.0,
    "minPsu": null,
-   "shipping": 0.0,
-   "total": 102.8,
-   "merchant": "PcLoot"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "shopflix:SF-12777306",
@@ -728,7 +728,7 @@
    "lengthMm": 230.0,
    "minPsu": 300,
    "shipping": 0.0,
-   "total": 107.98,
+   "total": 108.68,
    "merchant": "Best-offer"
   },
   {
@@ -1673,8 +1673,8 @@
    "lengthMm": null,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 37.5,
-   "merchant": "Techhive"
+   "total": 43.45,
+   "merchant": "T support"
   },
   {
    "id": "skroutz:53855060",
@@ -1958,7 +1958,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 2.5,
-   "total": 72.86,
+   "total": 73.52,
    "merchant": "Shop13"
   },
   {
@@ -2377,7 +2377,7 @@
    "lengthMm": 145.0,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 57.0,
+   "total": 57.1,
    "merchant": "Techhive"
   },
   {
@@ -3155,9 +3155,9 @@
    "scrapedAt": "2026-12-19T06:55:31+00:00",
    "lengthMm": null,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 150.98,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-105201010",
@@ -3270,9 +3270,9 @@
    "scrapedAt": "2026-12-19T06:55:31+00:00",
    "lengthMm": 195.0,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 176.5,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-102762149",
@@ -6312,8 +6312,8 @@
    "lengthMm": 242.0,
    "minPsu": 600,
    "shipping": 0.0,
-   "total": 451.33,
-   "merchant": "Smartcell"
+   "total": 453.92,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-105325393",
@@ -6369,8 +6369,8 @@
    "lengthMm": 270.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 551.21,
-   "merchant": "Wise Choice"
+   "total": 549.32,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-13934081",
@@ -6691,7 +6691,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 1691.57,
+   "total": 1687.94,
    "merchant": "OC Tech"
   },
   {
@@ -7087,7 +7087,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 5617.98,
+   "total": 5618.51,
    "merchant": "ForIT"
   },
   {
@@ -7201,7 +7201,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 5718.94,
+   "total": 5708.87,
    "merchant": "ForIT"
   },
   {
@@ -7313,7 +7313,7 @@
    "lengthMm": 145.0,
    "minPsu": 550,
    "shipping": 0.0,
-   "total": 493.56,
+   "total": 493.26,
    "merchant": "evomag"
   },
   {
@@ -17350,7 +17350,7 @@
    "lengthMm": 303.5,
    "minPsu": 850,
    "shipping": 0.0,
-   "total": 2040.79,
+   "total": 2036.79,
    "merchant": "Agorase.Online"
   },
   {
@@ -22429,8 +22429,8 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 1463.61,
-   "merchant": "Techstores"
+   "total": 1462.65,
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-201926506",
@@ -22506,7 +22506,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 228.98,
+   "total": 228.96,
    "merchant": "JAR Computers"
   },
   {
@@ -22924,7 +22924,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 1955.81,
+   "total": 1956.56,
    "merchant": "Visionstudio"
   },
   {
@@ -24975,8 +24975,8 @@
    "lengthMm": null,
    "minPsu": 450,
    "shipping": 0.0,
-   "total": 127.4,
-   "merchant": "Smartcell"
+   "total": 128.15,
+   "merchant": "OC Tech"
   },
   {
    "id": "bestprice:2159144780",
@@ -25316,9 +25316,9 @@
    "scrapedAt": "2026-12-19T06:55:31+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 203.4,
+   "merchant": "Quickshop"
   },
   {
    "id": "bestprice:2164208220",
@@ -25602,7 +25602,7 @@
    "lengthMm": 260.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 985.9,
+   "total": 989.9,
    "merchant": "Getters"
   },
   {
@@ -26340,8 +26340,8 @@
    "lengthMm": 244.0,
    "minPsu": 450,
    "shipping": 0.0,
-   "total": 654.0,
-   "merchant": "Intecs"
+   "total": 654.8,
+   "merchant": "Laptop.bg"
   },
   {
    "id": "shopflix:SF-106769852",
@@ -31268,7 +31268,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 673.77,
+   "total": 673.62,
    "merchant": "Vexio"
   },
   {
