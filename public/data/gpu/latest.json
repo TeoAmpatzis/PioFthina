@@ -3155,9 +3155,9 @@
    "scrapedAt": "2026-12-19T19:41:33+00:00",
    "lengthMm": null,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 151.9,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-105201010",
@@ -3270,9 +3270,9 @@
    "scrapedAt": "2026-12-19T19:41:33+00:00",
    "lengthMm": 195.0,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 177.58,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-102762149",
@@ -3309,7 +3309,7 @@
    "lengthMm": null,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 240.52,
+   "total": 240.0,
    "merchant": "Ovolt"
   },
   {
@@ -3461,9 +3461,9 @@
    "scrapedAt": "2026-12-19T19:41:33+00:00",
    "lengthMm": 232.0,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 286.93,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-100099307",
@@ -22791,9 +22791,9 @@
    "scrapedAt": "2026-12-19T19:41:33+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1249.34,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-201700671",
@@ -24994,9 +24994,9 @@
    "scrapedAt": "2026-12-19T19:41:33+00:00",
    "lengthMm": null,
    "minPsu": 400,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 154.6,
+   "merchant": "JAR Computers"
   },
   {
    "id": "bestprice:2156215315",
@@ -25108,9 +25108,9 @@
    "scrapedAt": "2026-12-19T19:41:33+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 203.4,
+   "merchant": "Quickshop"
   },
   {
    "id": "bestprice:2164208220",
@@ -25450,9 +25450,9 @@
    "scrapedAt": "2026-12-19T19:41:33+00:00",
    "lengthMm": 340.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1097.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-10783101",
@@ -25507,9 +25507,9 @@
    "scrapedAt": "2026-12-19T19:41:33+00:00",
    "lengthMm": 241.0,
    "minPsu": 600,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 460.14,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-12327914",
@@ -26208,8 +26208,8 @@
    "lengthMm": 200.0,
    "minPsu": 500,
    "shipping": 0.0,
-   "total": 772.0,
-   "merchant": "Hitechstore"
+   "total": 764.79,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "eshop:PER.261086",
