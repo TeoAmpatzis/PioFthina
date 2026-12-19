@@ -967,9 +967,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 130.92,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-107057543",
@@ -1268,9 +1268,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 96.19,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-200075408",
@@ -1698,9 +1698,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 71.62,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-201567806",
@@ -1870,9 +1870,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 88.58,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-202905607",
@@ -4274,8 +4274,8 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 93.23,
-   "merchant": "EasyOffers"
+   "total": 90.51,
+   "merchant": "Smart PC"
   },
   {
    "id": "shopflix:SF-202517512",
@@ -6248,9 +6248,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 185.65,
+   "merchant": "Eshopexpress"
   },
   {
    "id": "shopflix:SF-104769901",
@@ -9003,9 +9003,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 155.76,
+   "merchant": "JAR Computers"
   },
   {
    "id": "shopflix:SF-202562686",
@@ -9906,9 +9906,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 140.36,
+   "merchant": "Gplay"
   },
   {
    "id": "shopflix:SF-202497051",
@@ -10766,9 +10766,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 169.93,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-202497032",
@@ -13823,9 +13823,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 150.85,
+   "merchant": "Best-offer"
   },
   {
    "id": "eshop:PER.260234",
@@ -17221,9 +17221,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 92.28,
+   "merchant": "Smartcell"
   },
   {
    "id": "shopflix:SF-202487324",
@@ -18598,9 +18598,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1004.64,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-105979090",
@@ -20312,9 +20312,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1209.17,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-102861239",
@@ -20914,9 +20914,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 7.0,
+   "total": 224.32,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-201045081",
@@ -22021,9 +22021,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 403.04,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-201323376",
@@ -22193,9 +22193,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 341.12,
+   "merchant": "Visionstudio"
   },
   {
    "id": "bestprice:2164147946",
@@ -23091,9 +23091,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 177.43,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-08840689",
@@ -25778,9 +25778,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 133.0,
+   "merchant": "Intecs"
   },
   {
    "id": "shopflix:SF-200669204",
@@ -27563,9 +27563,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 60.32,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-102710679",
@@ -28212,9 +28212,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 181.79,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-201541453",
@@ -28557,9 +28557,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 128.61,
+   "merchant": "evomag"
   },
   {
    "id": "shopflix:SF-10517528",
@@ -29236,9 +29236,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 96.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-202532669",
@@ -29322,9 +29322,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 129.55,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-202498198",
@@ -30949,9 +30949,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 191.58,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-200904357",
@@ -31207,9 +31207,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 233.22,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-202497344",
@@ -32239,9 +32239,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 128.87,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-200111763",
@@ -33486,9 +33486,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 96.78,
+   "merchant": "Shop13"
   },
   {
    "id": "shopflix:SF-00062545",
@@ -33873,9 +33873,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 143.83,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-202530331",
@@ -34303,9 +34303,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 122.12,
+   "merchant": "Smart PC"
   },
   {
    "id": "bestprice:2158990646",
@@ -34432,9 +34432,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 169.99,
+   "merchant": "Noeba"
   },
   {
    "id": "shopflix:SF-07054279",
@@ -34562,8 +34562,8 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 159.0,
-   "merchant": "Websupplies"
+   "total": 167.9,
+   "merchant": "Globi"
   },
   {
    "id": "shopflix:SF-09519821",
@@ -35809,7 +35809,7 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 152.55,
+   "total": 156.35,
    "merchant": "ForIT"
   },
   {
@@ -36152,9 +36152,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 141.77,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-201037399",
@@ -37141,9 +37141,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 133.33,
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2164014699",
@@ -37227,9 +37227,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 144.13,
+   "merchant": "Smartcell"
   },
   {
    "id": "shopflix:SF-202497063",
@@ -38216,9 +38216,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 132.99,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-102710685",
@@ -39377,9 +39377,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 116.86,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-102710667",
@@ -39850,9 +39850,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 80.5,
+   "merchant": "Intecs"
   },
   {
    "id": "bestprice:2159402335",
@@ -40452,9 +40452,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 118.94,
+   "merchant": "ForIT"
   },
   {
    "id": "bestprice:2164014943",
@@ -42301,9 +42301,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 135.23,
+   "merchant": "Smartcell"
   },
   {
    "id": "shopflix:SF-102710671",
@@ -42430,9 +42430,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 112.18,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-102710669",
@@ -42645,9 +42645,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 203.87,
+   "merchant": "Ovolt"
   },
   {
    "id": "bestprice:2158252361",
@@ -44839,8 +44839,8 @@
    "rgbHeader": null,
    "clearCmos": true,
    "shipping": 0.0,
-   "total": 1240.72,
-   "merchant": "Best-offer"
+   "total": 1240.79,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "shopflix:SF-102710657",
@@ -45484,9 +45484,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 339.5,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-202553426",
@@ -45785,9 +45785,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 633.83,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-104258641",
@@ -47940,9 +47940,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 202.9,
+   "merchant": "TechLamb"
   },
   {
    "id": "shopflix:SF-14081759",
@@ -48367,9 +48367,9 @@
    "boardRgb": true,
    "rgbHeader": null,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 375.81,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-104839225",
@@ -50116,9 +50116,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 148.2,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-00062555",
@@ -50245,9 +50245,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 169.76,
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-19141502",
@@ -50460,9 +50460,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 278.25,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-07054288",
@@ -52697,9 +52697,9 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 220.83,
+   "merchant": "evomag"
   },
   {
    "id": "shopflix:SF-07731022",
@@ -52998,9 +52998,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 7.0,
+   "total": 270.25,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-104954506",
@@ -115581,9 +115581,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 185.78,
+   "merchant": "Smartcell"
   },
   {
    "id": "shopflix:SF-19634660",
@@ -116012,9 +116012,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 234.17,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-201380737",
@@ -117336,9 +117336,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 103.4,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-200134669",
@@ -117665,9 +117665,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 158.75,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-200468213",
@@ -118396,9 +118396,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 207.05,
+   "merchant": "Vexio"
   },
   {
    "id": "shopflix:SF-201298104",
@@ -118826,9 +118826,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 134.9,
+   "merchant": "Dexter"
   },
   {
    "id": "bestprice:2163368472",
@@ -118955,9 +118955,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 168.04,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-200956951",
