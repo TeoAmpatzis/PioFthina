@@ -2452,9 +2452,9 @@
    "scrapedAt": "2026-12-20T02:23:25+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 78.3,
+   "merchant": "Laptop.bg"
   },
   {
    "id": "eshop:PER.516978",
@@ -3251,9 +3251,9 @@
    "scrapedAt": "2026-12-20T02:23:25+00:00",
    "lengthMm": 195.0,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 177.58,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-102762149",
@@ -23619,8 +23619,8 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 5494.76,
-   "merchant": "TerraShop"
+   "total": 5495.76,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-202599447",
@@ -25318,8 +25318,8 @@
    "lengthMm": 155.0,
    "minPsu": 400,
    "shipping": 0.0,
-   "total": 262.51,
-   "merchant": "OC Tech"
+   "total": 262.44,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-12777587",
@@ -28488,8 +28488,8 @@
    "lengthMm": 304.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 811.9,
-   "merchant": "TechLamb"
+   "total": 808.44,
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-201571167",

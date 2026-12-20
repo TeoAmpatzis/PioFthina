@@ -7989,9 +7989,9 @@
    "connector": "3-pin",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 1.9,
-   "total": 4.98,
-   "merchant": "e-Gate"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:32623220",
@@ -12570,9 +12570,9 @@
    "connector": "3-pin",
    "airflowCfm": 23.4,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 31.96,
+   "merchant": "Agmia"
   },
   {
    "id": "shopflix:SF-103282518",
@@ -15876,9 +15876,9 @@
    "connector": null,
    "airflowCfm": 85.0,
    "pressureMm": 4.5,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 100.75,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-203357487",
@@ -18816,9 +18816,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 2.9,
-   "total": 19.66,
-   "merchant": "Buychoice"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2160799567",
@@ -22123,9 +22123,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 68.0,
    "pressureMm": 2.2,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 25.61,
+   "merchant": "Agmia"
   },
   {
    "id": "shopflix:SF-106084401",
@@ -22189,9 +22189,9 @@
    "connector": null,
    "airflowCfm": null,
    "pressureMm": 1.82,
-   "shipping": 3.0,
-   "total": 12.82,
-   "merchant": "My24shop"
+   "shipping": 3.5,
+   "total": 14.87,
+   "merchant": "PIC Computer"
   },
   {
    "id": "shopflix:SF-202125636",
@@ -22255,9 +22255,9 @@
    "connector": null,
    "airflowCfm": null,
    "pressureMm": 1.09,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 12.81,
+   "merchant": "Portal2Shop"
   },
   {
    "id": "bestprice:2160547105",
@@ -22585,9 +22585,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 76.5,
    "pressureMm": 2.3,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 29.77,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-10387380",
@@ -22981,9 +22981,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 47.2,
    "pressureMm": 1.6,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 61.67,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:40974418",
@@ -23048,7 +23048,7 @@
    "airflowCfm": 59.51,
    "pressureMm": 2.53,
    "shipping": 2.5,
-   "total": 19.96,
+   "total": 20.12,
    "merchant": "Vexio"
   },
   {
@@ -26222,9 +26222,9 @@
    "drop": 32,
    "airflowCfm": 64.7,
    "pressureMm": 4.15,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 52.4,
+   "merchant": "Websupplies"
   },
   {
    "id": "shopflix:SF-203122967",
@@ -26267,9 +26267,9 @@
    "drop": 32,
    "airflowCfm": 64.7,
    "pressureMm": 4.15,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 52.4,
+   "merchant": "Websupplies"
   },
   {
    "id": "plaisio:5346622",
@@ -26833,9 +26833,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": 3.8,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 149.37,
+   "merchant": "Laptop.bg"
   },
   {
    "id": "shopflix:SF-19139993",
@@ -27405,9 +27405,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 2.0,
-   "total": 15.9,
-   "merchant": "Ggalaxy"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2159417750",
@@ -29780,9 +29780,9 @@
    "connector": "6-Pin",
    "airflowCfm": 38.0,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 28.27,
+   "merchant": "eFIRE"
   },
   {
    "id": "bestprice:2157730873",
@@ -30815,9 +30815,9 @@
    "connector": null,
    "airflowCfm": 73.97,
    "pressureMm": 2.2,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 23.7,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:69841230",
@@ -31476,8 +31476,8 @@
    "airflowCfm": 63.6,
    "pressureMm": 2.56,
    "shipping": 2.5,
-   "total": 27.78,
-   "merchant": "E-gate"
+   "total": 29.56,
+   "merchant": "ForIT"
   },
   {
    "id": "bestprice:2164446660",
@@ -31541,9 +31541,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 79.0,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 13.58,
+   "merchant": "E-gate"
   },
   {
    "id": "skroutz:69528269",
@@ -31563,9 +31563,9 @@
    "connector": null,
    "airflowCfm": 50.56,
    "pressureMm": 1.18,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 16.59,
+   "merchant": "ForIT"
   },
   {
    "id": "bestprice:2160195065",
@@ -31850,9 +31850,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 2.0,
-   "total": 50.9,
-   "merchant": "Diogenistore"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2162485177",
@@ -33104,9 +33104,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 56.5,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 31.3,
+   "merchant": "Techhive"
   },
   {
    "id": "shopflix:SF-03408336",
@@ -33391,9 +33391,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 65.16,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 42.07,
+   "merchant": "Ovolt"
   },
   {
    "id": "bestprice:2154532885",
@@ -33568,7 +33568,7 @@
    "airflowCfm": 57.5,
    "pressureMm": 1.94,
    "shipping": 2.5,
-   "total": 32.46,
+   "total": 32.45,
    "merchant": "Visionstudio"
   },
   {
@@ -34403,9 +34403,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 2.9,
-   "total": 11.09,
-   "merchant": "Buychoice"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2158641059",
@@ -39246,9 +39246,9 @@
    "connector": null,
    "airflowCfm": null,
    "pressureMm": 1.52,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 31.99,
+   "merchant": "Vexio"
   },
   {
    "id": "skroutz:69121429",
@@ -39510,9 +39510,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 44.35,
    "pressureMm": 1.42,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 31.96,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:69330850",
@@ -39532,9 +39532,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 44.35,
    "pressureMm": 1.42,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 31.96,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:65785213",
@@ -39555,7 +39555,7 @@
    "airflowCfm": 45.0,
    "pressureMm": null,
    "shipping": 2.5,
-   "total": 48.92,
+   "total": 48.86,
    "merchant": "ForIT"
   },
   {
@@ -39642,9 +39642,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 66.89,
    "pressureMm": 2.62,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 13.99,
+   "merchant": "Vexio"
   },
   {
    "id": "shopflix:SF-203389451",
@@ -39687,7 +39687,7 @@
    "airflowCfm": 70.75,
    "pressureMm": 2.62,
    "shipping": 2.5,
-   "total": 17.67,
+   "total": 17.66,
    "merchant": "ForIT"
   },
   {
@@ -39730,9 +39730,9 @@
    "connector": null,
    "airflowCfm": 53.87,
    "pressureMm": 1.99,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 13.03,
+   "merchant": "Vexio"
   },
   {
    "id": "skroutz:67049512",
@@ -39752,9 +39752,9 @@
    "connector": null,
    "airflowCfm": 44.35,
    "pressureMm": 1.42,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 12.27,
+   "merchant": "Vexio"
   },
   {
    "id": "shopflix:SF-203451736",
@@ -39796,9 +39796,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 44.0,
    "pressureMm": 1.42,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 31.8,
+   "merchant": "Vexio"
   },
   {
    "id": "bestprice:2159628330",
@@ -39841,7 +39841,7 @@
    "airflowCfm": 70.0,
    "pressureMm": null,
    "shipping": 0.0,
-   "total": 92.78,
+   "total": 90.6,
    "merchant": "Agmia"
   },
   {
@@ -40017,7 +40017,7 @@
    "airflowCfm": null,
    "pressureMm": 2.0,
    "shipping": 2.5,
-   "total": 21.37,
+   "total": 21.06,
    "merchant": "Agmia"
   },
   {
@@ -40126,9 +40126,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 88.6,
    "pressureMm": 2.49,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 15.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-203427201",
@@ -40258,9 +40258,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 78.5,
    "pressureMm": 1.6,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 24.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-203625926",
@@ -40876,7 +40876,7 @@
    "pressureMm": 3.97,
    "shipping": 2.5,
    "total": 6.8,
-   "merchant": "Plus26"
+   "merchant": "The Console Club"
   },
   {
    "id": "skroutz:12963529",
@@ -40984,9 +40984,9 @@
    "connector": null,
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 17.31,
+   "merchant": "evomag"
   },
   {
    "id": "shopflix:SF-203354876",
@@ -41469,9 +41469,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": 2.0,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 39.46,
+   "merchant": "Eustore"
   },
   {
    "id": "shopflix:SF-203426734",
@@ -41535,9 +41535,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": 2.63,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 39.46,
+   "merchant": "Eustore"
   },
   {
    "id": "shopflix:SF-203389824",
@@ -43207,7 +43207,7 @@
    "airflowCfm": 78.25,
    "pressureMm": 2.68,
    "shipping": 2.5,
-   "total": 26.11,
+   "total": 26.08,
    "merchant": "ForIT"
   },
   {
@@ -43228,9 +43228,9 @@
    "connector": "3-pin",
    "airflowCfm": 78.0,
    "pressureMm": 2.68,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 52.74,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:67048834",
@@ -49170,9 +49170,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 3.95,
-   "total": 48.13,
-   "merchant": "4TECH"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2164616481",
@@ -60299,9 +60299,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 3.5,
-   "total": 23.51,
-   "merchant": "Techstores"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2163501760",
@@ -61267,9 +61267,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 104.9,
+   "merchant": "Ovolt"
   },
   {
    "id": "eshop:PER.773201",
@@ -62389,9 +62389,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 4.0,
-   "total": 16.19,
-   "merchant": "MobileHub"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:56310200",
@@ -67610,9 +67610,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 3.0,
-   "total": 17.5,
-   "merchant": "Digital Master"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:24111328",
@@ -82532,9 +82532,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": 3.0,
-   "total": 23.35,
-   "merchant": "e-shop.gr"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "bestprice:2158332142",
