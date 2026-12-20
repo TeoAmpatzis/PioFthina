@@ -1790,9 +1790,9 @@
    "cas": 9,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-19T19:42:41+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 83.29,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "eshop:PER.557189",
@@ -27224,9 +27224,9 @@
    "cas": 18,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-19T19:42:41+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 142.6,
+   "merchant": "Techhive"
   },
   {
    "id": "shopflix:SF-10795687",
@@ -29131,9 +29131,9 @@
    "cas": 16,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-19T19:42:41+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 131.55,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-07257119",
@@ -43626,9 +43626,9 @@
    "cas": 18,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-19T19:42:41+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 265.35,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-00071208",
@@ -65685,9 +65685,9 @@
    "cas": 32,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-19T19:42:41+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 4586.45,
+   "merchant": "Dexter"
   },
   {
    "id": "bestprice:2162527157",
@@ -69399,9 +69399,9 @@
    "cas": 46,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-19T19:42:41+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 250.63,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "bestprice:2158505089",
@@ -78659,9 +78659,9 @@
    "cas": 36,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-19T19:42:41+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 274.13,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "eshop:PER.645804",
@@ -91296,9 +91296,9 @@
    "cas": 40,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-19T19:42:41+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 541.32,
+   "merchant": "Omelio"
   },
   {
    "id": "shopflix:SF-06631787",
