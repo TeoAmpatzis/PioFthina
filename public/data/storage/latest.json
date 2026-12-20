@@ -12446,8 +12446,8 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 128.24,
-   "merchant": "EasyOffers"
+   "total": 128.25,
+   "merchant": "Flexin"
   },
   {
    "id": "shopflix:SF-104928499",
@@ -14364,9 +14364,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 245.63,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-200082044",
@@ -15123,9 +15123,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 239.01,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-200140923",
@@ -16285,9 +16285,9 @@
    "heatsink": null,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 3332.18,
+   "merchant": "T support"
   },
   {
    "id": "bestprice:2164111829",
@@ -16447,9 +16447,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 245.47,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-200139167",
@@ -18177,9 +18177,9 @@
    "heatsink": null,
    "rpm": 10000,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 250.0,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:49710552",
@@ -18367,9 +18367,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 246.44,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:67541433",
@@ -18583,9 +18583,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 246.28,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-200085870",
@@ -19558,9 +19558,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 243.86,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:70527844",
@@ -20017,9 +20017,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 241.92,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:49710961",
@@ -21396,9 +21396,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 240.31,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-200082055",
@@ -21694,9 +21694,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 32,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 239.5,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:18132320",
@@ -25151,9 +25151,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 63.43,
+   "merchant": "Ardes"
   },
   {
    "id": "eshop:PER.547849",
@@ -31178,9 +31178,9 @@
    "heatsink": null,
    "rpm": 10000,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 1084.5,
+   "merchant": "Ovolt"
   },
   {
    "id": "bestprice:2155379732",
@@ -33500,9 +33500,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 508.94,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-202562692",
@@ -38098,7 +38098,7 @@
    "rpm": 7200,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 527.78,
+   "total": 523.49,
    "merchant": "Techstores"
   },
   {
@@ -38503,9 +38503,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 263.26,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:42624077",
@@ -60373,9 +60373,9 @@
    "heatsink": null,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 17857.54,
+   "merchant": "Dexter"
   },
   {
    "id": "bestprice:2160677236",
@@ -61726,9 +61726,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": 4.0,
-   "total": 148.28,
-   "merchant": "MobileHub"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:41049934",
@@ -62781,9 +62781,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 197.01,
+   "merchant": "My24shop"
   },
   {
    "id": "shopflix:SF-203402735",
@@ -67345,9 +67345,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": 0.0,
-   "total": 154.8,
-   "merchant": "PcLoot"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:41008031",
@@ -69682,9 +69682,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": 4.87,
-   "total": 304.86,
-   "merchant": "3dMall"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:24282136",
@@ -75511,9 +75511,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": 0.0,
-   "total": 381.3,
-   "merchant": "PcLoot"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:68953083",
@@ -75862,9 +75862,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 226.18,
+   "merchant": "My24shop"
   },
   {
    "id": "bestprice:2164552379",
@@ -76810,9 +76810,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 582.79,
+   "merchant": "My24shop"
   },
   {
    "id": "shopflix:SF-203410460",
@@ -78027,9 +78027,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": 3.0,
-   "total": 371.0,
-   "merchant": "t-Support"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:22067076",
@@ -78108,9 +78108,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 921.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-203619266",
@@ -78162,9 +78162,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 501.91,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-203590284",
@@ -78352,9 +78352,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 79.42,
+   "merchant": "My24shop"
   },
   {
    "id": "skroutz:69485920",
@@ -78973,9 +78973,9 @@
    "heatsink": null,
    "rpm": 10000,
    "cacheMB": 256,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 151.0,
+   "merchant": "Dexter"
   },
   {
    "id": "skroutz:11922152",
@@ -80671,9 +80671,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 128,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 541.47,
+   "merchant": "Ardes"
   },
   {
    "id": "shopflix:SF-202850050",
@@ -80725,9 +80725,9 @@
    "heatsink": null,
    "rpm": 15000,
    "cacheMB": 16,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 211.5,
+   "merchant": "evomag"
   },
   {
    "id": "eshop:PER.302539",
@@ -81212,9 +81212,9 @@
    "heatsink": null,
    "rpm": 10000,
    "cacheMB": 256,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 12.68,
+   "total": 641.96,
+   "merchant": "Senetic"
   },
   {
    "id": "bestprice:2155668281",
@@ -82130,9 +82130,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 256,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 259.85,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-203148735",
@@ -82832,9 +82832,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 256,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 1281.23,
+   "merchant": "Ovolt"
   },
   {
    "id": "bestprice:2155779426",
@@ -82940,9 +82940,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 256,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 6595.02,
+   "merchant": "Best-offer"
   },
   {
    "id": "bestprice:2157283134",
@@ -83750,9 +83750,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1681.5,
+   "merchant": "Techsupport"
   },
   {
    "id": "skroutz:48966384",
@@ -91368,9 +91368,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 944.99,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-102769063",
@@ -91503,9 +91503,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 203.95,
+   "merchant": "evomag"
   },
   {
    "id": "bestprice:2160097222",
@@ -91855,7 +91855,7 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 2.5,
-   "total": 405.23,
+   "total": 402.33,
    "merchant": "Ovolt"
   },
   {
@@ -91989,9 +91989,9 @@
    "heatsink": true,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 388.11,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-107125495",
@@ -92044,7 +92044,7 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 2.5,
-   "total": 801.36,
+   "total": 801.52,
    "merchant": "Ovolt"
   },
   {
@@ -92178,9 +92178,9 @@
    "heatsink": null,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1051.31,
+   "merchant": "EMIDA"
   },
   {
    "id": "shopflix:SF-202432825",
@@ -92880,9 +92880,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 256,
-   "shipping": 3.0,
-   "total": 827.0,
-   "merchant": "Networkshop"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:31128720",
@@ -93015,9 +93015,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 256,
-   "shipping": 3.0,
-   "total": 428.0,
-   "merchant": "t-Support"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:31147393",
@@ -93258,9 +93258,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 1024,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1899.7,
+   "merchant": "TerraShop"
   },
   {
    "id": "skroutz:57420597",
@@ -93286,7 +93286,7 @@
    "rpm": 5400,
    "cacheMB": 256,
    "shipping": 0.0,
-   "total": 259.44,
+   "total": 259.13,
    "merchant": "evomag"
   },
   {
@@ -93339,9 +93339,9 @@
    "heatsink": null,
    "rpm": 5400,
    "cacheMB": 256,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 253.56,
+   "merchant": "My24shop"
   },
   {
    "id": "bestprice:2158859237",
@@ -93792,9 +93792,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 1412.32,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:69472629",
@@ -94143,9 +94143,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": null,
-   "shipping": 4.0,
-   "total": 1003.29,
-   "merchant": "MobileHub"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "shopflix:SF-16904095",
@@ -94521,9 +94521,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 3119.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-105181819",
@@ -94683,9 +94683,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": 3.5,
-   "total": 1638.32,
-   "merchant": "Techstores"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:58387180",
@@ -95143,9 +95143,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": 6.0,
-   "total": 156.02,
-   "merchant": "Mg Manager"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "shopflix:SF-15035254",
@@ -95873,9 +95873,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 322.96,
+   "merchant": "JAR Computers"
   },
   {
    "id": "eshop:PER.323273",
@@ -96602,9 +96602,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 108.5,
+   "merchant": "Techsupport"
   },
   {
    "id": "skroutz:34585215",
@@ -97223,9 +97223,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": 2.9,
-   "total": 105.9,
-   "merchant": "Shopmoo"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "shopflix:SF-16903971",
@@ -98414,7 +98414,7 @@
    "rpm": 7200,
    "cacheMB": 512,
    "shipping": 0.0,
-   "total": 522.04,
+   "total": 520.53,
    "merchant": "Best-offer"
   },
   {
@@ -98710,9 +98710,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 1024,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 1305.64,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-200519571",
@@ -98764,9 +98764,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 470.1,
+   "merchant": "Eurosupplies"
   },
   {
    "id": "shopflix:SF-105198662",
@@ -98845,9 +98845,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 398.73,
+   "merchant": "Smart PC"
   },
   {
    "id": "shopflix:SF-105198126",
@@ -98899,9 +98899,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 440.0,
+   "merchant": "Techsupport"
   },
   {
    "id": "shopflix:SF-105198649",
@@ -99304,9 +99304,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1080.7,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-105198470",
@@ -99439,9 +99439,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 664.57,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-105198408",
@@ -100060,9 +100060,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 464.99,
+   "merchant": "Eurosupplies"
   },
   {
    "id": "skroutz:66262354",
@@ -100303,9 +100303,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": 4.0,
-   "total": 674.8,
-   "merchant": "MobileHub"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "shopflix:SF-202952343",
@@ -102653,9 +102653,9 @@
    "heatsink": null,
    "rpm": 5400,
    "cacheMB": 128,
-   "shipping": 0.0,
-   "total": 278.4,
-   "merchant": "PcLoot"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:24396381",
@@ -103220,9 +103220,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 488.78,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-202572990",
@@ -103409,9 +103409,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": 0.0,
-   "total": 497.1,
-   "merchant": "PcLoot"
+   "shipping": null,
+   "total": null,
+   "merchant": null
   },
   {
    "id": "skroutz:58218358",
@@ -103517,9 +103517,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 498.15,
+   "merchant": "evomag"
   },
   {
    "id": "shopflix:SF-105153279",
@@ -103706,9 +103706,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 139.63,
+   "merchant": "Vexio"
   },
   {
    "id": "bestprice:2155447127",
@@ -105678,9 +105678,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 284.0,
+   "merchant": "Techsupport"
   },
   {
    "id": "skroutz:30266151",
@@ -105760,9 +105760,9 @@
    "rpm": null,
    "cacheMB": null,
    "drop": 10,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 569.0,
+   "merchant": "Techsupport"
   },
   {
    "id": "shopflix:SF-100248485",

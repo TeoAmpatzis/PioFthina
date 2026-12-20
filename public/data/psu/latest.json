@@ -15299,8 +15299,8 @@
    "scrapedAt": "2026-12-20T09:47:00+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 364.6,
-   "merchant": "Best-offer"
+   "total": 365.28,
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-201153620",
@@ -16113,8 +16113,8 @@
    "scrapedAt": "2026-12-20T09:47:00+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 384.71,
-   "merchant": "Best-offer"
+   "total": 384.18,
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-100098648",
@@ -30688,9 +30688,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-20T09:47:00+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 111.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-202517881",
@@ -41947,7 +41947,7 @@
    "scrapedAt": "2026-12-20T09:47:00+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 158.83,
+   "total": 158.86,
    "merchant": "Best-offer"
   },
   {
@@ -71037,9 +71037,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-20T09:47:00+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 184.84,
+   "merchant": "My24shop"
   },
   {
    "id": "plaisio:5388066",
@@ -71301,9 +71301,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-20T09:47:00+00:00",
    "atx3": null,
-   "shipping": 2.5,
-   "total": 77.9,
-   "merchant": "Techhive"
+   "shipping": 4.0,
+   "total": 68.27,
+   "merchant": "My24shop"
   }
  ]
 }

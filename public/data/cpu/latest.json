@@ -2731,8 +2731,8 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 2.5,
-   "total": 88.92,
-   "merchant": "Smartcell"
+   "total": 88.96,
+   "merchant": "DCell"
   },
   {
    "id": "shopflix:SF-12583365",
@@ -3549,9 +3549,9 @@
    "scrapedAt": "2026-12-20T09:44:55+00:00",
    "coolerIncluded": null,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 259.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-03464592",
@@ -4549,8 +4549,8 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 154.33,
-   "merchant": "Smartcell"
+   "total": 154.43,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-06419372",
@@ -5827,7 +5827,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 255.91,
+   "total": 256.07,
    "merchant": "EasyOffers"
   },
   {
@@ -6342,7 +6342,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 240.41,
+   "total": 238.91,
    "merchant": "TerraShop"
   },
   {
@@ -6583,8 +6583,8 @@
    "coolerIncluded": false,
    "tdp": 65,
    "shipping": 0.0,
-   "total": 266.02,
-   "merchant": "Smartcell"
+   "total": 266.04,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-10795299",
@@ -8620,8 +8620,8 @@
    "coolerIncluded": false,
    "tdp": 219,
    "shipping": 0.0,
-   "total": 523.9,
-   "merchant": "Smartcell"
+   "total": 524.03,
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2159328179",
@@ -8874,7 +8874,7 @@
    "coolerIncluded": false,
    "tdp": 125,
    "shipping": 0.0,
-   "total": 449.81,
+   "total": 449.89,
    "merchant": "EasyOffers"
   },
   {
@@ -12370,7 +12370,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 3939.07,
+   "total": 3963.22,
    "merchant": "T support"
   },
   {
@@ -12430,7 +12430,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 3593.62,
+   "total": 3615.67,
    "merchant": "T support"
   },
   {
@@ -12931,7 +12931,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 6008.64,
+   "total": 6001.33,
    "merchant": "TerraShop"
   },
   {
@@ -13312,8 +13312,8 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 5309.57,
-   "merchant": "Techstores"
+   "total": 5308.62,
+   "merchant": "Agmia"
   },
   {
    "id": "bestprice:2160125762",
@@ -14806,9 +14806,9 @@
    "scrapedAt": "2026-12-20T09:44:55+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 88.9,
+   "merchant": "OC Tech"
   },
   {
    "id": "bestprice:2155701957",
@@ -23760,7 +23760,7 @@
    "coolerIncluded": false,
    "tdp": 350,
    "shipping": 0.0,
-   "total": 1816.5,
+   "total": 1827.5,
    "merchant": null
   },
   {
@@ -24041,7 +24041,7 @@
    "coolerIncluded": false,
    "tdp": 350,
    "shipping": 0.0,
-   "total": 9541.87,
+   "total": 9599.63,
    "merchant": "T support"
   },
   {
@@ -24363,7 +24363,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 920.2,
+   "total": 914.95,
    "merchant": "JAR Computers"
   },
   {
@@ -24543,7 +24543,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1753.11,
+   "total": 1743.12,
    "merchant": "JAR Computers"
   },
   {
@@ -25046,7 +25046,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 652.86,
+   "total": 651.65,
    "merchant": "TerraShop"
   },
   {
@@ -25788,7 +25788,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1878.66,
+   "total": 1880.11,
    "merchant": "Agmia"
   },
   {
@@ -26029,7 +26029,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 2837.34,
+   "total": 2837.61,
    "merchant": "evomag"
   },
   {
@@ -26129,7 +26129,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1736.87,
+   "total": 1737.03,
    "merchant": "evomag"
   },
   {
@@ -28099,7 +28099,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 866.06,
+   "total": 865.94,
    "merchant": "evomag"
   },
   {
