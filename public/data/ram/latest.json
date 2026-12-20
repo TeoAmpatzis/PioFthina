@@ -8184,9 +8184,9 @@
    "cas": null,
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 25.6,
+   "merchant": "Reused"
   },
   {
    "id": "skroutz:55643344",
@@ -8204,9 +8204,9 @@
    "cas": null,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 25.6,
+   "merchant": "Reused"
   },
   {
    "id": "shopflix:SF-103227488",
@@ -15397,9 +15397,9 @@
    "cas": 19,
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 97.01,
+   "merchant": "Dexter"
   },
   {
    "id": "eshop:PER.645821",
@@ -18831,7 +18831,7 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
    "shipping": 0.0,
-   "total": 114.32,
+   "total": 114.33,
    "merchant": "Best-offer"
   },
   {
@@ -29249,9 +29249,9 @@
    "cas": 22,
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
-   "shipping": 5.0,
-   "total": 124.06,
-   "merchant": "Dexter"
+   "shipping": 3.0,
+   "total": 122.07,
+   "merchant": "My24shop"
   },
   {
    "id": "eshop:PER.341048",
@@ -31591,8 +31591,8 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
    "shipping": 0.0,
-   "total": 137.7,
-   "merchant": "Techhive"
+   "total": 138.4,
+   "merchant": "PriveShop"
   },
   {
    "id": "skroutz:21311823",
@@ -32993,9 +32993,9 @@
    "cas": 18,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 156.25,
+   "merchant": "Dexter"
   },
   {
    "id": "shopflix:SF-10841914",
@@ -44645,7 +44645,7 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
    "shipping": 0.0,
-   "total": 603.26,
+   "total": 603.73,
    "merchant": "Agmia"
   },
   {
@@ -47686,7 +47686,7 @@
    "scrapedAt": "2026-12-20T16:36:46+00:00",
    "drop": 5,
    "shipping": 2.5,
-   "total": 833.56,
+   "total": 834.19,
    "merchant": "Ovolt"
   },
   {
@@ -57475,9 +57475,9 @@
    "cas": 22,
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 64.36,
+   "merchant": "My24shop"
   },
   {
    "id": "bestprice:2156378379",
@@ -78477,7 +78477,7 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
    "shipping": 2.5,
-   "total": 533.55,
+   "total": 529.0,
    "merchant": "Ovolt"
   },
   {
@@ -81516,9 +81516,9 @@
    "cas": 40,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
-   "shipping": 0.0,
-   "total": 706.88,
-   "merchant": "Tech-Machine"
+   "shipping": 3.0,
+   "total": 681.95,
+   "merchant": "My24shop"
   },
   {
    "id": "skroutz:57629713",
@@ -91833,7 +91833,7 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
    "shipping": 0.0,
-   "total": 660.15,
+   "total": 656.14,
    "merchant": "evomag"
   },
   {
@@ -94194,8 +94194,8 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
    "shipping": 0.0,
-   "total": 514.79,
-   "merchant": "Agorase.Online"
+   "total": 524.9,
+   "merchant": "TechLamb"
   },
   {
    "id": "bestprice:2159689965",
@@ -102838,9 +102838,9 @@
    "cas": 32,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 523.04,
+   "merchant": "Dexter"
   },
   {
    "id": "bestprice:2158632354",
@@ -106901,9 +106901,9 @@
    "cas": 34,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 548.04,
+   "merchant": "My24shop"
   },
   {
    "id": "shopflix:SF-201023625",
@@ -107482,7 +107482,7 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
    "shipping": 0.0,
-   "total": 816.13,
+   "total": 816.7,
    "merchant": "Dwyn"
   },
   {
@@ -109087,7 +109087,7 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
    "shipping": 0.0,
-   "total": 1111.88,
+   "total": 1110.76,
    "merchant": "evomag"
   },
   {
@@ -121246,8 +121246,8 @@
    "formFactor": "Server",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
    "shipping": 0.0,
-   "total": 4044.27,
-   "merchant": "Wise Choice"
+   "total": 4044.64,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-203452450",
@@ -121326,7 +121326,7 @@
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-20T16:36:46+00:00",
    "shipping": 0.0,
-   "total": 155.89,
+   "total": 155.58,
    "merchant": "Shop13"
   },
   {

@@ -1544,9 +1544,9 @@
    "scrapedAt": "2026-12-20T16:35:59+00:00",
    "coolerIncluded": false,
    "tdp": 182,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 388.0,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-105121237",
@@ -2891,7 +2891,7 @@
    "coolerIncluded": false,
    "tdp": 58,
    "shipping": 0.0,
-   "total": 135.62,
+   "total": 135.91,
    "merchant": "EasyOffers"
   },
   {
@@ -5190,7 +5190,7 @@
    "coolerIncluded": false,
    "tdp": 65,
    "shipping": 0.0,
-   "total": 166.03,
+   "total": 166.31,
    "merchant": "EasyOffers"
   },
   {
@@ -9625,7 +9625,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 396.9,
+   "total": 397.95,
    "merchant": "T support"
   },
   {
@@ -9865,7 +9865,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 734.47,
+   "total": 765.45,
    "merchant": "T support"
   },
   {
@@ -11027,7 +11027,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 4557.74,
+   "total": 4559.66,
    "merchant": "Dwyn"
   },
   {
@@ -12711,7 +12711,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 2480.62,
+   "total": 2495.33,
    "merchant": "T support"
   },
   {
@@ -12831,8 +12831,8 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 9236.82,
-   "merchant": "Techstores"
+   "total": 9232.94,
+   "merchant": "Vexio"
   },
   {
    "id": "bestprice:2160918665",
@@ -13832,7 +13832,7 @@
    "coolerIncluded": true,
    "tdp": 54,
    "shipping": 2.5,
-   "total": 68.93,
+   "total": 70.17,
    "merchant": "Smart PC"
   },
   {
@@ -14092,7 +14092,7 @@
    "coolerIncluded": true,
    "tdp": 46,
    "shipping": 0.0,
-   "total": 97.65,
+   "total": 97.66,
    "merchant": "EasyOffers"
   },
   {
@@ -15840,7 +15840,7 @@
    "coolerIncluded": false,
    "tdp": 65,
    "shipping": 2.5,
-   "total": 295.79,
+   "total": 296.0,
    "merchant": "Ovolt"
   },
   {
@@ -15960,8 +15960,8 @@
    "coolerIncluded": false,
    "tdp": 65,
    "shipping": 0.0,
-   "total": 117.89,
-   "merchant": "Flexin"
+   "total": 116.75,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-10088845",
@@ -16217,7 +16217,7 @@
    "coolerIncluded": true,
    "tdp": 65,
    "shipping": 0.0,
-   "total": 147.88,
+   "total": 147.89,
    "merchant": "Best-offer"
   },
   {
@@ -20287,7 +20287,7 @@
    "coolerIncluded": false,
    "tdp": 120,
    "shipping": 0.0,
-   "total": 420.09,
+   "total": 418.87,
    "merchant": "Agorase.Online"
   },
   {
@@ -22867,8 +22867,8 @@
    "coolerIncluded": false,
    "tdp": 350,
    "shipping": 0.0,
-   "total": 5900.0,
-   "merchant": "Air Clean"
+   "total": 5899.93,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-201331612",
@@ -24423,7 +24423,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1243.05,
+   "total": 1243.63,
    "merchant": "Dwyn"
   },
   {
@@ -24503,7 +24503,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1222.35,
+   "total": 1222.46,
    "merchant": "JAR Computers"
   },
   {
@@ -24604,8 +24604,8 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 4633.24,
-   "merchant": "Techstores"
+   "total": 4632.24,
+   "merchant": "TerraShop"
   },
   {
    "id": "bestprice:2164316350",
@@ -24866,7 +24866,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 16200.0,
+   "total": 16201.54,
    "merchant": "JAR Computers"
   },
   {
@@ -28160,7 +28160,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1125.49,
+   "total": 1125.6,
    "merchant": "evomag"
   },
   {

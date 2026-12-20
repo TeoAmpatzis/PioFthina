@@ -690,7 +690,7 @@
    "lengthMm": null,
    "minPsu": 300,
    "shipping": 0.0,
-   "total": 110.3,
+   "total": 110.59,
    "merchant": "Shop13"
   },
   {
@@ -1920,7 +1920,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 2.5,
-   "total": 73.52,
+   "total": 73.55,
    "merchant": "Shop13"
   },
   {
@@ -3136,9 +3136,9 @@
    "scrapedAt": "2026-12-20T16:35:39+00:00",
    "lengthMm": null,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 155.52,
+   "merchant": "Vexio"
   },
   {
    "id": "shopflix:SF-105201010",
@@ -3251,9 +3251,9 @@
    "scrapedAt": "2026-12-20T16:35:39+00:00",
    "lengthMm": 195.0,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 181.79,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-102762149",
@@ -6143,9 +6143,9 @@
    "scrapedAt": "2026-12-20T16:35:39+00:00",
    "lengthMm": 242.0,
    "minPsu": 600,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 467.47,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-105325393",
@@ -6201,7 +6201,7 @@
    "lengthMm": 270.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 549.32,
+   "total": 552.64,
    "merchant": "Tech-Machine"
   },
   {
@@ -22221,7 +22221,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 228.96,
+   "total": 228.98,
    "merchant": "JAR Computers"
   },
   {
@@ -24708,9 +24708,9 @@
    "scrapedAt": "2026-12-20T16:35:39+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 132.04,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-00894641",
@@ -25279,7 +25279,7 @@
    "lengthMm": 260.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 989.9,
+   "total": 990.9,
    "merchant": "Getters"
   },
   {
