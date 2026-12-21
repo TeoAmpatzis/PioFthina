@@ -562,9 +562,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 139.04,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-105453003",
@@ -1290,9 +1290,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 227.21,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-201568907",
@@ -1427,9 +1427,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 215.69,
+   "merchant": "Megavison"
   },
   {
    "id": "bestprice:2163894576",
@@ -1504,9 +1504,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 182,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 388.0,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-106091285",
@@ -1981,9 +1981,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 125,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 328.59,
+   "merchant": "EasyOffers"
   },
   {
    "id": "eshop:PER.275655",
@@ -2810,9 +2810,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 91.05,
+   "merchant": "Visionstudio"
   },
   {
    "id": "eshop:PER.558930",
@@ -3270,7 +3270,7 @@
    "coolerIncluded": false,
    "tdp": 110,
    "shipping": 2.5,
-   "total": 83.66,
+   "total": 83.67,
    "merchant": "EasyOffers"
   },
   {
@@ -3907,9 +3907,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 136.35,
+   "merchant": "Flexin"
   },
   {
    "id": "shopflix:SF-201571076",
@@ -4729,8 +4729,8 @@
    "coolerIncluded": false,
    "tdp": 65,
    "shipping": 0.0,
-   "total": 145.86,
-   "merchant": "DCell"
+   "total": 153.9,
+   "merchant": "Flexin"
   },
   {
    "id": "bestprice:2158796999",
@@ -6881,9 +6881,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 125,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 227.89,
+   "merchant": "Megavison"
   },
   {
    "id": "shopflix:SF-10795323",
@@ -7619,9 +7619,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 125,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 349.28,
+   "merchant": "EasyOffers"
   },
   {
    "id": "eshop:PER.607483",
@@ -7998,9 +7998,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": true,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 486.74,
+   "merchant": "Smart PC"
   },
   {
    "id": "skroutz:33403698",
@@ -8018,9 +8018,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": true,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 475.1,
+   "merchant": "Smart PC"
   },
   {
    "id": "bestprice:2157263357",
@@ -10405,7 +10405,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1347.67,
+   "total": 1348.7,
    "merchant": "Agmia"
   },
   {
@@ -13870,9 +13870,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": true,
    "tdp": 54,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 70.17,
+   "merchant": "Smart PC"
   },
   {
    "id": "skroutz:23892721",
@@ -14765,9 +14765,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 83.4,
+   "merchant": "Eshopexpress"
   },
   {
    "id": "bestprice:2156102045",
@@ -15641,9 +15641,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 115.58,
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2158554846",
@@ -16369,9 +16369,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 132.1,
+   "merchant": "Techhive"
   },
   {
    "id": "eshop:PER.275424",
@@ -17083,9 +17083,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 124.88,
+   "merchant": "Flexin"
   },
   {
    "id": "shopflix:SF-102689095",
@@ -17280,9 +17280,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 175.69,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-102689094",
@@ -18647,9 +18647,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 105,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 339.75,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "shopflix:SF-202572901",
@@ -18884,9 +18884,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 184.76,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-10795332",
@@ -19378,9 +19378,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 120,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 316.79,
+   "merchant": "Megavison"
   },
   {
    "id": "plaisio:5184185",
@@ -19455,9 +19455,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 120,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 284.79,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "eshop:PER.275276",
@@ -19910,9 +19910,9 @@
    "scrapedAt": "2026-12-21T00:46:44+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 244.18,
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2159902294",
@@ -20640,7 +20640,7 @@
    "coolerIncluded": false,
    "tdp": 105,
    "shipping": 0.0,
-   "total": 345.09,
+   "total": 345.22,
    "merchant": "Tech-Machine"
   },
   {
@@ -21094,7 +21094,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 945.9,
+   "total": 946.9,
    "merchant": "Getters"
   },
   {

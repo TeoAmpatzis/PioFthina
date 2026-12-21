@@ -3442,9 +3442,9 @@
    "scrapedAt": "2026-12-21T00:46:21+00:00",
    "lengthMm": 232.0,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 286.93,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-100099307",
