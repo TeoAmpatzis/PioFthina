@@ -82,7 +82,7 @@
    "lengthMm": 156.0,
    "minPsu": 350,
    "shipping": 0.0,
-   "total": 316.78,
+   "total": 316.76,
    "merchant": "Techstores"
   },
   {
@@ -177,7 +177,7 @@
    "lengthMm": 152.0,
    "minPsu": 500,
    "shipping": 0.0,
-   "total": 285.5,
+   "total": 285.49,
    "merchant": "ForIT"
   },
   {
@@ -1976,9 +1976,9 @@
    "scrapedAt": "2026-12-22T01:47:19+00:00",
    "lengthMm": 144.0,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 75.4,
+   "merchant": "you.gr"
   },
   {
    "id": "bestprice:2157902607",
@@ -5355,7 +5355,7 @@
    "lengthMm": 247.3,
    "minPsu": 550,
    "shipping": 0.0,
-   "total": 510.24,
+   "total": 511.52,
    "merchant": "Tech-Machine"
   },
   {
@@ -6503,9 +6503,9 @@
    "drop": 16,
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1757.69,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-101784547",
@@ -10038,9 +10038,9 @@
    "scrapedAt": "2026-12-22T01:47:19+00:00",
    "lengthMm": 220.5,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 643.67,
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2160594757",
@@ -11289,9 +11289,9 @@
    "scrapedAt": "2026-12-22T01:47:19+00:00",
    "lengthMm": 208.0,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 899.0,
+   "merchant": "CompIT"
   },
   {
    "id": "bestprice:2162474224",
@@ -22823,9 +22823,9 @@
    "scrapedAt": "2026-12-22T01:47:19+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1249.25,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-201700671",
@@ -24799,9 +24799,9 @@
    "scrapedAt": "2026-12-22T01:47:19+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 133.94,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "bestprice:2165089025",
@@ -25312,9 +25312,9 @@
    "scrapedAt": "2026-12-22T01:47:19+00:00",
    "lengthMm": 155.0,
    "minPsu": 400,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 268.2,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-12777587",
@@ -26329,9 +26329,9 @@
    "scrapedAt": "2026-12-22T01:47:19+00:00",
    "lengthMm": 200.0,
    "minPsu": 500,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 751.71,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "skroutz:62566603",
@@ -28647,9 +28647,9 @@
    "scrapedAt": "2026-12-22T01:47:19+00:00",
    "lengthMm": 340.0,
    "minPsu": 700,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 843.57,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "skroutz:67649138",
@@ -29066,8 +29066,8 @@
    "lengthMm": 289.0,
    "minPsu": 750,
    "shipping": 0.0,
-   "total": 1079.9,
-   "merchant": "TechLamb"
+   "total": 1089.99,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "skroutz:59893276",
