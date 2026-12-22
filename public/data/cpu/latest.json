@@ -2059,7 +2059,7 @@
    "packaging": null,
    "igpu": true,
    "scrapedAt": "2026-12-22T01:47:41+00:00",
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 125,
    "shipping": 0.0,
    "total": 335.69,
