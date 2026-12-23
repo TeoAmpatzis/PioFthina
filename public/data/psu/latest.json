@@ -5451,7 +5451,7 @@
    "scrapedAt": "2026-12-23T00:00:40+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 130.02,
+   "total": 129.32,
    "merchant": null
   },
   {
@@ -14340,7 +14340,7 @@
    "scrapedAt": "2026-12-23T00:00:40+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 124.11,
+   "total": 124.1,
    "merchant": "evomag"
   },
   {
@@ -19480,9 +19480,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-23T00:00:40+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 54.42,
+   "merchant": "MG Manager"
   },
   {
    "id": "skroutz:11791076",
@@ -70656,9 +70656,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-23T00:00:40+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 184.84,
+   "merchant": "My24shop"
   },
   {
    "id": "plaisio:5388066",
@@ -70900,9 +70900,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-23T00:00:40+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 114.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-202302827",

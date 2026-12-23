@@ -6482,7 +6482,7 @@
    "lengthMm": 330.0,
    "minPsu": 750,
    "shipping": 0.0,
-   "total": 749.01,
+   "total": 748.98,
    "merchant": "Tech-Machine"
   },
   {
@@ -23018,9 +23018,9 @@
    "scrapedAt": "2026-12-22T23:58:23+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1249.2,
+   "merchant": "Omelio"
   },
   {
    "id": "shopflix:SF-203697082",
@@ -24277,9 +24277,9 @@
    "scrapedAt": "2026-12-22T23:58:23+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 22153.13,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2164037231",
@@ -26255,9 +26255,9 @@
    "scrapedAt": "2026-12-22T23:58:23+00:00",
    "lengthMm": 274.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 2610.21,
+   "merchant": "Dragtek"
   },
   {
    "id": "skroutz:68825252",
