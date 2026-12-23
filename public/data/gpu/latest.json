@@ -81,9 +81,9 @@
    "scrapedAt": "2026-12-23T07:25:44+00:00",
    "lengthMm": 169.0,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 324.21,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:54687445",
@@ -1593,8 +1593,8 @@
    "lengthMm": null,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 43.97,
-   "merchant": "T support"
+   "total": 43.07,
+   "merchant": "E-gate"
   },
   {
    "id": "skroutz:53855060",
@@ -3229,7 +3229,7 @@
    "lengthMm": 195.0,
    "minPsu": 250,
    "shipping": 0.0,
-   "total": 181.16,
+   "total": 182.6,
    "merchant": "Best-offer"
   },
   {
@@ -3305,7 +3305,7 @@
    "lengthMm": null,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 240.0,
+   "total": 240.21,
    "merchant": "Ovolt"
   },
   {
@@ -3967,8 +3967,8 @@
    "lengthMm": null,
    "minPsu": 550,
    "shipping": 0.0,
-   "total": 375.7,
-   "merchant": "Smartcell"
+   "total": 374.59,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-13934085",
@@ -6553,7 +6553,7 @@
    "lengthMm": 267.0,
    "minPsu": 750,
    "shipping": 0.0,
-   "total": 4136.6,
+   "total": 4136.49,
    "merchant": "EasyOffers"
   },
   {
@@ -17542,9 +17542,9 @@
    "drop": 17,
    "lengthMm": 329.7,
    "minPsu": 850,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 2060.78,
+   "merchant": "Megavison"
   },
   {
    "id": "bestprice:2160365462",
@@ -24495,9 +24495,9 @@
    "scrapedAt": "2026-12-23T07:25:44+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 21923.46,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2164127310",
@@ -25403,9 +25403,9 @@
    "scrapedAt": "2026-12-23T07:25:44+00:00",
    "lengthMm": null,
    "minPsu": 400,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 190.74,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-00894642",
@@ -25480,8 +25480,8 @@
    "lengthMm": null,
    "minPsu": 450,
    "shipping": 0.0,
-   "total": 203.4,
-   "merchant": "Quickshop"
+   "total": 214.93,
+   "merchant": "PIC Computer"
   },
   {
    "id": "shopflix:SF-203531380",
@@ -25973,9 +25973,9 @@
    "scrapedAt": "2026-12-23T07:25:44+00:00",
    "lengthMm": 235.0,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 469.13,
+   "merchant": "PIC Computer"
   },
   {
    "id": "bestprice:2160237095",
@@ -31764,9 +31764,9 @@
    "scrapedAt": "2026-12-23T07:25:44+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1011.15,
+   "merchant": "T support"
   },
   {
    "id": "skroutz:38508266",
