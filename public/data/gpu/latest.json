@@ -43,9 +43,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 145.0,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 295.22,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2160466077",
@@ -518,9 +518,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 167.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 91.54,
+   "merchant": "Megavison"
   },
   {
    "id": "shopflix:SF-12777306",
@@ -1611,9 +1611,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 39.7,
+   "merchant": "Techhive"
   },
   {
    "id": "shopflix:SF-106021419",
@@ -2315,9 +2315,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 57.5,
+   "merchant": "Techhive"
   },
   {
    "id": "shopflix:SF-10782842",
@@ -2429,9 +2429,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 79.08,
+   "merchant": "Laptop.bg"
   },
   {
    "id": "bestprice:2156215313",
@@ -2600,9 +2600,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 84.5,
+   "merchant": "Intecs"
   },
   {
    "id": "shopflix:SF-00894640",
@@ -3247,9 +3247,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 195.0,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 186.48,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-102762149",
@@ -3513,9 +3513,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 232.0,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 402.9,
+   "merchant": "Getters"
   },
   {
    "id": "skroutz:30517067",
@@ -5444,7 +5444,7 @@
    "lengthMm": 247.3,
    "minPsu": 550,
    "shipping": 0.0,
-   "total": 511.52,
+   "total": 507.7,
    "merchant": "Tech-Machine"
   },
   {
@@ -7327,9 +7327,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 201.0,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 493.25,
+   "merchant": "evomag"
   },
   {
    "id": "skroutz:63253716",
@@ -7803,9 +7803,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 262.1,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 602.76,
+   "merchant": "Smartcell"
   },
   {
    "id": "bestprice:2165001464",
@@ -10183,9 +10183,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 262.1,
    "minPsu": 600,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 628.79,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "eshop:PER.261015",
@@ -24062,9 +24062,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 5364.91,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-202599447",
@@ -25592,9 +25592,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 213.93,
+   "merchant": "Omelio"
   },
   {
    "id": "skroutz:51034569",
@@ -26834,9 +26834,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 200.0,
    "minPsu": 500,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 764.7,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "bestprice:2160761939",
@@ -29172,9 +29172,9 @@
    "scrapedAt": "2026-12-23T16:55:25+00:00",
    "lengthMm": 304.0,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 826.91,
+   "merchant": "Gplay"
   },
   {
    "id": "eshop:PER.300315",
