@@ -126,7 +126,7 @@ for (const width of [360, 768, 1440]) {
       if (route.startsWith('/search')) await expect(page.locator('.search-results > li').first()).toBeVisible();
       else if (route !== '/parts') await expect(page.locator('main article h2').first()).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      if (route === '/contact') { await expect(page.locator('main a[href="mailto:builddraftgr@gmail.com"]').first()).toBeVisible(); await expect(page.locator('main form')).toHaveCount(0); }
+      if (route === '/contact') { await expect(page.locator('main a[href="mailto:PioFthina@proton.me"]').first()).toBeVisible(); await expect(page.locator('main form')).toHaveCount(0); }
       if (width === 360 || width === 1440) await page.screenshot({ path: `test-results/task6/${width}-${route.split('?')[0].slice(1)}.png`, fullPage: true });
     }
   });

@@ -1,7 +1,7 @@
 // Owner details used by the About, Contact and Privacy pages (src/content/pages.ts).
 
 /** Public contact address of the site (a dedicated mailbox, not the owner's personal one). */
-export const CONTACT_EMAIL = 'builddraftgr@gmail.com';
+export const CONTACT_EMAIL = 'PioFthina@proton.me';
 
 /** Data controller under the GDPR, in the nominative case (sentences must not decline it). */
 export const OWNER_NAME = { el: 'Θεόδωρος Αμπατζής', en: 'Theodoros Ampatzis' };
@@ -12,7 +12,7 @@ export const OWNER_LOCATION = { el: 'Ελλάδα', en: 'Greece' };
 export const REPO_URL = 'https://github.com/TeoAmpatzis/PioFthina';
 
 /** Date of the current privacy policy text (YYYY-MM-DD); update it whenever the policy changes. */
-export const PRIVACY_UPDATED = '2026-12-14';
+export const PRIVACY_UPDATED = '2026-12-24';
 
 /** Date of the current terms text (YYYY-MM-DD); update it whenever the terms change. */
 export const TERMS_UPDATED = '2026-12-14';

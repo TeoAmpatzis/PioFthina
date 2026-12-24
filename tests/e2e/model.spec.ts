@@ -627,7 +627,7 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
       await expect(link).toHaveText('See a wrong price or spec? Report it');
       if (size.width < 1024) expect(await link.evaluate((a) => a.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44); // .tap applies on touch widths
       const href = (await link.getAttribute('href'))!;
-      expect(href.startsWith('mailto:builddraftgr@gmail.com?subject=')).toBe(true);
+      expect(href.startsWith('mailto:PioFthina@proton.me?subject=')).toBe(true);
       expect(decodeURIComponent(href.split('subject=')[1])).toBe(`${m.chip} — ${page.url()}`);
     });
   });
