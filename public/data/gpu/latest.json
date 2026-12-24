@@ -443,7 +443,7 @@
    "lengthMm": 249.0,
    "minPsu": 600,
    "shipping": 0.0,
-   "total": 349.89,
+   "total": 349.62,
    "merchant": "hardware-hub.gr"
   },
   {
@@ -3532,9 +3532,9 @@
    "scrapedAt": "2026-12-23T22:09:33+00:00",
    "lengthMm": 232.0,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 433.59,
+   "merchant": "Dragtek"
   },
   {
    "id": "skroutz:30517067",
@@ -6308,7 +6308,7 @@
    "lengthMm": 242.0,
    "minPsu": 600,
    "shipping": 0.0,
-   "total": 464.91,
+   "total": 462.11,
    "merchant": "Tech-Machine"
   },
   {
@@ -6384,8 +6384,8 @@
    "lengthMm": 270.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 552.63,
-   "merchant": "Tech-Machine"
+   "total": 550.76,
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-13934081",
@@ -7235,7 +7235,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 5618.4,
+   "total": 5618.3,
    "merchant": "ForIT"
   },
   {
@@ -7349,7 +7349,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 5698.98,
+   "total": 5686.06,
    "merchant": "ForIT"
   },
   {
@@ -7440,9 +7440,9 @@
    "scrapedAt": "2026-12-23T22:09:33+00:00",
    "lengthMm": 145.0,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 452.53,
+   "merchant": "evomag"
   },
   {
    "id": "bestprice:2163356808",
@@ -17883,7 +17883,7 @@
    "lengthMm": 303.5,
    "minPsu": 850,
    "shipping": 0.0,
-   "total": 2036.78,
+   "total": 2032.78,
    "merchant": "Megavison"
   },
   {
@@ -22912,8 +22912,8 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 1461.6,
-   "merchant": "T support"
+   "total": 1461.59,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-201926506",
@@ -22989,8 +22989,8 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 228.96,
-   "merchant": "JAR Computers"
+   "total": 271.05,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "skroutz:61456604",
@@ -25461,7 +25461,7 @@
    "lengthMm": null,
    "minPsu": 450,
    "shipping": 0.0,
-   "total": 136.92,
+   "total": 136.43,
    "merchant": "Best-offer"
   },
   {
@@ -26164,7 +26164,7 @@
    "lengthMm": 260.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 994.9,
+   "total": 993.9,
    "merchant": "Getters"
   },
   {
@@ -26912,7 +26912,7 @@
    "lengthMm": 244.0,
    "minPsu": 450,
    "shipping": 0.0,
-   "total": 653.0,
+   "total": 656.0,
    "merchant": "Intecs"
   },
   {
