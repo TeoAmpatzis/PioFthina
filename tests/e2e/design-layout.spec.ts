@@ -29,6 +29,11 @@ test('shared shell: header bar, main and footer at the reference widths', async 
 test('short pages keep the footer at the viewport bottom without an extra screen of whitespace', async ({ page }) => {
   // 1100, not 1000: the V4 header + 404 + footer is ~1022 px tall, so at 1000 the footer ends below the window, not at it.
   await page.setViewportSize({ width: 1440, height: 1100 });
+  // CI tests the pinned data (.ci-data-ref), which ages past the 24 h stale mark; the footer then adds a "some prices are
+  // old" line (+22 px). Set the clock one hour after the newest source time so the test does not depend on the data's age.
+  const manifest = (await (await page.request.get('/data/manifest.json')).json()) as { cats: Record<string, { sources?: Record<string, { updatedAt: string | null }> }> };
+  const newest = Math.max(...Object.values(manifest.cats).flatMap((c) => Object.values(c.sources ?? {}).map((s) => (s.updatedAt ? Date.parse(s.updatedAt) : 0))));
+  await page.clock.setFixedTime(newest + 3_600_000);
   await page.goto('/no-such-page');
   await page.locator('main h1').waitFor();
   await page.waitForLoadState('networkidle');
