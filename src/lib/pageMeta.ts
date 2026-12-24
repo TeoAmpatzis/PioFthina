@@ -3,7 +3,7 @@ import { CAT_PAGE, PAGE } from '../shell/texts';
 import { matchRoute } from './routes';
 import { tr, type Lang } from './text';
 
-export const SITE = 'https://gpu-prices-gr.vercel.app';
+export const SITE = 'https://piofthina.gr';
 const SITE_DESC: Record<Lang, string> = {
   el: 'Σύγκριση τιμών για κάρτες γραφικών, επεξεργαστές, μητρικές, μνήμες RAM, SSD, τροφοδοτικά, κουτιά και ψύξη από Skroutz, BestPrice, Shopflix, e-shop.gr και άλλα ελληνικά καταστήματα, με ιστορικό τιμών και συναρμολόγηση PC.',
   en: 'Price comparison for graphics cards, processors, motherboards, RAM, SSDs, power supplies, cases and cooling from Skroutz, BestPrice, Shopflix, e-shop.gr and other Greek shops, with price history and a PC builder.',

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://gpu-prices-gr.vercel.app">
+  <a href="https://piofthina.gr">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="public/brand/wordmark-on-dark.png">
       <img src="public/brand/wordmark-on-light.png" width="380" alt="PioFthina">
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://gpu-prices-gr.vercel.app"><img src="https://img.shields.io/badge/Live%20site-gpu--prices--gr.vercel.app-10b981?style=flat-square&logo=vercel&logoColor=white" alt="Live site"></a>
+  <a href="https://piofthina.gr"><img src="https://img.shields.io/badge/Live%20site-piofthina.gr-10b981?style=flat-square&logo=vercel&logoColor=white" alt="Live site"></a>
   <a href="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/ci.yml"><img src="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/freshness.yml"><img src="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/freshness.yml/badge.svg" alt="Data freshness"></a>
   <a href="https://github.com/TeoAmpatzis/PioFthina/commits/main"><img src="https://img.shields.io/github/last-commit/TeoAmpatzis/PioFthina?style=flat-square&color=ff6a3d" alt="Τελευταίο commit"></a>

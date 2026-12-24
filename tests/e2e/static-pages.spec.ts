@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test';
 test('the raw HTML of a category and of a product carries its own title, canonical and preview tags', async ({ request }) => {
   const home = await (await request.get('/')).text();
   const cat = await (await request.get('/gpu/index.html')).text();
-  expect(cat).toContain('<link rel="canonical" href="https://gpu-prices-gr.vercel.app/gpu" />');
+  expect(cat).toContain('<link rel="canonical" href="https://piofthina.gr/gpu" />');
   expect(cat.match(/<title>[^<]*<\/title>/)![0]).not.toBe(home.match(/<title>[^<]*<\/title>/)![0]);
 
   const sitemap = await (await request.get('/sitemap-gpu.xml')).text();
@@ -15,8 +15,8 @@ test('the raw HTML of a category and of a product carries its own title, canonic
   const res = await request.get(path + '/index.html');
   expect(res.status()).toBe(200);
   const html = await res.text();
-  expect(html).toContain(`<link rel="canonical" href="https://gpu-prices-gr.vercel.app${path}" />`);
-  expect(html).toContain(`<meta property="og:url" content="https://gpu-prices-gr.vercel.app${path}" />`);
+  expect(html).toContain(`<link rel="canonical" href="https://piofthina.gr${path}" />`);
+  expect(html).toContain(`<meta property="og:url" content="https://piofthina.gr${path}" />`);
   expect(html).toMatch(/<meta name="description" content="[^"]*χαμηλότερη τιμή/);
 });
 

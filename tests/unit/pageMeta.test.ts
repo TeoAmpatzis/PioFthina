@@ -10,7 +10,7 @@ describe('pageMeta', () => {
     expect(m.title).toContain('PioFthina');
     expect(m.description).toContain('379.90');
     expect(m.description).toContain('4 shops');
-    expect(m.canonical).toBe('https://gpu-prices-gr.vercel.app/gpu/rtx-5060-ti-8gb');
+    expect(m.canonical).toBe('https://piofthina.gr/gpu/rtx-5060-ti-8gb');
   });
   it('home, categories and info pages each differ', () => {
     const paths = ['/', '/gpu', '/cpu', '/mobo', '/ram', '/storage', '/psu', '/case', '/fan', '/cooler', '/about', '/how-prices', '/contact', '/privacy', '/terms'];
@@ -21,8 +21,8 @@ describe('pageMeta', () => {
     }
   });
   it('canonical has no query string or trailing slash; home is the bare site', () => {
-    expect(pageMeta('/gpu/?cat=1', 'el').canonical).toBe('https://gpu-prices-gr.vercel.app/gpu');
-    expect(pageMeta('/', 'el').canonical).toBe('https://gpu-prices-gr.vercel.app/');
+    expect(pageMeta('/gpu/?cat=1', 'el').canonical).toBe('https://piofthina.gr/gpu');
+    expect(pageMeta('/', 'el').canonical).toBe('https://piofthina.gr/');
   });
   it('a numbered list page (?page=2+) says so in the title, the canonical stays', () => {
     expect(pageMeta('/gpu?page=3', 'en').title).toBe(`${pageMeta('/gpu', 'en').title.replace(' — PioFthina', '')} — page 3 — PioFthina`);
