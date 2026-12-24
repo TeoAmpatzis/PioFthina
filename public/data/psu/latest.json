@@ -575,9 +575,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-24T19:43:39+00:00",
    "atx3": null,
-   "shipping": 2.5,
-   "total": 92.5,
-   "merchant": "Tetrabyte"
+   "shipping": 3.5,
+   "total": 93.49,
+   "merchant": null
   },
   {
    "id": "bestprice:2162691580",
@@ -5416,7 +5416,7 @@
    "scrapedAt": "2026-12-24T19:43:39+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 129.32,
+   "total": 129.6,
    "merchant": null
   },
   {
@@ -13755,9 +13755,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-24T19:43:39+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 266.53,
+   "merchant": "Best-offer"
   },
   {
    "id": "eshop:PER.274517",
@@ -17496,9 +17496,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-24T19:43:39+00:00",
    "atx3": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 572.41,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-105588799",
@@ -23658,9 +23658,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-24T19:43:39+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 23.51,
+   "merchant": "PC1"
   },
   {
    "id": "bestprice:2163611984",
@@ -24970,9 +24970,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-24T19:43:39+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 27.57,
+   "merchant": "Theneworld"
   },
   {
    "id": "eshop:PER.286218",
@@ -71198,9 +71198,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-24T19:43:39+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 117.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-202302827",

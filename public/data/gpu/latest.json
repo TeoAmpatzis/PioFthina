@@ -1516,9 +1516,9 @@
    "scrapedAt": "2026-12-24T19:41:18+00:00",
    "lengthMm": null,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 39.25,
+   "merchant": "T support"
   },
   {
    "id": "eshop:PER.942162",
@@ -3228,9 +3228,9 @@
    "scrapedAt": "2026-12-24T19:41:18+00:00",
    "lengthMm": null,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 149.39,
+   "merchant": "Vexio"
   },
   {
    "id": "eshop:PER.607575",
@@ -7481,9 +7481,9 @@
    "scrapedAt": "2026-12-24T19:41:18+00:00",
    "lengthMm": 197.0,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 493.24,
+   "merchant": "evomag"
   },
   {
    "id": "skroutz:65005717",
@@ -7957,9 +7957,9 @@
    "scrapedAt": "2026-12-24T19:41:18+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 602.7,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "skroutz:60634479",
@@ -13647,9 +13647,9 @@
    "drop": 8,
    "lengthMm": 291.9,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 989.79,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "bestprice:2160435741",
@@ -23383,7 +23383,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 1249.2,
+   "total": 1249.24,
    "merchant": "Omelio"
   },
   {
