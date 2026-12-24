@@ -728,7 +728,7 @@
    "lengthMm": 230.0,
    "minPsu": 300,
    "shipping": 0.0,
-   "total": 113.66,
+   "total": 113.18,
    "merchant": "Best-offer"
   },
   {
@@ -1516,9 +1516,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": null,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 33.5,
+   "merchant": "Techhive"
   },
   {
    "id": "eshop:PER.942162",
@@ -1630,9 +1630,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": null,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 42.4,
+   "merchant": "T support"
   },
   {
    "id": "eshop:PER.608492",
@@ -2162,9 +2162,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 77.85,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-203714474",
@@ -2411,9 +2411,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 57.3,
+   "merchant": "Techhive"
   },
   {
    "id": "shopflix:SF-10782842",
@@ -2639,9 +2639,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 84.5,
+   "merchant": "Intecs"
   },
   {
    "id": "skroutz:40152840",
@@ -3570,9 +3570,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": 206.0,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 533.96,
+   "merchant": "evomag"
   },
   {
    "id": "skroutz:6964909",
@@ -4007,9 +4007,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": null,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 373.87,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-13934085",
@@ -6592,9 +6592,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": 330.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 752.0,
+   "merchant": "Intecs"
   },
   {
    "id": "shopflix:SF-10782904",
@@ -6746,7 +6746,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 1799.54,
+   "total": 1796.83,
    "merchant": "OC Tech"
   },
   {
@@ -7481,9 +7481,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": 199.0,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 539.9,
+   "merchant": "MG Manager"
   },
   {
    "id": "skroutz:62974133",
@@ -22888,9 +22888,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 231.08,
+   "merchant": "Best-offer"
   },
   {
    "id": "skroutz:54687226",
@@ -23306,9 +23306,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 2096.85,
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-101784552",
@@ -24472,9 +24472,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 10038.07,
+   "merchant": "Visionstudio"
   },
   {
    "id": "bestprice:2162530387",
@@ -24622,9 +24622,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 12749.57,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:68543974",
@@ -31915,9 +31915,9 @@
    "scrapedAt": "2026-12-24T12:46:14+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1027.6,
+   "merchant": "ProMaxComputers"
   },
   {
    "id": "shopflix:SF-18588035",
