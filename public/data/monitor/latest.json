@@ -7,7 +7,7 @@
    "updatedAt": "2026-12-24T13:04:45+00:00"
   },
   "bestprice": {
-   "count": 2361,
+   "count": 2359,
    "ok": true,
    "updatedAt": "2026-12-24T18:07:21+00:00"
   },
@@ -52410,7 +52410,30 @@
    "reject": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "gtin": "4718017838511",
+   "pgSize": 21.5,
+   "pgWidth": 1920,
+   "pgHeight": 1080,
+   "pgHz": 75,
+   "pgResponseMs": 5.0,
+   "pgNits": 250,
+   "pgContrast": 1000,
+   "pgPanel": "IPS",
+   "pgAspect": "16:9",
+   "pgHdr": false,
+   "pgUltrawide": false,
+   "pgCurved": false,
+   "pgConnectors": [
+    "HDMI",
+    "VGA",
+    "DisplayPort"
+   ],
+   "pgFeatures": [
+    "FreeSync",
+    "Ενσωματωμένα Ηχεία"
+   ],
+   "pgEnergy": "F"
   },
   {
    "id": "bestprice:2164229291",
@@ -58844,7 +58867,31 @@
    "reject": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "gtin": "4718755076251",
+   "pgSize": 23.8,
+   "pgWidth": 1920,
+   "pgHeight": 1080,
+   "pgHz": 76,
+   "pgResponseMs": 5.0,
+   "pgNits": 250,
+   "pgContrast": 1000,
+   "pgPanel": "IPS",
+   "pgAspect": "16:9",
+   "pgHdr": false,
+   "pgUltrawide": false,
+   "pgCurved": false,
+   "pgVesa": "100x100",
+   "pgConnectors": [
+    "HDMI",
+    "VGA",
+    "DisplayPort"
+   ],
+   "pgFeatures": [
+    "Ενσωματωμένα Ηχεία"
+   ],
+   "pgEnergy": "E",
+   "pgColour": "Μαύρο"
   },
   {
    "id": "bestprice:2160102063",
@@ -67653,29 +67700,6 @@
    "revision": null,
    "scrapedAt": "2026-12-24T18:07:21+00:00",
    "reject": null
-  },
-  {
-   "id": "bestprice:2157598132",
-   "source": "bestprice",
-   "title": "Blitzwolf BW-PCM2",
-   "url": "https://www.bestprice.gr/item/2157598132/blitzwolf-bw-pcm2.html",
-   "price": 184.26,
-   "shopCount": 2,
-   "brand": "Blitzwolf",
-   "chip": "Blitzwolf BWPCM2",
-   "code": "BWPCM2",
-   "size": null,
-   "height": null,
-   "width": null,
-   "hz": null,
-   "panel": null,
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-24T18:07:21+00:00",
-   "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
   },
   {
    "id": "skroutz:48207384",
@@ -91552,7 +91576,21 @@
    "reject": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "pgSize": 16.0,
+   "pgWidth": 1920,
+   "pgHeight": 1200,
+   "pgHz": 50,
+   "pgPanel": "IPS",
+   "pgAspect": "16:10",
+   "pgHdr": true,
+   "pgUltrawide": false,
+   "pgCurved": false,
+   "pgConnectors": [
+    "USB-C"
+   ],
+   "pgEnergy": "D",
+   "pgColour": "Μαύρο"
   },
   {
    "id": "skroutz:58934496",
@@ -102984,7 +103022,30 @@
    "reject": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "pgSize": 35.0,
+   "pgWidth": 3440,
+   "pgHeight": 1440,
+   "pgHz": 100,
+   "pgResponseMs": 4.0,
+   "pgNits": 300,
+   "pgPanel": "VA",
+   "pgAspect": "21:9",
+   "pgHdr": false,
+   "pgUltrawide": true,
+   "pgCurved": true,
+   "pgVesa": "100x100",
+   "pgConnectors": [
+    "HDMI",
+    "USB",
+    "DisplayPort"
+   ],
+   "pgFeatures": [
+    "G-Sync",
+    "USB Hub"
+   ],
+   "pgEnergy": "G",
+   "pgColour": "Μαύρο"
   },
   {
    "id": "bestprice:2163587936",
@@ -122725,29 +122786,6 @@
    "revision": null,
    "scrapedAt": "2026-12-24T18:07:21+00:00",
    "reject": null
-  },
-  {
-   "id": "bestprice:2164454754",
-   "source": "bestprice",
-   "title": "LG UltraGear 45GX950B-B Ultrawide OLED HDR Curved Gaming Monitor 445\" 5120x2160 (WUHD 5K) 165Hz 0.03ms",
-   "url": "https://www.bestprice.gr/item/2164454754/lg-ultragear-45gx950b-b-ultrawide-oled-hdr-curved-gaming-monitor-445-5120x2160-165hz-0-03ms.html",
-   "price": 2179.94,
-   "shopCount": 1,
-   "brand": "LG",
-   "chip": "LG 45GX950BB",
-   "code": "45GX950BB",
-   "size": null,
-   "height": 2160,
-   "width": 5120,
-   "hz": 165,
-   "panel": "OLED",
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2026-12-24T18:07:21+00:00",
-   "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
   },
   {
    "id": "bestprice:233380481",
