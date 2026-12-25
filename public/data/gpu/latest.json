@@ -3419,7 +3419,7 @@
    "lengthMm": null,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 240.21,
+   "total": 240.86,
    "merchant": "Ovolt"
   },
   {
@@ -4007,9 +4007,9 @@
    "scrapedAt": "2026-12-25T01:33:46+00:00",
    "lengthMm": null,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 373.47,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-13934085",
@@ -25588,7 +25588,7 @@
    "lengthMm": null,
    "minPsu": 400,
    "shipping": 0.0,
-   "total": 190.74,
+   "total": 190.96,
    "merchant": "E-gate"
   },
   {
@@ -26681,7 +26681,7 @@
    "lengthMm": null,
    "minPsu": 550,
    "shipping": 0.0,
-   "total": 929.9,
+   "total": 924.9,
    "merchant": "Getters"
   },
   {
