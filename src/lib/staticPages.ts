@@ -1,9 +1,9 @@
 // One HTML file per address (audit P3-009): crawlers and link previews that run no JavaScript get each page's own
 // title, description, canonical address and preview tags. The file is index.html with a different <head>; the app
-// starts from it exactly as from index.html, and vercel.json's rewrites stay as the fallback for any other address.
+// starts from it exactly as from index.html, and model addresses are filled by worker/index.ts.
 import { CATEGORY_LIST, INFO_PAGES } from './routes';
 import { pageMeta, type Meta } from './pageMeta';
-import type { ModelChunk } from '../types';
+import type { ModelEntry } from '../types';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -27,19 +27,16 @@ export function withMeta(html: string, meta: Meta): string {
   return html;
 }
 
-/** file name in dist → HTML, for every category, fixed page and model (the sitemap's addresses, Greek: the default language). */
-export function staticPages(indexHtml: string, models: Record<string, ModelChunk[]>): Record<string, string> {
+/** What a model page's head says (the Worker builds it on request). */
+export function modelMetaData(e: ModelEntry) {
+  const prices = e.listings.map((l) => l.price);
+  return { name: e.chip, low: Math.min(...prices), high: Math.max(...prices), shops: new Set(e.listings.map((l) => l.source)).size };
+}
+
+/** file name in dist → HTML, for every category and fixed page (Greek: the default language). Model addresses get no file
+ * (~40,000 of them, over the host's file limit): worker/index.ts answers them. */
+export function staticPages(indexHtml: string): Record<string, string> {
   const files: Record<string, string> = {};
   for (const page of [...CATEGORY_LIST, 'builder', 'parts', 'deals', 'list', 'guide', ...INFO_PAGES]) files[`${page}/index.html`] = withMeta(indexHtml, pageMeta(`/${page}`, 'el'));
-  for (const cat of CATEGORY_LIST) {
-    for (const chunk of models[cat] ?? []) {
-      for (const e of Object.values(chunk.models)) {
-        if (!e.listings.length) continue;
-        const prices = e.listings.map((l) => l.price);
-        const data = { name: e.chip, low: Math.min(...prices), high: Math.max(...prices), shops: new Set(e.listings.map((l) => l.source)).size };
-        files[`${cat}/${e.slug}/index.html`] = withMeta(indexHtml, pageMeta(`/${cat}/${e.slug}`, 'el', data));
-      }
-    }
-  }
   return files;
 }

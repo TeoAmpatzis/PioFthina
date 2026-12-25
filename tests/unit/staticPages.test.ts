@@ -2,34 +2,23 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { staticPages, withMeta } from '../../src/lib/staticPages';
-import type { ModelChunk } from '../../src/types';
 
 const index = readFileSync('index.html', 'utf8');
-const entry = (chip: string, slug: string, prices: number[]) => ({ key: slug, slug, chip, listings: prices.map((price, i) => ({ price, source: i ? 'bestprice' : 'skroutz' })), history: [] });
-const models = { gpu: [{ v: 1, builtAt: '', sources: {}, models: { a: entry('RTX 5070 12GB', 'rtx-5070-12gb', [650.5, 700]), b: entry('Gone', 'gone', []) } }] } as unknown as Record<string, ModelChunk[]>;
-const pages = staticPages(index, models);
+const pages = staticPages(index);
 
 describe('per-address pages', () => {
-  it('a model page names the model, its lowest price and its own address', () => {
-    const html = pages['gpu/rtx-5070-12gb/index.html'];
-    expect(html).toContain('<title>RTX 5070 12GB — Τιμές Καρτών Γραφικών — PioFthina</title>');
-    expect(html).toContain('<link rel="canonical" href="https://piofthina.gr/gpu/rtx-5070-12gb" />');
-    expect(html).toContain('<meta property="og:url" content="https://piofthina.gr/gpu/rtx-5070-12gb" />');
-    expect(html).toMatch(/<meta property="og:title" content="RTX 5070 12GB — Τιμές Καρτών Γραφικών — PioFthina" \/>/);
-    expect(html).toMatch(/<meta name="description" content="RTX 5070 12GB: χαμηλότερη τιμή 650,50 € σε 2 καταστήματα\./);
-  });
-  it('categories and fixed pages get a file, a model without offers does not', () => {
+  it('categories and fixed pages get a file, models do not', () => {
     for (const p of ['gpu', 'monitor', 'builder', 'deals', 'guide', 'privacy', 'terms']) expect(pages[`${p}/index.html`]).toContain(`href="https://piofthina.gr/${p}"`);
     expect(pages['deals/index.html']).toContain('<title>Προσφορές τώρα — PioFthina</title>');
     expect(pages['guide/index.html']).toContain('<title>Οδηγός βήμα-βήμα — PioFthina</title>');
     expect(pages['terms/index.html']).toContain('<title>Όροι χρήσης — PioFthina</title>');
-    expect(pages['gpu/gone/index.html']).toBeUndefined();
+    expect(Object.keys(pages).filter((p) => p.split('/').length > 2)).toEqual([]);
     expect(pages['gpu/index.html']).not.toContain(index.match(/<title>[^<]*<\/title>/)![0]);
   });
   it('/list is a page of its own and noindex; no other page is', () => {
     expect(pages['list/index.html']).toContain('<title>Η λίστα μου — PioFthina</title>');
     expect(pages['list/index.html']).toContain('<meta name="robots" content="noindex" />');
-    for (const p of ['deals', 'guide', 'gpu', 'privacy', 'terms', 'gpu/rtx-5070-12gb']) expect(pages[`${p}/index.html`]).not.toContain('name="robots"');
+    for (const p of ['deals', 'guide', 'gpu', 'privacy', 'terms']) expect(pages[`${p}/index.html`]).not.toContain('name="robots"');
   });
   it('the rest of index.html is unchanged: same scripts, same length apart from the head values', () => {
     const html = pages['gpu/index.html'];

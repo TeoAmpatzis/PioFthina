@@ -24,3 +24,11 @@ describe('security headers (vercel.json)', () => {
     expect([...listed].sort()).toEqual([...inline].sort());
   });
 });
+
+describe('security headers (public/_headers, Cloudflare)', () => {
+  it('sends the same headers on every address as vercel.json', () => {
+    const block = readFileSync('public/_headers', 'utf8').replace(/\r\n/g, '\n').split('\n/*\n')[1].split('\n\n')[0];
+    const cf = Object.fromEntries(block.split('\n').map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
+    expect(cf).toMatchObject(all);
+  });
+});

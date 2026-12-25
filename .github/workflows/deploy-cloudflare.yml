@@ -1,0 +1,75 @@
+name: deploy-cloudflare
+
+# Builds on GitHub and deploys dist/ + worker/ to Cloudflare Workers (no Cloudflare build is used).
+# Off until the repository variable CF_SITE_URL is set: the address the Worker is live at (the workers.dev one: bot rules on the domain could block the runner).
+# Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# workflow_run: the data workflows push with GITHUB_TOKEN, and such a push starts no `on: push` run.
+# A new data workflow must be added to the list.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [scrape, scrape-shops, scrape-peripherals, history, shipping, mobo-specs]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; GitHub keeps only the newest waiting run, which builds the newest main.
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.CF_SITE_URL != '' && (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 200
+          filter: blob:none # only the commit messages of the history are needed
+
+      # Skips a data run that changed nothing, and looks for [allow-data-drop] in every commit since the live build.
+      - name: Compare with the live build
+        id: live
+        env:
+          SITE: ${{ vars.CF_SITE_URL }}
+        run: |
+          head=$(git rev-parse HEAD)
+          live=$(curl -fsS --max-time 10 "$SITE/version.json" | jq -r .id) || live=""
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ] && [ "$live" = "$head" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+          if git merge-base --is-ancestor "$live" HEAD 2>/dev/null; then range="$live..HEAD"; else range="-1"; fi
+          if git log "$range" --format=%B | grep -F '[allow-data-drop]' > /dev/null; then
+            echo "ALLOW_DATA_DROP=1" >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.live.outputs.skip != 'true'
+        with:
+          node-version: 24
+          cache: npm
+
+      - if: steps.live.outputs.skip != 'true'
+        run: npm ci
+
+      - if: steps.live.outputs.skip != 'true'
+        run: npm run build
+        env:
+          STRICT_REMOTE: "1"
+          DATA_CHECK_BASE: ${{ vars.CF_SITE_URL }}
+          BUILD_ID: ${{ steps.live.outputs.head }}
+
+      - name: Deploy to Cloudflare Workers
+        if: steps.live.outputs.skip != 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 deploy

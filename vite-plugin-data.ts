@@ -34,7 +34,7 @@ import { homeFile } from './src/lib/homeFile';
 import { dealRows } from './src/lib/dealsFile';
 
 const DATA_DIR = join(process.cwd(), 'public', 'data');
-const LIVE_SITE = 'https://gpu-prices-gr.vercel.app';
+const LIVE_SITE = 'https://piofthina.gr';
 
 const readJson = <T>(path: string, fallback: T): T => {
   try {
@@ -88,7 +88,7 @@ async function remoteJson<T>(url: string): Promise<T | null> {
  * commit builds again, instead of a site without photos or a weaker data check. Elsewhere (a PC, offline) it only
  * falls back as before.
  */
-const STRICT_REMOTE = !!process.env.VERCEL && process.env.DATA_CHECK !== 'off';
+const STRICT_REMOTE = !!(process.env.VERCEL || process.env.STRICT_REMOTE) && process.env.DATA_CHECK !== 'off';
 
 async function imageLookup(): Promise<{ lookup: ImageLookup; count: number }> {
   try {
@@ -238,7 +238,6 @@ export default function dataFiles(): Plugin {
   let outDir = 'dist';
   let building = false;
   let generated = new Set<string>(); // the data/ paths this build emits (generateBundle)
-  let built: ReturnType<typeof derive>['models'] | null = null; // the models of this build, for the per-address pages
   let devImages: ImageLookup | undefined;
   // Dev: re-derive when any scraper file changed (its modification times are the cache key).
   const devFiles = () => {
@@ -263,9 +262,8 @@ export default function dataFiles(): Plugin {
     closeBundle() {
       if (!building || this.meta?.watchMode || generated.size === 0) return; // also called when dev/preview shut down
       console.log(`[data] raw scraper files left out of the build: ${pruneRawData(outDir, generated)} files`);
-      if (!built) return;
       // Written here, not emitted: index.html exists only once the bundle is on disk.
-      const pages = staticPages(readFileSync(join(outDir, 'index.html'), 'utf8'), built);
+      const pages = staticPages(readFileSync(join(outDir, 'index.html'), 'utf8'));
       for (const [file, html] of Object.entries(pages)) {
         mkdirSync(dirname(join(outDir, file)), { recursive: true });
         writeFileSync(join(outDir, file), html);
@@ -287,13 +285,12 @@ export default function dataFiles(): Plugin {
       const images = await imageLookup();
       this.info(`product photos: ${images.count} in the images index`);
       const { files, manifest: next, models } = derive(builtAt, images.lookup);
-      built = models;
       // Deliberate overrides for planned data changes (e.g. merging duplicate products): the
       // problems are still listed in the build log, then published anyway.
       const override =
         process.env.DATA_CHECK === 'off'
           ? 'DATA_CHECK=off'
-          : (process.env.VERCEL_GIT_COMMIT_MESSAGE ?? '').includes('[allow-data-drop]')
+          : process.env.ALLOW_DATA_DROP || (process.env.VERCEL_GIT_COMMIT_MESSAGE ?? '').includes('[allow-data-drop]')
             ? 'commit tagged [allow-data-drop]'
             : null;
       const live = await liveManifest();

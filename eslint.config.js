@@ -16,6 +16,7 @@ import tseslint from 'typescript-eslint';
 export default defineConfig([
   globalIgnores([
     'dist/',
+    '.wrangler/',
     'node_modules/',
     'venv/',
     'public/',

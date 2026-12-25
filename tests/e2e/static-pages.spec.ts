@@ -4,23 +4,14 @@ import { expect, test } from '@playwright/test';
 
 // The files are read by their own path: the local preview server answers a clean address (/gpu) with index.html,
 // while the host serves a folder's index.html there (checked on the live site after a deploy).
-test('the raw HTML of a category and of a product carries its own title, canonical and preview tags', async ({ request }) => {
+test('the raw HTML of a category carries its own title, canonical and preview tags', async ({ request }) => {
   const home = await (await request.get('/')).text();
   const cat = await (await request.get('/gpu/index.html')).text();
   expect(cat).toContain('<link rel="canonical" href="https://piofthina.gr/gpu" />');
   expect(cat.match(/<title>[^<]*<\/title>/)![0]).not.toBe(home.match(/<title>[^<]*<\/title>/)![0]);
-
-  const sitemap = await (await request.get('/sitemap-gpu.xml')).text();
-  const path = new URL(sitemap.match(/<loc>([^<]+\/gpu\/[^<]+)<\/loc>/)![1]).pathname;
-  const res = await request.get(path + '/index.html');
-  expect(res.status()).toBe(200);
-  const html = await res.text();
-  expect(html).toContain(`<link rel="canonical" href="https://piofthina.gr${path}" />`);
-  expect(html).toContain(`<meta property="og:url" content="https://piofthina.gr${path}" />`);
-  expect(html).toMatch(/<meta name="description" content="[^"]*χαμηλότερη τιμή/);
 });
 
-test('a per-address page starts the app like index.html does', async ({ page, request }) => {
+test('a model address starts the app like index.html does', async ({ page, request }) => {
   const sitemap = await (await request.get('/sitemap-gpu.xml')).text();
   const path = new URL(sitemap.match(/<loc>([^<]+\/gpu\/[^<]+)<\/loc>/)![1]).pathname;
   await page.goto(path);

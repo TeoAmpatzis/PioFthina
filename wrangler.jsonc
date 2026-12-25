@@ -1,0 +1,16 @@
+// Cloudflare Workers: dist/ as static assets (free, unlimited requests), worker/index.ts for the rest.
+// The custom domain is added in the dashboard after the zone is active.
+{
+  "name": "piofthina",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // The privacy page says the site keeps no log of visits of its own.
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash"
+  }
+}

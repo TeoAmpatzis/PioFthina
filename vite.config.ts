@@ -38,7 +38,7 @@ function notFoundPage(): Plugin {
 }
 
 // The deployed build's id: the page carries it (__BUILD_ID__) and /version.json says which one is live (src/lib/updates.ts compares them).
-const BUILD_ID = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? String(Date.now());
+const BUILD_ID = process.env.BUILD_ID ?? process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? String(Date.now());
 
 function buildVersion(): Plugin {
   return {

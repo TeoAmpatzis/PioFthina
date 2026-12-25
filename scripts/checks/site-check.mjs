@@ -1,5 +1,5 @@
 // End-to-end health check of the site in headless Chromium (live or a local `vite preview`).
-//   node scripts/checks/site-check.mjs [https://gpu-prices-gr.vercel.app]
+//   node scripts/checks/site-check.mjs [https://piofthina.gr]
 // Data and photo files must be served; deployed list files need the expected cache headers.
 // The newest data is under 12 hours old, and every source of every category is under
 // 24 hours old (warning over 12; source-age.mjs). Existing Playwright smoke and URL suites
@@ -126,7 +126,7 @@ async function main(base) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const base = (process.argv[2] || 'https://gpu-prices-gr.vercel.app').replace(/\/$/, '');
+  const base = (process.argv[2] || 'https://piofthina.gr').replace(/\/$/, '');
   main(base).then((code) => { process.exitCode = code; }).catch((error) => {
     console.error(`FAIL site check: ${error.stack ?? error.message}`);
     process.exitCode = 1;
