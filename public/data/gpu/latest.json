@@ -63,7 +63,7 @@
    "lengthMm": 156.0,
    "minPsu": 350,
    "shipping": 0.0,
-   "total": 316.76,
+   "total": 317.58,
    "merchant": "Techstores"
   },
   {
@@ -177,7 +177,7 @@
    "lengthMm": 152.0,
    "minPsu": 500,
    "shipping": 0.0,
-   "total": 285.49,
+   "total": 285.51,
    "merchant": "ForIT"
   },
   {
@@ -329,9 +329,9 @@
    "drop": 38,
    "lengthMm": null,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 267.16,
+   "merchant": "Freeender"
   },
   {
    "id": "shopflix:SF-106345414",
@@ -1954,9 +1954,9 @@
    "scrapedAt": "2026-12-25T10:53:10+00:00",
    "lengthMm": 146.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 74.39,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "bestprice:2159929931",
@@ -2641,7 +2641,7 @@
    "lengthMm": null,
    "minPsu": 300,
    "shipping": 0.0,
-   "total": 90.02,
+   "total": 90.07,
    "merchant": "Vexio"
   },
   {
@@ -3344,8 +3344,8 @@
    "lengthMm": 195.0,
    "minPsu": 250,
    "shipping": 0.0,
-   "total": 186.48,
-   "merchant": "hardware-hub.gr"
+   "total": 186.75,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-102762149",
@@ -5540,7 +5540,7 @@
    "lengthMm": 247.3,
    "minPsu": 550,
    "shipping": 0.0,
-   "total": 507.7,
+   "total": 504.31,
    "merchant": "Tech-Machine"
   },
   {
@@ -7520,7 +7520,7 @@
    "lengthMm": 201.0,
    "minPsu": 550,
    "shipping": 0.0,
-   "total": 493.25,
+   "total": 493.27,
    "merchant": "evomag"
   },
   {
@@ -23396,9 +23396,9 @@
    "drop": 3,
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 2120.72,
+   "merchant": "MG Manager"
   },
   {
    "id": "bestprice:2163898240",
@@ -24750,9 +24750,9 @@
    "scrapedAt": "2026-12-25T10:53:10+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 22518.24,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2164127310",
@@ -29316,8 +29316,8 @@
    "lengthMm": 304.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 826.91,
-   "merchant": "Gplay"
+   "total": 818.0,
+   "merchant": "Intecs"
   },
   {
    "id": "eshop:PER.300315",
