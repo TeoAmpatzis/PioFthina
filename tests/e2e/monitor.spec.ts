@@ -4,6 +4,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { PUBLISHED } from './published';
 
 test.skip(!PUBLISHED.includes('monitor'), 'monitors are not published yet');
+// The assertions read English text; the site opens in Greek unless English is chosen.
+test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem('lang', 'en')));
 
 const rows = '[data-product-key]';
 const errors = (page: Page): string[] => {

@@ -165,6 +165,18 @@ describe('the inline script in index.html (before first paint)', () => {
     expect(run({ storageThrows: true, dark: false }).dataset.theme).toBe('light');
     expect(() => run({ storageThrows: true, mediaThrows: true })).not.toThrow();
   });
+  // Googlebot renders with an en-US browser and indexed the site in English while the browser decided the language.
+  it('the language is Greek unless the visitor chose English, whatever the browser says', () => {
+    const langFor = (stored: string | null) => {
+      const root: { dataset: Record<string, string>; lang: string } = { dataset: {}, lang: 'el' };
+      const ls = { getItem: (k: string) => (k === 'lang' ? stored : null) };
+      new Function('localStorage', 'document', 'navigator', 'matchMedia', script)(ls, { documentElement: root }, { language: 'en-US' }, () => ({ matches: false }));
+      return root.lang;
+    };
+    expect(langFor(null)).toBe('el');
+    expect(langFor('fr')).toBe('el');
+    expect(langFor('en')).toBe('en');
+  });
   it('the fixed class="dark" is gone and the theme-color is per theme', () => {
     expect(html).not.toMatch(/<html[^>]*class="dark"/);
     expect(html).toMatch(/<meta name="theme-color" content="#120B09" media="\(prefers-color-scheme: dark\)"/);

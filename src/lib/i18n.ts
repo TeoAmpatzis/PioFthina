@@ -7,7 +7,7 @@ export type { Forms, Lang, Text };
 const KEY = 'lang'; // also read by the inline script in index.html
 const listeners = new Set<() => void>();
 
-/** The inline script in index.html sets <html lang> before first paint (stored choice, else browser). */
+/** The inline script in index.html sets <html lang> before first paint (Greek, unless English was chosen). */
 export const getLang = (): Lang => (document.documentElement.lang === 'en' ? 'en' : 'el');
 
 export function setLang(lang: Lang) {

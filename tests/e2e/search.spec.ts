@@ -57,6 +57,7 @@ const COUNT = /^(\d[\d.,\s]*)(?:τιμές|τιμή|prices?)\s+(?:από|from)\s
 const whole = (s: string) => Number(s.replace(/\D/g, ''));
 
 test('the headline counts prices and sources, and the source filter changes the count', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('lang', 'en')); // \b below does not work next to Greek letters
   await page.goto('/search?q=rtx');
   const status = page.locator('.search-toolbar [role=status]');
   await expect(status).toHaveText(COUNT);

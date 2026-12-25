@@ -32,12 +32,11 @@
     <meta name="twitter:description" content="Σύγκριση τιμών hardware από Skroutz, BestPrice, Shopflix και e-shop.gr, με ιστορικό τιμών, προσφορές και συναρμολόγηση PC." />
     <meta name="twitter:image" content="https://piofthina.gr/og.png" />
     <script>
-      // Set the language and the theme before first paint (see src/lib/i18n.ts, src/lib/theme.ts). A stored dark or light wins,
+      // Set the language and the theme before first paint (see src/lib/i18n.ts, src/lib/theme.ts). The page is Greek unless
+      // English was chosen (the browser's language is not asked: Googlebot's is English). A stored dark or light wins,
       // else the device decides; without data-theme the page is dark.
       try {
-        var l = localStorage.getItem('lang');
-        document.documentElement.lang =
-          l === 'en' || l === 'el' ? l : /^el\b/i.test(navigator.language || '') ? 'el' : 'en';
+        if (localStorage.getItem('lang') === 'en') document.documentElement.lang = 'en';
       } catch (e) {}
       try {
         var t;
