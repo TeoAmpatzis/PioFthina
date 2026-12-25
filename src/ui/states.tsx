@@ -1,5 +1,6 @@
 import { CloudOff, RotateCw, SearchX, type LucideIcon } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
+import { reloadIfNewBuild } from '../lib/reloadIfNewBuild';
 import { tr, useLang } from '../lib/i18n';
 import { Button } from './Button';
 import { UI } from './strings';
@@ -34,6 +35,7 @@ export function EmptyState({ icon: Icon = SearchX, title, text, action, compact 
  */
 export function ErrorState({ detail, onRetry, retrying }: { detail?: string; onRetry: () => void; retrying?: boolean }) {
   const lang = useLang();
+  useEffect(() => void reloadIfNewBuild(), []);
   return (
     <div role="alert" className="flex flex-col items-center gap-2 px-4 py-12 text-center">
       <span className="grid h-12 w-12 place-items-center rounded-full bg-danger-bg text-danger-fg">

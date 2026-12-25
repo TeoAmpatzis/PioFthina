@@ -101,6 +101,18 @@ describe('autoCandidates + bestFor (answers 5–6)', () => {
   });
 });
 
+describe('a power supply with disputed watts', () => {
+  it('hides the builds that would take it; no other supply stands in (300FX: 300 W at one shop, 600 W at another)', () => {
+    const disputed = model('armaggeddon|voltronbronze300fx|600|ATX|Bronze', 10, { brand: 'Armaggeddon', watts: 600, efficiency: 'Bronze', formFactor: 'ATX' });
+    const without = autoCandidates(models, 'gaming-1080p');
+    const out = autoCandidates({ ...models, psu: [...models.psu, disputed] }, 'gaming-1080p');
+    expect(out.map((p) => p.parts.psu)).not.toContain(disputed.key);
+    // Every build here that 600 W can feed would have taken it (it is the cheapest), so those are gone.
+    expect(out.length).toBeLessThan(without.length);
+    for (const p of out) expect(without).toContainEqual(p);
+  });
+});
+
 describe('autoFiles: auto.json and the minimum per use', () => {
   const { file, minimum } = autoFiles(models, 'now');
   it('one entry per grid point from 400 € to 10,000 €, -1 under the minimum', () => {

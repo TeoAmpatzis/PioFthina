@@ -123,6 +123,10 @@ export function psuSeries(l: Pick<PsuTitle, 'brand' | 'title'>): string[] {
 /** The efficiency a product is: the listing's stated one, else the one derive.withPsuProducts attached (null = unknown). */
 export const psuEfficiency = (l: Pick<PsuTitle, 'efficiency' | 'productEfficiency'>): string | null => l.efficiency ?? l.productEfficiency ?? null;
 
+/** Shops disagree on its watts (300FX: 300 W at Skroutz, 600 W at BestPrice), so it is never proposed (owner 2026-12-25).
+ *  shortcut: a hand list of builder keys, until watts are compared per maker model code. */
+export const disputedPsu = (key: string): boolean => /\|voltronbronze300fx\|/.test(key);
+
 /**
  * Maker + series + watts + form factor ("corsair|rm850e|850|ATX"; SFX-L units are SFX by the scraper's form factor, so
  * a title that says "SFX-L" on one site only still matches), or "id:<listing id>" when the title names no series.

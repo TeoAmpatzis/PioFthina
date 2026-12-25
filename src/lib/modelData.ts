@@ -62,7 +62,10 @@ async function loadModelWithSources(
 ): Promise<{ entry: ModelEntry; sources: ModelChunk['sources']; builtAt: string } | null> {
   const builtAt = expectedBuiltAt ?? (await loadManifest()).builtAt;
   const k = slugLookup(cat, slug);
-  const chunk = requireBuild(await loadChunk(`/${modelChunkPath(cat, modelChunkOf(k))}?v=${builtAt}`), builtAt);
+  const file = await loadChunk(`/${modelChunkPath(cat, modelChunkOf(k))}?v=${builtAt}`);
+  // A deploy since the manifest was read: read it again and retry once (a caller with its own build must not mix two).
+  if (!expectedBuiltAt && file.builtAt !== builtAt) return loadModelWithSources(cat, slug, (await loadManifest(true)).builtAt);
+  const chunk = requireBuild(file, builtAt);
   return has(chunk.models, k) ? { entry: chunk.models[k], sources: chunk.sources, builtAt } : null;
 }
 

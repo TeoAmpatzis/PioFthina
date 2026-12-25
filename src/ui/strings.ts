@@ -99,8 +99,8 @@ export const UI = {
   details: { el: 'Τεχνικές λεπτομέρειες', en: 'Technical details' },
   loadErrorTitle: { el: 'Δεν φόρτωσαν οι τιμές', en: "The prices didn't load" },
   loadErrorText: {
-    el: 'Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά. Αν συνεχίζει, ενημέρωσέ μας.',
-    en: 'Check your connection and try again. If it keeps happening, let us know.',
+    el: 'Δοκίμασε ξανά. Αν συνεχίζει, έλεγξε τη σύνδεσή σου ή ενημέρωσέ μας.',
+    en: 'Try again. If it keeps happening, check your connection or let us know.',
   },
   emptyTitle: { el: 'Κανένα αποτέλεσμα', en: 'No results' },
   emptyText: { el: 'Κανένα προϊόν δεν ταιριάζει με όλα τα φίλτρα.', en: 'No product matches all the filters.' },
