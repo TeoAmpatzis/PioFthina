@@ -11886,7 +11886,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 141.48,
+   "total": 141.5,
    "merchant": "Visionstudio"
   },
   {
@@ -15304,7 +15304,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 363.93,
+   "total": 364.98,
    "merchant": "Wise Choice"
   },
   {
@@ -15818,7 +15818,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 102.63,
+   "total": 102.47,
    "merchant": "eFIRE"
   },
   {
@@ -16157,7 +16157,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 382.45,
+   "total": 382.6,
    "merchant": "Wise Choice"
   },
   {
@@ -16796,7 +16796,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 116.39,
+   "total": 116.2,
    "merchant": "eFIRE"
   },
   {
@@ -17741,7 +17741,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 21.94,
+   "total": 21.93,
    "merchant": "ForIT"
   },
   {
@@ -18026,7 +18026,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 46.3,
+   "total": 46.38,
    "merchant": "ForIT"
   },
   {
@@ -19312,7 +19312,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 42.64,
+   "total": 42.71,
    "merchant": "ForIT"
   },
   {
@@ -23409,7 +23409,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 106.11,
+   "total": 106.08,
    "merchant": "OC Tech"
   },
   {
@@ -33600,8 +33600,8 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 177.09,
-   "merchant": "Wise Choice"
+   "total": 177.76,
+   "merchant": "Best-offer"
   },
   {
    "id": "eshop:PER.619552",
@@ -39008,7 +39008,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 239.06,
+   "total": 239.0,
    "merchant": "Techstores"
   },
   {
@@ -42020,9 +42020,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 56.27,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-105710770",
@@ -42170,7 +42170,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 43.28,
+   "total": 43.27,
    "merchant": "ForIT"
   },
   {
@@ -44701,7 +44701,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 43.98,
+   "total": 43.97,
    "merchant": "ForIT"
   },
   {
@@ -45481,7 +45481,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 285.5,
+   "total": 285.95,
    "merchant": "Best-offer"
   },
   {
@@ -50325,9 +50325,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 68.91,
+   "merchant": "Shop13"
   },
   {
    "id": "bestprice:2162568544",
@@ -57856,8 +57856,8 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 168.73,
-   "merchant": "Visionstudio"
+   "total": 170.9,
+   "merchant": "Msystems"
   },
   {
    "id": "shopflix:SF-102520825",
@@ -61634,7 +61634,7 @@
    "scrapedAt": "2026-12-25T17:55:12+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 84.74,
+   "total": 84.67,
    "merchant": "Smart PC"
   },
   {

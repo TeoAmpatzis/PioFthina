@@ -1234,7 +1234,7 @@
    "coolerIncluded": false,
    "tdp": 125,
    "shipping": 0.0,
-   "total": 186.42,
+   "total": 185.98,
    "merchant": "EasyOffers"
   },
   {
@@ -1605,7 +1605,7 @@
    "coolerIncluded": false,
    "tdp": 65,
    "shipping": 0.0,
-   "total": 419.21,
+   "total": 415.81,
    "merchant": "Tech-Machine"
   },
   {
@@ -2275,9 +2275,9 @@
    "scrapedAt": "2026-12-25T17:53:14+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 654.48,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "eshop:PER.260194",
@@ -2396,8 +2396,8 @@
    "coolerIncluded": false,
    "tdp": 125,
    "shipping": 0.0,
-   "total": 532.78,
-   "merchant": "EasyOffers"
+   "total": 532.34,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-105159800",
@@ -3890,8 +3890,8 @@
    "coolerIncluded": false,
    "tdp": 65,
    "shipping": 0.0,
-   "total": 143.59,
-   "merchant": "EasyOffers"
+   "total": 143.14,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-14928030",
@@ -6439,7 +6439,7 @@
    "coolerIncluded": false,
    "tdp": 125,
    "shipping": 0.0,
-   "total": 219.42,
+   "total": 219.34,
    "merchant": "hardware-hub.gr"
   },
   {
@@ -8250,7 +8250,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 858.9,
+   "total": 857.9,
    "merchant": "Getters"
   },
   {
@@ -9635,7 +9635,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 206.2,
+   "total": 206.21,
    "merchant": "evomag"
   },
   {
@@ -10596,7 +10596,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 669.9,
+   "total": 668.85,
    "merchant": "T support"
   },
   {
@@ -10756,7 +10756,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1342.18,
+   "total": 1345.76,
    "merchant": "Techstores"
   },
   {
@@ -12786,7 +12786,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 6484.8,
+   "total": 6492.67,
    "merchant": "T support"
   },
   {
@@ -13187,9 +13187,9 @@
    "drop": 43,
    "coolerIncluded": false,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 4264.85,
+   "merchant": "Freeender"
   },
   {
    "id": "shopflix:SF-201567676",
@@ -13968,9 +13968,9 @@
    "scrapedAt": "2026-12-25T17:53:14+00:00",
    "coolerIncluded": false,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 11722.2,
+   "merchant": "T support"
   },
   {
    "id": "skroutz:10787786",
@@ -14349,7 +14349,7 @@
    "coolerIncluded": false,
    "tdp": 46,
    "shipping": 0.0,
-   "total": 125.15,
+   "total": 124.62,
    "merchant": "EasyOffers"
   },
   {
@@ -14800,7 +14800,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1409.11,
+   "total": 1408.91,
    "merchant": "Vexio"
   },
   {
@@ -15022,7 +15022,7 @@
    "coolerIncluded": true,
    "tdp": 95,
    "shipping": 0.0,
-   "total": 350.74,
+   "total": 350.75,
    "merchant": "evomag"
   },
   {
@@ -18010,7 +18010,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 292.1,
+   "total": 292.38,
    "merchant": "Techstores"
   },
   {
@@ -18191,7 +18191,7 @@
    "coolerIncluded": false,
    "tdp": 105,
    "shipping": 0.0,
-   "total": 434.9,
+   "total": 433.9,
    "merchant": "Getters"
   },
   {
@@ -18327,9 +18327,9 @@
    "scrapedAt": "2026-12-25T17:53:14+00:00",
    "coolerIncluded": true,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 262.26,
+   "merchant": "PC1"
   },
   {
    "id": "shopflix:SF-12015350",
@@ -20166,8 +20166,8 @@
    "coolerIncluded": false,
    "tdp": 120,
    "shipping": 0.0,
-   "total": 399.69,
-   "merchant": "Ask Adam Store"
+   "total": 397.99,
+   "merchant": "Megavison"
   },
   {
    "id": "eshop:PER.275418",
@@ -20459,9 +20459,9 @@
    "scrapedAt": "2026-12-25T17:53:14+00:00",
    "coolerIncluded": false,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 316.4,
+   "merchant": "Laptop.bg"
   },
   {
    "id": "eshop:PER.347152",
@@ -21131,7 +21131,7 @@
    "coolerIncluded": false,
    "tdp": 120,
    "shipping": 0.0,
-   "total": 764.26,
+   "total": 765.17,
    "merchant": "Techstores"
   },
   {
@@ -22075,7 +22075,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 906.51,
+   "total": 906.5,
    "merchant": "ForIT"
   },
   {
@@ -22575,7 +22575,7 @@
    "coolerIncluded": false,
    "tdp": 350,
    "shipping": 0.0,
-   "total": 1656.0,
+   "total": 1664.5,
    "merchant": null
   },
   {
@@ -23972,8 +23972,8 @@
    "coolerIncluded": false,
    "tdp": 350,
    "shipping": 0.0,
-   "total": 5078.43,
-   "merchant": "Visionstudio"
+   "total": 5117.87,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-200100142",
@@ -24292,9 +24292,9 @@
    "scrapedAt": "2026-12-25T17:53:14+00:00",
    "coolerIncluded": false,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 482.69,
+   "merchant": "Freeender"
   },
   {
    "id": "shopflix:SF-203736031",
@@ -24534,7 +24534,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 6992.9,
+   "total": 6981.9,
    "merchant": "Getters"
   },
   {
@@ -24594,7 +24594,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1235.93,
+   "total": 1236.75,
    "merchant": "JAR Computers"
   },
   {
@@ -24835,9 +24835,9 @@
    "scrapedAt": "2026-12-25T17:53:14+00:00",
    "coolerIncluded": false,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 7194.01,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2164445209",
@@ -24996,7 +24996,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 659.9,
+   "total": 658.9,
    "merchant": "Getters"
   },
   {
@@ -25076,7 +25076,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 453.01,
+   "total": 453.02,
    "merchant": "evomag"
   },
   {
@@ -25297,7 +25297,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 962.53,
+   "total": 962.56,
    "merchant": "evomag"
   },
   {
@@ -25778,7 +25778,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1013.9,
+   "total": 1011.9,
    "merchant": "Getters"
   },
   {
@@ -26358,7 +26358,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1999.9,
+   "total": 1995.9,
    "merchant": "Getters"
   },
   {
@@ -26841,7 +26841,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 3734.31,
+   "total": 3734.45,
    "merchant": "evomag"
   },
   {
@@ -26961,7 +26961,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 5601.9,
+   "total": 5592.9,
    "merchant": "Getters"
   },
   {
@@ -27263,7 +27263,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1501.9,
+   "total": 1499.9,
    "merchant": "Getters"
   },
   {
@@ -27284,7 +27284,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1069.3,
+   "total": 1069.32,
    "merchant": "ForIT"
   },
   {
@@ -28007,7 +28007,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 960.2,
+   "total": 963.4,
    "merchant": "Techhive"
   },
   {
@@ -28068,7 +28068,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1775.9,
+   "total": 1781.8,
    "merchant": "Techhive"
   },
   {
@@ -28108,7 +28108,7 @@
    "coolerIncluded": null,
    "tdp": null,
    "shipping": 0.0,
-   "total": 495.04,
+   "total": 495.37,
    "merchant": "JAR Computers"
   },
   {
@@ -28308,7 +28308,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1427.9,
+   "total": 1425.9,
    "merchant": "Getters"
   },
   {

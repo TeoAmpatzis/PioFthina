@@ -444,7 +444,7 @@
    "lengthMm": 249.0,
    "minPsu": 600,
    "shipping": 0.0,
-   "total": 349.62,
+   "total": 344.99,
    "merchant": "hardware-hub.gr"
   },
   {
@@ -501,7 +501,7 @@
    "lengthMm": 249.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 565.6,
+   "total": 565.9,
    "merchant": "Dwyn"
   },
   {
@@ -2182,9 +2182,9 @@
    "scrapedAt": "2026-12-25T17:52:54+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 77.85,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-203714474",
@@ -6329,7 +6329,7 @@
    "lengthMm": 242.0,
    "minPsu": 600,
    "shipping": 0.0,
-   "total": 462.11,
+   "total": 460.37,
    "merchant": "Tech-Machine"
   },
   {
@@ -6405,8 +6405,8 @@
    "lengthMm": 270.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 550.76,
-   "merchant": "Wise Choice"
+   "total": 552.21,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-13934081",
@@ -7294,7 +7294,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 5618.3,
+   "total": 5618.61,
    "merchant": "ForIT"
   },
   {
@@ -7408,7 +7408,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 5686.06,
+   "total": 5697.22,
    "merchant": "ForIT"
   },
   {
@@ -22864,7 +22864,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 1461.59,
+   "total": 1461.03,
    "merchant": "Techstores"
   },
   {
@@ -25432,8 +25432,8 @@
    "lengthMm": null,
    "minPsu": 450,
    "shipping": 0.0,
-   "total": 136.43,
-   "merchant": "Best-offer"
+   "total": 137.06,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "bestprice:2165089025",
@@ -26116,7 +26116,7 @@
    "lengthMm": 260.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 993.9,
+   "total": 992.9,
    "merchant": "Getters"
   },
   {
@@ -26135,7 +26135,7 @@
    "lengthMm": 310.0,
    "minPsu": 750,
    "shipping": 0.0,
-   "total": 1054.9,
+   "total": 1052.9,
    "merchant": "Getters"
   },
   {
@@ -31944,7 +31944,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 669.41,
+   "total": 669.77,
    "merchant": "Vexio"
   },
   {
