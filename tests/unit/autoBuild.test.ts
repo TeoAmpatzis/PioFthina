@@ -101,15 +101,15 @@ describe('autoCandidates + bestFor (answers 5–6)', () => {
   });
 });
 
-describe('a power supply with disputed watts', () => {
-  it('hides the builds that would take it; no other supply stands in (300FX: 300 W at one shop, 600 W at another)', () => {
-    const disputed = model('armaggeddon|voltronbronze300fx|600|ATX|Bronze', 10, { brand: 'Armaggeddon', watts: 600, efficiency: 'Bronze', formFactor: 'ATX' });
-    const without = autoCandidates(models, 'gaming-1080p');
-    const out = autoCandidates({ ...models, psu: [...models.psu, disputed] }, 'gaming-1080p');
-    expect(out.map((p) => p.parts.psu)).not.toContain(disputed.key);
-    // Every build here that 600 W can feed would have taken it (it is the cheapest), so those are gone.
-    expect(out.length).toBeLessThan(without.length);
-    for (const p of out) expect(without).toContainEqual(p);
+describe('a power supply that is never proposed', () => {
+  it.each([
+    ['300FX: 300 W at one shop, 600 W at another', 'armaggeddon|voltronbronze300fx|600|ATX|Bronze'],
+    ['235FX: listed as 470 W, no maker figure', 'armaggeddon|voltronbronze235fx|470|ATX|Bronze'],
+    ['Qoltec 1800W: likely a mining or server unit', 'id:bestprice:2165372893'],
+  ])('the next supply stands in (%s)', (_why, key) => {
+    const blocked = model(key, 10, { brand: 'Armaggeddon', watts: 1800, efficiency: 'Bronze', formFactor: 'ATX' });
+    // It is the cheapest, so it would be picked; the builds are the same as without it.
+    expect(autoCandidates({ ...models, psu: [...models.psu, blocked] }, 'gaming-1080p')).toEqual(autoCandidates(models, 'gaming-1080p'));
   });
 });
 

@@ -16,7 +16,7 @@ import { partOf } from './builderEngine';
 import { storageType } from './categoryRules';
 import type { Model } from './data';
 import { fanPlan } from './fanPlan';
-import { disputedPsu, psuEfficiency } from './psuProduct';
+import { blockedPsu, psuEfficiency } from './psuProduct';
 import { SLOTS, type Slot } from './slots';
 import { USE_KEYS, USE_MINIMUMS, engineUseOf, ramSpeedOk, type UseKey } from './useMinimums';
 
@@ -134,7 +134,7 @@ export function autoCandidates(models: AutoModels, use: UseKey, ctx: Context = {
   const coolers = byPrice(models.cooler);
   const cases = byPrice(models.case);
   const fans = models.fan;
-  const psus = byPrice(models.psu.filter((m) => knownMaker(m.cheapest as PsuListing) && psuEfficiency(m.cheapest as PsuListing) != null));
+  const psus = byPrice(models.psu.filter((m) => !blockedPsu(m.key) && knownMaker(m.cheapest as PsuListing) && psuEfficiency(m.cheapest as PsuListing) != null));
   const out: AutoPick[] = [];
   const cache = new Map<string, unknown>();
   for (const p of PLATFORMS) {
@@ -157,8 +157,7 @@ export function autoCandidates(models: AutoModels, use: UseKey, ctx: Context = {
       const baseParts = [cpuPart, board.part, kit.part, drive.part];
       for (const g of gpus) {
         const pick = complete(base, baseParts, g?.m ?? null, { coolers, cases, fans, psus, memo: cache }, c);
-        // A build that would take a disputed supply is hidden, not refitted with the next cheap one (owner 2026-12-25).
-        if (pick && !disputedPsu(pick.parts.psu!)) out.push({ ...pick, cpuTier: cpu.tier, gpuTier: g?.tier ?? 0 });
+        if (pick) out.push({ ...pick, cpuTier: cpu.tier, gpuTier: g?.tier ?? 0 });
       }
     }
   }
