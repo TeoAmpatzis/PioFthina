@@ -6,7 +6,7 @@
 
 ## Τι είναι live
 - Το **v2 είναι το `main`** (`package.json` έκδοση 2.0.0) και είναι live στο https://piofthina.gr (το gpu-prices-gr.vercel.app μένει ενεργό). Κάθε push στο `main` κάνει deploy στο Vercel (Hobby). Το v1 υπάρχει μόνο στα παλιά commits.
-- Repo: `TeoAmpatzis/gpu-prices-gr` (δημόσιο). Φωτογραφίες προϊόντων: `TeoAmpatzis/PioFthina-Images` (δημόσιο, GitHub Pages, σερβίρονται από το `/img/`).
+- Repo: `TeoAmpatzis/gpu-prices-gr` (δημόσιο). Φωτογραφίες προϊόντων: `TeoAmpatzis/PioFthina-Images` (δημόσιο, GitHub Pages, φορτώνονται απευθείας από εκεί).
 - Διευθύνσεις: `/<κατηγορία>` για `gpu cpu mobo ram storage psu case fan cooler monitor mouse headphones mousepad`, `/<κατηγορία>/<slug>` για κάθε προϊόν, `/builder`, `/parts`, `/compare`, `/search`, `/about`, `/contact`, `/privacy`, `/how-prices`. Οι παλιοί σύνδεσμοι `/#ram?…` ανακατευθύνονται.
 - Στο v2 μόνο σκούρο θέμα· στο V4 φωτεινό και σκούρο (δες «Design V4»). Κάθε κείμενο σε ελληνικά και αγγλικά.
 - Ποντίκια (mouse): live από 2026-11-12. Πηγές: και οι πέντε (απόφαση Teo 2026-11-12)· Skroutz, e-shop.gr και Shopflix δίνουν μόνο λίστες. Το ίδιο ισχύει για τις οθόνες. Δεν μπαίνουν ποτέ στο PC Builder. Φίλτρα μόνο σε ό,τι δηλώνει μια πηγή (άγνωστο DPI στο 75% των μοντέλων)· το χρώμα είναι προσφορά του ίδιου μοντέλου, όχι άλλο μοντέλο.

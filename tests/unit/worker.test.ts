@@ -1,6 +1,6 @@
 // The Cloudflare Worker: model pages filled on request, app addresses, real 404s.
 import { readFileSync } from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker from '../../worker/index';
 import { modelChunkOf, modelChunkPath } from '../../src/lib/modelData';
 import { slugLookup } from '../../src/lib/slug';
@@ -17,6 +17,7 @@ const env = { ASSETS: { fetch: async (u: URL) => new Response(files[u.pathname] 
 const get = (path: string) => worker.fetch(new Request(`https://piofthina.gr${path}`), env);
 
 describe('worker', () => {
+  afterEach(() => vi.unstubAllGlobals());
   it('fills the head of a model page', async () => {
     const r = await get(`/gpu/${slug}?utm=1`);
     expect(r.status).toBe(200);
@@ -37,15 +38,12 @@ describe('worker', () => {
     expect(r.status).toBe(404);
     expect(await r.text()).toBe('not found page');
   });
-  it('serves the app at an address with no file', async () => expect(await (await get('/compare')).text()).toBe(index));
-  it('serves product photos from the images site', async () => {
-    const remote = vi.fn(async (_: string) => new Response('webp'));
+  it('serves the app at an app address whose file is missing', async () => expect(await (await get('/compare')).text()).toBe(index));
+  it.each(['/img/gpu/abc-96.webp', '/img/..%2findex.json'])('%s is a 404: photos are not proxied', async (path) => {
+    const remote = vi.fn();
     vi.stubGlobal('fetch', remote);
-    const r = await get('/img/gpu/abc-96.webp');
-    expect(remote).toHaveBeenCalledWith('https://teoampatzis.github.io/PioFthina-Images/img/gpu/abc-96.webp');
-    expect(r.headers.get('cache-control')).toBe('public, max-age=86400');
-    expect(r.headers.get('x-content-type-options')).toBe('nosniff');
-    vi.unstubAllGlobals();
+    expect((await get(path)).status).toBe(404);
+    expect(remote).not.toHaveBeenCalled();
   });
   it('drops a trailing slash, staying on this site', async () => {
     expect((await get(`/gpu/${slug}/`)).headers.get('location')).toBe(`https://piofthina.gr/gpu/${slug}`);

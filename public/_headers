@@ -1,7 +1,6 @@
 # Cloudflare copy of vercel.json "headers" (tests/unit/securityHeaders.test.ts keeps them equal).
-# /img/* comes from worker/index.ts, which sets its own headers.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-Fq0rUidxsLV1WrrQNbBH0SX10fNskQ4ucCIkhMi/Zr4=' 'sha256-VYgVP3e1d5IEN7nz/ulOdKOU8gRqVNsdmkZa4ctrhCc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-Fq0rUidxsLV1WrrQNbBH0SX10fNskQ4ucCIkhMi/Zr4=' 'sha256-VYgVP3e1d5IEN7nz/ulOdKOU8gRqVNsdmkZa4ctrhCc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://teoampatzis.github.io; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

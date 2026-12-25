@@ -1,6 +1,7 @@
 // One HTML file per address (audit P3-009): crawlers and link previews that run no JavaScript get each page's own
 // title, description, canonical address and preview tags. The file is index.html with a different <head>; the app
-// starts from it exactly as from index.html, and model addresses are filled by worker/index.ts.
+// starts from it exactly as from index.html, and model addresses are filled by worker/index.ts. /search and /compare
+// get index.html unchanged.
 import { CATEGORY_LIST, INFO_PAGES } from './routes';
 import { pageMeta, type Meta } from './pageMeta';
 import type { ModelEntry } from '../types';
@@ -33,10 +34,12 @@ export function modelMetaData(e: ModelEntry) {
   return { name: e.chip, low: Math.min(...prices), high: Math.max(...prices), shops: new Set(e.listings.map((l) => l.source)).size };
 }
 
-/** file name in dist → HTML, for every category and fixed page (Greek: the default language). Model addresses get no file
+/** file name in dist → HTML, for every category and fixed page (Greek: the default language).
+ * /search and /compare are index.html itself, so the host serves them without a Worker request. Model addresses get no file
  * (~40,000 of them, over the host's file limit): worker/index.ts answers them. */
 export function staticPages(indexHtml: string): Record<string, string> {
   const files: Record<string, string> = {};
   for (const page of [...CATEGORY_LIST, 'builder', 'parts', 'deals', 'list', 'guide', ...INFO_PAGES]) files[`${page}/index.html`] = withMeta(indexHtml, pageMeta(`/${page}`, 'el'));
+  files['search/index.html'] = files['compare/index.html'] = indexHtml;
   return files;
 }

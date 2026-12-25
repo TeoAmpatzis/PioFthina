@@ -14,6 +14,8 @@ describe('security headers (vercel.json)', () => {
     expect(all['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
     expect(all['Content-Security-Policy']).toContain("frame-ancestors 'none'");
     expect(all['Content-Security-Policy']).not.toMatch(/script-src[^;]*unsafe/);
+    // Product photos; public/_headers is held equal to this below.
+    expect(all['Content-Security-Policy']).toMatch(/img-src 'self' data: https:\/\/teoampatzis\.github\.io;/);
   });
 
   it('the policy lists the hash of every inline script of index.html, and no other', () => {

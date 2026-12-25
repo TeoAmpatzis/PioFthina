@@ -6,7 +6,7 @@ import { MONITOR_RULES, OTHER } from '../../src/lib/categoryRules';
 import { decodePhotos, modelKeys } from '../../src/lib/columns';
 import { decodeList } from '../../src/lib/data';
 import { listFile, modelChunks, searchFile, type CategoryInput, type ImageLookup } from '../../src/lib/derive';
-import { photoId, productImage } from '../../src/lib/images';
+import { IMG_BASE, photoId, productImage } from '../../src/lib/images';
 import { modelChunkOf } from '../../src/lib/modelData';
 import { slotOf } from '../../src/lib/pick';
 import { REGISTRY } from '../../src/lib/registry';
@@ -140,9 +140,9 @@ describe('monitor quality TS derivation and photo contract', () => {
     expect([...hasOne]).toEqual([dell.chip]);
 
     const dellPhoto = productImage('monitor', dell.chip, hasOne.has(dell.chip));
-    expect(dellPhoto).toEqual({ src: `/img/monitor/${photoId('monitor', dell.chip)}` });
-    expect(`${dellPhoto!.src}-96.webp`).toBe(`/img/monitor/${pyPhotoId('monitor', dell.chip)}-96.webp`);
-    expect(`${dellPhoto!.src}-320.webp`).toBe(`/img/monitor/${pyPhotoId('monitor', dell.chip)}-320.webp`);
+    expect(dellPhoto).toEqual({ src: `${IMG_BASE}monitor/${photoId('monitor', dell.chip)}` });
+    expect(`${dellPhoto!.src}-96.webp`).toBe(`${IMG_BASE}monitor/${pyPhotoId('monitor', dell.chip)}-96.webp`);
+    expect(`${dellPhoto!.src}-320.webp`).toBe(`${IMG_BASE}monitor/${pyPhotoId('monitor', dell.chip)}-320.webp`);
     expect(productImage('monitor', samsung.chip, hasOne.has(samsung.chip))).toBeNull();
 
     const chunksOne = modelChunks('monitor', input, BUILT_AT, onePhoto);

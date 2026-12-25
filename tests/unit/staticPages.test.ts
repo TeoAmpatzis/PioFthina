@@ -15,6 +15,10 @@ describe('per-address pages', () => {
     expect(Object.keys(pages).filter((p) => p.split('/').length > 2)).toEqual([]);
     expect(pages['gpu/index.html']).not.toContain(index.match(/<title>[^<]*<\/title>/)![0]);
   });
+  it('/search and /compare are index.html as it is: the bytes the Worker served', () => {
+    expect(pages['search/index.html']).toBe(index);
+    expect(pages['compare/index.html']).toBe(index);
+  });
   it('/list is a page of its own and noindex; no other page is', () => {
     expect(pages['list/index.html']).toContain('<title>Η λίστα μου — PioFthina</title>');
     expect(pages['list/index.html']).toContain('<meta name="robots" content="noindex" />');

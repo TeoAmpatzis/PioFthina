@@ -22,15 +22,6 @@ export default {
     }
     // "/" and "/404", not the .html names: html_handling redirects those.
     const asset = (path: string) => env.ASSETS.fetch(new URL(path, url));
-    // Product photos stay on this site's address (CSP img-src 'self', privacy page), as vercel.json's rewrite did.
-    // shortcut: each photo is a Worker request (free plan 100k a day); load them from the images origin if that runs out.
-    if (url.pathname.startsWith('/img/')) {
-      const photo = await fetch(`https://teoampatzis.github.io/PioFthina-Images${url.pathname}`);
-      const headers = new Headers(photo.headers);
-      headers.set('x-content-type-options', 'nosniff');
-      if (photo.ok) headers.set('cache-control', 'public, max-age=86400');
-      return new Response(photo.body, { status: photo.status, headers });
-    }
     const [, first, slug, ...rest] = url.pathname.split('/');
     if (slug === undefined && APP_SEGMENTS.some((s) => s === first)) return asset('/');
 
