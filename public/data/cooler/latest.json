@@ -47633,8 +47633,8 @@
    "radiator": null,
    "rgb": true,
    "scrapedAt": "2026-12-25T22:33:47+00:00",
-   "sockets": null,
-   "heightMm": null,
+   "sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA775",
+   "heightMm": 67.0,
    "shipping": null,
    "total": null,
    "merchant": null
