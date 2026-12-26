@@ -157,7 +157,7 @@ export function derive(
     const withMakers = withMakerTables(cat, c.latest);
     // A price far from the other listings of its own model is a probable wrong price (design WS1): left out of every
     // derived file below, so it cannot set a model's cheapest price, its ranking or a builder pick; listed in the report.
-    const suspects = suspectListings(withMakers.listings, (l) => (CATEGORIES[cat].modelKey as (x: typeof l) => string)(l));
+    const suspects = suspectListings(withMakers.listings, (l) => (CATEGORIES[cat].modelKey as (x: typeof l) => string)(l), cat !== 'ram' && cat !== 'psu');
     if (suspects.size) suspectReport[cat] = [...suspects.values()];
     suspectTotal += suspects.size;
     listingTotal += withMakers.listings.length;
