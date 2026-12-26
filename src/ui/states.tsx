@@ -2,6 +2,7 @@ import { CloudOff, RotateCw, SearchX, type LucideIcon } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { reloadIfNewBuild } from '../lib/reloadIfNewBuild';
 import { tr, useLang } from '../lib/i18n';
+import { useSkeletonWait } from '../lib/skeleton';
 import { Button } from './Button';
 import { UI } from './strings';
 
@@ -59,8 +60,9 @@ export function ErrorState({ detail, onRetry, retrying }: { detail?: string; onR
 /** Loading placeholders shaped like what comes (a phone gets card shapes, not the desktop table: UX-21). */
 export function SkeletonRows({ rows = 4 }: { rows?: number }) {
   const lang = useLang();
+  const { className = '', ...wait } = useSkeletonWait();
   return (
-    <div role="status" aria-label={tr(lang, UI.loading)} className="flex flex-col">
+    <div role="status" aria-label={tr(lang, UI.loading)} {...wait} className={`flex flex-col${className}`}>
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className="flex items-center gap-3 border-t border-line px-3 py-3 first:border-t-0">
           <span className="ui-skeleton h-10 w-10" />
@@ -77,10 +79,31 @@ export function SkeletonRows({ rows = 4 }: { rows?: number }) {
     </div>
   );
 }
+/** A category page's shape: the filters on the left (from 1024 px) and the card grid (catalogue v4.css columns). */
+export function SkeletonCategory() {
+  const lang = useLang();
+  const { className = '', ...wait } = useSkeletonWait();
+  return (
+    <div role="status" aria-label={tr(lang, UI.loading)} {...wait} className={`grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[296px_minmax(0,1fr)] xl:gap-7${className}`}>
+      <span className="ui-skeleton hidden h-[32rem] lg:block" />
+      <div className="grid grid-cols-2 content-start gap-3 md:grid-cols-3 lg:grid-cols-2 min-[1181px]:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => (
+          <div key={i} className="flex flex-col gap-3 rounded-[20px] border border-edge bg-panel p-3">
+            <span className="ui-skeleton aspect-[4/3] w-full" />
+            <span className="ui-skeleton h-4 w-3/4" />
+            <span className="ui-skeleton h-3 w-1/2" />
+            <span className="ui-skeleton h-6 w-2/5" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 export function SkeletonCards({ cards = 2 }: { cards?: number }) {
   const lang = useLang();
+  const { className = '', ...wait } = useSkeletonWait();
   return (
-    <div role="status" aria-label={tr(lang, UI.loading)} className="flex flex-col gap-3">
+    <div role="status" aria-label={tr(lang, UI.loading)} {...wait} className={`flex flex-col gap-3${className}`}>
       {Array.from({ length: cards }, (_, i) => (
         <div key={i} className="ui-card flex flex-col gap-3 p-3">
           <div className="flex gap-3">

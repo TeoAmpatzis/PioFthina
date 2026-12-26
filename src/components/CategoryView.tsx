@@ -4,8 +4,7 @@ import { loadData, type CategoryData } from '../lib/data';
 import type { CategoryConfig } from '../lib/categories';
 import { slotOf } from '../lib/registry';
 import { useFilterState } from '../lib/useFilterState';
-import { useMedia } from '../lib/useMedia';
-import { ErrorState, SkeletonCards, SkeletonRows } from '../ui/states';
+import { ErrorState, SkeletonCategory } from '../ui/states';
 
 import type { LayoutProps } from './catalogue/CategoryLayout';
 
@@ -37,7 +36,6 @@ export default function CategoryView<L extends BaseListing>({ cfg }: { cfg: Cate
     if (picking) void loadPick().catch(() => {}); // a failure shows when PickView renders (error boundary)
     else void loadLayout().catch(() => {});
   }, [picking]);
-  const wide = useMedia('(min-width: 1024px)');
 
   // A failed load: the translated message and a retry, the technical detail folded (UX-19).
   if (error) {
@@ -53,8 +51,8 @@ export default function CategoryView<L extends BaseListing>({ cfg }: { cfg: Cate
       </div>
     );
   }
-  // Loading: placeholder rows (UX-21); the sidebar's room is the layout's own.
-  const loading = wide ? <SkeletonRows rows={8} /> : <SkeletonCards cards={4} />;
+  // Loading: placeholder in the page's shape (UX-21), the same as the shell's while this code arrived.
+  const loading = <SkeletonCategory />;
   if (!data) return loading;
   // The body's code was requested with the data, so the placeholder rarely shows (pick mode: its own chunk, which
   // brings the body too, and the page's filtering doesn't run twice).

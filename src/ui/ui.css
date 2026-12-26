@@ -1135,6 +1135,54 @@ html[data-switching] *::after {
   animation: none !important;
 }
 
+/* A change of page (lib/router.ts): the new page fades in over the old one, which stays put, so what is the same
+   in both (the header) does not move or dim. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(root),
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: ui-fade-in var(--motion-enter) var(--ease-out) both;
+  mix-blend-mode: normal;
+}
+
+/* A loading placeholder after a navigation (lib/skeleton.ts sets the delay): unseen if the page is quick. */
+.ui-wait {
+  animation: ui-fade-in var(--motion-base) var(--ease-out) backwards;
+}
+
+/* The compare tray rises from the bottom and sinks back (CompareTray): its row's height moves, so the page's end
+   never jumps. data-slide: not on a first load that already holds a comparison (that would be a layout shift).
+   data-few: on phones the bar waits for a second item. */
+.ui-tray {
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--motion-enter) var(--ease-out),
+    visibility var(--motion-enter);
+}
+@starting-style {
+  .ui-tray[data-slide] {
+    grid-template-rows: 0fr;
+  }
+}
+.ui-tray[data-leaving] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  border-top-width: 0;
+  transition-duration: var(--motion-base);
+}
+@media (max-width: 767px) {
+  .ui-tray[data-few] {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    border-top-width: 0;
+    transition-duration: var(--motion-base);
+  }
+}
+
 /* Numbered pages (src/ui/PageNav.tsx): deals, the builder's part picker. */
 .ui-pager {
   display: flex;

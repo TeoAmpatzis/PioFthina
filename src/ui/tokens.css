@@ -245,6 +245,7 @@
   --motion-fast: 120ms; /* press feedback, chip toggle, tooltip */
   --motion-base: 180ms; /* menus, popovers, search panel, toast */
   --motion-slow: 260ms; /* bottom sheet, dialog */
+  --motion-enter: 220ms; /* a new page fading in, the compare tray rising */
   --exit: 0.75; /* exits run at 0.75 × the entry duration */
   --ease-out: cubic-bezier(0.2, 0, 0, 1); /* things appearing */
   --ease-in: cubic-bezier(0.4, 0, 1, 1); /* things leaving */
@@ -398,6 +399,7 @@
     --motion-fast: 0ms;
     --motion-base: 0ms;
     --motion-slow: 0ms;
+    --motion-enter: 0ms;
   }
 }
 

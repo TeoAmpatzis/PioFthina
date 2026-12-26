@@ -1,5 +1,5 @@
 import { GitCompareArrows } from 'lucide-react';
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { tr, useLang } from '../../lib/i18n';
 import { COMPARE_ENABLED } from '../../lib/compare/flag';
 import { compareActivate, compareClearUndoable, dismissNotice, useCompare, useNotice } from '../../lib/compare/session';
@@ -8,6 +8,7 @@ import { CMP } from '../../lib/compare/strings';
 import { CATS } from '../../shell/nav';
 import type { Category } from '../../types';
 import { Button, LinkButton } from '../../ui/Button';
+import { motionMs } from '../../ui/useLeave';
 
 // The "up to 4" message is a Toast above the bar. The overlay code loads when the first message is due, so no page pays for it.
 const DismissibleToast = lazy(() => import('../../ui/overlays').then((m) => ({ default: m.DismissibleToast })));
@@ -28,11 +29,26 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
   const state = useCompare();
   const notice = useNotice();
   const visible = useTrayVisible(hidden);
+  // Once closed, the tray stays for its exit, showing what it last held (after «Clear» there is nothing to show).
+  // On a page without a tray (`hidden`) it goes at once: the page's own change covers it.
+  const [kept, setKept] = useState(visible ? state : null);
+  if (visible ? kept !== state : hidden && kept) setKept(visible ? state : null);
+  const shown = visible ? state : hidden ? null : kept;
+  const mounted = shown !== null;
+  const leaving = mounted && !visible;
+  // It slides in whenever it appears, except on a first load that already holds a comparison.
+  const [slide, setSlide] = useState(!visible);
+  if (!visible && !slide) setSlide(true);
+  useEffect(() => {
+    if (!leaving) return;
+    const t = window.setTimeout(() => setKept(null), motionMs('--motion-base'));
+    return () => window.clearTimeout(t);
+  }, [leaving]);
   // The tray's height as --tray-h, so the site toast sits right above it and the category filters end above it (the bar wraps on narrow screens, is hidden on phones with one item).
   const trayRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = trayRef.current;
-    if (!visible || !el) return;
+    if (!mounted || !el) return;
     const root = document.documentElement.style;
     const ro = new ResizeObserver(() => root.setProperty('--tray-h', `${el.offsetHeight}px`));
     ro.observe(el);
@@ -40,13 +56,19 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
       ro.disconnect();
       root.removeProperty('--tray-h');
     };
-  }, [visible]);
-  if (!visible) return null;
-  const cats = Object.keys(state.groups) as Category[];
-  const active = state.active;
-  const count = active ? (state.groups[active]?.length ?? 0) : 0;
-  // Phones: the bar waits for a second item (one item has nothing to compare); desktop shows it from the first.
-  const few = count < 2 ? 'max-[767px]:hidden' : '';
+  }, [mounted]);
+  // A tray that is going takes no clicks and keeps no focus (it was on «Clear»): focus moves first, then `inert`
+  // (set here, not in the markup, so the browser cannot drop the focus before it is moved).
+  useLayoutEffect(() => {
+    const el = trayRef.current;
+    if (!el) return;
+    if (leaving && el.contains(document.activeElement)) document.getElementById('main')?.focus({ preventScroll: true });
+    el.toggleAttribute('inert', leaving);
+  }, [leaving]);
+  if (!shown) return null;
+  const cats = Object.keys(shown.groups) as Category[];
+  const active = shown.active;
+  const count = active ? (shown.groups[active]?.length ?? 0) : 0;
   return (
     <>
       {/* The live region stays on the page while the tray does, so a message put into it is announced. */}
@@ -58,8 +80,18 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
         )}
       </div>
       {/* Sticky, not fixed: at the end of the page it sits right under the footer and takes exactly its own height. */}
-      <aside ref={trayRef} aria-label={tr(lang, CMP.trayLabel)} data-compare-tray className={`sticky bottom-0 z-30 ${few} border-t border-edge bg-panel pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(0_0_0/0.25)]`}>
-        <div className="site-container flex flex-col gap-2 py-2">
+      {/* Phones: the bar waits for a second item (one item has nothing to compare); desktop shows it from the first. */}
+      <aside
+        ref={trayRef}
+        aria-label={tr(lang, CMP.trayLabel)}
+        data-compare-tray
+        data-slide={slide || undefined}
+        data-few={count < 2 || undefined}
+        data-leaving={leaving || undefined}
+        className="ui-tray sticky bottom-0 z-30 grid grid-cols-[minmax(0,1fr)] border-t border-edge bg-panel shadow-[0_-4px_20px_rgb(0_0_0/0.25)]"
+      >
+        <div className="min-h-0 overflow-hidden">
+        <div className="site-container flex flex-col gap-2 pt-2 pb-[calc(0.5rem+max(0.5rem,env(safe-area-inset-bottom)))]">
           {active && (
             <div className="flex flex-wrap items-center justify-between gap-2 max-[767px]:flex-nowrap">
               <div className="flex min-w-0 flex-wrap items-center gap-2 max-[767px]:flex-nowrap max-[767px]:overflow-x-auto">
@@ -74,7 +106,7 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
                     disabled={cats.length === 1}
                     onClick={() => compareActivate(c)}
                   >
-                    {tr(lang, CATS[c].name)} <span className="ui-num">{state.groups[c]?.length}/{MAX_ITEMS}</span>
+                    {tr(lang, CATS[c].name)} <span className="ui-num">{shown.groups[c]?.length}/{MAX_ITEMS}</span>
                   </button>
                 ))}
               </div>
@@ -88,6 +120,7 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
               </div>
             </div>
           )}
+        </div>
         </div>
       </aside>
     </>

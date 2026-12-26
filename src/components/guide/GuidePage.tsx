@@ -65,6 +65,7 @@ import { resLabel, TIER_SOURCE } from '../../lib/tierWords';
 import { USE_MINIMUMS, type UseKey } from '../../lib/useMinimums';
 import { useMedia } from '../../lib/useMedia';
 import { LangSwitch } from '../../shell/controls';
+import { useStepMotion } from './stepMotion';
 import { useFlowBar } from '../../shell/flowBar';
 import type { AutoFile } from '../../types';
 import ProductPhoto from '../ProductPhoto';
@@ -351,6 +352,7 @@ export default function GuidePage() {
     }
     titleRef.current?.focus();
   }, [view]);
+  const questionRef = useStepMotion(view);
 
   // A tile tapped with a pointer moves on by itself (board `advance`); keys only select, so arrows never skip a question.
   const pointer = useRef(false);
@@ -471,8 +473,8 @@ export default function GuidePage() {
       <Top lang={lang} at={at} total={steps.length} />
       <div className="guide-wrap">
         <section aria-labelledby="guide-title" className="guide-q">
-          {/* Only the question pops in: a transform on an ancestor would pin the phone's fixed bar to it. */}
-          <div key={step} className="guide-q ui-enter-pop">
+          {/* Only the question slides (stepMotion.ts): a transform on an ancestor would pin the phone's fixed bar to it. */}
+          <div key={step} ref={questionRef} className="guide-q">
             <div className="guide-qhead">
               <span className="guide-kicker">{fill(t(G.kicker), { n: at + 1, m: steps.length })}</span>
               <h1 ref={titleRef} id="guide-title" tabIndex={-1} data-guide-title className="disp guide-h1 outline-none">
@@ -672,11 +674,10 @@ function Bar({
           {skip}
         </button>
       )}
-      {!onNext && (
-        <span id="guide-why" className="guide-why">
-          {t(G.nextWhy)}
-        </span>
-      )}
+      {/* Always there, so it fades and the bar keeps its shape; unseen it is also unread (visibility). */}
+      <span id="guide-why" className="guide-why" data-off={onNext ? '' : undefined}>
+        {t(G.nextWhy)}
+      </span>
       <button type="button" onClick={onNext} disabled={!onNext} aria-describedby={onNext ? undefined : 'guide-why'} className="ui-grad ui-cta guide-next tap">
         {next}
         <ArrowRight size={18} strokeWidth={2.6} aria-hidden="true" />

@@ -20,6 +20,7 @@ import { T, tr, useLang, type Text } from '../../lib/i18n';
 import ActiveFilters from '../ActiveFilters';
 import FilterBar from '../FilterBar';
 import ProductList from './ProductList';
+import { ListMotion } from './listMotion';
 import SortMenu from './SortMenu';
 import { anyDealIn, discountSort, filterCatalogue, filterWithout, sortCatalogue, numericValue, type CatalogueRecord } from '../../lib/catalogueFilters';
 import type { ArtCategory } from '../../ui/art';
@@ -499,6 +500,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
         </Suspense>
       )}
       <div ref={top} className="catalogue-results" id="results">
+        <ListMotion root={top} rows={rows} view={cards ? 'cards' : medium ? 'table' : 'list'} />
         {pick?.bar}
         {!wide && (
           <div className="cv-xbar">

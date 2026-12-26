@@ -25,7 +25,7 @@ import { applyMeta, pageMeta } from './lib/pageMeta';
 import { PAGE, catLine } from './shell/texts';
 import type { SearchSetup } from './ui/SearchBox';
 import { useMedia } from './lib/useMedia';
-import { SkeletonCards, SkeletonRows } from './ui/states';
+import { SkeletonCards, SkeletonCategory, SkeletonRows } from './ui/states';
 import { UI } from './ui/strings';
 import { ToastSlot } from './shell/ToastSlot';
 
@@ -36,9 +36,17 @@ import { ToastSlot } from './shell/ToastSlot';
  */
 const SHORT_PAGE = (r: ReturnType<typeof matchRoute>) => r.kind === 'home' || r.kind === 'notFound';
 
-/** Loading placeholder while a page's code arrives: rows on wide screens, card shapes on phones (UX-21). */
-function PageSkeleton() {
-  return useMedia('(min-width: 1024px)') ? <SkeletonRows /> : <SkeletonCards cards={4} />;
+/**
+ * Loading placeholder while a page's code arrives: the same one the page itself draws while its data loads, so a
+ * page shows one placeholder. Else rows on wide screens, card shapes on phones (UX-21).
+ */
+function PageSkeleton({ kind }: { kind: ReturnType<typeof matchRoute>['kind'] }) {
+  const wide = useMedia('(min-width: 1024px)');
+  if (kind === 'category') return <SkeletonCategory />;
+  if (kind === 'model') return <SkeletonRows />; // components/product/ModelPage
+  if (kind === 'search' || kind === 'compare') return <SkeletonRows rows={6} />; // SearchPage, compare/CompareView
+  if (kind === 'builder') return <SkeletonCards cards={4} />; // components/Builder
+  return wide ? <SkeletonRows /> : <SkeletonCards cards={4} />;
 }
 
 const loadCategoryPage = () => import('./shell/CategoryPage');
@@ -148,7 +156,7 @@ export default function App() {
     [],
   );
   /** A lazy page part: a skeleton until the first paint is done and while its code arrives. */
-  const later = (node: ReactNode) => (painted ? <Suspense fallback={<PageSkeleton />}>{node}</Suspense> : <PageSkeleton />);
+  const later = (node: ReactNode, kind = route.kind) => (painted ? <Suspense fallback={<PageSkeleton kind={kind} />}>{node}</Suspense> : <PageSkeleton kind={kind} />);
   // An old "#…" link opened where the site is already showing (only the hash changes): same redirect.
   useEffect(() => {
     const onHash = () => redirectLegacyLink() && notifyUrl();
@@ -216,7 +224,7 @@ export default function App() {
       {/* Reserve the first screen while a page's code or data loads, so the footer never moves inside it (CLS 0); the pages that are always short use the flex frame's remaining space. */}
       <main id="main" tabIndex={-1} className={`site-container site-main py-4 outline-none sm:py-5${SHORT_PAGE(route) ? '' : ' min-h-screen'}`}>
         <ErrorBoundary resetKey={path}>
-          <Suspense fallback={<PageSkeleton />}>
+          <Suspense fallback={<PageSkeleton kind={route.kind} />}>
             {route.kind === 'home' && <Home />}
             {visited.map((c) => (
               <div key={c} hidden={activeCat !== c}>
@@ -225,13 +233,13 @@ export default function App() {
                   <PageTitle compact grad crumbs={catCrumbs(lang, c)} title={CATS[c].name} meta={catLine(site?.counts[c], site?.listings[c], site ? Object.values(site.sourcesOf(c)).filter((m) => m?.updatedAt).length : undefined)} />
                   <div className="cat-hero__ins" id={`cat-ins-${c}`} />
                 </section>
-                {later(<CategoryPage cat={c} />)}
+                {later(<CategoryPage cat={c} />, 'category')}
               </div>
             ))}
             {route.kind === 'model' && later(<ModelPage cat={route.cat} slug={route.slug} />)}
             {builderSeen && (
               <div hidden={route.kind !== 'builder'}>
-                {later(<Builder />)}
+                {later(<Builder />, 'builder')}
               </div>
             )}
             {route.kind === 'parts' && <PartsPage counts={site?.counts} />}
