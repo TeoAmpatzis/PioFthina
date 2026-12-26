@@ -2485,9 +2485,9 @@
    "pwm": false,
    "scrapedAt": "2026-12-26T15:50:01+00:00",
    "fanType": null,
-   "connector": null,
-   "airflowCfm": null,
-   "pressureMm": null,
+   "connector": "3-pin",
+   "airflowCfm": 104.88,
+   "pressureMm": 2.99,
    "shipping": null,
    "total": null,
    "merchant": null

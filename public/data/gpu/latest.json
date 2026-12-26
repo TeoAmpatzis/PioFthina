@@ -4706,8 +4706,8 @@
    "partner": "Palit",
    "memType": "GDDR6",
    "scrapedAt": "2026-12-26T15:53:56+00:00",
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 170.0,
+   "minPsu": 300,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -5102,8 +5102,8 @@
    "partner": "Palit",
    "memType": "GDDR6",
    "scrapedAt": "2026-12-26T17:37:43+00:00",
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 170.0,
+   "minPsu": 300,
    "shipping": null,
    "total": null,
    "merchant": null
