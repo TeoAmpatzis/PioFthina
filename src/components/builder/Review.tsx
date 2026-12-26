@@ -14,7 +14,7 @@ import { CATEGORIES } from '../../lib/categories';
 import { formatPrice } from '../../lib/format';
 import { SLOTS, type Slot } from '../../lib/builderData';
 import type { Line } from '../../lib/buildStore';
-import { countsText, isAdvice, missingPart, notCheckedYet, optionalSlot, partsLoading, shownFindings } from '../../lib/builderEngine';
+import { connectorUnconfirmed, countsText, isAdvice, missingPart, notCheckedYet, optionalSlot, partsLoading, shownFindings } from '../../lib/builderEngine';
 import { retryOrReload } from '../../lib/builderIndex';
 import { LABEL_TEXT, labelOfFinding, ratingOf, type Label } from '../../lib/fitLabel';
 import { lineNotice, lineTitle, ownTitle, shopName } from '../../lib/copyList';
@@ -250,6 +250,9 @@ export default function Review({ state, lang, onGo, compact = false, titleId }: 
           {loading ? t(T.loading) : `${formatPrice(state.resolvedTotal, lang)}${partial ? ' + …' : ''}`}
         </span>
       </div>
+      {connectorUnconfirmed(partial ? null : state.findings, (['gpu', 'psu'] as const).every((s) => !!state.build[s] || state.pending.includes(s))) && (
+        <p className="text-sm text-muted" data-total-unconfirmed>{t(UI.unconfirmedTotal)}</p>
+      )}
       {!compact && state.power && state.parts.length > 0 && <PowerBreakdown power={state.power} watts={state.psuWatts} psu={realWatts(state.build.psu?.cheapest)} lang={lang} />}
       {!compact && <CopyList state={state} lang={lang} date={date} />}
     </div>

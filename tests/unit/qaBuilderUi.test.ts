@@ -40,8 +40,11 @@ afterEach(() => {
 
 describe('D7: a loading build', () => {
   const state = (over: object) =>
-    ({ builtAt: null, findings: null, optFindings: null, resolvedLines: [], resolvedTotal: 0, pending: ['cpu'], pendingStorage2: true, gone: [], parts: [], power: null, slotFailed: () => false, ...over }) as never;
+    ({ build: {}, builtAt: null, findings: null, optFindings: null, resolvedLines: [], resolvedTotal: 0, pending: ['cpu'], pendingStorage2: true, gone: [], parts: [], power: null, slotFailed: () => false, ...over }) as never;
   const html = (over: object = {}) => renderToStaticMarkup(createElement(Review, { state: state(over), lang: 'en', onGo: () => {}, compact: true }));
+  it('keeps the unconfirmed-total line while the card and power supply are still loading', () => {
+    expect(html({ pending: ['gpu', 'psu'], findings: [] })).toContain('data-total-unconfirmed');
+  });
   const line = (h: string, l: string) => h.split(`data-review-line="${l}"`)[1]?.split('</li>')[0];
 
   it('a saved part that is still loading says so, not "Missing", and there is no €0.00 total', () => {
@@ -84,7 +87,7 @@ describe('D8: compatibility messages', () => {
     expect(countsText('el', [socket])).toBe('1\u00a0πρόβλημα');
   });
   it('the checks say "Missing" for a cooler that is not chosen, never "Incompatible"', () => {
-    const h = renderToStaticMarkup(createElement(Review, { state: { builtAt: null, findings: [noCooler], optFindings: [], resolvedLines: [{ line: 'x' }], resolvedTotal: 0, pending: [], pendingStorage2: false, gone: [], parts: [], power: null } as never, lang: 'en', onGo: () => {}, compact: true }));
+    const h = renderToStaticMarkup(createElement(Review, { state: { build: {}, builtAt: null, findings: [noCooler], optFindings: [], resolvedLines: [{ line: 'x' }], resolvedTotal: 0, pending: [], pendingStorage2: false, gone: [], parts: [], power: null } as never, lang: 'en', onGo: () => {}, compact: true }));
     const row = h.split('data-tone="info" data-rule="11"')[1].split('</li>')[0];
     expect(row).not.toContain('✕');
     expect(row).toContain('Missing');

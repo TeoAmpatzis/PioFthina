@@ -57,8 +57,8 @@ export const S = {
   example: { el: 'Παράδειγμα', en: 'Example' },
   exclShip: { el: 'χωρίς μεταφορικά', en: 'excl. shipping' },
   buildsNote: {
-    el: 'Τα ποσά είναι χωρίς μεταφορικά. Σε PC με κάρτα γραφικών, το βύσμα ρεύματος της κάρτας δεν επιβεβαιώνεται.',
-    en: "Amounts exclude shipping. In a PC with a graphics card, the card's power connector is not confirmed.",
+    el: 'Τα ποσά είναι χωρίς μεταφορικά. Σε PC με κάρτα γραφικών, το βύσμα ρεύματος της κάρτας δεν επιβεβαιώνεται και το σύνολο περιλαμβάνει μη επιβεβαιωμένη τιμή: μπορεί να αλλάξει αν χρειαστεί άλλο τροφοδοτικό ή καλώδιο.',
+    en: "Amounts exclude shipping. In a PC with a graphics card, the card's power connector is not confirmed and the total includes an unconfirmed price: it may change if another power supply or cable is needed.",
   },
   compatP: { el: 'Δεν προτείνουμε ό,τι ξέρουμε ότι δεν ταιριάζει.', en: 'We never suggest parts we know don’t fit.' },
   // deals (Main 389–439)

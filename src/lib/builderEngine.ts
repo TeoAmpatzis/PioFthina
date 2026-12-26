@@ -140,6 +140,11 @@ export function notCheckedYet(findings: Finding[]): { el: string; en: string } |
   return { el: `Δεν ελέγχεται ακόμη: ${names.map((n) => n.el).join(', ')}`, en: `Not checked yet: ${names.map((n) => n.en).join(', ')}` };
 }
 
+/** The card's power connection is not confirmed (rule 15 without a stated answer). `cardAndPsu` answers while there are no
+ *  findings, so the note's line is there from the start (no layout shift) and stays if the checks fail. */
+export const connectorUnconfirmed = (findings: Finding[] | null, cardAndPsu: boolean): boolean =>
+  findings ? findings.some((f) => f.rule === 15 && f.basis !== 'stated') : cardAndPsu;
+
 /** The findings the summary and Review list (passes and the "not checked yet" ones left out), errors first. */
 export function shownFindings(findings: Finding[]): Finding[] {
   const order = { error: 0, warning: 1, unknown: 2, note: 3, pass: 4 };

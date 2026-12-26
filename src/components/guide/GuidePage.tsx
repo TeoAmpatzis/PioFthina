@@ -599,7 +599,7 @@ export default function GuidePage() {
           </div>
           <span className="guide-prev__note">
             {t(G.prevNoScreen)}
-            {(top ? top.parts.gpu : gaming) && ` ${t(G.connector)}`}
+            {(top ? top.parts.gpu : gaming) && ` ${t(G.connector)} ${t(UI.unconfirmedTotal)}`}
           </span>
         </div>
         <div className="guide-prev__r">
@@ -952,15 +952,15 @@ function Card({
         )}
       </h2>
       <PriceBlock headline={{ amount: b.total, plus: true }} size="md" />
+      {b.parts.gpu && (
+        <p data-connector className="text-sm text-muted">
+          {t(G.connector)} {t(UI.unconfirmedTotal)}
+        </p>
+      )}
       <p className="text-sm text-muted">{fill(t(G.left), { x: formatPrice((a.budget ?? 0) - b.total, lang) })}</p>
       <p data-tier className="text-sm">
         {gpu ? <TierLabel kind="gpu" chip={gpu.chip} res={res} vram={gpu.vram} /> : <TierLabel kind="cpu" chip={cpu.chip} res={res} />}
       </p>
-      {b.parts.gpu && (
-        <p data-connector className="text-sm text-muted">
-          {t(G.connector)}
-        </p>
-      )}
       <div id={bodyId} className={open ? 'flex flex-col gap-3' : 'hidden'}>
         <p className="text-sm font-medium">{fill(t(G.parts), { n: slots.filter((s) => s !== 'fan').length })}</p>
         <ul className="flex flex-col divide-y divide-line text-sm">
