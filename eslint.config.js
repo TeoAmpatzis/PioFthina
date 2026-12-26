@@ -17,6 +17,7 @@ export default defineConfig([
   globalIgnores([
     'dist/',
     '.wrangler/',
+    'dist-pages/',
     'node_modules/',
     'venv/',
     'public/',

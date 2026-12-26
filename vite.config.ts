@@ -9,7 +9,7 @@ const securityHeaders = Object.fromEntries((vercel.headers.find((h) => h.source 
 
 /**
  * Real URLs: unknown addresses are answered with 404.html (app pages have their own files or a vercel.json rewrite to
- * index.html; model addresses are filled by worker/index.ts), so 404.html is the app itself, which then moves an old
+ * index.html; model addresses are files too, src/lib/staticPages.ts), so 404.html is the app itself, which then moves an old
  * renamed product address to its new one or shows its 404 / "gone" page, with the status 404.
  */
 function notFoundPage(): Plugin {

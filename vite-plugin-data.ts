@@ -12,10 +12,10 @@
 // - `vite` (dev): serves the same files from memory, re-derived when the scraper's files change.
 
 import { sitemaps } from './src/lib/sitemap';
-import { staticPages } from './src/lib/staticPages';
+import { PAGE_GROUPS, productPages, staticPages } from './src/lib/staticPages';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import type { Category, DealsFile, History, Imported, Latest, Manifest, ModelChunk } from './src/types';
 import { CATEGORIES, CATEGORY_IDS } from './src/lib/categories';
@@ -238,6 +238,7 @@ export default function dataFiles(): Plugin {
   let outDir = 'dist';
   let building = false;
   let generated = new Set<string>(); // the data/ paths this build emits (generateBundle)
+  let chunksOf: [Category, ModelChunk[]][] = []; // for the model pages (closeBundle)
   let devImages: ImageLookup | undefined;
   // Dev: re-derive when any scraper file changed (its modification times are the cache key).
   const devFiles = () => {
@@ -263,12 +264,40 @@ export default function dataFiles(): Plugin {
       if (!building || this.meta?.watchMode || generated.size === 0) return; // also called when dev/preview shut down
       console.log(`[data] raw scraper files left out of the build: ${pruneRawData(outDir, generated)} files`);
       // Written here, not emitted: index.html exists only once the bundle is on disk.
-      const pages = staticPages(readFileSync(join(outDir, 'index.html'), 'utf8'));
-      for (const [file, html] of Object.entries(pages)) {
-        mkdirSync(dirname(join(outDir, file)), { recursive: true });
-        writeFileSync(join(outDir, file), html);
+      const index = readFileSync(join(outDir, 'index.html'), 'utf8');
+      const write = (dir: string, file: string, body: string) => {
+        mkdirSync(dirname(join(dir, file)), { recursive: true });
+        writeFileSync(join(dir, file), body);
+      };
+      const pages = staticPages(index);
+      for (const [file, html] of Object.entries(pages)) write(outDir, file, html);
+      const split = `${outDir}-pages`;
+      rmSync(split, { recursive: true, force: true });
+      const dirs = new Set([outDir]);
+      let count = 0;
+      for (const [cat, chunks] of chunksOf) {
+        const group = Object.keys(PAGE_GROUPS).find((g) => PAGE_GROUPS[g].includes(cat));
+        const dir = group ? join(split, group) : outDir;
+        if (!dirs.has(dir)) {
+          // Each extra Worker answers only /<cat>/*: it needs its own headers and 404 (the app).
+          write(dir, '_headers', readFileSync(join(outDir, '_headers'), 'utf8'));
+          write(dir, '404.html', index);
+          dirs.add(dir);
+        }
+        // /<cat>/ (trailing slash) is on the extra Worker's route too: with this it redirects to /<cat>.
+        if (group) write(dir, `${cat}.html`, pages[`${cat}/index.html`]);
+        for (const [file, html] of productPages(index, cat, chunks)) {
+          write(dir, file, html);
+          count++;
+        }
       }
-      console.log(`[data] per-address pages: ${Object.keys(pages).length} files`);
+      console.log(`[data] per-address pages: ${Object.keys(pages).length} files, model pages: ${count}`);
+      for (const dir of dirs) {
+        const n = (readdirSync(dir, { recursive: true, withFileTypes: true })).filter((d) => d.isFile()).length;
+        console.log(`[data] ${relative(process.cwd(), dir)}: ${n} files`);
+        // Cloudflare's limit is 20,000: fail while there is still room to move a category (PAGE_GROUPS).
+        if (n > 19_000) this.error(`${dir} has ${n} files, over 19,000: move a category in PAGE_GROUPS`);
+      }
     },
     async configureServer(server) {
       devImages = (await imageLookup()).lookup;
@@ -304,6 +333,7 @@ export default function dataFiles(): Plugin {
       }
       for (const [fileName, source] of Object.entries(sitemaps(models, builtAt))) this.emitFile({ type: 'asset', fileName, source });
       generated = new Set(Object.keys(files));
+      chunksOf = Object.entries(models).map(([cat, c]) => [cat as Category, c.map((_, n) => JSON.parse(files[modelChunkPath(cat as Category, n)]) as ModelChunk)]);
       for (const [fileName, source] of Object.entries(files)) this.emitFile({ type: 'asset', fileName, source });
       const sizes = Object.entries(files)
         .filter(([p]) => !p.endsWith('detail.json') && !p.startsWith('data/compat/') && !p.includes('/model/'))

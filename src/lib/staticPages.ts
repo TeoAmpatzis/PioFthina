@@ -1,10 +1,10 @@
 // One HTML file per address (audit P3-009): crawlers and link previews that run no JavaScript get each page's own
 // title, description, canonical address and preview tags. The file is index.html with a different <head>; the app
-// starts from it exactly as from index.html, and model addresses are filled by worker/index.ts. /search and /compare
-// get index.html unchanged.
+// starts from it exactly as from index.html, and every model address gets its own file too (productPages). /search and
+// /compare get index.html unchanged.
 import { CATEGORY_LIST, INFO_PAGES } from './routes';
 import { pageMeta, type Meta } from './pageMeta';
-import type { ModelEntry } from '../types';
+import type { Category, ModelChunk, ModelEntry } from '../types';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -35,11 +35,23 @@ export function modelMetaData(e: ModelEntry) {
 }
 
 /** file name in dist → HTML, for every category and fixed page (Greek: the default language).
- * /search and /compare are index.html itself, so the host serves them without a Worker request. Model addresses get no file
- * (~40,000 of them, over the host's file limit): worker/index.ts answers them. */
+ * /search and /compare are index.html itself. */
 export function staticPages(indexHtml: string): Record<string, string> {
   const files: Record<string, string> = {};
   for (const page of [...CATEGORY_LIST, 'builder', 'parts', 'deals', 'list', 'guide', ...INFO_PAGES]) files[`${page}/index.html`] = withMeta(indexHtml, pageMeta(`/${page}`, 'el'));
   files['search/index.html'] = files['compare/index.html'] = indexHtml;
   return files;
+}
+
+/** Cloudflare takes 20,000 files per Worker and the model pages are ~40,000: these categories' pages go to their own
+ * assets-only Workers (wrangler.<group>.jsonc, routes /<cat>/*), written to dist-pages/<group>. The rest stay in dist. */
+export const PAGE_GROUPS: Record<string, Category[]> = { headphones: ['headphones'], mice: ['mouse', 'mousepad'], screens: ['laptops', 'monitor'] };
+
+/** `<cat>/<slug>.html` (served at /<cat>/<slug>) → HTML, for every model of the chunks that has a listing. */
+export function productPages(indexHtml: string, cat: Category, chunks: ModelChunk[]): [string, string][] {
+  return chunks.flatMap((c) =>
+    Object.values(c.models)
+      .filter((e) => e.listings.length)
+      .map((e): [string, string] => [`${cat}/${e.slug}.html`, withMeta(indexHtml, pageMeta(`/${cat}/${e.slug}`, 'el', modelMetaData(e)))]),
+  );
 }

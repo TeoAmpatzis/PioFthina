@@ -1,8 +1,8 @@
-// Cloudflare Workers: dist/ as static assets (free, unlimited requests), worker/index.ts for the rest.
-// The custom domain is added in the dashboard after the zone is active.
+// Cloudflare Workers, static assets only: no script, so no request counts against the daily limit of the free plan.
+// Model pages are files: most here, the big categories on wrangler.<group>.jsonc (src/lib/staticPages.ts PAGE_GROUPS).
+// The custom domain and the routes are added in the dashboard after the zone is active.
 {
   "name": "piofthina",
-  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "preview_urls": false,
@@ -10,7 +10,7 @@
   "observability": { "enabled": false },
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
-    "html_handling": "drop-trailing-slash"
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
   }
 }
