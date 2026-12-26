@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { confirmedLow } from '../../src/lib/sanity';
 
 const ROOT = process.cwd();
 const src = (p: string) => pathToFileURL(join(ROOT, 'src', p)).href;
@@ -45,7 +46,7 @@ for (const cat of CATEGORY_IDS) {
   let suspect = 0;
   for (const m of (models as any[]).slice(0, 40)) {
     const others = m.listings.filter((l: any) => l !== m.cheapest).map((l: any) => l.price);
-    if (others.length >= 3 && m.cheapest.price < 0.25 * median(others)) suspect++;
+    if (others.length >= 3 && m.cheapest.price < 0.25 * median(others) && (cat === 'ram' || cat === 'psu' || !confirmedLow(m.cheapest, m.listings))) suspect++;
   }
   Object.assign(t, { deals: t.deals + deals, dealsReal: t.dealsReal + dealsReal, lows: t.lows + lows, lowsReal: t.lowsReal + lowsReal, genuine: t.genuine + genuine, flagged: t.flagged + flagged, top40Suspect: t.top40Suspect + suspect });
   rows.push(`${cat.padEnd(8)} deals ${String(deals).padStart(3)} (real ${String(dealsReal).padStart(3)}) | lows ${String(lows).padStart(3)} (real ${String(lowsReal).padStart(3)}) | genuine drops ${String(genuine).padStart(3)}, flagged ${String(flagged).padStart(3)} | top-40 suspect ${suspect}`);

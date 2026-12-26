@@ -9,6 +9,11 @@ export const PEER_LOW = 0.25;
 export const PEER_HIGH = 5;
 /** A model needs at least this many OTHER listings before any of its listings is judged. */
 export const MIN_PEERS = 3;
+/** A low price another source gives within this share is confirmed and shown (owner 2026-12-26). */
+export const AGREE = 0.05;
+
+export const confirmedLow = (l: { source: string; price: number }, group: { source: string; price: number }[]) =>
+  group.some((o) => o.source !== l.source && Math.abs(o.price - l.price) <= l.price * AGREE);
 
 export interface Suspect {
   id: string;
@@ -32,8 +37,11 @@ const median = (sorted: number[]) => {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 };
 
-/** The suspect listings by `listingKey`, in input order. `modelKey` groups listings into models. */
-export function suspectListings<L extends Priced>(listings: L[], modelKey: (l: L) => string): Map<string, Suspect> {
+/**
+ * The suspect listings by `listingKey`, in input order. `modelKey` groups listings into models. With `confirm`, a second
+ * source excuses a low price; leave it off where a "model" is a spec class of different products (RAM, PSU).
+ */
+export function suspectListings<L extends Priced>(listings: L[], modelKey: (l: L) => string, confirm = false): Map<string, Suspect> {
   const groups = new Map<string, L[]>();
   for (const l of listings) {
     const k = modelKey(l);
@@ -51,6 +59,7 @@ export function suspectListings<L extends Priced>(listings: L[], modelKey: (l: L
       without.splice(without.indexOf(l.price), 1);
       const peers = median(without);
       const rule = l.price < peers * PEER_LOW ? 'low' : l.price > peers * PEER_HIGH ? 'high' : null;
+      if (rule === 'low' && confirm && confirmedLow(l, g)) continue;
       if (rule) out.set(listingKey(l), { id: l.id, source: l.source, price: l.price, peerMedian: peers, rule });
     }
   }

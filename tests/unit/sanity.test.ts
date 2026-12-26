@@ -51,3 +51,24 @@ describe('suspect prices', () => {
     expect(JSON.stringify(ls)).toBe(copy);
   });
 });
+
+// Owner 2026-12-26 (Xeon Silver 4208 at 199 € among ~1100 €): a low price a second source also gives is shown.
+describe('a low price confirmed by a second source', () => {
+  const at = (source: string, price: number, i = 0): L => ({ id: `${source}-${price}-${i}`, source, price, key: 'xeon' });
+  const dear = [1069.55, 1114.9, 1200.66, 1200.66].map((p, i) => at('eshop', p, i));
+  const judge = (lows: L[], confirm: boolean) => suspectListings([...lows, ...dear], (l) => l.key, confirm).size;
+  const xeon = [at('skroutz', 199), at('bestprice', 199), at('shopflix', 199)];
+
+  it('stays when a second source agrees', () => {
+    expect(judge(xeon, true)).toBe(0);
+    expect(judge([at('skroutz', 199), at('bestprice', 205)], true)).toBe(0);
+  });
+  it('is still flagged without the exception (RAM and PSU classes), from one source only, or more than 5% apart', () => {
+    expect(judge(xeon, false)).toBe(3);
+    expect(judge([at('skroutz', 199), at('skroutz', 199, 1)], true)).toBe(2);
+    expect(judge([at('skroutz', 199), at('bestprice', 215)], true)).toBe(2);
+  });
+  it('never excuses a price far above', () => {
+    expect(judge([at('skroutz', 9000), at('bestprice', 9000)], true)).toBe(2);
+  });
+});
