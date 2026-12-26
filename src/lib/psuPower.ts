@@ -70,26 +70,43 @@ const MAX: Record<string, number[]> = {
   'nzxt|c750|Bronze': [750],
 };
 
-const rated = (w: number, peak?: number): Text => ({
-  el: `Ο κατασκευαστής δηλώνει ονομαστική ισχύ ${w} W${peak ? ` και μέγιστη ${peak} W` : ''}`,
-  en: `The manufacturer states a rated power of ${w} W${peak ? ` and a peak of ${peak} W` : ''}`,
+/** `watts`: the maker's figure, which rule 14 uses instead of the shop's; null = no figure to use. */
+interface Known {
+  watts: number | null;
+  text: Text;
+}
+const rated = (w: number, peak?: number): Known => ({
+  watts: w,
+  text: {
+    el: `Ο κατασκευαστής δηλώνει ονομαστική ισχύ ${w} W${peak ? ` και μέγιστη ${peak} W` : ''}`,
+    en: `The manufacturer states a rated power of ${w} W${peak ? ` and a peak of ${peak} W` : ''}`,
+  },
 });
-const continuous = (w: number, peak: number): Text => ({
-  el: `Ο κατασκευαστής δηλώνει συνεχή ισχύ ${w} W. Τα ${peak} W είναι η μέγιστη στιγμιαία`,
-  en: `The manufacturer states a continuous power of ${w} W. The ${peak} W figure is its momentary peak`,
+const continuous = (w: number, peak: number): Known => ({
+  watts: w,
+  text: {
+    el: `Ο κατασκευαστής δηλώνει συνεχή ισχύ ${w} W. Τα ${peak} W είναι η μέγιστη στιγμιαία`,
+    en: `The manufacturer states a continuous power of ${w} W. The ${peak} W figure is its momentary peak`,
+  },
 });
-const QOLTEC: Text = {
-  el: 'Μάλλον προορίζεται για mining ή server. Δεν βρήκαμε στοιχεία του κατασκευαστή για την ισχύ του',
-  en: 'Probably meant for mining or servers. We found no manufacturer figure for its power',
+const QOLTEC: Known = {
+  watts: null,
+  text: {
+    el: 'Μάλλον προορίζεται για mining ή server. Δεν βρήκαμε στοιχεία του κατασκευαστή για την ισχύ του',
+    en: 'Probably meant for mining or servers. We found no manufacturer figure for its power',
+  },
 };
 
 /** The shops' wattage is wrong or unfounded: what the maker's page says, at any wattage a shop gives. */
-const KNOWN: Record<string, Text> = {
+const KNOWN: Record<string, Known> = {
   'armaggeddon|voltronbronze300fx': rated(300, 600),
   'armaggeddon|voltronbronze350fx': rated(350, 362),
   'armaggeddon|voltronbronze235fx': {
-    el: 'Δεν το βρήκαμε στη λίστα του κατασκευαστή, οπότε δεν ξέρουμε την πραγματική ισχύ του',
-    en: "We did not find it in the manufacturer's list, so we do not know its actual power",
+    watts: null,
+    text: {
+      el: 'Δεν το βρήκαμε στη λίστα του κατασκευαστή, οπότε δεν ξέρουμε την πραγματική ισχύ του',
+      en: "We did not find it in the manufacturer's list, so we do not know its actual power",
+    },
   },
   'gamdias|auragp550': rated(400),
   'gamdias|auragp650': rated(500),
@@ -114,13 +131,15 @@ const TEXT = {
 export interface PsuPower {
   kind: 'rated' | 'max' | 'known' | 'unchecked';
   text: Text;
+  /** Set on 'known' only (Known.watts). */
+  watts?: number | null;
 }
 
 export function psuPower(key: string): PsuPower {
   const [maker, series, watts, , efficiency] = key.split('|');
   const name = `${maker}|${series}`;
   const known = KNOWN[key] ?? KNOWN[name] ?? KNOWN[`${name}|${watts}`];
-  if (known) return { kind: 'known', text: known };
+  if (known) return { kind: 'known', ...known };
   const has = (list: Record<string, number[]>) => (list[name] ?? list[`${name}|${efficiency}`])?.includes(Number(watts));
   const kind = has(RATED) ? 'rated' : has(MAX) ? 'max' : 'unchecked';
   return { kind, text: TEXT[kind] };
@@ -128,3 +147,7 @@ export function psuPower(key: string): PsuPower {
 
 /** Never proposed: its wattage is known to be wrong or unfounded. It stays listed and selectable. */
 export const blockedPsu = (key: string): boolean => psuPower(key).kind === 'known';
+
+/** The watts to set against a need: the maker's where the shop's are wrong (`ratedW`, attached by derive); null = not known. */
+export const realWatts = (l: { watts: number; ratedW?: number | 'unknown' | null } | undefined): number | null =>
+  !l || l.ratedW === 'unknown' ? null : (l.ratedW ?? l.watts);

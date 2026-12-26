@@ -2,12 +2,14 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, CATEGORY_IDS } from '../../src/lib/categories';
-import { assertListFormat, decodeHist, decodePhotos, listUrl } from '../../src/lib/columns';
-import { encodeHist, listFile, reduceHistory } from '../../src/lib/derive';
+import { assertListFormat, decodeHist, decodePhotos, fromColumns, listUrl } from '../../src/lib/columns';
+import { decodeList } from '../../src/lib/data';
+import { psuProductKey } from '../../src/lib/psuProduct';
+import { builderFiles, encodeHist, listFile, modelChunks, reduceHistory, withMakerTables } from '../../src/lib/derive';
 import { importGlitches, sharedImportedDays, sharedImportedLows, untrustedPoints } from '../../src/lib/dips';
 import { photoId, productImage } from '../../src/lib/images';
 import { sha1Hex } from '../../src/lib/sha1';
-import type { BaseListing, Category, DailyLow, History, HistoryPoint, Imported, Latest } from '../../src/types';
+import type { BaseListing, Category, DailyLow, History, HistoryPoint, Imported, Latest, PsuListing } from '../../src/types';
 
 const read = <T>(cat: string, f: string, fb: T): T => {
   try {
@@ -122,6 +124,32 @@ describe('list format version', () => {
     expect(() => decodeHist(v1)).toThrow(/format 1, expected 2/);
     expect(() => decodePhotos(v1)).toThrow(/format 1, expected 2/);
     expect(() => assertListFormat({})).toThrow(/expected 2/);
+  });
+});
+
+describe("the built files carry the maker's PSU watts (ratedW), which the compatibility check reads", () => {
+  const psu = (id: string, brand: string, series: string, watts: number) => ({
+    id, source: 'skroutz', title: `${brand} ${series} ${watts}W`, brand, watts, efficiency: 'Bronze', formFactor: 'ATX', chip: '', price: 50,
+    url: `https://example.com/${id}`, scrapedAt: BUILT,
+  });
+  const latest = withMakerTables('psu', { updatedAt: BUILT, sources: {}, listings: [
+    psu('x:1', 'Gamdias', 'Aura GP650', 650),
+    psu('x:2', 'Armaggeddon', 'Voltron Bronze 235FX', 470),
+    psu('x:3', 'FSP', 'Vita BD', 650), // same spec group as the GP650, nothing against its shop figure
+  ] } as unknown as Latest);
+  const want = [['x:1', 650, 500], ['x:2', 470, 'unknown'], ['x:3', 650, null]];
+  const of = (ls: unknown[]) => (ls as PsuListing[]).map((l) => [l.id, l.watts, l.ratedW ?? null]).sort();
+  const input = { latest, history: {}, imported: {} };
+  const json = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
+
+  it('list file', () => expect(of(decodeList(json(listFile('psu', input, BUILT))).latest.listings)).toEqual(want));
+  it("builder step file (the builder's own)", () =>
+    expect(of(fromColumns(json(builderFiles({ psu: latest }, BUILT).slots.psu)))).toEqual(want));
+  it('model chunks: listings and engine parts', () => {
+    const entries = json(modelChunks('psu', input, BUILT)).flatMap((c) => Object.values(c.models));
+    expect(of(entries.flatMap((e) => e.listings))).toEqual(want);
+    const parts = Object.assign({}, ...entries.map((e) => e.parts)) as Record<string, { ratedW?: unknown }>;
+    expect((latest.listings as PsuListing[]).map((l) => parts[psuProductKey(l)].ratedW ?? null)).toEqual([500, 'unknown', null]);
   });
 });
 

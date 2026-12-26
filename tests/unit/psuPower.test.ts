@@ -1,7 +1,12 @@
 // What the site says about a power supply's wattage (docs/qa/psu-series-proposal.md, owner 2026-12-26).
 import { describe, expect, it } from 'vitest';
 import { tr } from '../../src/lib/i18n';
-import { blockedPsu, psuPower } from '../../src/lib/psuPower';
+import { blockedPsu, psuPower, realWatts } from '../../src/lib/psuPower';
+import { partOf } from '../../src/lib/builderEngine';
+import { slotModels } from '../../src/lib/builderData';
+import { withMakerTables } from '../../src/lib/derive';
+import { toPart } from '../../src/lib/pick';
+import type { Latest, PsuListing } from '../../src/types';
 import { psuProductKey } from '../../src/lib/psuProduct';
 
 const kind = (key: string) => psuPower(key).kind;
@@ -10,6 +15,20 @@ describe('psuPower', () => {
   it('a listing title leads to its label through the builder key', () => {
     const l = { id: 'x:1', title: 'FSP/Fortron Vita BD 550W', brand: 'FSP', watts: 550, formFactor: 'ATX', efficiency: 'Bronze' };
     expect(tr('el', psuPower(psuProductKey(l)).text)).toBe('Ισχύς όπως τη δηλώνει ο κατασκευαστής');
+  });
+  // derive attaches the maker's watts to the listing at build time; the engine part carries it to rule 14.
+  it.each([
+    ['Gamdias Aura GP650 650W', 'Gamdias', 650, 'Bronze', 500],
+    ['Gamdias Aura GP650 650W', 'Gamdias', 650, null, 500],
+    ['Armaggeddon Voltron Bronze 235FX 470W', 'Armaggeddon', 470, 'Bronze', 'unknown'],
+    ['FSP/Fortron Vita BD 550W', 'FSP', 550, 'Bronze', null],
+  ])('%s: the engine part carries %s', (title, brand, watts, efficiency, ratedW) => {
+    const l = { id: 'x:1', source: 'skroutz', title, brand, watts, efficiency, formFactor: 'ATX', chip: '', price: 50 };
+    const latest = withMakerTables('psu', { updatedAt: '', sources: {}, listings: [l] } as unknown as Latest);
+    const [model] = slotModels('psu', latest.listings as unknown as PsuListing[]);
+    expect(toPart('psu', model).fields.ratedW).toBe(ratedW);
+    expect(partOf('psu', model as never).fields.ratedW).toBe(ratedW);
+    expect(realWatts(model.cheapest)).toBe(ratedW === 'unknown' ? null : (ratedW ?? watts));
   });
   it.each([
     ['bequiet|system11|650|ATX|Bronze', 'rated'],

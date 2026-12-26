@@ -46,13 +46,18 @@ describe('Copy list names the variant and the PSU maker + model (#27, task 12 re
 
   it('the PSU line names maker + model and the picker card\'s specs, in both languages', () => {
     const line = resolveLine('psu', psu, 1);
-    expect(lineTitle(line, 'en')).toBe('Corsair RM850e 850W · 850 W · 80+ Gold · ATX · ATX 3.x · Fully modular');
-    expect(lineTitle(line, 'el')).toContain('Corsair RM850e 850W');
+    expect(lineTitle(line, 'en')).toBe('Corsair RM850e · 850 W · 80+ Gold · ATX · ATX 3.x · Fully modular');
+    expect(lineTitle(line, 'el')).toContain('Corsair RM850e · 850 W');
     expect(lineTitle(line, 'el')).toContain('Πλήρως αρθρωτό');
     const noEff = resolveLine('psu', model('x', 'Akyga AK-B1 500W', { ...psuRow, efficiency: null, modular: null, atx3: null } as BaseListing), 1);
     expect(lineTitle(noEff, 'en')).toContain('no stated efficiency');
-    expect(copyListText([line], opts)).toMatch(/^Power supply: Corsair RM850e 850W · 850 W .* — \S+ — Skroutz — https:\/\/example\.com\/skroutz:9$/m);
+    expect(copyListText([line], opts)).toMatch(/^Power supply: Corsair RM850e · 850 W .* — \S+ — Skroutz — https:\/\/example\.com\/skroutz:9$/m);
     expect(copyListText([line], opts)).toContain(`— ${eur(119)} — Skroutz`);
+  });
+
+  it('the wattage is said once, also when the listing states no efficiency but its product has one', () => {
+    const own = { ...psuRow, chip: 'Corsair RM850e 850W Gold', efficiency: null } as BaseListing;
+    expect(lineTitle(resolveLine('psu', model('x', 'Corsair RM850e 850W Gold', own), 1), 'en')).toMatch(/^Corsair RM850e Gold · 850 W · no stated efficiency/);
   });
 
   it('fans: quantity × the pack, the line price is quantity × price', () => {

@@ -236,6 +236,9 @@ export interface PsuListing extends BaseListing {
   productEfficiency?: PsuListing['efficiency'];
   product?: string | null; // builder step file rows only (task 7): the product key where its name doesn't give it (psuProduct.psuRowKey); chip is then its name
   atx3?: boolean | null; // a title or BestPrice's URL says ATX 3.x; null = not stated. Per product, not shared.
+  // Build time (derive.withPsuProducts): the maker's watts where the shop's are known to be wrong (lib/psuPower);
+  // 'unknown' = mislabelled and no maker figure. Absent = nothing against the shop's figure.
+  ratedW?: number | 'unknown';
 }
 
 export interface CaseListing extends BaseListing {

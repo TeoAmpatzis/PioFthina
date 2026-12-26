@@ -18,7 +18,7 @@ import { countsText, isAdvice, missingPart, notCheckedYet, optionalSlot, partsLo
 import { retryOrReload } from '../../lib/builderIndex';
 import { LABEL_TEXT, labelOfFinding, ratingOf, type Label } from '../../lib/fitLabel';
 import { lineNotice, lineTitle, ownTitle, shopName } from '../../lib/copyList';
-import { psuPower } from '../../lib/psuPower';
+import { psuPower, realWatts } from '../../lib/psuPower';
 import type { BuilderState } from '../../lib/builderState';
 import { STEP_NAME, STEP_SHORT } from '../../lib/wizard';
 import { plural, T, tr, type Forms, type Lang, type Text } from '../../lib/i18n';
@@ -250,7 +250,7 @@ export default function Review({ state, lang, onGo, compact = false, titleId }: 
           {loading ? t(T.loading) : `${formatPrice(state.resolvedTotal, lang)}${partial ? ' + …' : ''}`}
         </span>
       </div>
-      {!compact && state.power && state.parts.length > 0 && <PowerBreakdown power={state.power} watts={state.psuWatts} psu={state.build.psu?.cheapest.watts ?? null} lang={lang} />}
+      {!compact && state.power && state.parts.length > 0 && <PowerBreakdown power={state.power} watts={state.psuWatts} psu={realWatts(state.build.psu?.cheapest)} lang={lang} />}
       {!compact && <CopyList state={state} lang={lang} date={date} />}
     </div>
   );

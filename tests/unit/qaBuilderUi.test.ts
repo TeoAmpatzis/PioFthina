@@ -94,10 +94,10 @@ describe('D8: compatibility messages', () => {
 });
 
 describe('D8: the power supply line', () => {
-  it('does not state the efficiency twice', () => {
+  it('does not state the efficiency or the watts twice', () => {
     const offer = { watts: 600, efficiency: 'Bronze', formFactor: 'ATX', modular: null, atx3: null };
     const line = { line: 'psu', model: { chip: 'Armaggeddon Voltron Bronze 300FX 600W Bronze' }, offer } as never;
-    expect(lineTitle(line, 'en')).toBe('Armaggeddon Voltron Bronze 300FX 600W · 600 W · 80+ Bronze · ATX');
+    expect(lineTitle(line, 'en')).toBe('Armaggeddon Voltron Bronze 300FX · 600 W · 80+ Bronze · ATX');
   });
 });
 

@@ -65,5 +65,5 @@ export const PART_FIELDS: Record<Slot, string[]> = {
     'radiators', 'expansionSlots', 'psuFormFactors', 'psuIncluded', 'usbCFront', 'bays35',
   ],
   fan: ['size', 'pack'],
-  psu: ['watts', 'formFactor', 'atx3'],
+  psu: ['watts', 'ratedW', 'formFactor', 'atx3'],
 };
