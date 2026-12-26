@@ -30,15 +30,15 @@ interface Entry {
 /** The offers accordion shows this many versions before «Δες και τις υπόλοιπες N» (OfferAccordion SHOWN). */
 const SHOWN_GROUPS = 6;
 
-/** A real model of the build: the first entry (of the first gpu chunk that has one) that `wanted` accepts. */
-async function aModel(page: Page, wanted: (m: Entry) => boolean = () => true): Promise<Entry> {
+/** A real model of the build: the first entry (of the first chunk of `cat` that has one) that `wanted` accepts. */
+async function aModel(page: Page, wanted: (m: Entry) => boolean = () => true, cat = 'gpu'): Promise<Entry> {
   const { builtAt } = await (await page.request.get('/data/manifest.json')).json();
   for (let n = 0; n < 256; n++) {
-    const r = await page.request.get(`/data/gpu/model/${String(n).padStart(3, '0')}.json?v=${builtAt}`);
+    const r = await page.request.get(`/data/${cat}/model/${String(n).padStart(3, '0')}.json?v=${builtAt}`);
     const found = Object.values((await r.json()).models as Record<string, Entry>).find(wanted);
     if (found) return found;
   }
-  throw new Error('no such gpu model in any chunk');
+  throw new Error(`no such ${cat} model in any chunk`);
 }
 
 /** Daily points in the 30 days before the series' last day (the usual price's window), and the days the whole history spans. */
@@ -749,8 +749,8 @@ test.describe('V3 product page', () => {
           // The −N% is the Confirmed deal's (data.saleOf: the cheapest listing at least 7% under dealRef), not the pill's any-percent.
           const cheapest = x.listings.filter((l) => l.price === low);
           return pct != null && pct >= 2 && cheapest.every(known) && cheapest.every((l) => !!l.dealPct && !l.dealAlone && !!l.dealRef &&l.price <= l.dealRef * 0.93);
-        });
-        await withBuild(page, null, `/gpu/${m.slug}`);
+        }, 'cpu'); // graphics cards can have no deal with a second offer (the CI's pinned data has none)
+        await withBuild(page, null, `/cpu/${m.slug}`);
         const block = page.locator('[data-product-header] [data-lowest] [role=group]');
         const pct = block.getByText(/^−\d+%$/);
         await expect(pct).toHaveCount(1, { timeout: 20_000 });
