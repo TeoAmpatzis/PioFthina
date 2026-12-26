@@ -49,6 +49,8 @@ async function checkCards(page: Page, budget: number) {
     await expect(card.locator('[data-part=fan]')).toHaveCount(1);
     expect(Number(await card.getAttribute('data-total'))).toBeLessThanOrEqual(budget);
     await expect(card.getByText('8 από 8 κομμάτια + ανεμιστήρες')).toHaveCount(1);
+    // With a graphics card: the connector note, outside the part that collapses on phones.
+    await expect(card.locator('[data-connector]')).toBeVisible({ visible: (await card.locator('[data-part=gpu]').count()) > 0 });
   }
 }
 
@@ -104,7 +106,7 @@ for (const size of SIZES) {
       await page.getByLabel('Άλλο ποσό').fill('300');
       await seePcs(page).click();
       const under = page.locator('[data-guide-under]');
-      await expect(under).toContainText(/Με 300\s€ δεν βγαίνει ολόκληρο PC για gaming σε 1080p\. Το λιγότερο που χρειάζεται είναι [\d.]+(,\d\d)?\s€\./, { timeout: 20_000 });
+      await expect(under).toContainText(/Με 300\s€ δεν βγαίνει ολόκληρο PC για gaming σε 1080p\. Το πιο κοντινό κοστίζει [\d.]+(,\d\d)?\s€, [\d.]+(,\d\d)?\s€ πάνω από το budget σου\./, { timeout: 20_000 });
       await expect(under.locator('[data-guide-tips] li').first()).toBeVisible();
       await expect(cards(page)).toHaveCount(0);
       const see = under.getByRole('button', { name: /^Δες με [\d.]+\s€$/ });

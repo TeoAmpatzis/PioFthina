@@ -2,7 +2,7 @@
 // from auto.json (the builder's automatic builds) and home.json's short key names.
 import { useEffect, useState, type MouseEvent } from 'react';
 import { ArrowRight, Cpu, HardDrive, MemoryStick } from 'lucide-react';
-import { autoFor, loadAuto, minimumTotal } from '../../lib/autoPick';
+import { autoFor, closestOver, loadAuto, minimumTotal } from '../../lib/autoPick';
 import { formatPrice, formatWhole } from '../../lib/format';
 import type { HomeFile } from '../../lib/homeData';
 import { tr, useLang } from '../../lib/i18n';
@@ -38,15 +38,21 @@ export function HomeStage({ use, budget, data, label, onRaise }: { use: BuilderU
   }, [builtAt]);
   const choice = auto ? autoFor(auto, use, budget) : null;
   const build = choice?.kind === 'build' ? choice.build : null;
+  const under = choice?.kind === 'under';
+  // Under the minimum the stage shows the closest PC and how much over it is; `build` stays null (no builder link).
+  const closest = under && auto ? closestOver(auto, use, budget) : null;
+  const shown = build ?? closest?.build;
   const names = data?.keyLabels ?? {};
   const parts: HeroPart[] = SLOTS.map(([slot, Icon], i) => {
-    const key = build?.parts[slot];
-    const price = build?.prices[slot];
-    const none = build && slot === 'gpu' && !key;
+    const key = shown?.parts[slot];
+    const price = shown?.prices[slot];
+    const none = shown && slot === 'gpu' && !key;
     return {
       label: t(slot),
       name: none ? t('igpu') : (key && names[key]) || BLANK,
       price: none ? t('included') : price != null ? formatPrice(price, lang) : BLANK,
+      // A no-break space keeps the line's room while loading and without a card (no layout shift).
+      note: slot !== 'gpu' ? undefined : key ? t('connector') : '\u00a0',
       pos: POS[i],
       icon: <Icon size={22} strokeWidth={1.9} aria-hidden="true" />,
     };
@@ -56,9 +62,10 @@ export function HomeStage({ use, budget, data, label, onRaise }: { use: BuilderU
   const href = build
     ? encodeShare({ parts: Object.fromEntries(Object.entries(build.parts).map(([s, key]) => [s, { key }])), fanQty: build.fanQty, use: kind, res, budget }, Object.fromEntries(Object.entries(build.parts).map(([s, key]) => [s, names[key]])))
     : '#home-budget';
-  const under = choice?.kind === 'under';
   // While the build loads the pill keeps its room (hidden), so the card does not widen when it arrives.
-  const note = !under && (
+  const note = under ? (
+    closest && <span className="num home-diff home-diff--over">{t('over').replace('{n}', formatPrice(closest.over, lang))}</span>
+  ) : (
     <span className={`num home-diff ${diff >= 0 ? 'home-diff--ok' : 'home-diff--over'}`} style={build ? undefined : { visibility: 'hidden' }} aria-hidden={build ? undefined : true}>
       {tr(lang, diff >= 0 ? S.under : S.over).replace('{n}', build ? formatWhole(Math.abs(diff), lang) : '00')}
     </span>
@@ -76,8 +83,8 @@ export function HomeStage({ use, budget, data, label, onRaise }: { use: BuilderU
         ariaLabel={label}
         parts={parts}
         card={{
-          label: under ? t('tooLow') : `${tr(lang, USE_NAME[use as keyof typeof USE_NAME] ?? USE_NAME['gaming-1080p'])}${under ? '' : ` · ${t('exclShip')}`}`,
-          price: build ? formatPrice(build.total, lang) : '—',
+          label: under ? (closest ? `${t('closest')} · ${t('exclShip')}` : t('tooLow')) : `${tr(lang, USE_NAME[use as keyof typeof USE_NAME] ?? USE_NAME['gaming-1080p'])} · ${t('exclShip')}`,
+          price: shown ? formatPrice(shown.total, lang) : '—',
           note,
           cta: <>{under ? t('raise') : build ? t('parts').replace('{n}', String(Object.keys(build.parts).length)) : t('partsAny')}<ArrowRight size={18} strokeWidth={2.6} aria-hidden="true" /></>,
           href,

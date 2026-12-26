@@ -38,7 +38,7 @@ const MENU = {
   toolDeals: { el: 'Τιμές κάτω από τη συνηθισμένη', en: 'Prices below the usual' },
   promoToday: { el: 'Σήμερα', en: 'Today' },
   promoGuideKicker: { el: 'Δεν ξέρεις τι χρειάζεσαι;', en: 'Not sure what you need?' },
-  promoGuideText: { el: 'Σου δείχνουμε έως 3 έτοιμα PC', en: 'We show you up to 3 ready-made PCs' },
+  promoGuideText: { el: 'Σου δείχνουμε έως 3 προτάσεις PC', en: 'We show you up to 3 PC suggestions' },
   promoBuilderKicker: { el: 'Ξέρεις τι θέλεις;', en: 'Know what you want?' },
   promoBuilderText: { el: 'Ελέγχουμε αν ταιριάζουν', en: 'We check that they fit' },
 };

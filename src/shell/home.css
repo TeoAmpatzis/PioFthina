@@ -1318,7 +1318,7 @@ main.site-main:has(> .home-page) {
   /* The stage reflows: the drawing (zoomed .62, the only part that shrinks), then the four tags as a list, then the card. */
   .home-stage {
     height: auto;
-    min-height: 723px;
+    min-height: 738px; /* 723 + the graphics card tag's connector line */
   }
   .home-stage .pcstage {
     zoom: 1;

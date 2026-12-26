@@ -130,6 +130,16 @@ test('CLS stays 0 on the home page at 360 and 1440 (3 reloads each)', async ({ p
   }
 });
 
+test('under the minimum the stage shows the closest PC and by how much it is over the budget', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-home-stage="build"]')).toBeVisible();
+  await page.locator('#home-budget').fill('500');
+  const stage = page.locator('[data-home-stage="under"]');
+  await expect(stage).toContainText('Το πιο κοντινό PC');
+  await expect(stage.locator('.pcstage-tag [title]').first()).toHaveAttribute('title', /\S/);
+  await expect(stage).toContainText(/[\d.]+(,\d\d)?\s€ πάνω από το budget/);
+});
+
 test('homepage loads one bounded feed and the automatic builds, without catalogues, histories or other builder data', async ({ page }) => {
   const requested: string[] = [];
   page.on('request', (request) => requested.push(new URL(request.url()).pathname));
