@@ -2143,9 +2143,9 @@
    "scrapedAt": "2026-12-26T15:53:56+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 77.85,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-203714474",
@@ -4006,8 +4006,8 @@
    "lengthMm": null,
    "minPsu": 550,
    "shipping": 0.0,
-   "total": 373.47,
-   "merchant": "Tech-Machine"
+   "total": 377.95,
+   "merchant": "Smartcell"
   },
   {
    "id": "bestprice:2159357205",
@@ -6725,7 +6725,7 @@
    "lengthMm": 267.0,
    "minPsu": 750,
    "shipping": 0.0,
-   "total": 4136.49,
+   "total": 4136.47,
    "merchant": "EasyOffers"
   },
   {
@@ -25471,7 +25471,7 @@
    "lengthMm": null,
    "minPsu": 400,
    "shipping": 0.0,
-   "total": 190.96,
+   "total": 190.65,
    "merchant": "E-gate"
   },
   {
