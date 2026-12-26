@@ -44,7 +44,8 @@ import { autoFiles, type AutoModels } from './autoBuild';
 import { tierOf } from '../engine/data/tiers';
 import { specsOf } from '../ui/specs';
 import { CATEGORIES, CATEGORY_IDS, type CategoryConfig } from './categories';
-import { psuBaseKey, psuRowKey } from './psuProduct';
+import { psuPower } from './psuPower';
+import { psuBaseKey, psuProductKey, psuRowKey } from './psuProduct';
 import { OTHER, storageType } from './categoryRules';
 import { boxCooler } from '../engine/data/cpuBox';
 import { casePsu } from '../engine/data/casePsu';
@@ -350,7 +351,8 @@ export function withMakerTables(cat: Category, latest: Latest): Latest {
  * Power supply products (step 5 task 7, review I1): a product is a series at one efficiency. A listing that states
  * none gets `productEfficiency` = the one efficiency its series' listings (same maker, series, watts, form
  * factor) state; with none stated, or several (review R1), it stays a product of unknown efficiency. Never mutates its input; the
- * category page's spec groups (`efficiency`) are untouched.
+ * category page's spec groups (`efficiency`) are untouched. A product whose shop watts are known to be wrong also
+ * gets `ratedW` (psuPower), which rule 14 reads; `watts` stays the shop's.
  */
 export function withPsuProducts(latest: Latest): Latest {
   const listings = latest.listings as PsuListing[];
@@ -370,9 +372,10 @@ export function withPsuProducts(latest: Latest): Latest {
   return {
     ...latest,
     listings: listings.map((l) => {
-      if (l.efficiency) return l;
-      const eff = attach(psuBaseKey(l));
-      return eff ? { ...l, productEfficiency: eff } : l;
+      const eff = l.efficiency ? null : attach(psuBaseKey(l));
+      const own = eff ? { ...l, productEfficiency: eff } : l;
+      const { watts } = psuPower(psuProductKey(own));
+      return watts === undefined ? own : { ...own, ratedW: watts ?? 'unknown' };
     }) as Latest['listings'],
   };
 }

@@ -26,9 +26,10 @@ export function lineTitle(r: ResolvedLine, lang: Lang): string {
   if (r.requestedOffer && r.status !== 'chosen') return `${r.model.chip} (${r.requestedOffer})`;
   if (r.line === 'psu') {
     const p = r.offer as PsuListing;
-    // The specs state the efficiency: not twice (D8, «… 600W Bronze · 600 W · 80+ Bronze»).
+    // The specs state the efficiency and the watts: not twice (D8, «… 600W Bronze · 600 W · 80+ Bronze»).
     const tail = ` ${p.efficiency}`;
-    const name = p.efficiency && r.model.chip.endsWith(tail) ? r.model.chip.slice(0, -tail.length) : r.model.chip;
+    const bare = p.efficiency && r.model.chip.endsWith(tail) ? r.model.chip.slice(0, -tail.length) : r.model.chip;
+    const name = bare.replace(new RegExp(` ${p.watts}W(?= |$)`), '');
     return `${name} · ${psuText(p, lang)}`;
   }
   return ownTitle(r.offer.title) || r.model.chip;

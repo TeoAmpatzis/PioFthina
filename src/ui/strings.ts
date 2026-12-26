@@ -6,6 +6,11 @@ import type { Lang } from '../lib/i18n';
 export const NBSP = String.fromCharCode(0xa0);
 
 export const UI = {
+  // Beside the total of a PC whose graphics card power connection cannot be confirmed (owner's decision).
+  unconfirmedTotal: {
+    el: 'Το σύνολο περιλαμβάνει μη επιβεβαιωμένη τιμή: μπορεί να αλλάξει αν χρειαστεί άλλο τροφοδοτικό ή καλώδιο.',
+    en: 'The total includes an unconfirmed price: it may change if another power supply or cable is needed.',
+  },
   catalogueAdd: { el: 'Στο build', en: 'Add to build' },
   cataloguePrice: { el: "Τιμή", en: "Price" },
   catalogueProducts: { el: "προϊόντα", en: "products" },

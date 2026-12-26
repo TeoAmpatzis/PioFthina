@@ -253,6 +253,34 @@ describe("rule 14: PSU vs the maker figure and the whole-build estimate (owner's
     expect([status(14, parts), basis(14, parts)]).toEqual(['error', 'stated']);
     expect(msgEl(parts)).toContain(`${maker} W`);
   });
+  it('a supply the shop overstates is checked with its maker\'s watts, and the message says so (ratedW)', () => {
+    const parts = [...base(2000).slice(0, -1), psu(formula + 200, { ratedW: maker - 50 })];
+    expect([status(14, parts), basis(14, parts)]).toEqual(['error', 'stated']);
+    const { message } = ruleResult(evaluate(parts), 14)!;
+    expect(message.el).toContain(`Τροφοδοτικό ${maker - 50} W·`);
+    expect(message.el).toContain(`δηλώνει ο κατασκευαστής του τροφοδοτικού (το κατάστημα γράφει ${formula + 200} W)`);
+    expect(message.en).toContain(`stated by the power supply's manufacturer (the shop says ${formula + 200} W)`);
+    expect(message.en).not.toMatch(GREEK);
+  });
+  it('the same figure as the shop\'s: no "the shop says"', () => {
+    const { message } = ruleResult(evaluate([...base(2000).slice(0, -1), psu(500, { ratedW: 500 })]), 14)!;
+    expect(message.en).toContain("stated by the power supply's manufacturer.");
+    expect(message.en).not.toContain('the shop says');
+  });
+  it('a mislabelled supply with no maker figure never passes: not verified, or what the shop\'s own figure already gives', () => {
+    const of = (w: number) => [...base(2000).slice(0, -1), psu(w, { ratedW: 'unknown' })];
+    expect(status(14, of(2000))).toBe('unknown'); // was pass
+    for (const w of [maker, formula]) { // short even on the shop's figure: still a warning, never milder
+      expect(status(14, of(w))).toBe('warning');
+      expect(msgEl(of(w))).toContain('δεν επιβεβαιώνεται');
+    }
+    const { message, fix } = ruleResult(evaluate(of(2000)), 14)!;
+    expect(message.el).toContain('η ισχύς που γράφει το κατάστημα (2000 W) δεν επιβεβαιώνεται από τον κατασκευαστή');
+    expect(message.en).toContain("the shop's wattage (2000 W) isn't confirmed by the manufacturer");
+    expect(fix!.en).toContain(`at least ${formula} W`);
+    expect(status(14, of(maker - 50))).toBe('error');
+    expect(msgEl(of(maker - 50))).toContain('δεν επιβεβαιώνεται');
+  });
   it('level 3: no maker figure (no card), below the formula -> error, estimate', () => {
     const parts = [intel(), ram(), drive(), psu(300)];
     const e = powerEstimate(parts);

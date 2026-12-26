@@ -10,8 +10,9 @@ import { formatPrice } from '../../lib/data';
 import { formatWhole } from '../../lib/format';
 import { STEP_SHORT } from '../../lib/wizard';
 import { SLOTS, type Slot } from '../../lib/builderData';
-import { ENGINE_TEXT, MISSING, buildVerdict, countsText, isAdvice, isProblem, missingPart, missingSlots, notCheckedYet, partsLoading, shownFindings } from '../../lib/builderEngine';
+import { ENGINE_TEXT, MISSING, buildVerdict, connectorUnconfirmed, countsText, isAdvice, isProblem, missingPart, missingSlots, notCheckedYet, partsLoading, shownFindings } from '../../lib/builderEngine';
 import type { AnyModel, BuilderState } from '../../lib/builderState';
+import { UI } from '../../ui/strings';
 import { T, plural, tr, useLang, type Forms, type Text } from '../../lib/i18n';
 import { BUILDER as B, fill } from '../../ui/builderStrings';
 import { SOURCES } from '../../lib/sources';
@@ -187,6 +188,9 @@ export default function Summary({ state, onSlot, back, next }: Props) {
           <div className="text-[13px] text-fg-soft">
             {chosen.length === 0 ? t(B.addParts) : <>{sources.length > 0 && `${fill(t(B.fromSources), { sources: sources.join(', ') })} `}{t(S.noShip)}</>}
           </div>
+          {connectorUnconfirmed(checking ? null : state.findings, (['gpu', 'psu'] as const).every((s) => !!build[s] || state.pending.includes(s))) && (
+            <div className="text-[13px] text-fg-soft" data-total-unconfirmed>{t(UI.unconfirmedTotal)}</div>
+          )}
         </div>
         {left != null && prefs.budget != null && (
           <div className="text-sm">

@@ -10,6 +10,7 @@ import { onBuildChange, readBuild, writeBuild, type Line, type StoredBuild } fro
 import { decodeShare, isShareParam } from '../../lib/share';
 import { builderParams, isFromGuide, writeBuilderParams } from '../../lib/builderView';
 import { SOURCE_NAMES } from '../../lib/sources';
+import { realWatts } from '../../lib/psuPower';
 import { formatWhole, timeAgo } from '../../lib/format';
 import { CATS, href } from '../../shell/nav';
 import { NAV } from '../../shell/navLinks';
@@ -287,7 +288,7 @@ export default function Workbench({ view, onView }: { view: Exclude<View, 'start
             )}
             {/* The power card before the tier card, as on the board; both keep their lines while saved parts arrive (CLS). */}
             {state.power && state.parts.length > 0 ? (
-              <PowerBreakdown power={state.power} watts={state.psuWatts} psu={state.build.psu?.cheapest.watts ?? null} lang={lang} />
+              <PowerBreakdown power={state.power} watts={state.psuWatts} psu={realWatts(state.build.psu?.cheapest)} lang={lang} />
             ) : powerRows > 0 && <PowerSkeleton rows={powerRows} lang={lang} />}
             {/* Keyed by the build's resolution: a build loaded later (saved, or from a link) resets the card's own choice. */}
             <TierCard key={state.prefs.res ?? ''} state={state} lang={lang} />

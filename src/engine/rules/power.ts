@@ -105,11 +105,32 @@ export function powerEstimate(b: Build): PowerEstimate {
  * at/above the maker's figure but below the formula = warning; at/above the maker's figure with the formula at or
  * below it (or unknown) = pass (owner answer 8); when the formula decides, within +10% of it = warning (tight), else
  * pass. Both figures missing = unknown.
+ *
+ * `ratedW` is what the supply's maker says where the shop's watts are known to be wrong: a number is compared instead
+ * of them; 'unknown' (mislabelled, no maker figure) keeps the error or warning the shop's own figure gives; never a pass.
  */
 export function rule14(b: Build): Finding[] {
   const psu = one(b, 'psu');
   if (!psu) return [];
-  const gpu = one(b, 'gpu'), cpu = one(b, 'cpu'), watts = num(psu, 'watts');
+  const gpu = one(b, 'gpu'), cpu = one(b, 'cpu'), shop = num(psu, 'watts'), rated = num(psu, 'ratedW');
+  const found = compareWatts(b, psu, gpu, cpu, rated ?? shop);
+  if (rated !== null) {
+    const says = rated === shop || shop === null ? msg('', '') : msg(` (το κατάστημα γράφει ${shop} W)`, ` (the shop says ${shop} W)`);
+    return found.map((f) => ({ ...f, message: msg(
+      `${f.message.el} Τα ${rated} W είναι η ισχύς που δηλώνει ο κατασκευαστής του τροφοδοτικού${says.el}.`,
+      `${f.message.en} The ${rated} W figure is the one stated by the power supply's manufacturer${says.en}.`) }));
+  }
+  if (str(psu, 'ratedW') !== 'unknown') return found;
+  const e = powerEstimate(b), need = Math.max(e.makerW ?? 0, e.formulaW ?? e.formulaWithoutCpuW ?? 0);
+  const doubt = msg(`η ισχύς που γράφει το κατάστημα (${shop} W) δεν επιβεβαιώνεται από τον κατασκευαστή.`, `the shop's wattage (${shop} W) isn't confirmed by the manufacturer.`);
+  return found.map((f) => f.status === 'error' || f.status === 'warning'
+    ? { ...f, message: msg(`${f.message.el} Επίσης, ${doubt.el}`, `${f.message.en} Also, ${doubt.en}`) }
+    : unknown(14, f.parts, msg(`αν φτάνει το τροφοδοτικό: ${doubt.el}`, `whether the power supply is enough: ${doubt.en}`),
+      msg(`Διάλεξε τροφοδοτικό με επιβεβαιωμένη ισχύ${need ? ` τουλάχιστον ${need} W` : ''}.`, `Choose a power supply with a confirmed wattage${need ? ` of at least ${need} W` : ''}.`)));
+}
+
+/** Rule 14's comparison of `watts` with the two figures. */
+function compareWatts(b: Build, psu: Part, gpu: Part | undefined, cpu: Part | undefined, watts: number | null): Finding[] {
   const e = powerEstimate(b);
   const { makerW, formulaW } = e;
   // The CPU is part of the finding only when its power limit went into the figure.
