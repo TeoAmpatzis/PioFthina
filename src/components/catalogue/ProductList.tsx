@@ -3,16 +3,20 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import type { CategoryConfig } from '../../lib/categories';
 import type { CatalogueRecord } from '../../lib/catalogueFilters';
 import { MAX_DROP } from '../../lib/deals';
-import { mostCommon, saleOf, type Model } from '../../lib/data';
+import { aloneOf, mostCommon, saleOf, type Model } from '../../lib/data';
 import { headlinePrice } from '../../lib/priceHeadline';
 import { productHref } from '../../lib/productSelection';
 import { CompareButton } from '../compare/CompareButton';
-import { tr, useLang } from '../../lib/i18n';
+import { T, tr, useLang } from '../../lib/i18n';
+import { isExamplePhoto, makerCount } from '../../lib/examplePhoto';
 import { productImage } from '../../lib/images';
+import { Badge } from '../../ui/Badge';
 import { DealBadge } from '../../ui/DealBadges';
+import { DEAL } from '../../ui/dealStrings';
 import { badgeFor } from '../../ui/dealStrings';
 import { Photo } from '../../ui/Photo';
 import { PriceBlock } from '../../ui/PriceBlock';
+import { PRODUCT } from '../product/productStrings';
 import { productSpecs } from './specs';
 import { CV } from './strings';
 import './catalogue.css';
@@ -86,13 +90,18 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         const row = pick?.({ ...family, listings: [l], cheapest: l });
         const extra = row?.listing?.(l) ?? row;
         const sale = saleOf(group.map((r) => r.listing), l);
-        const badges = badgeFor({ confirmed: sale != null, declared: (l.drop ?? 0) > 0 && l.drop! <= MAX_DROP, low: l.lowestSince != null && l.price <= family.cheapest.price + 0.005 });
+        const alone = aloneOf(l);
+        const badges = badgeFor({ confirmed: sale != null, alone: alone != null, declared: (l.drop ?? 0) > 0 && l.drop! <= MAX_DROP, low: l.lowestSince != null && l.price <= family.cheapest.price + 0.005 });
         const name = pick ? l.title || l.chip : family.chip;
         const gpu = l as BaseListing & { vram?: number; memType?: string | null };
         const t = (x: Parameters<typeof tr>[1]) => tr(lang, x);
         const href = pick ? productHref(cfg.id, p.familySlug, l) : `/${cfg.id}/${p.familySlug}`;
         const sources = new Set(group.map((r) => r.listing.source)).size;
-        const partners = cfg.id === 'gpu' ? new Set(group.map((r) => (r.listing as BaseListing & { partner?: string }).partner).filter(Boolean)).size : 0;
+        // A spec model (PSU, RAM) mixes makers: the count replaces the cheapest one's brand, as on the product page.
+        const makers = makerCount(cfg, group.map((r) => r.listing));
+        const mixed = makers > 1 ? t(CV.makers(makers)) : null;
+        // The photo is the whole family's, so the filtered offers don't change whether it is only an example.
+        const example = !pick && (photos?.has(family.key) ?? false) && isExamplePhoto(cfg, family);
         const change = chg?.[family.key];
         // A card's length is the model's most common one, as on the product page (ui/specs.ts), not the cheapest listing's.
         const specOf = cfg.id === 'gpu' && !pick ? { ...l, lengthMm: mostCommon(family.listings.map((x) => (x as BaseListing & { lengthMm?: number | null }).lengthMm)) } : l;
@@ -101,27 +110,35 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
           .slice(0, 3)
           .join(' · ')
           .replace(/(\d) (?=(?:W|GB|TB|MB|MHz|GHz|mm|Hz|RPM)\b)/g, '$1 '); // no orphan unit on a narrow line
+        // Rows and table print no brand line: the count joins the specs line.
+        const specLine = [known, cards || pick ? null : mixed].filter(Boolean).join(' · ');
         const key = pick ? p.key : p.familyKey;
         const cls = `catalogue-item${cards ? (pick ? '' : ' cv-item') : ' cv-row'}${pick ? ' catalogue-item--pick' : ''}${extra?.dim ? ' opacity-50' : ''}`;
         const art = (
-          <span className="cv-art">
+          <span className="cv-art" title={example && !cards ? t(T.examplePhoto) : undefined}>
             <Photo image={productImage(cfg.id, family.key, photos?.has(family.key) ?? false)} size={cards ? 'lg' : 'md'} icon={cfg.icon} alt="" />
             {cards && !pick && top?.has(family.key) && <span className="cv-art__n">{t(CV.prices(group.length))}</span>}
+            {example &&
+              (cards ? (
+                <span className="cv-art__ex" title={t(T.examplePhoto)}>{t(PRODUCT.photoShort)}</span>
+              ) : (
+                <span className="sr-only">{t(T.examplePhoto)}</span>
+              ))}
           </span>
         );
         const main = (
           <div className="catalogue-main">
             {cards && (
               <p className="cv-brand">
-                {l.brand}
-                {partners > 1 ? ` · ${t(CV.makers(partners))}` : pick ? ` · ${t(CV.prices(group.length))}` : ''}
+                {/* Graphics cards and processors: the brand is the chip's maker, true of every offer. */}
+                {[mixed && !tier ? null : l.brand, mixed ?? (pick ? t(CV.prices(group.length)) : null)].filter(Boolean).join(' · ')}
               </p>
             )}
             <a data-product-link href={href} title={name}>
               {name}
             </a>
             {/* Nothing stated: a quiet «—» (the page's one notice says what it means, CategoryLayout). */}
-            <p className="catalogue-specs">{known || '—'}</p>
+            <p className="catalogue-specs">{specLine || '—'}</p>
             {tier && (
               <span className="catalogue-tier">
                 <Suspense fallback={null}>
@@ -129,11 +146,12 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
                 </Suspense>
               </span>
             )}
-            {(badges.length > 0 || row?.badge) && (
+            {(badges.length > 0 || l.highRef != null || row?.badge) && (
               <span className="catalogue-badges">
                 {badges.map((b) =>
-                  b === 'confirmed' ? <DealBadge key={b} kind={b} pct={sale!.pct} /> : b === 'declared' ? <DealBadge key={b} kind={b} pct={l.drop!} source={l.source} /> : <DealBadge key={b} kind={b} />,
+                  b === 'confirmed' || b === 'alone' ? <DealBadge key={b} kind={b} pct={(sale ?? alone)!.pct} /> : b === 'declared' ? <DealBadge key={b} kind={b} pct={l.drop!} source={l.source} /> : <DealBadge key={b} kind={b} />,
                 )}
+                {l.highRef != null && <Badge tone="warning">{t(DEAL.high)}</Badge>}
                 {row?.badge}
               </span>
             )}

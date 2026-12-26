@@ -8,15 +8,17 @@
 import { lazy, Suspense, useMemo, type ReactNode } from 'react';
 import type { CategoryConfig } from '../../lib/categories';
 import { MAX_DROP } from '../../lib/deals';
-import { allTimeLow, saleOf, type Model } from '../../lib/data';
+import { allTimeLow, aloneOf, saleOf, type Model } from '../../lib/data';
 import { isExamplePhoto } from '../../lib/examplePhoto';
 import { T, tr, useLang } from '../../lib/i18n';
+import { formatPrice } from '../../lib/format';
 import { productImage } from '../../lib/images';
 import type { Headline } from '../../lib/priceHeadline';
-import { MEDIAN_DAYS, medianSummary } from '../../lib/priceSummary';
+import { contradictsHigh, MEDIAN_DAYS, medianSummary } from '../../lib/priceSummary';
 import type { BaseListing, GpuListing, ModelEntry } from '../../types';
+import { Badge } from '../../ui/Badge';
 import { DealBadge } from '../../ui/DealBadges';
-import { badgeFor } from '../../ui/dealStrings';
+import { badgeFor, DEAL } from '../../ui/dealStrings';
 import { PriceBlock } from '../../ui/PriceBlock';
 import { sellerLine } from '../../ui/PriceCell';
 import { SourceButton } from '../../ui/SourceButton';
@@ -70,7 +72,8 @@ export function ProductHeader({
   const l = head.listing;
   const sale = saleOf(model.listings, model.cheapest);
   const low = useMemo(() => allTimeLow(entry.history.filter((p) => !entry.dips.includes(p.d)), entry.imported ?? undefined, l.price), [entry, l.price]);
-  const badges = badgeFor({ confirmed: sale != null, declared: (l.drop ?? 0) > 0 && l.drop! <= MAX_DROP, low: low != null });
+  const alone = aloneOf(model.cheapest);
+  const badges = badgeFor({ confirmed: sale != null, alone: alone != null, declared: (l.drop ?? 0) > 0 && l.drop! <= MAX_DROP, low: low != null });
   // The tier lines only when the chip has a tier (R2: no «δεν έχουμε επίπεδο» lines in the hero).
   const kind = cat === 'gpu' || cat === 'cpu' ? cat : null;
   const tier = entry.tier != null ? kind : null;
@@ -78,7 +81,7 @@ export function ProductHeader({
   // number), else the history's (same window, lib/priceSummary).
   const usual = useMemo(() => {
     const s = medianSummary(entry.history, model.cheapest);
-    return s.kind === 'ok' ? s : null;
+    return s.kind === 'ok' && !contradictsHigh(s, model.cheapest) ? s : null;
   }, [entry, model]);
   // «New in our list» only when the history really is young (under 30 days); an older model that just lacks 10 daily prices
   // in the window gets no pill rather than a false "new".
@@ -161,7 +164,7 @@ export function ProductHeader({
               {badges.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {badges.map((b) =>
-                    b === 'confirmed' ? <DealBadge key={b} kind={b} pct={sale!.pct} /> : b === 'declared' ? <DealBadge key={b} kind={b} pct={l.drop!} source={l.source} /> : <DealBadge key={b} kind={b} />,
+                    b === 'confirmed' || b === 'alone' ? <DealBadge key={b} kind={b} pct={(sale ?? alone)!.pct} /> : b === 'declared' ? <DealBadge key={b} kind={b} pct={l.drop!} source={l.source} /> : <DealBadge key={b} kind={b} />,
                   )}
                 </div>
               )}
@@ -171,6 +174,11 @@ export function ProductHeader({
                   <div data-lowest>
                     <PriceBlock headline={head} dealPct={sale?.pct ?? null} size="lg" />
                   </div>
+                  {model.cheapest.highRef != null && (
+                    <p data-high className="text-sm text-muted">
+                      <Badge tone="warning">{tr(lang, DEAL.high)}</Badge> {tr(lang, DEAL.highNote).replace('{price}', formatPrice(model.cheapest.highRef, lang))}
+                    </p>
+                  )}
                   <span className="product-seller">
                     <span className="pdot" data-src={l.source} aria-hidden="true" />
                     {sellerLine(lang, l.source, l.merchant)}

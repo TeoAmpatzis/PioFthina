@@ -10,6 +10,10 @@ vi.mock('../../src/lib/i18n', async (original) => ({ ...await original<typeof im
 
 describe('badgeFor', () => {
   it('confirmed beats declared', () => expect(badgeFor({ confirmed: true, declared: true, low: false })).toEqual(['confirmed']));
+  it('confirmed beats a deal at one price only, which beats declared', () => {
+    expect(badgeFor({ confirmed: true, alone: true, declared: true, low: false })).toEqual(['confirmed']);
+    expect(badgeFor({ confirmed: false, alone: true, declared: true, low: true })).toEqual(['alone', 'low']);
+  });
   it('declared alone', () => expect(badgeFor({ confirmed: false, declared: true, low: false })).toEqual(['declared']));
   it('all-time low alone', () => expect(badgeFor({ confirmed: false, declared: false, low: true })).toEqual(['low']));
   it('low and confirmed together', () => expect(badgeFor({ confirmed: true, declared: false, low: true })).toEqual(['confirmed', 'low']));
@@ -40,6 +44,15 @@ describe('DealBadge', () => {
     expect(d).toContain('Το λέει το Skroutz· δεν το έχουμε επιβεβαιώσει με το ιστορικό.');
     expect(html({ kind: 'low' })).toContain('Ιστορικά χαμηλή');
   });
+  it('a deal at one price only: warning tone, its own words and help, in both languages', () => {
+    lang.v = 'en';
+    const d = html({ kind: 'alone', pct: 31 });
+    expect(d).toMatch(/ui-badge--warning[^>]*>Only one price this low −31%/);
+    expect(d).toContain('the other prices are much higher');
+    expect(html({ kind: 'alone', pct: 31, short: true })).toMatch(/>Only one price this low</);
+    lang.v = 'el';
+    expect(html({ kind: 'alone', pct: 31 })).toContain('Μόνο μία τόσο χαμηλή τιμή −31%');
+  });
   it('help is hover-bridged, not dismissed at first, end alignment anchors right', () => {
     lang.v = 'en';
     const d = html({ kind: 'declared', pct: 10, source: 'skroutz' });
@@ -49,7 +62,7 @@ describe('DealBadge', () => {
     expect(html({ kind: 'confirmed', pct: 7, align: 'end' })).toContain('right-0');
   });
   it('no dark: variants, no unresolved placeholder', () => {
-    for (const p of [{ kind: 'confirmed', pct: 7 }, { kind: 'declared', pct: 5, source: 'bestprice' }, { kind: 'low' }] as const) {
+    for (const p of [{ kind: 'confirmed', pct: 7 }, { kind: 'alone', pct: 7 }, { kind: 'declared', pct: 5, source: 'bestprice' }, { kind: 'low' }] as const) {
       const h = html(p);
       expect(h).not.toContain('dark:');
       expect(h).not.toMatch(/\{(pct|source)\}/);

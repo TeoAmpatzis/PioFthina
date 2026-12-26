@@ -5,7 +5,7 @@ import type { SourceName } from '../types';
 import { Badge } from './Badge';
 import { DEAL, DEAL_NAME } from './dealStrings';
 
-type Props = { kind: 'confirmed'; pct: number } | { kind: 'declared'; pct: number; source: SourceName } | { kind: 'low' };
+type Props = { kind: 'confirmed' | 'alone'; pct: number } | { kind: 'declared'; pct: number; source: SourceName } | { kind: 'low' };
 
 /**
  * «Επιβεβαιωμένη −12%» (success), «Δηλωμένη από το κατάστημα −10%» (info), «Ιστορικά χαμηλή» (brand): always words,
@@ -20,8 +20,8 @@ export function DealBadge(p: Props & { align?: 'start' | 'end'; short?: boolean 
   const [dismissed, setDismissed] = useState(false); // Esc hides the help (WCAG 1.4.13); leaving or refocusing brings it back
   const fill = (t: Text, v: Record<string, string>) => tr(lang, t).replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? '');
   if (p.kind === 'low') return <Badge tone="brand">{tr(lang, DEAL.low)}</Badge>;
-  const confirmed = p.kind === 'confirmed';
-  const help = confirmed ? tr(lang, DEAL.confirmedHelp) : fill(DEAL.declaredHelp, { source: SOURCES[p.source].label });
+  const help = p.kind === 'declared' ? fill(DEAL.declaredHelp, { source: SOURCES[p.source].label }) : tr(lang, p.kind === 'alone' ? DEAL.aloneHelp : DEAL.confirmedHelp);
+  const tone = p.kind === 'confirmed' ? 'success' : p.kind === 'alone' ? 'warning' : 'info';
   return (
     <span
       className="group relative inline-flex"
@@ -31,7 +31,7 @@ export function DealBadge(p: Props & { align?: 'start' | 'end'; short?: boolean 
       onKeyDown={(e) => e.key === 'Escape' && setDismissed(true)}
     >
       <span tabIndex={0} aria-describedby={id} className="inline-flex rounded-sm">
-        <Badge tone={confirmed ? 'success' : 'info'}>{p.short ? tr(lang, DEAL_NAME[p.kind]) : fill(confirmed ? DEAL.confirmed : DEAL.declared, { pct: String(Math.round(p.pct)) })}</Badge>
+        <Badge tone={tone}>{p.short ? tr(lang, DEAL_NAME[p.kind]) : fill(DEAL[p.kind], { pct: String(Math.round(p.pct)) })}</Badge>
       </span>
       {/* pb-2 (not a margin) keeps the pointer over the tooltip's own box when it moves up to it: hoverable */}
       <span

@@ -143,7 +143,8 @@ export function anyDealIn<L extends BaseListing>(
   cfg: { segments?: unknown; segmentOf?: (l: L) => string; isPro: (l: L) => boolean },
 ): boolean {
   const segOf = (l: L) => cfg.segmentOf?.(l) ?? (cfg.isPro(l) ? 'pro' : 'main');
-  return listings.some((l) => !!l.dealPct && (!cfg.segments || segment === 'all' || segOf(l) === segment));
+  // The same test as the "Deals only" filter (filterCatalogue).
+  return listings.some((l) => saleOf([l], l) != null && (!cfg.segments || segment === 'all' || segOf(l) === segment));
 }
 
 /**

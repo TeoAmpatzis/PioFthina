@@ -29,8 +29,9 @@ import './deals.css';
 
 const PAGE_SIZE = 24;
 
-/** Confirmed first (our rule), then declared, each in the chosen order. */
-const confirmedFirst = (rows: DealRow[]) => [...rows.filter((r) => r.kind === 'confirmed'), ...rows.filter((r) => r.kind === 'declared')];
+/** Confirmed first (our rule), then our drops that one offer gives, then declared, each in the chosen order. */
+const rank = (r: DealRow) => (r.kind === 'declared' ? 2 : r.alone ? 1 : 0);
+const confirmedFirst = (rows: DealRow[]) => [...rows].sort((a, b) => rank(a) - rank(b));
 
 /** The shop photo on the light tile, or the category's icon (decision 10). Fixed box: nothing moves when it loads. */
 function Photo({ row }: { row: DealRow }) {
@@ -65,7 +66,7 @@ function Card({ row }: { row: DealRow }) {
       </span>
       <Sparkline pts={row.spark} box={[200, 40]} width="100%" height={40} tone="p" area className="deals-spark" label={row.spark.length > 1 ? fill(tr(lang, DEALS.spark), { a: formatPrice(top, lang), b: formatPrice(row.price, lang) }) : undefined} />
       <span className="deals-tags">
-        {row.kind === 'confirmed' ? <DealBadge kind="confirmed" pct={row.pct} short /> : <DealBadge kind="declared" pct={row.pct} source={row.source} short />}
+        {row.kind === 'confirmed' ? <DealBadge kind={row.alone ? 'alone' : 'confirmed'} pct={row.pct} short /> : <DealBadge kind="declared" pct={row.pct} source={row.source} short />}
         {row.low && <DealBadge kind="low" />}
       </span>
       <span className="deals-line">{fill(tr(lang, row.kind === 'confirmed' ? DEALS.confirmedLine : DEALS.declaredLine), { n: pct })}</span>

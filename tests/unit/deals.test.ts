@@ -2,7 +2,9 @@
 // of the 30 days before today, with enough history and at least two shops; "lowest" is strictly under every earlier
 // low and at least 3% under that reference. A shop's own claim, a flat price, a one-day spike never make one.
 import { describe, expect, it } from 'vitest';
-import { DEAL_THRESHOLD, LOWEST_MARGIN, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS, dealOf, dealSince, lowestOf } from '../../src/lib/deals';
+import { DEAL_THRESHOLD, LOWEST_MARGIN, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS, dealOf, dealSince, lowestOf, withDeals } from '../../src/lib/deals';
+import { aloneOf, saleOf } from '../../src/lib/data';
+import type { BaseListing } from '../../src/types';
 
 const TODAY = '2026-11-08';
 const day = (back: number) => new Date(Date.parse(TODAY) - back * 864e5).toISOString().slice(0, 10);
@@ -97,5 +99,38 @@ describe('dealSince (the first day of the deal that runs today)', () => {
   });
   it('no history: today', () => {
     expect(dealSince(undefined, TODAY)).toBe(TODAY);
+  });
+});
+
+describe('withDeals: one offer at the price, and a price far above the usual one', () => {
+  const offer = (source: string, price: number) => ({ source, price }) as BaseListing;
+  const run = (prices: number[], points = series(40, () => 100)) =>
+    withDeals(prices.map((p, i) => offer(i ? 'bestprice' : 'skroutz', p)), () => 'm', { m: points }, {}, TODAY);
+
+  it('a deal the next offer backs (at most 25% dearer) is confirmed', () => {
+    const [cheapest] = run([80, 100]);
+    expect(saleOf([], cheapest)?.pct).toBe(20);
+    expect(aloneOf(cheapest)).toBeNull();
+  });
+
+  it('a deal only one offer gives is not confirmed, but keeps its percent', () => {
+    const [cheapest] = run([80, 100.01]);
+    expect(saleOf([], cheapest)).toBeNull();
+    expect(aloneOf(cheapest)?.pct).toBe(20);
+  });
+
+  it('marks a cheapest price over 3 times the usual one, and nothing else', () => {
+    expect(run([300.01, 400]).map((l) => l.highRef)).toEqual([100, 100]);
+    expect(run([300, 400])[0].highRef).toBeUndefined();
+    expect(run([500], series(MIN_POINTS - 1, () => 100))[0].highRef).toBeUndefined(); // too little history to say
+  });
+
+  it('a price far above usual stays marked when the last 30 days were dearer still: no deal, no low', () => {
+    // micron7450pro960gbssd, 2026-12-26: 1616 € against a usual 433 € showed Confirmed −31%
+    const [cheapest] = run([350, 360], series(100, (age) => (age <= 30 ? 500 : 100)));
+    expect(cheapest.highRef).toBe(100);
+    expect(saleOf([], cheapest)).toBeNull();
+    expect(cheapest).not.toHaveProperty('dealPct');
+    expect(cheapest).not.toHaveProperty('lowestSince');
   });
 });

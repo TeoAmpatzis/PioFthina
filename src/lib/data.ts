@@ -127,8 +127,18 @@ export interface Sale {
   reference?: number; // that typical price
 }
 
-/** The model's deal: the build marks every listing of a model at a deal (`dealPct`); the cheapest one carries the answer. */
+/** The model's Confirmed deal. A drop only one offer gives (`dealAlone`) is not one: see `aloneOf`. */
 export function saleOf<L extends BaseListing>(_ls: L[], cheapest: L): Sale | null {
+  return cheapest.dealAlone ? null : dropOf(cheapest);
+}
+
+/** A drop against our history that no second offer backs: shown with its own words, never as Confirmed. */
+export function aloneOf(cheapest: BaseListing): Sale | null {
+  return cheapest.dealAlone ? dropOf(cheapest) : null;
+}
+
+/** The build marks every listing of a model at a deal (`dealPct`); the cheapest one carries the answer. */
+function dropOf(cheapest: BaseListing): Sale | null {
   const ref = cheapest.dealRef;
   if (!cheapest.dealPct || ref == null || ref <= 0) return null;
   // The listing's own price against the model's typical price: a dearer offer of a model at a deal is not a deal.

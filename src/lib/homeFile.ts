@@ -102,7 +102,7 @@ export function homeFile(latest: Partial<Record<Category, Latest>>, chunks: Part
   for (const deal of dealsRows) {
     // The same deal the list and product badges show (src/lib/deals.ts: 30-day typical price, decided at build time).
     const id = deal.cat;
-    const model = deal.kind === 'confirmed' ? models.get(`${id}/${deal.slug}`) : undefined;
+    const model = deal.kind === 'confirmed' && !deal.alone ? models.get(`${id}/${deal.slug}`) : undefined;
     const row = model?.listings.reduce<BaseListing | undefined>((m, l) => (!m || l.price < m.price ? l : m), undefined);
     if (!model || !row?.dealRef || deal.pct > HOME_MAX_DROP || row.dealRef - row.price < HOME_MIN_SAVING || !confirmed(id, row, model.listings)) continue;
     const checkedAt = row.scrapedAt || latest[id]?.sources[row.source]?.updatedAt || '';

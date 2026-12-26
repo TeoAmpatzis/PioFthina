@@ -2,7 +2,7 @@
 // (src/lib/homeFile.ts), so a deal is decided once per build. Never import this module from browser components.
 import type { BaseListing, Category, DealRow, ModelChunk } from '../types';
 import { rulesOf } from './categoryRules';
-import { saleOf } from './data';
+import { aloneOf, saleOf } from './data';
 import { dealSince, HOME_MAX_DROP, REFERENCE_DAYS } from './deals';
 import { untrustedPoints } from './dips';
 import { photoId } from './images';
@@ -43,7 +43,9 @@ export function dealRows(chunks: Partial<Record<Category, ModelChunk[]>>, builtA
   for (const cat of CATEGORY_LIST) for (const chunk of chunks[cat] ?? []) for (const model of Object.values(chunk.models)) {
     const row = model.listings.reduce<BaseListing | undefined>((m, l) => (!m || l.price < m.price ? l : m), undefined);
     if (!row) continue;
-    const sale = saleOf(model.listings, row);
+    // Ours either way (the 30-day rule); `alone` = no second offer near it, so the page does not call it Confirmed.
+    const alone = !!aloneOf(row);
+    const sale = aloneOf(row) ?? saleOf(model.listings, row);
     const pct = sale?.pct ?? row.drop ?? 0;
     if (!(pct > 0)) continue;
     if (guards && (pct > HOME_MAX_DROP || (sale && !confirmed(cat, row, model.listings)))) continue;
@@ -56,6 +58,7 @@ export function dealRows(chunks: Partial<Record<Category, ModelChunk[]>>, builtA
       price: row.price,
       pct,
       kind: sale ? 'confirmed' : 'declared',
+      ...(alone && { alone: true as const }),
       low: row.lowestSince != null,
       sources: new Set(model.listings.map((l) => l.source)).size,
       source: row.source,

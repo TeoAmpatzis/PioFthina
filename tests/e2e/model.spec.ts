@@ -14,6 +14,7 @@ interface Listing {
   total?: number | null;
   dealPct?: number | null;
   dealRef?: number | null;
+  dealAlone?: boolean | null;
 }
 interface Entry {
   key: string;
@@ -747,7 +748,7 @@ test.describe('V3 product page', () => {
           const pct = belowPct(x);
           // The −N% is the Confirmed deal's (data.saleOf: the cheapest listing at least 7% under dealRef), not the pill's any-percent.
           const cheapest = x.listings.filter((l) => l.price === low);
-          return pct != null && pct >= 2 && cheapest.every(known) && cheapest.every((l) => !!l.dealPct && !!l.dealRef && l.price <= l.dealRef * 0.93);
+          return pct != null && pct >= 2 && cheapest.every(known) && cheapest.every((l) => !!l.dealPct && !l.dealAlone && !!l.dealRef &&l.price <= l.dealRef * 0.93);
         });
         await withBuild(page, null, `/gpu/${m.slug}`);
         const block = page.locator('[data-product-header] [data-lowest] [role=group]');

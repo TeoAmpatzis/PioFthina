@@ -18,6 +18,14 @@ describe('deals.json rows (dealRows)', () => {
     expect(row).toMatchObject({ cat: 'gpu', slug: 'family', name: 'Family', price: 80, pct: 20, kind: 'confirmed', low: true, sources: 2, source: 'skroutz' });
   });
 
+  it('a deal at one price only keeps its row, marked `alone`; a confirmed row has no such mark', () => {
+    const deal = { ...listing, dealPct: 20, dealRef: 100 } as BaseListing;
+    const other = { ...listing, id: 'bestprice:1', source: 'bestprice', price: 110 } as BaseListing;
+    const [row] = dealRows(chunks({ ...entry, listings: [{ ...deal, dealAlone: true }, { ...other, dealAlone: true }] }), at);
+    expect(row).toMatchObject({ kind: 'confirmed', alone: true, pct: 20, ref: 100 });
+    expect(dealRows(chunks({ ...entry, listings: [deal, other] }), at)[0]).not.toHaveProperty('alone');
+  });
+
   it('without our deal, a drop the cheapest offer declares is a declared row with that percent', () => {
     const declared = { ...listing, source: 'bestprice', shopCount: 3, drop: 10 } as BaseListing;
     const [row] = dealRows(chunks({ ...entry, listings: [declared] }), at);
