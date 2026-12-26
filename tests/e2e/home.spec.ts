@@ -242,3 +242,23 @@ for (const { lang, width, theme } of RUNS) test(`homepage ${lang} ${width}px ${t
   mkdirSync('test-results/design-audit/home', { recursive: true });
   await page.screenshot({ path: `test-results/design-audit/home/${lang}-${width}-${theme}.png`, fullPage: true });
 });
+
+// 1000–1180 px: the lower tags rise above the taller card; none may sit under it (nor the upper ones move down).
+for (const width of [1000, 1180]) {
+  test(`the price card covers no part tag at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('.pcstage-tag')).toHaveCount(4);
+    const covered = () => page.evaluate(() => {
+      const card = document.querySelector('.pcstage-card')!.getBoundingClientRect();
+      const tags = [...document.querySelectorAll('.pcstage-tag')].map((t) => t.getBoundingClientRect());
+      // the float animation moves a tag a few px: 4 px of slack
+      return { under: tags.filter((t) => t.bottom > card.top + 4 && t.right > card.left && t.left < card.right).length, ramOnTop: tags[1].top < tags[2].top - 200 };
+    });
+    await expect.poll(covered, { timeout: 20_000 }).toEqual({ under: 0, ramOnTop: true });
+    // the lowest budget: the card's text is at its longest ("... over budget")
+    await page.locator('input[type=range]').first().press('Home');
+    await expect(page.locator('.pcstage-card .home-diff--over')).toBeVisible();
+    await expect.poll(covered).toEqual({ under: 0, ramOnTop: true });
+  });
+}
