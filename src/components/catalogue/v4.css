@@ -513,6 +513,23 @@
   font-size: 12px;
   font-weight: 800;
 }
+/* A model of several makers: its one photo is only an example. Above the «N τιμές» pill when both show. */
+.cv-art__ex {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  max-width: calc(100% - 12px);
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgb(26 15 11 / 0.85);
+  color: #fff4ea;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.cv-art__n ~ .cv-art__ex {
+  bottom: 38px;
+}
 .cv-item .catalogue-badges {
   position: absolute;
   top: 22px;
