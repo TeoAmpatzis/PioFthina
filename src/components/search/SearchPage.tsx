@@ -3,6 +3,7 @@
 // (/search?q=rtx&cat=gpu&source=skroutz&min=100&sort=price-asc&page=2). The query is typed in the header's search box.
 import { ArrowRight, ChevronDown, Search as SearchIcon } from 'lucide-react';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { categoryIntent, closestCategories } from '../../lib/categoryIntent';
 import { formatPrice } from '../../lib/format';
 import { fill, T, tr, useLang } from '../../lib/i18n';
 import { loadManifest } from '../../lib/manifest';
@@ -132,9 +133,8 @@ function Best({ rows, photos }: { rows: Row[]; photos: Partial<Record<Category, 
   );
 }
 
-function None({ state, filtered, clearUrl, nearest, photos }: { state: SearchState; filtered: boolean; clearUrl: string; nearest: { q: string; rows: Row[] } | null; photos: Partial<Record<Category, string>> }) {
+function None({ state, filtered, clearUrl, cats, nearest, photos }: { state: SearchState; filtered: boolean; clearUrl: string; cats: Category[]; nearest: { q: string; rows: Row[] } | null; photos: Partial<Record<Category, string>> }) {
   const lang = useLang();
-  const cats = [...new Set(nearest?.rows.map((r) => r.cat))];
   return (
     <div className="search-none">
       <div className="search-none-main">
@@ -193,7 +193,14 @@ export default function SearchPage() {
   const [attempt, setAttempt] = useState(0);
   const [showFilters, setShowFilters] = useState(false); // phones only: the filters sit behind a button (search.css)
   const hasQ = !!state.q;
+  const filtered = !!(state.cat || state.sources || state.makers || state.min != null || state.max != null);
+  // A query that only names a category (and its specs) is that category's page, unless a filter or `exact=1` asks for results.
+  // `replace`: Back returns to the page before the search, not to a redirect.
+  const intent = categoryIntent(state.q) ?? categoryIntent(greekLayoutToLatin(state.q) ?? '');
+  const to = filtered || state.exact ? null : (intent?.href ?? null);
+  useEffect(() => { if (to) navigate(to, { replace: true }); }, [to]);
   useEffect(() => {
+    if (to) return;
     let alive = true;
     if (!hasQ) {
       loadManifest().then((m) => alive && setManifest(m), () => {});
@@ -201,7 +208,7 @@ export default function SearchPage() {
     }
     Promise.all([loadSearchIndex(), loadSearchOffers()]).then(([index, offers]) => { if (alive) { setData({ index, offers }); setError(false); } }, () => { if (alive) setError(true); });
     return () => { alive = false; };
-  }, [attempt, hasQ]);
+  }, [attempt, hasQ, to]);
   // A query that finds nothing but reads as Latin keys typed on the Greek layout («ρτχ 5060») shows the Latin reading's results (board «typo»); `exact=1` turns that off.
   const found = useMemo(() => {
     if (!data || !state.q) return null;
@@ -216,9 +223,10 @@ export default function SearchPage() {
   const result = found?.result ?? null;
   const shownQ = found?.q ?? state.q; // the query the results are for (the Latin reading when the Greek text found nothing)
   useEffect(() => { document.title = `${shownQ ? `${shownQ} — ` : ''}${tr(lang, SEARCH.title)} — PioFthina`; }, [shownQ, lang]);
-  const update = (patch: Partial<SearchState>) => navigate(searchUrl({ ...state, ...patch, page: 1 }));
-  const clearUrl = searchUrl({ q: state.q, sort: 'relevance', page: 1 });
-  const filtered = !!(state.cat || state.sources || state.makers || state.min != null || state.max != null);
+  // Results of a category's name (reached with a filter) stay results when the last filter is taken off.
+  const keep = intent ? { exact: true as const } : {};
+  const update = (patch: Partial<SearchState>) => navigate(searchUrl({ ...state, ...patch, ...keep, page: 1 }));
+  const clearUrl = searchUrl({ q: state.q, sort: 'relevance', page: 1, ...keep });
   /** No result and no filter: the same query with its last words dropped, until something matches. */
   const nearest = useMemo(() => {
     if (!data || !result || result.total || filtered) return null;
@@ -247,6 +255,8 @@ export default function SearchPage() {
   const scopeCats = CATEGORY_LIST.filter((c) => counts[c] || c === state.cat);
   const quoted = fill(tr(lang, SEARCH.quoted), { q: shownQ });
   const crumbs = <Breadcrumbs items={[{ label: tr(lang, UI.home), href: '/' }, { label: tr(lang, SEARCH.crumb) }]} />;
+
+  if (to) return <section className="search-page"><SkeletonRows rows={6} /></section>;
 
   if (!state.q) {
     return (
@@ -299,7 +309,7 @@ export default function SearchPage() {
         <div className="search-main">
           {error ? <div className="ui-gt"><ErrorState onRetry={() => { setError(false); setAttempt(attempt + 1); }} /></div>
             : !result ? <div aria-busy="true" className="ui-gt"><SkeletonRows rows={6} /></div>
-            : !result.total ? <None state={state} filtered={filtered} clearUrl={clearUrl} nearest={nearest} photos={photos} />
+            : !result.total ? <None state={state} filtered={filtered} clearUrl={clearUrl} cats={[...new Set([...(state.cat ? [state.cat] : []), ...closestCategories(data!.index, shownQ), ...(nearest?.rows.map((r) => r.cat) ?? [])])]} nearest={nearest} photos={photos} />
             : <>
               {/* The first thing of the results column, which holds a skeleton until the results replace it: the banner moves nothing that was already on screen. */}
               {found?.typed && (

@@ -663,6 +663,15 @@ test.describe('product page data', () => {
 
 // Task 13 (final review I1): shops spell one model differently; the address in any shop's spelling, or in another letter
 // case, shows the model and is replaced (no history entry) by the canonical one, query string kept.
+// G9: the address' #anchor is not there yet when the browser looks for it; the page scrolls once it is.
+test('/gpu/<slug>#prices opened directly lands on the offers', async ({ page }) => {
+  const m = await aModel(page, (x) => x.listings.length >= 2);
+  await page.goto(`/gpu/${m.slug}#prices`);
+  await expect(page.locator('[data-offer]').first()).toBeVisible({ timeout: 20_000 });
+  // Where the «Τιμές» tab lands too: under the header (scroll-padding) and the section bar (scroll-margin), 232 px.
+  await expect.poll(() => page.locator('#prices').evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(250);
+});
+
 test.describe('stable model addresses', () => {
   /** As lib/slug.nameSlug. */
   const nameSlug = (s: string) =>
@@ -744,8 +753,8 @@ test.describe('V3 product page', () => {
         const block = page.locator('[data-product-header] [data-lowest] [role=group]');
         const pct = block.getByText(/^−\d+%$/);
         await expect(pct).toHaveCount(1, { timeout: 20_000 });
-        // The badge's line is the product-price line…
-        await expect(pct.locator('xpath=..')).toContainText(/τιμή προϊόντος|product price/);
+        // The badge's line is the product-price line (the "free shipping" one when the product price is the big number)…
+        await expect(pct.locator('xpath=..')).toContainText(/τιμή προϊόντος|product price|δωρεάν μεταφορικά|free shipping/);
         // …and the big amount (the final price) carries no percent.
         await expect(block.locator('> span').first()).not.toContainText('%');
         await expect(page.locator('[data-product-header] [data-usual]')).toHaveText(/(κάτω από τη συνηθισμένη τιμή των τελευταίων 30 ημερών|below the usual price of the last 30 days)/);

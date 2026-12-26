@@ -3,17 +3,18 @@
 // the parts' code (rule 11: /builder first-paint JS).
 
 import type { BuilderIndex } from '../types';
+import { reloadIfNewBuild } from './reloadIfNewBuild';
 
 export const INDEX_URL = '/data/builder/index.json';
 
-const getJson = <T>(url: string): Promise<T> =>
-  fetch(url).then((r) => {
+const getJson = <T>(url: string, init?: RequestInit): Promise<T> =>
+  (init ? fetch(url, init) : fetch(url)).then((r) => {
     if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
     return r.json() as Promise<T>;
   });
 
 /** One retry at once: a phone's connection drops a request now and then. */
-export const getJsonRetry = <T>(url: string): Promise<T> => getJson<T>(url).catch(() => getJson<T>(url));
+export const getJsonRetry = <T>(url: string, init?: RequestInit): Promise<T> => getJson<T>(url, init).catch(() => getJson<T>(url, init));
 
 let buildChanged = false;
 
@@ -21,6 +22,7 @@ let buildChanged = false;
 export function requireBuild<T extends { builtAt: string }>(file: T, builtAt: string): T {
   if (file.builtAt !== builtAt) {
     buildChanged = true;
+    void reloadIfNewBuild();
     throw new Error('Product data changed; reload to use the current build.');
   }
   return file;
@@ -47,6 +49,6 @@ export function memo<V>(load: (k: string) => Promise<V>): (k: string) => Promise
   };
 }
 
-const index = memo(() => getJsonRetry<BuilderIndex>(INDEX_URL));
+const index = memo(() => getJsonRetry<BuilderIndex>(INDEX_URL, { cache: 'no-cache' }));
 /** The first screen's file (a few KiB). */
 export const loadIndex = (): Promise<BuilderIndex> => index('');

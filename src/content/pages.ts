@@ -46,7 +46,8 @@ const example = (t: { el: string; en: string }, key: string, value: string) => (
 const declared = example(DEAL.declaredHelp, '{source}', 'Skroutz');
 const usualBelow = example(PRODUCT.usualBelow, '{n}', '12');
 const compareSite = { el: 'σύγκριση τιμών', en: 'price comparison' };
-const every6 = { el: 'περίπου 3 φορές τη μέρα (κάθε 5–8 ώρες)', en: 'about 3 times a day (every 5–8 hours)' };
+// The one statement of the update frequency: the scrape workflows' gate (5 h, woken every 2 h) lets at most 4 runs a day through; measured about 3.
+const updates = { el: 'περίπου 3 φορές τη μέρα (συνήθως κάθε 6–10 ώρες)', en: 'about 3 times a day (usually every 6–10 hours)' };
 const keep = { el: 'μέχρι τη διαγραφή του από τον χρήστη', en: 'until deleted by the user' };
 const contactSide = (title: Text, text: Text, link: Text) => ({ title, text, link, href: '/contact' });
 
@@ -65,13 +66,13 @@ export const HOW_PRICES: InfoPageContent = {
       table: {
         head: [{ el: 'Πηγή', en: 'Source' }, { el: 'Είδος', en: 'Type' }, { el: 'Ενημέρωση', en: 'Updated' }],
         rows: [
-          ['[Skroutz](https://www.skroutz.gr)', compareSite, every6],
-          ['[BestPrice](https://www.bestprice.gr)', compareSite, every6],
-          ['[Shopflix](https://shopflix.gr)', 'marketplace', every6],
-          ['[e-shop.gr](https://www.e-shop.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
-          ['[Plaisio](https://www.plaisio.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
-          ['[PowerPC.gr](https://powerpc.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
-          ['[Kotsovolos](https://www.kotsovolos.gr)', { el: 'κατάστημα (laptops)', en: 'shop (laptops)' }, every6],
+          ['[Skroutz](https://www.skroutz.gr)', compareSite, updates],
+          ['[BestPrice](https://www.bestprice.gr)', compareSite, updates],
+          ['[Shopflix](https://shopflix.gr)', 'marketplace', updates],
+          ['[e-shop.gr](https://www.e-shop.gr)', { el: 'κατάστημα', en: 'shop' }, updates],
+          ['[Plaisio](https://www.plaisio.gr)', { el: 'κατάστημα', en: 'shop' }, updates],
+          ['[PowerPC.gr](https://powerpc.gr)', { el: 'κατάστημα', en: 'shop' }, updates],
+          ['[Kotsovolos](https://www.kotsovolos.gr)', { el: 'κατάστημα (laptops)', en: 'shop (laptops)' }, updates],
         ].map((r) => r.map((c) => (typeof c === 'string' ? { el: c, en: c } : c))),
       },
     },
@@ -87,8 +88,8 @@ export const HOW_PRICES: InfoPageContent = {
       ],
       bullets: [
         {
-          el: `Όταν τα μεταφορικά του καταστήματος είναι γνωστά, η μεγάλη τιμή είναι η «${PRICE.finalPrice.el}» (τιμή προϊόντος + μεταφορικά). Από κάτω εμφανίζονται χωριστά η τιμή προϊόντος και τα μεταφορικά.`,
-          en: `When the shipping of that offer is known, the big price is the "${PRICE.finalPrice.en}" (product price + shipping). Below it the product price and the shipping are shown separately.`,
+          el: `Όταν τα μεταφορικά του καταστήματος είναι γνωστά, η μεγάλη τιμή είναι η «${PRICE.finalPrice.el}» (τιμή προϊόντος + μεταφορικά). Από κάτω εμφανίζονται χωριστά η τιμή προϊόντος και τα μεταφορικά· όταν η μεταφορά είναι δωρεάν, αναγράφεται μόνο αυτό.`,
+          en: `When the shipping of that offer is known, the big price is the "${PRICE.finalPrice.en}" (product price + shipping). Below it the product price and the shipping are shown separately; when shipping is free, only that is stated.`,
         },
         {
           el: `Όταν δεν είναι γνωστά, εμφανίζεται η τιμή προϊόντος με «${PRICE.plusShipping.el}». Δεν αναγράφεται τίμημα άλλου καταστήματος: κάθε ποσό που εμφανίζεται ανήκει στο ίδιο κατάστημα.`,
@@ -218,8 +219,8 @@ export const HOW_PRICES: InfoPageContent = {
       mark: 'dot',
       bullets: [
         {
-          el: '2026-12-05: ένας κανόνας φρεσκάδας για κάθε πηγή (κεντρική, υποσέλιδο, «Προσφορές», PC Builder): η ηλικία μιας πηγής είναι η παλαιότερη ανάγνωσή της σε όλες τις κατηγορίες· η ανανέωση περιγράφεται ως «έως 4 φορές τη μέρα (συνήθως κάθε 6–12 ώρες)».',
-          en: '2026-12-05: one freshness rule for every source (home, footer, Deals, PC Builder): the age of a source is its oldest read across the categories; the refresh is described as "up to 4 times a day (usually every 6–12 hours)".',
+          el: '2026-12-05: ένας κανόνας φρεσκάδας για κάθε πηγή (κεντρική, υποσέλιδο, «Προσφορές», PC Builder): η ηλικία μιας πηγής είναι η παλαιότερη ανάγνωσή της σε όλες τις κατηγορίες.',
+          en: '2026-12-05: one freshness rule for every source (home, footer, Deals, PC Builder): the age of a source is its oldest read across the categories.',
         },
         {
           el: `2026-11-29: ένας κανόνας για την «${DEAL_NAME.confirmed.el}»: όχι πτώση πάνω από ${HOME_MAX_DROP}% πουθενά, τουλάχιστον ${MIN_SHOPS} πηγές στο προϊόν και τουλάχιστον ${CONFIRMED_MIN_DAYS} ημέρες δικού μας ιστορικού.`,
@@ -457,8 +458,8 @@ export const PRIVACY: InfoPageContent = {
           en: "The products added to the comparison (up to 4 per category, in up to 3 categories) and which category is open: only the products' page addresses, not prices.\nThey remain only in the browser; clearing the data of the website in the browser deletes them. A comparison's share link holds only those product addresses, in the page address (`/compare?v=1&cat=…&items=…`); like any address that is opened, it appears in the hosting provider's logs (Cloudflare).",
           }, keep],
           [{ el: 'Η λίστα μου `pfList:v1`', en: 'My list `pfList:v1`' }, {
-          el: 'Η λίστα «Η λίστα μου» (έως 50 προϊόντα): για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), η ημερομηνία αποθήκευσης και η χαμηλότερη τιμή του εκείνη την ημέρα, ώστε να εμφανίζεται η μεταβολή από τότε.\nΠαραμένει μόνο στο πρόγραμμα περιήγησης· διαγράφεται με τον καθαρισμό των δεδομένων του ιστότοπου από το πρόγραμμα περιήγησης. Ο σύνδεσμος κοινοποίησης της λίστας περιέχει μόνο τις διευθύνσεις των προϊόντων, στη διεύθυνση της σελίδας (`/list?items=…`)· όπως κάθε διεύθυνση που ανοίγεται, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Cloudflare). Όποιος ανοίξει τον σύνδεσμο βλέπει τη λίστα μόνο για ανάγνωση και δεν αποθηκεύεται τίποτα στο πρόγραμμα περιήγησής του, εκτός εάν επιλέξει «Πρόσθεσέ τα στη λίστα μου».',
-          en: "The products behind \"My list\" (up to 50): for each, its page address (category and address name), the date it was saved and its lowest price that day, so that the change since then can be shown.\nIt remains only in the browser; clearing the data of the website in the browser deletes it. The list's share link holds only the products' addresses, in the page address (`/list?items=…`); like any address that is opened, it appears in the hosting provider's logs (Cloudflare). Whoever opens the link sees the list read-only, and nothing is saved in their browser unless they choose \"Add them to my list\".",
+          el: 'Η λίστα «Η λίστα μου» (έως 50 προϊόντα): για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), το όνομά του, η ημερομηνία αποθήκευσης και η χαμηλότερη τιμή του εκείνη την ημέρα, ώστε να εμφανίζεται η μεταβολή από τότε.\nΠαραμένει μόνο στο πρόγραμμα περιήγησης· διαγράφεται με τον καθαρισμό των δεδομένων του ιστότοπου από το πρόγραμμα περιήγησης. Ο σύνδεσμος κοινοποίησης της λίστας περιέχει μόνο τις διευθύνσεις των προϊόντων, στη διεύθυνση της σελίδας (`/list?items=…`)· όπως κάθε διεύθυνση που ανοίγεται, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Cloudflare). Όποιος ανοίξει τον σύνδεσμο βλέπει τη λίστα μόνο για ανάγνωση και δεν αποθηκεύεται τίποτα στο πρόγραμμα περιήγησής του, εκτός εάν επιλέξει «Πρόσθεσέ τα στη λίστα μου».',
+          en: "The products behind \"My list\" (up to 50): for each, its page address (category and address name), its name, the date it was saved and its lowest price that day, so that the change since then can be shown.\nIt remains only in the browser; clearing the data of the website in the browser deletes it. The list's share link holds only the products' addresses, in the page address (`/list?items=…`); like any address that is opened, it appears in the hosting provider's logs (Cloudflare). Whoever opens the link sees the list read-only, and nothing is saved in their browser unless they choose \"Add them to my list\".",
           }, keep],
           [{ el: 'Είδες πρόσφατα `pfRecent:v1`', en: 'Recently viewed `pfRecent:v1`' }, {
           el: '«Είδες πρόσφατα» στην αρχική: τα τελευταία 8 προϊόντα που άνοιξε ο χρήστης, για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), το όνομά του και η ημερομηνία· όχι τιμές.\nΠαραμένει μόνο στο πρόγραμμα περιήγησης· το κουμπί «Καθάρισε» στην αρχική το διαγράφει, όπως και ο καθαρισμός των δεδομένων του ιστότοπου από το πρόγραμμα περιήγησης.',

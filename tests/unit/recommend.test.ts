@@ -41,6 +41,10 @@ describe('recommend: Recommended by use and budget left (answer 5, finding #5)',
     expect(groupOf('gpu', gpus[2], ctx)).toBe(2);
     expect(top(gpus, recommend('gpu', gpus, ctx))).toEqual(['RX 9070 XT', 'Arc B570', 'GT 1030']);
   });
+  it('a PSU whose watts the shops dispute is never first (300FX: 300 W at one shop, 600 W at another)', () => {
+    const disputed = model('armaggeddon|voltronbronze300fx|600|ATX|Bronze', 24, { brand: 'Armaggeddon', watts: 600, efficiency: 'Bronze' });
+    expect(groupOf('psu', disputed, { use: 'gaming-1080p', target: null, psuWatts: 550 })).toBe(3);
+  });
   it('a PSU with no stated efficiency or an unknown maker is never first (answer 8)', () => {
     const psus = [
       model('other', 40, { brand: 'Other', watts: 850, efficiency: 'Gold' }),

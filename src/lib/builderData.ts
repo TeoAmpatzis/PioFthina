@@ -174,7 +174,8 @@ export const caseBoard = (m: Model<CaseListing>): string | null => caseBoardStat
 export const caseGpuMax = (m: Model<CaseListing>) => attr(m, (l) => l.gpuMaxMm);
 export const caseCoolerMax = (m: Model<CaseListing>) => attr(m, (l) => l.coolerMaxMm);
 export const caseFanSlots = (m: Model<CaseListing>) => attr(m, (l) => l.fanSlots);
-export const caseRadiators = (m: Model<CaseListing>) => attr(m, (l) => l.radiatorMounts);
+// A shop's "-" states nothing (the product page reads it the same way, specGroups.ts).
+export const caseRadiators = (m: Model<CaseListing>) => attr(m, (l) => (l.radiatorMounts === '-' ? null : l.radiatorMounts));
 /** Makers' per-position details (lists, so the first listing that has them). */
 export const firstOf = <L extends BaseListing, V>(m: Model<L>, get: (l: L) => V | null | undefined): V | null =>
   m.listings.map(get).find((v) => v != null) ?? null;

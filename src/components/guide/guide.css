@@ -728,13 +728,13 @@
     gap: 18px;
     padding: 16px;
     border-radius: 20px;
-    min-height: 540px; /* measured 518 px at 320 (900 €, 1080p, el) */
+    min-height: 580px; /* measured 518 px at 320 (900 €, 1080p, el) before the connector note (+ about 36 px, estimate) */
   }
   .guide-prev--msg {
-    min-height: 540px;
+    min-height: 580px;
   }
   .guide-prev--use {
-    min-height: 440px; /* measured 416 px at 320 (everyday, 900 €) */
+    min-height: 460px; /* measured 416 px at 320 (everyday, 900 €); creating adds the connector note (estimate) */
   }
   /* The bar: skip on its own line, then a 52 px back icon and the full-width CTA. */
   .guide-nav {

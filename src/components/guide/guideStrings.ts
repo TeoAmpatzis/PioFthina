@@ -26,8 +26,8 @@ export const GUIDE = {
   introTitle: { el: 'Βρες το PC σου', en: 'Find your PC' },
   introGrad: { el: 'βήμα-βήμα', en: 'step by step' },
   introLead: {
-    el: 'Απάντησε σε λίγες ερωτήσεις και πάρε έως 3 έτοιμα PC με κομμάτια που ταιριάζουν μεταξύ τους.',
-    en: 'Answer a few questions and get up to 3 ready PCs with parts that fit together.',
+    el: 'Απάντησε σε λίγες ερωτήσεις και δες έως 3 προτάσεις PC με κομμάτια που ταιριάζουν μεταξύ τους.',
+    en: 'Answer a few questions and get up to 3 PC suggestions with parts that fit together.',
   },
   start: { el: 'Ξεκίνα βήμα-βήμα', en: 'Start step by step' },
   toBuilder: { el: 'Ξέρω τι θέλω: PC Builder', en: 'I know what I want: PC Builder' },
@@ -36,7 +36,7 @@ export const GUIDE = {
   featTier: { el: 'Πόσο γρήγορη είναι η κάρτα', en: 'How fast the card is' },
   featTierText: { el: 'Επίπεδο 1–10 στην ανάλυσή σου, από δημοσιευμένες δοκιμές.', en: 'Tier 1–10 at your resolution, from published benchmarks.' },
   featFit: { el: 'Ελέγχουμε τη συμβατότητα', en: 'We check compatibility' },
-  featFitText: { el: `Έως 3 έτοιμα PC με τις φθηνότερες τιμές από ${SOURCE_NAMES.length} πηγές.`, en: `Up to 3 ready PCs at the lowest prices from ${SOURCE_NAMES.length} sources.` },
+  featFitText: { el: `Έως 3 προτάσεις PC με τις φθηνότερες τιμές από ${SOURCE_NAMES.length} πηγές.`, en: `Up to 3 PC suggestions at the lowest prices from ${SOURCE_NAMES.length} sources.` },
   // The questions.
   whatQ: { el: 'Ολόκληρο PC ή ένα εξάρτημα;', en: 'A whole PC or one part?' },
   whatSub: { el: 'Για ένα εξάρτημα πας κατευθείαν στη λίστα του, με τιμή έως το budget σου.', en: 'One part takes you to its list, priced up to your budget.' },
@@ -107,8 +107,8 @@ export const GUIDE = {
   forEveryday: { el: 'σπίτι και γραφείο', en: 'home and office' },
   forCreating: { el: 'δημιουργία και streaming', en: 'creating and streaming' },
   under: {
-    el: 'Με {budget} δεν βγαίνει ολόκληρο PC για {use}. Το λιγότερο που χρειάζεται είναι {min}.',
-    en: '{budget} is not enough for a whole PC for {use}. The least it takes is {min}.',
+    el: 'Με {budget} δεν βγαίνει ολόκληρο PC για {use}. Το πιο κοντινό κοστίζει {min}, {over} πάνω από το budget σου.',
+    en: '{budget} is not enough for a whole PC for {use}. The closest one costs {min}, {over} over your budget.',
   },
   underNone: { el: 'Με {budget} δεν βγαίνει ολόκληρο PC για {use}.', en: '{budget} is not enough for a whole PC for {use}.' },
   seeWith: { el: 'Δες με {x}', en: 'See it with {x}' },
@@ -134,6 +134,8 @@ export const GUIDE = {
   whyCardAdd: { el: 'Με κάρτα γραφικών {new}.', en: 'With a graphics card, the {new}.' },
   whyCpu: { el: 'Επεξεργαστής {new} αντί για {old}.', en: 'The {new} processor instead of the {old}.' },
   whyPrice: { el: '{x} περισσότερα από το «{prev}».', en: '{x} more than “{prev}”.' },
+  // shortcut: said of every PC with a card, no source states connectors (engine rule 15); tie it to rule 15 once one does.
+  connector: { el: 'Το βύσμα ρεύματος της κάρτας δεν επιβεβαιώνεται.', en: "The card's power connector is not confirmed." },
   openInBuilder: { el: 'Άνοιξέ το στον builder', en: 'Open it in the builder' },
 } satisfies Record<string, Text>;
 

@@ -26,6 +26,7 @@ import { UI } from '../../ui/strings';
 import { BUILDER as B } from '../../ui/builderStrings';
 import { retryOrReload } from '../../lib/builderIndex';
 import { lineNotice, lineTitle } from '../../lib/copyList';
+import { psuPower } from '../../lib/psuPower';
 
 /** A line of the list: a slot, or the second drive (chosen from the storage step's parts). */
 type Line = Slot | 'storage2';
@@ -103,9 +104,10 @@ export default function PartList({ state, openLine, setOpen }: { state: BuilderS
                       {/* The spec line keeps one line (its whole text in the title), so a row never grows when its part arrives (CLS). */}
                       {notice ? (
                         <div className="builder-part-spec text-xs text-muted [overflow-wrap:anywhere]"><span data-offer-notice={resolved?.status}>{t(notice)}{resolved?.status === 'failed' && <button type="button" onClick={() => void state.loadOffers(line, m).catch(() => {})} className="tap ml-2 text-accent">{t(UI.retry)}</button>}</span></div>
-                      ) : (
-                        <div className="builder-part-spec truncate text-xs text-muted" title={slot === 'psu' ? undefined : specLine(slot, display!, lang)}>{slot === 'psu' ? null : specLine(slot, display!, lang)}</div>
+                      ) : slot !== 'psu' && (
+                        <div className="builder-part-spec truncate text-xs text-muted" title={specLine(slot, display!, lang)}>{specLine(slot, display!, lang)}</div>
                       )}
+                      {slot === 'psu' && <div className="min-h-10 text-xs text-muted" data-psu-power>{t(psuPower(m.key).text)}</div>}
                       <div className="builder-part-fit">
                         <FitBadge rating={ratingOf(findings, line === 'storage2' ? `${m.key}#2` : m.key, state.parts)} lang={lang} />
                       </div>
@@ -119,7 +121,7 @@ export default function PartList({ state, openLine, setOpen }: { state: BuilderS
                     // The same three lines as a chosen part (builder.css keeps their heights): the row doesn't move when it arrives.
                     <div role="status" aria-label={t(T.loading)}>
                       <div className="builder-part-name ui-skeleton w-full" />
-                      <div className="builder-part-spec" />
+                      <div className={slot === 'psu' ? 'min-h-10' : 'builder-part-spec'} />
                       <div className="builder-part-fit" />
                     </div>
                   ) : gone ? (

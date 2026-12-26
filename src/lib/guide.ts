@@ -1,6 +1,6 @@
 // The step-by-step guide (V3 A4): up to three builds for a use and a budget, read from the builder's auto.json.
 import type { AutoFile } from '../types';
-import { autoFor, type AutoChoice } from './autoPick';
+import { autoFor, closestOver, type AutoChoice } from './autoPick';
 import type { Text } from './i18n';
 import type { GuideAnswers, GuidePart } from './guideAddress';
 import type { UseKey } from './useMinimums';
@@ -30,17 +30,9 @@ export const presetsFor = (a: GuideAnswers): readonly number[] => (a.what === 'p
 /** Each cheaper build costs at most this share of the next one (proposal; tune with the owner). */
 const STEP_DOWN = 0.85;
 
-export type GuideResult = { kind: 'builds'; builds: AutoChoice[] } | { kind: 'under'; minimum: number | null };
+export type GuideResult = { kind: 'builds'; builds: AutoChoice[] } | { kind: 'under'; minimum: number | null; over: number | null };
 
 const differs = (a: AutoChoice, b: AutoChoice) => a.parts.gpu !== b.parts.gpu || a.parts.cpu !== b.parts.cpu;
-
-function minimumOf(file: AutoFile, use: UseKey): number | null {
-  for (let b = file.grid.from; b <= file.grid.to; b += file.grid.step) {
-    const c = autoFor(file, use, b);
-    if (c.kind === 'build') return c.build.total;
-  }
-  return null;
-}
 
 /** The budget the builds are picked for: auto.json has no row above its grid, so a bigger budget is answered with the grid's top. */
 export const cappedBudget = (file: AutoFile, budget: number) => Math.min(budget, file.grid.to);
@@ -48,7 +40,10 @@ export const cappedBudget = (file: AutoFile, budget: number) => Math.min(budget,
 export function threeBuilds(file: AutoFile, use: UseKey, budget: number): GuideResult {
   budget = cappedBudget(file, budget);
   const top = autoFor(file, use, budget);
-  if (top.kind !== 'build') return { kind: 'under', minimum: minimumOf(file, use) };
+  if (top.kind !== 'build') {
+    const closest = closestOver(file, use, budget);
+    return { kind: 'under', minimum: closest?.build.total ?? null, over: closest?.over ?? null };
+  }
   const picks = [top.build];
   for (let b = budget - file.grid.step; b >= file.grid.from && picks.length < 3; b -= file.grid.step) {
     const c = autoFor(file, use, b);

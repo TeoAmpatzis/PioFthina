@@ -4,7 +4,8 @@
 // the shop's title shortened, product price (with the shop's own −N%), shipping, and the offer's link with its final
 // price (the product price when shipping is unknown). The first version is open; with a saved build (graphics cards:
 // every offer has its verdict and button) all are. Six versions, then «Δες και τις υπόλοιπες N».
-// «Με μεταφορικά» changes only the versions' «Από» figure: the lowest known final price, or the lowest product price.
+// «Με μεταφορικά» changes only the versions' «Από» figure: the first offer's final price (or "+ shipping"), or its
+// product price (./offerGroups.groupFrom, the big price's rule).
 import { ArrowUpRight, ChevronDown, type LucideIcon } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { mouseColourName } from '../../lib/categoryRules';
@@ -13,16 +14,18 @@ import { merchantName, titleLang } from '../../lib/format';
 import { tr, useLang, type Lang } from '../../lib/i18n';
 import { availabilityOf, checkedAt, offerTotal } from '../../lib/offers';
 import { encodeOfferChoice } from '../../lib/productSelection';
+import { psuPower } from '../../lib/psuPower';
+import { psuProductKey } from '../../lib/psuProduct';
 import { DIRECT_SHOPS, SOURCES } from '../../lib/sources';
 import { shortTitles, titleOptions } from '../../lib/titles';
 import { useMedia } from '../../lib/useMedia';
-import type { BaseListing, Category, Latest } from '../../types';
+import type { BaseListing, Category, Latest, PsuListing } from '../../types';
 import { isStale } from '../../ui/PriceCell';
 import { SwitchRow } from '../../ui/SwitchRow';
 import { seeOn } from '../../ui/sourceStrings';
 import { UI } from '../../ui/strings';
 import { Checked } from './OffersTable';
-import { COL3, groupField, offerGroups, makerChips, type OfferGroup } from './offerGroups';
+import { COL3, groupField, groupFrom, offerGroups, makerChips, type OfferGroup } from './offerGroups';
 import { MORE } from './productMoreStrings';
 
 /** Versions shown before «Δες και τις υπόλοιπες N» (the ProductAny board). */
@@ -112,15 +115,6 @@ export function OfferGroups({
     ]
       .filter(Boolean)
       .join(' · ');
-  /** The version's «Από»: with shipping, its lowest known final price (else its product price "+ shipping"). */
-  const best = (g: OfferGroup) => {
-    const totals = g.offers.map((l) => [l, offerTotal(l)] as const).filter(([, t]) => t != null) as [BaseListing, number][];
-    if (ship && totals.length) {
-      const [l, t] = totals.reduce((a, b) => (b[1] < a[1] ? b : a));
-      return { amount: t, plus: false, l };
-    }
-    return { amount: g.offers[0].price, plus: ship, l: g.offers[0] };
-  };
   const toggle = (i: number) =>
     setOpen((s) => {
       const n = new Set(phone && !openAll ? [] : s);
@@ -165,7 +159,7 @@ export function OfferGroups({
         )}
         {shown.map((g, i) => {
           const isOpen = one || open.has(i);
-          const b = best(g);
+          const b = groupFrom(g.offers, ship);
           const panel = `offers-${i}`;
           const rows = full.has(i) ? g.offers : g.offers.slice(0, phone ? ROWS_PHONE : ROWS);
           return (
@@ -183,7 +177,7 @@ export function OfferGroups({
                   <span className="num product-gcol">{`${g.offers.length} ${tr(lang, g.offers.length === 1 ? { el: 'τιμή', en: 'price' } : { el: 'τιμές', en: 'prices' })}`}</span>
                   <span className="product-gbest">
                     <span className="disp num">{price(b.amount)}</span>
-                    <span>{b.plus ? tr(lang, MORE.plusShip) : tr(lang, MORE.atSource).replace('{s}', SOURCES[b.l.source].label)}</span>
+                    <span>{b.plus ? tr(lang, MORE.plusShip) : tr(lang, MORE.atSource).replace('{s}', SOURCES[b.listing.source].label)}</span>
                   </span>
                   <ChevronDown className="product-chev" aria-hidden="true" />
                 </button>
@@ -208,6 +202,7 @@ export function OfferGroups({
                         </span>
                         <span className="product-otitle">
                           <span title={l.title} lang={titleLang(shorts.get(l) ?? '')}>{shorts.get(l)}</span>
+                          {cat === 'psu' && <span className="text-muted" data-psu-power>{tr(lang, psuPower(psuProductKey(l as PsuListing)).text)}</span>}
                           {isStale(iso) && <Checked iso={iso} lang={lang} />}
                           {fitLine?.(l)}
                         </span>

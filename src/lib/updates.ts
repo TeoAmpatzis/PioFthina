@@ -1,7 +1,9 @@
-// "A new version is available": the page knows its build (__BUILD_ID__); /version.json (no-store, vercel.json) says which build is live.
+// "A new version is available": the page knows its build (<meta name="build">); /version.json (no-store, vercel.json) says which build is live.
 // No service worker: the site is static and every file but index.html has a hashed name, so a reload is the whole update.
 import { useSyncExternalStore } from 'react';
 
+/** This page's build, from its HTML: inside a script it would rename every chunk on each data deploy. */
+const BUILD_ID = typeof document === 'undefined' ? '' : (document.querySelector<HTMLMetaElement>('meta[name=build]')?.content ?? '');
 const EVERY_MS = 5 * 60_000;
 const SEEN = 'pfUpdateDismissed';
 
@@ -10,8 +12,9 @@ let dismissed = false;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
-/** Pure so it can be tested: a live id that is present and different from the page's means an update. */
-export const isNewBuild = (pageId: string, liveId: unknown): liveId is string => typeof liveId === 'string' && liveId !== '' && liveId !== pageId;
+/** Pure so it can be tested: a live id that is present and different from the page's means an update. A page without an id has none. */
+export const isNewBuild = (pageId: string, liveId: unknown): liveId is string =>
+  pageId !== '' && typeof liveId === 'string' && liveId !== '' && liveId !== pageId;
 
 function found(id: string) {
   if (live === id) return;
@@ -24,7 +27,7 @@ function found(id: string) {
   emit();
 }
 
-export async function checkForUpdate(pageId = __BUILD_ID__) {
+export async function checkForUpdate(pageId = BUILD_ID) {
   try {
     const res = await fetch('/version.json', { cache: 'no-store' });
     if (!res.ok) return;

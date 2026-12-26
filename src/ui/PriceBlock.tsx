@@ -8,7 +8,8 @@ type Simple = { amount: number; plus: boolean };
 
 /**
  * The big price (decision 10): the final price with "product price · shipping" below it, or the product price with
- * "+ shipping". The −N% sits on the product-price line, never on the big price.
+ * "+ shipping". The −N% sits on the product-price line, never on the big price. Free shipping: the product price is the
+ * big number itself, so it is not written again (A11) and the −N% sits on the "free shipping" line.
  */
 export function PriceBlock({ headline, dealPct, size = 'lg' }: { headline: Headline | Simple; dealPct?: number | null; size?: 'lg' | 'md' }) {
   const lang = useLang();
@@ -18,12 +19,12 @@ export function PriceBlock({ headline, dealPct, size = 'lg' }: { headline: Headl
   const total = full?.kind === 'total' ? full : null;
   const plus = 'kind' in headline ? headline.kind === 'plus' : headline.plus;
 
-  const productLine = total ? fill(PRICE.productPrice, total.price) : null;
+  const productLine = total && total.shipping !== 0 ? fill(PRICE.productPrice, total.price) : null;
   const shipLine = total ? (total.shipping === 0 ? tr(lang, PRICE.freeShipping) : fill(PRICE.shipping, total.shipping)) : null;
-  const deal = productLine && dealPct != null ? tr(lang, PRICE.discount).replace('{n}', String(Math.round(dealPct))) : null;
+  const deal = total && dealPct != null ? tr(lang, PRICE.discount).replace('{n}', String(Math.round(dealPct))) : null;
   const label = [
     `${p(headline.amount)}, ${total ? tr(lang, PRICE.finalPrice) : plus ? tr(lang, PRICE.plusShipping) : ''}`.replace(/, $/, ''),
-    productLine && `${productLine}${deal ? `, ${deal}` : ''}, ${shipLine}`,
+    [productLine, deal, shipLine].filter(Boolean).join(', '),
   ].filter(Boolean).join('; ');
 
   return (
@@ -35,10 +36,10 @@ export function PriceBlock({ headline, dealPct, size = 'lg' }: { headline: Headl
         {total && (
           <>
             <span className="flex flex-wrap items-center gap-x-2">
-              <span className="ui-num">{productLine}</span>
+              <span className="ui-num">{productLine ?? shipLine}</span>
               {dealPct != null && <span className="ui-badge ui-badge--success ui-num">−{Math.round(dealPct)}%</span>}
             </span>
-            <span className="ui-num">{shipLine}</span>
+            {productLine && <span className="ui-num">{shipLine}</span>}
           </>
         )}
         {plus && <span>{tr(lang, PRICE.plusShipping)}</span>}

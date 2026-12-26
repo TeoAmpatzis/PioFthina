@@ -21,7 +21,7 @@ const CategoryLayout = lazy(() => loadLayout().then((m) => ({ default: m.Categor
 export default function CategoryView<L extends BaseListing>({ cfg }: { cfg: CategoryConfig<L> }) {
   const [data, setData] = useState<CategoryData<L> | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [filters, setFilters] = useFilterState(cfg);
+  const [filters, setFilters] = useFilterState(cfg, data?.latest.listings);
 
   // "Δοκιμή ξανά" after a failed load: a new attempt re-runs the load (data.ts forgets failed requests).
   const [attempt, setAttempt] = useState(0);

@@ -273,7 +273,7 @@ function Builds({ builds, t }: { builds: HomeBuild[] | undefined; t: T }) {
           return (
             <li key={b.use} className="home-build" data-home-build={builds ? b.use : undefined}>
               <span className="home-build-top"><span className="ui-grad home-build-icon"><Icon size={24} strokeWidth={2} aria-hidden="true" /></span><span className="home-build-tag">{builds && tag(b)}</span></span>
-              <div className="home-build-name"><h3>{tr(lang, USE_NAME[b.use as keyof typeof USE_NAME])}</h3><span className="disp num home-build-total">{b.total != null ? `~${formatWhole(Math.round(b.total / 5) * 5, lang)}` : ' '}</span></div>
+              <div className="home-build-name"><h3>{tr(lang, USE_NAME[b.use as keyof typeof USE_NAME])}</h3><span className="disp num home-build-total">{b.total != null ? `~${formatWhole(Math.ceil(b.total / 5) * 5, lang)}` : ' '}</span></div>
               <p>{b.available ? b.short.join(' · ') : builds ? t('unavailable') : ' '}</p>
               {builds && <a href={b.available ? b.href : '/builder'} onClick={preview} className="home-build-link">{t('openIt')}<Arrow size={16} /></a>}
             </li>
@@ -308,7 +308,7 @@ function Lists({ t }: { t: T }) {
               return (
                 <li key={`${i.cat}/${i.slug}`} data-list-item={`${i.cat}/${i.slug}`}>
                   <span className="home-art"><CategoryArt cat={i.cat as ArtCategory} size={50} /></span>
-                  <span><a href={`/${i.cat}/${i.slug}`}>{l?.status === 'ok' ? l.entry.chip : tr(lang, CATS[i.cat].name)}</a><small>{fill(t('saved'), { d: date.format(new Date(i.savedAt)), p: formatPrice(i.savedPrice, lang) })}</small></span>
+                  <span><a href={`/${i.cat}/${i.slug}`}>{l?.status === 'ok' ? l.entry.chip : i.name ?? tr(lang, CATS[i.cat].name)}</a><small>{fill(t('saved'), { d: date.format(new Date(i.savedAt)), p: formatPrice(i.savedPrice, lang) })}</small></span>
                   <span><strong className="num">{price(l)}</strong>{change != null && change !== 0 && <small className={`num ${change < 0 ? 'is-down' : 'is-up'}`}>{change < 0 ? `−${-change}` : `+${change}`}%</small>}</span>
                 </li>
               );

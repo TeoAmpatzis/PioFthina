@@ -4,7 +4,7 @@ import type { BaseListing } from '../types';
 import { type Filters } from '../lib/data';
 import { activeFilterCount, clearedFilters, extraValues } from '../lib/filtering';
 import type { FacetCounts } from '../lib/facets';
-import type { ExtraFilter } from '../lib/categoryRules';
+import type { ExtraFilter, SidebarOption as Option } from '../lib/categoryRules';
 import { groupName, segmentOptions, type CategoryConfig } from '../lib/categories';
 import { T, tr, useLang, type Text } from '../lib/i18n';
 import { formatPrice } from '../lib/format';
@@ -26,10 +26,9 @@ const DEFAULT_BOUNDS: Record<string, { price: [number, number]; numeric?: [numbe
   cooler: { price: [0, 400], numeric: [30, 190], step: 2 },
   'case-fan': { price: [0, 150] },
 };
-/** A list longer than this shows its first rows and «Δες άλλους N» (board). */
-const SHORT = 6;
-
-type Option = { value: string; label: Text; group?: string; sub?: string };
+/** A folded list with more rows than this can be searched once opened (makers, colours). */
+const SEARCH_OVER = 15;
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
 interface Props<L extends BaseListing> {
   cfg: CategoryConfig<L>;
@@ -86,17 +85,30 @@ function TreeGroup({ title, picked, children }: { title: string; picked: number;
   );
 }
 
-/** Rows past the first SHORT behind «Δες άλλους N» (kept in the page, hidden). */
-function More({ rows, label, less }: { rows: ReactNode[]; label: (n: number) => string; less: string }) {
+/** Folded rows behind «Δες άλλους N», each in its place (kept in the page, hidden). */
+function More({ rows, label, less, search }: { rows: { id: string; name: string; folded?: boolean; node: ReactNode }[]; label: (n: number) => string; less: string; search: string }) {
   const [all, setAll] = useState(false);
-  if (rows.length <= SHORT + 1) return <>{rows}</>;
+  const [query, setQuery] = useState('');
+  const folded = rows.filter((r) => r.folded).length;
+  const searchable = all && rows.length > SEARCH_OVER;
+  const q = searchable ? fold(query.trim()) : '';
   return (
     <>
-      {rows.slice(0, SHORT)}
-      <div hidden={!all}>{rows.slice(SHORT)}</div>
-      <button type="button" className="cv-more" aria-expanded={all} onClick={() => setAll(!all)}>
-        {all ? less : label(rows.length - SHORT)}
-      </button>
+      {searchable && (
+        <div className="catalogue-filter-search">
+          <input type="text" aria-label={search} placeholder={search} value={query} onChange={(e) => setQuery(e.target.value)} />
+        </div>
+      )}
+      {rows.map((r) => (
+        <div key={r.id} hidden={q ? !fold(r.name).includes(q) : r.folded && !all}>
+          {r.node}
+        </div>
+      ))}
+      {folded > 0 && !q && (
+        <button type="button" className="cv-more" aria-expanded={all} onClick={() => setAll(!all)}>
+          {all ? less : label(folded)}
+        </button>
+      )}
     </>
   );
 }
@@ -108,6 +120,8 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
   const set = <K extends keyof Filters>(key: K, value: Filters[K]) => onChange({ ...f, [key]: value });
   const toggle = <V,>(values: V[], value: V) => (values.includes(value) ? values.filter((v) => v !== value) : [...values, value]);
   const range = RANGE_FIELDS[cfg.id as keyof typeof RANGE_FIELDS];
+  // Where a filter above already asks for the same number (RAM speed), the slider stays only for an older link that set it.
+  const showRange = range && (f.numericMin != null || f.numericMax != null || !cfg.extraFilters.some((x) => !x.hidden && x.key === range.field));
   const fallback = DEFAULT_BOUNDS[cfg.id];
   const active = activeFilterCount(f, cfg.groups);
   const check = (key: string, label: string, checked: boolean, change: () => void, count?: number, withCount = true) => (
@@ -128,7 +142,11 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
     // An older link's value that is no option now ("?vram=16" = ≥ 16GB): ticked, so it can be taken off.
     const legacy = values.filter((v) => !opts.some((o) => o.value === v)).map((v) => ({ value: v, label: x.legacy?.(v) ?? v }));
     const row = (o: Option) => check(o.value, t(o.label), values.includes(o.value), () => pickExtra(x, o.value), counts?.extra[x.key]?.[o.value]);
-    if (!opts.some((o) => o.group)) return <More rows={[...legacy, ...opts].map(row)} label={(n) => t(CV.more(n))} less={t(CV.less)} />;
+    if (!opts.some((o) => o.group)) {
+      // A ticked value is never folded away.
+      const rows = [...legacy, ...opts].map((o: Option) => ({ id: o.value, name: t(o.label), folded: o.folded && !values.includes(o.value), node: row(o) }));
+      return <More rows={rows} label={(n) => t(CV.more(n))} less={t(CV.less)} search={`${t(T.search)}: ${t(x.label)}`} />;
+    }
     // The board's tree: maker heads, then series heads, then the chips.
     const heads = [...new Set(opts.map((o) => o.group!))];
     return (
@@ -259,7 +277,7 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
               .map((s) => check(s.value, t(s.label), f.segment === s.value, () => set('segment', f.segment === s.value ? 'all' : s.value), counts?.segment[s.value]))}
           </Section>
         )}
-        {range && (
+        {showRange && (
           <Section title={t(range.label)} closed picked={f.numericMin != null || f.numericMax != null ? 1 : 0}>
             <RangeSlider
               minBound={bounds?.numeric?.[0] ?? fallback?.numeric?.[0] ?? 0}

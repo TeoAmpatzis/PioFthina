@@ -14,10 +14,13 @@ export const S = {
   igpu: { el: 'Γραφικά μέσα στον επεξεργαστή', en: 'Graphics built into the processor' },
   included: { el: 'περιλαμβάνεται', en: 'included' },
   under: { el: '{n} κάτω από το budget', en: '{n} under budget' },
-  over: { el: '{n} πάνω από το budget', en: '{n} more' },
+  over: { el: '{n} πάνω από το budget', en: '{n} over budget' },
   parts: { el: 'Δες τα {n} κομμάτια', en: 'See the {n} parts' },
   partsAny: { el: 'Δες τα κομμάτια', en: 'See the parts' },
   tooLow: { el: 'Δεν φτάνουν για αυτή τη χρήση', en: 'Too little for this use' },
+  closest: { el: 'Το πιο κοντινό PC', en: 'The closest PC' },
+  // Under the graphics card's tag: no source states its power connector (src/engine rule 15).
+  connector: { el: 'Βύσμα: ανεπιβεβαίωτο', en: 'Connector unconfirmed' },
   raise: { el: 'Ανέβασε το ποσό', en: 'Raise the amount' },
   // stats (Main 327–336; four tiles with a second line, owner round 2)
   statsLabel: { el: 'Τα νούμερα του PioFthina', en: 'PioFthina in numbers' },
@@ -53,7 +56,10 @@ export const S = {
   compat: { el: 'Συμβατότητα', en: 'Compatibility' },
   example: { el: 'Παράδειγμα', en: 'Example' },
   exclShip: { el: 'χωρίς μεταφορικά', en: 'excl. shipping' },
-  buildsNote: { el: 'Τα ποσά είναι χωρίς μεταφορικά.', en: 'Amounts exclude shipping.' },
+  buildsNote: {
+    el: 'Τα ποσά είναι χωρίς μεταφορικά. Σε PC με κάρτα γραφικών, το βύσμα ρεύματος της κάρτας δεν επιβεβαιώνεται.',
+    en: "Amounts exclude shipping. In a PC with a graphics card, the card's power connector is not confirmed.",
+  },
   compatP: { el: 'Δεν προτείνουμε ό,τι ξέρουμε ότι δεν ταιριάζει.', en: 'We never suggest parts we know don’t fit.' },
   // deals (Main 389–439)
   dropsA: { el: 'Πέφτουν ', en: 'Falling ' },
@@ -79,7 +85,7 @@ export const S = {
   buildOwnP: { el: 'Διαλέγεις κομμάτια, εμείς ελέγχουμε τη συμβατότητα.', en: 'You pick the parts, we check compatibility.' },
   openBuilder: { el: 'Άνοιξε το PC Builder', en: 'Open the PC Builder' },
   // ready builds (Main 474–494)
-  readyA: { el: 'Έτοιμα builds, ', en: 'Ready-made builds, ' },
+  readyA: { el: 'Προτάσεις PC, ', en: 'PC suggestions, ' },
   readyB: { el: 'ένα κλικ', en: 'one click' },
   noGpu: { el: 'χωρίς κάρτα γραφικών', en: 'no graphics card' },
   card: { el: 'κάρτα', en: 'card' },
@@ -95,7 +101,7 @@ export const S = {
   clear: { el: 'Καθάρισε', en: 'Clear' },
   // guide banner (Main 527–536)
   bannerH: { el: 'Δεν ξέρεις από υπολογιστές;', en: 'Don’t know much about computers?' },
-  bannerP: { el: 'Ακολούθησε λίγα απλά βήματα και πάρε 3 έτοιμα PC.', en: 'Follow a few simple steps and get 3 ready PCs.' },
+  bannerP: { el: 'Ακολούθησε λίγα απλά βήματα και δες έως 3 προτάσεις PC.', en: 'Follow a few simple steps and see up to 3 PC suggestions.' },
   bannerCta: { el: 'Ξεκίνα βήμα-βήμα', en: 'Start step by step' },
   // feed
   loadFailed: { el: 'Δεν φορτώθηκαν τα στοιχεία της αρχικής σελίδας.', en: 'Homepage data could not be loaded.' },

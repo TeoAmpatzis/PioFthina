@@ -136,12 +136,12 @@ describe('homepage derived feed', () => {
     expect(file.builds.map((b) => b.use)).toEqual(['everyday', 'gaming-1080p', 'gaming-1440p', 'creating']);
     expect(file.builds[1]).toMatchObject({ available: true, total: 650, parts: { cpu: 'CPU|true' } });
     const shared = decodeShare(new URL(file.builds[1].href, 'https://example.test').searchParams)?.build;
-    expect(shared).toMatchObject({ use: 'gaming', res: '1080p', budget: 1300, parts: { cpu: { key: 'CPU|true' } } });
+    expect(shared).toMatchObject({ use: 'gaming', res: '1080p', budget: 650, parts: { cpu: { key: 'CPU|true' } } });
     for (const i of [0, 2, 3]) expect(file.builds[i]).toMatchObject({ available: false, href: '/builder' });
     // A use without a gaming screen shares its own use and no resolution.
     const everyday = homeFile({}, {}, { ...auto, min: { ...auto.min, everyday: 0 } } as AutoFile, slots, at).builds[0];
     expect(everyday).toMatchObject({ use: 'everyday', available: true });
-    expect(decodeShare(new URL(everyday.href, 'https://example.test').searchParams)?.build).toMatchObject({ use: 'everyday', budget: 900 });
+    expect(decodeShare(new URL(everyday.href, 'https://example.test').searchParams)?.build).toMatchObject({ use: 'everyday', budget: 650 }); // D2: the card's «~650 €», not the 900 € preset it was built at
     expect(decodeShare(new URL(everyday.href, 'https://example.test').searchParams)?.build.res).toBeUndefined();
   });
 });

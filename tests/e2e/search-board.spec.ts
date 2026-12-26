@@ -30,7 +30,7 @@ test('a Latin query, and a Greek query with no Latin reading either, show no ban
   await expect(page.locator('.search-typo')).toHaveCount(0);
 });
 
-for (const [width, q] of [[1440, 'ρτχ 5060'], [360, 'ρτχ 5060'], [1440, 'ποντίκι'], [360, 'ποντίκι'], [1440, 'κάρτα γραφικών'], [360, 'αβγδε']] as const)
+for (const [width, q] of [[1440, 'ρτχ 5060'], [360, 'ρτχ 5060'], [1440, 'logitech'], [360, 'logitech'], [1440, 'κάρτα γραφικών zzqx'], [360, 'αβγδε']] as const)
 test(`nothing moves when the results arrive: «${q}» at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 });
   await page.addInitScript(() => {

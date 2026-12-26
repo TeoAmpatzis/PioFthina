@@ -13,7 +13,10 @@ export const LIST_MAX = 50;
 export const DROPS_CHECK = 12;
 
 /** `savedPrice` = the model's cheapest product price (no shipping) on the day it was saved. */
-export type ListItem = { cat: Category; slug: string; savedAt: string; savedPrice: number };
+export type ListItem = { cat: Category; slug: string; savedAt: string; savedPrice: number; name?: string };
+
+/** The product's name as saved, shown until its price data loads; anything else stored there is dropped. */
+const named = (n: unknown): { name?: string } => (typeof n === 'string' && n ? { name: n.slice(0, 200) } : {});
 
 const valid = (x: unknown): x is ListItem => {
   const i = x as Partial<ListItem> | null;
@@ -27,7 +30,8 @@ const valid = (x: unknown): x is ListItem => {
     i.slug.length <= 120 &&
     typeof i.savedAt === 'string' &&
     typeof i.savedPrice === 'number' &&
-    Number.isFinite(i.savedPrice)
+    Number.isFinite(i.savedPrice) &&
+    i.savedPrice > 0
   );
 };
 
@@ -42,7 +46,7 @@ export function readList(storage?: Pick<Storage, 'getItem'>): ListItem[] {
     for (const i of items) {
       if (!valid(i) || seen.has(`${i.cat}/${i.slug}`) || out.length >= LIST_MAX) continue;
       seen.add(`${i.cat}/${i.slug}`);
-      out.push({ cat: i.cat, slug: i.slug, savedAt: i.savedAt, savedPrice: i.savedPrice });
+      out.push({ cat: i.cat, slug: i.slug, savedAt: i.savedAt, savedPrice: i.savedPrice, ...named(i.name) });
     }
     return out;
   } catch {
@@ -61,7 +65,7 @@ export function toggleItem(items: ListItem[], item: Omit<ListItem, 'savedAt'>, n
   const same = (i: Pick<ListItem, 'cat' | 'slug'>) => i.cat === item.cat && i.slug === item.slug;
   if (items.some(same)) return items.filter((i) => !same(i));
   if (items.length >= LIST_MAX) return items;
-  return [{ cat: item.cat, slug: item.slug, savedAt: now, savedPrice: item.savedPrice }, ...items];
+  return [{ cat: item.cat, slug: item.slug, savedAt: now, savedPrice: item.savedPrice, ...named(item.name) }, ...items];
 }
 
 /** Puts a removed item back at its old place (Undo); nothing when it is back already or the list is full. */
@@ -77,7 +81,7 @@ export function addItems(items: ListItem[], news: Omit<ListItem, 'savedAt'>[], n
   const fresh = news
     .filter((n) => !seen.has(`${n.cat}/${n.slug}`) && seen.add(`${n.cat}/${n.slug}`))
     .slice(0, Math.max(LIST_MAX - items.length, 0))
-    .map((n) => ({ cat: n.cat, slug: n.slug, savedAt: now, savedPrice: n.savedPrice }));
+    .map((n) => ({ cat: n.cat, slug: n.slug, savedAt: now, savedPrice: n.savedPrice, ...named(n.name) }));
   return [...fresh, ...items];
 }
 

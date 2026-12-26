@@ -174,7 +174,7 @@ describe('builder file loaders', () => {
     const fetch = vi.fn(() => ok({ v: 2, builtAt: 'x', slots: {}, chipLengths: {}, minimum: {} }));
     vi.stubGlobal('fetch', fetch);
     expect((await loadIndex()).builtAt).toBe('x');
-    expect(fetch.mock.calls[0]).toEqual(['/data/builder/index.json']);
+    expect(fetch.mock.calls[0]).toEqual(['/data/builder/index.json', { cache: 'no-cache' }]); // revalidated: an old one breaks after a deploy
   });
 
   it('loadSlot: one retry inside; a failed load rejects once, is not kept, and the next call succeeds', async () => {

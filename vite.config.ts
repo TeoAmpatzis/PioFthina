@@ -32,6 +32,7 @@ const BUILD_ID = process.env.BUILD_ID ?? process.env.VERCEL_DEPLOYMENT_ID ?? pro
 
 function buildVersion(): Plugin {
   return {
+    transformIndexHtml: () => [{ tag: 'meta', attrs: { name: 'build', content: BUILD_ID } }],
     name: 'pf-build-version',
     apply: 'build',
     generateBundle() {
@@ -41,7 +42,6 @@ function buildVersion(): Plugin {
 }
 
 export default defineConfig({
-  define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
   plugins: [react(), dataFiles(), notFoundPage(), buildVersion()],
   // dist/.vite/manifest.json: scripts/checks/js-budget.mjs reads the page chunks from it.
   build: { manifest: true },

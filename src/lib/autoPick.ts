@@ -40,6 +40,13 @@ export function minimumTotal(file: AutoFile, use: UseKey): number | null {
   return low ? total(low, file.slots.length) : null;
 }
 
+/** The cheapest build of a use and by how much it costs more than the budget (to the cent); null when no build exists. */
+export function closestOver(file: AutoFile, use: UseKey, budget: number): { build: AutoChoice; over: number } | null {
+  const min = minimumTotal(file, use);
+  const c = min == null ? null : autoFor(file, use, min);
+  return c?.kind === 'build' ? { build: c.build, over: Math.round((c.build.total - budget) * 100) / 100 } : null;
+}
+
 /** An auto.json build's total: the sum of its prices (to the cent). */
 const total = (b: number[], n: number) => Math.round(b.slice(1 + n).reduce((x, v) => x + v, 0) * 100) / 100;
 

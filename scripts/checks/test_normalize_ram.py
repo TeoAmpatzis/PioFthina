@@ -30,7 +30,7 @@ expect("(2x8) after the speed", ram("Kingston Fury Beast DDR5 16GB 5200Mhz (2x8)
        ("DDR5 16GB (2×8GB) 5200MHz", 2, "Desktop"))
 expect("bare 2x8 at the end", ram("Kingston Fury Impact DDR5 16GB 4800MHz 2x8",
        "https://shopflix.gr/p/SF-12718096/mnimi-ram-kingston-fury-impact-ddr5-16gb-4800mhz-2x8--12692618"),
-       ("DDR5 16GB (2×8GB) 4800MHz", 2, "Desktop"))
+       ("DDR5 16GB (2×8GB) 4800MHz", 2, "Laptop"))  # Fury Impact is SO-DIMM
 expect("2x16 without a speed", ram("G.Skill Ripjaws S5 DDR5 32GB 2x16",
        "https://shopflix.gr/p/SF-12718290/mnimi-ram-gskill-ripjaws-s5-ddr5-32gb-2x16-12692812"),
        ("DDR5 32GB (2×16GB)", 2, "Desktop"))
@@ -41,7 +41,7 @@ expect("(1x4) stays one stick", ram("TeamGroup Elite DDR3 4GB 1600MHz (1x4)"), (
 expect("a kit with GB is read as before", ram("Kingston Fury Beast 32GB (2X16GB) DDR5 RAM 6000MHz C30 Black"),
        ("DDR5 32GB (2×16GB) 6000MHz", 2, "Desktop"))
 expect("a single stick stays one stick", ram("Lexar 32GB (1X32GB) DDR5 RAM 5600MHz C46 LD5S32G56C46ST-BGS"),
-       ("DDR5 32GB (1×32GB) 5600MHz", 1, "Desktop"))
+       ("DDR5 32GB (1×32GB) 5600MHz", 1, "Laptop"))  # LD5S = SO-DIMM
 # synthetic: a bare NxM that doesn't make the stated total is not trusted
 expect("synthetic: (2x8) on a 32GB title is ignored", ram("Corsair Vengeance DDR5 32GB 6000MHz (2x8)"),
        ("DDR5 32GB (1×32GB) 6000MHz", 1, "Desktop"))
@@ -127,7 +127,7 @@ expect("e-shop 60000MHZ -> part F5-6000 (2)", ram("G.SKILL F5-6000J3238G32GX2-TZ
        ("DDR5 64GB (2×32GB) 6000MHz", 2, "Desktop"))
 expect("Snif Goodram 48000 MHz -> part GR4800", ram("Goodram GR4800S564L40S/16G DDR5 48000 MHz (1x16GB)",
        SN + "42516067/mnimi-ram-goodram-gr4800s564l40s-16g-ddr5-48000-mh"),
-       ("DDR5 16GB (1×16GB) 4800MHz", 1, "Desktop"))
+       ("DDR5 16GB (1×16GB) 4800MHz", 1, "Laptop"))  # GR…S = SO-DIMM
 expect("Corsair DDR3 667MHz is impossible -> no speed", ram("Corsair 2GB (1X2GB) DDR3 RAM 667MHz SoDimm",
        BP + "2152702796/corsair-2gb-ddr3-ram-667mhz-sodimm.html"),
        ("DDR3 2GB (1×2GB)", 1, "Laptop"))
@@ -156,7 +156,7 @@ expect("Adata Tachytita-2400 -> part AD5S4800", ram("Adata 32GB DDR5 AD5S480032G
        ("DDR5 32GB (1×32GB) 4800MHz", 1, "Laptop"))
 expect("HP DDR5 2400MHz (no maker part) -> doubled 4800", ram("HP 32GB (1X32GB) DDR5 RAM 2400MHz C40 P64339-B21",
        BP + "2160758270/hp-32gb-ddr5-ram-2400mhz-c40-p64339-b21.html"),
-       ("DDR5 32GB (1×32GB) 4800MHz", 1, "Desktop"))
+       ("DDR5 32GB (1×32GB) 4800MHz", 1, "Server"))  # HPE -B21
 expect("HP Skroutz Tachytita-2400 -> doubled 4800", ram("HP Dual Rank 32GB DDR5",
        SK + "57724317/HP-Dual-Rank-DDR5-me-Module-1x32GB-kai-Tachytita-2400-gia-Server-P64339-B21.html"),
        ("DDR5 32GB (1×32GB) 4800MHz", 1, "Server"))
@@ -258,6 +258,56 @@ expect("part: G.Skill F3- is not read (PC ratings)", P("F3-12800CL10D-16GBXL"), 
 expect("part: an unseen Kingston code gives no speed (synthetic)", P("KVR21N15S8/8"), None)
 expect("part: Kingston KCP432 is not read",P("KCP432ND8/16"), None)
 expect("part: Kingston DDR2 KVR800D2 is not read", P("KVR800D2N6/4G"), None)
+
+# --- C10 / B8: server and laptop memory that was classed Desktop (real titles + URLs, latest.json 2026-12-25)
+def form(title, url="https://example.invalid/p/1"):
+    l = normalize_ram.make_listing(source="shopflix", native_id="1", title=title, url=url, price=100.0,
+                                   shop_count=None, scraped_at="2026-12-25T00:00:00+00:00")
+    return l.formFactor if l else None
+
+
+for title, url in [
+    ("Lenovo 32GB (1X32GB) DDR5 RAM 4800MHz 4X77A77030", BP + "2159667180/lenovo-32gb-ddr5-ram-4800mhz-4x77a77030.html"),
+    ("Kingston 32GB (1X32GB) DDR4 RAM 3200MHz KSM32ED8/32HC", BP + "2157605794/kingston-32gb-ddr4-ram-3200mhz-ksm32ed8-32hc.html"),
+    ("Kingston 32GB (1X32GB) DDR5 RAM 6400MHz KTD-PE564D8-32G", BP + "2160758411/kingston-32gb-ddr5-ram-6400mhz-ktd-pe564d8-32g.html"),
+    ("Micron 16GB (1X16GB) DDR5 RAM 5600MHz C46 MTC10C1084S1EC56BD1T", BP + "2164272206/micron-16gb-ddr5.html"),
+    ("Samsung 128GB (1X128GB) DDR5 RAM 5600MHz C46 Green M321RAJA0MB0-CWM", BP + "2165000590/samsung-128gb.html"),
+    ("GoodRam 8GB (1X8GB) DDR4 RAM 3200MHz C22 Green W-MEM3200E4S88G", BP + "2157984362/goodram-8gb.html"),
+    ("HP ProLiant DDR5 με Module 1x64GB για Desktop", SF + "SF-202372199/hp-proliant-ddr5-me-module-1x64gb-gia-desktop"),
+    ("HP Enterprise 32GB DDR4 με Ταχύτητα 2933 για Desktop", SF + "SF-1/mneme-ram-hp-enterprise-32gb-ddr4-gia-desktop"),
+    ("Synology ECC UDIMM 8GB DDR4 2666MHz για Desktop", SF + "SF-1/mnhmi-ram-synology-ecc-udimm-8gb-ddr4-2666mhz-gia-desktop"),
+    ("Synology 16GB (1X16GB) DDR4 RAM 2666MHz SoDimm D4ES01-16G", BP + "1/synology-d4es01-16g.html"),  # ECC SO-DIMM
+    ("Synology 16GB DDR4 D4ES01-16G", SK + "41043882/x-gia-Laptop-D4ES01-16G.html"),  # same part, Laptop slug
+]:
+    expect(f"server: {title}", form(title, url), "Server")
+
+for title, url in [
+    ("PNY 16GB (1X16GB) DDR4 RAM 2666MHz C19 MN16GSD42666-SB", BP + "1/pny-mn16gsd42666-sb.html"),
+    ("G.SKILL RIPJAWS 32GB (2X16GB) SO DIMM DDR5 4800MT/S CL40 F5-4800S4039A16GX2-RS", ES + "ram-so-dimm-p-PER.220512"),
+    ("PATRIOT SIGNATURE LINE 16GB DDR5 CSODIMM 6400MT/S CL52 PSD516G64081CS", ES + "ram-csodimm-p-PER.324007"),
+    ("Φορητού DDR4 16GB G.Skill 3200 CL22 Kit 16GRS 1,2V (2x8)", SF + "SF-00067059/mneme-ram-phoretou-ddr4-16gb"),
+    ("Corsair Laptop RAM Vengeance 16GB 3200MHz DDR4", "https://www.plaisio.gr/product/corsair-laptop-ram_5317738"),
+    ("Corsair Vengeance 8GB Ddr4-2400Mhz (cmsx8Gx4M1A2400C16)", SF + "SF-00034761/corsair-vengeance-8gb"),
+    ("Crucial 16GB (1X16GB) DDR4 RAM 3200MHz CT16G4SFRA32AT", BP + "1/crucial-ct16g4sfra32at.html"),
+    ("AFOX 8GB (1X8GB) DDR4 RAM 3200MHz AFSD48PH1P", BP + "1/afox-afsd48ph1p.html"),
+    ("Patriot Memory Signature 16GB (1X16GB) DDR4 RAM 2400MHz C17 Green PSD416G24002S", BP + "1/patriot-psd416g24002s.html"),
+]:
+    expect(f"laptop: {title}", form(title, url), "Laptop")
+
+for title, url in [  # must stay Desktop
+    ("G.Skill Flare X5 EXPO 128GB DDR5 με 2 Modules 2x64GB", SK + "61736940/g-skill-flare-x5-expo-ddr5-gia-desktop-f5-6000j3444f64gx2-fx5.html"),
+    ("Afox XMP2 16GB DDR4", SK + "64966334/afox-xmp2-ddr4-gia-desktop-afld416ps1cab.html"),
+    ("Corsair Vengeance 32GB DDR5 6000MHz On-Die ECC", BP + "1/corsair-32gb-on-die-ecc.html"),  # synthetic
+    ("Corsair Vengeance 32GB DDR5 6000MHz on die ECC", BP + "1/corsair-32gb.html"),  # synthetic
+    ("KINGSTON KVR32N22D8/16 16GB DDR4 3200MHZ NON-ECC CL22 DIMM 2RX8", ES + "ram-kingston-kvr32n22d8-16-non-ecc-p-PER.577538"),
+    ("G.Skill Trident Z5 F5-6000J3636F16GX2-TZ5S 32GB DDR5 Non ECC CL36 6000MHz με 2 Modules 2x16GB", SF + "SF-1/g-skill-non-ecc"),
+    ("Synology 4GB (1X4GB) DDR4 RAM 2666MHz D4NE-2666-4G", BP + "2155790198/synology-d4ne-2666-4g.html"),  # UDIMM
+    ("G.Skill Trident Z Royal 16GB DDR4 με 2 Modules 2x8GB", SK + "17927172/x-gia-Desktop-F4-4000C17D-16GTRS.html"),
+    ("G.Skill Ripjaws 8GB DDR3 με 2 Modules 2x4GB", SK + "403228/x-gia-Desktop-F3-12800CL9D-8GBRL.html"),
+    ("Crucial 16GB (1X16GB) DDR5 RAM 5600MHz CT16G56C46U5", BP + "1/crucial-ct16g56c46u5.html"),
+    ("Kingston 32GB (1X32GB) DDR5 RAM 5600MHz KCP556UD8-32", BP + "1/kingston-kcp556ud8-32.html"),
+]:
+    expect(f"desktop: {title}", form(title, url), "Desktop")
 
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

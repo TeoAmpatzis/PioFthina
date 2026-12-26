@@ -79,6 +79,25 @@ export function activeFilterCount(f: Filters, groups: string[]): number {
 export const extraValues = (raw: string | undefined): string[] => (raw ? raw.split(',').filter(Boolean) : []);
 
 /**
+ * Address values that mean nothing here ("?cap=nonsense") are ignored, value by value: an older link's number (`legacy`),
+ * a value some part has, or a choice stays. The same object when every value stays.
+ */
+export function knownFilters<L extends BaseListing>(f: Filters, cfg: CategoryRules<L>, listings: L[]): Filters {
+  let dropped = false;
+  const extra: Record<string, string> = {};
+  for (const [key, raw] of Object.entries(f.extra)) {
+    const x = cfg.extraFilters.find((e) => e.key === key);
+    const values = extraValues(raw);
+    const kept = values.filter(
+      (v) => x && (x.legacy?.(v) != null || (x.matchValue && listings.some((l) => x.matchValue!(l) === v)) || x.options(listings).some((o) => o.value === v)),
+    );
+    if (kept.length !== values.length) dropped = true;
+    if (kept.length) extra[key] = kept.join(',');
+  }
+  return dropped ? { ...f, extra } : f;
+}
+
+/**
  * One extra filter's test over its (maybe several) values, built once per filter pass: an exact-match filter looks its
  * value up in a set (cheap on 25k listings), any other tests each value.
  */

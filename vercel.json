@@ -18,7 +18,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-Fq0rUidxsLV1WrrQNbBH0SX10fNskQ4ucCIkhMi/Zr4=' 'sha256-VYgVP3e1d5IEN7nz/ulOdKOU8gRqVNsdmkZa4ctrhCc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://teoampatzis.github.io; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-Fq0rUidxsLV1WrrQNbBH0SX10fNskQ4ucCIkhMi/Zr4=' 'sha256-y7puL1pCltgBxmOEjfJrIlfbW1xjJ7XLEhOvYK3pTfA=' 'sha256-VYgVP3e1d5IEN7nz/ulOdKOU8gRqVNsdmkZa4ctrhCc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://teoampatzis.github.io; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         },
         {
           "key": "X-Content-Type-Options",
