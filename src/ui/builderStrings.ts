@@ -18,6 +18,7 @@ export const BUILDER = {
   // The automatic build and the budget (task 10; rendered by tasks 11–13). Placeholders as in strings.ts: the caller
   // replaces {pc} with PC_FOR[use], {x} / {n} / {max} with formatted prices.
   minimum: { el: '{pc} κοστίζει σήμερα τουλάχιστον {x}.', en: '{pc} costs at least {x} today.' },
+  minimumOver: { el: '{pc} κοστίζει σήμερα τουλάχιστον {x}, {over} πάνω από το budget σου.', en: '{pc} costs at least {x} today, {over} over your budget.' },
   seeMinimum: { el: 'Δες αυτό το build', en: 'See that build' },
   overPlan: { el: '+{n} πάνω από το σχέδιο για αυτό το εξάρτημα', en: '+{n} over the plan for this part' },
   aboveRange: {
