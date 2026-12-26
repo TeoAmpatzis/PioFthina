@@ -1,7 +1,6 @@
-// Regression tests for the 2026-11-10 audit (docs/audits/full-system-audit): P2-001, P2-002, P2-003.
+// Regression tests for the 2026-11-10 audit (docs/audits/full-system-audit): P2-001, P2-002.
 import { describe, expect, it } from 'vitest';
-import { dualChannelFirst } from '../../src/lib/autoBuild';
-import { saleOf, type Model } from '../../src/lib/data';
+import { saleOf } from '../../src/lib/data';
 import { HOME_MAX_DROP, homeFile } from '../../src/lib/homeFile';
 import type { BuilderFiles } from '../../src/lib/derive';
 import type { AutoFile, BaseListing, Latest, ModelChunk, ModelEntry } from '../../src/types';
@@ -33,18 +32,5 @@ describe('P2-002: the homepage leaves out implausible drops', () => {
   it(`a ${HOME_MAX_DROP}% drop is listed, a larger one is not (the category tile reads the listed deals)`, () => {
     expect(feed(100 - HOME_MAX_DROP).deals).toHaveLength(1);
     for (const price of [100 - HOME_MAX_DROP - 2, 2]) expect(feed(price).deals).toEqual([]);
-  });
-});
-
-describe('P2-003: dual-channel memory is preferred only at a small extra cost', () => {
-  const kit = (key: string, price: number, capacity: number, modules: number) =>
-    ({ key, chip: key, cheapest: { price, capacity, modules }, listings: [] }) as unknown as Model<never>;
-  it('the audit case: 1×16GB at 220.87 stays ahead of 2×24GB at 645.30', () => {
-    const order = dualChannelFirst([kit('1x16', 220.87, 16, 1), kit('2x24', 645.3, 48, 2), kit('2x32', 829, 64, 2)]);
-    expect(order.map((m) => m.key)).toEqual(['1x16', '2x24', '2x32']);
-  });
-  it('a 2-module kit within 15% of the cheapest price still comes first', () => {
-    const order = dualChannelFirst([kit('1x16', 50, 16, 1), kit('2x8', 55, 16, 2)]);
-    expect(order.map((m) => m.key)).toEqual(['2x8', '1x16']);
   });
 });

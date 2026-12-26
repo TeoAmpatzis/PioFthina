@@ -45,8 +45,8 @@ export const BUILDER = {
   },
   // What the automatic build is (audit P3-001): said instead of spending the whole budget.
   autoHint: {
-    el: 'Το αυτόματο build δίνει τα περισσότερα χρήματα στην κάρτα γραφικών και στον επεξεργαστή· τα υπόλοιπα είναι τα φθηνότερα που ταιριάζουν. Ό,τι περισσεύει, το βάζεις όπου θες.',
-    en: 'The automatic build puts most of the money into the graphics card and the processor; the rest are the cheapest parts that fit. Spend what is left wherever you like.',
+    el: 'Το αυτόματο build δίνει τα περισσότερα χρήματα στην κάρτα γραφικών και στον επεξεργαστή· τα υπόλοιπα είναι τα φθηνότερα που ταιριάζουν και περνούν τα ελάχιστα ποιότητας. Ό,τι περισσεύει, το βάζεις όπου θες.',
+    en: 'The automatic build puts most of the money into the graphics card and the processor; the rest are the cheapest parts that fit and meet our minimum quality. Spend what is left wherever you like.',
   },
   autoFailed: { el: 'Το αυτόματο build δεν φορτώθηκε.', en: "The automatic build didn't load." },
   // The measurement notice: full on the start screen, one line in the steps and the part list (C9).

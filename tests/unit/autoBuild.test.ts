@@ -16,9 +16,9 @@ const model = (key: string, price: number, row: Record<string, unknown>) => {
 
 const models: AutoModels = {
   cpu: [
-    model('Ryzen 5 7600|true', 180, { chip: 'Ryzen 5 7600', socket: 'AM5', cores: 6, igpu: true, coolerIncluded: true, boxCooler: 'AMD Wraith Stealth' }),
-    model('Ryzen 7 7800X3D|false', 380, { chip: 'Ryzen 7 7800X3D', socket: 'AM5', cores: 8, igpu: true, coolerIncluded: false }),
-    model('Ryzen 3 8300G|true', 90, { chip: 'Ryzen 3 8300G', socket: 'AM5', cores: 4, igpu: true, coolerIncluded: true }),
+    model('Ryzen 5 7600|true', 180, { chip: 'Ryzen 5 7600', brand: 'AMD', socket: 'AM5', cores: 6, igpu: true, coolerIncluded: true, boxCooler: 'AMD Wraith Stealth' }),
+    model('Ryzen 7 7800X3D|false', 380, { chip: 'Ryzen 7 7800X3D', brand: 'AMD', socket: 'AM5', cores: 8, igpu: true, coolerIncluded: false }),
+    model('Ryzen 3 8300G|true', 90, { chip: 'Ryzen 3 8300G', brand: 'AMD', socket: 'AM5', cores: 4, igpu: true, coolerIncluded: true }),
   ],
   mobo: [model('board', 120, { chip: 'Asus TUF B650-Plus', chipset: 'B650', socket: 'AM5', formFactor: 'ATX', memory: 'DDR5', ramSlots: 4 })],
   ram: [
@@ -29,7 +29,7 @@ const models: AutoModels = {
     model('b570', 220, { chip: 'Arc B570', vram: 10, lengthMm: 250, minPsu: 450 }),
     model('9070xt', 650, { chip: 'RX 9070 XT', vram: 16, lengthMm: 300, minPsu: 650 }),
   ],
-  cooler: [model('cooler', 30, { type: 'Air', sockets: 'AM4,AM5,LGA1700,LGA1851', heightMm: 155 })],
+  cooler: [model('endorfyspartan5max', 30, { type: 'Air', sockets: 'AM4,AM5,LGA1700,LGA1851', heightMm: 155 })],
   storage: [model('ssd', 60, { media: 'SSD', iface: 'NVMe', pcie: 4, formFactor: 'M.2 2280', capacity: 1000 })],
   case: [
     model('case', 70, {
@@ -155,13 +155,13 @@ describe('autoFiles: auto.json and the minimum per use', () => {
     expect(minimum['gaming-4k']).toBeNull();
     expect(file.uses['gaming-4k'].every((b) => b === -1)).toBe(true);
   });
-  it('RAM: a dual-channel kit within 15% of the cheapest single stick per GB beats the single stick', () => {
+  it('RAM: two sticks always, whatever a single stick costs (D14)', () => {
     const single = model('DDR5 16GB (1×16GB) 6000MHz', 40, { type: 'DDR5', capacity: 16, modules: 1, speed: 6000, formFactor: 'Desktop' });
     const dual = model('DDR5 16GB (2×8GB) 6000MHz', 45, { type: 'DDR5', capacity: 16, modules: 2, speed: 6000, formFactor: 'Desktop' });
     const pricey = model('DDR5 16GB (2×8GB) 7200MHz', 60, { type: 'DDR5', capacity: 16, modules: 2, speed: 7200, formFactor: 'Desktop' });
     const pick = (ram: typeof models.ram) => cheapestPick(autoCandidates({ ...models, ram }, 'everyday'))!.parts.ram;
     expect(pick([single, dual])).toBe(dual.key);
-    expect(pick([single, pricey])).toBe(single.key);
+    expect(pick([single, pricey])).toBe(pricey.key);
   });
   it('RAM: slow or unstated speed is skipped even when it is cheaper (DDR5 under 5600, DDR4 under 3200)', () => {
     const slow = model('DDR5 16GB (2×8GB) 4800MHz', 30, { type: 'DDR5', capacity: 16, modules: 2, speed: 4800, formFactor: 'Desktop' });
@@ -172,5 +172,46 @@ describe('autoFiles: auto.json and the minimum per use', () => {
     expect(ramSpeedOk('DDR4', 2666)).toBe(false);
     expect(ramSpeedOk('DDR4', 3200)).toBe(true);
     expect(ramSpeedOk('DDR5', null)).toBe(false);
+  });
+});
+
+describe('minimum quality (D6/D14, owner 2026-12-26)', () => {
+  type Row = AutoModels['cpu'][number];
+  const builds = (m: Partial<AutoModels>) => autoCandidates({ ...models, ...m }, 'gaming-1080p');
+  const of = (ps: AutoPick[], cpu: string, gpu?: string) => ps.find((p) => p.parts.cpu?.startsWith(cpu) && (!gpu || p.parts.gpu === gpu))!.parts;
+  const has = (ps: AutoPick[], cpu: string) => ps.some((p) => p.parts.cpu!.startsWith(cpu));
+  const cooler = (key: string, price: number) => model(key, price, { type: 'Air', sockets: 'AM5', heightMm: 140 }) as Row;
+  const card = (minPsu: number) => [model('card', 700, { chip: 'RX 9070 XT', vram: 16, lengthMm: 300, minPsu }) as Row];
+  it('over 65 W only the three approved coolers, stated or not', () => {
+    const ps = builds({ cooler: [cooler('arcticalpine23', 5), cooler('lcpowerlccc120w4', 6), cooler('endorfyspartan5max', 17)] });
+    expect(of(ps, 'Ryzen 7 7800X3D').cooler).toBe('endorfyspartan5max');
+    expect(has(builds({ cooler: [cooler('arcticalpine23', 5), cooler('lcpowerlccc120w4', 6)] }), 'Ryzen 7 7800X3D')).toBe(false);
+  });
+  it('up to 65 W a cooler whose maker states enough (TDP x 1.35 = 88 W), when the box has none', () => {
+    const tray = model('Ryzen 5 7600|false', 170, { ...models.cpu[0].cheapest, coolerIncluded: false }) as Row;
+    const ps = builds({ cpu: [tray], cooler: [cooler('arcticalpine23', 5), cooler('lcpowerlccc85', 6), cooler('xilencea250pwm', 7)] });
+    expect(of(ps, 'Ryzen 5 7600').cooler).toBe('xilencea250pwm');
+  });
+  it('an entry chipset only with a CPU up to 65 W and a card that asks for less than 650 W', () => {
+    const board = (key: string, price: number, chipset: string) => model(key, price, { chip: key, chipset, socket: 'AM5', formFactor: 'ATX', memory: 'DDR5', ramSlots: 4 }) as Row;
+    const ps = builds({ mobo: [board('a620', 60, 'A620'), board('b650', 90, 'B650')] });
+    expect(of(ps, 'Ryzen 5 7600', 'b570').mobo).toBe('a620');
+    expect(of(ps, 'Ryzen 5 7600', '9070xt').mobo).toBe('b650');
+    expect(of(ps, 'Ryzen 7 7800X3D', 'b570').mobo).toBe('b650');
+  });
+  it('no supply below Bronze; Gold from 800 W; ATX 3.x from 1000 W', () => {
+    const psu = (key: string, price: number, efficiency: string, atx3: boolean | null = null) => model(key, price, { brand: 'Corsair', watts: 1000, efficiency, atx3, formFactor: 'ATX' }) as Row;
+    const psus = [psu('std', 20, 'Standard'), psu('bronze', 40, 'Bronze'), psu('gold', 60, 'Gold'), psu('atx3', 80, 'Gold', true)];
+    const at = (w: number) => of(builds({ psu: psus, gpu: card(w) }), 'Ryzen 5 7600').psu;
+    expect(at(750)).toBe('bronze');
+    expect(at(800)).toBe('gold');
+    expect(at(1000)).toBe('atx3');
+  });
+  it('from 800 W: 2x16 GB and a case for a 380 mm card; a case that states no length never', () => {
+    const kase = (key: string, price: number, gpuMaxMm: number | null) => model(key, price, { ...models.case[0].cheapest, id: key, chip: key, price, gpuMaxMm }) as Row;
+    const cases = [kase('unstated', 30, null), kase('short', 40, 330), kase('long', 60, 400)];
+    const at = (w: number) => of(builds({ case: cases, gpu: card(w) }), 'Ryzen 5 7600');
+    expect(at(750)).toMatchObject({ case: 'short', ram: 'DDR5 16GB (2×8GB) 6000MHz' });
+    expect(at(850)).toMatchObject({ case: 'long', ram: 'DDR5 32GB (2×16GB) 6000MHz' });
   });
 });
