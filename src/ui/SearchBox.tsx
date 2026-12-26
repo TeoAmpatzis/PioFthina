@@ -1,5 +1,6 @@
 import { ArrowRight, Clock, Search, X, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { categoryIntent } from '../lib/categoryIntent';
 import { tr, useLang, type Text } from '../lib/i18n';
 import { formatPrice } from '../lib/format';
 import { matchCategories, search, type Group, type PreparedIndex } from '../lib/search';
@@ -93,10 +94,12 @@ export function SearchBox({
     return () => document.removeEventListener('pointerdown', away);
   }, []);
 
-  const sectionHits = useMemo(
-    () => matchCategories(q, setup.sections.map((s) => ({ cat: s.id, words: [tr('el', s.name), tr('en', s.name), ...s.words] }))),
-    [q, setup.sections],
-  );
+  // A whole query that names a category leads the sections, with its filters («μητρική am5» → /mobo?socket=am5).
+  const intent = useMemo(() => categoryIntent(q), [q]);
+  const sectionHits = useMemo(() => {
+    const hits = matchCategories(q, setup.sections.map((s) => ({ cat: s.id, words: [tr('el', s.name), tr('en', s.name), ...s.words] })));
+    return intent && !hits.includes(intent.cat) ? [intent.cat, ...hits] : hits;
+  }, [q, setup.sections, intent]);
   const groups: Group[] = useMemo(() => (index && q.trim() ? search(index, q) : []), [index, q]);
 
   const sectionOf = (id: Category | 'builder') => setup.sections.find((s) => s.id === id)!;
@@ -118,7 +121,7 @@ export function SearchBox({
   if (sectionHits.length) {
     opts.push({
       title: tr(lang, UI.categories),
-      items: sectionHits.map((id) => ({ id: `s-${id}`, href: setup.href.section(id), kind: 'section', label: tr(lang, sectionOf(id).name), icon: sectionOf(id).icon })),
+      items: sectionHits.map((id) => ({ id: `s-${id}`, href: id === intent?.cat ? intent.href : setup.href.section(id), kind: 'section', label: tr(lang, sectionOf(id).name), icon: sectionOf(id).icon })),
     });
   }
   for (const g of groups) {

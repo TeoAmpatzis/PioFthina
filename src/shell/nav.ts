@@ -18,21 +18,21 @@ export interface Section {
 }
 
 export const CATS: Record<Category, Section> = {
-  cpu: { name: { el: 'Επεξεργαστές', en: 'Processors' }, one: { el: 'Επεξεργαστής', en: 'Processor' }, icon: Cpu, words: ['επεξεργαστής', 'cpu', 'processor'] },
-  mobo: { name: { el: 'Μητρικές', en: 'Motherboards' }, one: { el: 'Μητρική', en: 'Motherboard' }, icon: Microchip, words: ['μητρική', 'motherboard', 'mobo', 'mainboard'] },
-  ram: { name: { el: 'Μνήμη RAM', en: 'Memory' }, one: { el: 'Μνήμη RAM', en: 'Memory' }, icon: MemoryStick, words: ['μνήμες', 'ram', 'memory'] },
-  gpu: { name: { el: 'Κάρτες γραφικών', en: 'Graphics cards' }, one: { el: 'Κάρτα γραφικών', en: 'Graphics card' }, icon: CircuitBoard, words: ['κάρτα γραφικών', 'gpu', 'vga'] },
-  storage: { name: { el: 'Δίσκοι', en: 'Storage' }, one: { el: 'Δίσκος', en: 'Storage drive' }, icon: HardDrive, words: ['δίσκος', 'ssd', 'hdd', 'nvme', 'σκληρός'] },
-  case: { name: { el: 'Κουτιά', en: 'Cases' }, one: { el: 'Κουτί', en: 'Case' }, icon: Box, words: ['κουτί', 'case', 'tower', 'πύργος'] },
-  psu: { name: { el: 'Τροφοδοτικά', en: 'Power supplies' }, one: { el: 'Τροφοδοτικό', en: 'Power supply' }, icon: Plug, words: ['τροφοδοτικό', 'psu', 'power supply'] },
-  cooler: { name: { el: 'Ψύκτρες CPU', en: 'CPU coolers' }, one: { el: 'Ψύκτρα CPU', en: 'CPU cooler' }, icon: Snowflake, words: ['ψύκτρα', 'cooler', 'aio', 'υδρόψυξη'] },
-  fan: { name: { el: 'Ανεμιστήρες', en: 'Case fans' }, one: { el: 'Ανεμιστήρες', en: 'Case fans' }, icon: Fan, words: ['ανεμιστήρας', 'fan', 'fans'] },
+  cpu: { name: { el: 'Επεξεργαστές', en: 'Processors' }, one: { el: 'Επεξεργαστής', en: 'Processor' }, icon: Cpu, words: ['επεξεργαστής', 'cpu', 'cpus', 'processor'] },
+  mobo: { name: { el: 'Μητρικές', en: 'Motherboards' }, one: { el: 'Μητρική', en: 'Motherboard' }, icon: Microchip, words: ['μητρική', 'motherboard', 'mobo', 'mainboard', 'mainboards'] },
+  ram: { name: { el: 'Μνήμη RAM', en: 'Memory' }, one: { el: 'Μνήμη RAM', en: 'Memory' }, icon: MemoryStick, words: ['μνήμη', 'μνήμες', 'ram', 'memory'] },
+  gpu: { name: { el: 'Κάρτες γραφικών', en: 'Graphics cards' }, one: { el: 'Κάρτα γραφικών', en: 'Graphics card' }, icon: CircuitBoard, words: ['κάρτα γραφικών', 'gpu', 'gpus', 'vga'] },
+  storage: { name: { el: 'Δίσκοι', en: 'Storage' }, one: { el: 'Δίσκος', en: 'Storage drive' }, icon: HardDrive, words: ['δίσκος', 'ssd', 'ssds', 'hdd', 'hdds', 'nvme', 'σκληρός', 'σκληροί'] },
+  case: { name: { el: 'Κουτιά', en: 'Cases' }, one: { el: 'Κουτί', en: 'Case' }, icon: Box, words: ['κουτί', 'case', 'tower', 'πύργος', 'πύργοι'] },
+  psu: { name: { el: 'Τροφοδοτικά', en: 'Power supplies' }, one: { el: 'Τροφοδοτικό', en: 'Power supply' }, icon: Plug, words: ['τροφοδοτικό', 'psu', 'psus', 'power supply'] },
+  cooler: { name: { el: 'Ψύκτρες CPU', en: 'CPU coolers' }, one: { el: 'Ψύκτρα CPU', en: 'CPU cooler' }, icon: Snowflake, words: ['ψύκτρα', 'ψύκτρες', 'cooler', 'coolers', 'aio', 'υδρόψυξη'] },
+  fan: { name: { el: 'Ανεμιστήρες', en: 'Case fans' }, one: { el: 'Ανεμιστήρες', en: 'Case fans' }, icon: Fan, words: ['ανεμιστήρας', 'fan', 'fans', 'case fan'] },
   // In the menu only once published (registry `visible`).
-  monitor: { name: { el: 'Οθόνες', en: 'Monitors' }, one: { el: 'Οθόνη', en: 'Monitor' }, icon: Monitor, words: ['οθόνη', 'monitor', 'display', 'screen'] },
+  monitor: { name: { el: 'Οθόνες', en: 'Monitors' }, one: { el: 'Οθόνη', en: 'Monitor' }, icon: Monitor, words: ['οθόνη', 'monitor', 'display', 'displays', 'screen', 'screens'] },
   mouse: { name: { el: 'Ποντίκια', en: 'Mice' }, one: { el: 'Ποντίκι', en: 'Mouse' }, icon: Mouse, words: ['ποντίκι', 'ποντίκια', 'mouse', 'mice'] },
-  headphones: { name: { el: 'Ακουστικά', en: 'Headphones & Earphones' }, one: { el: 'Ακουστικά', en: 'Headphones' }, icon: Headphones, words: ['ακουστικά', 'ακουστικό', 'ψείρες', 'headphones', 'earphones', 'earbuds', 'headset', 'airpods', 'handsfree'] },
-  laptops: { name: { el: 'Laptops', en: 'Laptops' }, one: { el: 'Laptop', en: 'Laptop' }, icon: Laptop, words: ['laptop', 'laptops', 'notebook', 'φορητός', 'φορητοί', 'λάπτοπ', 'macbook', 'chromebook', 'ultrabook'] },
-  mousepad: { name: { el: 'Mousepads', en: 'Mousepads' }, one: { el: 'Mousepad', en: 'Mousepad' }, icon: RectangleHorizontal, words: ['mousepad', 'mousepads', 'mouse pad', 'desk mat', 'deskmat', 'πατάκι ποντικιού', 'επιφάνεια ποντικιού'] },
+  headphones: { name: { el: 'Ακουστικά', en: 'Headphones & Earphones' }, one: { el: 'Ακουστικά', en: 'Headphones' }, icon: Headphones, words: ['ακουστικά', 'ακουστικό', 'ψείρες', 'headphone', 'headphones', 'earphone', 'earphones', 'earbud', 'earbuds', 'headset', 'headsets', 'airpods', 'handsfree'] },
+  laptops: { name: { el: 'Laptops', en: 'Laptops' }, one: { el: 'Laptop', en: 'Laptop' }, icon: Laptop, words: ['laptop', 'laptops', 'notebook', 'notebooks', 'φορητός', 'φορητό', 'φορητοί', 'λάπτοπ', 'macbook', 'chromebook', 'ultrabook'] },
+  mousepad: { name: { el: 'Mousepads', en: 'Mousepads' }, one: { el: 'Mousepad', en: 'Mousepad' }, icon: RectangleHorizontal, words: ['mousepad', 'mousepads', 'mouse pad', 'mouse pads', 'desk mat', 'deskmat', 'πατάκι ποντικιού', 'επιφάνεια ποντικιού'] },
 };
 
 export const BUILDER: Section = { name: 'PC Builder', icon: Wrench, words: ['builder', 'συναρμολόγηση', 'build', 'σύνθεση'] };
