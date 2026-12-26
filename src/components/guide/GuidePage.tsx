@@ -596,7 +596,7 @@ export default function GuidePage() {
               {shown ? (
                 <strong className="guide-prev__name">{gpu ? `${gpu.chip}${gpu.vram ? ` ${gpu.vram}GB` : ''}` : shown.chip}</strong>
               ) : (
-                <span className="ui-skeleton guide-prev__sk" />
+                <span className="ui-skeleton guide-prev__name guide-prev__sk">&nbsp;</span>
               )}
             </span>
           </div>
@@ -605,7 +605,8 @@ export default function GuidePage() {
             {shown && top ? (
               <span className="disp num guide-prev__sum">{formatWhole(Math.round(top.total), lang)}</span>
             ) : (
-              <span className="ui-skeleton guide-prev__sk guide-prev__sk--sum" />
+              // The sum's own text box, so the row has the same baseline and height before and after (CLS 0).
+              <span className="ui-skeleton disp num guide-prev__sum guide-prev__sk guide-prev__sk--sum">&nbsp;</span>
             )}
           </div>
           <span className="guide-prev__note">
