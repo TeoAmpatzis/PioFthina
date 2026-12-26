@@ -120,7 +120,7 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
             {cards && !pick && top?.has(family.key) && <span className="cv-art__n">{t(CV.prices(group.length))}</span>}
             {example &&
               (cards ? (
-                <span className="cv-art__ex" title={t(T.examplePhoto)}>{t(PRODUCT.photo)}</span>
+                <span className="cv-art__ex" title={t(T.examplePhoto)}>{t(PRODUCT.photoShort)}</span>
               ) : (
                 <span className="sr-only">{t(T.examplePhoto)}</span>
               ))}

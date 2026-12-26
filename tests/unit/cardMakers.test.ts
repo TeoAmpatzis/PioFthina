@@ -27,13 +27,13 @@ describe('list rows of a model that mixes makers', () => {
     lang.v = 'en';
     const h = html(listings, {});
     expect(h).toContain('<p class="cv-brand">2 makers</p>');
-    expect(h).toContain('>Family example photo</span>');
+    expect(h).toContain('>Example photo</span>');
   });
   it('filtered to one maker: its name, the photo still marked', () => {
     lang.v = 'el';
     const h = html(listings.slice(0, 1), {});
     expect(h).toContain('<p class="cv-brand">NZXT</p>');
-    expect(h).toContain('>Ενδεικτική φωτογραφία οικογένειας</span>');
+    expect(h).toContain('>Ενδεικτική φωτό</span>');
   });
   it.each([{ cards: false }, { cards: false, table: true }])('rows and table %o: the count in the specs line, the photo named', (view) => {
     lang.v = 'el';
