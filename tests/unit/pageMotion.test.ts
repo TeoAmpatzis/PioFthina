@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { stepDirection } from '../../src/components/guide/stepMotion';
+import { trayHolds } from '../../src/components/compare/CompareTray';
+import { addRef, emptyState } from '../../src/lib/compare/store';
+import { guideHref } from '../../src/lib/guideAddress';
 import { navigate } from '../../src/lib/router';
 import { SKELETON_WAIT, skeletonDelay } from '../../src/lib/skeleton';
 
@@ -11,6 +14,15 @@ describe('guide step direction', () => {
     expect(stepDirection('part', 'budget')).toBe(1);
     expect(stepDirection('results', 'budget')).toBe(-1);
     expect(stepDirection('intro', 'what')).toBe(1);
+  });
+});
+
+describe('compare tray', () => {
+  it('shows from the first item, on a phone from the second', () => {
+    const one = addRef(emptyState(), { cat: 'gpu', slug: 'a' }).state;
+    const two = addRef(one, { cat: 'gpu', slug: 'b' }).state;
+    expect([emptyState(), one, two].map((s) => trayHolds(s, false))).toEqual([false, true, true]);
+    expect([emptyState(), one, two].map((s) => trayHolds(s, true))).toEqual([false, false, true]);
   });
 });
 
@@ -63,6 +75,13 @@ describe('navigate: page changes cross-fade', () => {
     expect(b.log).toEqual(['history /cpu', 'transition']);
     b.run();
     expect(b.log).toEqual(['history /cpu', 'transition', 'scroll']);
+  });
+  it('treats the guide\'s results as a page of their own, both ways', () => {
+    const b = fakeBrowser('/guide');
+    navigate(guideHref({ what: 'pc', budget: 1300 }, 'results'));
+    b.run();
+    navigate(guideHref({ what: 'pc', budget: 1300 }, 'budget'));
+    expect(b.log.filter((x) => x === 'transition')).toHaveLength(2);
   });
   it('stays immediate on the same page, for replace, with reduced motion and without the API', () => {
     let b = fakeBrowser('/guide');

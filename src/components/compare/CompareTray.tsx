@@ -1,10 +1,13 @@
 import { GitCompareArrows } from 'lucide-react';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { tr, useLang } from '../../lib/i18n';
 import { COMPARE_ENABLED } from '../../lib/compare/flag';
 import { compareActivate, compareClearUndoable, dismissNotice, useCompare, useNotice } from '../../lib/compare/session';
 import { MAX_ITEMS } from '../../lib/compare/refs';
+import type { CompareState } from '../../lib/compare/store';
 import { CMP } from '../../lib/compare/strings';
+import { useMedia } from '../../lib/useMedia';
 import { CATS } from '../../shell/nav';
 import type { Category } from '../../types';
 import { Button, LinkButton } from '../../ui/Button';
@@ -13,11 +16,24 @@ import { motionMs } from '../../ui/useLeave';
 // The "up to 4" message is a Toast above the bar. The overlay code loads when the first message is due, so no page pays for it.
 const DismissibleToast = lazy(() => import('../../ui/overlays').then((m) => ({ default: m.DismissibleToast })));
 
-/** Whether the tray shows: the one rule for the tray and for the page that makes room for it (App). */
+/** Phones: the bar waits for a second item (one item has nothing to compare); wider screens show it from the first. */
+export const trayHolds = (s: CompareState, phone: boolean): boolean => (s.active ? (s.groups[s.active]?.length ?? 0) : 0) >= (phone ? 2 : 1);
+
+/** Whether the tray shows: the one rule for the tray and for what makes room for it (App's tab bar, the price bar). */
 export function useTrayVisible(hidden: boolean): boolean {
   const state = useCompare();
-  const notice = useNotice();
-  return COMPARE_ENABLED && !hidden && Boolean(state.active || notice);
+  const phone = useMedia('(max-width: 767px)');
+  return COMPARE_ENABLED && !hidden && trayHolds(state, phone);
+}
+
+/** The page got shorter with its end on screen, so the browser scrolled up by `by` px: what is on screen glides there. */
+function glideDown(by: number) {
+  const css = getComputedStyle(document.documentElement);
+  const duration = motionMs('--motion-base');
+  // Not with the product page's fixed price bar in #main: a transform there would pin the bar to it.
+  if (by <= 0 || !duration || document.querySelector('#main [data-price-bar]')) return;
+  for (const el of document.querySelectorAll('#main, .site-shell > footer'))
+    el.animate([{ transform: `translateY(${-by}px)` }, { transform: 'none' }], { duration, easing: css.getPropertyValue('--ease-out').trim() || 'ease-out' });
 }
 
 /**
@@ -41,10 +57,14 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
   if (!visible && !slide) setSlide(true);
   useEffect(() => {
     if (!leaving) return;
-    const t = window.setTimeout(() => setKept(null), motionMs('--motion-base'));
+    const t = window.setTimeout(() => {
+      const y = window.scrollY;
+      flushSync(() => setKept(null));
+      glideDown(y - window.scrollY);
+    }, motionMs('--motion-base'));
     return () => window.clearTimeout(t);
   }, [leaving]);
-  // The tray's height as --tray-h, so the site toast sits right above it and the category filters end above it (the bar wraps on narrow screens, is hidden on phones with one item).
+  // The tray's height as --tray-h, so the site toast sits right above it and the category filters end above it (the bar wraps on narrow screens).
   const trayRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = trayRef.current;
@@ -65,10 +85,10 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
     if (leaving && el.contains(document.activeElement)) document.getElementById('main')?.focus({ preventScroll: true });
     el.toggleAttribute('inert', leaving);
   }, [leaving]);
-  if (!shown) return null;
-  const cats = Object.keys(shown.groups) as Category[];
-  const active = shown.active;
-  const count = active ? (shown.groups[active]?.length ?? 0) : 0;
+  if (!shown && (hidden || !notice)) return null;
+  const cats = Object.keys(shown?.groups ?? {}) as Category[];
+  const active = shown?.active;
+  const count = active ? (shown?.groups[active]?.length ?? 0) : 0;
   return (
     <>
       {/* The live region stays on the page while the tray does, so a message put into it is announced. */}
@@ -80,19 +100,16 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
         )}
       </div>
       {/* Sticky, not fixed: at the end of the page it sits right under the footer and takes exactly its own height. */}
-      {/* Phones: the bar waits for a second item (one item has nothing to compare); desktop shows it from the first. */}
-      <aside
-        ref={trayRef}
-        aria-label={tr(lang, CMP.trayLabel)}
-        data-compare-tray
-        data-slide={slide || undefined}
-        data-few={count < 2 || undefined}
-        data-leaving={leaving || undefined}
-        className="ui-tray sticky bottom-0 z-30 grid grid-cols-[minmax(0,1fr)] border-t border-edge bg-panel shadow-[0_-4px_20px_rgb(0_0_0/0.25)]"
-      >
-        <div className="min-h-0 overflow-hidden">
-        <div className="site-container flex flex-col gap-2 pt-2 pb-[calc(0.5rem+max(0.5rem,env(safe-area-inset-bottom)))]">
-          {active && (
+      {shown && active && (
+        <aside
+          ref={trayRef}
+          aria-label={tr(lang, CMP.trayLabel)}
+          data-compare-tray
+          data-slide={slide || undefined}
+          data-leaving={leaving || undefined}
+          className="ui-tray sticky bottom-0 z-30 border-t border-edge bg-panel pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(0_0_0/0.25)]"
+        >
+          <div className="site-container flex flex-col gap-2 py-2">
             <div className="flex flex-wrap items-center justify-between gap-2 max-[767px]:flex-nowrap">
               <div className="flex min-w-0 flex-wrap items-center gap-2 max-[767px]:flex-nowrap max-[767px]:overflow-x-auto">
                 <GitCompareArrows className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
@@ -119,10 +136,9 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
                 </LinkButton>
               </div>
             </div>
-          )}
-        </div>
-        </div>
-      </aside>
+          </div>
+        </aside>
+      )}
     </>
   );
 }

@@ -1135,18 +1135,29 @@ html[data-switching] *::after {
   animation: none !important;
 }
 
-/* A change of page (lib/router.ts): the new page fades in over the old one, which stays put, so what is the same
-   in both (the header) does not move or dim. */
+/* A change of page (lib/router.ts): the old page fades out under the new one fading in. The header has its own name
+   (shell.css), so it stays as it is; on a page without one (the guide's questions) it fades with the page. */
 ::view-transition {
   pointer-events: none;
+  background: rgb(var(--page)); /* both pages are see-through for a moment */
 }
-::view-transition-group(root),
-::view-transition-old(root) {
+::view-transition-group(*) {
   animation: none;
 }
-::view-transition-new(root) {
+::view-transition-old(*) {
+  animation: ui-fade-out var(--motion-fast) var(--ease-in) both;
+  mix-blend-mode: normal;
+}
+::view-transition-new(*) {
   animation: ui-fade-in var(--motion-enter) var(--ease-out) both;
   mix-blend-mode: normal;
+}
+::view-transition-old(site-header):not(:only-child) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(site-header):not(:only-child) {
+  animation: none;
 }
 
 /* A loading placeholder after a navigation (lib/skeleton.ts sets the delay): unseen if the page is quick. */
@@ -1154,33 +1165,19 @@ html[data-switching] *::after {
   animation: ui-fade-in var(--motion-base) var(--ease-out) backwards;
 }
 
-/* The compare tray rises from the bottom and sinks back (CompareTray): its row's height moves, so the page's end
-   never jumps. data-slide: not on a first load that already holds a comparison (that would be a layout shift).
-   data-few: on phones the bar waits for a second item. */
+/* The compare tray rises from the bottom and sinks back (CompareTray); a transition, so a quick change of mind turns it
+   round where it is. data-slide: not on a first load that already holds a comparison. */
 .ui-tray {
-  grid-template-rows: 1fr;
-  transition:
-    grid-template-rows var(--motion-enter) var(--ease-out),
-    visibility var(--motion-enter);
+  transition: transform var(--motion-enter) var(--ease-out);
 }
 @starting-style {
   .ui-tray[data-slide] {
-    grid-template-rows: 0fr;
+    transform: translateY(100%);
   }
 }
 .ui-tray[data-leaving] {
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  border-top-width: 0;
-  transition-duration: var(--motion-base);
-}
-@media (max-width: 767px) {
-  .ui-tray[data-few] {
-    grid-template-rows: 0fr;
-    visibility: hidden;
-    border-top-width: 0;
-    transition-duration: var(--motion-base);
-  }
+  transform: translateY(100%);
+  transition: transform var(--motion-base) var(--ease-in);
 }
 
 /* Numbered pages (src/ui/PageNav.tsx): deals, the builder's part picker. */

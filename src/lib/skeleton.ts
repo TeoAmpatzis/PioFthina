@@ -12,6 +12,13 @@ export const SKELETON_WAIT = 150; // ms
  */
 export const skeletonDelay = (now: number, since: number): number | null => (since ? SKELETON_WAIT - (now - since) : null);
 
+/** Fades `el` in, but not a placeholder in it: that one is on screen already and carries on. */
+function fadeIn(el: Element, duration: number) {
+  if (el.classList.contains('ui-wait')) return;
+  if (el.querySelector('.ui-wait')) for (const child of el.children) fadeIn(child, duration);
+  else el.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration, easing: 'ease-out' });
+}
+
 /** Spread on a placeholder's root element(s). It keeps its room while unseen (CLS 0). */
 export function useSkeletonWait<E extends HTMLElement = HTMLDivElement>() {
   const ref = useRef<E>(null);
@@ -26,9 +33,7 @@ export function useSkeletonWait<E extends HTMLElement = HTMLDivElement>() {
       queueMicrotask(() => {
         const duration = motionMs('--motion-base');
         if (el.isConnected || !parent.isConnected || !duration) return;
-        for (const next of parent.children) {
-          if (!before.has(next) && !next.classList.contains('ui-wait')) next.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration, easing: 'ease-out' });
-        }
+        for (const next of parent.children) if (!before.has(next)) fadeIn(next, duration);
       });
     };
   }, [delay]);

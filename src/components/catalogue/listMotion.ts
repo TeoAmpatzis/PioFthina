@@ -1,7 +1,6 @@
 // List motion (QA M5): after a filter, sort, "Clear" or histogram change the rows that stay glide to their new place, new
 // ones fade in and the removed ones fade out as copies, so nothing is replaced in one frame and there is no gap.
 // A class because getSnapshotBeforeUpdate is React's one look at the DOM before a change. It draws nothing.
-// shortcut: table rows get no exit copy (an absolute <tr> loses its column widths); add fixed cell widths if it shows.
 import { Component, type RefObject } from 'react';
 import { motionMs } from '../../ui/useLeave';
 
@@ -25,19 +24,21 @@ export function motionOf(from: At | undefined, to: At, height: number): 'none' |
 }
 
 // The results column's blocks (not the phone's sticky bar) and the list's own rows.
-const ITEMS = ':scope > :not(.cv-xbar, .cv-ghost), :scope > ul > li:not(.cv-ghost), :scope > table > tbody > tr';
+const ITEMS = ':scope > :not(.cv-xbar, .cv-ghost), :scope > ul > li:not(.cv-ghost), :scope > table > tbody > tr:not(.cv-ghost)';
 
 interface Box extends At {
   width: number;
   height: number;
   opacity: string;
   parent: HTMLElement;
+  /** A table row's cell widths: its copy is out of the table's flow and would lose its columns. */
+  cells: number[];
 }
 function measure(el: Element): Box {
   const r = el.getBoundingClientRect();
   const parent = el.parentElement!;
   const p = parent.getBoundingClientRect();
-  return { x: r.left - p.left, y: r.top - p.top, top: r.top, bottom: r.bottom, width: r.width, height: r.height, opacity: getComputedStyle(el).opacity, parent };
+  return { x: r.left - p.left, y: r.top - p.top, top: r.top, bottom: r.bottom, width: r.width, height: r.height, opacity: getComputedStyle(el).opacity, parent, cells: el.tagName === 'TR' ? [...el.children].map((c) => c.getBoundingClientRect().width) : [] };
 }
 const easing = (token: '--ease-out' | '--ease-in') => getComputedStyle(document.documentElement).getPropertyValue(token).trim() || 'ease';
 
@@ -89,7 +90,7 @@ export class ListMotion extends Component<Props> {
       else if (move !== 'none') this.glides.push(el.animate([{ transform: `translate(${move[0]}px, ${move[1]}px)`, offset: 0 }], { duration, easing: out }));
     }
     for (const [el, at] of before.items) {
-      if (el.isConnected || !at.parent.isConnected || at.parent.tagName === 'TBODY' || !seen(at, height)) continue;
+      if (el.isConnected || !at.parent.isConnected || !seen(at, height)) continue;
       const ghost = el.cloneNode(true) as HTMLElement;
       // A picture only: out of reach of the pointer, the keyboard, screen readers and the page's own selectors.
       for (const node of [ghost, ...ghost.querySelectorAll('*')]) for (const name of ['id', 'data-product-key', 'data-product-link']) node.removeAttribute(name);
@@ -97,6 +98,7 @@ export class ListMotion extends Component<Props> {
       ghost.setAttribute('inert', '');
       ghost.setAttribute('aria-hidden', 'true');
       Object.assign(ghost.style, { position: 'absolute', left: `${at.x}px`, top: `${at.y}px`, width: `${at.width}px`, height: `${at.height}px`, margin: '0', pointerEvents: 'none' });
+      at.cells.forEach((w, i) => ((ghost.children[i] as HTMLElement).style.flex = `0 0 ${w}px`));
       at.parent.appendChild(ghost);
       const leave = ghost.animate([{ opacity: at.opacity }, { opacity: 0 }], { duration: motionMs('--motion-fast'), easing: easing('--ease-in'), fill: 'forwards' });
       leave.onfinish = leave.oncancel = () => ghost.remove();

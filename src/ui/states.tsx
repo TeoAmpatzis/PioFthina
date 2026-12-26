@@ -3,6 +3,7 @@ import { useEffect, type ReactNode } from 'react';
 import { reloadIfNewBuild } from '../lib/reloadIfNewBuild';
 import { tr, useLang } from '../lib/i18n';
 import { useSkeletonWait } from '../lib/skeleton';
+import { useMedia } from '../lib/useMedia';
 import { Button } from './Button';
 import { UI } from './strings';
 
@@ -79,21 +80,86 @@ export function SkeletonRows({ rows = 4 }: { rows?: number }) {
     </div>
   );
 }
-/** A category page's shape: the filters on the left (from 1024 px) and the card grid (catalogue v4.css columns). */
+/** The results of a category page: cards on a wide screen, rows below it, or what the address asks for (CategoryLayout). */
+function ResultShapes() {
+  const wide = useMedia('(min-width: 1024px)');
+  const asked = new URLSearchParams(location.search);
+  const view = asked.get('view');
+  const cards = view ? view === 'cards' : wide;
+  const tall = cards && asked.get('pick') !== '1'; // the picker's cards are rows in the card grid
+  return (
+    <div className={`grid gap-2.5 ${cards ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-2 lg:gap-4 min-[1181px]:grid-cols-3' : 'grid-cols-[minmax(0,1fr)]'}`}>
+      {Array.from({ length: 6 }, (_, i) => (
+        <div key={i} className={`flex gap-3 border border-line bg-panel p-3 ${tall ? 'flex-col rounded-[22px]' : 'rounded-xl'}`}>
+          <span className={`ui-skeleton shrink-0 ${tall ? 'h-[120px] md:h-[150px]' : 'h-14 w-14'}`} />
+          <span className="flex min-w-0 flex-1 flex-col gap-3">
+            <span className="ui-skeleton h-4 w-3/4" />
+            <span className="ui-skeleton h-3 w-1/2" />
+            <span className={`ui-skeleton w-2/5 ${tall ? 'h-8' : 'h-4'}`} />
+            {tall && <span className="ui-skeleton h-10 w-full" />}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+/** The list alone, when the filters and the toolbar are there already (PickView). */
+export function SkeletonResults() {
+  const lang = useLang();
+  const { className = '', ...wait } = useSkeletonWait();
+  return (
+    <div role="status" aria-label={tr(lang, UI.loading)} aria-busy="true" {...wait} className={className.trim()}>
+      <ResultShapes />
+    </div>
+  );
+}
+/** A category page's shape: the filters on the left (from 1024 px), the chips and the toolbar, the results (catalogue v4.css). */
 export function SkeletonCategory() {
   const lang = useLang();
   const { className = '', ...wait } = useSkeletonWait();
   return (
     <div role="status" aria-label={tr(lang, UI.loading)} {...wait} className={`grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[296px_minmax(0,1fr)] xl:gap-7${className}`}>
-      <span className="ui-skeleton hidden h-[32rem] lg:block" />
-      <div className="grid grid-cols-2 content-start gap-3 md:grid-cols-3 lg:grid-cols-2 min-[1181px]:grid-cols-3">
-        {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="flex flex-col gap-3 rounded-[20px] border border-edge bg-panel p-3">
-            <span className="ui-skeleton aspect-[4/3] w-full" />
-            <span className="ui-skeleton h-4 w-3/4" />
-            <span className="ui-skeleton h-3 w-1/2" />
-            <span className="ui-skeleton h-6 w-2/5" />
-          </div>
+      <span className="ui-skeleton hidden h-[32rem] rounded-[20px] lg:block" />
+      <div className="flex min-w-0 flex-col gap-3">
+        <span className="ui-skeleton h-11 rounded-[18px]" />
+        <span className="ui-skeleton h-11 rounded-[18px] lg:h-[58px]" />
+        <ResultShapes />
+      </div>
+    </div>
+  );
+}
+/** A product page's hero (product.css): the crumbs, the photo stage, then the name, key specs and price card beside or under it. */
+export function SkeletonProduct() {
+  const lang = useLang();
+  const { className = '', ...wait } = useSkeletonWait();
+  return (
+    <div role="status" aria-label={tr(lang, UI.loading)} {...wait} className={`flex flex-col gap-[18px] pt-4 md:pt-6${className}`}>
+      <span className="ui-skeleton h-5 w-56" />
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:gap-7 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] min-[1181px]:gap-10">
+        <span className="ui-skeleton h-44 rounded-[28px] md:h-80 lg:h-auto lg:min-h-[420px]" />
+        <div className="flex flex-col gap-3 md:gap-[18px]">
+          <span className="ui-skeleton h-7 w-48 rounded-full" />
+          <span className="ui-skeleton h-10 w-4/5 md:h-14" />
+          <span className="ui-skeleton h-9 w-full" />
+          <span className="ui-skeleton h-72 rounded-[24px]" />
+        </div>
+      </div>
+    </div>
+  );
+}
+/** The deals page's shape (deals.css): the hero, the tabs, the filter bar, the cards. */
+export function SkeletonDeals() {
+  const lang = useLang();
+  const { className = '', ...wait } = useSkeletonWait();
+  return (
+    <div role="status" aria-label={tr(lang, UI.loading)} {...wait} className={`flex flex-col gap-[18px]${className}`}>
+      <span className="ui-skeleton h-64 rounded-[28px] xl:h-48" />
+      <span className="ui-skeleton h-11 rounded-full lg:h-24 lg:rounded-[28px]" />
+      <span className="ui-skeleton h-[7.5rem] rounded-2xl md:h-16" />
+      <span className="ui-skeleton h-[21px] w-72 max-w-full" />
+      <div className="grid gap-2.5 md:grid-cols-2 md:gap-3.5 lg:grid-cols-3 xl:grid-cols-4">
+        {Array.from({ length: 8 }, (_, i) => (
+          <span key={i} className="ui-skeleton h-72 rounded-[22px] md:h-[26rem]" />
         ))}
       </div>
     </div>

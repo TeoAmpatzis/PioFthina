@@ -14,6 +14,7 @@ html {
   position: sticky;
   top: 0;
   z-index: 30;
+  view-transition-name: site-header; /* stays put while the page under it changes (ui.css) */
   /* The bar: at most 1376 px, centred (Main: 32 px from a 1440 window, the content 24 px further in), at least 8 px from the window. */
   padding: 8px max(8px, calc((100% - 1376px) / 2)) 0;
 }

@@ -36,6 +36,33 @@ test('a filter change animates the list, keeps the focus and leaves no copies', 
   await expect(page.locator('#results')).toBeFocused();
 });
 
+test('table view: a removed row leaves as a copy with its columns, then goes', async ({ page }) => {
+  await page.goto('/gpu?view=table');
+  const row = page.locator('.catalogue-table tbody tr[data-product-key]').first();
+  await row.waitFor({ timeout: 20_000 });
+  const widths = (el: Element) => [...el.children].map((c) => Math.round(c.getBoundingClientRect().width));
+  const before = await row.evaluate(widths);
+  await page.evaluate(() => {
+    const w = window as unknown as { __ghost?: number[] };
+    new MutationObserver((ms) => {
+      for (const n of ms.flatMap((m) => [...m.addedNodes]))
+        if (n instanceof HTMLElement && n.matches('tr.cv-ghost')) w.__ghost ??= [...n.children].map((c) => Math.round(c.getBoundingClientRect().width));
+    }).observe(document.querySelector('.catalogue-table tbody')!, { childList: true });
+  });
+  await page.locator('.cv-bar__sorts [role=radio]').nth(1).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __ghost?: number[] }).__ghost)).toEqual(before);
+  await expect(page.locator('.cv-ghost')).toHaveCount(0);
+});
+
+test('sidebar «Clear» keeps the keyboard focus', async ({ page }) => {
+  await page.locator('.catalogue-sidebar .cv-sec__body:not([hidden]) input[type=checkbox]').first().check();
+  const clear = page.locator('.catalogue-sidebar .cv-clear');
+  await clear.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.cv-active')).toHaveCount(0);
+  await expect(clear).toBeFocused();
+});
+
 test('reduced motion: no animation and no copies', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.locator('.cv-bar__sorts [role=radio]').nth(1).click();

@@ -24,7 +24,7 @@ type Motion = { enter: Animation; dir: 1 | -1; stop: () => void };
 
 /** `view`: the step on screen ('intro', 'results' or a question). The ref goes on the question block, keyed by step. */
 export function useStepMotion(view: string) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement & HTMLElement>(null);
   const last = useRef<Shown | null>(null);
   const motion = useRef<Motion>();
   // Every commit: remember where things stand, so a change of step knows where they were.

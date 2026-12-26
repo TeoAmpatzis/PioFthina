@@ -21,7 +21,7 @@ for (const cat of CATEGORIES) {
     await page.goto(`/${cat}`);
     // Desktop width (1280 px) renders the table; each model row's name is a button.
     await expect(rows(page).first()).toBeVisible({ timeout: 20_000 });
-    await expect(page.locator('main .skeleton:visible')).toHaveCount(0);
+    await expect(page.locator('main .ui-skeleton:visible')).toHaveCount(0);
     await expect(page.locator('main [role=alert]')).toHaveCount(0);
     expect(errors).toEqual([]);
   });

@@ -70,3 +70,16 @@ test('compare tray: it leaves after «Clear», the focus stays in the page, and 
   await add.nth(0).click();
   await expect(page.locator(tray)).toBeVisible();
 });
+
+test('phone with one item to compare: no tray, and the tab bar stays', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/gpu');
+  await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
+  const add = page.locator(`${rows} [data-compare-ref]`);
+  await add.nth(0).click();
+  await expect(page.locator(tray)).toHaveCount(0);
+  await expect(page.locator('.shell-tabs')).toBeVisible();
+  await add.nth(1).click();
+  await expect(page.locator(tray)).toBeVisible();
+  await expect(page.locator('.shell-tabs')).toHaveCount(0);
+});

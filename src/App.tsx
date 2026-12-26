@@ -25,7 +25,7 @@ import { applyMeta, pageMeta } from './lib/pageMeta';
 import { PAGE, catLine } from './shell/texts';
 import type { SearchSetup } from './ui/SearchBox';
 import { useMedia } from './lib/useMedia';
-import { SkeletonCards, SkeletonCategory, SkeletonRows } from './ui/states';
+import { SkeletonCards, SkeletonCategory, SkeletonDeals, SkeletonProduct, SkeletonRows } from './ui/states';
 import { UI } from './ui/strings';
 import { ToastSlot } from './shell/ToastSlot';
 
@@ -43,7 +43,8 @@ const SHORT_PAGE = (r: ReturnType<typeof matchRoute>) => r.kind === 'home' || r.
 function PageSkeleton({ kind }: { kind: ReturnType<typeof matchRoute>['kind'] }) {
   const wide = useMedia('(min-width: 1024px)');
   if (kind === 'category') return <SkeletonCategory />;
-  if (kind === 'model') return <SkeletonRows />; // components/product/ModelPage
+  if (kind === 'model') return <SkeletonProduct />;
+  if (kind === 'deals') return <SkeletonDeals />;
   if (kind === 'search' || kind === 'compare') return <SkeletonRows rows={6} />; // SearchPage, compare/CompareView
   if (kind === 'builder') return <SkeletonCards cards={4} />; // components/Builder
   return wide ? <SkeletonRows /> : <SkeletonCards cards={4} />;

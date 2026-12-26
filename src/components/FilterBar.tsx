@@ -188,7 +188,8 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
       {!bare && (
         <div className="catalogue-filters-heading cv-filters__head">
           <strong className="cv-filters__title">{t(T.filters)}</strong>
-          <button type="button" className="cv-clear" disabled={active === 0} onClick={() => onChange(clearedFilters(f, cfg.groups, false))}>
+          {/* aria-disabled, not disabled: it would drop the keyboard focus on its own click. */}
+          <button type="button" className="cv-clear" aria-disabled={active === 0} onClick={() => active > 0 && onChange(clearedFilters(f, cfg.groups, false))}>
             {t(CV.clear)}
             {active > 0 ? ` (${active})` : ''}
           </button>

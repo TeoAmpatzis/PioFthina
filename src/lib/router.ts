@@ -46,10 +46,14 @@ export const notifyUrl = emit;
 /** Subscribe to every URL change (back/forward, navigate, notifyUrl). */
 export const onUrlChange = subscribe;
 
+/** What counts as another page: the path, and the guide's results (same path as its questions, a page of their own). */
+const page = () => location.pathname + (/[?&]gstep=results\b/.test(location.search) ? '#results' : '');
+
 /** Go to an address in the site; a new page starts at the top (back/forward keep their place). `state` rides in the new history entry. */
 export function navigate(to: string, { replace = false, state = null }: { replace?: boolean; state?: unknown } = {}) {
   if (to === location.pathname + location.search + location.hash) return;
   const from = location.pathname;
+  const fromPage = page();
   history[replace ? 'replaceState' : 'pushState'](state, '', to);
   const moved = location.pathname !== from;
   if (moved) {
@@ -63,7 +67,7 @@ export function navigate(to: string, { replace = false, state = null }: { replac
   };
   // A new page cross-fades in (ui.css ::view-transition). The same page's query changes (typing, filters) and
   // Back/Forward (the browser restores the scroll and may animate by itself) stay immediate.
-  if (!moved || replace || !canFade()) return show();
+  if (page() === fromPage || replace || !canFade()) return show();
   const t = document.startViewTransition(() => flushSync(show));
   // A transition skipped by a newer one rejects; the page has still changed.
   for (const p of [t.ready, t.finished, t.updateCallbackDone]) p.catch(() => {});
