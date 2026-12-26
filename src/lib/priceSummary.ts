@@ -89,3 +89,6 @@ export function medianSummary(points: readonly (DailyLow & { i?: 1 })[], cheapes
   const dir = pct === 0 ? 'equal' : price.min < median ? 'below' : 'above';
   return { kind: 'ok', dir, pct, median, price: price.min };
 }
+
+/** A product marked unusually high (`highRef`) after 30 dearer days: "below the usual price" would contradict the mark, so nobody says it. */
+export const contradictsHigh = (s: MedianSummary, cheapest?: { highRef?: number | null }): boolean => s.kind === 'ok' && s.dir === 'below' && cheapest?.highRef != null;

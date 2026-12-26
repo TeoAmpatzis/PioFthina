@@ -5,6 +5,7 @@ import { CATEGORIES, type CategoryConfig } from '../../src/lib/categories';
 import { groupModels, ownTotal } from '../../src/lib/data';
 import type { BaseListing, ModelEntry } from '../../src/types';
 import { headlinePrice } from '../../src/lib/priceHeadline';
+import { questions } from '../../src/components/product/Faq';
 import { ProductHeader } from '../../src/components/product/ProductHeader';
 import { PriceHistory } from '../../src/components/product/PriceHistory';
 import { BuildFitSection } from '../../src/components/product/BuildFit';
@@ -31,6 +32,29 @@ describe('product evidence presentation', () => {
     expect(html).toContain('href="https://www.skroutz.gr/s/selected"');
     expect(html).toContain('+ shipping'); // decision 10: the product price with "+ shipping" when shipping is unknown
     expect(html).not.toContain('free shipping');
+  });
+
+  it('an unusually high price never says "below the usual price": header pill, FAQ answer, history card', () => {
+    const day = (n: number) => new Date(Date.UTC(2026, 9, 17) - (40 - n) * 864e5).toISOString().slice(0, 10);
+    const page = (l: BaseListing) => {
+      const history = Array.from({ length: 41 }, (_, n) => ({ d: day(n), min: n === 40 ? l.price : 940, source: 'skroutz' }));
+      const entry = { chip: 'RTX 5070', slug: 'rtx-5070', listings: [l], history, dips: [], imported: null } as unknown as ModelEntry;
+      return {
+        header: renderToStaticMarkup(createElement(ProductHeader, { cfg, model: groupModels([ownTotal(l)], cfg)[0], entry, photo: false, head: headlinePrice([l])!, crumbs: null })),
+        faq: questions('gpu', entry, 'en').map(([, a]) => a.en).join('\n'),
+        history: renderToStaticMarkup(createElement(PriceHistory, { cat: 'gpu', entry })),
+      };
+    };
+    const below = /31% below the usual price/;
+    const plain = page(listing);
+    for (const html of Object.values(plain)) expect(html).toMatch(below);
+    const high = page({ ...listing, highRef: 200 });
+    for (const html of Object.values(high)) expect(html).not.toMatch(below);
+    expect(high.header).toContain('Unusually high price');
+    expect(high.header).not.toContain('data-usual');
+    expect(high.history).toContain('€940.00'); // the usual price figure stays
+    // "above" agrees with the mark: it stays everywhere
+    for (const html of Object.values(page({ ...listing, price: 1034, highRef: 200 }))) expect(html).toContain('10% above the usual price');
   });
 
   it('identifies history and its median as family evidence rather than selected-product prices', () => {

@@ -137,8 +137,8 @@ export const HOW_PRICES: InfoPageContent = {
           en: `**${DEAL_NAME.declared.en}**: the discount stated by the source itself on the product's lowest offer is shown. Example: "${declared.en}" Where both apply, "${DEAL_NAME.confirmed.en}" is shown.`,
         },
         {
-          el: `Πτώση πάνω από ${HOME_MAX_DROP}% δεν εμφανίζεται πουθενά: συνήθως πρόκειται για εσφαλμένη καταχώριση. Στην αρχική και στη σελίδα «Προσφορές» μια «${DEAL_NAME.confirmed.el}» περιλαμβάνεται μόνο όταν αφορά εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS) και τεκμηριώνεται από δεύτερη προσφορά (η επόμενη χαμηλότερη τιμή δεν υπερβαίνει το διπλάσιο).`,
-          en: `A drop above ${HOME_MAX_DROP}% is not shown anywhere: it is usually an erroneous listing. On the home page and the Deals page a "${DEAL_NAME.confirmed.en}" deal is included only when it concerns a part of the category's default view (not workstation, server or NAS) and is supported by a second offer (the next lowest price does not exceed double).`,
+          el: `Πτώση πάνω από ${HOME_MAX_DROP}% δεν εμφανίζεται πουθενά: συνήθως πρόκειται για εσφαλμένη καταχώριση. Στην αρχική και στη σελίδα «Προσφορές» μια «${DEAL_NAME.confirmed.el}» περιλαμβάνεται μόνο όταν αφορά εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS). Η ένδειξη «${DEAL_NAME.alone.el}» δεν εμφανίζεται στην αρχική· στις «Προσφορές» περιλαμβάνεται για τα ίδια εξαρτήματα, όταν η επόμενη τιμή δεν υπερβαίνει το διπλάσιο.`,
+          en: `A drop above ${HOME_MAX_DROP}% is not shown anywhere: it is usually an erroneous listing. On the home page and the Deals page a "${DEAL_NAME.confirmed.en}" deal is included only when it concerns a part of the category's default view (not workstation, server or NAS). "${DEAL_NAME.alone.en}" is not shown on the home page; the Deals page includes it for the same parts, when the next price does not exceed double.`,
         },
       ],
     },

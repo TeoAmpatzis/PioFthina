@@ -14,7 +14,7 @@ import { T, tr, useLang } from '../../lib/i18n';
 import { formatPrice } from '../../lib/format';
 import { productImage } from '../../lib/images';
 import type { Headline } from '../../lib/priceHeadline';
-import { MEDIAN_DAYS, medianSummary } from '../../lib/priceSummary';
+import { contradictsHigh, MEDIAN_DAYS, medianSummary } from '../../lib/priceSummary';
 import type { BaseListing, GpuListing, ModelEntry } from '../../types';
 import { Badge } from '../../ui/Badge';
 import { DealBadge } from '../../ui/DealBadges';
@@ -81,7 +81,7 @@ export function ProductHeader({
   // number), else the history's (same window, lib/priceSummary).
   const usual = useMemo(() => {
     const s = medianSummary(entry.history, model.cheapest);
-    return s.kind === 'ok' ? s : null;
+    return s.kind === 'ok' && !contradictsHigh(s, model.cheapest) ? s : null;
   }, [entry, model]);
   // «New in our list» only when the history really is young (under 30 days); an older model that just lacks 10 daily prices
   // in the window gets no pill rather than a false "new".

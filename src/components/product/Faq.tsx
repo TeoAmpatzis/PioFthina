@@ -7,12 +7,13 @@
 import { BadgeCheck, Box, Cpu, HardDrive, MemoryStick, Plus, Receipt, Ruler, Store, Tags, TrendingDown, Zap, type LucideIcon } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { formatPrice } from '../../lib/data';
-import { DEAL_THRESHOLD } from '../../lib/deals';
+import { DEAL_THRESHOLD, NEXT_OFFER_MAX } from '../../lib/deals';
 import { tr, useLang, type Lang, type Text } from '../../lib/i18n';
 import { headlinePrice } from '../../lib/priceHeadline';
-import { medianSummary } from '../../lib/priceSummary';
+import { contradictsHigh, medianSummary } from '../../lib/priceSummary';
 import { SOURCES } from '../../lib/sources';
 import type { BaseListing, Category, ModelEntry } from '../../types';
+import { DEAL_NAME } from '../../ui/dealStrings';
 import { sellerLine } from '../../ui/PriceCell';
 
 type Pair = { el: string; en: string };
@@ -29,10 +30,11 @@ function common(ls: readonly BaseListing[], k: string): string | number | boolea
   return [...n].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
 }
 
-function questions(cat: Category, entry: ModelEntry, lang: Lang): QA[] {
+/** Exported for its test: only the open answers are in the page's HTML. */
+export function questions(cat: Category, entry: ModelEntry, lang: Lang): QA[] {
   const s = medianSummary(entry.history, entry.listings[0]);
   const now =
-    s.kind === 'ok'
+    s.kind === 'ok' && !contradictsHigh(s, entry.listings[0])
       ? s.dir === 'equal'
         ? t('Τώρα η χαμηλότερη τιμή είναι ίδια με τη συνηθισμένη των τελευταίων 30 ημερών.', 'Right now the lowest price is at the usual price of the last 30 days.')
         : t(
@@ -41,6 +43,7 @@ function questions(cat: Category, entry: ModelEntry, lang: Lang): QA[] {
           )
       : null;
   const pct = Math.round(DEAL_THRESHOLD * 100);
+  const next = Math.round((NEXT_OFFER_MAX - 1) * 100);
   // The model's own sources (a model one source sells must not read "5 sources").
   const srcs = [...new Set(entry.listings.map((l) => l.source))];
   const n = srcs.length;
@@ -86,8 +89,8 @@ function questions(cat: Category, entry: ModelEntry, lang: Lang): QA[] {
     [
       t('Τι σημαίνει «Επιβεβαιωμένη» και «Δηλωμένη» έκπτωση;', 'What do "Confirmed" and "Declared" sales mean?'),
       t(
-        `«Επιβεβαιωμένη» λέμε μια τιμή όταν είναι τουλάχιστον ${pct}% κάτω από τη συνηθισμένη τιμή των τελευταίων 30 ημερών, με βάση το δικό μας ιστορικό. «Δηλωμένη από το κατάστημα» είναι η έκπτωση που γράφει η ίδια η πηγή· δεν την έχουμε ελέγξει.`,
-        `We call a price "Confirmed" when it is at least ${pct}% under the usual price of the last 30 days, from our own history. "Declared by the shop" is the discount the source itself states; we have not checked it.`,
+        `«Επιβεβαιωμένη» λέμε μια τιμή όταν είναι τουλάχιστον ${pct}% κάτω από τη συνηθισμένη τιμή των τελευταίων 30 ημερών, με βάση το δικό μας ιστορικό, και μια δεύτερη τιμή είναι το πολύ ${next}% υψηλότερη· αλλιώς γράφουμε «${DEAL_NAME.alone.el}». «Δηλωμένη από το κατάστημα» είναι η έκπτωση που γράφει η ίδια η πηγή· δεν την έχουμε ελέγξει.`,
+        `We call a price "Confirmed" when it is at least ${pct}% under the usual price of the last 30 days, from our own history, and a second price is at most ${next}% higher; otherwise we write "${DEAL_NAME.alone.en}". "Declared by the shop" is the discount the source itself states; we have not checked it.`,
       ),
       BadgeCheck,
     ],
