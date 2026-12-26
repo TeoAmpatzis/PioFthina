@@ -30,8 +30,7 @@ const valid = (x: unknown): x is ListItem => {
     i.slug.length <= 120 &&
     typeof i.savedAt === 'string' &&
     typeof i.savedPrice === 'number' &&
-    Number.isFinite(i.savedPrice) &&
-    i.savedPrice > 0
+    Number.isFinite(i.savedPrice)
   );
 };
 
@@ -90,7 +89,8 @@ export const exportList = (items: ListItem[], today: string): string => JSON.str
 
 /** The items of a list file, or null when it is not a v1 list or holds no usable item. A date must start YYYY-MM-DD and parse, a day or a full timestamp as the store holds them (the page's "since you saved it" text reads it). */
 export function parseListFile(text: string): ListItem[] | null {
-  const items = readList({ getItem: () => text }).filter((i) => /^\d{4}-\d{2}-\d{2}/.test(i.savedAt) && !Number.isNaN(Date.parse(i.savedAt)));
+  // A file's price must be above zero (D18); a stored item with none is kept and shows no change.
+  const items = readList({ getItem: () => text }).filter((i) => i.savedPrice > 0 && /^\d{4}-\d{2}-\d{2}/.test(i.savedAt) && !Number.isNaN(Date.parse(i.savedAt)));
   return items.length ? items : null;
 }
 

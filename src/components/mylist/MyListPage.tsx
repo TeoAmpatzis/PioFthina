@@ -85,7 +85,7 @@ function Item({ item, saved, loaded, onRemove, mine, pick }: { item: Pick<ListIt
   const { name, shown } = nameOf(item, saved, loaded, tr(lang, T.loading));
   const change = saved && loaded?.status === 'ok' ? fall(saved, loaded.price) : null;
   const pct = change && saved ? Math.round((Math.abs(change) / Math.round(saved.savedPrice * 100)) * 100) : 0;
-  const since = saved && loaded?.status === 'ok' ? [saved.savedPrice, ...loaded.entry.history.filter((p) => p.d > saved.savedAt).map((p) => p.min), loaded.price] : null;
+  const since = saved && saved.savedPrice > 0 && loaded?.status === 'ok' ? [saved.savedPrice, ...loaded.entry.history.filter((p) => p.d > saved.savedAt).map((p) => p.min), loaded.price] : null;
   const date = saved ? new Date(saved.savedAt).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-IE', { day: 'numeric', month: 'short' }) : '';
   const link = href.model(item.cat, entry?.slug ?? item.slug);
   return (
@@ -298,7 +298,7 @@ export default function MyListPage() {
   const priceOf = (i: ListItem) => { const l = get(i); return l?.status === 'ok' ? l.price : Infinity; };
   // Unloaded or gone items sort last (±Infinity); comparing, not subtracting, so two of them tie instead of giving NaN.
   const cmp = (x: number, y: number) => (x === y ? 0 : x < y ? -1 : 1);
-  const fallPct = (i: ListItem) => { const c = changeOf(i); return c == null ? -Infinity : c / i.savedPrice; };
+  const fallPct = (i: ListItem) => { const c = changeOf(i); return c == null ? -Infinity : c / (i.savedPrice || 1); };
   const shown = shared
     ? rows
     : (onlyFell ? fell : items).slice().sort((a, b) => (order === 'fall' ? cmp(fallPct(b), fallPct(a)) : order === 'cheap' ? cmp(priceOf(a), priceOf(b)) : 0));
