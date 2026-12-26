@@ -20,7 +20,8 @@ import { HeartButton } from '../../src/components/mylist/HeartButton';
 import MyListPage from '../../src/components/mylist/MyListPage';
 import { countsText, firstIssue, missingPart } from '../../src/lib/builderEngine';
 import { lineTitle } from '../../src/lib/copyList';
-import { addItems, parseListFile, toggleItem } from '../../src/lib/myList';
+import { addItems, parseListFile, toggleItem, readList } from '../../src/lib/myList';
+import { fall } from '../../src/components/mylist/useDrops';
 import { navigate } from '../../src/lib/router';
 import { dismissToast, showToast, undoToast } from '../../src/lib/toast';
 
@@ -107,6 +108,11 @@ describe('D18: the list', () => {
   it('refuses a saved price that is not above zero', () => {
     expect(parseListFile(file([{ ...item, savedPrice: -5 }]))).toBeNull();
     expect(parseListFile(file([{ ...item, savedPrice: 0 }]))).toBeNull();
+  });
+  it('never drops a product the visitor saved with no price, and reads no change from it', () => {
+    const kept = readList({ getItem: () => file([{ ...item, savedPrice: 0 }]) });
+    expect(kept).toHaveLength(1);
+    expect(fall(kept[0], 40)).toBe(0);
   });
   it('keeps the product name; a bad name is dropped, not the item', () => {
     expect(parseListFile(file([{ ...item, name: 'NOD Flow Wireless' }]))![0].name).toBe('NOD Flow Wireless');

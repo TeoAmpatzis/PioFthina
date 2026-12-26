@@ -304,7 +304,7 @@ function Lists({ t }: { t: T }) {
           <ul className="home-watch">
             {top.map((i: ListItem) => {
               const l = get(i);
-              const change = l?.status === 'ok' ? pctChange(i.savedPrice, l.price) : null;
+              const change = l?.status === 'ok' && i.savedPrice > 0 ? pctChange(i.savedPrice, l.price) : null;
               return (
                 <li key={`${i.cat}/${i.slug}`} data-list-item={`${i.cat}/${i.slug}`}>
                   <span className="home-art"><CategoryArt cat={i.cat as ArtCategory} size={50} /></span>
