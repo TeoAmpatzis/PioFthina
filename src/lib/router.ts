@@ -3,16 +3,28 @@
 // design-system components need no router import. Code that rewrites the URL itself (filters, builder
 // steps) calls notifyUrl() after history.replaceState.
 import { useEffect, useSyncExternalStore } from 'react';
+import { dismissToast } from './toast';
 
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
+/** The path on screen: popstate also fires for a hash step (an in-page anchor), which leaves no page behind. */
+let shownPath = '';
+/** Back/Forward: a message about the page left behind closes. */
+const back = () => {
+  if (location.pathname !== shownPath) dismissToast();
+  shownPath = location.pathname;
+  emit();
+};
 
 function subscribe(l: () => void) {
   listeners.add(l);
-  if (listeners.size === 1) window.addEventListener('popstate', emit);
+  if (listeners.size === 1) {
+    shownPath = location.pathname;
+    window.addEventListener('popstate', back);
+  }
   return () => {
     listeners.delete(l);
-    if (!listeners.size) window.removeEventListener('popstate', emit);
+    if (!listeners.size) window.removeEventListener('popstate', back);
   };
 }
 
@@ -30,7 +42,10 @@ export const onUrlChange = subscribe;
 /** Go to an address in the site; a new page starts at the top (back/forward keep their place). `state` rides in the new history entry. */
 export function navigate(to: string, { replace = false, state = null }: { replace?: boolean; state?: unknown } = {}) {
   if (to === location.pathname + location.search + location.hash) return;
+  const from = location.pathname;
   history[replace ? 'replaceState' : 'pushState'](state, '', to);
+  if (location.pathname !== from) dismissToast(); // another page: its message does not follow (D21)
+  shownPath = location.pathname;
   emit();
   if (!replace) window.scrollTo(0, 0);
 }

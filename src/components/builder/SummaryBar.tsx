@@ -10,10 +10,10 @@ import { formatPrice } from '../../lib/data';
 import { formatWhole } from '../../lib/format';
 import { STEP_SHORT } from '../../lib/wizard';
 import { SLOTS, type Slot } from '../../lib/builderData';
-import { ENGINE_TEXT, MISSING, buildVerdict, isAdvice, missingSlots, notCheckedYet, shownFindings } from '../../lib/builderEngine';
+import { ENGINE_TEXT, MISSING, buildVerdict, countsText, isAdvice, isProblem, missingPart, missingSlots, notCheckedYet, partsLoading, shownFindings } from '../../lib/builderEngine';
 import type { AnyModel, BuilderState } from '../../lib/builderState';
 import { T, plural, tr, useLang, type Forms, type Text } from '../../lib/i18n';
-import { BUILDER as B, NOTE_FORMS, fill } from '../../ui/builderStrings';
+import { BUILDER as B, fill } from '../../ui/builderStrings';
 import { SOURCES } from '../../lib/sources';
 import { lineNotice } from '../../lib/copyList';
 import { useFlowBar } from '../../shell/flowBar';
@@ -81,14 +81,14 @@ export default function Summary({ state, onSlot, back, next }: Props) {
   const notChecked = notCheckedYet(findings);
   const left = prefs.budget != null ? prefs.budget - total : null;
   // Over budget counts as a problem too (the phone's count is all a closed bar shows).
-  const errors = missing.length + findings.filter((f) => f.status === 'error' && !isAdvice(f)).length + (left != null && left < 0 ? 1 : 0);
+  const errors = missing.length + findings.filter(isProblem).length + (left != null && left < 0 ? 1 : 0);
   const core = SLOTS.filter((s) => s !== 'fan');
   const sources = [...new Set(state.resolvedLines.filter((r) => r.displayModel).map((r) => SOURCES[r.offer.source].label))];
 
   // The verdict badge (buildVerdict): «N σημειώσεις» once the checks answered; «Ταιριάζουν» only for a whole build
   // (C8) with no note and no "not checked yet" line; nothing while checking, while a saved part is gone, or for an
   // unfinished build with no note (then "N of 8 parts" and "Missing: …" say where it stands).
-  const notesText = plural(lang, shownNotes.length, NOTE_FORMS);
+  const notesText = countsText(lang, shownNotes);
   const v = checking || state.gone.length > 0 ? null : buildVerdict(state.findings, missing);
   const verdict = chosen.length === 0 && waiting.length === 0 ? (
     <span className="ui-badge ui-badge--neutral" data-builder-verdict>{t(B.verdictEmpty)}</span>
@@ -141,11 +141,11 @@ export default function Summary({ state, onSlot, back, next }: Props) {
         >
           <span className="flex min-w-0 flex-col">
             <span className="truncate text-xs text-muted">
-              {t(S.total)} · {plural(lang, core.filter((s) => build[s]).length, N.parts)}
+              {t(S.total)}{!(checking && chosen.length === 0) && ` · ${plural(lang, core.filter((s) => build[s]).length, N.parts)}`}
             </span>
             <span className="disp num ui-grad-text text-2xl max-[379px]:text-xl">
-              {formatPrice(total, lang)}
-              {notLoaded && ' + …'}
+              {/* Nothing has arrived yet: not €0.00 (D7). */}
+              {total === 0 && partsLoading(state) ? t(T.loading) : `${formatPrice(total, lang)}${notLoaded ? ' + …' : ''}`}
             </span>
           </span>
           <span className="ml-auto flex shrink-0 items-center gap-1 text-sm text-muted">
@@ -266,7 +266,7 @@ export default function Summary({ state, onSlot, back, next }: Props) {
           ))}
           {shownNotes.map((f, i) => {
             // Rules 26–30 are advice: information whatever their level.
-            const serious = (f.status === 'error' || f.status === 'warning') && !isAdvice(f);
+            const serious = (f.status === 'error' || f.status === 'warning') && !isAdvice(f) && !missingPart(f);
             return (
               <li key={i} className={`flex gap-2 ${serious ? 'text-fg' : 'text-muted'}`}>
                 {serious ? <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warn" /> : <Info className="mt-0.5 h-4 w-4 shrink-0 text-faint" />}

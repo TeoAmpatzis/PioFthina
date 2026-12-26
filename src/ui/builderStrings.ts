@@ -183,6 +183,7 @@ export const BUILDER = {
 
 /** Counts in the summary's badge: "1 σημείωση" / "2 σημειώσεις". */
 export const NOTE_FORMS: Forms = { el: ['σημείωση', 'σημειώσεις'], en: ['note', 'notes'] };
+export const PROBLEM_FORMS: Forms = { el: ['πρόβλημα', 'προβλήματα'], en: ['problem', 'problems'] };
 /** The uses on the start screen: name and one line. */
 export const USE_TEXT = {
   gaming: { label: { el: 'Gaming', en: 'Gaming' }, desc: { el: 'Η κάρτα γραφικών παίρνει το μεγαλύτερο μέρος.', en: 'The graphics card takes the biggest share.' } },

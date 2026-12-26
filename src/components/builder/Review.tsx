@@ -14,27 +14,28 @@ import { CATEGORIES } from '../../lib/categories';
 import { formatPrice } from '../../lib/format';
 import { SLOTS, type Slot } from '../../lib/builderData';
 import type { Line } from '../../lib/buildStore';
-import { isAdvice, notCheckedYet, optionalSlot, shownFindings } from '../../lib/builderEngine';
+import { countsText, isAdvice, missingPart, notCheckedYet, optionalSlot, partsLoading, shownFindings } from '../../lib/builderEngine';
+import { retryOrReload } from '../../lib/builderIndex';
 import { LABEL_TEXT, labelOfFinding, ratingOf, type Label } from '../../lib/fitLabel';
 import { lineNotice, lineTitle, ownTitle, shopName } from '../../lib/copyList';
 import { psuPower } from '../../lib/psuPower';
 import type { BuilderState } from '../../lib/builderState';
 import { STEP_NAME, STEP_SHORT } from '../../lib/wizard';
-import { plural, tr, type Forms, type Lang, type Text } from '../../lib/i18n';
+import { plural, T, tr, type Forms, type Lang, type Text } from '../../lib/i18n';
 import { UI } from '../../ui/strings';
 import ProductPhoto from '../ProductPhoto';
 import SourceBadge from '../SourceBadge';
 import { FitBadge, partImage } from './parts';
 import PowerBreakdown from './PowerBreakdown';
 import CopyList from './CopyList';
-import { BUILDER as B, NOTE_FORMS, fill } from '../../ui/builderStrings';
+import { BUILDER as B, fill } from '../../ui/builderStrings';
 
 const LINES: Line[] = SLOTS.flatMap((s): Line[] => (s === 'storage' ? ['storage', 'storage2'] : [s]));
 const slotOf = (l: Line): Slot => (l === 'storage2' ? 'storage' : l);
 
 const CHECK_FORMS: Forms = { el: ['έλεγχος', 'έλεγχοι'], en: ['check', 'checks'] };
 const R = {
-  withNote: { el: '{n} με σημείωση', en: '{n} with a note' },
+  missing: { el: 'Λείπει', en: 'Missing' },
   advice: { el: 'Συμβουλή', en: 'Advice' },
   legend: {
     el: '«Πιθανότατα ταιριάζει»: εκτίμηση με περιθώριο ασφαλείας. «Χωρίς επιβεβαίωση»: δεν βρήκαμε τη μέτρηση. Κρύβουμε ένα κομμάτι μόνο όταν σίγουρα δεν ταιριάζει.',
@@ -65,21 +66,28 @@ export default function Review({ state, lang, onGo, compact = false, titleId }: 
   const rows = shownAll.filter((f) => f.rule !== 13);
   const notChecked = notCheckedYet(findings);
   const bios = findings.find((f) => f.rule === 13);
-  const tone = (f: Finding): Tone => (isAdvice(f) || f.parts.length < 2 ? (f.status === 'error' && !isAdvice(f) ? 'no' : 'info') : labelOfFinding(f));
+  // A part still to choose is information, never a red row (D8).
+  const tone = (f: Finding): Tone => (isAdvice(f) || missingPart(f) ? 'info' : f.parts.length < 2 ? (f.status === 'error' ? 'no' : 'info') : labelOfFinding(f));
   const about = (f: Finding) => {
+    const miss = missingPart(f);
+    if (miss) return t(STEP_SHORT[miss]);
     const slots = [...new Set(f.parts.map((k) => state.parts.find((p) => p.key === k)?.category).filter(Boolean))] as Slot[];
     return isAdvice(f) || !slots.length ? t(R.advice) : slots.map((s) => t(STEP_SHORT[s])).join(' + ');
   };
   // The old Errors / Warnings / Notes split, kept as data for the phase-4 gate (scripts/phase4/drive.mjs).
-  const group = (f: Finding) => (isAdvice(f) || (f.status !== 'error' && f.status !== 'warning') ? 'notes' : `${f.status}s`);
+  const group = (f: Finding) => (isAdvice(f) || missingPart(f) || (f.status !== 'error' && f.status !== 'warning') ? 'notes' : `${f.status}s`);
   const ready = state.findings && state.resolvedLines.length > 0;
+  // Saved parts not in the sum yet: while any can still arrive the total says it is loading, after a failure it is partial.
+  const unloaded: Slot[] = [...state.pending, ...(state.pendingStorage2 ? (['storage'] as const) : [])];
+  const loading = partsLoading(state);
+  const partial = unloaded.length > 0;
 
   return (
     <div className="bld-review">
       {titleId && (
         <div className="bld-sec-head">
           <h2 id={titleId}>{t(B.checksTitle)}</h2>
-          {ready && <span>{plural(lang, rows.length + passes.length + (bios ? 1 : 0), CHECK_FORMS)}{notes > 0 && ` · ${fill(t(R.withNote), { n: notes })}`}</span>}
+          {ready && <span>{plural(lang, rows.length + passes.length + (bios ? 1 : 0), CHECK_FORMS)}{notes > 0 && ` · ${countsText(lang, shownAll)}`}</span>}
         </div>
       )}
       {state.gone.length > 0 && (
@@ -93,7 +101,7 @@ export default function Review({ state, lang, onGo, compact = false, titleId }: 
       {ready && (
         <div className="flex flex-col gap-2" data-messages>
           {/* The same count as the summary's badge (rule 13's BIOS line included). */}
-          {notes === 0 ? (!notChecked && <p className="text-sm text-muted">{t(B.allFit)}</p>) : <p className="sr-only" data-note-count>{plural(lang, notes, NOTE_FORMS)}</p>}
+          {notes === 0 ? (!notChecked && <p className="text-sm text-muted">{t(B.allFit)}</p>) : <p className="sr-only" data-note-count>{countsText(lang, shownAll)}</p>}
           <ul className="bld-checks">
             {rows.map((f, i) => {
               const k = tone(f);
@@ -103,7 +111,7 @@ export default function Review({ state, lang, onGo, compact = false, titleId }: 
                   <div className="min-w-0">
                     <p className="bld-check__title">
                       <span>{about(f)}</span>
-                      {k !== 'info' && <span className="bld-check__label">{t(LABEL_TEXT[k])}</span>}
+                      {missingPart(f) ? <span className="bld-check__label">{t(R.missing)}</span> : k !== 'info' && <span className="bld-check__label">{t(LABEL_TEXT[k])}</span>}
                     </p>
                     <p className="bld-check__text">
                       {t(f.message)}
@@ -155,8 +163,10 @@ export default function Review({ state, lang, onGo, compact = false, titleId }: 
         {LINES.map((line) => {
           const slot = slotOf(line);
           const r = state.resolvedLines.find((x) => x.line === line);
+          // A saved part whose step file is still on its way (or failed) is not missing.
+          const waiting = !r && (line === 'storage2' ? state.pendingStorage2 : state.pending.includes(slot));
           // The second drive is listed only when there is one.
-          if (line === 'storage2' && !r) return null;
+          if (line === 'storage2' && !r && !waiting) return null;
           const Icon = CATEGORIES[slot as Category].icon;
           const opt = optionalSlot(slot, state.optFindings);
           const variant = r && (!r.requestedOffer || r.status === 'chosen') && ownTitle(r.offer.title);
@@ -199,6 +209,12 @@ export default function Review({ state, lang, onGo, compact = false, titleId }: 
                       </p>
                     )}
                   </>
+                ) : waiting ? (
+                  state.slotFailed(slot) ? (
+                    <button type="button" onClick={() => retryOrReload(() => state.wantSlot(slot))} className="tap text-sm font-bold text-accent hover:underline">
+                      {t(UI.retry)}
+                    </button>
+                  ) : <div className="text-sm text-muted" role="status">{t(T.loading)}</div>
                 ) : (
                   <button type="button" onClick={() => onGo(slot)} className="tap text-sm font-bold text-accent hover:underline">
                     {opt.optional ? '—' : t(B.missing)} · {t(B.choose)}
@@ -231,7 +247,7 @@ export default function Review({ state, lang, onGo, compact = false, titleId }: 
           <span className="text-faint"> · {date ? `${t(B.pricesOf)} ${date} · ` : ''}{t(B.noShipping)}</span>
         </span>
         <span className="disp num ui-grad-text text-3xl" data-review-total={state.resolvedTotal}>
-          {formatPrice(state.resolvedTotal, lang)}
+          {loading ? t(T.loading) : `${formatPrice(state.resolvedTotal, lang)}${partial ? ' + …' : ''}`}
         </span>
       </div>
       {!compact && state.power && state.parts.length > 0 && <PowerBreakdown power={state.power} watts={state.psuWatts} psu={state.build.psu?.cheapest.watts ?? null} lang={lang} />}

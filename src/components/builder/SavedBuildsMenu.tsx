@@ -162,6 +162,7 @@ export default function SavedBuildsMenu({ state, lang }: { state: BuilderState; 
             <input
               id="saved-build-input"
               autoFocus
+              onFocus={(e) => e.currentTarget.select()}
               maxLength={60}
               value={mode.value}
               onChange={(e) => setMode({ ...mode, value: e.target.value, empty: false })}
