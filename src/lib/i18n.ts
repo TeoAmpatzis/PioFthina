@@ -25,7 +25,8 @@ function subscribe(l: () => void) {
   return () => listeners.delete(l);
 }
 
-export const useLang = () => useSyncExternalStore(subscribe, getLang);
+// The third argument is for a render outside the browser (tests): Greek, the site's default.
+export const useLang = () => useSyncExternalStore(subscribe, getLang, (): Lang => 'el');
 
 /** Shared strings used by more than one component. */
 export const T = {
