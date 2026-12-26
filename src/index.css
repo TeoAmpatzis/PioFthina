@@ -144,10 +144,6 @@ select optgroup {
   .notice-warn {
     @apply rounded-xl bg-info-bg text-info-strong;
   }
-  /* Loading placeholder bar (see Skeleton.tsx); pulses only when motion is allowed. */
-  .skeleton {
-    @apply rounded-md bg-hover motion-safe:animate-pulse;
-  }
   /* Scrolls (wheel, touch, keyboard) without a visible scrollbar: tab bar, filter panel. */
   .scrollbar-none {
     scrollbar-width: none;

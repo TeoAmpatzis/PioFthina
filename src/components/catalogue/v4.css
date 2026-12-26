@@ -46,7 +46,7 @@
   border: 0;
   cursor: pointer;
 }
-.cv-clear:disabled {
+.cv-clear[aria-disabled='true'] {
   color: rgb(var(--faint));
   cursor: default;
 }
@@ -111,6 +111,55 @@
 }
 .cv-sec__body[hidden] {
   display: none;
+}
+/* Folding (QA M8): the section is a grid whose second row goes 1fr <-> 0fr, with a fade; FilterBar keeps toggling `hidden`.
+   A closed body is `visibility: hidden` (out of the tab order and the screen reader's tree) instead of `display: none`. */
+@supports selector(:has(*)) {
+  .cv-sec:has(> .cv-sec__body),
+  .cv-tree {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    transition: grid-template-rows var(--motion-slow) var(--ease-lift);
+  }
+  .cv-sec:has(> .cv-sec__body[hidden]),
+  .cv-tree:has(> div[hidden]) {
+    grid-template-rows: auto 0fr;
+    transition-duration: var(--motion-base);
+  }
+  .cv-sec > .cv-sec__body,
+  .cv-tree > div {
+    min-height: 0;
+    overflow-y: clip;
+    transition: opacity var(--motion-slow) var(--ease-out), visibility var(--motion-slow);
+  }
+  /* 4 px of the section's own bottom padding, so the last control's focus ring is not clipped. */
+  .cv-sec > .cv-sec__body {
+    padding-bottom: 4px;
+    margin-bottom: -4px;
+  }
+  .cv-sec__body > * {
+    flex-shrink: 0;
+  }
+  .cv-sec > .cv-sec__body[hidden],
+  .cv-tree > div[hidden] {
+    visibility: hidden;
+    opacity: 0;
+    transition-duration: var(--motion-base);
+  }
+  .cv-sec > .cv-sec__body[hidden] {
+    display: flex;
+  }
+  .cv-tree > div[hidden] {
+    display: block;
+  }
+}
+/* List motion (listMotion.ts): a leaving row is an absolute copy inside its old container. */
+.catalogue-results,
+.catalogue-rows,
+.catalogue-rows > tbody,
+.catalogue-cards {
+  position: relative;
 }
 .cv-opt {
   min-height: 32px;
@@ -1252,6 +1301,12 @@
   border-start-end-radius: 12px;
   border-end-end-radius: 12px;
 }
+.catalogue-table tr.cv-ghost {
+  display: flex;
+}
+.catalogue-table tr.cv-ghost td {
+  align-content: center; /* vertical-align does nothing outside a table */
+}
 .catalogue-table tr.catalogue-item:hover td {
   border-color: rgb(var(--line-strong));
 }
@@ -1378,7 +1433,7 @@
 .cv-filters:not(.catalogue-sheet-filters) .catalogue-filter-card {
   box-shadow: var(--slab-shadow);
 }
-.cv-clear:not(:disabled) {
+.cv-clear:not([aria-disabled='true']) {
   padding: 0 12px;
   border: 1px solid rgb(var(--edge));
   border-radius: 999px;
@@ -1386,10 +1441,10 @@
   box-shadow: var(--key-shadow);
   transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
 }
-.cv-clear:not(:disabled):hover {
+.cv-clear:not([aria-disabled='true']):hover {
   box-shadow: var(--key-shadow-hover);
 }
-.cv-clear:not(:disabled):active {
+.cv-clear:not([aria-disabled='true']):active {
   transform: translateY(1px) scale(0.97);
   box-shadow: var(--key-shadow-press);
   transition-duration: calc(var(--motion-fast) * 0.75);

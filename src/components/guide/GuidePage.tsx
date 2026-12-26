@@ -65,6 +65,7 @@ import { resLabel, TIER_SOURCE } from '../../lib/tierWords';
 import { USE_MINIMUMS, type UseKey } from '../../lib/useMinimums';
 import { useMedia } from '../../lib/useMedia';
 import { LangSwitch } from '../../shell/controls';
+import { useStepMotion } from './stepMotion';
 import { useFlowBar } from '../../shell/flowBar';
 import type { AutoFile } from '../../types';
 import ProductPhoto from '../ProductPhoto';
@@ -143,8 +144,8 @@ function useTiers(): Tiers | null {
   return tiers;
 }
 
-/** The board's pause between a tapped tile and the next question (Guide.dc.html `advance`). */
-const ADVANCE_MS = 320;
+/** A tapped tile shows its tick, then the next question slides in (260 ms): about 400 ms in all (QA 4.5 rule 2). */
+const ADVANCE_MS = 140;
 
 /** A part's name as the builder's part list shows it (a card by its offer's title, the rest by model), what its tier needs, its photo. */
 type Part = { name: string; chip: string; slug: string; vram?: number; img?: string | null };
@@ -351,6 +352,7 @@ export default function GuidePage() {
     }
     titleRef.current?.focus();
   }, [view]);
+  const questionRef = useStepMotion(view);
 
   // A tile tapped with a pointer moves on by itself (board `advance`); keys only select, so arrows never skip a question.
   const pointer = useRef(false);
@@ -411,38 +413,40 @@ export default function GuidePage() {
         <HideTabs />
         <Top lang={lang} />
         <div className="guide-wrap">
-          <section aria-labelledby="guide-title" className="guide-intro ui-enter-pop">
-            <span className="guide-free">
-              <Check size={16} strokeWidth={2.4} aria-hidden="true" />
-              {t(G.free)}
-            </span>
-            <h1 ref={titleRef} id="guide-title" tabIndex={-1} data-guide-title className="disp guide-intro__h outline-none">
-              {t(G.introTitle)} <span className="ui-grad-text">{t(G.introGrad)}</span>
-            </h1>
-            <p className="guide-intro__lead">{t(G.introLead)}</p>
-            <div className="guide-intro__cta">
-              <a href={guideHref({}, 'what')} className="ui-grad ui-cta guide-start">
-                {t(G.start)}
-                <ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" />
-              </a>
-              <a href="/builder" className="guide-ghost">
-                {t(G.toBuilder)}
-              </a>
-            </div>
-            <ul className="guide-feats">
-              {feats.map(([Icon, title, text], i) => (
-                <li key={i} className="guide-feat">
-                  <span className="guide-feat__icon" aria-hidden="true">
-                    <Icon size={20} strokeWidth={2.2} />
-                  </span>
-                  <span className="flex flex-col gap-0.5">
-                    <strong>{t(title)}</strong>
-                    <span className="guide-feat__d">{t(text)}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <div className="guide-q">
+            <section ref={questionRef} aria-labelledby="guide-title" className="guide-intro">
+              <span className="guide-free">
+                <Check size={16} strokeWidth={2.4} aria-hidden="true" />
+                {t(G.free)}
+              </span>
+              <h1 ref={titleRef} id="guide-title" tabIndex={-1} data-guide-title className="disp guide-intro__h outline-none">
+                {t(G.introTitle)} <span className="ui-grad-text">{t(G.introGrad)}</span>
+              </h1>
+              <p className="guide-intro__lead">{t(G.introLead)}</p>
+              <div className="guide-intro__cta">
+                <a href={guideHref({}, 'what')} className="ui-grad ui-cta guide-start">
+                  {t(G.start)}
+                  <ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" />
+                </a>
+                <a href="/builder" className="guide-ghost">
+                  {t(G.toBuilder)}
+                </a>
+              </div>
+              <ul className="guide-feats">
+                {feats.map(([Icon, title, text], i) => (
+                  <li key={i} className="guide-feat">
+                    <span className="guide-feat__icon" aria-hidden="true">
+                      <Icon size={20} strokeWidth={2.2} />
+                    </span>
+                    <span className="flex flex-col gap-0.5">
+                      <strong>{t(title)}</strong>
+                      <span className="guide-feat__d">{t(text)}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
         </div>
       </div>
     );
@@ -471,8 +475,8 @@ export default function GuidePage() {
       <Top lang={lang} at={at} total={steps.length} />
       <div className="guide-wrap">
         <section aria-labelledby="guide-title" className="guide-q">
-          {/* Only the question pops in: a transform on an ancestor would pin the phone's fixed bar to it. */}
-          <div key={step} className="guide-q ui-enter-pop">
+          {/* Only the question slides (stepMotion.ts): a transform on an ancestor would pin the phone's fixed bar to it. */}
+          <div key={step} ref={questionRef} className="guide-q">
             <div className="guide-qhead">
               <span className="guide-kicker">{fill(t(G.kicker), { n: at + 1, m: steps.length })}</span>
               <h1 ref={titleRef} id="guide-title" tabIndex={-1} data-guide-title className="disp guide-h1 outline-none">
@@ -498,7 +502,14 @@ export default function GuidePage() {
                 onKeyDown={() => (pointer.current = false)}
               >
                 {opts.map((o) => (
-                  <label key={o.value} data-guide-option className="ui-gt guide-tile" onPointerDown={() => (pointer.current = true)}>
+                  <label
+                    key={o.value}
+                    data-guide-option
+                    className="ui-gt guide-tile"
+                    onPointerDown={() => (pointer.current = true)}
+                    // The second click of a double click may land on the next question: it must not answer it.
+                    onClick={(e) => e.detail > 1 && e.preventDefault()}
+                  >
                     <input
                       type="radio"
                       name={`g${step}`}
@@ -585,7 +596,7 @@ export default function GuidePage() {
               {shown ? (
                 <strong className="guide-prev__name">{gpu ? `${gpu.chip}${gpu.vram ? ` ${gpu.vram}GB` : ''}` : shown.chip}</strong>
               ) : (
-                <span className="ui-skeleton guide-prev__sk" />
+                <span className="ui-skeleton guide-prev__name guide-prev__sk">&nbsp;</span>
               )}
             </span>
           </div>
@@ -594,7 +605,8 @@ export default function GuidePage() {
             {shown && top ? (
               <span className="disp num guide-prev__sum">{formatWhole(Math.round(top.total), lang)}</span>
             ) : (
-              <span className="ui-skeleton guide-prev__sk guide-prev__sk--sum" />
+              // The sum's own text box, so the row has the same baseline and height before and after (CLS 0).
+              <span className="ui-skeleton disp num guide-prev__sum guide-prev__sk guide-prev__sk--sum">&nbsp;</span>
             )}
           </div>
           <span className="guide-prev__note">
@@ -672,11 +684,10 @@ function Bar({
           {skip}
         </button>
       )}
-      {!onNext && (
-        <span id="guide-why" className="guide-why">
-          {t(G.nextWhy)}
-        </span>
-      )}
+      {/* Always there, so it fades and the bar keeps its shape; unseen it is also unread (visibility). */}
+      <span id="guide-why" className="guide-why" data-off={onNext ? '' : undefined}>
+        {t(G.nextWhy)}
+      </span>
       <button type="button" onClick={onNext} disabled={!onNext} aria-describedby={onNext ? undefined : 'guide-why'} className="ui-grad ui-cta guide-next tap">
         {next}
         <ArrowRight size={18} strokeWidth={2.6} aria-hidden="true" />

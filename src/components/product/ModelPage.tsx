@@ -23,7 +23,7 @@ import { isStale, sellerLine } from '../../ui/PriceCell';
 import { PRICE } from '../../ui/priceStrings';
 import { SHOP_REL } from '../../ui/SourceButton';
 import { seeOn } from '../../ui/sourceStrings';
-import { ErrorState, SkeletonRows } from '../../ui/states';
+import { ErrorState, SkeletonProduct } from '../../ui/states';
 import { UI } from '../../ui/strings';
 import type { ProductFitView } from './fitUi';
 import { useTrayVisible } from '../compare/CompareTray';
@@ -133,7 +133,7 @@ export default function ModelPage({ cat, slug }: { cat: Category; slug: string }
       );
   }, [seen, cat]);
 
-  if (!mine) return <SkeletonRows />;
+  if (!mine) return <SkeletonProduct />;
   if ('error' in mine) {
     return (
       <ErrorState
@@ -148,22 +148,22 @@ export default function ModelPage({ cat, slug }: { cat: Category; slug: string }
   const res = mine.res;
   switch (res.kind) {
     case 'moved': // the redirect is under way (the address is replaced)
-      return <SkeletonRows />;
+      return <SkeletonProduct />;
     case 'gone':
       return (
-        <Suspense fallback={<SkeletonRows />}>
+        <Suspense fallback={<SkeletonProduct />}>
           <Gone cat={cat} crumbs={crumbs(tr(lang, UI.goneCrumb))} />
         </Suspense>
       );
     case 'ok':
       if (requested && (!selection || !resolveProductSelection(res.entry.listings, selection)))
         return (
-          <Suspense fallback={<SkeletonRows />}>
+          <Suspense fallback={<SkeletonProduct />}>
             <SelectionUnavailable cat={cat} slug={res.entry.slug} crumbs={crumbs(res.entry.chip)} />
           </Suspense>
         );
       return res.entry.parts ? (
-        <Suspense fallback={<SkeletonRows />}>
+        <Suspense fallback={<SkeletonProduct />}>
           <ProductWithFit slot={cat as Slot} entry={res.entry} builtAt={res.builtAt} selection={selection ?? undefined}>
             {(fit) => (
               <Product

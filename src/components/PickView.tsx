@@ -11,7 +11,6 @@ import { tr, useLang, type Lang } from '../lib/i18n';
 import { hides, slotOf } from '../lib/pick';
 import type { Slot } from '../lib/slots';
 import { shownOffer } from '../lib/pickBuild';
-import { useMedia } from '../lib/useMedia';
 import { usePick, type PickState } from '../lib/usePick';
 import type { BaseListing } from '../types';
 import { CATS } from '../shell/nav';
@@ -19,11 +18,10 @@ import { Badge, CompatBadge } from '../ui/Badge';
 import { Button, LinkButton } from '../ui/Button';
 import { Toggle } from '../ui/filters';
 import { PICK } from '../ui/pickStrings';
-import { SkeletonCards } from '../ui/states';
+import { SkeletonResults } from '../ui/states';
 import { plural, UI } from '../ui/strings';
 import { CategoryLayout, type LayoutProps, type PickSlots } from './catalogue/CategoryLayout';
 import type { RowExtra } from './catalogue/ProductList';
-import { SkeletonFilters, SkeletonTable } from './Skeleton';
 import { encodeOfferChoice } from '../lib/productSelection';
 import { filterCatalogue } from '../lib/catalogueFilters';
 
@@ -92,7 +90,6 @@ export default function PickView<L extends BaseListing>({ cfg, data, filters, se
   const slot = slotOf(cfg.id) as Slot; // CategoryView renders PickView only for builder parts
   const pick = usePick(slot, data as unknown as CategoryData);
   const ready = pick.status === 'ready';
-  const wide = useMedia('(min-width: 1024px)');
   const all = data.latest.listings;
 
   // "Only compatible" removes the hidden listings before every other filter, so the counts are right.
@@ -179,18 +176,13 @@ export default function PickView<L extends BaseListing>({ cfg, data, filters, se
   // so no row is hidden, greyed or changed after it was painted (task 6b, CLS).
   const pending = pick.pending
     ? {
-        filters: <SkeletonFilters top={toggle} />,
-        results: (
-          <div aria-busy="true">
-            {wide ? (
-              <div role="status" aria-label={t(UI.loading)}>
-                <SkeletonTable />
-              </div>
-            ) : (
-              <SkeletonCards cards={4} />
-            )}
+        filters: (
+          <div className="flex flex-col gap-3">
+            {toggle}
+            <span className="ui-skeleton h-[28rem] rounded-[20px]" />
           </div>
         ),
+        results: <SkeletonResults />,
       }
     : undefined;
 

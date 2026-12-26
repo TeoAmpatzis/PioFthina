@@ -3,15 +3,22 @@
 // design-system components need no router import. Code that rewrites the URL itself (filters, builder
 // steps) calls notifyUrl() after history.replaceState.
 import { useEffect, useSyncExternalStore } from 'react';
+import { flushSync } from 'react-dom';
 import { dismissToast } from './toast';
 
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 /** The path on screen: popstate also fires for a hash step (an in-page anchor), which leaves no page behind. */
 let shownPath = '';
+/** performance.now() of the last in-site change of page; 0 on the first load (lib/skeleton.ts). */
+let since = 0;
+export const pageSince = () => since;
 /** Back/Forward: a message about the page left behind closes. */
 const back = () => {
-  if (location.pathname !== shownPath) dismissToast();
+  if (location.pathname !== shownPath) {
+    dismissToast();
+    since = performance.now();
+  }
   shownPath = location.pathname;
   emit();
 };
@@ -39,16 +46,34 @@ export const notifyUrl = emit;
 /** Subscribe to every URL change (back/forward, navigate, notifyUrl). */
 export const onUrlChange = subscribe;
 
+/** What counts as another page: the path, and the guide's results (same path as its questions, a page of their own). */
+const page = () => location.pathname + (/[?&]gstep=results\b/.test(location.search) ? '#results' : '');
+
 /** Go to an address in the site; a new page starts at the top (back/forward keep their place). `state` rides in the new history entry. */
 export function navigate(to: string, { replace = false, state = null }: { replace?: boolean; state?: unknown } = {}) {
   if (to === location.pathname + location.search + location.hash) return;
   const from = location.pathname;
+  const fromPage = page();
   history[replace ? 'replaceState' : 'pushState'](state, '', to);
-  if (location.pathname !== from) dismissToast(); // another page: its message does not follow (D21)
+  const moved = location.pathname !== from;
+  if (moved) {
+    dismissToast(); // another page: its message does not follow (D21)
+    since = performance.now();
+  }
   shownPath = location.pathname;
-  emit();
-  if (!replace) window.scrollTo(0, 0);
+  const show = () => {
+    emit();
+    if (!replace) window.scrollTo(0, 0);
+  };
+  // A new page cross-fades in (ui.css ::view-transition). The same page's query changes (typing, filters) and
+  // Back/Forward (the browser restores the scroll and may animate by itself) stay immediate.
+  if (page() === fromPage || replace || !canFade()) return show();
+  const t = document.startViewTransition(() => flushSync(show));
+  // A transition skipped by a newer one rejects; the page has still changed.
+  for (const p of [t.ready, t.finished, t.updateCallbackDone]) p.catch(() => {});
 }
+
+const canFade = () => typeof document !== 'undefined' && 'startViewTransition' in document && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** An address the router handles: same site, a page (not a data file, photo, font or download). */
 function routable(a: HTMLAnchorElement): string | null {

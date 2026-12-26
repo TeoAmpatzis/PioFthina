@@ -12,6 +12,7 @@ import { useQuery } from '../../lib/router';
 import { CATS } from '../../shell/nav';
 import type { Category } from '../../types';
 import { Breadcrumbs } from '../../ui/nav';
+import { SkeletonRows } from '../../ui/states';
 import { UI } from '../../ui/strings';
 import './compare.css';
 
@@ -118,7 +119,7 @@ export default function ComparePage() {
         )}
       </div>
       {/* Until the body's code arrives its room is kept (CLS 0): the quick answers, the switches and a table's height. */}
-      <Suspense fallback={<div className={n > 1 ? 'cmp-wait cmp-wait--table' : 'cmp-wait'} />}>
+      <Suspense fallback={<div className={n > 1 ? 'cmp-wait cmp-wait--table' : 'cmp-wait'}>{n > 0 && <SkeletonRows rows={6} />}</div>}>
         <CompareView cat={cat} refs={refs} shared={isShare} invalid={isShare && !shared} />
       </Suspense>
     </div>

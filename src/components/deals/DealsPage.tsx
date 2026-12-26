@@ -9,6 +9,7 @@ import { storedImage } from '../../lib/images';
 import { loadDeals, dealsPage, dealsQuery, filterDeals, MINS, parseDealsQuery, SORTS, type DealsQuery, type Sort } from '../../lib/dealsView';
 import { loadManifest, oldestUpdatedAt } from '../../lib/manifest';
 import { navigate, useQuery } from '../../lib/router';
+import { useSkeletonWait } from '../../lib/skeleton';
 import { CATEGORY_LIST } from '../../lib/routes';
 import { SOURCES } from '../../lib/sources';
 import { CATS, href } from '../../shell/nav';
@@ -80,10 +81,11 @@ function Card({ row }: { row: DealRow }) {
 
 /** The loaded page's count line and cards keep this room (same classes, same slots): nothing moves when the data arrives. */
 function Skeleton() {
+  const { ref, className = '', style } = useSkeletonWait<HTMLParagraphElement>();
   return (
     <>
-      <p className="deals-count" aria-hidden="true"><span className="ui-skeleton deals-count-sk" /></p>
-      <section aria-hidden="true">
+      <p ref={ref} className={`deals-count${className}`} style={style} aria-hidden="true"><span className="ui-skeleton deals-count-sk" /></p>
+      <section aria-hidden="true" className={className.trim() || undefined} style={style}>
         <ul className="deals-grid">
           {Array.from({ length: 8 }, (_, i) => (
             <li key={i} className="ui-gt deals-card">

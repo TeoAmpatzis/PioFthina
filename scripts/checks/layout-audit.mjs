@@ -75,7 +75,7 @@ const AUDIT = `(() => {
 const waitReady = async () => {
   for (let i = 0; i < 60; i++) {
     await sleep(250);
-    const ok = await evaluate(`document.readyState === 'complete' && !document.querySelector('.skeleton, .ui-skeleton') && !!document.querySelector('main h1')`);
+    const ok = await evaluate(`document.readyState === 'complete' && !document.querySelector('.ui-skeleton') && !!document.querySelector('main h1')`);
     if (ok) { await sleep(300); return true; }
   }
   return false;
