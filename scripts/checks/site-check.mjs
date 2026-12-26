@@ -1,5 +1,5 @@
 // End-to-end health check of the site in headless Chromium (live or a local `vite preview`).
-//   node scripts/checks/site-check.mjs [https://gpu-prices-gr.vercel.app]
+//   node scripts/checks/site-check.mjs [https://piofthina.gr]
 // Data and photo files must be served; deployed list files need the expected cache headers.
 // The newest data is under 12 hours old, and every source of every category is under
 // 24 hours old (warning over 12; source-age.mjs). Existing Playwright smoke and URL suites
@@ -52,7 +52,7 @@ function samplePhoto(lists) {
     const key = Object.keys(list?.hist ?? {}).sort().find((_, i) => bits[i >> 3] & (1 << (i & 7)));
     if (key !== undefined) {
       const id = createHash('sha1').update(`${cat}\0${key}`).digest('hex').slice(0, 12);
-      return `/img/${cat}/${id}-96.webp`;
+      return `https://teoampatzis.github.io/PioFthina-Images/img/${cat}/${id}-96.webp`;
     }
   }
   return null;
@@ -97,13 +97,13 @@ async function main(base) {
   if (local) console.log('SKIP list.v2.json cached 5 min: localhost Vite preview does not implement hosting cache headers');
   else check(/(?:^|,)\s*max-age=300\s*(?:,|$)/i.test(cache), 'list.v2.json cached 5 min', cache);
 
-  // ---- photo file through /img (Vercel → images repo)
+  // ---- photo file on the images site (GitHub Pages)
   const photo = samplePhoto(lists);
   if (photo) {
     const response = await get(photo);
     const type = response?.headers.get('content-type') ?? '';
     const bytes = response ? (await response.arrayBuffer()).byteLength : 0;
-    check(response && type.includes('image/webp') && bytes > 0, 'photos served under /img', `${photo} ${type}, ${bytes} bytes`);
+    check(response && type.includes('image/webp') && bytes > 0, 'photos served by the images site', `${photo} ${type}, ${bytes} bytes`);
   } else console.log('SKIP photo served check: dataset advertises no model photos');
 
   // Reuse maintained v2 route tests instead of maintaining a second set of UI selectors.
@@ -126,7 +126,7 @@ async function main(base) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const base = (process.argv[2] || 'https://gpu-prices-gr.vercel.app').replace(/\/$/, '');
+  const base = (process.argv[2] || 'https://piofthina.gr').replace(/\/$/, '');
   main(base).then((code) => { process.exitCode = code; }).catch((error) => {
     console.error(`FAIL site check: ${error.stack ?? error.message}`);
     process.exitCode = 1;

@@ -1,0 +1,130 @@
+// What we know about a power supply's wattage, by its builder key (psuProduct.psuProductKey: maker|series|watts|form|
+// efficiency). The makers' pages behind the lists: docs/qa/psu-series-proposal.md (read 2026-12-25). Exact series and
+// watts only: a variant word that is not listed (SE, RGB, White, V2…) is "not checked".
+// shortcut: hand lists, re-check them when a maker reuses a name for a new version.
+import type { Text } from './i18n';
+
+/** List A: the maker states continuous or rated power. */
+const RATED: Record<string, number[]> = {
+  'bequiet|system11': [450, 550, 650, 750],
+  'bequiet|bequietsystem11': [450, 550, 650, 750], // "Be Quiet! Be Quiet PSU System Power 11"
+  'bequiet|pure12': [550, 650, 750, 850, 1000],
+  'bequiet|pure12gold': [550, 650, 750, 850, 1000],
+  'bequiet|pure13m': [550, 650, 750, 850, 1000, 1200],
+  'bequiet|bequietpure13m': [550, 650, 750, 850, 1000, 1200],
+  'sharkoon|rebelp10': [550, 650, 750, 850],
+  'sharkoon|rebelp15': [650, 750, 850],
+  'sharkoon|rebelp20gen2': [750, 850, 1000],
+  'endorfy|verol6': [550, 650, 750],
+  'endorfy|endurol6': [650, 750, 850],
+  'endorfy|supremofm6': [750, 850, 1000],
+  'fsp|vitabd': [550, 650, 750, 850],
+  'fsp|vitagd': [550, 650, 750, 850],
+  'fsp|vitagm': [650, 750, 850, 1000],
+  'fsp|vicbd': [550, 650, 750],
+  'fsp|vicgd': [650, 750, 850],
+  'fsp|advangm': [750, 850, 1000],
+  'thermaltake|tr2s': [700],
+};
+
+/** List B: the maker states only "max" or "total" power. With an efficiency where one name is sold at several. */
+const MAX: Record<string, number[]> = {
+  'thermaltake|smartbx1': [550, 650, 750],
+  'thermaltake|smartbm3': [550, 650, 750, 850],
+  'thermaltake|smartbm3bronze': [550, 650, 750, 850],
+  'thermaltake|toughpowergf2argb': [650, 750, 850],
+  'thermaltake|toughpowergt': [750, 850, 1000],
+  'thermaltake|toughpowerpf1': [750, 850],
+  'enermax|maxproiv': [550, 650, 750],
+  'enermax|cybergii': [650, 750, 850],
+  'enermax|revolutioniii': [650, 750, 850, 1000],
+  'aerocool|aerobronze': [550, 650, 750],
+  'lianli|rb': [550, 650, 750],
+  'lianli|rb0550': [550],
+  'lianli|rb550b': [550],
+  'lianli|rb0650': [650],
+  'lianli|rb650b': [650],
+  'lianli|rb0750': [750],
+  'lianli|rb750b': [750],
+  'lianli|edgegold': [750, 850, 1000, 1200],
+  'lianli|eg1200': [1200],
+  'lianli|sx0850p': [850],
+  'lianli|sx850p': [850],
+  'lianli|sx850pplatinum': [850],
+  'lianli|sx1000p': [1000],
+  'lianli|sx1000pplatinum': [1000],
+  'lianli|sx1200p': [1200],
+  'lianli|sx1200pplatinum': [1200],
+  'lianli|rs1000g': [1000],
+  'lianli|rs1200g': [1200],
+  'asus|prime|Bronze': [650, 750],
+  'asus|prime|Gold': [750, 850],
+  'asus|primegold': [750, 850],
+  'asus|tuf|Bronze': [650, 750],
+  'asus|tuf|Gold': [750, 850, 1000],
+  'asus|tufgold': [750, 850, 1000],
+  'asus|tufevo|Bronze': [650, 750],
+  'asus|tufevo|Gold': [650, 750, 850],
+  'asus|tufbronzeevo': [650, 750],
+  'asus|tufgoldevo': [650, 750, 850],
+  'nzxt|c750|Bronze': [750],
+};
+
+const rated = (w: number, peak?: number): Text => ({
+  el: `Ο κατασκευαστής δηλώνει ονομαστική ισχύ ${w} W${peak ? ` και μέγιστη ${peak} W` : ''}`,
+  en: `The manufacturer states a rated power of ${w} W${peak ? ` and a peak of ${peak} W` : ''}`,
+});
+const continuous = (w: number, peak: number): Text => ({
+  el: `Ο κατασκευαστής δηλώνει συνεχή ισχύ ${w} W. Τα ${peak} W είναι η μέγιστη στιγμιαία`,
+  en: `The manufacturer states a continuous power of ${w} W. The ${peak} W figure is its momentary peak`,
+});
+const QOLTEC: Text = {
+  el: 'Μάλλον προορίζεται για mining ή server. Δεν βρήκαμε στοιχεία του κατασκευαστή για την ισχύ του',
+  en: 'Probably meant for mining or servers. We found no manufacturer figure for its power',
+};
+
+/** The shops' wattage is wrong or unfounded: what the maker's page says, at any wattage a shop gives. */
+const KNOWN: Record<string, Text> = {
+  'armaggeddon|voltronbronze300fx': rated(300, 600),
+  'armaggeddon|voltronbronze350fx': rated(350, 362),
+  'armaggeddon|voltronbronze235fx': {
+    el: 'Δεν το βρήκαμε στη λίστα του κατασκευαστή, οπότε δεν ξέρουμε την πραγματική ισχύ του',
+    en: "We did not find it in the manufacturer's list, so we do not know its actual power",
+  },
+  'gamdias|auragp550': rated(400),
+  'gamdias|auragp650': rated(500),
+  'gamdias|auragp750': rated(600),
+  'xilence|xp400r6': continuous(300, 400),
+  'xilence|xp500r6': continuous(350, 500),
+  'xilence|xp600r6': continuous(450, 600),
+  'xilence|xp700r6': continuous(550, 700),
+  'xilence|performancec|500': continuous(350, 500), // the same product: "PERFORMANCE C 500W XP500R6" at e-shop.gr
+  // "Qoltec PCI-E 1800W": its title names no series, so each listing is a product of its own.
+  'id:bestprice:2165372893': QOLTEC,
+  'id:shopflix:SF-106978632': QOLTEC,
+  'id:skroutz:54344986': QOLTEC,
+};
+
+const TEXT = {
+  rated: { el: 'Ισχύς όπως τη δηλώνει ο κατασκευαστής', en: 'Power as stated by the manufacturer' },
+  max: { el: 'Ο κατασκευαστής δηλώνει μόνο μέγιστη ισχύ', en: 'The manufacturer states only maximum power' },
+  unchecked: { el: 'Δεν έχουμε ελέγξει την ισχύ του. Δεν σημαίνει ότι έχει πρόβλημα', en: 'We have not checked its power. That does not mean it has a problem' },
+} satisfies Record<string, Text>;
+
+export interface PsuPower {
+  kind: 'rated' | 'max' | 'known' | 'unchecked';
+  text: Text;
+}
+
+export function psuPower(key: string): PsuPower {
+  const [maker, series, watts, , efficiency] = key.split('|');
+  const name = `${maker}|${series}`;
+  const known = KNOWN[key] ?? KNOWN[name] ?? KNOWN[`${name}|${watts}`];
+  if (known) return { kind: 'known', text: known };
+  const has = (list: Record<string, number[]>) => (list[name] ?? list[`${name}|${efficiency}`])?.includes(Number(watts));
+  const kind = has(RATED) ? 'rated' : has(MAX) ? 'max' : 'unchecked';
+  return { kind, text: TEXT[kind] };
+}
+
+/** Never proposed: its wattage is known to be wrong or unfounded. It stays listed and selectable. */
+export const blockedPsu = (key: string): boolean => psuPower(key).kind === 'known';

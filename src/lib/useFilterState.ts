@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { BaseListing } from '../types';
 import type { CategoryConfig } from './categories';
 import { type Filters } from './data';
-import { defaultFilters } from './filtering';
+import { defaultFilters, knownFilters } from './filtering';
 import { FILTER_MARK, decodeFilters, leavePick, parseUrl, writeFiltersToUrl } from './filterUrl';
 import { onUrlChange } from './router';
 
@@ -12,12 +12,14 @@ import { onUrlChange } from './router';
  * - every change replaces the URL (no new history entries);
  * - back/forward or a typed URL with parameters restores them;
  * - a link without parameters ("/ram") keeps the category's current filters and writes them back.
+ * With the category's `listings` loaded, values that mean nothing here are ignored (`knownFilters`).
  */
-export function useFilterState<L extends BaseListing>(cfg: CategoryConfig<L>) {
-  const [filters, setState] = useState<Filters>(() => {
+export function useFilterState<L extends BaseListing>(cfg: CategoryConfig<L>, listings?: L[]) {
+  const [raw, setState] = useState<Filters>(() => {
     const { page, params } = parseUrl();
     return page === cfg.id && params ? decodeFilters(params, cfg) : defaultFilters(cfg.groups);
   });
+  const filters = useMemo(() => (listings ? knownFilters(raw, cfg, listings) : raw), [raw, cfg, listings]);
   const ref = useRef(filters);
   useLayoutEffect(() => {
     ref.current = filters;

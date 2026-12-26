@@ -52,6 +52,7 @@ import {
   threeBuilds,
   useKeyOf,
   type GuideAnswers,
+  type GuideResult,
   type GuideStep,
 } from '../../lib/guide';
 import { fill, tr, useLang, type Lang, type Text } from '../../lib/i18n';
@@ -543,11 +544,7 @@ export default function GuidePage() {
     if (!budgetNow || !result) return '';
     const budget = formatWhole(budgetShown ?? budgetNow, lang);
     if (result.kind === 'under')
-      return fill(t(result.minimum ? G.under : G.underNone), {
-        budget,
-        use: forText(a, lang),
-        min: formatPrice(result.minimum ?? 0, lang),
-      });
+      return underText(result, budget, forText(a, lang), lang);
     const top = result.builds[result.builds.length - 1];
     const gpu = partOf(top, 'gpu');
     if (top.parts.gpu) {
@@ -600,7 +597,10 @@ export default function GuidePage() {
               <span className="ui-skeleton guide-prev__sk guide-prev__sk--sum" />
             )}
           </div>
-          <span className="guide-prev__note">{t(G.prevNoScreen)}</span>
+          <span className="guide-prev__note">
+            {t(G.prevNoScreen)}
+            {(top ? top.parts.gpu : gaming) && ` ${t(G.connector)}`}
+          </span>
         </div>
         <div className="guide-prev__r">
           {gaming && (
@@ -631,6 +631,16 @@ export default function GuidePage() {
       </div>
     );
   }
+}
+
+/** «Με 300 € δεν βγαίνει …»: the closest PC's price and by how much it is over the budget. */
+function underText(r: Extract<GuideResult, { kind: 'under' }>, budget: string, use: string, lang: Lang): string {
+  return fill(tr(lang, r.minimum != null ? G.under : G.underNone), {
+    budget,
+    use,
+    min: formatPrice(r.minimum ?? 0, lang),
+    over: formatPrice(r.over ?? 0, lang),
+  });
 }
 
 /** Πίσω / skip / Επόμενο (board .gnav); on phones a bar fixed to the bottom (board .mact), the skip above the buttons. */
@@ -796,11 +806,7 @@ function Results({
       ) : result?.kind === 'under' ? (
         <section data-guide-under className="guide-card flex flex-col gap-4">
           <p className="font-medium">
-            {fill(t(result.minimum ? G.under : G.underNone), {
-              budget: formatWhole(budget, lang),
-              use,
-              min: formatPrice(result.minimum ?? 0, lang),
-            })}
+            {underText(result, formatWhole(budget, lang), use, lang)}
           </p>
           {result.minimum != null && (
             <Button
@@ -950,6 +956,11 @@ function Card({
       <p data-tier className="text-sm">
         {gpu ? <TierLabel kind="gpu" chip={gpu.chip} res={res} vram={gpu.vram} /> : <TierLabel kind="cpu" chip={cpu.chip} res={res} />}
       </p>
+      {b.parts.gpu && (
+        <p data-connector className="text-sm text-muted">
+          {t(G.connector)}
+        </p>
+      )}
       <div id={bodyId} className={open ? 'flex flex-col gap-3' : 'hidden'}>
         <p className="text-sm font-medium">{fill(t(G.parts), { n: slots.filter((s) => s !== 'fan').length })}</p>
         <ul className="flex flex-col divide-y divide-line text-sm">

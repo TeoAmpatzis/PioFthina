@@ -4,7 +4,7 @@
 // an alert, then the guided walk or the part list with the summary. Its own chunk, after the start screen (rule 11).
 
 import { useEffect, useReducer, useRef, useState, type MouseEvent } from 'react';
-import { ArrowLeft, ArrowRight, Check, CircleCheck, ListChecks, ListOrdered, Plus, TriangleAlert } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CircleCheck, Info, ListChecks, ListOrdered, Plus, TriangleAlert } from 'lucide-react';
 import type { View } from '../../lib/builderView';
 import { onBuildChange, readBuild, writeBuild, type Line, type StoredBuild } from '../../lib/buildStore';
 import { decodeShare, isShareParam } from '../../lib/share';
@@ -15,10 +15,9 @@ import { CATS, href } from '../../shell/nav';
 import { NAV } from '../../shell/navLinks';
 import Review from './Review';
 import SavedBuildsMenu from './SavedBuildsMenu';
-import { useBuilderState, type BuilderState } from '../../lib/builderState';
-import { ENGINE_TEXT, isAdvice, shownFindings } from '../../lib/builderEngine';
+import { useBuilderState } from '../../lib/builderState';
+import { ENGINE_TEXT, countsText, firstIssue, isProblem, shownFindings } from '../../lib/builderEngine';
 import { closeActive, onSavedChange, readSavedBuilds, setActive } from '../../lib/savedBuilds';
-import { SLOTS, type Slot } from '../../lib/slots';
 import { STEP_SHORT } from '../../lib/wizard';
 import { tr, useLang, type Text } from '../../lib/i18n';
 import { ErrorState } from '../../ui/states';
@@ -42,6 +41,7 @@ const W = {
   title: { el: 'Το PC μου', en: 'My PC' },
   intro: { el: `Φτιάξε το PC σου κομμάτι-κομμάτι, με τις χαμηλότερες τιμές από ${SOURCE_NAMES.length} πηγές.`, en: `Build your PC part by part, with the lowest prices from ${SOURCE_NAMES.length} sources.` },
   savedDevice: { el: 'Αποθηκεύεται στη συσκευή σου', en: 'Saved on your device' },
+  fromLink: { el: 'Από σύνδεσμο · δεν έχει αποθηκευτεί', en: 'From a link · not saved' },
   savedAgo: { el: 'Αποθηκεύτηκε στη συσκευή σου · {ago}', en: 'Saved on your device · {ago}' },
   newPc: { el: 'Νέο PC', en: 'New PC' },
   newPcQ: { el: 'Νέο PC;', en: 'Start a new PC?' },
@@ -60,20 +60,6 @@ const W = {
 
 /** The board's «Περιφερειακά» strip: links to the four peripheral categories (never builder parts, never in the total). */
 const PERIPHERALS = ['monitor', 'mouse', 'headphones', 'mousepad'] as const;
-
-/** The first incompatibility (an error that is not advice) and the line whose picker shows compatible parts. */
-function firstIssue(state: BuilderState) {
-  const f = shownFindings(state.findings ?? []).find((x) => x.status === 'error' && !isAdvice(x));
-  if (!f) return null;
-  // The part chosen last in the list order is the one to change (memory against the board, the board against the CPU).
-  const lines = f.parts.map((k): Line | null => {
-    const p = state.parts.find((x) => x.key === k);
-    return p ? (k.endsWith('#2') ? 'storage2' : (p.category as Slot)) : null;
-  }).filter((l): l is Line => l != null);
-  const order = (l: Line) => (l === 'storage2' ? SLOTS.indexOf('storage') + 0.5 : SLOTS.indexOf(l));
-  const line = lines.sort((a, b) => order(b) - order(a))[0] ?? null;
-  return { f, line };
-}
 
 export default function Workbench({ view, onView }: { view: Exclude<View, 'start'>; onView: (v: View) => void }) {
   const lang = useLang();
@@ -160,13 +146,15 @@ export default function Workbench({ view, onView }: { view: Exclude<View, 'start
   const empty = saved.size === 0 && !state.storage2 && !state.pendingStorage2 && state.gone.length === 0;
 
   // The title: the open named build's name, «Το PC μου» once there are parts, else the page's name.
-  const named = (() => {
+  // A build from a link is not the open saved one: neither its name nor «Saved on your device» belongs to it.
+  const named = state.shared ? undefined : (() => {
     const s = readSavedBuilds();
     return s.active ? s.builds[s.active] : undefined;
   })();
   const title = named?.name ?? (empty ? 'PC Builder' : t(W.title));
-  const subtitle = empty ? t(W.intro) : named ? t(W.savedAgo).replace('{ago}', timeAgo(named.savedAt, lang)) : t(W.savedDevice);
-  const issue = view === 'quick' ? firstIssue(state) : null;
+  const subtitle = empty ? t(W.intro) : state.shared ? t(W.fromLink) : named ? t(W.savedAgo).replace('{ago}', timeAgo(named.savedAt, lang)) : t(W.savedDevice);
+  const issue = view === 'quick' ? firstIssue(state.findings ?? [], state.parts) : null;
+  const problems = shownFindings(state.findings ?? []).filter(isProblem);
 
   const tools = (
     <div className="bld-tools">
@@ -229,10 +217,11 @@ export default function Workbench({ view, onView }: { view: Exclude<View, 'start
       {view === 'quick' && !empty && (
         <div className="bld-status">
           {issue ? (
-            <div role="alert" className="bld-issue" data-builder-issue>
-              <span className="bld-issue__icon" aria-hidden="true"><TriangleAlert className="h-5 w-5" /></span>
+            <div role={issue.missing ? undefined : 'alert'} className={issue.missing ? 'bld-issue bld-issue--missing' : 'bld-issue'} data-builder-issue>
+              <span className="bld-issue__icon" aria-hidden="true">{issue.missing ? <Info className="h-5 w-5" /> : <TriangleAlert className="h-5 w-5" />}</span>
               <div className="min-w-0 flex-1">
-                <p className="bld-issue__msg">{t(issue.f.message)}</p>
+                {/* More than one problem: their number first, so the line clamp never cuts it (D8). */}
+                <p className="bld-issue__msg">{problems.length > 1 && <strong>{countsText(lang, problems)}: </strong>}{t(issue.f.message)}</p>
                 {issue.f.fix && <p className="bld-issue__fix">{t(issue.f.fix)}</p>}
               </div>
               {issue.line && (
@@ -303,7 +292,7 @@ export default function Workbench({ view, onView }: { view: Exclude<View, 'start
             {/* Keyed by the build's resolution: a build loaded later (saved, or from a link) resets the card's own choice. */}
             <TierCard key={state.prefs.res ?? ''} state={state} lang={lang} />
             {!empty && <PurchaseSummary state={state} lang={lang} />}
-            <p className="bld-foot">{t(B.savedHere)}</p>
+            {!state.shared && <p className="bld-foot">{t(B.savedHere)}</p>}
           </div>
         </>
       )}

@@ -44,6 +44,19 @@
         document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       } catch (e) {}
     </script>
+    <script>
+      // The app's own file is gone (a tab restored across a deploy): nothing of src/ runs, so this reloads to the newer
+      // build, once (the same guard as src/lib/reloadIfNewBuild.ts).
+      addEventListener('error', function (e) {
+        if (!e.target || e.target.tagName !== 'SCRIPT' || !e.target.src) return;
+        fetch('/version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+          var page = document.querySelector('meta[name=build]');
+          if (!page || !v.id || v.id === page.content || sessionStorage.getItem('pfReloadedFor') === v.id) return;
+          sessionStorage.setItem('pfReloadedFor', v.id);
+          location.reload();
+        }).catch(function () {});
+      }, true);
+    </script>
   </head>
   <body class="bg-page text-fg">
     <div id="root"></div>

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { BuilderState } from '../../lib/builderState';
+import { partsLoading } from '../../lib/builderEngine';
 import { lineTitle, shopName } from '../../lib/copyList';
 import { formatPrice } from '../../lib/format';
-import { tr, type Lang } from '../../lib/i18n';
+import { T, tr, type Lang } from '../../lib/i18n';
 import { loadManifest, sourceUpdatedAt } from '../../lib/manifest';
 import type { Manifest } from '../../types';
 import { SourceButton } from '../../ui/SourceButton';
@@ -32,7 +33,7 @@ export default function PurchaseSummary({ state, lang }: { state: BuilderState; 
         <SourceButton listing={r.offer} url={r.offer.url || null} checked={manifest ? sourceUpdatedAt(manifest, r.offer.source) : null} />
       </li>)}
     </ul>
-    {!lines.length && <p className="text-sm text-muted">{t(B.buyNone)}</p>}
+    {!lines.length && <p className="text-sm text-muted">{t(partsLoading(state) ? T.loading : B.buyNone)}</p>}
     <p className="border-t border-line pt-3 text-xs text-muted">{t(B.buyFoot)}</p>
   </details>;
 }

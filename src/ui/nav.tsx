@@ -28,7 +28,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           return (
             <Fragment key={i}>
               {i > 0 && (
-                <li aria-hidden="true" className={`text-faint ${middle ? 'hidden sm:block' : ''}`}>
+                <li aria-hidden="true" className={`text-faint ${middle && i > 1 ? 'hidden sm:block' : ''}`}>
                   <ChevronRight className="h-3.5 w-3.5" />
                 </li>
               )}

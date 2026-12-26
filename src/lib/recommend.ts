@@ -13,6 +13,7 @@ import type { AutoFile, BaseListing, Category, CpuListing, GpuListing, PsuListin
 import { CATEGORIES, type CategoryConfig } from './categories';
 import { storageType } from './categoryRules';
 import type { Model } from './data';
+import { blockedPsu } from './psuPower';
 import { psuEfficiency } from './psuProduct';
 import { recommendedScores } from './ranking';
 import { SLOTS, type Slot } from './slots';
@@ -63,7 +64,7 @@ export function meetsMinimum(slot: Slot, m: AnyModel, use: UseKey | null, psuWat
 
 const badPsu = (m: AnyModel) => {
   const l = cheapRow(m) as PsuListing;
-  return !l.brand || l.brand === 'Other' || psuEfficiency(l) == null;
+  return blockedPsu(m.key) || !l.brand || l.brand === 'Other' || psuEfficiency(l) == null;
 };
 
 /** 0 = A, 1 = B, 2 = C, 3 = a PSU that is never first. */

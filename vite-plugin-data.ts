@@ -12,10 +12,10 @@
 // - `vite` (dev): serves the same files from memory, re-derived when the scraper's files change.
 
 import { sitemaps } from './src/lib/sitemap';
-import { staticPages } from './src/lib/staticPages';
+import { PAGE_GROUPS, productPages, staticPages } from './src/lib/staticPages';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import type { Category, DealsFile, History, Imported, Latest, Manifest, ModelChunk } from './src/types';
 import { CATEGORIES, CATEGORY_IDS } from './src/lib/categories';
@@ -24,7 +24,7 @@ import { withDeals } from './src/lib/deals';
 import { VALIDATION_MODE, validateLatest } from './src/data/validate';
 import { conflicts } from './src/data/validate/conflicts';
 import { compatFiles } from './src/lib/compatBuild';
-import { builderFiles, checkData, detailFile, listFile, manifest, modelChunks, searchFile, searchOffersFile, searchPhotosFile, withMakerTables, type CategoryInput, type ImageLookup } from './src/lib/derive';
+import { builderFiles, checkData, detailFile, listFile, manifest, modelChunks, searchFile, searchOffersFile, searchPhotosFile, withCurrentToday, withMakerTables, type CategoryInput, type ImageLookup } from './src/lib/derive';
 import { photoId } from './src/lib/images';
 import { SOURCE_NAMES } from './src/lib/sources';
 import { aliasFile, type AliasSource, type SlugOf } from './src/data/modelAliases';
@@ -34,7 +34,7 @@ import { homeFile } from './src/lib/homeFile';
 import { dealRows } from './src/lib/dealsFile';
 
 const DATA_DIR = join(process.cwd(), 'public', 'data');
-const LIVE_SITE = 'https://gpu-prices-gr.vercel.app';
+const LIVE_SITE = 'https://piofthina.gr';
 
 const readJson = <T>(path: string, fallback: T): T => {
   try {
@@ -88,7 +88,7 @@ async function remoteJson<T>(url: string): Promise<T | null> {
  * commit builds again, instead of a site without photos or a weaker data check. Elsewhere (a PC, offline) it only
  * falls back as before.
  */
-const STRICT_REMOTE = !!process.env.VERCEL && process.env.DATA_CHECK !== 'off';
+const STRICT_REMOTE = !!(process.env.VERCEL || process.env.STRICT_REMOTE) && process.env.DATA_CHECK !== 'off';
 
 async function imageLookup(): Promise<{ lookup: ImageLookup; count: number }> {
   try {
@@ -157,19 +157,22 @@ export function derive(
     const withMakers = withMakerTables(cat, c.latest);
     // A price far from the other listings of its own model is a probable wrong price (design WS1): left out of every
     // derived file below, so it cannot set a model's cheapest price, its ranking or a builder pick; listed in the report.
-    const suspects = suspectListings(withMakers.listings, (l) => (CATEGORIES[cat].modelKey as (x: typeof l) => string)(l));
+    const suspects = suspectListings(withMakers.listings, (l) => (CATEGORIES[cat].modelKey as (x: typeof l) => string)(l), cat !== 'ram' && cat !== 'psu');
     if (suspects.size) suspectReport[cat] = [...suspects.values()];
     suspectTotal += suspects.size;
     listingTotal += withMakers.listings.length;
     const clean = suspects.size ? { ...withMakers, listings: withMakers.listings.filter((l) => !suspects.has(listingKey(l))) } : withMakers;
     // Deals and "lowest" from the full history (design WS2): carried on every listing of the model.
     const key = CATEGORIES[cat].modelKey as (x: (typeof clean.listings)[number]) => string;
-    const checked = { ...clean, listings: withDeals(clean.listings, key, input.history, input.imported, builtAt.slice(0, 10)) };
+    // QA A13: the pages read the history with its newest point set to the price they list.
+    const shownHistory = withCurrentToday(input.history, clean.listings, key);
+    const checked = { ...clean, listings: withDeals(clean.listings, key, shownHistory, input.imported, builtAt.slice(0, 10)) };
     latest[cat] = checked;
     history[cat] = input.history;
-    files[`data/${cat}/list.v2.json`] = JSON.stringify(listFile(cat, { ...input, latest: checked }, builtAt, image));
+    const shown = { ...input, latest: checked, history: shownHistory };
+    files[`data/${cat}/list.v2.json`] = JSON.stringify(listFile(cat, shown, builtAt, image));
     files[`data/${cat}/detail.json`] = JSON.stringify(detailFile(checked));
-    const chunks = modelChunks(cat, { ...input, latest: checked }, builtAt, image);
+    const chunks = modelChunks(cat, shown, builtAt, image);
     chunks.forEach((chunk, n) => (files[modelChunkPath(cat, n)] = JSON.stringify(chunk)));
     models[cat] = chunks;
   }
@@ -238,7 +241,7 @@ export default function dataFiles(): Plugin {
   let outDir = 'dist';
   let building = false;
   let generated = new Set<string>(); // the data/ paths this build emits (generateBundle)
-  let built: ReturnType<typeof derive>['models'] | null = null; // the models of this build, for the per-address pages
+  let chunksOf: [Category, ModelChunk[]][] = []; // for the model pages (closeBundle)
   let devImages: ImageLookup | undefined;
   // Dev: re-derive when any scraper file changed (its modification times are the cache key).
   const devFiles = () => {
@@ -263,14 +266,41 @@ export default function dataFiles(): Plugin {
     closeBundle() {
       if (!building || this.meta?.watchMode || generated.size === 0) return; // also called when dev/preview shut down
       console.log(`[data] raw scraper files left out of the build: ${pruneRawData(outDir, generated)} files`);
-      if (!built) return;
       // Written here, not emitted: index.html exists only once the bundle is on disk.
-      const pages = staticPages(readFileSync(join(outDir, 'index.html'), 'utf8'), built);
-      for (const [file, html] of Object.entries(pages)) {
-        mkdirSync(dirname(join(outDir, file)), { recursive: true });
-        writeFileSync(join(outDir, file), html);
+      const index = readFileSync(join(outDir, 'index.html'), 'utf8');
+      const write = (dir: string, file: string, body: string) => {
+        mkdirSync(dirname(join(dir, file)), { recursive: true });
+        writeFileSync(join(dir, file), body);
+      };
+      const pages = staticPages(index);
+      for (const [file, html] of Object.entries(pages)) write(outDir, file, html);
+      const split = `${outDir}-pages`;
+      rmSync(split, { recursive: true, force: true });
+      const dirs = new Set([outDir]);
+      let count = 0;
+      for (const [cat, chunks] of chunksOf) {
+        const group = Object.keys(PAGE_GROUPS).find((g) => PAGE_GROUPS[g].includes(cat));
+        const dir = group ? join(split, group) : outDir;
+        if (!dirs.has(dir)) {
+          // Each extra Worker answers only /<cat>/*: it needs its own headers and 404 (the app).
+          write(dir, '_headers', readFileSync(join(outDir, '_headers'), 'utf8'));
+          write(dir, '404.html', index);
+          dirs.add(dir);
+        }
+        // /<cat>/ (trailing slash) is on the extra Worker's route too: with this it redirects to /<cat>.
+        if (group) write(dir, `${cat}.html`, pages[`${cat}/index.html`]);
+        for (const [file, html] of productPages(index, cat, chunks)) {
+          write(dir, file, html);
+          count++;
+        }
       }
-      console.log(`[data] per-address pages: ${Object.keys(pages).length} files`);
+      console.log(`[data] per-address pages: ${Object.keys(pages).length} files, model pages: ${count}`);
+      for (const dir of dirs) {
+        const n = (readdirSync(dir, { recursive: true, withFileTypes: true })).filter((d) => d.isFile()).length;
+        console.log(`[data] ${relative(process.cwd(), dir)}: ${n} files`);
+        // Cloudflare's limit is 20,000: fail while there is still room to move a category (PAGE_GROUPS).
+        if (n > 19_000) this.error(`${dir} has ${n} files, over 19,000: move a category in PAGE_GROUPS`);
+      }
     },
     async configureServer(server) {
       devImages = (await imageLookup()).lookup;
@@ -287,13 +317,12 @@ export default function dataFiles(): Plugin {
       const images = await imageLookup();
       this.info(`product photos: ${images.count} in the images index`);
       const { files, manifest: next, models } = derive(builtAt, images.lookup);
-      built = models;
       // Deliberate overrides for planned data changes (e.g. merging duplicate products): the
       // problems are still listed in the build log, then published anyway.
       const override =
         process.env.DATA_CHECK === 'off'
           ? 'DATA_CHECK=off'
-          : (process.env.VERCEL_GIT_COMMIT_MESSAGE ?? '').includes('[allow-data-drop]')
+          : process.env.ALLOW_DATA_DROP || (process.env.VERCEL_GIT_COMMIT_MESSAGE ?? '').includes('[allow-data-drop]')
             ? 'commit tagged [allow-data-drop]'
             : null;
       const live = await liveManifest();
@@ -307,6 +336,7 @@ export default function dataFiles(): Plugin {
       }
       for (const [fileName, source] of Object.entries(sitemaps(models, builtAt))) this.emitFile({ type: 'asset', fileName, source });
       generated = new Set(Object.keys(files));
+      chunksOf = Object.entries(models).map(([cat, c]) => [cat as Category, c.map((_, n) => JSON.parse(files[modelChunkPath(cat as Category, n)]) as ModelChunk)]);
       for (const [fileName, source] of Object.entries(files)) this.emitFile({ type: 'asset', fileName, source });
       const sizes = Object.entries(files)
         .filter(([p]) => !p.endsWith('detail.json') && !p.startsWith('data/compat/') && !p.includes('/model/'))

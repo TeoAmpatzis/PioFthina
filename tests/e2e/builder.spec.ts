@@ -511,6 +511,25 @@ test('saved builds: save, rename, duplicate, delete with confirmation; open asks
   expect(JSON.stringify(Object.values(after.builds as Record<string, { build: unknown }>)[0].build)).toBe(keep);
   expect((await stored(page)).budget).toBe(900);
 });
+// A closing <dialog> fires its `close` event a moment later: it must not shut the dialog that was opened again meanwhile.
+test('the saved builds list stays open when reopened the moment it closes', async ({ page }) => {
+  await autoBuild(page, 'en');
+  await page.locator('[data-saved-builds]').click();
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        const d = document.querySelector('dialog[open]') as HTMLDialogElement;
+        new MutationObserver((_, o) => {
+          if (d.open) return;
+          o.disconnect();
+          document.querySelector<HTMLButtonElement>('[data-saved-builds]')!.click(); // before the close event
+          setTimeout(done, 500);
+        }).observe(d, { attributeFilter: ['open'] });
+        [...d.querySelectorAll('button')].find((b) => b.textContent === 'Close')!.click();
+      }),
+  );
+  await expect(page.getByRole('dialog')).toBeVisible();
+});
 test('"Build it for me" stops when the browser refuses to close the open named build, and says so', async ({ page }) => {
   test.setTimeout(120_000);
   await autoBuild(page, 'en');
@@ -635,4 +654,11 @@ test('a saved part the data no longer has shows "no longer sold" in its place, w
   await expect(row).toContainText('δεν πωλείται', { timeout: 20_000 });
   await row.getByRole('button', { name: 'Διάλεξε άλλο' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
+});
+
+test('start: a budget under the minimum says how much over it the cheapest build is', async ({ page }) => {
+  await fresh(page, 'en', '/builder');
+  await page.getByRole('button', { name: /^Gaming/ }).click();
+  await page.locator('#budget').fill('100');
+  await expect(page.locator('[data-minimum]')).toContainText(/€[\d,.]+ over your budget/, { timeout: 20_000 });
 });

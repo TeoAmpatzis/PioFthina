@@ -47,6 +47,9 @@ export interface ExtraFilter<L extends BaseListing> {
    * so the facet counts bucket a model's listings once instead of testing every option (163 makers × 2,600 cases).
    */
   matchValue?: (l: L) => string | null;
+  /** How `sidebarOptions` orders the choices (none: as `options` gives them): most models first, numbers ascending, or
+   *  thresholds ("≥ N" / "≤ N") with the repeats left out. */
+  order?: 'models' | 'number' | 'atLeast' | 'atMost';
   /** Called with the listings about to be filtered or counted, before `test` (a bucket filter learns its buckets). */
   prepare?: (listings: L[]) => void;
 }
@@ -166,6 +169,7 @@ function oneOf<L extends BaseListing>(key: string, label: Text, get: (l: L) => V
     },
     test: (l, v) => matchValue(l) === v,
     matchValue,
+    order: !o.fixed && !o.rank && o.order !== 'asc' ? 'models' : undefined,
   };
 }
 
@@ -181,6 +185,9 @@ function threshold<L extends BaseListing>(
     key,
     label,
     single: true,
+    order: o.max ? 'atMost' : 'atLeast',
+    // An older link's number that is no choice now.
+    legacy: (v) => (/^\d+$/.test(v) ? fmt(Number(v)) : null),
     options: (ls) =>
       (o.fixed ?? (distinct(ls, get, 'asc', o.minCount) as number[])).map((v) => ({ value: String(v), label: fmt(v) })),
     test: (l, v) => {
@@ -211,6 +218,7 @@ function exact<L extends BaseListing>(
   return {
     key,
     label,
+    order: 'number',
     options: (ls) => [
       ...keptOf(ls).map((v) => ({ value: `${v}${o.unit}`, label: o.fmt(v) })),
       ...(o.le ? [{ value: `le${o.le.at}`, label: o.le.label }] : []),
@@ -337,7 +345,8 @@ export const GPU_RULES: CategoryRules<GpuListing> = {
       le: { at: 4, label: { el: '4GB ή λιγότερο', en: '4GB or less' } },
       legacyFmt: (v) => `≥ ${v}GB`,
     }),
-    oneOf<GpuListing>('memType', { el: 'Τύπος μνήμης', en: 'Memory type' }, (l) => l.memType),
+    // HBM, then GDDR, newest first.
+    oneOf<GpuListing>('memType', { el: 'Τύπος μνήμης', en: 'Memory type' }, (l) => l.memType, { rank: (v) => (v.startsWith('HBM') ? -100 : 0) - parseInt(v.replace(/\D/g, ''), 10) * 2 - (v.endsWith('X') ? 1 : 0) }),
     {
       key: 'psu',
       label: { el: 'Τροφοδοτικό που έχεις', en: 'Power supply you have' },
@@ -370,11 +379,15 @@ function cpuSeries(chip: string): string {
   return chip.match(/^(Threadripper PRO|Threadripper|EPYC|Ryzen \d|Core Ultra \d|Core i\d|Core \d|Xeon|Athlon|Pentium|Celeron)/)?.[1] ?? OTHER;
 }
 
-// Current sockets first, AMD and Intel side by side; then the older and server ones, again AMD before Intel.
-const SOCKET_ORDER = ['am5', 'am4', 'lga1851', 'lga1700'];
+// AMD then Intel, each newest first: desktop, then workstation, then server.
+// shortcut: a socket not listed goes last; add it here when one ships.
+const SOCKET_ORDER = [
+  'am5', 'am4', 'am3+', 'am3', 'fm2+', 'fm2', 'str5', 'swrx8', 'tr4', 'sp6', 'sp5', 'sp3',
+  'lga1851', 'lga1700', 'lga1200', 'lga1151', 'lga1150', 'lga1155', 'lga1156', 'lga775', 'lga7529', 'lga4710', 'lga4677', 'lga4189', 'lga3647', 'lga2066', 'lga2011', 'lga1366',
+];
 const socketRank = (s: string) => {
   const i = SOCKET_ORDER.indexOf(s.toLowerCase());
-  return i >= 0 ? i : 10 + (/^(am|s?tr|sp|swrx)/i.test(s) ? 0 : 1);
+  return i >= 0 ? i : SOCKET_ORDER.length;
 };
 
 export const CPU_RULES: CategoryRules<CpuListing> = {
@@ -411,7 +424,26 @@ export const moboPlatform = (socket: string | null) =>
   !socket ? null : /^LGA/.test(socket) ? 'Intel' : /^(AM|s?TR|SP|sWRX)/i.test(socket) ? 'AMD' : null;
 const DESKTOP_SOCKETS = /^(AM5|AM4|AM3\+?|LGA(1851|1700|1200|1151|1150|1155))$/;
 export const MOBO_SOCKETS = ['AM5', 'AM4', 'LGA1851', 'LGA1700'];
-const BOARD_SIZES: BoardSize[] = ['ATX', 'Micro ATX', 'Mini ITX', 'E-ATX'];
+const BOARD_SIZES: BoardSize[] = ['Mini ITX', 'Micro ATX', 'ATX', 'E-ATX'];
+
+/** Chipsets: AMD then Intel (the platform most of its boards have), desktop before workstation and server, newest first. */
+function chipsetFilter(): ExtraFilter<MoboListing> {
+  const x = oneOf<MoboListing>('chipset', 'Chipset', (l) => l.chipset);
+  return {
+    ...x,
+    order: undefined,
+    options: (ls) => {
+      const amd = new Map<string, number>();
+      for (const l of ls) if (l.chipset) amd.set(slug(l.chipset), (amd.get(slug(l.chipset)) ?? 0) + (moboPlatform(l.socket) === 'AMD' ? 1 : -1));
+      const rank = (v: string) => {
+        const c = v.toUpperCase();
+        const use = /^(TRX|WRX|W\d)/.test(c) ? 1 : /^(C\d|X[23]99)/.test(c) ? 2 : 0;
+        return ((amd.get(v) ?? 0) > 0 ? 0 : 1e5) + use * 1e4 - Number(c.match(/\d+/)?.[0] ?? 0) * 10 - (c.endsWith('E') ? 1 : 0);
+      };
+      return x.options(ls).sort((a, b) => rank(a.value) - rank(b.value));
+    },
+  };
+}
 
 /** Same as `model_key` in scraper/names.py: letters and digits only. */
 const productKey = (chip: string) => chip.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -431,7 +463,7 @@ export const MOBO_RULES: CategoryRules<MoboListing> = {
     ((x) => ({ ...x, options: (ls: MoboListing[]) => x.options(ls).map((o) => ({ ...o, group: moboPlatform(String(o.label)) ?? OTHER })) }))(
       oneOf<MoboListing>('socket', 'Socket', (l) => l.socket, { rank: socketRank }),
     ),
-    oneOf<MoboListing>('chipset', 'Chipset', (l) => l.chipset),
+    chipsetFilter(),
     oneOf<MoboListing>('formFactor', SIZE, (l) => l.formFactor, { fixed: BOARD_SIZES }),
     oneOf<MoboListing>('memory', MEMORY, (l) => l.memory, { fixed: ['DDR5', 'DDR4'] }),
     yesNo('wifi', 'WiFi', (l) => l.wifi),
@@ -473,7 +505,7 @@ export const RAM_RULES: CategoryRules<RamListing> = {
     }),
     threshold('cas', { el: 'Καθυστέρηση CL (το πολύ)', en: 'Latency (at most)' }, (l) => l.cas, (v) => `≤ CL${v}`, {
       max: true,
-      minCount: 5,
+      fixed: [16, 18, 22, 30, 32, 36, 40],
     }),
     vendorFilter(),
   ],
@@ -523,7 +555,7 @@ export const caseMaxBoard = (l: CaseListing): BoardSize => l.maxBoard ?? BOARD_B
 
 export const CASE_RULES: CategoryRules<CaseListing> = {
   id: 'case',
-  groups: ['Full Tower', 'Midi Tower', 'Mini Tower', 'SFF / Cube', OTHER],
+  groups: ['SFF / Cube', 'Mini Tower', 'Midi Tower', 'Full Tower', OTHER],
   group: (l) => l.size,
   modelKey: (l) => productKey(l.chip),
   isPro: () => false,
@@ -546,7 +578,7 @@ const fanGroup = (size: number) =>
 
 export const FAN_RULES: CategoryRules<FanListing> = {
   id: 'fan',
-  groups: ['120mm', '140mm', '80–92mm', '180mm+', OTHER],
+  groups: ['80–92mm', '120mm', '140mm', '180mm+', OTHER],
   group: (l) => fanGroup(l.size),
   modelKey: (l) => productKey(l.chip),
   isPro: () => false,
@@ -614,6 +646,10 @@ const CAPACITY_BUCKETS: { value: string; label: string; min: number; max: number
 
 const CAPACITY: Text = { el: 'Χωρητικότητα', en: 'Capacity' };
 
+// Small to large; one not listed goes last.
+const FORM_FACTORS = ['M.2 2230', 'M.2 2242', 'M.2 2280', 'mSATA', '1.8"', '2.5"', 'U.2', '3.5"', 'PCIe card'];
+const formFactorRank = (v: string) => (FORM_FACTORS.indexOf(v) + 1 || FORM_FACTORS.length + 1);
+
 /** TBW choices (V4 R2), about one per capacity class (250GB ≈ 150, 1TB ≈ 600, 2TB ≈ 1200 TBW); only a stated TBW matches. */
 export const TBW_BUCKETS: { value: string; label: string; max: number }[] = [
   { value: 'le150', label: '≤ 150 TBW', max: 150 },
@@ -648,7 +684,7 @@ export const STORAGE_RULES: CategoryRules<StorageListing> = {
       fixed: [5, 4, 3],
       fmt: (v) => `PCIe ${v}.0`,
     }),
-    oneOf('formFactor', { el: 'Μορφή', en: 'Form factor' }, (l) => l.formFactor, { minCount: 3 }),
+    oneOf('formFactor', { el: 'Μορφή', en: 'Form factor' }, (l) => l.formFactor, { minCount: 3, rank: formFactorRank }),
     {
       key: 'dram',
       label: { el: 'Cache DRAM (SSD)', en: 'DRAM cache (SSD)' },
@@ -781,7 +817,7 @@ export const MOUSE_RULES: CategoryRules<MouseListing> = {
     stated('rechargeable', { el: 'Επαναφορτιζόμενο', en: 'Rechargeable' }, (l) => l.rechargeable),
     threshold('dpi', atLeastLabel('DPI'), (l) => l.dpi, (v) => `≥ ${v.toLocaleString('en-US')} DPI`, { fixed: MOUSE_DPI }),
     threshold('pollingHz', atLeastLabel('Polling rate'), (l) => l.pollingHz, (v) => `≥ ${v} Hz`, { fixed: MOUSE_HZ }),
-    threshold('buttons', atLeastLabel({ el: 'Κουμπιά', en: 'Buttons' }), (l) => l.buttons, (v) => `≥ ${v}`, { minCount: 10 }),
+    threshold('buttons', atLeastLabel({ el: 'Κουμπιά', en: 'Buttons' }), (l) => l.buttons, (v) => `≥ ${v}`, { fixed: [5, 6, 7, 8, 10, 12] }),
     stated('rgb', 'RGB', (l) => l.rgb),
     stated('silent', { el: 'Αθόρυβο', en: 'Silent' }, (l) => l.silent),
     stated('ergonomic', { el: 'Εργονομικό', en: 'Ergonomic' }, (l) => l.ergonomic),
@@ -914,6 +950,41 @@ export const laptopGpuMaker = (l: LaptopListing): string | null => {
   return maker === 'Intel' || maker === 'AMD' ? maker : null;
 };
 
+// AMD, Intel, Apple, then the rest; within a company the newer line first, then the higher tier.
+const CPU_LINES = [/^AMD Ryzen AI Max/, /^AMD Ryzen AI/, /^AMD Ryzen/, /^Intel Core Ultra/, /^Intel Core \d/, /^Intel Core i/, /^Intel/, /^Apple M/, /^Apple/];
+const laptopCpuRank = (family: string) => {
+  const line = CPU_LINES.findIndex((re) => re.test(family));
+  const sub = family.endsWith('Max') ? 3 : family.endsWith('Pro') ? 2 : 0;
+  return (line < 0 ? CPU_LINES.length : line) * 1000 - Number(family.match(/\d+/)?.[0] ?? 0) * 10 - sub;
+};
+
+/** Like the GPU page's tree: maker, newest series first, slowest chip first; workstation cards (rtx 500, rtx 2000, rtx a550) last. */
+const laptopGpuRank = (g: string) => {
+  const n = Number(g.match(/\d+/)?.[0] ?? 0);
+  const maker = /^(rtx|gtx)/.test(g) ? 0 : g.startsWith('rx') ? 1 : 2;
+  const series = g.startsWith('arc') ? (g.includes(' b') ? 2 : 1) : /^rtx (a|\d{3}\b|\d000)/.test(g) ? 0 : Math.floor(n / (maker ? 1000 : 100));
+  return maker * 1e7 - series * 1e5 + n * 10 + (/ (ti|xt)\b/.test(g) ? 1 : 0);
+};
+
+// Sizes sold as one: a "500GB" drive sits with 512GB, 1.92TB with 2TB.
+const SSD_AS: Record<number, number> = { 500: 512, 1920: 2000, 4100: 4000 };
+
+/** Storage choices; «500GB» and «over 1TB» were choices before, so links that carry them keep working. */
+function laptopStorage(): ExtraFilter<LaptopListing> {
+  const x = exact<LaptopListing>('ssdGB', { el: 'Αποθήκευση', en: 'Storage' }, (l) => l.ssdGB && (SSD_AS[l.ssdGB] ?? l.ssdGB), {
+    unit: 'gb',
+    fmt: (v) => (v >= 1000 ? `${v / 1000}TB` : `${v}GB`),
+    le: { at: 256, label: { el: 'Έως 256GB', en: 'Up to 256GB' } },
+    legacyFmt: (v) => (v >= 1000 ? `≥ ${v / 1000} TB` : `≥ ${v} GB`),
+    minCount: 5,
+  });
+  return {
+    ...x,
+    test: (l, v) => (v === 'gt1000' ? (l.ssdGB ?? 0) > 1000 : x.test(l, v === '500gb' ? '512gb' : v)),
+    legacy: (v) => (v === 'gt1000' ? { el: 'Άνω του 1TB', en: 'Over 1TB' } : v === '500gb' ? '500–512GB' : x.legacy!(v)),
+  };
+}
+
 /** The product lines shown as choices (order = priority when two match: the first one in the name). */
 const LAPTOP_SERIES = [
   'MacBook Air', 'MacBook Pro', 'MacBook Neo', 'ThinkPad', 'ThinkBook', 'IdeaPad', 'Legion', 'LOQ', 'Yoga', 'Vivobook', 'Zenbook', 'ExpertBook', 'ProArt',
@@ -961,16 +1032,9 @@ export const LAPTOP_RULES: CategoryRules<LaptopListing> = {
   searchText: (l) => l.chip, // the list rows carry no shop title (derive.ts LIST_SKIP_BY_CATEGORY); the chip is brand + family + CPU + memory
   extraFilters: [
     vendorFilter(),
-    oneOf('cpu', { el: 'Επεξεργαστής', en: 'Processor' }, (l) => laptopCpuFamily(l.cpu)),
+    oneOf('cpu', { el: 'Επεξεργαστής', en: 'Processor' }, (l) => laptopCpuFamily(l.cpu), { rank: laptopCpuRank }),
     exact('ramGB', 'RAM', (l) => l.ramGB, { unit: 'gb', fmt: (v) => `${v}GB`, legacyFmt: (v) => `≥ ${v} GB`, minCount: 20 }),
-    exact('ssdGB', { el: 'Αποθήκευση', en: 'Storage' }, (l) => l.ssdGB, {
-      unit: 'gb',
-      fmt: (v) => (v >= 1000 ? `${v / 1000}TB` : `${v}GB`),
-      le: { at: 256, label: { el: 'Έως 256GB', en: 'Up to 256GB' } },
-      gt: { at: 1000, label: { el: 'Άνω του 1TB', en: 'Over 1TB' } },
-      legacyFmt: (v) => (v >= 1000 ? `≥ ${v / 1000} TB` : `≥ ${v} GB`),
-      minCount: 20,
-    }),
+    laptopStorage(),
     { ...oneOf<LaptopListing>('gpuBrand', { el: 'Κάρτα γραφικών', en: 'Graphics' }, laptopGpuMaker, { fixed: ['NVIDIA', 'AMD', 'Intel'] }), closed: false },
     {
       key: 'gpu',
@@ -983,7 +1047,7 @@ export const LAPTOP_RULES: CategoryRules<LaptopListing> = {
       // Only what is stated: a title that names neither matches neither choice.
       test: (l, v) => (v === 'dedicated' ? l.gpu != null : v === 'integrated' && l.gpu == null && l.gpuIntegrated === true),
     },
-    { ...oneOf<LaptopListing>('gpuModel', { el: 'Μοντέλο κάρτας γραφικών', en: 'Graphics card model' }, (l) => l.gpu, { minCount: 3, fmt: upperGpu }), closed: true },
+    { ...oneOf<LaptopListing>('gpuModel', { el: 'Μοντέλο κάρτας γραφικών', en: 'Graphics card model' }, (l) => l.gpu, { minCount: 3, fmt: upperGpu, rank: laptopGpuRank }), closed: true },
     { ...oneOf<LaptopListing>('laptopType', { el: 'Τύπος laptop', en: 'Laptop type' }, (l) => l.laptopType, { fixed: Object.keys(LAPTOP_TYPES), fmt: (v) => LAPTOP_TYPES[v] ?? v }), closed: false },
     oneOf('os', { el: 'Λειτουργικό σύστημα', en: 'Operating system' }, laptopOsChoice, { fmt: (v) => LAPTOP_OS[v as keyof typeof LAPTOP_OS] ?? v }),
     whenStated(
@@ -1015,3 +1079,50 @@ export const RULES = {
 
 /** A category's rules for code that handles every category alike (the facet worker and its fallback). */
 export const rulesOf = (cat: Category) => RULES[cat] as unknown as CategoryRules<BaseListing>;
+
+export type SidebarOption = { value: string; label: Text; group?: string; sub?: string; folded?: boolean };
+
+/** A long flat list shows this many values (the popular ones) until «Δες άλλους N»; one more is not worth folding. */
+const SHORT = 6;
+const LAST = new Set([slug(OTHER), slug(NO_RATING), 'other']);
+
+/**
+ * The sidebar's choices, one order for every category (`ExtraFilter.order`), «Άλλο» last. A long list folds its less
+ * common values without moving them. Trees (`group`) and hidden filters stay as `options` gives them.
+ */
+export function sidebarOptions<L extends BaseListing>(cfg: CategoryRules<L>, listings: L[]): Record<string, SidebarOption[]> {
+  const keys = listings.map(cfg.modelKey);
+  const sidebar = (x: ExtraFilter<L>): SidebarOption[] => {
+    let opts: SidebarOption[] = x.options(listings);
+    if (x.hidden || opts.some((o) => o.group)) return opts;
+    x.prepare?.(listings);
+    const found = new Map(opts.map((o) => [o.value, { listings: 0, models: new Set<string>() }]));
+    listings.forEach((l, i) => {
+      for (const v of x.matchValue ? [x.matchValue(l)] : opts.filter((o) => x.test(l, o.value)).map((o) => o.value)) {
+        const hit = v == null ? undefined : found.get(v);
+        if (hit) {
+          hit.listings++;
+          hit.models.add(keys[i]);
+        }
+      }
+    });
+    const count = (o: SidebarOption) => found.get(o.value)!;
+    const models = (o: SidebarOption) => count(o).models.size;
+    // "le4" is just under 4, "gt16" just over 16.
+    const amount = (v: string) => parseInt(v.replace(/^\D+/, ''), 10) + (v.startsWith('le') ? -0.5 : v.startsWith('gt') ? 0.5 : 0);
+    if (x.order === 'models') opts.sort((a, b) => models(b) - models(a));
+    if (x.order === 'number') opts.sort((a, b) => amount(a.value) - amount(b.value));
+    // Two thresholds that list the same parts are one choice: the stricter one.
+    if (x.order === 'atLeast' || x.order === 'atMost') {
+      const step = x.order === 'atLeast' ? 1 : -1;
+      opts = opts.filter((o, i) => !opts[i + step] || !count(o).listings || count(o).listings !== count(opts[i + step]).listings);
+    }
+    opts.sort((a, b) => Number(LAST.has(a.value)) - Number(LAST.has(b.value)));
+    if (opts.length <= SHORT + 1) return opts;
+    // By prices where models are specs shared across makers ("850W Gold" says little); makers keep the order shown.
+    const weight = x.order === 'models' ? models : (o: SidebarOption) => count(o).listings;
+    const top = new Set([...opts].sort((a, b) => weight(b) - weight(a)).slice(0, SHORT));
+    return opts.map((o) => (top.has(o) ? o : { ...o, folded: true }));
+  };
+  return Object.fromEntries(cfg.extraFilters.map((x) => [x.key, sidebar(x)]));
+}

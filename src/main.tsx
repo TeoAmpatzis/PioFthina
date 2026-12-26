@@ -1,6 +1,7 @@
 import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { ErrorBoundary } from './shell/ErrorBoundary';
 import { redirectLegacyLink } from './lib/routes';
 import { afterFirstPaint } from './lib/paint';
 import './index.css';
@@ -25,7 +26,9 @@ createRoot(document.getElementById('root')!).render(
         <Preview />
       </Suspense>
     ) : (
-      <App />
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
     )}
   </StrictMode>,
 );

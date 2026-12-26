@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://piofthina.gr"><img src="https://img.shields.io/badge/Live%20site-piofthina.gr-10b981?style=flat-square&logo=vercel&logoColor=white" alt="Live site"></a>
+  <a href="https://piofthina.gr"><img src="https://img.shields.io/badge/Live%20site-piofthina.gr-10b981?style=flat-square&logo=cloudflare&logoColor=white" alt="Live site"></a>
   <a href="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/ci.yml"><img src="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/freshness.yml"><img src="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/freshness.yml/badge.svg" alt="Data freshness"></a>
   <a href="https://github.com/TeoAmpatzis/PioFthina/commits/main"><img src="https://img.shields.io/github/last-commit/TeoAmpatzis/PioFthina?style=flat-square&color=ff6a3d" alt="Τελευταίο commit"></a>
@@ -29,7 +29,7 @@
 
 Το PioFthina μαζεύει τιμές από **Skroutz, BestPrice, Shopflix, e-shop.gr, Plaisio και PowerPC.gr** (και Kotsovolos για laptops), ταξινομεί κάθε προσφορά με βάση αυτό που πληρώνεις πραγματικά (τιμή και μεταφορικά) και κρατά το ιστορικό τιμών. Μπορείς να περιηγηθείς στις κατηγορίες ή να πεις τη χρήση και το budget σου και να πάρεις έως τρία πλήρη PC με κομμάτια που ταιριάζουν μεταξύ τους.
 
-Δεν υπάρχει βάση δεδομένων. Python scrapers στο GitHub Actions μαζεύουν και κανονικοποιούν τα προϊόντα των καταστημάτων αρκετές φορές την ημέρα και κάνουν commit στατικά JSON αρχεία. Μια React εφαρμογή στο Vercel τα διαβάζει.
+Δεν υπάρχει βάση δεδομένων. Python scrapers στο GitHub Actions μαζεύουν και κανονικοποιούν τα προϊόντα των καταστημάτων αρκετές φορές την ημέρα και κάνουν commit στατικά JSON αρχεία. Μια React εφαρμογή στα Cloudflare Workers (μόνο στατικά αρχεία) τα διαβάζει.
 
 ## Τι κάνει
 
@@ -58,14 +58,14 @@
 flowchart LR
     S["Skroutz · BestPrice · Shopflix · e-shop.gr · Plaisio · PowerPC.gr"] --> P["Python scrapers (GitHub Actions)"]
     P --> J["public/data: στατικά JSON, ιστορικό τιμών"]
-    J --> V["Vite build, Vercel CDN"]
+    J --> V["Vite build, Cloudflare CDN"]
     V --> A["React + TypeScript SPA"]
     A --> E["Μηχανή συμβατότητας (Web Worker)"]
 ```
 
 ## Τεχνολογίες
 
-React 18, TypeScript, Vite, Tailwind CSS, Lucide. Python (curl_cffi, selectolax) για τους scrapers. Vitest και Playwright για τα τεστ. GitHub Actions και Vercel για CI και hosting.
+React 18, TypeScript, Vite, Tailwind CSS, Lucide. Python (curl_cffi, selectolax) για τους scrapers. Vitest και Playwright για τα τεστ. GitHub Actions για CI και deploy, Cloudflare Workers για hosting.
 
 <details>
 <summary><b>Τρέξε το τοπικά</b></summary>

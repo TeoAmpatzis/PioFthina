@@ -1,12 +1,14 @@
 // Product photos: the shop's own photo of each model (scraper/images.py stores them in the images repo;
-// Vercel serves them under /img/, vercel.json). The build tells list.v2.json which models have one (`photos`, a
+// its GitHub Pages site serves them, IMG_BASE). The build tells list.v2.json which models have one (`photos`, a
 // bitset over the file's model keys, src/lib/columns.ts decodePhotos); the photo's id is derived from the
 // category and model key, so the file doesn't carry it. A model without a photo shows its category icon.
 
 import { sha1Hex } from './sha1';
 
+export const IMG_BASE = 'https://teoampatzis.github.io/PioFthina-Images/img/';
+
 export interface ProductImage {
-  /** Path without the size suffix: "/img/gpu/3f2a9c1b7e4d" → "-96.webp" / "-320.webp". */
+  /** Path without the size suffix: IMG_BASE + "gpu/3f2a9c1b7e4d" → "-96.webp" / "-320.webp". */
   src: string;
 }
 
@@ -15,7 +17,7 @@ export const photoId = (cat: string, key: string): string => sha1Hex(`${cat}\0${
 
 /** A model's photo when the list says it has one (`has`), or null for the category icon. */
 export const productImage = (cat: string, key: string, has: boolean): ProductImage | null =>
-  has ? { src: `/img/${cat}/${photoId(cat, key)}` } : null;
+  has ? { src: `${IMG_BASE}${cat}/${photoId(cat, key)}` } : null;
 
 /** A photo from its stored path ("<cat>/<id>"), as the builder step files' rows carry it; null for the category icon. */
-export const storedImage = (stored: string | null | undefined): ProductImage | null => (stored ? { src: `/img/${stored}` } : null);
+export const storedImage = (stored: string | null | undefined): ProductImage | null => (stored ? { src: `${IMG_BASE}${stored}` } : null);

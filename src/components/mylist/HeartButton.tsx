@@ -2,7 +2,7 @@
 // lazy where they are used (shell/ListBadge.tsx, ProductList, ProductHeader): the first download carries none of it.
 import { Heart } from 'lucide-react';
 import { useEffect } from 'react';
-import { tr, useLang, type Text } from '../../lib/i18n';
+import { fill, tr, useLang, type Text } from '../../lib/i18n';
 import { useMyList } from '../../lib/myList';
 import { showToast } from '../../lib/toast';
 import type { Category } from '../../types';
@@ -15,7 +15,7 @@ import { useDrops } from './useDrops';
  */
 export function HeartButton({ cat, slug, price, name, labels }: { cat: Category; slug: string; price: number; name: string; labels?: [Text, Text] }) {
   const lang = useLang();
-  const { has, toggle } = useMyList();
+  const { items, has, toggle, remove } = useMyList();
   const on = has(cat, slug);
   const label = `${tr(lang, on ? LIST.remove : LIST.add)}: ${name}`;
   return (
@@ -26,7 +26,10 @@ export function HeartButton({ cat, slug, price, name, labels }: { cat: Category;
       data-heart={`${cat}/${slug}`}
       className={labels ? 'ui-btn ui-btn--secondary tap' : `ui-btn ui-btn--ghost ui-btn--icon tap-square h-11 min-h-11 w-11 min-w-11 shrink-0 ${on ? 'text-heart' : ''}`}
       onClick={() => {
-        const item = { cat, slug, savedPrice: price };
+        const saved = items.find((i) => i.cat === cat && i.slug === slug);
+        // Removing says so (replacing «Saved to your list»); Undo keeps the item's own date and price.
+        if (saved) return showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved));
+        const item = { cat, slug, savedPrice: price, name };
         const res = toggle(item);
         if (res === 'full') showToast(LIST.heartFull);
         else if (res === 'added') showToast(LIST.saved, () => toggle(item));

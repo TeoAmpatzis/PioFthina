@@ -27,7 +27,12 @@ describe('threeBuilds', () => {
     expect(totals(threeBuilds(file, 'gaming-1080p', 1300))).toEqual([500, 750, 1250]);
   });
   it('Review Focus 4: under the minimum says how much is needed', () => {
-    expect(threeBuilds(file, 'gaming-1080p', 400)).toEqual({ kind: 'under', minimum: 500 });
+    expect(threeBuilds(file, 'gaming-1080p', 400)).toEqual({ kind: 'under', minimum: 500, over: 100 });
+  });
+  it('under: the closest PC is the minimum build, not the dearer first grid row, and the excess is to the cent', () => {
+    // Minimum build 801.60 (between the grid points 800 and 850); the 850 row holds a dearer one.
+    const gap = fx(['cpu'], ['c1', 'c2'], [[0, 0, 801.6], [0, 1, 840]], [-1, -1, -1, -1, -1, -1, -1, ...Array(14).fill(1)]);
+    expect(threeBuilds(gap, 'gaming-1080p', 800)).toEqual({ kind: 'under', minimum: 801.6, over: 1.6 });
   });
   it('a budget above the grid is shown as the grid top', () => {
     expect(cappedBudget(file, 12000)).toBe(file.grid.to);

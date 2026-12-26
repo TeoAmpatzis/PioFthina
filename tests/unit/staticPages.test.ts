@@ -1,35 +1,30 @@
 // Audit P3-009: every address gets its own title, description, canonical and preview tags without JavaScript.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { staticPages, withMeta } from '../../src/lib/staticPages';
+import { PAGE_GROUPS, productPages, staticPages, withMeta } from '../../src/lib/staticPages';
+import { CATEGORY_LIST } from '../../src/lib/routes';
 import type { ModelChunk } from '../../src/types';
 
 const index = readFileSync('index.html', 'utf8');
-const entry = (chip: string, slug: string, prices: number[]) => ({ key: slug, slug, chip, listings: prices.map((price, i) => ({ price, source: i ? 'bestprice' : 'skroutz' })), history: [] });
-const models = { gpu: [{ v: 1, builtAt: '', sources: {}, models: { a: entry('RTX 5070 12GB', 'rtx-5070-12gb', [650.5, 700]), b: entry('Gone', 'gone', []) } }] } as unknown as Record<string, ModelChunk[]>;
-const pages = staticPages(index, models);
+const pages = staticPages(index);
 
 describe('per-address pages', () => {
-  it('a model page names the model, its lowest price and its own address', () => {
-    const html = pages['gpu/rtx-5070-12gb/index.html'];
-    expect(html).toContain('<title>RTX 5070 12GB — Τιμές Καρτών Γραφικών — PioFthina</title>');
-    expect(html).toContain('<link rel="canonical" href="https://piofthina.gr/gpu/rtx-5070-12gb" />');
-    expect(html).toContain('<meta property="og:url" content="https://piofthina.gr/gpu/rtx-5070-12gb" />');
-    expect(html).toMatch(/<meta property="og:title" content="RTX 5070 12GB — Τιμές Καρτών Γραφικών — PioFthina" \/>/);
-    expect(html).toMatch(/<meta name="description" content="RTX 5070 12GB: χαμηλότερη τιμή 650,50 € σε 2 καταστήματα\./);
-  });
-  it('categories and fixed pages get a file, a model without offers does not', () => {
+  it('categories and fixed pages get a file, models do not', () => {
     for (const p of ['gpu', 'monitor', 'builder', 'deals', 'guide', 'privacy', 'terms']) expect(pages[`${p}/index.html`]).toContain(`href="https://piofthina.gr/${p}"`);
     expect(pages['deals/index.html']).toContain('<title>Προσφορές τώρα — PioFthina</title>');
     expect(pages['guide/index.html']).toContain('<title>Οδηγός βήμα-βήμα — PioFthina</title>');
     expect(pages['terms/index.html']).toContain('<title>Όροι χρήσης — PioFthina</title>');
-    expect(pages['gpu/gone/index.html']).toBeUndefined();
+    expect(Object.keys(pages).filter((p) => p.split('/').length > 2)).toEqual([]);
     expect(pages['gpu/index.html']).not.toContain(index.match(/<title>[^<]*<\/title>/)![0]);
+  });
+  it('/search and /compare are index.html as it is: the bytes the Worker served', () => {
+    expect(pages['search/index.html']).toBe(index);
+    expect(pages['compare/index.html']).toBe(index);
   });
   it('/list is a page of its own and noindex; no other page is', () => {
     expect(pages['list/index.html']).toContain('<title>Η λίστα μου — PioFthina</title>');
     expect(pages['list/index.html']).toContain('<meta name="robots" content="noindex" />');
-    for (const p of ['deals', 'guide', 'gpu', 'privacy', 'terms', 'gpu/rtx-5070-12gb']) expect(pages[`${p}/index.html`]).not.toContain('name="robots"');
+    for (const p of ['deals', 'guide', 'gpu', 'privacy', 'terms']) expect(pages[`${p}/index.html`]).not.toContain('name="robots"');
   });
   it('the rest of index.html is unchanged: same scripts, same length apart from the head values', () => {
     const html = pages['gpu/index.html'];
@@ -43,5 +38,31 @@ describe('per-address pages', () => {
   });
   it('a missing tag in index.html is an error, not a silent skip', () => {
     expect(() => withMeta(index.replace('property="og:url"', 'property="og:x"'), { title: 't', description: 'd', canonical: 'c' })).toThrow(/og:url/);
+  });
+});
+
+describe('model pages', () => {
+  const chunk = { models: { a: { chip: 'RTX 5070 12GB', slug: 'rtx-5070-12gb', listings: [{ price: 650.5, source: 'skroutz' }] }, gone: { chip: 'Gone', slug: 'gone', listings: [] } } } as unknown as ModelChunk;
+
+  it('one file per model with a listing, with its own title and canonical address', () => {
+    const pages = productPages(readFileSync('index.html', 'utf8'), 'gpu', [chunk]);
+    expect(pages.map(([file]) => file)).toEqual(['gpu/rtx-5070-12gb.html']);
+    expect(pages[0][1]).toContain('<title>RTX 5070 12GB — Τιμές Καρτών Γραφικών — PioFthina</title>');
+    expect(pages[0][1]).toContain('<link rel="canonical" href="https://piofthina.gr/gpu/rtx-5070-12gb" />');
+  });
+
+  // A category on an extra Worker also needs the main site's fallback and that Worker's config.
+  it('every split category has a fallback rewrite and a wrangler config naming its route', () => {
+    const redirects = readFileSync('public/_redirects', 'utf8').replace(/\r\n/g, '\n').split('\n');
+    const split = Object.values(PAGE_GROUPS).flat();
+    expect(redirects.filter((l) => l && !l.startsWith('#')).sort()).toEqual(split.map((c) => `/${c}/* / 200`).sort());
+    for (const [group, cats] of Object.entries(PAGE_GROUPS)) {
+      const config = readFileSync(`wrangler.${group}.jsonc`, 'utf8');
+      expect(config).toContain(`"directory": "./dist-pages/${group}"`);
+      for (const c of cats) {
+        expect(CATEGORY_LIST).toContain(c);
+        expect(config).toContain(`/${c}/*`);
+      }
+    }
   });
 });

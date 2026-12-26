@@ -1,0 +1,25 @@
+# Cloudflare copy of vercel.json "headers" (tests/unit/securityHeaders.test.ts keeps them equal).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-Fq0rUidxsLV1WrrQNbBH0SX10fNskQ4ucCIkhMi/Zr4=' 'sha256-y7puL1pCltgBxmOEjfJrIlfbW1xjJ7XLEhOvYK3pTfA=' 'sha256-VYgVP3e1d5IEN7nz/ulOdKOU8gRqVNsdmkZa4ctrhCc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://teoampatzis.github.io; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=63072000
+
+/version.json
+  Cache-Control: no-store
+
+# One hour, not a year: these headers also go on a 404, and a missing script must not stay cached.
+/assets/*
+  Cache-Control: public, max-age=3600
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+# The workers.dev trial copy stays out of search engines.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

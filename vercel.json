@@ -2,17 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "v2": false
+      "v2": false,
+      "main": false
     }
   },
   "rewrites": [
     {
       "source": "/:page(gpu|cpu|mobo|ram|storage|psu|case|fan|cooler|monitor|mouse|headphones|mousepad|laptops|builder|parts|compare|search|deals|list|guide|about|contact|privacy|how-prices|terms)",
       "destination": "/index.html"
-    },
-    {
-      "source": "/img/:path*",
-      "destination": "https://teoampatzis.github.io/PioFthina-Images/img/:path*"
     }
   ],
   "headers": [
@@ -21,7 +18,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-Fq0rUidxsLV1WrrQNbBH0SX10fNskQ4ucCIkhMi/Zr4=' 'sha256-VYgVP3e1d5IEN7nz/ulOdKOU8gRqVNsdmkZa4ctrhCc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-Fq0rUidxsLV1WrrQNbBH0SX10fNskQ4ucCIkhMi/Zr4=' 'sha256-y7puL1pCltgBxmOEjfJrIlfbW1xjJ7XLEhOvYK3pTfA=' 'sha256-VYgVP3e1d5IEN7nz/ulOdKOU8gRqVNsdmkZa4ctrhCc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://teoampatzis.github.io; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         },
         {
           "key": "X-Content-Type-Options",
@@ -65,19 +62,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300, stale-while-revalidate=3600"
-        }
-      ]
-    },
-    {
-      "source": "/img/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
-        },
-        {
-          "key": "CDN-Cache-Control",
-          "value": "max-age=86400"
         }
       ]
     }

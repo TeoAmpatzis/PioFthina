@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { onBackdrop } from '../../lib/backdrop';
 import { CATEGORY_LIST } from '../../lib/routes';
 import { formatPrice } from '../../lib/format';
-import { fill, tr, useLang } from '../../lib/i18n';
+import { fill, T, tr, useLang } from '../../lib/i18n';
 import { productImage } from '../../lib/images';
 import { allFresh, exportList, LIST_MAX, parseListFile, useMyList, type ListItem, type MergeResult } from '../../lib/myList';
 import { showToast } from '../../lib/toast';
@@ -34,11 +34,19 @@ import './mylist.css';
 /** Every row, loaded or not, has this much room (a name on two lines, the price block, the change line): CLS 0. */
 const ROW = 'ui-card flex min-h-[9.5rem] items-start gap-3 p-3';
 
+/** A row's name: the loaded one, else the one saved with it. Without either it says it is loading (never the address's
+ *  words), and only a product that is gone or failed falls back to them. `name` is for button labels. */
+function nameOf(item: Pick<ListItem, 'cat' | 'slug'>, saved: ListItem | undefined, loaded: Loaded | undefined, loading: string) {
+  const known = loaded?.status === 'ok' ? loaded.entry.chip : saved?.name;
+  const name = known ?? item.slug.replace(/-/g, ' ');
+  return { name, shown: known ?? (loaded ? name : loading) };
+}
+
 /** Also the home page's "Your list" rows (shell/HomeSections.tsx). */
 export function Row({ item, saved, loaded, onRemove }: { item: Pick<ListItem, 'cat' | 'slug'>; saved?: ListItem; loaded?: Loaded; onRemove?: () => void }) {
   const lang = useLang();
   const entry = loaded?.status === 'ok' ? loaded.entry : null;
-  const name = entry?.chip ?? item.slug.replace(/-/g, ' ');
+  const { name, shown } = nameOf(item, saved, loaded, tr(lang, T.loading));
   const change = saved && loaded?.status === 'ok' ? fall(saved, loaded.price) : null;
   const diff = fill(tr(lang, (change ?? 0) > 0 ? LIST.down : LIST.up), { price: formatPrice(Math.abs(change ?? 0) / 100, lang) });
   return (
@@ -47,7 +55,7 @@ export function Row({ item, saved, loaded, onRemove }: { item: Pick<ListItem, 'c
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="text-xs font-semibold uppercase tracking-wide text-muted">{tr(lang, CATS[item.cat].one ?? CATS[item.cat].name)}</span>
         <a href={href.model(item.cat, entry?.slug ?? item.slug)} className="line-clamp-2 min-h-10 font-semibold leading-5 text-fg [overflow-wrap:anywhere] hover:text-accent">
-          {name}
+          {shown}
         </a>
         {!loaded && <span className="ui-skeleton h-6 w-24" aria-hidden="true" />}
         {entry && <PriceBlock headline={headlinePrice(entry.listings)!} size="md" />}
@@ -74,10 +82,10 @@ function Item({ item, saved, loaded, onRemove, mine, pick }: { item: Pick<ListIt
   // Removing fades the row out first (180 ms), then removes it; Undo cannot start before it is gone.
   const { leaving, close: remove } = useLeave(() => onRemove?.());
   const entry = loaded?.status === 'ok' ? loaded.entry : null;
-  const name = entry?.chip ?? item.slug.replace(/-/g, ' ');
+  const { name, shown } = nameOf(item, saved, loaded, tr(lang, T.loading));
   const change = saved && loaded?.status === 'ok' ? fall(saved, loaded.price) : null;
   const pct = change && saved ? Math.round((Math.abs(change) / Math.round(saved.savedPrice * 100)) * 100) : 0;
-  const since = saved && loaded?.status === 'ok' ? [saved.savedPrice, ...loaded.entry.history.filter((p) => p.d > saved.savedAt).map((p) => p.min), loaded.price] : null;
+  const since = saved && saved.savedPrice > 0 && loaded?.status === 'ok' ? [saved.savedPrice, ...loaded.entry.history.filter((p) => p.d > saved.savedAt).map((p) => p.min), loaded.price] : null;
   const date = saved ? new Date(saved.savedAt).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-IE', { day: 'numeric', month: 'short' }) : '';
   const link = href.model(item.cat, entry?.slug ?? item.slug);
   return (
@@ -90,7 +98,7 @@ function Item({ item, saved, loaded, onRemove, mine, pick }: { item: Pick<ListIt
       <span className="list-photo"><Photo image={entry ? productImage(item.cat, entry.key, entry.photo) : null} size="md" icon={CATS[item.cat].icon} alt="" /></span>
       <span className="list-head">
         <span className="list-cat">{tr(lang, CATS[item.cat].one ?? CATS[item.cat].name)}</span>
-        <a className="list-name" href={link}>{name}</a>
+        <a className="list-name" href={link}>{shown}</a>
         {mine && <span className="list-note">{tr(lang, PAGE_LIST.inYours)}</span>}
         {saved && (
           <span className="list-saved num">
@@ -264,24 +272,33 @@ export default function MyListPage() {
   const loading = (shared ?? []).some((r) => !get(r));
   const resolved = (shared ?? []).flatMap((r) => {
     const l = get(r);
-    return l?.status === 'ok' ? [{ cat: r.cat, slug: l.entry.slug, savedPrice: l.price }] : [];
+    return l?.status === 'ok' ? [{ cat: r.cat, slug: l.entry.slug, savedPrice: l.price, name: l.entry.chip }] : [];
   });
   const missing = resolved.filter((r, i) => !has(r.cat, r.slug) && resolved.findIndex((x) => x.cat === r.cat && x.slug === r.slug) === i);
-  const addThem = () => {
+  // Pressed before the prices are in: the click is kept (for this link) and runs when they arrive.
+  const [queued, setQueued] = useState<string | null>(null);
+  if (queued !== null && queued !== query) setQueued(null); // left the link: Back to it must not add again
+  const waiting = loading && queued === query;
+  const addNow = () => {
     add(missing);
     navigate('/list');
   };
+  const addThem = () => (loading ? setQueued(query) : addNow());
+  useEffect(() => {
+    if (queued === query && !loading && missing.length) addNow(); // nothing loaded: stay, the rows say why
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once, when the last price arrives
+  }, [queued, query, loading]);
 
   // What each saved item did since it was saved (cents, > 0 = cheaper); null until it has loaded.
   const changeOf = (i: ListItem) => { const l = get(i); return l?.status === 'ok' ? fall(i, l.price) : null; };
   const allLoaded = items.every((i) => get(i));
   const fell = items.filter((i) => (changeOf(i) ?? 0) > 0);
   const most = fell.reduce<ListItem | null>((m, i) => (!m || changeOf(i)! / i.savedPrice > changeOf(m)! / m.savedPrice ? i : m), null);
-  const mostName = most ? (() => { const l = get(most); return l?.status === 'ok' ? l.entry.chip : most.slug; })() : '';
+  const mostName = most ? (() => { const l = get(most); return l?.status === 'ok' ? l.entry.chip : most.name ?? most.slug; })() : '';
   const priceOf = (i: ListItem) => { const l = get(i); return l?.status === 'ok' ? l.price : Infinity; };
   // Unloaded or gone items sort last (±Infinity); comparing, not subtracting, so two of them tie instead of giving NaN.
   const cmp = (x: number, y: number) => (x === y ? 0 : x < y ? -1 : 1);
-  const fallPct = (i: ListItem) => { const c = changeOf(i); return c == null ? -Infinity : c / i.savedPrice; };
+  const fallPct = (i: ListItem) => { const c = changeOf(i); return c == null ? -Infinity : c / (i.savedPrice || 1); };
   const shown = shared
     ? rows
     : (onlyFell ? fell : items).slice().sort((a, b) => (order === 'fall' ? cmp(fallPct(b), fallPct(a)) : order === 'cheap' ? cmp(priceOf(a), priceOf(b)) : 0));
@@ -369,7 +386,7 @@ export default function MyListPage() {
         <div className="list-shared ui-gt">
           <p><Info className="h-4 w-4 shrink-0" aria-hidden="true" />{tr(lang, LIST.shared)}</p>
           <div className="list-shared-actions">
-            <Button variant="primary" icon={Heart} className="tap" disabled={loading || missing.length === 0} onClick={addThem}>{tr(lang, LIST.addThem)}</Button>
+            <Button variant="primary" icon={Heart} className="tap" disabled={waiting || (!loading && missing.length === 0)} aria-busy={waiting || undefined} onClick={addThem}>{tr(lang, waiting ? T.loading : LIST.addThem)}</Button>
             <a className="ui-btn ui-btn--secondary tap" href="/list">{tr(lang, LIST.mine)}</a>
             {missing.length > LIST_MAX - items.length && <span className="list-muted">{fill(tr(lang, LIST.full), { n: Math.max(LIST_MAX - items.length, 0) })}</span>}
           </div>
@@ -430,7 +447,7 @@ export default function MyListPage() {
                   <ul className="list-items">
                     {shown.map((r) => {
                       const saved = shared ? undefined : items.find((i) => i.cat === r.cat && i.slug === r.slug);
-                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} mine={!!shared && (has(r.cat, r.slug) || has(r.cat, (() => { const l = get(r); return l?.status === 'ok' ? l.entry.slug : r.slug; })()))} pick={saved ? { checked: ticked.has(keyOf(r)), onToggle: () => toggle(r) } : undefined} onRemove={saved ? () => { const l = get(r); const name = l?.status === 'ok' ? l.entry.chip : r.slug.replace(/-/g, ' '); showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved)); } : undefined} />;
+                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} mine={!!shared && (has(r.cat, r.slug) || has(r.cat, (() => { const l = get(r); return l?.status === 'ok' ? l.entry.slug : r.slug; })()))} pick={saved ? { checked: ticked.has(keyOf(r)), onToggle: () => toggle(r) } : undefined} onRemove={saved ? () => { const l = get(r); const { name } = nameOf(r, saved, l, ''); showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved)); } : undefined} />;
                     })}
                   </ul>
                 </section>

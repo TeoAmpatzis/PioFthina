@@ -1,6 +1,6 @@
 // The product page's full specs (ui/specs.ts's spec line has the shared helpers). Its own module so the product
 // page loads it with the specs section, after the first paint (the spec line stays in the page's first script).
-import { tr, type Lang } from '../lib/i18n';
+import { tr, type Lang, type Text } from '../lib/i18n';
 import { GROUP_NAMES, HEADPHONES_TYPE, LAPTOP_OS, MOUSE_CONNECTION, laptopCpuName, mouseConnection, padSize } from '../lib/categoryRules';
 import type {
   Category,
@@ -35,6 +35,17 @@ export interface SpecGroup {
 type Row = [SpecGroupId, string, string | null | undefined, string?]; // group, label, value, tag ("estimate")
 type Estimate = { min: number; max: number } | null | undefined;
 
+// Values the shops' pages state in Greek (case radiator mounts, monitor features); any other word is shown as it is.
+const SHOP_WORDS: Record<string, Text> = {
+  Άνω: { el: 'Άνω', en: 'Top' },
+  Μπροστά: { el: 'Μπροστά', en: 'Front' },
+  Πίσω: { el: 'Πίσω', en: 'Rear' },
+  Κάτω: { el: 'Κάτω', en: 'Bottom' },
+  Πλάι: { el: 'Πλάι', en: 'Side' },
+  'Ενσωματωμένα Ηχεία': { el: 'Ενσωματωμένα Ηχεία', en: 'Built-in speakers' },
+  'Ενσωματωμένη Κάμερα': { el: 'Ενσωματωμένη Κάμερα', en: 'Built-in camera' },
+};
+const shopWords = (lang: Lang, words: string[]) => words.map((v) => tr(lang, SHOP_WORDS[v] ?? v)).join(', ');
 const cnt = (n: number | null) => (n == null ? null : String(n));
 const yesNo = (lang: Lang, v: boolean | null | undefined) => (v == null ? null : v ? w(lang, 'Ναι', 'Yes') : w(lang, 'Όχι', 'No'));
 const POS = { front: ['μπροστά', 'front'], rear: ['πίσω', 'rear'], top: ['πάνω', 'top'], bottom: ['κάτω', 'bottom'], side: ['πλάι', 'side'] } as const;
@@ -284,6 +295,8 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
     const posName = (p: keyof typeof POS | null) => (p ? w(lang, POS[p][0], POS[p][1]) : null);
     const fansText = fans?.map((f) => [`${f.n} ×${f.size ? ` ${f.size} mm` : ''}`, posName(f.pos)].filter(Boolean).join(' ')).join(', ');
     const radText = rads?.map((r) => `${posName(r.pos)} ${r.sizes.join('/')} mm`).join(', ');
+    // '-' is a shop page's empty cell, not a mount.
+    const mounts = pick(ls, (l) => (l.radiatorMounts === '-' ? null : l.radiatorMounts));
     return [
       ['general', w(lang, 'Μέγεθος', 'Size'), size && size !== 'Άλλο' ? size : null],
       ['general', w(lang, 'Παράθυρο', 'Window'), yesNo(lang, pick(ls, (l) => l.window))],
@@ -293,7 +306,7 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
       ['dimensions', w(lang, 'Μέγιστη κάρτα γραφικών', 'Longest graphics card'), mm(lang, pick(ls, (l) => l.gpuMaxMm))],
       ['dimensions', w(lang, 'Μέγιστη ψύκτρα CPU', 'Tallest CPU cooler'), mm(lang, pick(ls, (l) => l.coolerMaxMm))],
       ['connections', w(lang, 'Θέσεις ανεμιστήρων', 'Fan positions'), slots == null ? null : String(slots)],
-      ['connections', w(lang, 'Θέσεις ψυγείου', 'Radiator mounts'), radText ?? pick(ls, (l) => l.radiatorMounts)],
+      ['connections', w(lang, 'Θέσεις ψυγείου', 'Radiator mounts'), radText ?? (mounts ? shopWords(lang, mounts.split(', ')) : null)],
     ];
   },
   fan: (raw, lang) => {
@@ -343,7 +356,7 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
     const [width, widthTag] = both((l) => l.width, (l) => l.pgWidth);
     const [hz, hzTag] = both((l) => l.hz, (l) => l.pgHz);
     const [panel, panelTag] = both((l) => l.panel as string | null, (l) => l.pgPanel);
-    const list = (get: (l: MonitorListing) => string[] | null | undefined) => pick(ls, (l) => get(l)?.join(', '));
+    const list = (get: (l: MonitorListing) => string[] | null | undefined) => pick(ls, (l) => { const v = get(l); return v && shopWords(lang, v); });
     const ms = pick(ls, (l) => l.pgResponseMs);
     const nits = pick(ls, (l) => l.pgNits);
     const contrast = pick(ls, (l) => l.pgContrast);

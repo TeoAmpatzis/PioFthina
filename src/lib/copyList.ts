@@ -24,7 +24,13 @@ export const ownTitle = (title: string | undefined): string => (title ?? '').spl
 /** The line's name: the PSU's maker + model with its specs; else the title of the listing used (the variant). */
 export function lineTitle(r: ResolvedLine, lang: Lang): string {
   if (r.requestedOffer && r.status !== 'chosen') return `${r.model.chip} (${r.requestedOffer})`;
-  if (r.line === 'psu') return `${r.model.chip} · ${psuText(r.offer as PsuListing, lang)}`;
+  if (r.line === 'psu') {
+    const p = r.offer as PsuListing;
+    // The specs state the efficiency: not twice (D8, «… 600W Bronze · 600 W · 80+ Bronze»).
+    const tail = ` ${p.efficiency}`;
+    const name = p.efficiency && r.model.chip.endsWith(tail) ? r.model.chip.slice(0, -tail.length) : r.model.chip;
+    return `${name} · ${psuText(p, lang)}`;
+  }
   return ownTitle(r.offer.title) || r.model.chip;
 }
 

@@ -11,7 +11,7 @@ const { applyFilters, defaultFilters, allTimeLow, saleOf } = await import(src('l
 const { listFile, builderFiles, mergeTwins, reduceHistory } = await import(src('lib/derive.ts'));
 const { implausibleDips, isDipPrice, sharedImportedDays, sharedImportedLows, importGlitches, untrustedPoints, withoutSharedLow } = await import(src('lib/dips.ts'));
 const { fromColumns, decodeHist, decodePhotos } = await import(src('lib/columns.ts'));
-const { productImage } = await import(src('lib/images.ts'));
+const { IMG_BASE, productImage } = await import(src('lib/images.ts'));
 const { createHash } = await import('node:crypto');
 // v1's rules (rate, buildNotes) live in a frozen test-only copy since step 5 task 9.
 const B = await import(pathToFileURL(join(ROOT, 'tests/compat/v1-rules.ts')).href);
@@ -153,7 +153,7 @@ for (const cat of CATEGORY_IDS) {
           JSON.stringify(x.bestTotal?.id) === JSON.stringify(y.bestTotal?.id) &&
           weekChange(newHist[x.key], x.cheapest.price) === weekChange(reduced[y.key], y.cheapest.price);
         if (!same) fail(`${cat} day+${day} #${i} ${x.key} / ${y.key}`);
-        const oldPhoto = hasId(sha(x.key)) ? `/img/${cat}/${sha(x.key)}` : null;
+        const oldPhoto = hasId(sha(x.key)) ? `${IMG_BASE}${cat}/${sha(x.key)}` : null;
         if ((productImage(cat, y.key, photos.has(y.key))?.src ?? null) !== oldPhoto) fail(`${cat} photo ${y.key}`);
         compared++;
       }

@@ -145,7 +145,8 @@ export function homeFile(latest: Partial<Record<Category, Latest>>, chunks: Part
     }
     const parts = Object.fromEntries(Object.entries(build.parts).map(([s, key]) => [s, { key }]));
     const [kind, res] = use.split('-') as [UseKind, Res | undefined];
-    const href = encodeShare({ parts, fanQty: build.fanQty, use: kind, res, budget }, labels);
+    // D2: the builder opens with the amount the card shows (rounded up to 5), not the preset the build was picked at.
+    const href = encodeShare({ parts, fanQty: build.fanQty, use: kind, res, budget: Math.ceil(build.total / 5) * 5 }, labels);
     const gpu = picked.gpu;
     const tier = kind === 'gaming' && res && gpu ? { chip: gpu.chip, vram: Number(gpu.vram) || undefined, res } : null;
     return { use, available: true, parts: build.parts, short: shortOf(picked), tier, total: build.total, href };

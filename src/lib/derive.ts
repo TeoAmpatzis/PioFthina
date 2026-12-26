@@ -136,6 +136,30 @@ export function toColumns(listings: object[], skip: Set<string> = DETAIL_ONLY): 
 const shiftDay = (day: string, days: number) => new Date(Date.parse(`${day}T00:00:00Z`) + days * 864e5).toISOString().slice(0, 10);
 
 /**
+ * QA A13: the newest day's point keeps the lowest price any scrape of that day saw, also one that no listing has any
+ * more (the offer left, or sanity.ts hides it). For the site it becomes the cheapest price listed now, so "Today", the
+ * usual-price percentage, the chart and the lows agree with the page. `listings` = what the build shows; the stored
+ * history.json is not changed, so earlier days keep what was recorded.
+ */
+export function withCurrentToday<L extends { price: number; source: string }>(history: History, listings: L[], modelKey: (l: L) => string): History {
+  const cheapest = new Map<string, L>();
+  for (const l of listings) {
+    const k = modelKey(l);
+    const c = cheapest.get(k);
+    if (!c || l.price < c.price) cheapest.set(k, l);
+  }
+  let newest = '';
+  for (const k of cheapest.keys()) for (const p of history[k] ?? []) if (p.d > newest) newest = p.d;
+  const out: History = { ...history };
+  for (const [k, l] of cheapest) {
+    const points = history[k];
+    const i = points?.findIndex((p) => p.d === newest && p.min !== l.price) ?? -1;
+    if (i >= 0) out[k] = points!.map((p, n) => (n === i ? { d: newest, min: l.price, source: l.source as HistoryPoint['source'] } : p));
+  }
+  return out;
+}
+
+/**
  * The daily lows the table needs from a model's history, chosen so that `allTimeLow` and the week
  * change (the catalogue rows) give exactly the same result as with the full history on the build day and the
  * day after (a build follows each data commit, up to 4 a day): the first point (start of the history), the lowest point

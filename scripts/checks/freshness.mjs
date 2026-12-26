@@ -1,7 +1,7 @@
 // Audit 2026-11-10, P2-006: fails when the live site's prices are old, so a stopped scrape is noticed within hours
 // (GitHub emails the owner when a scheduled workflow fails). One request, read only.
 //   node scripts/checks/freshness.mjs [site]      MAX_HOURS (optional) = one limit for every source; 30 h for every source
-const site = process.argv[2] || 'https://gpu-prices-gr.vercel.app';
+const site = process.argv[2] || 'https://piofthina.gr';
 // Skroutz runs about twice a day; the other sources every 6 h on paper, but GitHub drops scheduled runs and they share a concurrency queue (median gap 11.9 h over 34 runs, 2026-11-29; an 18 h gap on 2026-11-30/12-01), so one missed run plus one failed source run must not fail the check: 30 h for all.
 const OVERRIDE = Number(process.env.MAX_HOURS) || null;
 export const LIMITS = OVERRIDE ? { default: OVERRIDE, skroutz: OVERRIDE } : { skroutz: 30, default: 30 };

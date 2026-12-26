@@ -46,7 +46,8 @@ const example = (t: { el: string; en: string }, key: string, value: string) => (
 const declared = example(DEAL.declaredHelp, '{source}', 'Skroutz');
 const usualBelow = example(PRODUCT.usualBelow, '{n}', '12');
 const compareSite = { el: 'σύγκριση τιμών', en: 'price comparison' };
-const every6 = { el: 'περίπου 3 φορές τη μέρα (κάθε 5–8 ώρες)', en: 'about 3 times a day (every 5–8 hours)' };
+// The one statement of the update frequency: the scrape workflows' gate (5 h, woken every 2 h) lets at most 4 runs a day through; measured about 3.
+const updates = { el: 'περίπου 3 φορές τη μέρα (συνήθως κάθε 6–10 ώρες)', en: 'about 3 times a day (usually every 6–10 hours)' };
 const keep = { el: 'μέχρι τη διαγραφή του από τον χρήστη', en: 'until deleted by the user' };
 const contactSide = (title: Text, text: Text, link: Text) => ({ title, text, link, href: '/contact' });
 
@@ -65,13 +66,13 @@ export const HOW_PRICES: InfoPageContent = {
       table: {
         head: [{ el: 'Πηγή', en: 'Source' }, { el: 'Είδος', en: 'Type' }, { el: 'Ενημέρωση', en: 'Updated' }],
         rows: [
-          ['[Skroutz](https://www.skroutz.gr)', compareSite, every6],
-          ['[BestPrice](https://www.bestprice.gr)', compareSite, every6],
-          ['[Shopflix](https://shopflix.gr)', 'marketplace', every6],
-          ['[e-shop.gr](https://www.e-shop.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
-          ['[Plaisio](https://www.plaisio.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
-          ['[PowerPC.gr](https://powerpc.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
-          ['[Kotsovolos](https://www.kotsovolos.gr)', { el: 'κατάστημα (laptops)', en: 'shop (laptops)' }, every6],
+          ['[Skroutz](https://www.skroutz.gr)', compareSite, updates],
+          ['[BestPrice](https://www.bestprice.gr)', compareSite, updates],
+          ['[Shopflix](https://shopflix.gr)', 'marketplace', updates],
+          ['[e-shop.gr](https://www.e-shop.gr)', { el: 'κατάστημα', en: 'shop' }, updates],
+          ['[Plaisio](https://www.plaisio.gr)', { el: 'κατάστημα', en: 'shop' }, updates],
+          ['[PowerPC.gr](https://powerpc.gr)', { el: 'κατάστημα', en: 'shop' }, updates],
+          ['[Kotsovolos](https://www.kotsovolos.gr)', { el: 'κατάστημα (laptops)', en: 'shop (laptops)' }, updates],
         ].map((r) => r.map((c) => (typeof c === 'string' ? { el: c, en: c } : c))),
       },
     },
@@ -87,8 +88,8 @@ export const HOW_PRICES: InfoPageContent = {
       ],
       bullets: [
         {
-          el: `Όταν τα μεταφορικά του καταστήματος είναι γνωστά, η μεγάλη τιμή είναι η «${PRICE.finalPrice.el}» (τιμή προϊόντος + μεταφορικά). Από κάτω εμφανίζονται χωριστά η τιμή προϊόντος και τα μεταφορικά.`,
-          en: `When the shipping of that offer is known, the big price is the "${PRICE.finalPrice.en}" (product price + shipping). Below it the product price and the shipping are shown separately.`,
+          el: `Όταν τα μεταφορικά του καταστήματος είναι γνωστά, η μεγάλη τιμή είναι η «${PRICE.finalPrice.el}» (τιμή προϊόντος + μεταφορικά). Από κάτω εμφανίζονται χωριστά η τιμή προϊόντος και τα μεταφορικά· όταν η μεταφορά είναι δωρεάν, αναγράφεται μόνο αυτό.`,
+          en: `When the shipping of that offer is known, the big price is the "${PRICE.finalPrice.en}" (product price + shipping). Below it the product price and the shipping are shown separately; when shipping is free, only that is stated.`,
         },
         {
           el: `Όταν δεν είναι γνωστά, εμφανίζεται η τιμή προϊόντος με «${PRICE.plusShipping.el}». Δεν αναγράφεται τίμημα άλλου καταστήματος: κάθε ποσό που εμφανίζεται ανήκει στο ίδιο κατάστημα.`,
@@ -218,8 +219,8 @@ export const HOW_PRICES: InfoPageContent = {
       mark: 'dot',
       bullets: [
         {
-          el: '2026-12-05: ένας κανόνας φρεσκάδας για κάθε πηγή (κεντρική, υποσέλιδο, «Προσφορές», PC Builder): η ηλικία μιας πηγής είναι η παλαιότερη ανάγνωσή της σε όλες τις κατηγορίες· η ανανέωση περιγράφεται ως «έως 4 φορές τη μέρα (συνήθως κάθε 6–12 ώρες)».',
-          en: '2026-12-05: one freshness rule for every source (home, footer, Deals, PC Builder): the age of a source is its oldest read across the categories; the refresh is described as "up to 4 times a day (usually every 6–12 hours)".',
+          el: '2026-12-05: ένας κανόνας φρεσκάδας για κάθε πηγή (κεντρική, υποσέλιδο, «Προσφορές», PC Builder): η ηλικία μιας πηγής είναι η παλαιότερη ανάγνωσή της σε όλες τις κατηγορίες.',
+          en: '2026-12-05: one freshness rule for every source (home, footer, Deals, PC Builder): the age of a source is its oldest read across the categories.',
         },
         {
           el: `2026-11-29: ένας κανόνας για την «${DEAL_NAME.confirmed.el}»: όχι πτώση πάνω από ${HOME_MAX_DROP}% πουθενά, τουλάχιστον ${MIN_SHOPS} πηγές στο προϊόν και τουλάχιστον ${CONFIRMED_MIN_DAYS} ημέρες δικού μας ιστορικού.`,
@@ -415,17 +416,17 @@ export const PRIVACY: InfoPageContent = {
       heading: { el: 'Φιλοξενία', en: 'Hosting' },
       paragraphs: [
         {
-          el: '**Φιλοξενία (Vercel Inc.)**: κατά την πρόσβαση στον ιστότοπο, ο πάροχος φιλοξενίας καταγράφει τεχνικά δεδομένα, ιδίως τη διεύθυνση IP, τον τύπο του προγράμματος περιήγησης, την ώρα και τη σελίδα που ζητήθηκε, για την παράδοση του περιεχομένου και την ασφάλεια των συστημάτων. Η Vercel δύναται να επεξεργάζεται δεδομένα εκτός ΕΕ βάσει του EU-US Data Privacy Framework ή τυποποιημένων συμβατικών ρητρών. Νομική βάση: έννομο συμφέρον (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ). Ο ιστότοπος δεν τηρεί δικό του αρχείο επισκέψεων· η διάρκεια τήρησης των δεδομένων από τη Vercel ορίζεται στην [πολιτική απορρήτου της](https://vercel.com/legal/privacy-policy).',
-          en: '**Hosting (Vercel Inc.)**: when the website is accessed, the hosting provider records technical data, in particular the IP address, browser type, time and requested page, in order to deliver the content and secure its systems. Vercel may process data outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Legal basis: legitimate interest (Art. 6(1)(f) GDPR). The website keeps no log of visits of its own; the period for which Vercel retains the data is set out in its [privacy notice](https://vercel.com/legal/privacy-policy).',
+          el: '**Φιλοξενία (Cloudflare, Inc.)**: κατά την πρόσβαση στον ιστότοπο, ο πάροχος φιλοξενίας καταγράφει τεχνικά δεδομένα, ιδίως τη διεύθυνση IP, τον τύπο του προγράμματος περιήγησης, την ώρα και τη σελίδα που ζητήθηκε, για την παράδοση του περιεχομένου και την ασφάλεια των συστημάτων. Η Cloudflare δύναται να επεξεργάζεται δεδομένα εκτός ΕΕ βάσει του EU-US Data Privacy Framework ή τυποποιημένων συμβατικών ρητρών. Νομική βάση: έννομο συμφέρον (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ). Ο ιστότοπος δεν τηρεί δικό του αρχείο επισκέψεων· η διάρκεια τήρησης των δεδομένων από την Cloudflare ορίζεται στην [πολιτική απορρήτου της](https://www.cloudflare.com/privacypolicy/).',
+          en: '**Hosting (Cloudflare, Inc.)**: when the website is accessed, the hosting provider records technical data, in particular the IP address, browser type, time and requested page, in order to deliver the content and secure its systems. Cloudflare may process data outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Legal basis: legitimate interest (Art. 6(1)(f) GDPR). The website keeps no log of visits of its own; the period for which Cloudflare retains the data is set out in its [privacy notice](https://www.cloudflare.com/privacypolicy/).',
         },
         {
-          el: 'Οι φωτογραφίες προϊόντων διατίθενται μέσω της διεύθυνσης του ιστότοπου, αλλά αποθηκεύονται στο GitHub Pages (GitHub Inc.). Όταν μια φωτογραφία δεν βρίσκεται στην προσωρινή μνήμη (cache) του παρόχου φιλοξενίας, το αίτημα προωθείται στο GitHub, το οποίο ενδέχεται να καταγράψει τεχνικά στοιχεία του αιτήματος, όπως τη διεύθυνση IP, για λόγους ασφαλείας, και να επεξεργάζεται δεδομένα εκτός ΕΕ με τις εγγυήσεις που προβλέπει η [πολιτική του](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).',
-          en: 'Product photographs are delivered through the address of the website but are stored on GitHub Pages (GitHub Inc.). When a photograph is not held in the hosting provider’s cache, the request is forwarded to GitHub, which may record technical details of the request, such as the IP address, for security purposes, and may process data outside the EU under the safeguards provided in its [policy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).',
+          el: 'Οι φωτογραφίες προϊόντων φορτώνονται απευθείας από το GitHub Pages (GitHub Inc.). Κατά τη φόρτωσή τους το πρόγραμμα περιήγησης συνδέεται με το GitHub, το οποίο ενδέχεται να καταγράψει τεχνικά στοιχεία του αιτήματος, όπως τη διεύθυνση IP, για λόγους ασφαλείας, και να επεξεργάζεται δεδομένα εκτός ΕΕ με τις εγγυήσεις που προβλέπει η [πολιτική του](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Νομική βάση: έννομο συμφέρον (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ).',
+          en: 'Product photographs are loaded directly from GitHub Pages (GitHub Inc.). While they load, the browser connects to GitHub, which may record technical details of the request, such as the IP address, for security purposes, and may process data outside the EU under the safeguards provided in its [policy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Legal basis: legitimate interest (Art. 6(1)(f) GDPR).',
         },
       ],
       note: {
-        el: 'Οι γραμματοσειρές και τα αρχεία του ιστότοπου φορτώνονται από τη διεύθυνση του ιστότοπου και όχι από τρίτους (Google, καταστήματα). Τα καταστήματα δεν λαμβάνουν πληροφορίες για τις σελίδες που επισκέπτεται ο χρήστης.',
-        en: 'The fonts and files of the website are loaded from the address of the website and not from third parties (Google, shops). The shops do not receive information about the pages the user visits.',
+        el: 'Οι γραμματοσειρές και τα αρχεία του ιστότοπου, εκτός από τις φωτογραφίες προϊόντων, φορτώνονται από τη διεύθυνση του ιστότοπου και όχι από τρίτους (Google, καταστήματα). Τα καταστήματα δεν λαμβάνουν πληροφορίες για τις σελίδες που επισκέπτεται ο χρήστης.',
+        en: 'The fonts and files of the website, except the product photographs, are loaded from the address of the website and not from third parties (Google, shops). The shops do not receive information about the pages the user visits.',
       },
     },
     {
@@ -445,20 +446,20 @@ export const PRIVACY: InfoPageContent = {
           [{ el: 'Γλώσσα `lang`', en: 'Language `lang`' }, { el: 'Ελληνικά ή αγγλικά.', en: 'Greek or English.' }, keep],
           [{ el: 'Θέμα `theme`', en: 'Theme `theme`' }, { el: 'Το θέμα που επέλεξε ο χρήστης: σκούρο, φωτεινό ή σύμφωνα με τη συσκευή.', en: 'The theme chosen by the user: dark, light or in accordance with the device.' }, keep],
           [{ el: 'Τρέχον build `pcBuild`', en: 'Current build `pcBuild`' }, {
-          el: 'Τα εξαρτήματα που έχουν επιλεγεί στο PC Builder, με τα τεχνικά στοιχεία συμβατότητας (π.χ. socket, μέγεθος, διαστάσεις).\nΕπίσης ο δεύτερος δίσκος, η ποσότητα ανεμιστήρων, τα καταστήματα που επέλεξε ο χρήστης, καθώς και η χρήση, η ανάλυση και το budget, εφόσον έχουν οριστεί. Ο σύνδεσμος κοινοποίησης ενός build περιέχει μόνο τα εξαρτήματα με τα ονόματά τους, τον δεύτερο δίσκο, την ποσότητα ανεμιστήρων, τα καταστήματα, τη χρήση, την ανάλυση και το budget, στη διεύθυνση της σελίδας (π.χ. `/builder?v=2&cpu=…`)· όπως κάθε διεύθυνση που ανοίγεται, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel).',
-          en: "The parts selected in the PC Builder, with technical details such as socket, size and dimensions.\nAlso the second drive, the number of fans, the shops chosen by the user, and the use, resolution and budget, if they have been set. A build's share link holds only the parts with their names, the second drive, the number of fans, the shops, the use, the resolution and the budget, in the page address (e.g. `/builder?v=2&cpu=…`); like any address that is opened, it appears in the hosting provider's logs (Vercel).",
+          el: 'Τα εξαρτήματα που έχουν επιλεγεί στο PC Builder, με τα τεχνικά στοιχεία συμβατότητας (π.χ. socket, μέγεθος, διαστάσεις).\nΕπίσης ο δεύτερος δίσκος, η ποσότητα ανεμιστήρων, τα καταστήματα που επέλεξε ο χρήστης, καθώς και η χρήση, η ανάλυση και το budget, εφόσον έχουν οριστεί. Ο σύνδεσμος κοινοποίησης ενός build περιέχει μόνο τα εξαρτήματα με τα ονόματά τους, τον δεύτερο δίσκο, την ποσότητα ανεμιστήρων, τα καταστήματα, τη χρήση, την ανάλυση και το budget, στη διεύθυνση της σελίδας (π.χ. `/builder?v=2&cpu=…`)· όπως κάθε διεύθυνση που ανοίγεται, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Cloudflare).',
+          en: "The parts selected in the PC Builder, with technical details such as socket, size and dimensions.\nAlso the second drive, the number of fans, the shops chosen by the user, and the use, resolution and budget, if they have been set. A build's share link holds only the parts with their names, the second drive, the number of fans, the shops, the use, the resolution and the budget, in the page address (e.g. `/builder?v=2&cpu=…`); like any address that is opened, it appears in the hosting provider's logs (Cloudflare).",
           }, keep],
           [{ el: 'Αποθηκευμένα builds `pcBuilds`', en: 'Saved builds `pcBuilds`' }, {
           el: 'Τα builds που αποθηκεύονται με όνομα (έως 30): για καθένα το όνομα, τα εξαρτήματα όπως στο `pcBuild` και η ώρα της τελευταίας αλλαγής, καθώς και ποιο είναι ανοιχτό.\nΠαραμένουν μόνο στο πρόγραμμα περιήγησης· διαγράφονται με τον καθαρισμό των δεδομένων του ιστότοπου από το πρόγραμμα περιήγησης.',
           en: "The builds saved under a name (up to 30): for each, its name, the parts as in `pcBuild` and the time of the last change, and which one is open.\nThey remain only in the browser; clearing the data of the website in the browser deletes them.",
           }, keep],
           [{ el: 'Σύγκριση `pfCompare:v1` (παλιότερο όνομα `bdCompare:v1`)', en: 'Comparison `pfCompare:v1` (earlier name `bdCompare:v1`)' }, {
-          el: 'Τα προϊόντα που προστέθηκαν στη σύγκριση (έως 4 ανά κατηγορία, σε έως 3 κατηγορίες) και ποια κατηγορία είναι ανοιχτή· μόνο τα ονόματα-διευθύνσεις των προϊόντων, όχι τιμές.\nΠαραμένουν μόνο στο πρόγραμμα περιήγησης· διαγράφονται με τον καθαρισμό των δεδομένων του ιστότοπου από το πρόγραμμα περιήγησης. Ο σύνδεσμος κοινοποίησης μιας σύγκρισης περιέχει μόνο αυτές τις διευθύνσεις προϊόντων, στη διεύθυνση της σελίδας (`/compare?v=1&cat=…&items=…`)· όπως κάθε διεύθυνση που ανοίγεται, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel).',
-          en: "The products added to the comparison (up to 4 per category, in up to 3 categories) and which category is open: only the products' page addresses, not prices.\nThey remain only in the browser; clearing the data of the website in the browser deletes them. A comparison's share link holds only those product addresses, in the page address (`/compare?v=1&cat=…&items=…`); like any address that is opened, it appears in the hosting provider's logs (Vercel).",
+          el: 'Τα προϊόντα που προστέθηκαν στη σύγκριση (έως 4 ανά κατηγορία, σε έως 3 κατηγορίες) και ποια κατηγορία είναι ανοιχτή· μόνο τα ονόματα-διευθύνσεις των προϊόντων, όχι τιμές.\nΠαραμένουν μόνο στο πρόγραμμα περιήγησης· διαγράφονται με τον καθαρισμό των δεδομένων του ιστότοπου από το πρόγραμμα περιήγησης. Ο σύνδεσμος κοινοποίησης μιας σύγκρισης περιέχει μόνο αυτές τις διευθύνσεις προϊόντων, στη διεύθυνση της σελίδας (`/compare?v=1&cat=…&items=…`)· όπως κάθε διεύθυνση που ανοίγεται, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Cloudflare).',
+          en: "The products added to the comparison (up to 4 per category, in up to 3 categories) and which category is open: only the products' page addresses, not prices.\nThey remain only in the browser; clearing the data of the website in the browser deletes them. A comparison's share link holds only those product addresses, in the page address (`/compare?v=1&cat=…&items=…`); like any address that is opened, it appears in the hosting provider's logs (Cloudflare).",
           }, keep],
           [{ el: 'Η λίστα μου `pfList:v1`', en: 'My list `pfList:v1`' }, {
-          el: 'Η λίστα «Η λίστα μου» (έως 50 προϊόντα): για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), η ημερομηνία αποθήκευσης και η χαμηλότερη τιμή του εκείνη την ημέρα, ώστε να εμφανίζεται η μεταβολή από τότε.\nΠαραμένει μόνο στο πρόγραμμα περιήγησης· διαγράφεται με τον καθαρισμό των δεδομένων του ιστότοπου από το πρόγραμμα περιήγησης. Ο σύνδεσμος κοινοποίησης της λίστας περιέχει μόνο τις διευθύνσεις των προϊόντων, στη διεύθυνση της σελίδας (`/list?items=…`)· όπως κάθε διεύθυνση που ανοίγεται, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Vercel). Όποιος ανοίξει τον σύνδεσμο βλέπει τη λίστα μόνο για ανάγνωση και δεν αποθηκεύεται τίποτα στο πρόγραμμα περιήγησής του, εκτός εάν επιλέξει «Πρόσθεσέ τα στη λίστα μου».',
-          en: "The products behind \"My list\" (up to 50): for each, its page address (category and address name), the date it was saved and its lowest price that day, so that the change since then can be shown.\nIt remains only in the browser; clearing the data of the website in the browser deletes it. The list's share link holds only the products' addresses, in the page address (`/list?items=…`); like any address that is opened, it appears in the hosting provider's logs (Vercel). Whoever opens the link sees the list read-only, and nothing is saved in their browser unless they choose \"Add them to my list\".",
+          el: 'Η λίστα «Η λίστα μου» (έως 50 προϊόντα): για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), το όνομά του, η ημερομηνία αποθήκευσης και η χαμηλότερη τιμή του εκείνη την ημέρα, ώστε να εμφανίζεται η μεταβολή από τότε.\nΠαραμένει μόνο στο πρόγραμμα περιήγησης· διαγράφεται με τον καθαρισμό των δεδομένων του ιστότοπου από το πρόγραμμα περιήγησης. Ο σύνδεσμος κοινοποίησης της λίστας περιέχει μόνο τις διευθύνσεις των προϊόντων, στη διεύθυνση της σελίδας (`/list?items=…`)· όπως κάθε διεύθυνση που ανοίγεται, εμφανίζεται στα αρχεία καταγραφής της φιλοξενίας (Cloudflare). Όποιος ανοίξει τον σύνδεσμο βλέπει τη λίστα μόνο για ανάγνωση και δεν αποθηκεύεται τίποτα στο πρόγραμμα περιήγησής του, εκτός εάν επιλέξει «Πρόσθεσέ τα στη λίστα μου».',
+          en: "The products behind \"My list\" (up to 50): for each, its page address (category and address name), its name, the date it was saved and its lowest price that day, so that the change since then can be shown.\nIt remains only in the browser; clearing the data of the website in the browser deletes it. The list's share link holds only the products' addresses, in the page address (`/list?items=…`); like any address that is opened, it appears in the hosting provider's logs (Cloudflare). Whoever opens the link sees the list read-only, and nothing is saved in their browser unless they choose \"Add them to my list\".",
           }, keep],
           [{ el: 'Είδες πρόσφατα `pfRecent:v1`', en: 'Recently viewed `pfRecent:v1`' }, {
           el: '«Είδες πρόσφατα» στην αρχική: τα τελευταία 8 προϊόντα που άνοιξε ο χρήστης, για καθένα η διεύθυνση της σελίδας του (κατηγορία και όνομα-διεύθυνση), το όνομά του και η ημερομηνία· όχι τιμές.\nΠαραμένει μόνο στο πρόγραμμα περιήγησης· το κουμπί «Καθάρισε» στην αρχική το διαγράφει, όπως και ο καθαρισμός των δεδομένων του ιστότοπου από το πρόγραμμα περιήγησης.',
