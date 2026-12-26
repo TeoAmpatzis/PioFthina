@@ -5,7 +5,8 @@
 // that meet the use's minimums (useMinimums.ts) and pass the engine with the CPU; then every CPU with a tier, and for
 // gaming every card with a tier at the resolution, with the cheapest cooler (when the CPU has none in the box), case,
 // fans (the fan plan, when the case doesn't bring them) and PSU (≥ the larger of the card maker's figure and the
-// whole-build formula, known maker, stated efficiency). A build is kept only with no engine error or warning (notes and
+// whole-build formula, known maker, stated efficiency; the ones whose maker states continuous or rated power first,
+// psuPower.ts). A build is kept only with no engine error or warning (notes and
 // "not verified" are said in the builder, not blocking; rule 27's band is a warning, so it holds). For a budget the
 // best card tier wins, then the CPU tier, then the lower price. The parts are the builder's rows (their offer is never
 // an unusual one: builderData.rowListing skips those).
@@ -16,7 +17,8 @@ import { partOf } from './builderEngine';
 import { storageType } from './categoryRules';
 import type { Model } from './data';
 import { fanPlan } from './fanPlan';
-import { blockedPsu, psuEfficiency } from './psuProduct';
+import { blockedPsu, psuPower } from './psuPower';
+import { psuEfficiency } from './psuProduct';
 import { SLOTS, type Slot } from './slots';
 import { USE_KEYS, USE_MINIMUMS, engineUseOf, ramSpeedOk, type UseKey } from './useMinimums';
 
@@ -223,7 +225,9 @@ function complete(
   }
   const need = watts(parts) ?? 0;
   // The last part: its check is the whole build's (rule 22 included).
-  const psu = cheapest('psu', lists.psus.filter((m) => (m.cheapest as PsuListing).watts >= need), parts, c);
+  const strong = lists.psus.filter((m) => (m.cheapest as PsuListing).watts >= need);
+  // A supply whose maker states continuous or rated power; when none passes, the cheapest other one, so no build is lost.
+  const psu = cheapest('psu', strong.filter((m) => psuPower(m.key).kind === 'rated'), parts, c) ?? cheapest('psu', strong, parts, c);
   if (!psu) return null;
   b.psu = psu.m as Build['psu'];
   const prices: AutoPick['prices'] = {};

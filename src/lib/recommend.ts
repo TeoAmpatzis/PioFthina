@@ -13,7 +13,8 @@ import type { AutoFile, BaseListing, Category, CpuListing, GpuListing, PsuListin
 import { CATEGORIES, type CategoryConfig } from './categories';
 import { storageType } from './categoryRules';
 import type { Model } from './data';
-import { blockedPsu, psuEfficiency } from './psuProduct';
+import { blockedPsu } from './psuPower';
+import { psuEfficiency } from './psuProduct';
 import { recommendedScores } from './ranking';
 import { SLOTS, type Slot } from './slots';
 import { USE_MINIMUMS, ramSpeedOk, type UseKey } from './useMinimums';

@@ -14,10 +14,12 @@ import { merchantName, titleLang } from '../../lib/format';
 import { tr, useLang, type Lang } from '../../lib/i18n';
 import { availabilityOf, checkedAt, offerTotal } from '../../lib/offers';
 import { encodeOfferChoice } from '../../lib/productSelection';
+import { psuPower } from '../../lib/psuPower';
+import { psuProductKey } from '../../lib/psuProduct';
 import { DIRECT_SHOPS, SOURCES } from '../../lib/sources';
 import { shortTitles, titleOptions } from '../../lib/titles';
 import { useMedia } from '../../lib/useMedia';
-import type { BaseListing, Category, Latest } from '../../types';
+import type { BaseListing, Category, Latest, PsuListing } from '../../types';
 import { isStale } from '../../ui/PriceCell';
 import { SwitchRow } from '../../ui/SwitchRow';
 import { seeOn } from '../../ui/sourceStrings';
@@ -200,6 +202,7 @@ export function OfferGroups({
                         </span>
                         <span className="product-otitle">
                           <span title={l.title} lang={titleLang(shorts.get(l) ?? '')}>{shorts.get(l)}</span>
+                          {cat === 'psu' && <span className="text-muted" data-psu-power>{tr(lang, psuPower(psuProductKey(l as PsuListing)).text)}</span>}
                           {isStale(iso) && <Checked iso={iso} lang={lang} />}
                           {fitLine?.(l)}
                         </span>

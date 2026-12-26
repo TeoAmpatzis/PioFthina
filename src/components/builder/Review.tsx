@@ -17,6 +17,7 @@ import type { Line } from '../../lib/buildStore';
 import { isAdvice, notCheckedYet, optionalSlot, shownFindings } from '../../lib/builderEngine';
 import { LABEL_TEXT, labelOfFinding, ratingOf, type Label } from '../../lib/fitLabel';
 import { lineNotice, lineTitle, ownTitle, shopName } from '../../lib/copyList';
+import { psuPower } from '../../lib/psuPower';
 import type { BuilderState } from '../../lib/builderState';
 import { STEP_NAME, STEP_SHORT } from '../../lib/wizard';
 import { plural, tr, type Forms, type Lang, type Text } from '../../lib/i18n';
@@ -181,6 +182,7 @@ export default function Review({ state, lang, onGo, compact = false, titleId }: 
                         {variant}
                       </div>
                     )}
+                    {r.line === 'psu' && <div className="text-xs text-muted" data-psu-power>{t(psuPower(r.model.key).text)}</div>}
                     {!compact && (
                       <div className="mt-1 min-h-6">
                         <FitBadge rating={ratingOf(findings, line === 'storage2' ? `${r.model.key}#2` : r.model.key, state.parts)} lang={lang} />

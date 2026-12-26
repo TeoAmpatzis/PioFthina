@@ -113,6 +113,20 @@ describe('a power supply that is never proposed', () => {
   });
 });
 
+describe('the power supply of an automatic build: a verified one first (owner 2026-12-26)', () => {
+  const psu = (key: string, price: number, watts: number) => model(key, price, { brand: 'FSP', watts, efficiency: 'Gold', formFactor: 'ATX' });
+  const picks = (add: ReturnType<typeof psu>[]) => new Set(autoCandidates({ ...models, psu: [...models.psu, ...add] }, 'gaming-1080p').map((p) => p.parts.psu));
+  it('the cheapest verified supply wins over a cheaper unchecked one', () => {
+    const [cheap, dear] = [psu('fsp|vitagm|1000|ATX|Gold', 200, 1000), psu('fsp|vitagm|850|ATX|Gold', 300, 850)];
+    expect(picks([cheap, dear])).toEqual(new Set([cheap.key]));
+  });
+  it('no verified supply is strong enough: the cheapest other one, so the build keeps its supply', () => {
+    const small = psu('bequiet|system11|450|ATX|Bronze', 10, 100); // 100 W: under every build's need
+    expect(picks([small])).toEqual(picks([]));
+    expect(picks([]).size).toBeGreaterThan(0);
+  });
+});
+
 describe('autoFiles: auto.json and the minimum per use', () => {
   const { file, minimum } = autoFiles(models, 'now');
   it('one entry per grid point from 400 € to 10,000 €, -1 under the minimum', () => {
