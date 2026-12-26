@@ -24,7 +24,7 @@ import { withDeals } from './src/lib/deals';
 import { VALIDATION_MODE, validateLatest } from './src/data/validate';
 import { conflicts } from './src/data/validate/conflicts';
 import { compatFiles } from './src/lib/compatBuild';
-import { builderFiles, checkData, detailFile, listFile, manifest, modelChunks, searchFile, searchOffersFile, searchPhotosFile, withMakerTables, type CategoryInput, type ImageLookup } from './src/lib/derive';
+import { builderFiles, checkData, detailFile, listFile, manifest, modelChunks, searchFile, searchOffersFile, searchPhotosFile, withCurrentToday, withMakerTables, type CategoryInput, type ImageLookup } from './src/lib/derive';
 import { photoId } from './src/lib/images';
 import { SOURCE_NAMES } from './src/lib/sources';
 import { aliasFile, type AliasSource, type SlugOf } from './src/data/modelAliases';
@@ -164,12 +164,15 @@ export function derive(
     const clean = suspects.size ? { ...withMakers, listings: withMakers.listings.filter((l) => !suspects.has(listingKey(l))) } : withMakers;
     // Deals and "lowest" from the full history (design WS2): carried on every listing of the model.
     const key = CATEGORIES[cat].modelKey as (x: (typeof clean.listings)[number]) => string;
-    const checked = { ...clean, listings: withDeals(clean.listings, key, input.history, input.imported, builtAt.slice(0, 10)) };
+    // QA A13: the pages read the history with its newest point set to the price they list.
+    const shownHistory = withCurrentToday(input.history, clean.listings, key);
+    const checked = { ...clean, listings: withDeals(clean.listings, key, shownHistory, input.imported, builtAt.slice(0, 10)) };
     latest[cat] = checked;
     history[cat] = input.history;
-    files[`data/${cat}/list.v2.json`] = JSON.stringify(listFile(cat, { ...input, latest: checked }, builtAt, image));
+    const shown = { ...input, latest: checked, history: shownHistory };
+    files[`data/${cat}/list.v2.json`] = JSON.stringify(listFile(cat, shown, builtAt, image));
     files[`data/${cat}/detail.json`] = JSON.stringify(detailFile(checked));
-    const chunks = modelChunks(cat, { ...input, latest: checked }, builtAt, image);
+    const chunks = modelChunks(cat, shown, builtAt, image);
     chunks.forEach((chunk, n) => (files[modelChunkPath(cat, n)] = JSON.stringify(chunk)));
     models[cat] = chunks;
   }
