@@ -28,6 +28,15 @@ describe('PriceBlock', () => {
   it('free shipping says so', () => {
     expect(visible(html({ kind: 'total', amount: 499, price: 499, shipping: 0, listing }))).toContain('free shipping');
   });
+  // A11: with free shipping the final price is the product price, so it is written once; the discount stays.
+  it('free shipping does not print the price twice and keeps the discount', () => {
+    const h = html({ kind: 'total', amount: 140.9, price: 140.9, shipping: 0, listing }, 27);
+    expect(visible(h).split('140.90')).toHaveLength(2);
+    expect(label(h).split('140.90')).toHaveLength(2);
+    expect(visible(h)).not.toContain('product price');
+    expect(h.indexOf('−27%')).toBeGreaterThan(h.indexOf('free shipping'));
+    expect(label(h)).toContain('27% off');
+  });
   it('simple shape', () => {
     expect(visible(html({ amount: 10, plus: true }))).toContain('+ shipping');
     expect(visible(html({ amount: 10, plus: false }))).not.toContain('shipping');

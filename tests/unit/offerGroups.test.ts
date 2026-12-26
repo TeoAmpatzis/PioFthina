@@ -1,6 +1,8 @@
 // V4 product page: the offers accordion's versions (src/components/product/offerGroups.ts).
 import { describe, expect, it } from 'vitest';
-import { makerChips, offerGroups } from '../../src/components/product/offerGroups';
+import { groupFrom, makerChips, offerGroups } from '../../src/components/product/offerGroups';
+import { headlinePrice } from '../../src/lib/priceHeadline';
+import { sortOffers } from '../../src/lib/offers';
 import type { BaseListing } from '../../src/types';
 
 let n = 0;
@@ -62,5 +64,26 @@ describe('makerChips', () => {
     expect(makerChips('partner', offerGroups('gpu', [gpu('Zotac'), gpu('MSI'), gpu(null)]))).toBeNull();
     const cpu = offerGroups('cpu', [offer(1, { packaging: 'Box' }), offer(2, { packaging: 'Tray' }), offer(3, { packaging: null })]);
     expect(makerChips('packaging', cpu)).toBeNull();
+  });
+});
+
+// A9: header, a version's «Από» and its first offer come from one rule (lib/priceHeadline), switch on and off.
+describe('groupFrom', () => {
+  const offers = sortOffers([
+    offer(380.07, { packaging: 'Box' }),
+    offer(414.9, { packaging: 'Box', shipping: 0, total: 414.9 }),
+    offer(390, { packaging: 'Tray', shipping: 5, total: 395 }),
+  ]);
+  const groups = offerGroups('cpu', offers);
+
+  it('is the first offer of the version, never a dearer one whose shipping is known', () => {
+    expect(groupFrom(groups[0].offers, true)).toMatchObject({ amount: 380.07, plus: true, listing: { id: groups[0].offers[0].id } });
+    expect(groupFrom(groups[0].offers, false)).toMatchObject({ amount: 380.07, plus: false });
+    expect(groupFrom(groups[1].offers, true)).toMatchObject({ amount: 395, plus: false });
+    expect(groupFrom(groups[1].offers, false)).toMatchObject({ amount: 390, plus: false });
+  });
+
+  it('the first version says the header\'s price', () => {
+    expect(groupFrom(groups[0].offers, true).amount).toBe(headlinePrice(offers)!.amount);
   });
 });

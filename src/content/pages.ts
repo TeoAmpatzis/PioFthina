@@ -46,7 +46,8 @@ const example = (t: { el: string; en: string }, key: string, value: string) => (
 const declared = example(DEAL.declaredHelp, '{source}', 'Skroutz');
 const usualBelow = example(PRODUCT.usualBelow, '{n}', '12');
 const compareSite = { el: 'σύγκριση τιμών', en: 'price comparison' };
-const every6 = { el: 'περίπου 3 φορές τη μέρα (κάθε 5–8 ώρες)', en: 'about 3 times a day (every 5–8 hours)' };
+// The one statement of the update frequency: the scrape workflows' gate (5 h, woken every 2 h) lets at most 4 runs a day through; measured about 3.
+const updates = { el: 'περίπου 3 φορές τη μέρα (συνήθως κάθε 6–10 ώρες)', en: 'about 3 times a day (usually every 6–10 hours)' };
 const keep = { el: 'μέχρι τη διαγραφή του από τον χρήστη', en: 'until deleted by the user' };
 const contactSide = (title: Text, text: Text, link: Text) => ({ title, text, link, href: '/contact' });
 
@@ -65,13 +66,13 @@ export const HOW_PRICES: InfoPageContent = {
       table: {
         head: [{ el: 'Πηγή', en: 'Source' }, { el: 'Είδος', en: 'Type' }, { el: 'Ενημέρωση', en: 'Updated' }],
         rows: [
-          ['[Skroutz](https://www.skroutz.gr)', compareSite, every6],
-          ['[BestPrice](https://www.bestprice.gr)', compareSite, every6],
-          ['[Shopflix](https://shopflix.gr)', 'marketplace', every6],
-          ['[e-shop.gr](https://www.e-shop.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
-          ['[Plaisio](https://www.plaisio.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
-          ['[PowerPC.gr](https://powerpc.gr)', { el: 'κατάστημα', en: 'shop' }, every6],
-          ['[Kotsovolos](https://www.kotsovolos.gr)', { el: 'κατάστημα (laptops)', en: 'shop (laptops)' }, every6],
+          ['[Skroutz](https://www.skroutz.gr)', compareSite, updates],
+          ['[BestPrice](https://www.bestprice.gr)', compareSite, updates],
+          ['[Shopflix](https://shopflix.gr)', 'marketplace', updates],
+          ['[e-shop.gr](https://www.e-shop.gr)', { el: 'κατάστημα', en: 'shop' }, updates],
+          ['[Plaisio](https://www.plaisio.gr)', { el: 'κατάστημα', en: 'shop' }, updates],
+          ['[PowerPC.gr](https://powerpc.gr)', { el: 'κατάστημα', en: 'shop' }, updates],
+          ['[Kotsovolos](https://www.kotsovolos.gr)', { el: 'κατάστημα (laptops)', en: 'shop (laptops)' }, updates],
         ].map((r) => r.map((c) => (typeof c === 'string' ? { el: c, en: c } : c))),
       },
     },
@@ -87,8 +88,8 @@ export const HOW_PRICES: InfoPageContent = {
       ],
       bullets: [
         {
-          el: `Όταν τα μεταφορικά του καταστήματος είναι γνωστά, η μεγάλη τιμή είναι η «${PRICE.finalPrice.el}» (τιμή προϊόντος + μεταφορικά). Από κάτω εμφανίζονται χωριστά η τιμή προϊόντος και τα μεταφορικά.`,
-          en: `When the shipping of that offer is known, the big price is the "${PRICE.finalPrice.en}" (product price + shipping). Below it the product price and the shipping are shown separately.`,
+          el: `Όταν τα μεταφορικά του καταστήματος είναι γνωστά, η μεγάλη τιμή είναι η «${PRICE.finalPrice.el}» (τιμή προϊόντος + μεταφορικά). Από κάτω εμφανίζονται χωριστά η τιμή προϊόντος και τα μεταφορικά· όταν η μεταφορά είναι δωρεάν, αναγράφεται μόνο αυτό.`,
+          en: `When the shipping of that offer is known, the big price is the "${PRICE.finalPrice.en}" (product price + shipping). Below it the product price and the shipping are shown separately; when shipping is free, only that is stated.`,
         },
         {
           el: `Όταν δεν είναι γνωστά, εμφανίζεται η τιμή προϊόντος με «${PRICE.plusShipping.el}». Δεν αναγράφεται τίμημα άλλου καταστήματος: κάθε ποσό που εμφανίζεται ανήκει στο ίδιο κατάστημα.`,
@@ -218,8 +219,8 @@ export const HOW_PRICES: InfoPageContent = {
       mark: 'dot',
       bullets: [
         {
-          el: '2026-12-05: ένας κανόνας φρεσκάδας για κάθε πηγή (κεντρική, υποσέλιδο, «Προσφορές», PC Builder): η ηλικία μιας πηγής είναι η παλαιότερη ανάγνωσή της σε όλες τις κατηγορίες· η ανανέωση περιγράφεται ως «έως 4 φορές τη μέρα (συνήθως κάθε 6–12 ώρες)».',
-          en: '2026-12-05: one freshness rule for every source (home, footer, Deals, PC Builder): the age of a source is its oldest read across the categories; the refresh is described as "up to 4 times a day (usually every 6–12 hours)".',
+          el: '2026-12-05: ένας κανόνας φρεσκάδας για κάθε πηγή (κεντρική, υποσέλιδο, «Προσφορές», PC Builder): η ηλικία μιας πηγής είναι η παλαιότερη ανάγνωσή της σε όλες τις κατηγορίες.',
+          en: '2026-12-05: one freshness rule for every source (home, footer, Deals, PC Builder): the age of a source is its oldest read across the categories.',
         },
         {
           el: `2026-11-29: ένας κανόνας για την «${DEAL_NAME.confirmed.el}»: όχι πτώση πάνω από ${HOME_MAX_DROP}% πουθενά, τουλάχιστον ${MIN_SHOPS} πηγές στο προϊόν και τουλάχιστον ${CONFIRMED_MIN_DAYS} ημέρες δικού μας ιστορικού.`,

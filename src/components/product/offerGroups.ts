@@ -4,6 +4,7 @@
 // offers name more than one), every other category by maker (`brand`; one row for a single maker's product).
 // Groups keep the order of the offers they get (lib/offers.sortOffers), so the first row's first offer is the page's
 // big price.
+import { headlinePrice } from '../../lib/priceHeadline';
 import type { BaseListing, Category } from '../../types';
 
 export interface OfferGroup<L extends BaseListing = BaseListing> {
@@ -51,6 +52,15 @@ export function offerGroups<L extends BaseListing>(cat: Category, offers: readon
   }
   for (const g of groups.values()) g.col3.sort((a, b) => (typeof a === 'number' && typeof b === 'number' ? a - b : String(a).localeCompare(String(b))));
   return [...groups.values()];
+}
+
+/**
+ * A version's «Από» (A9): the big price's rule (lib/priceHeadline) on the version's offers, so it always agrees with its
+ * first offer; with the «Με μεταφορικά» switch off, that offer's product price.
+ */
+export function groupFrom(offers: readonly BaseListing[], withShipping: boolean) {
+  const h = headlinePrice(offers)!;
+  return { amount: withShipping ? h.amount : h.listing.price, plus: withShipping && h.kind === 'plus', listing: h.listing };
 }
 
 /** The maker names for the filter chips: only when the versions are makers (card maker / brand) and there are 3 or more, all named. */
