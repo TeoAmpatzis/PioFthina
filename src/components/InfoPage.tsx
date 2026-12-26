@@ -5,6 +5,7 @@ import DeleteMyData from './DeleteMyData';
 import { ABOUT, CONTACT, PRIVACY, PRIVACY_META, TERMS_META, HOW_PRICES, TERMS, type InfoPageContent, type InfoSection } from '../content/pages';
 import { tr, useLang, type Lang, type Text } from '../lib/i18n';
 import { CATEGORY_LIST, type InfoPage as InfoPageId } from '../lib/routes';
+import { scrollToHash } from '../lib/scrollToHash';
 import { CONTACT_EMAIL } from '../lib/site';
 import { MailArt } from '../ui/MailArt';
 import { SOURCE_NAMES } from '../lib/sources';
@@ -174,10 +175,7 @@ export default function InfoPage({ page, slot }: { page: InfoPageId; slot: HTMLE
   const [active, setActive] = useState(content.sections[0].id);
   // The sections arrive with the lazy chunk, after the browser has already tried the address' #anchor.
   useEffect(() => {
-    if (location.hash.length < 2) return;
-    let id = location.hash.slice(1);
-    try { id = decodeURIComponent(id); } catch { /* malformed escape (/about#%E0%A4%A): use the raw text, a missing anchor just doesn't scroll */ }
-    document.getElementById(id)?.scrollIntoView();
+    scrollToHash();
   }, [page]);
   // The contents mark the section being read (the one crossing the upper third of the window).
   useEffect(() => {

@@ -1,6 +1,7 @@
 import type { BaseListing, Category, MouseListing } from '../../types';
 import { tr, type Lang, type Text } from '../../lib/i18n';
 import { cpuThreads } from '../../lib/cpuThreads';
+import { formatPrice } from '../../lib/format';
 import { MODULAR_LABEL, laptopCpuName, mouseConnection, padSize } from '../../lib/categoryRules';
 
 interface Spec {
@@ -21,7 +22,7 @@ export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): S
   // A bare Yes/No says nothing in a list line: the label itself, only when stated true.
   const flag = (key: string, label: string) => (l[key] === true ? label : null);
   const ratio = (key: string, divisor: number, unit: string) =>
-    typeof l[key] === 'number' && Number(l[key]) > 0 ? `${(listing.price / (Number(l[key]) / divisor)).toFixed(2)} ${unit}` : null;
+    typeof l[key] === 'number' && Number(l[key]) > 0 ? `${formatPrice(listing.price / (Number(l[key]) / divisor), lang)}/${unit}` : null;
   const spec = (el: string, en: string, value: string | null, hide = false): Spec => ({ label: { el, en }, value, hide });
   switch (cat) {
     case 'headphones': {
@@ -86,7 +87,7 @@ export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): S
         spec('Kit', 'Kit', number('modules') && number('capacity') ? `${number('modules')} × ${Number(l.capacity) / Number(l.modules)} GB` : null),
         spec('Ταχύτητα', 'Speed', number('speed', ' MT/s')),
         spec('CL', 'CL', typeof l.cas === 'number' ? `CL${l.cas}` : null, true),
-        spec('€/GB', '€/GB', ratio('capacity', 1, '€/GB')),
+        spec('€/GB', '€/GB', ratio('capacity', 1, 'GB')),
       ];
     case 'storage':
       return [
@@ -95,7 +96,7 @@ export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): S
         // Third, so the list line (first three stated values) shows it whenever a shop states it.
         spec('TBW', 'TBW', number('tbw', ' TBW')),
         spec('Ανάγνωση', 'Read speed', number('readMBs', ' MB/s'), true),
-        spec('€/TB', '€/TB', ratio('capacity', 1000, '€/TB')),
+        spec('€/TB', '€/TB', ratio('capacity', 1000, 'TB')),
       ];
     case 'case':
       return [
@@ -110,7 +111,7 @@ export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): S
         spec('80+', '80+', word('efficiency')),
         spec('Καλωδίωση', 'Modular', MODULAR_LABEL[String(l.modular)] ? tr(lang, MODULAR_LABEL[String(l.modular)]) : null, true),
         spec('Πρότυπο', 'Standard', l.atx3 === true ? 'ATX 3.x' : null),
-        spec('€/W', '€/W', ratio('watts', 1, '€/W')),
+        spec('€/W', '€/W', ratio('watts', 1, 'W')),
       ];
     case 'cooler':
       return [
@@ -131,7 +132,7 @@ export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): S
         spec('Συσκευασία', 'Pack', typeof l.pack === 'number' && l.pack > 1 && !statesPack(`${l.chip ?? ''} ${l.title ?? ''}`, l.pack) ? `×${l.pack}` : null),
         spec('Βύσμα', 'Connector', word('connector'), true),
         spec('Θόρυβος', 'Noise', null),
-        spec('€/ανεμιστήρα', '€/fan', ratio('pack', 1, '€/fan')),
+        spec('€/ανεμιστήρα', '€/fan', ratio('pack', 1, lang === 'el' ? 'ανεμιστήρα' : 'fan')),
       ];
   }
 }

@@ -12,6 +12,7 @@ import { guardMoved, resolveModel, type ModelResolution } from '../../lib/modelD
 import { checkedAt, sortOffers } from '../../lib/offers';
 import { headlinePrice, type Headline } from '../../lib/priceHeadline';
 import { navigate, onUrlChange } from '../../lib/router';
+import { scrollToHash } from '../../lib/scrollToHash';
 import { hasProductSelection, readProductSelection, resolveProductSelection, type ProductSelection } from '../../lib/productSelection';
 import { useFlowBar } from '../../shell/flowBar';
 import { CATS, catCrumbs, href } from '../../shell/nav';
@@ -246,6 +247,9 @@ function Product({ cat, entry, sources, crumbs, fit, selection }: ProductProps &
       : [],
   );
   const name = selected?.title ?? entry.chip;
+  // A link with #prices etc. opened directly (G9). shortcut: one jump, when this mounts; a lower section (#specs, #faq)
+  // can still shift as the lazy sections above it arrive.
+  useEffect(scrollToHash, []);
   const tabs = [
     ['prices', PRODUCT.tabPrices],
     ['history', PRODUCT.tabHistory],

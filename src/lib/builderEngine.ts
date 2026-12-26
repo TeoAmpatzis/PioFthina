@@ -5,7 +5,9 @@ import type { Finding, Part, Resolution, RuleId, Use } from '../engine';
 import { slotFields, slotModels, type Build } from './builderData';
 import type { Model } from './data';
 import { labelOfFinding, type Label } from './fitLabel';
-import type { Text } from './i18n';
+import { plural, type Lang, type Text } from './text';
+import type { Line } from './buildStore';
+import { NOTE_FORMS, PROBLEM_FORMS } from '../ui/builderStrings';
 import { PART_FIELDS, SLOTS, type Slot } from './slots';
 import type { BaseListing, StorageListing } from '../types';
 
@@ -162,6 +164,43 @@ export function buildVerdict(findings: Finding[] | null, missing: Slot[]): { kin
 
 /** Rules 26–30: advice, shown as information whatever their level. */
 export const isAdvice = (f: Finding): boolean => f.rule >= 26;
+
+/** A required part that is simply not chosen yet (rules 11 and 12 on the CPU alone): «Missing», not an incompatibility. */
+export const missingPart = (f: Finding): Slot | null =>
+  f.status !== 'error' || f.parts.length !== 1 ? null : f.rule === 11 ? 'cooler' : f.rule === 12 ? 'gpu' : null;
+
+/** Something chosen that does not work: an error that is neither advice nor a part still to choose. */
+export const isProblem = (f: Finding): boolean => f.status === 'error' && !isAdvice(f) && !missingPart(f);
+
+/** «4 problems, 5 notes» over the findings `shownFindings` lists. */
+export function countsText(lang: Lang, shown: Finding[]): string {
+  const problems = shown.filter(isProblem).length;
+  const notes = shown.length - problems;
+  return [problems > 0 && plural(lang, problems, PROBLEM_FORMS), notes > 0 && plural(lang, notes, NOTE_FORMS)].filter(Boolean).join(', ');
+}
+
+/** A saved part's step file can still arrive (not failed): only then does the builder say «loading» (D7). */
+export const partsLoading = (s: { pending: Slot[]; pendingStorage2: boolean; slotFailed: (slot: Slot) => boolean }): boolean =>
+  [...s.pending, ...(s.pendingStorage2 ? (['storage'] as const) : [])].some((slot) => !s.slotFailed(slot));
+
+/**
+ * The first incompatibility and the line whose picker shows compatible parts; with none, the first part still to choose
+ * (`missing`, its own line).
+ */
+export function firstIssue(findings: Finding[], parts: Part[]) {
+  const shown = shownFindings(findings);
+  const f = shown.find(isProblem) ?? shown.find((x) => missingPart(x));
+  if (!f) return null;
+  const miss = missingPart(f);
+  if (miss) return { f, line: miss as Line | null, missing: true };
+  // The part chosen last in the list order is the one to change (memory against the board, the board against the CPU).
+  const lines = f.parts.map((k): Line | null => {
+    const p = parts.find((x) => x.key === k);
+    return p ? (k.endsWith('#2') ? 'storage2' : (p.category as Slot)) : null;
+  }).filter((l): l is Line => l != null);
+  const order = (l: Line) => (l === 'storage2' ? SLOTS.indexOf('storage') + 0.5 : SLOTS.indexOf(l));
+  return { f, line: lines.sort((a, b) => order(b) - order(a))[0] ?? null, missing: false };
+}
 
 /** States of the engine and the checker, said in one line. */
 export const ENGINE_TEXT = {

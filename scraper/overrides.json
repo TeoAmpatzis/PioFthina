@@ -1135,6 +1135,22 @@
   "date": "2026-11-11",
   "note": "Samsung U32J590 31.5 inch UHD monitor specification states maximum refresh 60 Hz. Remove once automatic source observations include this rate. Verified listing model Samsung U32J590U.",
   "id": "skroutz:41032846"
- }
+ },
+  {
+   "cat": "cooler",
+   "model": "endorfyspartan5",
+   "set": {"heightMm": 146},
+   "source": "https://endorfy.com/en-en/products/spartan-5",
+   "date": "2026-12-25",
+   "note": "The shops' 65 mm is the depth. Remove once the shops or makers give 146."
+  },
+  {
+   "cat": "cooler",
+   "model": "lcpowerlccc120w4",
+   "set": {"heightMm": 150},
+   "source": "https://www.lc-power.com/en/lc-cc-120-w4/",
+   "date": "2026-12-25",
+   "note": "Heat sink 150 x 120 x 73 mm on the maker's page (it labels no axis; the 120 mm fan leaves 150 as the height); the shops' 120 is the width. Remove once the shops or makers give 150."
+  }
  ]
 }

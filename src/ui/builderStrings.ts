@@ -18,6 +18,7 @@ export const BUILDER = {
   // The automatic build and the budget (task 10; rendered by tasks 11–13). Placeholders as in strings.ts: the caller
   // replaces {pc} with PC_FOR[use], {x} / {n} / {max} with formatted prices.
   minimum: { el: '{pc} κοστίζει σήμερα τουλάχιστον {x}.', en: '{pc} costs at least {x} today.' },
+  minimumOver: { el: '{pc} κοστίζει σήμερα τουλάχιστον {x}, {over} πάνω από το budget σου.', en: '{pc} costs at least {x} today, {over} over your budget.' },
   seeMinimum: { el: 'Δες αυτό το build', en: 'See that build' },
   overPlan: { el: '+{n} πάνω από το σχέδιο για αυτό το εξάρτημα', en: '+{n} over the plan for this part' },
   aboveRange: {
@@ -45,8 +46,8 @@ export const BUILDER = {
   },
   // What the automatic build is (audit P3-001): said instead of spending the whole budget.
   autoHint: {
-    el: 'Το αυτόματο build δίνει τα περισσότερα χρήματα στην κάρτα γραφικών και στον επεξεργαστή· τα υπόλοιπα είναι τα φθηνότερα που ταιριάζουν. Ό,τι περισσεύει, το βάζεις όπου θες.',
-    en: 'The automatic build puts most of the money into the graphics card and the processor; the rest are the cheapest parts that fit. Spend what is left wherever you like.',
+    el: 'Το αυτόματο build δίνει τα περισσότερα χρήματα στην κάρτα γραφικών και στον επεξεργαστή· τα υπόλοιπα είναι τα φθηνότερα που ταιριάζουν και περνούν τα ελάχιστα ποιότητας. Ό,τι περισσεύει, το βάζεις όπου θες.',
+    en: 'The automatic build puts most of the money into the graphics card and the processor; the rest are the cheapest parts that fit and meet our minimum quality. Spend what is left wherever you like.',
   },
   autoFailed: { el: 'Το αυτόματο build δεν φορτώθηκε.', en: "The automatic build didn't load." },
   // The measurement notice: full on the start screen, one line in the steps and the part list (C9).
@@ -183,6 +184,7 @@ export const BUILDER = {
 
 /** Counts in the summary's badge: "1 σημείωση" / "2 σημειώσεις". */
 export const NOTE_FORMS: Forms = { el: ['σημείωση', 'σημειώσεις'], en: ['note', 'notes'] };
+export const PROBLEM_FORMS: Forms = { el: ['πρόβλημα', 'προβλήματα'], en: ['problem', 'problems'] };
 /** The uses on the start screen: name and one line. */
 export const USE_TEXT = {
   gaming: { label: { el: 'Gaming', en: 'Gaming' }, desc: { el: 'Η κάρτα γραφικών παίρνει το μεγαλύτερο μέρος.', en: 'The graphics card takes the biggest share.' } },

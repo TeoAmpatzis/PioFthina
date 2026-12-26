@@ -134,7 +134,7 @@ export function PriceHistory({ cat, entry }: { cat: Category; entry: ModelEntry 
               </span>
               <span className="product-collecting-watch">
                 <Suspense fallback={<span className="product-heart-room" />}>
-                  <HeartButton cat={cat} slug={entry.slug} price={line.length ? line[line.length - 1].min : 0} name={entry.chip} labels={[PRODUCT.watch, PRODUCT.watching]} />
+                  <HeartButton cat={cat} slug={entry.slug} price={line.length ? line[line.length - 1].min : Math.min(...entry.listings.map((x) => x.price))} name={entry.chip} labels={[PRODUCT.watch, PRODUCT.watching]} />
                 </Suspense>
                 <span className="text-xs text-muted">{tr(lang, MORE.watchNote)}</span>
               </span>

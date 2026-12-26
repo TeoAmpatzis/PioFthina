@@ -54,6 +54,13 @@ describe('info pages', () => {
     expect(rule.en).toContain(`${LOW_MIN_DAYS} days`);
   });
 
+  it.each(['el', 'en'] as const)('HOW_PRICES (%s) states one update frequency (A8)', (lang) => {
+    const text = all(HOW_PRICES, lang);
+    const said = (re: RegExp) => [...new Set(text.match(re))];
+    expect(said(lang === 'el' ? /\d+ φορές τη μέρα/g : /\d+ times a day/g)).toEqual([lang === 'el' ? '3 φορές τη μέρα' : '3 times a day']);
+    expect(said(lang === 'el' ? /κάθε \d+[–-]\d+ ώρες/g : /every \d+[–-]\d+ hours/g)).toEqual([lang === 'el' ? 'κάθε 6–10 ώρες' : 'every 6–10 hours']);
+  });
+
   it('Terms makes exactly the six points: prices, buying, objectivity and reliability, PC Builder compatibility, license, trademarks (el and en)', () => {
     const el = all(TERMS, 'el');
     const en = all(TERMS, 'en');

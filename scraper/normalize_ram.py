@@ -58,9 +58,58 @@ SERVER = re.compile(r"\b(ECC|Registered|RDIMM|LRDIMM|Reg)\b", re.I)
 # Part numbers that state the generation, trusted over a title or slug that says another one (shops
 # write "DDR4" for "F5-6000J3636F32GX2"): G.Skill F4-/F5-, ADATA XPG AX4/AX5, Lexar LD4/LD5.
 PART_DDR = re.compile(r"\b(?:F([45])-\d{4}|AX([45])[US]\d|LD([45])[A-Z]{1,2}\d)", re.I)
-# Registered (server) DIMMs by part number: Micron MTA…72P, Kingston KSM…R, Samsung M393, SK Hynix HMA…R.
+# Server and laptop memory by the maker's part number (families checked 2026-12-25, docs/qa/ram-dryrun.md).
+# Read from the title and the URL's last segment. OEM codes with no readable family (Dell, Lenovo, HP…) are
+# listed one by one; codes that can't be told apart stay Desktop.
+def _any(*patterns: str) -> re.Pattern:
+    return re.compile(r"\b(?:" + "|".join(patterns) + ")", re.I)
+
+
+SERVER_PART = _any(
+    r"MTA\d+A[A-Z]{2}\d+G72", r"MTC\d+[A-Z]\d{4}S1[RE]C",  # Micron x72 (ECC / registered)
+    r"M3(?:21|86|91|93)[A-Z][0-9A-Z]",  # Samsung RDIMM / LRDIMM / ECC UDIMM
+    r"KSM\d{2}", r"KT[DHL]-(?:PE|PL|TS)\d", r"KCS-UC",  # Kingston Server Premier and server-branded
+    r"KVR\d{2}L?[RE]\d", r"KF\d{3}R\d",  # Kingston ValueRAM registered/ECC, Fury Renegade Pro
+    r"D4(?:EC|ER|ES|EU)(?:SO)?(?:0\d)?-", r"RAM-\d+GDR[345]ECT",  # Synology and QNAP ECC
+    r"(?:P\d{5}|\d{6})-B21", r"HPE?\s+P\d{5}",  # HPE server options
+    r"4X77A(?:77030|88512|99751|99752)", r"S26462-F4108",  # Lenovo ThinkSystem, Fujitsu ECC
+    r"W-MEM\d{2,4}E[45][SD]",  # Goodram Wilk ECC
+)
+LAPTOP_PART = _any(
+    r"KF\d{3}S\d", r"KVR\d{2}L?S\d", r"KCP\d{3}S[SD]\d",  # Kingston SO-DIMM
+    r"CMS[XOA]\d",  # Corsair SO-DIMM
+    r"F3-\d{4,5}CL?\d+[SDQ]-\d+GB?(?:SQ|R?SL)\b", r"F4-\d{4}C\d+[SDQ]-\d+GRSB?\b", r"F5-\d{4}S\d{4}",  # G.Skill
+    r"CT\d+G4SF", r"CT\d+G\d{2}C\d{2}C?S5", r"CB\d+GS\d{4}",  # Crucial
+    r"PSD\d+G\d+(?:L\d+)?C?SG?\b",  # Patriot
+    r"SP\d{3}G[BL]S[TFV]U",  # Silicon Power
+    r"AD(?:[345]|D)S\d",  # ADATA
+    r"GR\d{4}S\d{3}", r"AFSD\d", r"LD[45]A?S\d",  # Goodram, AFOX, Lexar
+    r"(?:TS|JM)\d{4}HS[BEG]",  # Transcend
+    r"MN\d+GSD",  # PNY
+    r"D4NESO-",  # Synology non-ECC SO-DIMM (D4NE without SO is a desktop DIMM)
+    r"OM\d+G\d{5}SO",  # Origin Storage
+)
 RDIMM = re.compile(r"\b(?:MTA\d+ASF\d+G72P|KSM\d+R|M393[A-Z0-9]|HMA\d+[A-Z]?R\d)", re.I)
-LAPTOP = re.compile(r"\bSO-?DIMM\b", re.I)
+# "non-ECC" and DDR5's "on-die ECC" are ordinary desktop memory: removed before looking for server words.
+NOT_ECC = re.compile(r"\b(?:non|on[- ]?die)[- ]?ECC\b|\bECC[- ]on[- ]die\b", re.I)
+SERVER = re.compile(r"\b(?:ECC|Registered|RDIMM|LRDIMM|Reg|Server|ProLiant|PowerEdge|ThinkSystem|ThinkServer|HPE|HP[- ]Enterprise)\b", re.I)
+LAPTOP = re.compile(r"\b(?:C?SO-?\s?DIMM|SO-?DDR[345]|Laptop|Notebook|(?:Fury|HyperX) Impact)|Φορητ", re.I)
+
+
+def form_of(title: str, url: str) -> str:
+    """Desktop / Laptop / Server. Server evidence wins (ECC SO-DIMMs included, so one product is not split).
+    A "-gia-Desktop" URL slug is only the shop's default and never beats a part number or word."""
+    text = NOT_ECC.sub(" ", f"{title} {url.rstrip('/').rsplit('/', 1)[-1]}")
+    if RDIMM.search(f"{title} {url}") or SERVER.search(text) or SERVER_PART.search(text):
+        return "Server"
+    slug = SLUG_FORM.search(url)
+    if slug and slug.group(1).lower() != "desktop":
+        return slug.group(1).capitalize()
+    if LAPTOP.search(text) or LAPTOP_PART.search(text):
+        return "Laptop"
+    return "Desktop"
+
+
 # RAM coolers/fans; "Heatsink" alone is not excluded (e.g. "Afox Black Heatsink 32GB DDR4").
 EXCLUDE = re.compile(r"ψύκτρα|cooler|\bfan\b|ανεμιστήρ", re.I)
 
@@ -143,16 +192,7 @@ def make_listing(
         return None
     if size not in MODULE_SIZES:  # typos like "4x61GB", placeholders like "1x0GB"
         return None
-    if RDIMM.search(f"{title} {url}"):
-        form = "Server"
-    elif form_m := SLUG_FORM.search(url):
-        form = form_m.group(1).capitalize()
-    elif SERVER.search(title):
-        form = "Server"
-    elif LAPTOP.search(title):
-        form = "Laptop"
-    else:
-        form = "Desktop"
+    form = form_of(title, url)
 
     part_m = PART_DDR.search(title) or PART_DDR.search(url)
     mem = f"DDR{next(g for g in part_m.groups() if g) if part_m else type_m.group(1)}"

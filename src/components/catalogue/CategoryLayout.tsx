@@ -9,7 +9,7 @@ import { ArrowDownUp, Check, ChevronLeft, ChevronRight, LayoutGrid, List, ListFi
 import type { BaseListing, MoboListing, Trend } from '../../types';
 import { type CategoryData, type Filters, type SortKey } from '../../lib/data';
 import { DEFAULT_PER, activeFilterCount, clearedFilters, extraValues, pageSize } from '../../lib/filtering';
-import { moboPlatform } from '../../lib/categoryRules';
+import { moboPlatform, sidebarOptions } from '../../lib/categoryRules';
 import { pageList } from '../../ui/Pagination';
 import { priceSpan } from './priceBins';
 import type { CategoryConfig } from '../../lib/categories';
@@ -210,7 +210,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
     [sheetOpen, waiting, draftListings, draft, cfg, data],
   );
   const draftCount = modelCount(draftRecords, picking);
-  const options = useMemo(() => Object.fromEntries(cfg.extraFilters.map((x) => [x.key, x.options(data.latest.listings)])), [data, cfg]);
+  const options = useMemo(() => sidebarOptions(cfg, data.latest.listings), [data, cfg]);
   // «Οι περισσότερες τιμές:» the eight models (GPU: chips) with the most offers, toggling the hidden quick filter.
   const quickKey = cfg.id === 'gpu' ? 'chip' : 'model';
   const quick = useMemo(() => {

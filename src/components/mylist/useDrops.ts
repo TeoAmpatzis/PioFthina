@@ -77,7 +77,7 @@ export function useEntries(items: Ref[], max = items.length): (i: Ref) => Loaded
 }
 
 /** Cents the price fell since the item was saved: > 0 down, < 0 up, 0 the same. */
-export const fall = (item: ListItem, price: number) => cents(item.savedPrice) - cents(price);
+export const fall = (item: ListItem, price: number) => (item.savedPrice > 0 ? cents(item.savedPrice) - cents(price) : 0);
 
 /** How many of the newest `max` items now cost less than when saved; null for an empty list and until every one has loaded. */
 export function useDrops(items: ListItem[], max = DROPS_CHECK): number | null {

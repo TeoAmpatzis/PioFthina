@@ -5,6 +5,8 @@ export type HeroPart = {
   label: string;
   name: string;
   price?: string;
+  /** A short line under the price (a space keeps its room while loading). */
+  note?: string;
   /** Absolute position inside the stage, e.g. `{ left: 0, top: 30 }`; `animationDelay` staggers the float. */
   pos: CSSProperties;
   icon?: ReactNode;
@@ -100,6 +102,7 @@ export function HeroStage({ parts, card, ariaLabel }: { parts: HeroPart[]; card:
             <span style={{ fontSize: 12, fontWeight: 700, color: 'rgb(var(--muted))' }}>{t.label}</span>
             <span title={t.name.trim() || undefined} style={{ fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.name}</span>
             {t.price && <span className="num" style={{ fontSize: 15, fontWeight: 800, color: 'rgb(var(--p-text))' }}>{t.price}</span>}
+            {t.note && <span style={{ fontSize: 12, color: 'rgb(var(--muted))', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.note}</span>}
           </span>
         </div>
       ))}

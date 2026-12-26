@@ -6,9 +6,9 @@ import { SOURCE_NAMES } from './sources';
 
 let manifestPromise: Promise<Manifest> | null = null;
 /** The build's manifest.json, fetched once (a failure is forgotten, so the next call retries). */
-export function loadManifest(): Promise<Manifest> {
-  if (!manifestPromise) {
-    manifestPromise = fetch('/data/manifest.json').then((r) => {
+export function loadManifest(fresh = false): Promise<Manifest> {
+  if (fresh || !manifestPromise) {
+    manifestPromise = fetch('/data/manifest.json', { cache: 'no-cache' }).then((r) => {
       if (!r.ok) throw new Error(`/data/manifest.json: HTTP ${r.status}`);
       return r.json() as Promise<Manifest>;
     });
