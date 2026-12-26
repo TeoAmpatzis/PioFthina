@@ -30,3 +30,5 @@ local/
 
 # Output of scripts/checks/device-gallery.mjs
 gallery-out/
+.wrangler/
+dist-pages/

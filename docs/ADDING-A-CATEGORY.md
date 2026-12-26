@@ -38,6 +38,7 @@ Each of these is a map with one entry per category; `tsc` fails until all have o
 At release, in the same commit as `visible:true`:
 
 - `vercel.json`: both rewrites (`/<cat>` and `/<cat>/<slug>`).
+- A big category (the build fails over 19,000 files in one Worker): `PAGE_GROUPS` in `src/lib/staticPages.ts`, its `wrangler.<group>.jsonc`, `public/_redirects`, the loop in `deploy-cloudflare.yml` and the dashboard route `/<cat>/*`.
 - `scripts/checks/site-check.mjs`: the `CATS` list.
 - `tests/unit/registry.test.ts`: the published list.
 

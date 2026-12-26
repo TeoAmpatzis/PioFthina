@@ -16,7 +16,7 @@ import { join } from 'node:path';
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
-const BASE = (args.find((a, i) => !a.startsWith('--') && !['--out', '--only'].includes(args[i - 1])) ?? 'https://gpu-prices-gr.vercel.app').replace(/\/$/, '');
+const BASE = (args.find((a, i) => !a.startsWith('--') && !['--out', '--only'].includes(args[i - 1])) ?? 'https://piofthina.gr').replace(/\/$/, '');
 const OUT = opt('--out') ?? 'gallery-out';
 const ONLY = opt('--only');
 const OVERFLOW = args.includes('--overflow');

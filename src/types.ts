@@ -379,7 +379,7 @@ export interface ListFile extends Columns {
   imported: Imported;
   /**
    * Which models have a stored photo: base64 bitset over the sorted keys of `hist` (bit set = photo). The photo's
-   * path is /img/<cat>/<id>, id = images.photoId(cat, key) (served as -96|320.webp); none = category icon.
+   * path is images.IMG_BASE + <cat>/<id>, id = images.photoId(cat, key) (served as -96|320.webp); none = category icon.
    */
   photos: string;
   /** V4 (decision 21): the category's last 30 days from our own daily lows (src/lib/trend.ts); absent in older files. */

@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://piofthina.gr"><img src="https://img.shields.io/badge/Live%20site-piofthina.gr-10b981?style=flat-square&logo=vercel&logoColor=white" alt="Live site"></a>
+  <a href="https://piofthina.gr"><img src="https://img.shields.io/badge/Live%20site-piofthina.gr-10b981?style=flat-square&logo=cloudflare&logoColor=white" alt="Live site"></a>
   <a href="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/ci.yml"><img src="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/freshness.yml"><img src="https://github.com/TeoAmpatzis/PioFthina/actions/workflows/freshness.yml/badge.svg" alt="Data freshness"></a>
   <a href="https://github.com/TeoAmpatzis/PioFthina/commits/main"><img src="https://img.shields.io/github/last-commit/TeoAmpatzis/PioFthina?style=flat-square&color=ff6a3d" alt="Last commit"></a>
@@ -29,7 +29,7 @@
 
 PioFthina collects prices from **Skroutz, BestPrice, Shopflix, e-shop.gr, Plaisio and PowerPC.gr** (plus Kotsovolos for laptops), ranks every offer by what you really pay (price plus shipping), and keeps the price history. You can browse the categories, or tell the site your use and budget and get up to three complete PCs whose parts fit together.
 
-There is no database. Python workers on GitHub Actions scrape and normalise the shops several times a day and commit static JSON; a React single-page app on Vercel reads it.
+There is no database. Python workers on GitHub Actions scrape and normalise the shops several times a day and commit static JSON; a React single-page app on Cloudflare Workers (static files only) reads it.
 
 ## What it does
 
@@ -58,14 +58,14 @@ There is no database. Python workers on GitHub Actions scrape and normalise the 
 flowchart LR
     S["Skroutz · BestPrice · Shopflix · e-shop.gr · Plaisio · PowerPC.gr"] --> P["Python scrapers (GitHub Actions)"]
     P --> J["public/data: static JSON, price history"]
-    J --> V["Vite build, Vercel CDN"]
+    J --> V["Vite build, Cloudflare CDN"]
     V --> A["React + TypeScript SPA"]
     A --> E["Compatibility engine (Web Worker)"]
 ```
 
 ## Tech stack
 
-React 18, TypeScript, Vite, Tailwind CSS, Lucide. Python (curl_cffi, selectolax) for the scrapers. Vitest and Playwright for the tests. GitHub Actions and Vercel for CI and hosting.
+React 18, TypeScript, Vite, Tailwind CSS, Lucide. Python (curl_cffi, selectolax) for the scrapers. Vitest and Playwright for the tests. GitHub Actions for CI and deploys, Cloudflare Workers for hosting.
 
 <details>
 <summary><b>Run it locally</b></summary>

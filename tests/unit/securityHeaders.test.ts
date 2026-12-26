@@ -14,6 +14,8 @@ describe('security headers (vercel.json)', () => {
     expect(all['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
     expect(all['Content-Security-Policy']).toContain("frame-ancestors 'none'");
     expect(all['Content-Security-Policy']).not.toMatch(/script-src[^;]*unsafe/);
+    // Product photos; public/_headers is held equal to this below.
+    expect(all['Content-Security-Policy']).toMatch(/img-src 'self' data: https:\/\/teoampatzis\.github\.io;/);
   });
 
   it('the policy lists the hash of every inline script of index.html, and no other', () => {
@@ -22,5 +24,13 @@ describe('security headers (vercel.json)', () => {
     const listed = all['Content-Security-Policy'].match(/'sha256-[^']+'/g) ?? [];
     expect(inline.length).toBeGreaterThan(0);
     expect([...listed].sort()).toEqual([...inline].sort());
+  });
+});
+
+describe('security headers (public/_headers, Cloudflare)', () => {
+  it('sends the same headers on every address as vercel.json', () => {
+    const block = readFileSync('public/_headers', 'utf8').replace(/\r\n/g, '\n').split('\n/*\n')[1].split('\n\n')[0];
+    const cf = Object.fromEntries(block.split('\n').map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
+    expect(cf).toMatchObject(all);
   });
 });

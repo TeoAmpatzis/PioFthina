@@ -11,7 +11,7 @@ on:
     inputs:
       base:
         description: "Site to open"
-        default: "https://gpu-prices-gr.vercel.app"
+        default: "https://piofthina.gr"
       paths:
         description: "Space separated addresses"
         default: "/ /gpu /gpu/rx-9070-xt-16gb /compare /builder /guide /deals /search?q=ssd /parts"
@@ -37,7 +37,7 @@ jobs:
       - name: Screenshots in the emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
-          BASE: ${{ inputs.base || 'https://gpu-prices-gr.vercel.app' }}
+          BASE: ${{ inputs.base || 'https://piofthina.gr' }}
           PATHS: ${{ inputs.paths || '/ /gpu /gpu/rx-9070-xt-16gb /compare /builder /guide /deals /search?q=ssd /parts' }}
         with:
           api-level: ${{ inputs.api || '34' }}

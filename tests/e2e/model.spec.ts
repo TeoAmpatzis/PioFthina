@@ -236,7 +236,7 @@ for (const [name, size] of [['360', { width: 360, height: 740 }], ['1366', { wid
     test('a one-listing model: one offer, no "Show all"; no photo request when the model has none', async ({ page }) => {
       const img: string[] = [];
       page.on('request', (r) => {
-        if (new URL(r.url()).pathname.startsWith('/img/')) img.push(r.url());
+        if (new URL(r.url()).pathname.includes('/img/')) img.push(r.url());
       });
       const m = await aModel(page, (x) => x.listings.length === 1 && !x.photo);
       await page.goto(`/gpu/${m.slug}`);
@@ -651,7 +651,7 @@ test.describe('product page data', () => {
       await withBuild(page, null, `/${cat}/${m.slug}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.chip, { timeout: 20_000 });
       const photo = page.locator('[data-product-header] img');
-      await expect(photo).toHaveAttribute('src', /^\/img\//);
+      await expect(photo).toHaveAttribute('src', /^https:\/\/teoampatzis\.github\.io\/PioFthina-Images\/img\//);
       await expect.poll(() => photo.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(1500); // idle-time work (the fit check's code) has started by now

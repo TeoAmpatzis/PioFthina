@@ -1,0 +1,7 @@
+# Fallback for the categories whose model pages are on the extra Workers (src/lib/staticPages.ts PAGE_GROUPS): without
+# their route (workers.dev, or before the cutover adds it) the app still opens. 200 = the app, no Worker request.
+/headphones/* / 200
+/mouse/* / 200
+/mousepad/* / 200
+/laptops/* / 200
+/monitor/* / 200

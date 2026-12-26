@@ -11,7 +11,7 @@ on:
     inputs:
       base:
         description: "Site to open"
-        default: "https://gpu-prices-gr.vercel.app"
+        default: "https://piofthina.gr"
       paths:
         description: "Space separated addresses"
         default: "/ /gpu /gpu/rx-9070-xt-16gb /compare /builder /guide /deals /search?q=ssd /parts"
@@ -50,7 +50,7 @@ jobs:
           xcrun simctl status_bar "$UDID" override --time "9:41" || true
       - name: Screenshots
         env:
-          BASE: ${{ inputs.base || 'https://gpu-prices-gr.vercel.app' }}
+          BASE: ${{ inputs.base || 'https://piofthina.gr' }}
           PATHS: ${{ inputs.paths || '/ /gpu /gpu/rx-9070-xt-16gb /compare /builder /guide /deals /search?q=ssd /parts' }}
           ANCHORS: ${{ inputs.anchors || '/#home-cats /#home-drops /#home-tools /gpu/rx-9070-xt-16gb#prices /gpu/rx-9070-xt-16gb#history /gpu/rx-9070-xt-16gb#specs /gpu/rx-9070-xt-16gb#faq' }}
         run: |

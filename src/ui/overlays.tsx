@@ -152,7 +152,10 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-labelledby={titleId}
-      onClose={onClose}
+      // `close` arrives a moment after close(): by then the dialog may be open again, and that one stays.
+      onClose={(e) => {
+        if (!e.currentTarget.open) onClose();
+      }}
       onCancel={(e) => {
         e.preventDefault(); // Esc: the parent sets open=false, then the exit plays and close() follows
         onClose();

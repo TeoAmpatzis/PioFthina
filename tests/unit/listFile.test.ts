@@ -5,7 +5,7 @@ import { CATEGORIES, CATEGORY_IDS } from '../../src/lib/categories';
 import { assertListFormat, decodeHist, decodePhotos, listUrl } from '../../src/lib/columns';
 import { encodeHist, listFile, reduceHistory } from '../../src/lib/derive';
 import { importGlitches, sharedImportedDays, sharedImportedLows, untrustedPoints } from '../../src/lib/dips';
-import { photoId, productImage } from '../../src/lib/images';
+import { IMG_BASE, photoId, productImage, storedImage } from '../../src/lib/images';
 import { sha1Hex } from '../../src/lib/sha1';
 import type { BaseListing, Category, DailyLow, History, HistoryPoint, Imported, Latest } from '../../src/types';
 
@@ -53,11 +53,16 @@ describe('photo lookup (bitset) equals the old img map', () => {
       const has = decodePhotos(f);
       for (const k of keys) {
         const old = image(cat, k);
-        expect(productImage(cat, k, has.has(k))?.src ?? null).toBe(old ? `/img/${old}` : null);
+        expect(productImage(cat, k, has.has(k))?.src ?? null).toBe(old ? `${IMG_BASE}${old}` : null);
       }
       expect(has.size).toBe(keys.filter((k) => image(cat, k)).length);
     });
   }
+  it('photo addresses point at the images site', () => {
+    expect(IMG_BASE).toBe('https://teoampatzis.github.io/PioFthina-Images/img/');
+    expect(productImage('gpu', 'k', true)!.src).toBe(`${IMG_BASE}gpu/${photoId('gpu', 'k')}`);
+    expect(storedImage('gpu/abc')!.src).toBe(`${IMG_BASE}gpu/abc`);
+  });
   it('some real keys are non-ASCII', () => {
     const n = CATEGORY_IDS.reduce((s, cat) => {
       const latest = read<Latest | null>(cat, 'latest.json', null);

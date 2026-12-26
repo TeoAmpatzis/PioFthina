@@ -10,7 +10,7 @@
 import { chromium, webkit, devices } from '@playwright/test';
 
 const args = process.argv.slice(2);
-const BASE = (args.find((a) => !a.startsWith('--')) ?? 'https://gpu-prices-gr.vercel.app').replace(/\/$/, '');
+const BASE = (args.find((a) => !a.startsWith('--')) ?? 'https://piofthina.gr').replace(/\/$/, '');
 const SMALL = args.includes('--small');
 const AS_JSON = args.includes('--json');
 const WEBKIT = args.includes('--webkit');
