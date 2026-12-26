@@ -9342,9 +9342,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-26T07:27:42+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 272.76,
+   "merchant": "Omelio"
   },
   {
    "id": "plaisio:5179726",
@@ -14224,7 +14224,7 @@
    "scrapedAt": "2026-12-26T07:27:42+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 124.1,
+   "total": 124.11,
    "merchant": "evomag"
   },
   {
@@ -14414,7 +14414,7 @@
    "scrapedAt": "2026-12-26T07:27:42+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 130.93,
+   "total": 130.94,
    "merchant": "evomag"
   },
   {
@@ -17300,9 +17300,9 @@
    "formFactor": "Flex",
    "scrapedAt": "2026-12-26T07:27:42+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 49.16,
+   "merchant": "evomag"
   },
   {
    "id": "shopflix:SF-105940110",
@@ -23824,9 +23824,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-26T07:27:42+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 22.47,
+   "merchant": "My24shop"
   },
   {
    "id": "bestprice:2156117142",
@@ -71002,9 +71002,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-26T07:27:42+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 184.84,
+   "merchant": "My24shop"
   },
   {
    "id": "plaisio:5388066",
