@@ -145,7 +145,7 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         );
         const price = (
           <div className="catalogue-price">
-            <PriceBlock headline={head} dealPct={(sale ?? alone)?.pct} size="md" />
+            <PriceBlock headline={head} dealPct={sale?.pct} size="md" />
             {!pick && <p className="cv-count">{t(CV.pricesFrom(group.length, sources))}</p>}
           </div>
         );

@@ -96,7 +96,7 @@ test('the last line of the method changes is the V3 one, the first the newest, a
   await page.addInitScript(() => localStorage.setItem('lang', localStorage.getItem('lang') ?? 'el'));
   await page.goto('/how-prices#deals');
   await expect(page.locator('#changes li').last()).toHaveText('2026-11-18: νέα εμφάνιση· η μεγάλη τιμή είναι η φθηνότερη τιμή προϊόντος.', { timeout: 15_000 });
-  await expect(page.locator('#changes li').first()).toContainText('2026-12-05');
+  await expect(page.locator('#changes li').first()).toContainText('2026-12-26');
   await expect(page.locator('#deals')).toBeInViewport();
   await page.evaluate(() => localStorage.setItem('lang', 'en'));
   await page.reload();

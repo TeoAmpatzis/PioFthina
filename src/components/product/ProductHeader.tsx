@@ -172,7 +172,7 @@ export function ProductHeader({
                 <div className="product-price-main">
                   <span className="product-price-label">{tr(lang, head.kind === 'total' ? PRODUCT.lowestFinal : PRODUCT.lowestNow)}</span>
                   <div data-lowest>
-                    <PriceBlock headline={head} dealPct={(sale ?? alone)?.pct ?? null} size="lg" />
+                    <PriceBlock headline={head} dealPct={sale?.pct ?? null} size="lg" />
                   </div>
                   {model.cheapest.highRef != null && (
                     <p data-high className="text-sm text-muted">

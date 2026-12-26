@@ -124,4 +124,13 @@ describe('withDeals: one offer at the price, and a price far above the usual one
     expect(run([300, 400])[0].highRef).toBeUndefined();
     expect(run([500], series(MIN_POINTS - 1, () => 100))[0].highRef).toBeUndefined(); // too little history to say
   });
+
+  it('a price far above usual stays marked when the last 30 days were dearer still: no deal, no low', () => {
+    // micron7450pro960gbssd, 2026-12-26: 1616 € against a usual 433 € showed Confirmed −31%
+    const [cheapest] = run([350, 360], series(100, (age) => (age <= 30 ? 500 : 100)));
+    expect(cheapest.highRef).toBe(100);
+    expect(saleOf([], cheapest)).toBeNull();
+    expect(cheapest).not.toHaveProperty('dealPct');
+    expect(cheapest).not.toHaveProperty('lowestSince');
+  });
 });

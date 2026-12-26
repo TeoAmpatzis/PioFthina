@@ -68,6 +68,7 @@ describe('homepage derived feed', () => {
       { ...entry, listings: [listing, other] }, // no deal decided by the build
       { ...entry, listings: [{ ...deal, scrapedAt: '2026-11-02T12:00:00Z' }, other] }, // not checked in the last 24 hours
       { ...entry, listings: [{ ...deal, price: 95 }, other] }, // the model is at a deal, this offer is not
+      { ...entry, listings: [{ ...deal, dealAlone: true }, { ...other, price: 110, dealAlone: true }] }, // at one price only: not Confirmed
       { ...entry, listings: [{ ...deal, price: 30 }, other] }, // an implausible drop
       { ...entry, listings: [{ ...deal, price: 4, dealRef: 8, dealPct: 50 }, { ...other, price: 5, dealRef: 8, dealPct: 50 }] }, // saves under HOME_MIN_SAVING euros
       { ...entry, listings: [deal] }, // no second listing confirms the price

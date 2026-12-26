@@ -219,12 +219,12 @@ export const HOW_PRICES: InfoPageContent = {
       mark: 'dot',
       bullets: [
         {
-          el: '2026-12-05: ένας κανόνας φρεσκάδας για κάθε πηγή (κεντρική, υποσέλιδο, «Προσφορές», PC Builder): η ηλικία μιας πηγής είναι η παλαιότερη ανάγνωσή της σε όλες τις κατηγορίες.',
-          en: '2026-12-05: one freshness rule for every source (home, footer, Deals, PC Builder): the age of a source is its oldest read across the categories.',
-        },
-        {
           el: `2026-12-26: η «${DEAL_NAME.confirmed.el}» απαιτεί και δεύτερη προσφορά έως ${percent(NEXT_OFFER_MAX - 1)} ακριβότερη. Τιμή πάνω από ${USUAL_HIGH} φορές τη συνηθισμένη επισημαίνεται ως «${DEAL.high.el}».`,
           en: `2026-12-26: "${DEAL_NAME.confirmed.en}" also needs a second offer at most ${percent(NEXT_OFFER_MAX - 1)} dearer. A price over ${USUAL_HIGH} times the usual one is marked "${DEAL.high.en}".`,
+        },
+        {
+          el: '2026-12-05: ένας κανόνας φρεσκάδας για κάθε πηγή (κεντρική, υποσέλιδο, «Προσφορές», PC Builder): η ηλικία μιας πηγής είναι η παλαιότερη ανάγνωσή της σε όλες τις κατηγορίες.',
+          en: '2026-12-05: one freshness rule for every source (home, footer, Deals, PC Builder): the age of a source is its oldest read across the categories.',
         },
         {
           el: `2026-11-29: ένας κανόνας για την «${DEAL_NAME.confirmed.el}»: όχι πτώση πάνω από ${HOME_MAX_DROP}% πουθενά, τουλάχιστον ${MIN_SHOPS} πηγές στο προϊόν και τουλάχιστον ${CONFIRMED_MIN_DAYS} ημέρες δικού μας ιστορικού.`,

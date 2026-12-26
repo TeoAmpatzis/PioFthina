@@ -28,7 +28,7 @@ export const MAX_DROP = 50;
 export const HOME_MAX_DROP = MAX_DROP;
 /** The home page's «Falling now» needs at least this many euros saved: -50% on a 5 € cable is not news (the deals page keeps every deal). */
 export const HOME_MIN_SAVING = 5;
-/** A deal is Confirmed only when a second offer is at most this many times its price (owner 2026-12-26). */
+/** A deal is Confirmed only when a second offer is at most this many times its price (a default we picked, 2026-12-26; the owner has not chosen it). */
 export const NEXT_OFFER_MAX = 1.25;
 /**
  * A cheapest price over this many times the median of its whole earlier history is marked as unusually high.
@@ -167,7 +167,10 @@ export function withDeals<L extends { source: string; price: number }>(
     const shops = new Set(group.map((l) => l.source)).size;
     // A family key mixes makers: a lone listing far under the family's middle price is a different product, not a drop.
     const highRef = usualIfHigh(history[key], price, today);
-    if (highRef != null) fields.set(key, { highRef }); // far above usual: neither a deal nor a low
+    if (highRef != null) {
+      fields.set(key, { highRef });
+      continue; // far above usual: neither a deal nor a low, even when the last 30 days were dearer still
+    }
     if (group.length >= 5 && price < sorted[Math.floor(sorted.length / 2)] * OUTLIER_SHARE) continue;
     const deal = dealOf(history[key], price, shops, today);
     const lowest = lowestOf(history[key], imported[key], price, today);

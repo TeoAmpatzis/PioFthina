@@ -12,11 +12,11 @@ import type { DealsFile } from '../../src/types';
 test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem('lang', 'el')));
 
 const rowsOf = async (page: Page) => ((await (await page.request.get('/data/deals.json')).json()) as DealsFile).rows;
-/** The page's order for a query: confirmed first, then declared, each by drop. */
+/** The page's order for a query (DealsPage rank): confirmed, then our drops at one price only (`alone`), then declared. */
 const ordered = (rows: DealsFile['rows'], search: string) => {
   const f = parseDealsQuery(search);
   const shown = filterDeals(rows, f).filter((r) => !f.cat || r.cat === f.cat);
-  return [...shown.filter((r) => r.kind === 'confirmed'), ...shown.filter((r) => r.kind === 'declared')];
+  return [...shown.filter((r) => r.kind === 'confirmed' && !r.alone), ...shown.filter((r) => r.alone), ...shown.filter((r) => r.kind === 'declared')];
 };
 const cards = (page: Page) => page.locator('section:not([aria-hidden]) > .deals-grid .deals-card');
 
@@ -157,7 +157,7 @@ test('«Πιο πρόσφατες»: the sort menu offers it, the address keeps 
   const got = await cards(page).evaluateAll((els) => els.slice(0, 5).map((e) => e.querySelector('a')?.getAttribute('href')?.replace(/^\//, '') ?? ''));
   expect(got).toEqual(want);
   // Confirmed rows carry their start day, newest first.
-  const starts = ordered(rows, '?sort=new').filter((r) => r.kind === 'confirmed').map((r) => r.since ?? '');
+  const starts = ordered(rows, '?sort=new').filter((r) => r.kind === 'confirmed' && !r.alone).map((r) => r.since ?? '');
   expect(starts.every((s) => /^\d{4}-\d{2}-\d{2}$/.test(s))).toBe(true);
   expect([...starts].sort().reverse()).toEqual(starts);
 });

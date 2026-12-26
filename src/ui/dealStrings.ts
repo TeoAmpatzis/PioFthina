@@ -14,7 +14,7 @@ export function badgeFor(x: { confirmed: boolean; alone?: boolean; declared: boo
 export const DEAL_NAME = {
   confirmed: { el: 'Επιβεβαιωμένη', en: 'Confirmed' },
   declared: { el: 'Δηλωμένη από το κατάστημα', en: 'Declared by the shop' },
-  alone: { el: 'Μόνο μία προσφορά', en: 'One offer only' },
+  alone: { el: 'Μόνο μία τόσο χαμηλή τιμή', en: 'Only one price this low' },
 } satisfies Record<string, Text>;
 
 /** {pct} and {source} are filled by DealBadge. */
@@ -30,10 +30,10 @@ export const DEAL = {
     en: '{source} says so; we have not confirmed it with the history.',
   },
   low: { el: 'Ιστορικά χαμηλή', en: 'All-time low' },
-  alone: { el: '−{pct}% σε μία μόνο προσφορά', en: '−{pct}% from one offer only' },
+  alone: { el: `${DEAL_NAME.alone.el} −{pct}%`, en: `${DEAL_NAME.alone.en} −{pct}%` },
   aloneHelp: {
-    el: 'Κάτω από τη συνηθισμένη τιμή, αλλά καμία δεύτερη προσφορά δεν είναι κοντά της, οπότε δεν τη λέμε επιβεβαιωμένη.',
-    en: 'Below the usual price, but no second offer is close to it, so we do not call it confirmed.',
+    el: 'Κάτω από τη συνηθισμένη τιμή, αλλά οι άλλες τιμές είναι αρκετά υψηλότερες, οπότε δεν τη λέμε επιβεβαιωμένη.',
+    en: 'Below the usual price, but the other prices are much higher, so we do not call it confirmed.',
   },
   high: { el: 'Ασυνήθιστα ψηλή τιμή', en: 'Unusually high price' },
   highNote: {
