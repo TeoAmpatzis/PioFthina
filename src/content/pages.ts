@@ -5,7 +5,7 @@
 
 import { Bug, Cpu, Database, Gauge, Heart, History, Info, Link as LinkIcon, Mail, Monitor, Receipt, Scale, Server, ShieldCheck, ShoppingCart, Tag, TrendingDown, TriangleAlert, User, X, type LucideIcon } from 'lucide-react';
 import { PRODUCT } from '../components/product/productStrings';
-import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS } from '../lib/deals';
+import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, MIN_SHOPS, NEXT_OFFER_MAX, REFERENCE_DAYS, USUAL_HIGH } from '../lib/deals';
 import type { Lang, Text } from '../lib/i18n';
 import { MEDIAN_DAYS, MEDIAN_MIN_POINTS } from '../lib/priceSummary';
 import { CONTACT_EMAIL, OWNER_LOCATION, OWNER_NAME, PRIVACY_UPDATED, REPO_URL, TERMS_UPDATED } from '../lib/site';
@@ -129,8 +129,8 @@ export const HOW_PRICES: InfoPageContent = {
       ],
       bullets: [
         {
-          el: `**${DEAL_NAME.confirmed.el}**: ${DEAL.confirmedHelp.el} Συγκεκριμένα, η τιμή είναι τουλάχιστον ${percent(DEAL_THRESHOLD)} κάτω από τη διάμεσο των ημερήσιων χαμηλότερων τιμών των ${REFERENCE_DAYS} προηγούμενων ημερών (χωρίς τη σημερινή) και υπάρχουν τουλάχιστον ${MIN_POINTS} ημέρες στοιχείων στο διάστημα αυτό. Δεν χαρακτηρίζεται ως τέτοια όταν η πτώση υπερβαίνει το ${HOME_MAX_DROP}% (συνήθως πρόκειται για εσφαλμένη καταχώριση), όταν το προϊόν πωλείται από λιγότερες από ${MIN_SHOPS} πηγές ή όταν παρακολουθείται από τον ιστότοπο λιγότερο από ${CONFIRMED_MIN_DAYS} ημέρες.`,
-          en: `**${DEAL_NAME.confirmed.en}**: ${DEAL.confirmedHelp.en} Specifically, the price is at least ${percent(DEAL_THRESHOLD)} below the median of the daily lowest prices of the previous ${REFERENCE_DAYS} days (not counting today) and we have at least ${MIN_POINTS} days of data in that window. It is not designated as such when the drop exceeds ${HOME_MAX_DROP}% (usually an erroneous listing), when fewer than ${MIN_SHOPS} sources sell the product, or when the product has been tracked by the website for less than ${CONFIRMED_MIN_DAYS} days.`,
+          el: `**${DEAL_NAME.confirmed.el}**: ${DEAL.confirmedHelp.el} Συγκεκριμένα, η τιμή είναι τουλάχιστον ${percent(DEAL_THRESHOLD)} κάτω από τη διάμεσο των ημερήσιων χαμηλότερων τιμών των ${REFERENCE_DAYS} προηγούμενων ημερών (χωρίς τη σημερινή) και υπάρχουν τουλάχιστον ${MIN_POINTS} ημέρες στοιχείων στο διάστημα αυτό. Πρέπει επίσης μια δεύτερη προσφορά να κοστίζει το πολύ ${percent(NEXT_OFFER_MAX - 1)} περισσότερο· αλλιώς η πτώση εμφανίζεται ως «${DEAL_NAME.alone.el}». Δεν χαρακτηρίζεται ως τέτοια όταν η πτώση υπερβαίνει το ${HOME_MAX_DROP}% (συνήθως πρόκειται για εσφαλμένη καταχώριση), όταν το προϊόν πωλείται από λιγότερες από ${MIN_SHOPS} πηγές ή όταν παρακολουθείται από τον ιστότοπο λιγότερο από ${CONFIRMED_MIN_DAYS} ημέρες.`,
+          en: `**${DEAL_NAME.confirmed.en}**: ${DEAL.confirmedHelp.en} Specifically, the price is at least ${percent(DEAL_THRESHOLD)} below the median of the daily lowest prices of the previous ${REFERENCE_DAYS} days (not counting today) and we have at least ${MIN_POINTS} days of data in that window. A second offer must also cost at most ${percent(NEXT_OFFER_MAX - 1)} more; otherwise the drop is shown as "${DEAL_NAME.alone.en}". It is not designated as such when the drop exceeds ${HOME_MAX_DROP}% (usually an erroneous listing), when fewer than ${MIN_SHOPS} sources sell the product, or when the product has been tracked by the website for less than ${CONFIRMED_MIN_DAYS} days.`,
         },
         {
           el: `**${DEAL_NAME.declared.el}**: εμφανίζεται η έκπτωση που αναγράφει η ίδια η πηγή στη χαμηλότερη τιμή του προϊόντος. Παράδειγμα: «${declared.el}» Όταν ισχύουν και τα δύο, εμφανίζεται η «${DEAL_NAME.confirmed.el}».`,
@@ -221,6 +221,10 @@ export const HOW_PRICES: InfoPageContent = {
         {
           el: '2026-12-05: ένας κανόνας φρεσκάδας για κάθε πηγή (κεντρική, υποσέλιδο, «Προσφορές», PC Builder): η ηλικία μιας πηγής είναι η παλαιότερη ανάγνωσή της σε όλες τις κατηγορίες.',
           en: '2026-12-05: one freshness rule for every source (home, footer, Deals, PC Builder): the age of a source is its oldest read across the categories.',
+        },
+        {
+          el: `2026-12-26: η «${DEAL_NAME.confirmed.el}» απαιτεί και δεύτερη προσφορά έως ${percent(NEXT_OFFER_MAX - 1)} ακριβότερη. Τιμή πάνω από ${USUAL_HIGH} φορές τη συνηθισμένη επισημαίνεται ως «${DEAL.high.el}».`,
+          en: `2026-12-26: "${DEAL_NAME.confirmed.en}" also needs a second offer at most ${percent(NEXT_OFFER_MAX - 1)} dearer. A price over ${USUAL_HIGH} times the usual one is marked "${DEAL.high.en}".`,
         },
         {
           el: `2026-11-29: ένας κανόνας για την «${DEAL_NAME.confirmed.el}»: όχι πτώση πάνω από ${HOME_MAX_DROP}% πουθενά, τουλάχιστον ${MIN_SHOPS} πηγές στο προϊόν και τουλάχιστον ${CONFIRMED_MIN_DAYS} ημέρες δικού μας ιστορικού.`,

@@ -1,9 +1,10 @@
 import type { Text } from '../lib/i18n';
 
 /** confirmed = our own rule (deals.ts, read through saleOf); declared = the cheapest offer's `drop` (the shop's word). */
-export function badgeFor(x: { confirmed: boolean; declared: boolean; low: boolean }): ('confirmed' | 'declared' | 'low')[] {
-  const out: ('confirmed' | 'declared' | 'low')[] = [];
+export function badgeFor(x: { confirmed: boolean; alone?: boolean; declared: boolean; low: boolean }): ('confirmed' | 'alone' | 'declared' | 'low')[] {
+  const out: ('confirmed' | 'alone' | 'declared' | 'low')[] = [];
   if (x.confirmed) out.push('confirmed');
+  else if (x.alone) out.push('alone'); // our own measurement, so it goes before the shop's word
   else if (x.declared) out.push('declared');
   if (x.low) out.push('low');
   return out;
@@ -13,6 +14,7 @@ export function badgeFor(x: { confirmed: boolean; declared: boolean; low: boolea
 export const DEAL_NAME = {
   confirmed: { el: 'Επιβεβαιωμένη', en: 'Confirmed' },
   declared: { el: 'Δηλωμένη από το κατάστημα', en: 'Declared by the shop' },
+  alone: { el: 'Μόνο μία προσφορά', en: 'One offer only' },
 } satisfies Record<string, Text>;
 
 /** {pct} and {source} are filled by DealBadge. */
@@ -28,4 +30,14 @@ export const DEAL = {
     en: '{source} says so; we have not confirmed it with the history.',
   },
   low: { el: 'Ιστορικά χαμηλή', en: 'All-time low' },
+  alone: { el: '−{pct}% σε μία μόνο προσφορά', en: '−{pct}% from one offer only' },
+  aloneHelp: {
+    el: 'Κάτω από τη συνηθισμένη τιμή, αλλά καμία δεύτερη προσφορά δεν είναι κοντά της, οπότε δεν τη λέμε επιβεβαιωμένη.',
+    en: 'Below the usual price, but no second offer is close to it, so we do not call it confirmed.',
+  },
+  high: { el: 'Ασυνήθιστα ψηλή τιμή', en: 'Unusually high price' },
+  highNote: {
+    el: 'Πολύ πάνω από τη συνηθισμένη τιμή (περίπου {price}). Έλεγξε την προσφορά πριν αγοράσεις.',
+    en: 'Far above the usual price (about {price}). Check the offer before buying.',
+  },
 } satisfies Record<string, Text>;

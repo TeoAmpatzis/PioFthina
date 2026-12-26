@@ -3,13 +3,15 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import type { CategoryConfig } from '../../lib/categories';
 import type { CatalogueRecord } from '../../lib/catalogueFilters';
 import { MAX_DROP } from '../../lib/deals';
-import { mostCommon, saleOf, type Model } from '../../lib/data';
+import { aloneOf, mostCommon, saleOf, type Model } from '../../lib/data';
 import { headlinePrice } from '../../lib/priceHeadline';
 import { productHref } from '../../lib/productSelection';
 import { CompareButton } from '../compare/CompareButton';
 import { tr, useLang } from '../../lib/i18n';
 import { productImage } from '../../lib/images';
+import { Badge } from '../../ui/Badge';
 import { DealBadge } from '../../ui/DealBadges';
+import { DEAL } from '../../ui/dealStrings';
 import { badgeFor } from '../../ui/dealStrings';
 import { Photo } from '../../ui/Photo';
 import { PriceBlock } from '../../ui/PriceBlock';
@@ -86,7 +88,8 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         const row = pick?.({ ...family, listings: [l], cheapest: l });
         const extra = row?.listing?.(l) ?? row;
         const sale = saleOf(group.map((r) => r.listing), l);
-        const badges = badgeFor({ confirmed: sale != null, declared: (l.drop ?? 0) > 0 && l.drop! <= MAX_DROP, low: l.lowestSince != null && l.price <= family.cheapest.price + 0.005 });
+        const alone = aloneOf(l);
+        const badges = badgeFor({ confirmed: sale != null, alone: alone != null, declared: (l.drop ?? 0) > 0 && l.drop! <= MAX_DROP, low: l.lowestSince != null && l.price <= family.cheapest.price + 0.005 });
         const name = pick ? l.title || l.chip : family.chip;
         const gpu = l as BaseListing & { vram?: number; memType?: string | null };
         const t = (x: Parameters<typeof tr>[1]) => tr(lang, x);
@@ -129,11 +132,12 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
                 </Suspense>
               </span>
             )}
-            {(badges.length > 0 || row?.badge) && (
+            {(badges.length > 0 || l.highRef != null || row?.badge) && (
               <span className="catalogue-badges">
                 {badges.map((b) =>
-                  b === 'confirmed' ? <DealBadge key={b} kind={b} pct={sale!.pct} /> : b === 'declared' ? <DealBadge key={b} kind={b} pct={l.drop!} source={l.source} /> : <DealBadge key={b} kind={b} />,
+                  b === 'confirmed' || b === 'alone' ? <DealBadge key={b} kind={b} pct={(sale ?? alone)!.pct} /> : b === 'declared' ? <DealBadge key={b} kind={b} pct={l.drop!} source={l.source} /> : <DealBadge key={b} kind={b} />,
                 )}
+                {l.highRef != null && <Badge tone="warning">{t(DEAL.high)}</Badge>}
                 {row?.badge}
               </span>
             )}
@@ -141,7 +145,7 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         );
         const price = (
           <div className="catalogue-price">
-            <PriceBlock headline={head} dealPct={sale?.pct} size="md" />
+            <PriceBlock headline={head} dealPct={(sale ?? alone)?.pct} size="md" />
             {!pick && <p className="cv-count">{t(CV.pricesFrom(group.length, sources))}</p>}
           </div>
         );

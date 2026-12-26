@@ -28,6 +28,13 @@ export const MAX_DROP = 50;
 export const HOME_MAX_DROP = MAX_DROP;
 /** The home page's «Falling now» needs at least this many euros saved: -50% on a 5 € cable is not news (the deals page keeps every deal). */
 export const HOME_MIN_SAVING = 5;
+/** A deal is Confirmed only when a second offer is at most this many times its price (owner 2026-12-26). */
+export const NEXT_OFFER_MAX = 1.25;
+/**
+ * A cheapest price over this many times the median of its whole earlier history is marked as unusually high.
+ * shortcut: a price that stayed high for most of the history moves the median and is no longer marked.
+ */
+export const USUAL_HIGH = 3;
 
 export interface Deal {
   /** Whole percent under the reference, e.g. 10. */
@@ -119,7 +126,20 @@ export function lowestOf(points: Point[] | undefined, imp: Imported[string] | un
 export interface DealFields {
   dealPct?: number;
   dealRef?: number;
+  /** The deal is that one offer's alone (NEXT_OFFER_MAX): shown, but not as Confirmed. */
+  dealAlone?: true;
   lowestSince?: string;
+  /** The usual price, present only when today's cheapest is over USUAL_HIGH times it. */
+  highRef?: number;
+}
+
+/** Median of every trusted daily low before today, when the price is far above it; else null. */
+function usualIfHigh(points: Point[] | undefined, price: number, today: string): number | null {
+  const bad = untrustedPoints(points ?? []);
+  const past = (points ?? []).filter((p) => p.d < today && !bad.has(p)).map((p) => p.min);
+  if (past.length < MIN_POINTS) return null;
+  const usual = median(past);
+  return price > usual * USUAL_HIGH ? Math.round(usual * 100) / 100 : null;
 }
 
 /**
@@ -142,14 +162,17 @@ export function withDeals<L extends { source: string; price: number }>(
   }
   const fields = new Map<string, DealFields>();
   for (const [key, group] of byModel) {
-    const price = Math.min(...group.map((l) => l.price));
+    const sorted = group.map((l) => l.price).sort((a, b) => a - b);
+    const price = sorted[0];
     const shops = new Set(group.map((l) => l.source)).size;
     // A family key mixes makers: a lone listing far under the family's middle price is a different product, not a drop.
-    const sorted = group.map((l) => l.price).sort((a, b) => a - b);
+    const highRef = usualIfHigh(history[key], price, today);
+    if (highRef != null) fields.set(key, { highRef }); // far above usual: neither a deal nor a low
     if (group.length >= 5 && price < sorted[Math.floor(sorted.length / 2)] * OUTLIER_SHARE) continue;
     const deal = dealOf(history[key], price, shops, today);
     const lowest = lowestOf(history[key], imported[key], price, today);
-    if (deal || lowest) fields.set(key, { ...(deal && { dealPct: deal.pct, dealRef: deal.reference }), ...(lowest && { lowestSince: lowest.since }) });
+    const alone = !!deal && !(sorted[1] <= price * NEXT_OFFER_MAX);
+    if (deal || lowest) fields.set(key, { ...(deal && { dealPct: deal.pct, dealRef: deal.reference }), ...(alone && { dealAlone: true }), ...(lowest && { lowestSince: lowest.since }) });
   }
   return listings.map((l) => {
     const f = fields.get(modelKey(l));

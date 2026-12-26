@@ -37,7 +37,7 @@ const ORDER: Record<Sort, (a: DealRow, b: DealRow) => number> = {
 export function filterDeals(rows: DealRow[], f: Partial<DealFilters> & Pick<DealFilters, 'min' | 'lowOnly' | 'twoSources' | 'kind'>): DealRow[] {
   const by = ORDER[f.sort ?? 'pct'];
   return rows
-    .filter((r) => r.pct >= f.min && dropEur(r) >= HOME_MIN_SAVING && (!f.lowOnly || r.low) && (!f.twoSources || r.sources >= 2) && (f.kind === 'all' || r.kind === f.kind) && (!f.noPro || !r.pro))
+    .filter((r) => r.pct >= f.min && dropEur(r) >= HOME_MIN_SAVING && (!f.lowOnly || r.low) && (!f.twoSources || r.sources >= 2) && (f.kind === 'all' || (r.kind === f.kind && !r.alone)) && (!f.noPro || !r.pro))
     .sort((a, b) => by(a, b) || a.name.localeCompare(b.name));
 }
 

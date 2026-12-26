@@ -28,6 +28,8 @@ export interface BaseListing {
   // Set at build time on every listing of a model that is at a deal / its lowest price (src/lib/deals.ts withDeals):
   dealPct?: number | null; // whole percent under the model's 30-day typical price
   dealRef?: number | null; // that typical price (median of the daily lows of the 30 days before the build)
+  dealAlone?: boolean | null; // the deal is one offer's alone: shown, not Confirmed (lib/deals.ts NEXT_OFFER_MAX)
+  highRef?: number | null; // the usual price, only when today's cheapest is far above it (lib/deals.ts USUAL_HIGH)
   lowestSince?: string | null; // the model is at its lowest price in all the history since this day
   img?: string | null; // builder step file rows only: the model's stored photo ("<cat>/<id>")
   ship?: number | null; // builder step file rows only (task 7): the row's shipping (0 = free), null = not known
@@ -566,6 +568,8 @@ export type DealRow = {
   price: number;
   pct: number;
   kind: 'confirmed' | 'declared';
+  /** A confirmed-kind row that only one offer gives: listed, but not called Confirmed. */
+  alone?: true;
   low: boolean;
   sources: number;
   source: SourceName;
