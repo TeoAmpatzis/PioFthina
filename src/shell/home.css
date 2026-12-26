@@ -1245,11 +1245,11 @@ main.site-main:has(> .home-page) {
   .home-stage .pcstage-tag {
     width: min(250px, calc(50% - 6px)) !important;
   }
-  /* The wrapped card is taller here (about 140 px): the lower tags (3rd and 4th, after the drawing) rise above it. */
-  .home-stage .pcstage-tag:nth-child(4) {
+  /* The wrapped card is taller here (about 140 px): the lower tags (3rd and 4th; the drawing and its lines come before them) rise above it. */
+  .home-stage .pcstage-tag:nth-child(5) {
     top: 560px !important;
   }
-  .home-stage .pcstage-tag:nth-child(5) {
+  .home-stage .pcstage-tag:nth-child(6) {
     top: 576px !important;
   }
   /* The card (unzoomed now) wraps inside the column: label and note, then the button. */
@@ -1259,6 +1259,12 @@ main.site-main:has(> .home-page) {
     flex-wrap: wrap;
     justify-content: space-between;
     white-space: normal !important;
+  }
+  /* A long "over budget" note wraps beside the price instead of adding a row that would cover the lower tags. */
+  .home-stage .pcstage-card > .home-diff--over {
+    flex: 0 1 10em;
+    white-space: normal; /* .num keeps figures on one line */
+    text-align: center;
   }
   .home-stage .pcstage-card > a {
     flex: 1 1 100%;

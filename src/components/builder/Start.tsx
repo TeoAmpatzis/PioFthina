@@ -226,7 +226,7 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
         {key && prefs.budget && minimum && (
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" data-minimum>
             <span className={prefs.budget < minimum.total ? 'font-medium text-fg' : 'text-muted'}>
-              {fill(t(B.minimum), { pc: t(PC_FOR[key]), x: formatPrice(minimum.total, lang) })}
+              {fill(t(prefs.budget < minimum.total ? B.minimumOver : B.minimum), { pc: t(PC_FOR[key]), x: formatPrice(minimum.total, lang), over: formatPrice(Math.round((minimum.total - prefs.budget) * 100) / 100, lang) })}
             </span>
             <button type="button" disabled={!auto} onClick={() => take(minimum.total)} className="tap text-sm font-medium text-accent hover:underline disabled:text-muted">
               {t(B.seeMinimum)}

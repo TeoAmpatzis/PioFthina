@@ -655,3 +655,10 @@ test('a saved part the data no longer has shows "no longer sold" in its place, w
   await row.getByRole('button', { name: 'Διάλεξε άλλο' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
 });
+
+test('start: a budget under the minimum says how much over it the cheapest build is', async ({ page }) => {
+  await fresh(page, 'en', '/builder');
+  await page.getByRole('button', { name: /^Gaming/ }).click();
+  await page.locator('#budget').fill('100');
+  await expect(page.locator('[data-minimum]')).toContainText(/€[\d,.]+ over your budget/, { timeout: 20_000 });
+});
