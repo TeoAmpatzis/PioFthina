@@ -728,8 +728,8 @@
    "lengthMm": 230.0,
    "minPsu": 300,
    "shipping": 0.0,
-   "total": 113.18,
-   "merchant": "Best-offer"
+   "total": 113.64,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "bestprice:2155380711",
@@ -3571,7 +3571,7 @@
    "lengthMm": 206.0,
    "minPsu": 450,
    "shipping": 0.0,
-   "total": 533.96,
+   "total": 533.99,
    "merchant": "evomag"
   },
   {
@@ -16281,9 +16281,9 @@
    "scrapedAt": "2026-12-25T23:38:17+00:00",
    "lengthMm": 304.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1684.9,
+   "merchant": "TechLamb"
   },
   {
    "id": "bestprice:2160396061",
@@ -22920,7 +22920,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 231.08,
+   "total": 229.6,
    "merchant": "Best-offer"
   },
   {
@@ -24827,8 +24827,8 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 19024.08,
-   "merchant": "Wise Choice"
+   "total": 19023.85,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-202799449",

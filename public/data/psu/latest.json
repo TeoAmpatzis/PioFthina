@@ -17551,7 +17551,7 @@
    "scrapedAt": "2026-12-25T23:32:13+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 20.12,
+   "total": 20.13,
    "merchant": "Vexio"
   },
   {
@@ -21556,7 +21556,7 @@
    "scrapedAt": "2026-12-25T23:32:13+00:00",
    "atx3": null,
    "shipping": 3.0,
-   "total": 20.86,
+   "total": 20.95,
    "merchant": "My24shop"
   },
   {
@@ -23314,8 +23314,8 @@
    "scrapedAt": "2026-12-25T23:32:13+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 61.68,
-   "merchant": "Dwyn"
+   "total": 62.05,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:54518778",
@@ -24074,9 +24074,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-25T23:32:13+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 22.47,
+   "merchant": "My24shop"
   },
   {
    "id": "skroutz:69437237",
@@ -42684,8 +42684,8 @@
    "scrapedAt": "2026-12-25T23:32:13+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 39.95,
-   "merchant": "Theneworld"
+   "total": 39.99,
+   "merchant": "Inkjetstores"
   },
   {
    "id": "skroutz:66145895",
@@ -44587,7 +44587,7 @@
    "scrapedAt": "2026-12-25T23:32:13+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 65.44,
+   "total": 65.34,
    "merchant": "E-gate"
   },
   {
@@ -57626,8 +57626,8 @@
    "formFactor": "SFX",
    "scrapedAt": "2026-12-25T23:32:13+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
+   "shipping": 0.0,
+   "total": 119.19,
    "merchant": null
   },
   {
@@ -71143,9 +71143,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-25T23:32:13+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 184.84,
+   "merchant": "My24shop"
   },
   {
    "id": "plaisio:5388066",
