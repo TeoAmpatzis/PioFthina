@@ -80,10 +80,14 @@ export const href = {
     `/${c}?${c === 'gpu' ? 'partner' : 'brand'}=${encodeURIComponent(maker.toLowerCase().replace(/[^\p{L}\p{N}.+×]+/gu, '-'))}`,
 };
 
-/** One breadcrumb format everywhere: Αρχική / Εξαρτήματα PC (Περιφερειακά) / <category> [/ <product>]. */
-export const catCrumbs = (lang: Lang, cat: Category, last?: string): Crumb[] => [
-  { label: tr(lang, UI.home), href: href.home },
-  { label: tr(lang, { peripherals: PERIPHERALS_TITLE, laptops: LAPTOPS_TITLE, components: PARTS_TITLE }[REGISTRY[cat].domain]), href: href.parts },
-  last ? { label: tr(lang, CATS[cat].name), href: href.category(cat) } : { label: tr(lang, CATS[cat].name) },
-  ...(last ? [{ label: last }] : []),
-];
+/** One breadcrumb format everywhere: Αρχική / Εξαρτήματα PC (Περιφερειακά; none for laptops) / <category> [/ <product>]. */
+export const catCrumbs = (lang: Lang, cat: Category, last?: string): Crumb[] => {
+  const { domain } = REGISTRY[cat];
+  return [
+    { label: tr(lang, UI.home), href: href.home },
+    // Laptops are a family of one: its crumb would repeat the category's.
+    ...(domain === 'laptops' ? [] : [{ label: tr(lang, { peripherals: PERIPHERALS_TITLE, components: PARTS_TITLE }[domain]), href: href.parts }]),
+    last ? { label: tr(lang, CATS[cat].name), href: href.category(cat) } : { label: tr(lang, CATS[cat].name) },
+    ...(last ? [{ label: last }] : []),
+  ];
+};
