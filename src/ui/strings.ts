@@ -97,7 +97,7 @@ export const UI = {
   undo: { el: 'Αναίρεση', en: 'Undo' },
   retry: { el: 'Δοκίμασε ξανά', en: 'Try again' },
   details: { el: 'Τεχνικές λεπτομέρειες', en: 'Technical details' },
-  loadErrorTitle: { el: 'Δεν φόρτωσαν οι τιμές', en: "The prices didn't load" },
+  loadErrorTitle: { el: 'Κάτι δεν φόρτωσε', en: "Something didn't load" },
   loadErrorText: {
     el: 'Δοκίμασε ξανά. Αν συνεχίζει, έλεγξε τη σύνδεσή σου ή ενημέρωσέ μας.',
     en: 'Try again. If it keeps happening, check your connection or let us know.',
