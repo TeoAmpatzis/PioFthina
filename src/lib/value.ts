@@ -4,6 +4,7 @@
 import { tierOf } from '../engine/data/tiers';
 import type { CpuListing, FanListing, GpuListing, MonitorListing, PsuListing, RamListing, StorageListing } from '../types';
 import type { Model } from './data';
+import { realWatts } from './psuPower';
 
 /**
  * Approximate relative gaming performance per GPU chip (RTX 4060 = 100), rounded from widely
@@ -46,9 +47,14 @@ export const ramValue = (m: Model<RamListing>): number => {
 const EFFICIENCY: Record<string, number> = {
   Titanium: 1.2, Platinum: 1.15, Gold: 1.1, Silver: 1.03, Bronze: 1, Standard: 0.9, Diamond: 1.2,
 };
-/** Watts per euro, weighted by efficiency rating (unrated units count less). One offer alone is not trusted as a bargain (count 0.6). */
-export const psuValue = (m: Model<PsuListing>): number =>
-  ((m.listings.length >= 2 ? 1 : 0.6) * m.cheapest.watts * (EFFICIENCY[m.cheapest.efficiency ?? ''] ?? 0.85)) / m.cheapest.price;
+/**
+ * Watts per euro, weighted by efficiency rating (unrated units count less). One offer alone is not trusted as a bargain (count 0.6).
+ * The watts are the maker's where the shop's are wrong (realWatts); no score when they are unknown.
+ */
+export const psuValue = (m: Model<PsuListing>): number | null => {
+  const watts = realWatts(m.cheapest);
+  return watts == null ? null : ((m.listings.length >= 2 ? 1 : 0.6) * watts * (EFFICIENCY[m.cheapest.efficiency ?? ''] ?? 0.85)) / m.cheapest.price;
+};
 
 /** Fans per euro. */
 export const fanValue = (m: Model<FanListing>): number => m.cheapest.pack / m.cheapest.price;

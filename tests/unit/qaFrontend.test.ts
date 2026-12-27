@@ -85,7 +85,12 @@ describe('value scores', () => {
   });
   it('a PSU with one offer ranks below the same PSU with two', () => {
     const psu = (n: number) => ({ listings: Array(n).fill(0), cheapest: { watts: 750, efficiency: 'Gold', price: 80 } }) as never;
-    expect(psuValue(psu(2))).toBeGreaterThan(psuValue(psu(1)));
+    expect(psuValue(psu(2))).toBeGreaterThan(psuValue(psu(1))!);
+  });
+  it("a PSU scores the maker's watts where the shop's are wrong, and has no score when they are unknown", () => {
+    const psu = (watts: number, ratedW?: number | 'unknown') => ({ listings: [0, 0], cheapest: { watts, ratedW, efficiency: 'Gold', price: 80 } }) as never;
+    expect(psuValue(psu(750, 600))).toBe(psuValue(psu(600)));
+    expect(psuValue(psu(750, 'unknown'))).toBeNull();
   });
 });
 
