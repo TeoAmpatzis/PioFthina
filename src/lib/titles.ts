@@ -126,3 +126,18 @@ export function shortTitles(titles: string[], modelName: string, opts: TitleOpti
   }
   return out;
 }
+
+/** Categories where one name covers products that don't fit in each other's place, and the field that tells them apart. */
+const TYPE_FIELD: Partial<Record<string, 'formFactor' | 'media'>> = { ram: 'formFactor', psu: 'formFactor', storage: 'media' };
+
+/**
+ * The name the visitor reads (C2): "DDR4 8GB (1×8GB) 3200MHz Laptop", "300W Bronze SFX", "… Blue 1TB HDD". The type
+ * words are the same in Greek and English, as in the filters. Display only: keys and addresses come from the listings.
+ */
+export function visibleName(cat: string, name: string, listing: object): string {
+  const field = TYPE_FIELD[cat];
+  const type = field && (listing as Record<string, unknown>)[field];
+  if (typeof type !== 'string') return name;
+  const said = type === 'Laptop' ? /\b(laptop|so-?dimm)\b/i : new RegExp(`\\b${type}\\b`, 'i');
+  return said.test(name) ? name : `${name} ${type}`;
+}

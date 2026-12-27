@@ -64,6 +64,7 @@ import { MODEL_CHUNKS, modelChunkOf } from './modelData';
 import { slotOf, toPart } from './pick';
 import { REGISTRY } from './registry';
 import { modelSlug, nameSlug, slugLookup } from './slug';
+import { visibleName } from './titles';
 import { popularityRaw, recommendedScores } from './ranking';
 import type { SearchIndexFile, SearchModel, SearchOffersFile } from './search';
 import { SOURCE_NAMES } from './sources';
@@ -714,7 +715,7 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
       kind,
       key: o.m.key,
       slug: o.slug,
-      chip: o.m.chip,
+      chip: visibleName(cat, o.m.chip, o.m.cheapest),
       price: o.price,
       img: image?.(cat, o.m.key) != null,
       ...(o.strength != null ? { tier: o.strength } : {}),
@@ -730,7 +731,7 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
     const alts = pickAlternatives(it, pool, variantKeys);
     const entry: ModelEntry = {
       key: m.key,
-      chip: m.chip,
+      chip: visibleName(cat, m.chip, m.cheapest),
       slug: it.slug,
       photo: !!image?.(cat, m.key), // as listFile's photo bitset
       listings: m.listings,
@@ -881,7 +882,8 @@ export function searchFile(all: Partial<Record<Category, Latest>>, builtAt: stri
       // drives): the search opens the model's page, /<category>/<slug>.
       m: models.map(({ m }): SearchModel => {
         const slug = modelSlug(cat, m);
-        return slug === nameSlug(m.chip) ? [m.chip, m.cheapest.price] : [m.chip, m.cheapest.price, slug];
+        const name = visibleName(cat, m.chip, m.cheapest);
+        return slug === nameSlug(name) ? [name, m.cheapest.price] : [name, m.cheapest.price, slug];
       }),
       mk: [...new Set(latest.listings.map(maker).filter((x): x is string => !!x))].sort((a, b) => a.localeCompare(b)),
     };

@@ -23,6 +23,7 @@ import { navigate } from '../../lib/router';
 import { SLOTS, type Slot } from '../../lib/slots';
 import { modelSlug } from '../../lib/slug';
 import { SOURCES } from '../../lib/sources';
+import { visibleName } from '../../lib/titles';
 import { CATS } from '../../shell/nav';
 import type { Category, GpuListing } from '../../types';
 import { Button, LinkButton } from '../../ui/Button';
@@ -514,7 +515,7 @@ function One({ cat, s, rows, shared }: { cat: Category; s: OkState; rows: Compar
       .then((d) => {
         const rows = groupModels(d.latest.listings, cfg as never)
           .filter((m) => m.key !== s.entry.key)
-          .map((m) => ({ slug: modelSlug(cat, m), name: m.chip, price: m.cheapest.price, n: m.listings.length, text: `${m.chip} ${cfg.searchText(m.cheapest as never)}` }));
+          .map((m) => ({ slug: modelSlug(cat, m), name: visibleName(cat, m.chip, m.cheapest), price: m.cheapest.price, n: m.listings.length, text: `${m.chip} ${cfg.searchText(m.cheapest as never)}` }));
         if (live) setPool(rows);
       })
       .catch(() => undefined);
@@ -536,7 +537,7 @@ function One({ cat, s, rows, shared }: { cat: Category; s: OkState; rows: Compar
         const pick = models
           .sort((a, b) => Math.abs(a.cheapest.price - head.amount) - Math.abs(b.cheapest.price - head.amount))
           .slice(0, 3)
-          .map((m) => ({ slug: modelSlug(cat, m), name: m.chip, price: m.cheapest.price, n: m.listings.length }));
+          .map((m) => ({ slug: modelSlug(cat, m), name: visibleName(cat, m.chip, m.cheapest), price: m.cheapest.price, n: m.listings.length }));
         if (live) setNear(pick);
       })
       .catch(() => live && setNear([]));

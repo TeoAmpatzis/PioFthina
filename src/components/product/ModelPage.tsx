@@ -29,6 +29,7 @@ import type { ProductFitView } from './fitUi';
 import { useTrayVisible } from '../compare/CompareTray';
 import { COMPARE_ENABLED } from '../../lib/compare/flag';
 import { isComparable } from '../../lib/compare/refs';
+import { visibleName } from '../../lib/titles';
 import { ProductHeader } from './ProductHeader';
 import { PRODUCT } from './productStrings';
 import { Variants } from './Variants';
@@ -57,6 +58,9 @@ const PriceHistory = lazy(() => more().then((m) => ({ default: m.PriceHistory })
 const SpecGroups = lazy(() => more().then((m) => ({ default: m.SpecGroups })));
 const Alternatives = lazy(() => more().then((m) => ({ default: m.Alternatives })));
 const ReportError = lazy(() => more().then((m) => ({ default: m.ReportError })));
+
+/** A chosen offer is named by its shop title, which may not say the type (C2). */
+const selectedName = (cat: string, l: { title: string } | null | undefined) => (l ? visibleName(cat, l.title, l) : undefined);
 
 export default function ModelPage({ cat, slug }: { cat: Category; slug: string }) {
   const lang = useLang();
@@ -103,7 +107,7 @@ export default function ModelPage({ cat, slug }: { cat: Category; slug: string }
   // the gone / error states, the category's.
   const name =
     mine && 'res' in mine && mine.res.kind === 'ok'
-      ? (selection && resolveProductSelection(mine.res.entry.listings, selection)?.title) || mine.res.entry.chip
+      ? selectedName(cat, selection && resolveProductSelection(mine.res.entry.listings, selection)) || mine.res.entry.chip
       : null;
   const listings = mine && 'res' in mine && mine.res.kind === 'ok' ? mine.res.entry.listings : null;
   const gone = !!mine && 'res' in mine && mine.res.kind === 'gone';
@@ -246,7 +250,9 @@ function Product({ cat, entry, sources, crumbs, fit, selection }: ProductProps &
         ]
       : [],
   );
-  const name = selected?.title ?? entry.chip;
+  const name = selectedName(cat, selected) ?? entry.chip;
+  // Offer titles drop the model's words: without the type, or "ATX 3.1" would lose its "ATX". A card's entry name has its VRAM.
+  const offerName = cfg.variant ? entry.chip : model.chip;
   // A link with #prices etc. opened directly (G9). shortcut: one jump, when this mounts; a lower section (#specs, #faq)
   // can still shift as the lazy sections above it arrive.
   useEffect(scrollToHash, []);
@@ -324,15 +330,15 @@ function Product({ cat, entry, sources, crumbs, fit, selection }: ProductProps &
       <div className="product-wrap product-body">
         <div id="prices" className="product-section">
           <Suspense fallback={<div className="product-offers-room" />}>
-            {selected && <OffersTable cat={cat} chip={entry.chip} offers={[selected]} sources={sources} selectedSource />}
+            {selected && <OffersTable cat={cat} chip={offerName} offers={[selected]} sources={sources} selectedSource />}
             {selected ? (
-              siblings.length > 0 && <OffersTable cat={cat} chip={entry.chip} offers={siblings} sources={sources} alternatives familySlug={entry.slug} />
+              siblings.length > 0 && <OffersTable cat={cat} chip={offerName} offers={siblings} sources={sources} alternatives familySlug={entry.slug} />
             ) : (
               <OfferGroups
                 key={entry.key}
                 cat={cat}
                 icon={cfg.icon}
-                chip={entry.chip}
+                chip={offerName}
                 offers={offers}
                 sources={sources}
                 // Graphics cards: the builder picks a card (an offer), so each offer has its verdict and button.
