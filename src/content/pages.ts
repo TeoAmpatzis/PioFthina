@@ -409,7 +409,7 @@ export const PRIVACY: InfoPageContent = {
       bullets: [
         { el: 'Δεν τηρούνται λογαριασμοί χρηστών ούτε κωδικοί πρόσβασης.', en: 'No user accounts or passwords are kept.' },
         { el: 'Δεν υπάρχουν φόρμες· η επικοινωνία γίνεται μέσω ηλεκτρονικού ταχυδρομείου.', en: 'There are no forms; communication takes place by email.' },
-        { el: 'Δεν χρησιμοποιούνται cookies, ούτε για στατιστικούς ούτε για διαφημιστικούς σκοπούς.', en: 'No cookies are used, neither for statistical nor for advertising purposes.' },
+        { el: 'Δεν χρησιμοποιούνται cookies για στατιστικούς ή διαφημιστικούς σκοπούς.', en: 'No cookies are used for statistical or advertising purposes.' },
         { el: 'Δεν χρησιμοποιούνται Google Analytics, Facebook Pixel ή παρόμοια εργαλεία.', en: 'No Google Analytics, Facebook Pixel or similar tools are used.' },
         { el: 'Δεν ζητούνται όνομα, διεύθυνση ηλεκτρονικού ταχυδρομείου ή τοποθεσία και δεν πωλούνται δεδομένα σε τρίτους.', en: 'No name, email address or location is requested, and no data is sold to third parties.' },
       ],
@@ -422,6 +422,10 @@ export const PRIVACY: InfoPageContent = {
         {
           el: '**Φιλοξενία (Cloudflare, Inc.)**: κατά την πρόσβαση στον ιστότοπο, ο πάροχος φιλοξενίας καταγράφει τεχνικά δεδομένα, ιδίως τη διεύθυνση IP, τον τύπο του προγράμματος περιήγησης, την ώρα και τη σελίδα που ζητήθηκε, για την παράδοση του περιεχομένου και την ασφάλεια των συστημάτων. Η Cloudflare δύναται να επεξεργάζεται δεδομένα εκτός ΕΕ βάσει του EU-US Data Privacy Framework ή τυποποιημένων συμβατικών ρητρών. Νομική βάση: έννομο συμφέρον (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ). Ο ιστότοπος δεν τηρεί δικό του αρχείο επισκέψεων· η διάρκεια τήρησης των δεδομένων από την Cloudflare ορίζεται στην [πολιτική απορρήτου της](https://www.cloudflare.com/privacypolicy/).',
           en: '**Hosting (Cloudflare, Inc.)**: when the website is accessed, the hosting provider records technical data, in particular the IP address, browser type, time and requested page, in order to deliver the content and secure its systems. Cloudflare may process data outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Legal basis: legitimate interest (Art. 6(1)(f) GDPR). The website keeps no log of visits of its own; the period for which Cloudflare retains the data is set out in its [privacy notice](https://www.cloudflare.com/privacypolicy/).',
+        },
+        {
+          el: 'Ο ιστότοπος δεν δημιουργεί δικά του cookies. Η Cloudflare, όταν κάνει έλεγχο ασφαλείας για να διακρίνει τους επισκέπτες από την αυτοματοποιημένη κίνηση, μπορεί να αποθηκεύσει [cookies απολύτως απαραίτητα](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) για τον έλεγχο, όπως το `cf_clearance`, ώστε να μην επαναλαμβάνεται σε κάθε σελίδα. Δεν χρησιμοποιούνται για στατιστικά ή διαφήμιση.',
+          en: 'The website sets no cookies of its own. When Cloudflare runs a security check to tell visitors apart from automated traffic, it may store [cookies that are strictly necessary](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) for the check, such as `cf_clearance`, so that it is not repeated on every page. They are not used for statistics or advertising.',
         },
         {
           el: 'Οι φωτογραφίες προϊόντων φορτώνονται απευθείας από το GitHub Pages (GitHub Inc.). Κατά τη φόρτωσή τους το πρόγραμμα περιήγησης συνδέεται με το GitHub, το οποίο ενδέχεται να καταγράψει τεχνικά στοιχεία του αιτήματος, όπως τη διεύθυνση IP, για λόγους ασφαλείας, και να επεξεργάζεται δεδομένα εκτός ΕΕ με τις εγγυήσεις που προβλέπει η [πολιτική του](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Νομική βάση: έννομο συμφέρον (άρθρο 6 παρ. 1 στ΄ ΓΚΠΔ).',
