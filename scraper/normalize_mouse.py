@@ -344,7 +344,7 @@ def settle(listings: list[dict]) -> None:
             final = f"{name} #{suffix}"
         taken.add(names.model_key(final))
         for row in family:
-            row["chip"] = final
+            row["chip"] = names.tidy_label(final)
     stated_connection(listings)
 
 

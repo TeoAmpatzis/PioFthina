@@ -57,5 +57,30 @@ expect("a title that opens with 'POWER SUPPLY' is dropped (no maker)", psu("snif
 expect("bare 'Power Supply 700W' is dropped", psu("shopflix", "Power Supply 700W", "https://x/2"), None)
 expect("Power On is the maker, not Power", normalize_psu.vendor_of("Power On PS-450 450W Full Modular"), "Power On")
 
+# Size (2026-12-27): the maker's series, then a title/URL token, then the Skroutz spec line, then ATX.
+def form(title, specs="", url="https://x/p.html"):
+    return normalize_psu.form_of(title, url, specs)
+
+
+expect("a size glued to a number (LC300SFX)", form("LC-Power LC300SFX 300W Full Wired"), "SFX")
+expect("Corsair SF850 with no size in the title", form("Corsair SF850 850W Λευκό"), "SFX")
+expect("Lian Li SP850 with no size", form("Lian Li SP850 rev. 2.0 850W Μαύρο"), "SFX")
+expect("Lian Li EG is ATX although Skroutz says ATX / SFX",
+       form("Lian Li EG1200 1200W Full Modular", "Τύπος:ATX / SFX"), "ATX")
+expect("the maker's series beats a wrong shop title", form("Lian Li Edge 850W Fully Modular SFX"), "ATX")
+expect("an unknown series still follows the spec line", form("Deepcool PS750G 750W", "Τύπος:ATX / SFX"), "SFX")
+expect("Rebel P20 has ATX and SFX lines: not guessed", form("Sharkoon Rebel P20 1000W"), "ATX")
+
+# Maker says ATX where a Skroutz card says ATX / SFX; siblings keep following the spec line.
+for title in ("1STPLAYER 750W Full Wired 80 Plus Gold (PS-750AR)", "1STPLAYER PS-750AR 750W",
+              "1STPLAYER ACK 850W Full Modular 80 Plus Gold", "1stPlayer Ack Gold 850W",
+              "LC-Power LC700SI rev. 2.31 700W Full Wired 80 Plus Standard",
+              "Adata XPG PYLON 750W Full Wired 80 Plus Bronze",
+              "Fractal Design Anode 650W Semi Modular 80 Plus Bronze"):
+    expect("maker says ATX: " + title, form(title, "Τύπος:ATX / SFX"), "ATX")
+for title in ("1STPLAYER ACK 850W Full Wired 80 Plus Bronze", "1STPLAYER ACK 750W Full Modular 80 Plus Gold",
+              "Adata XPG Pylon II 750W", "Fractal Design Ion SFX 650W Gold"):
+    expect("not caught by a sibling's rule: " + title, form(title, "Τύπος:ATX / SFX"), "SFX")
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

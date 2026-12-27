@@ -141,5 +141,10 @@ expect("size lead 'Mini Tower Case Mini Tower Antec ...' -> Antec", chip("shopfl
 expect("size lead 'Midi Tower Case Corsair 4000D' -> Corsair", chip("bestprice", "Midi Tower Case Corsair 4000D", "https://x/3"), "Corsair 4000D")
 expect("Snif 'Power tech' is the vendor Powertech", chip("snif", "Power tech CS-1234 Midi Tower", "https://x/4"), "Powertech CS-1234")
 
+# --- a case whose title names no size takes it from the same model, when the others agree (B5)
+rows = [{"chip": c, "size": s} for c, s in (("Antec C8", "Full Tower"), ("Antec C8", "Άλλο"), ("Nox X", "Midi Tower"), ("Nox X", "Mini Tower"), ("Nox X", "Άλλο"), ("Solo", "Άλλο"))]
+normalize_case.settle(rows)
+expect("missing case size from the same model", [r["size"] for r in rows], ["Full Tower", "Full Tower", "Midi Tower", "Mini Tower", "Άλλο", "Άλλο"])
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

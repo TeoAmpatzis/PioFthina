@@ -474,5 +474,17 @@ expect("R2b: Seagate's 'Enterpise' typo too", get(make(
 expect("R2b: not Enterprise Performance 7200 drives", get(make(
     "bestprice", 'Seagate Enterprise Performance 7200 2TB HDD 3.5" SATA 3', "https://www.bestprice.gr/item/1/x.html"), "iface"), "SATA")
 
+# --- the maker field of titles that break the maker (B2, 2026-12-27); the name, and so the address, stays as it was
+for title, brand, chip in (
+    ("Afo ME300 512GB SSD M.2", "Afox", "Afo ME300 512GB"), ("Good RAM CX400 SSD Σκληρός Δίσκος 1TB τύπου 2.5'' με σύνδεση SATA III", "Goodram", "Good RAM CX400 1TB"),
+    ("King Spec SSD Σκληρός Δίσκος 256GB τύπου M.2 με σύνδεση PCI Express 3.0", "KingSpec", "King Spec 256GB"), ("2 Power SSD7013A SSD 512GB M.2", "2-Power", "Power SSD7013A 512GB"),
+    ("Exos X24 20TB HDD Σκληρός Δίσκος 3.5\" SATA III 7200rpm", "Seagate", "Exos X24 20TB"), ("Lite On SSD 512GB M.2 W125629831", "Lite-On", "Lite On 512GB"),
+    ("HDD WESTNER DIGITAL WD203KRYZ GOLD ENTERPRICE CLASS 20TB 7200RPM 512CACHE", "Western Digital", "Westner DIGITAL GOLD ENTERPRICE 20TB"),
+    ("Core Parts SSD Σκληρός Δίσκος 1TB τύπου M.2 W126369436 Bulk", "CoreParts", "Core Parts 1TB"),
+    ("M.2 Solid State Drive NGFF 2280 128GB (Κωδ. 1-M2SSD001)", "Indilinx", "Ngff 1-M2SSD001 128GB"), ("Kingston NV3 SSD 1TB M.2", "Kingston", "Kingston NV3 1TB"),
+):
+    l = make("skroutz", title, "https://example.invalid/x")
+    expect(f"maker and name of {title[:34]!r}", (get(l, "brand"), get(l, "chip")), (brand, chip))
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

@@ -155,8 +155,8 @@ def make_listing(
         url=url,
         price=round(price, 2),
         shopCount=shop_count,
-        brand=vendor,
-        chip=f"{vendor} {name}",
+        brand=names.maker_of(parsed),
+        chip=names.tidy_label(f"{vendor} {name}"),
         size=size,
         window=bool(WINDOW.search(text)),
         rgb=bool(RGB.search(text)),
@@ -165,3 +165,14 @@ def make_listing(
         fansIncluded=title_fans(title),
     )
 
+
+def settle(listings: list[dict]) -> None:
+    """A title that names no size ("Άλλο") takes the one the model's other listings agree on; two sizes, and it stays unknown."""
+    sizes: dict[str, set[str]] = {}
+    for l in listings:
+        if l["size"] != "Άλλο":
+            sizes.setdefault(names.model_key(l["chip"]), set()).add(l["size"])
+    for l in listings:
+        known = sizes.get(names.model_key(l["chip"]), ())
+        if l["size"] == "Άλλο" and len(known) == 1:
+            l["size"] = next(iter(known))

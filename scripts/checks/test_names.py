@@ -62,5 +62,45 @@ for v, want in (("Mini", False), ("Midi", False), ("Full", False), ("ATX", False
                 ("1stCOOL", True), ("4world", True), ("Lian", True), ("Be", True)):
     expect(f"valid_vendor({v!r})", names.valid_vendor(v), want)
 
+# --- makers a shop broke, abbreviated or misspelled (real titles, data of 2026-12-27)
+import normalize_ram, normalize_psu  # noqa: E402
+for title, want in (
+    ("Desktop GSkill Aegis 16GB DDR3 1600MHz", "G.Skill"), ("Laptop TeamGroup Elite LV 8GB DDR3 1600MHz", "TeamGroup"),
+    ("RAM GoldKey 4GB 1600MHz DDR3", "GoldKey"), ("Server HP Smart Memory Kit 16GB 2666Mhz", "HP"), ("Memory 2GB DDR3", "Memory"), ("Server Memory Module MICRON DDR5 16GB", "Micron"),
+    ("SODIMM DDR2 1GB 533 MHz", "SODIMM"), ("Good8GB 2400MHz DImm DDR4 CL17 GR2400D464L17S/8G 8GB", "Goodram"),
+    ("GoodGR2400D464L17/16G 16GB 2400MHz DImm DDR4 CL17", "Goodram"), ("Good RAM Rival DDR5 με Module 1x16GB", "Goodram"),
+    ("GoodIRDM Pro 8GB 3600MHz DIMM DDR4", "Goodram"), ("Goodram IRDM X 16GB DDR4", "Goodram"),
+    ("Kingston16GB 2666MHz DDR4 SO-DImm CL19 KCP426SS8/16 16GB", "Kingston"), ("SP016GBLFU266X02 DDR4 16GB 2666MHz (1x16)", "Silicon Power"),
+    ("Afo 8GB DDR3 AFSD38CK1P", "Afox"), ("Core Parts DDR2 με Module 1x2GB", "CoreParts"), ("Major MMKN135-16GB 16GB DDR4", "CoreParts"),
+    ("Innovation 16GB (1X16GB) DDR4 RAM 2666MHz", "Innovation IT"), ("InnovationIT 16GB DDR4", "Innovation IT"),
+    ("Innovation IT Inno16G26662GS 16GB DDR4", "Innovation IT"), ("Pat Says Now Viper Venom 8GB DDR5", "Patriot"),
+    ("MMI1022/2GB 2GB DDR3", "MMI1022/2GB"), ("Origin Storage 8GB DDR3 OM8G31600SO2RX8NE135", "Origin Storage"), ("AGi TurboJet 32GB DDR5", "AGI"),
+):
+    expect(f"RAM maker of {title[:40]!r}", normalize_ram.vendor_of(title), want)
+# A PSU's maker is part of its product key on the site (src/lib/psuProduct.ts): only a spelling with the same letters may change.
+for title, want in (("Bequiet Pure Power 13 M 650W", "be quiet!"), ("Be Quiet! System Power 11 650W", "be quiet!"), ("Power On PS-450 450W", "Power On")):
+    expect(f"PSU maker of {title[:40]!r}", normalize_psu.vendor_of(title), want)
+for title, want in (
+    ("Darflash Ft418 Pro", ("Darkflash", "Ft418 Pro")), ("ARMAGG. MICRO ATX CASE", ("Armaggeddon", "MICRO ATX CASE")), ("SUPER CASE AR17A", ("Supercase", "AR17A")),
+    ("RACKMOUNT CASE 2U SILVERSTONE RM21-308", ("SilverStone", "RM21-308")), ("Monarch Pandora White", ("Monarch Gear", "Pandora White")),
+    ("Monarch Gear Pandora White", ("Monarch Gear", "Pandora White")), ("Fractal Ridge PCIe 4.0", ("Fractal Design", "Ridge PCIe 4.0")),
+    ("In Win BL641", ("In Win", "BL641")), ("NOCTA NF-A12X25 G2", ("Noctua", "NF-A12X25 G2")), ("SM SNK-P0047PD", ("Supermicro", "SNK-P0047PD")),
+    ("CoolerMaster Master MasterFrame 360", ("Cooler Master", "MasterFrame 360")), ("Alpenfohn Brocken 4", ("Alpenfoehn", "Brocken 4")),
+    ("Force G6", ("Supercase", "G6")), ("Supercase Force Case Fan 120mm", ("Supercase", "Force Case Fan 120mm")), ("KRUX Atron", ("Krux", "Atron")), ("BeQuiet Be Quiet Light Wings", ("be quiet!", "Light Wings")),
+):
+    expect(f"maker of {title!r}", names.split_vendor(names.fix_maker(title)), want)
+    expect(f"maker_of({title!r})", names.maker_of(title), want[0])
+expect("the model name keeps the title's words", names.split_vendor("Darflash Ft418 Pro"), ("Darflash", "Ft418 Pro"))
+
+# --- connecting words left in a name (C12): they go, the key (letters and digits) never changes
+for chip, want in (
+    ("Genius 25307 με Wired", "Genius 25307 Wired"), ("Weibo RF6300 Standard με και για τα 2 Χέρια Wireless", "Weibo RF6300 Standard 2 Χέρια Wireless"), ("Trust Yavi Earbud Μοβ", "Trust Yavi Earbud Μοβ"), ("Hama S0468538 10 Εως 30 Ημερες", "Hama S0468538 10 Εως 30 Ημερες"),
+    ("Noctua NA-HC8 . ΚΑΛΥΜΜΑ ΨΥΓΕΙΟΥ NH-U12A", "Noctua NA-HC8 ΚΑΛΥΜΜΑ ΨΥΓΕΙΟΥ NH-U12A"), ("Corsair PANORAMIC PANEL 4500X FRAME ( , )", "Corsair PANORAMIC PANEL 4500X FRAME"),
+    ("Asus ROG GR701 HYPERION BTF , , EATX", "Asus ROG GR701 HYPERION BTF EATX"), ("Aula F805 7 Πλήκτρα", "Aula F805 7 Πλήκτρα"),
+    ("Asus Flow Ζ13 13.4\"", "Asus Flow Ζ13 13.4\""), ("Lian Li O11 Vision", "Lian Li O11 Vision"), ("Μαύρο", "Μαύρο"),
+):
+    expect(f"tidy_label({chip!r})", names.tidy_label(chip), want)
+    expect(f"same key for {chip!r}", names.model_key(names.tidy_label(chip)), names.model_key(chip))
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

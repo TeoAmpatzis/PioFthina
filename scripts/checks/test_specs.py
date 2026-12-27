@@ -166,5 +166,14 @@ with tempfile.TemporaryDirectory() as d:
 expect("monitor: apply adds page observations beside the title's, overwriting none of them",
        (ls[0]["size"], ls[0]["hz"], ls[0]["pgSize"], ls[0]["pgHz"]), (27.0, 165, 27.0, 180))
 
+# --- one Biostar card, its part code written longer at e-shop.gr (C9): the length and PSU fill across the two shops
+import main  # noqa: E402
+import normalize  # noqa: E402
+cards = [{"title": t, "partner": "Biostar", "chip": "RTX 3080", "vram": 10, "lengthMm": mm, "minPsu": w} for t, mm, w in (
+    ("BIOSTAR NVIDIA GEFORCE RTX3080 10GB (VN3816RMT3) RETAIL", None, None), ("Biostar GeForce RTX 3080 10GB Extreme Gaming VN3816", 330.0, 750),
+    ("Biostar GeForce RTX 3080 10GB", None, None))]
+main.share_fields(cards, ("lengthMm", "minPsu"), normalize.biostar_key)
+expect("Biostar part code joins the two shops", [(c["lengthMm"], c["minPsu"]) for c in cards], [(330.0, 750), (330.0, 750), (None, None)])
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

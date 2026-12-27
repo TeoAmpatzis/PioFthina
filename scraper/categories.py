@@ -83,7 +83,7 @@ CATEGORIES = {
         model_key=lambda l: f"{l['chip']} {l['vram']}GB",
         shared=("memType",),
         # A card measured on one site gives its length to the same card on the others.
-        shared_by=((("lengthMm", "minPsu"), normalize.card_key),),
+        shared_by=((("lengthMm", "minPsu"), normalize.card_key), (("lengthMm", "minPsu"), normalize.biostar_key)),
         eshop_categories=(("ypologistes-kartes-grafikon-gpu-list", "ΚΑΡΤΑ ΓΡΑΦΙΚΩΝ"),),
     ),
     "cpu": Category(
@@ -160,6 +160,7 @@ CATEGORIES = {
             for q in ("max=4999", "min=5000&max=7999", "min=8000&max=11999", "min=12000")
         ),
         make_listing=normalize_case.make_listing,
+        settle=normalize_case.settle,
         model_key=lambda l: names.model_key(l["chip"]),
         eshop_categories=(("ypologistes-koutia-cases-list", "ΚΟΥΤΙΑ - CASES"),),
         shared=("maxBoard", "window", "rgb", "gpuMaxMm", "coolerMaxMm", "fanSlots", "radiatorMounts", "fansIncluded", "hasFans",

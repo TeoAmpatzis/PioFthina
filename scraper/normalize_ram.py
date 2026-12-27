@@ -10,6 +10,7 @@ Skroutz titles are often bare ("G.Skill Aegis DDR4"); the slug has the rest:
 
 import re
 
+import names
 from models import RamListing
 
 TYPE = re.compile(r"\bDDR([2-5])L?\b", re.I)
@@ -117,13 +118,19 @@ VENDORS = [
     "Kingston", "G.Skill", "Corsair", "Crucial", "Patriot", "TeamGroup", "Team Group", "ADATA", "XPG",
     "Lexar", "Samsung", "SK Hynix", "Hynix", "Micron", "Silicon Power", "Goodram", "PNY", "Afox",
     "Apacer", "Transcend", "Mushkin", "Thermaltake", "Netac", "Kingmax", "Biostar", "Integral",
-    "HP", "Dell", "Lenovo", "Fujitsu", "Supermicro", "Asus", "Gigabyte", "MSI", "Acer", "Fanxiang",
+    "Innovation IT", "Origin Storage", "GoldKey", "AGI", "HP", "Dell", "Lenovo", "Fujitsu", "Supermicro", "Asus", "Gigabyte", "MSI", "Acer", "Fanxiang",
     "CoreParts", "Synology", "QNAP", "Klevv", "V-Color", "Hiksemi", "Hikvision", "OWC", "Nanya",
 ]
 VENDOR_ALIASES = {"team group": "TeamGroup", "hynix": "SK Hynix", "fury": "Kingston", "g skill": "G.Skill"}
 
 
+# "Desktop GSkill Aegis …", "Server HP …", "Memory 2GB DDR3": what the module is, not who made it.
+DESCRIPTOR = re.compile(r"^(?:(?:Desktop|Laptop|Server|Memory|RAM|SO-?DIMM|Module)\s+)+", re.I)
+
+
 def vendor_of(title: str) -> str:
+    first = title.split(" ", 1)[0]  # an unknown maker stays as the shop wrote it
+    title = names.fix_maker(DESCRIPTOR.sub("", title))
     low = title.lower()
     for v in VENDORS:
         if low.startswith(v.lower() + " "):
@@ -131,7 +138,6 @@ def vendor_of(title: str) -> str:
     for alias, v in VENDOR_ALIASES.items():
         if low.startswith(alias + " "):
             return v
-    first = title.split(" ", 1)[0]
     # Titles like "8GB DDR4 ..." or "2 Power ..." start with a spec, not a vendor.
     return first if re.match(r"[A-Za-z]", first) and not first.upper().startswith("DDR") else "Other"
 

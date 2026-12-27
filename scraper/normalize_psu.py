@@ -25,11 +25,37 @@ MODULAR = [
     (re.compile(r"\bSemi[\s-]*Modular\b", re.I), "Semi"),
     (re.compile(r"\b(Full[\s-]*Wired|Non[\s-]*Modular)\b", re.I), "Non"),
 ]
+# No \b: it misses a token glued to a number ("LC300SFX").
 FORM = [
-    (re.compile(r"\bSFX(-L)?\b", re.I), "SFX"),
-    (re.compile(r"\bTFX\b", re.I), "TFX"),
-    (re.compile(r"\bFlex\b", re.I), "Flex"),
+    (re.compile(r"(?<![A-Za-z])SFX(-L)?(?![A-Za-z])", re.I), "SFX"),
+    (re.compile(r"(?<![A-Za-z])TFX(?![A-Za-z])", re.I), "TFX"),
+    (re.compile(r"(?<![A-Za-z])Flex(?![A-Za-z])", re.I), "Flex"),
 ]
+# Series whose size the maker states; beats what a shop writes. Checked 2026-12-27: Lian Li, FSP, 1stPlayer and
+# LC-Power on the maker's page; Corsair, Seasonic, Asus, XPG and Fractal from a search limited to the maker's domain
+# (snippets only; the Corsair, Seasonic and Asus pages refused the browser).
+MAKER_FORM = [
+    (re.compile(r"\bCorsair SF(750|850|1000)(?![\dL])", re.I), "SFX"),
+    (re.compile(r"\bLian Li SP ?\d{3,4}", re.I), "SFX"),
+    (re.compile(r"\bLian Li (Edge\b|EG ?\d{4})", re.I), "ATX"),
+    (re.compile(r"\bSeasonic Focus S[GP]X\b", re.I), "SFX"),
+    (re.compile(r"\bROG Loki\b", re.I), "SFX"),
+    (re.compile(r"\bDagger Pro\b", re.I), "SFX"),
+    (re.compile(r"\b1stPlayer\b.*\bPS-750AR\b", re.I), "ATX"),
+    (re.compile(r"\b1stPlayer ACK\b(?=.*\b850W\b)(?=.*\bGold\b)", re.I), "ATX"),
+    (re.compile(r"\bLC-Power LC700SI\b", re.I), "ATX"),
+    (re.compile(r"\bXPG Pylon 750W\b", re.I), "ATX"),
+    (re.compile(r"\bFractal Design Anode 650W\b", re.I), "ATX"),
+]
+
+
+def form_of(title: str, url: str, specs: str) -> str:
+    def token(text):
+        return next((v for pattern, v in FORM if pattern.search(text)), None)
+    maker = next((v for pattern, v in MAKER_FORM if pattern.search(title)), None)
+    return maker or token(f"{title} {url.replace('-', ' ')}") or token(specs) or "ATX"
+
+
 # ATX 3.x with its minor version ("ATX 3.1", "ATX3.0", URL "atx 3 0" / BestPrice's "atch 3 1"); the
 # version digit is required so "ATX 300W" never matches.
 ATX3 = re.compile(r"\bAT(?:X|CH)\s?3[.\s]\d\b", re.I)
@@ -37,14 +63,14 @@ EXCLUDE = re.compile(r"καλώδι|\bcable|extension|adapter|αντάπτορ|t
 MIN_WATTS, MAX_WATTS = 150, 3000
 
 VENDORS = [
-    "Be Quiet", "Corsair", "Seasonic", "Cooler Master", "Thermaltake", "MSI", "Asus", "Gigabyte", "NZXT",
+    "be quiet!", "Corsair", "Seasonic", "Cooler Master", "Thermaltake", "MSI", "Asus", "Gigabyte", "NZXT",
     "Lian Li", "Fractal Design", "FSP Fortron", "FSP", "Super Flower", "SilverStone", "Montech", "Deepcool",
     "Chieftec", "Enermax", "Cougar", "Sharkoon", "Xilence", "Aerocool", "Endorfy", "Kolink", "LC-Power",
     "Mars Gaming", "Turbo-X", "White Shark", "Thermalright", "Adata", "XPG", "Powertech", "Gamemax",
     "1stPlayer", "Antec", "EVGA", "Phanteks", "Arctic", "Inter-Tech", "Zalman", "Nox", "Tacens", "Akyga", "Power On",
 ]
 VENDOR_ALIASES = {
-    "bequiet": "Be Quiet", "be quiet!": "Be Quiet", "fsp fortron": "FSP", "fsp/fortron": "FSP",
+    "bequiet": "be quiet!", "be quiet": "be quiet!", "fsp fortron": "FSP", "fsp/fortron": "FSP",
     "coolermaster": "Cooler Master", "cm": "Cooler Master", "asrock": "ASRock", "pccooler": "PCCooler",
 }
 
@@ -84,7 +110,7 @@ def make_listing(
         tier = "Standard" if eff_m else None
     efficiency = "Standard" if tier == "White" else tier  # None = no certification
     modular = next((v for pattern, v in MODULAR if pattern.search(text)), None)
-    form = next((v for pattern, v in FORM if pattern.search(text)), "ATX")
+    form = form_of(title, url, specs)
     # "ATX 3.1" / "ATX3.0" in a title, "…-atx-3-0-…" / "…-atch-3-1-…" in a BestPrice URL (its own Form
     # Factor field). Plain "ATX" says nothing about the version: None, never False.
     atx3 = True if ATX3.search(text) else None

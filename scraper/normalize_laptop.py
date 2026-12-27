@@ -31,6 +31,12 @@ BRAND_NAMES.update({"hewlett packard": "HP", "hewlett-packard": "HP", "microsoft
                     "omnibook": "HP", "elitebook": "HP", "probook": "HP", "inspiron": "Dell", "latitude": "Dell", "xps": "Dell",
                     "vostro": "Dell", "katana": "MSI", "vector": "MSI", "stealth": "MSI", "raider": "MSI", "cyborg": "MSI",
                     "vivobook": "Asus", "expertbook": "Asus", "proart": "Asus"})
+# How the makers write their product lines, whatever capitals a shop uses; display only (the key has no case).
+LINE_NAMES = {w.casefold(): w for w in (
+    "ThinkPad", "ThinkBook", "IdeaPad", "Yoga", "Legion", "LOQ", "Vivobook", "Zenbook", "ExpertBook", "ProArt", "ROG", "TUF",
+    "Strix", "Scar", "Zephyrus", "OMEN", "Victus", "OmniBook", "EliteBook", "ProBook", "ZBook", "Envy", "Aspire", "Nitro", "Predator",
+    "Swift", "TravelMate", "MacBook", "Chromebook", "AceBook", "Slim", "Gaming", "Plus", "Premium", "Flip", "Duo", "Modern",
+    "Edition", "Aura", "Rollable", "Starry", "Night", "Gen", "Ultra", "Aero", "AI", "HX", "Ti", "Super")}
 REAL_BRANDS = {b.casefold() for b in BRANDS} | {"hewlett packard", "hewlett-packard"}
 BRAND_PATTERN = re.compile(r"(?<![\w-])(" + "|".join(re.escape(k) for k in sorted(BRAND_NAMES, key=len, reverse=True)) + r")(?![\w-])", re.I)
 PREFIX = re.compile(r"^\s*(?:laptop|notebook|lap\s*top|φορητ\w*\s*(?:υπολογιστ\w*|η/υ|pc)?|gaming\s+laptop|gaming\s+notebook)[\s:,-]+", re.I)
@@ -323,6 +329,28 @@ def _label(brand: str, family: str | None, t: dict) -> str:
     return f"{brand} {family or ''}{screen} {_pretty_cpu(t['cpu'])} {t['ramGB']}GB {_size(t['ssdGB'])}{gpu}".replace("  ", " ").strip()
 
 
+# The maker's code for one chassis: "Legion Pro 5 16IAX10", "ThinkPad E14", "HP 16-bw0001nvx".
+CHASSIS = {"Lenovo": re.compile(r"(?<![\w-])(1[1-8][A-Z]{3}\d{1,2}[A-Z]?)(?!\w)|\b(Think[Pp]ad [ELTXP]1[2-6][a-z]?)\b"),
+           "HP": re.compile(r"(?<![\w-])(1[3-8]-[A-Za-z]{2})\d{4}[A-Za-z]{2,3}(?!\w)")}
+
+
+def _fill_screens(rows: list[dict], parsed: dict[str, dict]) -> None:
+    """A listing without a screen size takes the one that at least two others of its chassis state, when none states another.
+    The code's own number is not enough ("15" is 15.1, 15.3 or 15.6). A field only: names and addresses stay."""
+    def chassis(r: dict) -> tuple[str, str] | None:
+        brand = parsed[r["id"]]["brand"]
+        m = CHASSIS[brand].search(r.get("identityTitle") or r["title"]) if brand in CHASSIS else None
+        return (brand, m.group(m.lastindex).casefold()) if m else None
+
+    stated: dict[tuple[str, str], list[float]] = defaultdict(list)
+    for r in rows:
+        if parsed[r["id"]]["screenInch"] and (code := chassis(r)):
+            stated[code].append(parsed[r["id"]]["screenInch"])
+    for r in rows:
+        if not parsed[r["id"]]["screenInch"] and (sizes := stated.get(chassis(r))) and len(sizes) > 1 and len(set(sizes)) == 1:
+            r["screenInch"] = sizes[0]
+
+
 def settle(listings: list[dict]) -> None:
     """Rebuild identities from the original titles before sharing, history and photo keys; repeat safely."""
     parsed: dict[str, dict] = {}
@@ -418,5 +446,9 @@ def settle(listings: list[dict]) -> None:
             suffix += 1
             final = f"{label} #{suffix}"
         taken.add(names.model_key(final))
+        # Spelled after the numbering, so a "#2" (its address and history) stays with the same laptop.
+        final = names.tidy_label(final)
+        final = " ".join(LINE_NAMES.get(w.casefold(), w) for w in final.split())
         for r in rows:
             r["chip"] = final
+    _fill_screens(live, parsed)

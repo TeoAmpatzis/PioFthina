@@ -116,7 +116,8 @@ def make_fan_listing(
     words_m = PACK_WORDS.search(title)
     pack = int(pack_m.group(1)) if pack_m else PACK_WORD[words_m.group(1).lower()] if words_m else 1
     # The name is read from the title with look-alike capitals made Latin ("Uni Ιnfinity", "Duο", "120ΜΜ").
-    vendor, rest = names.split_vendor(FAN_PREFIX.sub("", names.prepare(GREEK_MM.sub("", title))))
+    parsed = FAN_PREFIX.sub("", names.prepare(GREEK_MM.sub("", title)))
+    vendor, rest = names.split_vendor(parsed)
     for pattern, english in FAN_TRANSLATE:
         rest = pattern.sub(english, rest)
     name = names.clean_name(FAN_CUT.sub("", " " + FAN_LEADING.sub("", rest)), FAN_NOISE)
@@ -131,7 +132,7 @@ def make_fan_listing(
         url=url,
         price=round(price, 2),
         shopCount=shop_count,
-        brand=vendor,
+        brand=names.maker_of(parsed),
         chip=f"{vendor} {name} {size}mm" + (f" ×{pack}" if pack > 1 else ""),
         size=size,
         pack=pack,
@@ -245,8 +246,8 @@ def make_cooler_listing(
         url=url,
         price=round(price, 2),
         shopCount=shop_count,
-        brand=vendor,
-        chip=f"{vendor} {name}",
+        brand=names.maker_of(parsed),
+        chip=names.tidy_label(f"{vendor} {name}"),
         type="AIO" if radiator else "Air",
         radiator=radiator,
         rgb=bool(RGB.search(text)) and not NO_LED.search(text),

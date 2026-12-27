@@ -154,6 +154,12 @@ def card_key(l: dict) -> str | None:
     return f"{l['partner']}|{l['chip']}|{l['vram']}|{' '.join(sorted(words))}" if words else None
 
 
+def biostar_key(l: dict) -> str | None:
+    """Biostar's part code, which e-shop.gr writes longer ("VN3816RMT3") than Skroutz ("VN3816"): one card on both."""
+    m = re.search(r"\bV[AN]\d{4}(?=[A-Z\d]*\b)", l["title"], re.I) if l["partner"] == "Biostar" else None
+    return f"{l['chip']}|{l['vram']}|{m.group().upper()}" if m else None
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 

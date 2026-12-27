@@ -76,6 +76,7 @@ def l(chip, title=None, url=""):
 check("Be Quiet code in an e-shop title", B.listing_parts("cooler", l("x", "BE QUIET CPU AIR COOLER PURE ROCK 3 LX BK040 190W")), ["BK040"])
 check("Be Quiet name without codes, wattage and shop words",
       B.listing_key("cooler", l("Be Quiet LIGHT LOOP 360MM PROCESSOR ALL-IN-ONE")), "LIGHTLOOP360MM")
+check("the maker's own spelling finds the same product", B.listing_key("cooler", l("be quiet! Dark Rock Pro 6")), "DARKROCKPRO6")
 check("Be Quiet case codes BGW75 / BG039 / BGW39 in e-shop and Shopflix titles",
       [B.listing_parts("case", l("x", t)) for t in ("Be Quiet PURE BASE 501 AIRFLOW BGW75", "Be Quiet Silent Base 802 BG039", "Be Quiet SILENT BASE 802 BGW39")],
       [["BGW75"], ["BG039"], ["BGW39"]])

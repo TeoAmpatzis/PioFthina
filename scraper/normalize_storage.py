@@ -301,6 +301,23 @@ def _tier(text: str, vendor: str, media: str, iface: str | None, form: str | Non
     return "Consumer"
 
 
+# Makers read only for the maker field, not for the name.
+MORE_MAKERS = ("CoreParts", "2-Power", "Super Talent", "Origin Storage", "AGI", "OWC", "Indilinx")
+
+
+def _maker(title: str, vendor: str) -> str:
+    """The maker field: `vendor`, or the maker behind a broken spelling ("Good RAM", "WESTNER DIGITAL") or a part the title
+    alone names ("(Κωδ. 1-M2SSD001)"). The model's name keeps `vendor`, so its address and history stay where they are."""
+    if "M2SSD001" in title:
+        return "Indilinx"
+    fixed = names.fix_maker(title)
+    known = next((m for m in MORE_MAKERS if fixed.lower().startswith(m.lower() + " ")), None)
+    if known or fixed == title:
+        return known or vendor
+    m = VENDOR.search(fixed)
+    return _CANON[m.group(1).lower()] if m else vendor
+
+
 def make_listing(
     *, source: str, native_id: str, title: str, url: str, price: float,
     shop_count: int | None, scraped_at: str, specs: str = "",
@@ -421,7 +438,7 @@ def make_listing(
         url=url,
         price=round(price, 2),
         shopCount=shop_count,
-        brand=vendor,
+        brand=_maker(title, vendor),
         chip=f"{vendor} {series} {capacity_label(capacity)}{suffix}",
         media=media,
         iface=iface,

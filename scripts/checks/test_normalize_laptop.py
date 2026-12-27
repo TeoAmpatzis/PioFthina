@@ -229,5 +229,21 @@ class SpecTests(unittest.TestCase):
         self.assertEqual((rows[0]["resolutionW"], rows[0]["panel"], rows[0]["osEdition"]), (1920, "IPS", "Windows 11 S"))
 
 
+class LabelTests(unittest.TestCase):  # 2026-12-27
+    def test_a_missing_screen_size_comes_from_the_same_chassis(self):
+        def sizes(*titles):
+            return [r["screenInch"] for r in settled(*(("skroutz", t) for t in titles))]
+        legion = 'Lenovo Legion 5 15IRX10 {}(i7 13645HX/{}GB/512GB SSD/GeForce RTX 5060/FreeDos)'
+        self.assertEqual(sizes(legion.format("", 24), legion.format('15.1" ', 16), legion.format('15.1" ', 32)), [15.1, 15.1, 15.1])
+        self.assertEqual(sizes(legion.format("", 24), legion.format('15.1" ', 16)), [None, 15.1])  # one shop's word is not enough
+        self.assertEqual(sizes(legion.format("", 24), legion.format('15.1" ', 16), legion.format('15.6" ', 32)), [None, 15.1, 15.6])
+        self.assertEqual(sizes("Acer Nitro V15 Core 7 240H/16GB/RTX5050", 'Acer Nitro V18 18.5" Core 7 240H/16GB/RTX5050', 'Acer Nitro V18 18.5" Core 7 240H/32GB/RTX5050')[0], None)
+
+    def test_names_keep_the_makers_capitals(self):
+        rows = settled(("skroutz", 'ASUS PROART P16 16" (Ryzen AI 9 HX 370/64GB/2TB/RTX 5070 Ti)'), ("eshop", 'LENOVO THINKBOOK G9 16" ULTRA 5 325 16GB 512GB SSD'))
+        self.assertEqual([r["chip"] for r in rows], ['Asus ProArt P16 16" Ryzen AI HX 370 64GB 2TB RTX 5070 Ti',
+                                                     'Lenovo ThinkBook G9 16" Ultra 5 325 16GB 512GB'])
+
+
 if __name__ == "__main__":
     unittest.main()

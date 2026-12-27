@@ -30,7 +30,7 @@ from categories import CATEGORIES
 from .common import alnum, bare_key, dimensions, fetch, model_key, page_lines, value_after
 
 NAME = "bequiet"
-BRANDS = {"cooler": {"Be Quiet"}, "case": {"Be Quiet"}}
+BRANDS = {"cooler": {"be quiet!", "Be Quiet"}, "case": {"be quiet!", "Be Quiet"}}  # second: listings kept from before 2026-12-27
 ROOT = "https://www.bequiet.com/sitemap.xml"
 PRODUCT = re.compile(r"https://www\.bequiet\.com/products/([a-z0-9-]+)$", re.I)
 COOLER_SLUG = re.compile(r"(?:^|-)(?:rock|loop)(?:-|$)")
@@ -66,7 +66,7 @@ def listing_parts(cat: str, l: dict) -> list[str]:
 def listing_key(cat: str, l: dict) -> str | None:
     if cat == "case":
         return CATEGORIES["case"].model_key(l)  # as the shops' cases are grouped (colours dropped)
-    return bare_key(l["chip"], "Be Quiet", NOISE)
+    return bare_key(l["chip"], "Be Quiet!?", NOISE)
 
 
 def _case(product: dict, lines: list[str]) -> list[dict]:
@@ -121,7 +121,7 @@ def parse(url: str, html: str) -> list[dict]:
         "cat": "cooler",
         "name": product["name"],
         "parts": [sku] if CODE.fullmatch(sku) else [],
-        "key": bare_key(product["name"], "Be Quiet", NOISE) or alnum(product["name"]),
+        "key": bare_key(product["name"], "Be Quiet!?", NOISE) or alnum(product["name"]),
         "sockets": sockets,
         "heightMm": dims[2] if air else None,
     }]

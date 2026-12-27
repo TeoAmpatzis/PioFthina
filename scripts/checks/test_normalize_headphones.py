@@ -191,5 +191,16 @@ class SettleTests(unittest.TestCase):
         self.assertIsNone(nh._stated_form({"title": "Foo TWSX Skybuds"}))
 
 
+class ChargingPlugTests(unittest.TestCase):  # C8, 2026-12-27
+    def test_the_plug_of_a_wireless_line_is_for_charging(self):
+        def connection(title):
+            return nh.make_listing(source="skroutz", native_id="1", title=title, url="https://example.invalid/1", price=100.0, shop_count=1,
+                                   scraped_at="2026-12-27T00:00:00Z").connection
+        for title in ("Apple AirPods Pro 2 (Lightning) In-ear Λευκά", "Jabra Evolve2 7 Buds - USB-C MS", "Jabra Evolve2 Buds USB-A MS Μαύρα", "Shokz OpenRun USB-C Blue"):
+            self.assertEqual(connection(title), "wireless", title)
+        self.assertEqual(connection("Moondrop Nice Buds In Ear 3.5mm"), "wired")
+        self.assertEqual(connection("Apple EarPods Lightning"), "wired")
+
+
 if __name__ == "__main__":
     unittest.main()

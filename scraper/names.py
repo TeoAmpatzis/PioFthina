@@ -10,7 +10,7 @@ only one site includes, so "Arctic Liquid Freezer III Pro 360 Black" (BestPrice)
 import re
 
 VENDORS = [
-    "Lian Li", "Be Quiet", "Fractal Design", "Cooler Master", "Corsair", "NZXT", "Phanteks", "Thermaltake",
+    "Lian Li", "be quiet!", "Fractal Design", "Cooler Master", "Corsair", "NZXT", "Phanteks", "Thermaltake",
     "Cougar", "Kolink", "Montech", "Deepcool", "Asus", "MSI", "Gigabyte", "Antec", "SilverStone", "Jonsbo",
     "HYTE", "Sharkoon", "Aerocool", "Gamemax", "1stPlayer", "Darkflash", "Thermalright", "Xigmatek", "Zalman",
     "Arctic", "Endorfy", "Chieftec", "Inter-Tech", "Raijintek", "Enermax", "Gamdias", "Alcatroz", "ProGaming",
@@ -21,10 +21,44 @@ VENDORS = [
     "Power Train",  # no model names in its case titles, so those get dropped (empty name)
 ]
 VENDOR_ALIASES = {
-    "bequiet": "Be Quiet", "be quiet!": "Be Quiet", "coolermaster": "Cooler Master", "cm": "Cooler Master",
+    "bequiet": "be quiet!", "be quiet": "be quiet!", "coolermaster": "Cooler Master", "cm": "Cooler Master",
     "fsp/fortron": "FSP", "fsp fortron": "FSP", "natec genesis": "Genesis", "id cooling": "ID-Cooling",
     "ek-quantum": "EKWB", "ek": "EKWB", "deep cool": "Deepcool", "lian-li": "Lian Li",
 }
+
+# Makers known only here: not in VENDORS, whose names mice and headphones look for anywhere in a title ("HyperX Fury").
+MORE_VENDORS = [
+    "Aqua Computer", "Geometric Future", "Golden Tiger", "FS Holding", "XYZ Gear", "In Win", "Thermal Grizzly", "Origin Storage",
+    "Innovation IT", "Aria Trade", "Super Flower", "Keep Out", "Power On", "1stCOOL", "AGI", "AlphaGear", "Alpenfoehn", "Abkoncore",
+    "Armaggeddon", "Bitspower", "CoreParts", "DeTech", "Evercool", "Fury", "Gembird", "GlacialTech", "GoldKey", "iBox", "Krux",
+    "LogiLink", "Makki", "Mecharite", "Natec", "nJoy", "PrimoChill", "QNAP", "Qoltec", "Sades", "Savio", "Sbox", "Spire", "Supermicro",
+    "TooQ", "Tryx", "Vevor",
+]
+# Makers a shop broke, shortened or misspelled, at the start of a title. Each was read off real titles (2026-12-27) and is
+# proved by a part number or by the same product written in full by another shop; an unprovable name is not guessed.
+_FIXES = [(re.compile(rf"^(?:{pattern})", re.I), maker) for pattern, maker in (
+    (r"good(?:\s*ram\b|(?=\s?(?:GR|IRDM|\d))|\b)", "Goodram"), (r"afo\b", "Afox"), (r"core\s+parts\b|major(?=\s+(?:MM[A-Z]{2}\d|DDR))", "CoreParts"),
+    (r"innovation(?:\s*IT)?\b", "Innovation IT"), (r"pat\s+says\s+now(?=\s+(?:viper|pv\d))", "Patriot"), (r"(?=SP\d{3}GB[A-Z])", "Silicon Power"),
+    (r"g\s?skill\b", "G.Skill"), (r"(kingston|corsair|crucial|samsung)(?=\d+GB)", r"\1"), (r"2\s+power\b", "2-Power"), (r"king\s+spec\b", "KingSpec"),
+    (r"lite\s+on\b", "Lite-On"), (r"(HDD\s+|SSD\s+)?westner\s+digital\b", r"\1Western Digital"), (r"(?=exos\b)", "Seagate"),
+    (r"game\s+max\b", "Gamemax"), (r"keep-out\b", "Keep Out"), (r"sea\s+sonic\b", "Seasonic"), (r"thermatake\b", "Thermaltake"),
+    # "Supercase Force FO28XD" = "FORCE 500W … (FO28XD)"; "Supercase Force FP-600W" = "FP-600".
+    (r"super\s+case\b|force\b|(?=FP-?[56]00\b)", "Supercase"), (r"fortron\b", "FSP"),
+    (r"darflash\b", "Darkflash"), (r"armagg(?:edon\b|\.)", "Armaggeddon"), (r"rackmount\s+case\s+\d+U\s+silverstone\b", "SilverStone"),
+    (r"monarch(?!\s+gear)\b", "Monarch Gear"), (r"fractal(?!\s+design)\b", "Fractal Design"), (r"pro\s+gaming\b", "ProGaming"),
+    (r"nocta\b", "Noctua"), (r"alpenf(?:oe|ö|o)hn\b", "Alpenfoehn"), (r"SM(?=\s+SNK-)", "Supermicro"), (r"lc\s+power\b", "LC-Power"),
+    (r"cooler\s?master\s+master(?=\s+master)", "Cooler Master"),
+)]
+
+
+def fix_maker(title: str) -> str:
+    """The title with a broken maker at its start written the way the maker writes it."""
+    for pattern, maker in _FIXES:
+        fixed, hit = pattern.subn(lambda m: m.expand(maker) + " ", title, count=1)
+        if hit:
+            return re.sub(r"\s+", " ", fixed)
+    return title
+
 
 # BestPrice often has marketing colour names; Skroutz keeps the colour only in the slug.
 COLORS = [
@@ -95,15 +129,22 @@ def split_vendor(title: str) -> tuple[str, str]:
             vendor, rest = v, title[len(alias) + 1:]
             break
     if vendor is None:
-        for v in VENDORS:
+        for v in VENDORS + MORE_VENDORS:
             if low.startswith(v.lower() + " "):
                 vendor, rest = v, title[len(v) + 1:]
                 break
     if vendor is None:
         vendor, _, rest = title.partition(" ")
-    if rest.lower().startswith(vendor.lower() + " "):  # "Darkflash Darkflash FT418 Pro"
-        rest = rest[len(vendor) + 1:]
+    word = vendor.rstrip("!")
+    if rest.lower().startswith(word.lower() + " "):  # "Darkflash Darkflash FT418 Pro", "BeQuiet Be Quiet Light Wings"
+        rest = rest[len(word) + 1:]
     return vendor, rest
+
+
+def maker_of(title: str) -> str:
+    """The maker field: the corrected spelling. The model's name keeps the title's own words, so its address, history
+    and photo stay where they are."""
+    return split_vendor(fix_maker(title))[0]
 
 
 def clean_name(name: str, noise: re.Pattern) -> str:
@@ -115,6 +156,20 @@ def model_key(chip: str) -> str:
     """Grouping key: letters and digits only, so "MC-PMAX" == "MCPMAX" and "NZXT" == "Nzxt".
     Same as `productKey` in src/lib/categories.tsx."""
     return re.sub(r"[^a-z0-9]", "", chip.lower())
+
+
+# Greek words that say nothing about the product once the title around them is cut.
+_FILLER = re.compile(r"(?:με|και|για|τα|επεξεργαστή)", re.I)
+
+
+def tidy_label(chip: str) -> str:
+    """A name without empty brackets and the Greek connecting words left before a Latin word or number ("Genius 25307 με Wired").
+    Words that describe the product stay ("Μοβ", "Κάλυμμα", "7 Πλήκτρα"); the key (letters and digits) never changes."""
+    kept: list[str] = []
+    for word in reversed(re.sub(r"\(\s*[,/.]?\s*\)", " ", chip).split()):
+        if re.search(r"\w", word) and not (_FILLER.fullmatch(word) and not (kept and GREEK.search(kept[-1]))) or word in ("&", "+"):
+            kept.append(word)
+    return " ".join(reversed(kept)) or chip
 
 
 # First words that are descriptors, not vendors ("Case Fan 120mm", "PC CASE MICRO-ATX ...").

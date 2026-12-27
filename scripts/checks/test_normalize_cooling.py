@@ -109,15 +109,15 @@ expect("Shopflix 'Arctic Liquid Freezer III Pro 360 A-RGB Τριπλού Ανε�
 expect("Shopflix 'Be Quiet Light Loop Διπλού Ανεμιστήρα 120mm' -> Light Loop 240",
        cooler("shopflix", "Be Quiet Light Loop Διπλού Ανεμιστήρα 120mm για Socket AM4/AM5/1700/1200/115x με ARGB Φωτισμό",
               "https://shopflix.gr/p/SF-104217766/udropsuxe-epexergaste-be-quiet-light-loop-diplou-anemistera-120mm-gia-socket-am4-am5-1700-1200-115x-me-argb-photismo"),
-       ("Be Quiet Light Loop 240", "AIO", 240))
+       ("be quiet! Light Loop 240", "AIO", 240))
 expect("Shopflix 'Be Quiet Light Loop Τριπλού Ανεμιστήρα 120mm' -> Light Loop 360",
        cooler("shopflix", "Be Quiet Light Loop Τριπλού Ανεμιστήρα 120mm για Socket AM4/AM5/1700/1200/115x με RGB Φωτισμό",
               "https://shopflix.gr/p/SF-104458278/udropsuxe-epexergaste-be-quiet-light-loop-triplou-anemistera-120mm-gia-socket-am4-am5-1700-1200-115x-me-rgb-photismo"),
-       ("Be Quiet Light Loop 360", "AIO", 360))
+       ("be quiet! Light Loop 360", "AIO", 360))
 expect("Shopflix 'Be Quiet SILENT LOOP 3 Τριπλού Ανεμιστήρα 140mm' -> SILENT LOOP 3 420",
        cooler("shopflix", "Be Quiet SILENT LOOP 3 Τριπλού Ανεμιστήρα 140mm για Socket AM4/AM5/1700/1200 με ARGB Φωτισμό",
               "https://shopflix.gr/p/SF-106614822/udropsuxe-epexergaste-be-quiet-silent-loop-3-triplou-anemistera-140mm-gia-socket-am4-am5-1700-1200-me-argb-photismo"),
-       ("Be Quiet SILENT LOOP 3 420", "AIO", 420))
+       ("be quiet! SILENT LOOP 3 420", "AIO", 420))
 
 # --- 17. the name beats Shopflix's fan count
 expect("Shopflix 'Thermaltake TH420 V2 Ultra Τριπλού Ανεμιστήρα 120mm' -> radiator 420",
@@ -173,7 +173,7 @@ expect("Shopflix 'Noctua NH-P1 Παθητική …' -> Noctua NH-P1",
 expect("Shopflix 'Be Quiet Shadow Rock TF 2 Ενεργητική 160W' -> '… TF 2'",
        cooler("shopflix", "Be Quiet Shadow Rock TF 2 Ενεργητική 160W",
               "https://shopflix.gr/p/SF-00033679/psuktra-epexergaste-be-quiet-shadow-rock-tf-2-energetike-160w"),
-       ("Be Quiet Shadow Rock TF 2", "Air", None))
+       ("be quiet! Shadow Rock TF 2", "Air", None))
 expect("Skroutz 'SM Παθητική Ψύκτρα Επεξεργαστή' keeps 'Παθητική' (its only name)",
        cooler("skroutz", "SM Παθητική Ψύκτρα Επεξεργαστή", "https://www.skroutz.gr/s/70124340/sm-pathitiki-psyktra-epexergasti.html"),
        ("SM Παθητική", "Air", None))

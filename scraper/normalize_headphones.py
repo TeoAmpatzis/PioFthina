@@ -120,6 +120,10 @@ WIRELESS_SIGNAL = re.compile(WIRELESS_WORD + r"|\bbluetooth\b|\btws\b|true[- ]wi
 WIRED_SIGNAL = re.compile(WIRED_WORD + r"|(?<![\w.])(?:2\.5|3\.5|3,5|6\.3)\s*mm\b|\bjack\b|\baux\b", re.I)
 USB_SIGNAL = re.compile(r"\busb\b|\btype[- ]?c\b|\blightning\b", re.I)
 
+# Lines that exist only wireless: the plug their titles name ("AirPods Pro 2 (Lightning)", "Evolve2 Buds USB-A") charges them
+# or is the dongle's.
+WIRELESS_LINES = re.compile(r"\bairpods\b|\bevolve2\s+(?:\d+\s+)?buds\b|\bopenrun\b", re.I)
+
 FORM_FACTORS = (  # first match wins
     ("bone-conduction", re.compile(r"bone\s*conduction|οστικη", re.I)),
     ("open-ear", re.compile(r"open[- ]?ear|semi[- ]?(?:in[- ]?)?ear|air\s*conduction", re.I)),
@@ -360,7 +364,9 @@ def make_listing(*, source: str, native_id: str, title: str, url: str, price: fl
                      or (re.search(r"earbuds?", text, re.I) and re.search(r"bluetooth|wireless|ασυρματ", text, re.I)
                          and not re.search(r"neckband|cable|καλωδι", text, re.I)) else None)
     connection = _connection(re.sub(r"(?:with\s+(?:[\w-]+\s+){0,2})?charging\s+(?:case|dock|box)", " ", text, flags=re.I))
-    if connection == "wired":
+    if connection == "wired" and WIRELESS_LINES.search(text) and not re.search(WIRED_WORD, text, re.I):
+        connection = "wireless"
+    if connection == "wired" or (true_wireless is None and re.search(r"\bopenrun\b", text, re.I)):  # two sides on one band
         true_wireless = False
     reason = (rejection_reason(title) or ("below-floor" if price < PRICE_FLOOR else None)
               or ("no-identity" if brand == "Other" or not model else None))
@@ -462,5 +468,5 @@ def settle(listings: list[dict]) -> None:
             final = f"{name} #{suffix}"
         taken.add(names.model_key(final))
         for row in family:
-            row["chip"] = final
+            row["chip"] = names.tidy_label(final)
             row["brand"] = parsed[row["id"]][0]  # the brand list can change between runs; the row follows the title
