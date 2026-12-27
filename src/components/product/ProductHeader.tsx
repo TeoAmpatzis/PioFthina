@@ -15,6 +15,7 @@ import { formatPrice } from '../../lib/format';
 import { productImage } from '../../lib/images';
 import type { Headline } from '../../lib/priceHeadline';
 import { contradictsHigh, MEDIAN_DAYS, medianSummary } from '../../lib/priceSummary';
+import { visibleName } from '../../lib/titles';
 import type { BaseListing, GpuListing, ModelEntry } from '../../types';
 import { Badge } from '../../ui/Badge';
 import { DealBadge } from '../../ui/DealBadges';
@@ -96,7 +97,7 @@ export function ProductHeader({
   const sources = new Set(entry.listings.map((x) => x.source)).size;
   const brand = kind ? model.cheapest.brand : null;
   const makerBadge = [brand, makers > 1 ? tr(lang, PRODUCT.makers).replace('{n}', String(makers)) : brand ? null : model.cheapest.brand].filter(Boolean).join(' · ');
-  const name = model.chip;
+  const name = visibleName(cat, model.chip, model.cheapest);
   const cut = SPEC_NAMES.has(cat) ? 0 : name.indexOf(' ') + 1;
 
   return (
@@ -200,7 +201,7 @@ export function ProductHeader({
                 {/* "My list": lazy (its own small chunk), its room kept from the first paint so nothing moves. */}
                 <span data-heart-slot className="product-heart">
                   <Suspense fallback={null}>
-                    <HeartButton cat={cat} slug={entry.slug} price={Math.min(...entry.listings.map((x) => x.price))} name={model.chip} labels={[PRODUCT.watch, PRODUCT.watching]} />
+                    <HeartButton cat={cat} slug={entry.slug} price={Math.min(...entry.listings.map((x) => x.price))} name={name} labels={[PRODUCT.watch, PRODUCT.watching]} />
                   </Suspense>
                 </span>
                 {action}

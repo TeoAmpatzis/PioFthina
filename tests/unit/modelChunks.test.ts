@@ -16,6 +16,7 @@ import { SLOT_OF, slotOf, toPart } from '../../src/lib/pick';
 import { recommendedScores } from '../../src/lib/ranking';
 import { modelSlug, nameSlug, slugLookup } from '../../src/lib/slug';
 import { psuProductKey } from '../../src/lib/psuProduct';
+import { visibleName } from '../../src/lib/titles';
 import type {
   BaseListing,
   Category,
@@ -145,7 +146,7 @@ describe('model chunks over today\'s data', () => {
         const k = slugLookup(cat, modelSlug(cat, m));
         const e = cs[modelChunkOf(k)].models[k];
         expect(e?.key).toBe(m.key);
-        expect(e.chip).toBe(m.chip);
+        expect(e.chip).toBe(visibleName(cat, m.chip, m.cheapest));
         expect(e.slug).toBe(modelSlug(cat, m));
       }
     });
@@ -258,7 +259,7 @@ describe('model chunks over today\'s data', () => {
           expect(a.key).not.toBe(e.key);
           expect(variants.has(a.key)).toBe(false);
           expect(a.slug).toBe(modelSlug(cat, o));
-          expect(a.chip).toBe(o.chip);
+          expect(a.chip).toBe(visibleName(cat, o.chip, o.cheapest));
           expect(a.price).toBe(o.cheapest.price);
           expect(a.img).toBe(image(cat, a.key) != null);
           // The owner's "same kind" where the category has one (every kind of alternative), else the same segment.

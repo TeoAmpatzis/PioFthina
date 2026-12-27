@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { OFFICIAL_DOMAINS } from '../../../src/engine/data/cpuMemory';
-import { CPU_POWER, cpuPowerRow } from '../../../src/engine/data/cpuPower';
+import { CPU_POWER, cpuPowerRow, cpuWatts, cpuWattsText } from '../../../src/engine/data/cpuPower';
 
 describe('CPU power table integrity', () => {
   it('has rows', () => expect(CPU_POWER.length).toBeGreaterThan(0));
@@ -10,7 +10,14 @@ describe('CPU power table integrity', () => {
       const host = new URL(r.source).hostname;
       expect(OFFICIAL_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`))).toBe(true);
       expect(r.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(Number.isInteger(r.watts) && r.watts > 0).toBe(true);
+      // No max on Intel's page: then the row is there for its base power.
+      const base = r.kind === 'TDP' ? r.watts : r.base;
+      for (const n of r.watts == null ? [base] : [base, r.watts]) expect(Number.isInteger(n) && n! > 0).toBe(true);
+      if (r.watts != null) expect(base!).toBeLessThanOrEqual(r.watts);
+      if (r.kind === 'PL2') {
+        expect(new URL(r.baseFrom!.source).hostname).toBe('www.intel.com');
+        expect(r.baseFrom!.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      } else expect(r.base).toBeUndefined();
       for (const m of r.models) {
         if (/^(Core|Pentium|Celeron|Processor)/i.test(m)) expect(r.kind).toBe('PL2');
         else if (/^(Ryzen|Athlon)/i.test(m)) expect(r.kind).toBe('TDP');
@@ -55,7 +62,24 @@ describe('cpuPowerRow', () => {
     expect(cpuPowerRow('Ryzen 7 5755G')).toBeUndefined();
     expect(cpuPowerRow('Ryzen 7 9850X3')).toBeUndefined();
   });
+  it('base and max are two figures (QA B13); AMD publishes no max', () => {
+    expect(cpuWatts('Core i5-12400F')).toEqual({ base: 65, max: 117 });
+    expect(cpuWatts('Core i9-14900KS')).toEqual({ base: 150, max: 253 });
+    expect(cpuWatts('Ryzen 5 7600')).toEqual({ base: 65, max: null });
+    expect(cpuWatts('EPYC 4124P')).toEqual({ base: null, max: null });
+  });
+  it('a chip with only a base power has no row for the PSU and cooler checks', () => {
+    expect(cpuWatts('Pentium G7400')).toEqual({ base: 46, max: null });
+    expect(cpuPowerRow('Pentium G7400')).toBeUndefined();
+  });
   it('unknown CPU gives undefined, never a guess', () => {
     expect(cpuPowerRow('EPYC 4124P')).toBeUndefined();
   });
+});
+
+it('the builder line shows base and turbo apart, the shop figure only with no maker figure', () => {
+  expect(cpuWattsText('Core i5-12400F', 117)).toBe('TDP 65 W · turbo 117 W');
+  expect(cpuWattsText('Ryzen 5 7600', 105)).toBe('TDP 65 W');
+  expect(cpuWattsText('EPYC 4124P', 65)).toBe('TDP 65 W');
+  expect(cpuWattsText('EPYC 4124P', null)).toBeNull();
 });

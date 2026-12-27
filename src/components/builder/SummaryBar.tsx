@@ -12,6 +12,7 @@ import { STEP_SHORT } from '../../lib/wizard';
 import { SLOTS, type Slot } from '../../lib/builderData';
 import { ENGINE_TEXT, MISSING, buildVerdict, connectorUnconfirmed, countsText, isAdvice, isProblem, missingPart, missingSlots, notCheckedYet, partsLoading, shownFindings } from '../../lib/builderEngine';
 import type { AnyModel, BuilderState } from '../../lib/builderState';
+import { cpuWattsText } from '../../engine/data/cpuPower';
 import { UI } from '../../ui/strings';
 import { T, plural, tr, useLang, type Forms, type Text } from '../../lib/i18n';
 import { BUILDER as B, fill } from '../../ui/builderStrings';
@@ -75,7 +76,7 @@ export default function Summary({ state, onSlot, back, next }: Props) {
   // Fits, warnings and the recommended PSU come from the v2 engine (step 5 task 9); none while its chunk loads.
   const findings = state.findings ?? [];
   const watts = state.psuWatts;
-  const tdp = build.cpu?.cheapest.tdp;
+  const cpuPower = build.cpu ? cpuWattsText(build.cpu.cheapest.chip, build.cpu.cheapest.tdp) : null;
   // A saved part whose file is loading or failed is named as not loaded (below), not as missing.
   const missing = missingSlots(build, state.optFindings).filter((s) => !state.pending.includes(s));
   const shownNotes = shownFindings(findings);
@@ -211,7 +212,7 @@ export default function Summary({ state, onSlot, back, next }: Props) {
           </div>
         )}
         {/* Two lines (PSU, TDP), both kept while the checks load, so the box keeps its height when they arrive. */}
-        {(watts != null || tdp || checking) && (
+        {(watts != null || cpuPower || checking) && (
           <div className="flex flex-col text-sm">
             {watts != null ? (
               <span>
@@ -219,7 +220,7 @@ export default function Summary({ state, onSlot, back, next }: Props) {
                 <span className="font-semibold">≥ {watts} W</span>
               </span>
             ) : checking && <span className="text-muted">{t(S.psuNeeded)}: …</span>}
-            {tdp ? <span className="text-muted">CPU TDP {tdp} W</span> : checking && <span aria-hidden="true">&nbsp;</span>}
+            {cpuPower ? <span className="text-muted">CPU {cpuPower}</span> : checking && <span aria-hidden="true">&nbsp;</span>}
           </div>
         )}
         {statusLine}

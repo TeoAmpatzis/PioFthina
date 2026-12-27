@@ -23,6 +23,7 @@ import {
 } from '../../lib/builderData';
 import { LABEL_TEXT, type Label, type Rating } from '../../lib/fitLabel';
 import type { AnyModel } from '../../lib/builderState';
+import { cpuWattsText } from '../../engine/data/cpuPower';
 import { storedImage } from '../../lib/images';
 import { psuText } from '../../lib/copyList';
 import { STEP_SHORT } from '../../lib/wizard';
@@ -82,7 +83,7 @@ export function specLine(slot: Slot, m: AnyModel, lang: Lang): string {
         cpuSocket(c),
         c.cheapest.cores && plural(lang, c.cheapest.cores, N.cores),
         cpuHasIgpu(c) && 'iGPU',
-        c.cheapest.tdp && `TDP ${c.cheapest.tdp} W`,
+        cpuWattsText(c.cheapest.chip, c.cheapest.tdp),
         t(cooler ? S.withCooler : cooler === false ? S.noCooler : S.coolerUnknown),
       ]
         .filter(Boolean)

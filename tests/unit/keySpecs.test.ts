@@ -64,7 +64,7 @@ describe('key specs', () => {
     }
 
     it(`${cat}: fill entries exist in the spec line`, () => {
-      expect(FILL[cat].every((i) => i === 'group' || i === 'rgb' || (Number.isInteger(i) && i >= 0 && i < 5))).toBe(true);
+      expect(FILL[cat].every((i) => i === 'group' || i === 'rgb' || (Number.isInteger(i) && i >= 0 && i < 6))).toBe(true);
     });
   }
 

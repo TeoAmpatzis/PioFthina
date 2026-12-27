@@ -197,10 +197,9 @@ export function conflicts(
       // every title against the model's sockets as the builder reads them (mostCommon of the listings)
       const stated = mostCommon(ls.map((l) => str(l['sockets'])));
       const extra = new Set<string>();
-      if (stated !== null) {
-        const have = new Set(stated.split(',').map((s) => s.trim().toUpperCase()));
-        for (const l of ls) for (const s of titleSockets(String(l['title'] ?? ''))) if (!have.has(s)) extra.add(s);
-      }
+      // with no stated sockets every title socket is kept apart too: shown as the shop's claim, never as proof
+      const have = new Set((stated ?? '').split(',').map((s) => s.trim().toUpperCase()));
+      for (const l of ls) for (const s of titleSockets(String(l['title'] ?? ''))) if (!have.has(s)) extra.add(s);
       if (extra.size) {
         const value = [...extra].sort().join(',');
         log('G4', model, 'socketsTitle', [value], 'title-socket');

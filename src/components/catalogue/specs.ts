@@ -1,5 +1,6 @@
 import type { BaseListing, Category, MouseListing } from '../../types';
 import { tr, type Lang, type Text } from '../../lib/i18n';
+import { cpuWatts } from '../../engine/data/cpuPower';
 import { cpuThreads } from '../../lib/cpuThreads';
 import { formatPrice } from '../../lib/format';
 import { MODULAR_LABEL, laptopCpuName, mouseConnection, padSize } from '../../lib/categoryRules';
@@ -66,14 +67,18 @@ export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): S
         spec('Προτεινόμενο PSU', 'Recommended PSU', number('minPsu', ' W'), true),
         spec('Βύσμα', 'Connector', null),
       ];
-    case 'cpu':
+    case 'cpu': {
+      // The maker's two figures, each named; the shops' TDP (base for some chips, turbo for others) only without them.
+      const { base, max } = cpuWatts(String(l.chip));
+      const watts = [base && `${base} W ${lang === 'el' ? 'βασική' : 'base'}`, max && `${max} W ${lang === 'el' ? 'μέγιστη' : 'max'}`].filter(Boolean).join(' / ');
       return [
         spec('Socket', 'Socket', word('socket')),
         spec('Πυρήνες / νήματα', 'Cores / threads', number('cores') ? `${number('cores')} / ${cpuThreads(String(l.chip), l.cores as number, [String(l.title ?? '')]) ?? '—'}` : null),
         spec('Boost', 'Boost', null),
-        spec('TDP', 'TDP', number('tdp', ' W'), true),
+        spec('Ισχύς', 'Power', watts || number('tdp', ' W TDP'), true),
         spec('Γραφικά', 'Graphics', flag('igpu', lang === 'el' ? 'ενσωματωμένη γραφική' : 'iGPU'), true),
       ];
+    }
     case 'mobo':
       return [
         spec('Chipset', 'Chipset', word('chipset')),

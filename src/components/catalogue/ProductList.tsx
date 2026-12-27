@@ -17,6 +17,7 @@ import { badgeFor } from '../../ui/dealStrings';
 import { Photo } from '../../ui/Photo';
 import { PriceBlock } from '../../ui/PriceBlock';
 import { PRODUCT } from '../product/productStrings';
+import { visibleName } from '../../lib/titles';
 import { productSpecs } from './specs';
 import { CV } from './strings';
 import './catalogue.css';
@@ -92,7 +93,7 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         const sale = saleOf(group.map((r) => r.listing), l);
         const alone = aloneOf(l);
         const badges = badgeFor({ confirmed: sale != null, alone: alone != null, declared: (l.drop ?? 0) > 0 && l.drop! <= MAX_DROP, low: l.lowestSince != null && l.price <= family.cheapest.price + 0.005 });
-        const name = pick ? l.title || l.chip : family.chip;
+        const name = pick ? l.title || l.chip : visibleName(cfg.id, family.chip, l);
         const gpu = l as BaseListing & { vram?: number; memType?: string | null };
         const t = (x: Parameters<typeof tr>[1]) => tr(lang, x);
         const href = pick ? productHref(cfg.id, p.familySlug, l) : `/${cfg.id}/${p.familySlug}`;

@@ -109,14 +109,14 @@ export function rule10(b: Build): Finding[] {
   const cpu = one(b, 'cpu'), cooler = one(b, 'cooler');
   if (!cpu || !cooler) return [];
   const ps = keys(cpu, cooler), socket = str(cpu, 'socket'), sockets = str(cooler, 'sockets');
-  if (!socket || !sockets) return [unknown(10, ps, msg('αν η ψύκτρα υποστηρίζει το socket: δεν το δηλώνει.', "whether the cooler supports the socket: it doesn't say."),
-    msg("Έλεγξε τα υποστηριζόμενα sockets στη σελίδα της ψύκτρας.", "Check the supported sockets on the cooler's page."))];
-  if (socketList(sockets).includes(socket)) return [finding(10, 'pass', 'stated', ps, msg(`Η ψύκτρα υποστηρίζει ${socket}.`, `The cooler supports ${socket}.`))];
+  if (socket && socketList(sockets).includes(socket)) return [finding(10, 'pass', 'stated', ps, msg(`Η ψύκτρα υποστηρίζει ${socket}.`, `The cooler supports ${socket}.`))];
   // Validation G4: a shop title names the socket the spec page leaves out. The two sources disagree: ask the buyer.
-  if (socketList(str(cooler, 'socketsTitle')).includes(socket)) return [unknown(10, ps,
+  if (socket && socketList(str(cooler, 'socketsTitle')).includes(socket)) return [unknown(10, ps,
     msg(`αν η ψύκτρα υποστηρίζει ${socket}: ο τίτλος του καταστήματος το αναφέρει, η σελίδα προδιαγραφών όχι.`,
       `whether the cooler supports ${socket}: the shop's title names it, the spec page doesn't.`),
     msg(`Έλεγξε στη σελίδα του κατασκευαστή αν η ψύκτρα έχει στήριγμα για ${socket}.`, `Check on the maker's page that the cooler has a ${socket} mount.`))];
+  if (!socket || !sockets) return [unknown(10, ps, msg('αν η ψύκτρα υποστηρίζει το socket: δεν το δηλώνει.', "whether the cooler supports the socket: it doesn't say."),
+    msg("Έλεγξε τα υποστηριζόμενα sockets στη σελίδα της ψύκτρας.", "Check the supported sockets on the cooler's page."))];
   return [finding(10, 'error', 'stated', ps,
     msg(`Η ψύκτρα δεν υποστηρίζει ${socket}.`, `The cooler doesn't support ${socket}.`),
     msg(`Διάλεξε ψύκτρα για ${socket}.`, `Choose a cooler for ${socket}.`))];
