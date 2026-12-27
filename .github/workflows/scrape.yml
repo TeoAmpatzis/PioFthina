@@ -51,6 +51,7 @@ jobs:
     concurrency:
       group: scrape
       cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     # A full Skroutz run (9 categories) took about 12 minutes through WARP; the rest is headroom.
     timeout-minutes: 90

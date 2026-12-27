@@ -50,7 +50,7 @@ for label, text in (("prices", prices), ("specs", specs)):
     expect(f"{label} commits through the shared action", ACTION in text)
     expect(f"{label} passes the owner's manual choices", "allow_shrink: ${{ inputs.allow_history_shrink }}" in text
            and "drop_tag: ${{ inputs.allow_data_drop }}" in text)
-JOBQ = r"^    concurrency:\n      group: scrape\n      cancel-in-progress: false$"
+JOBQ = r"^    concurrency:\n      group: scrape\n      cancel-in-progress: false\n      queue: max$"
 expect("the scraping jobs share one queue and the gate stays outside it", len(re.findall(JOBQ, shops, re.M)) == 2
        and "concurrency" not in job(shops, "gate") and not re.search(r"^concurrency:", shops, re.M))
 expect("the commit step is no longer copied into the workflow", "git pull --rebase" not in shops)
@@ -89,7 +89,7 @@ expect("the list jobs fetch no shipping page", all("--no-shipping" in c for c in
 expect("shipping.yml only refreshes shipping: BestPrice, then Skroutz's totals", ship.count("scraper/main.py") == 2 and ship.count("--shipping-only") >= 2
        and "--shipping-only" in ship_cmd and re.findall(r"scraper/main\.py[^\n]*?--only (\w+)", ship) == ["bestprice", "skroutz"], ship_cmd)
 expect("shipping.yml uses WARP, the shared queue and the commit action", "SCRAPER_PROXY: socks5h://127.0.0.1:40000" in ship and ACTION in ship
-       and re.search(r"^concurrency:\n  group: scrape\n  cancel-in-progress: false$", ship, re.M))
+       and re.search(r"^concurrency:\n  group: scrape\n  cancel-in-progress: false\n  queue: max$", ship, re.M))
 expect("shipping.yml starts from the latest main and has a time limit", "ref: main" in ship and re.search(r"^    timeout-minutes: \d+$", ship, re.M))
 expect("shipping.yml runs on a schedule", re.search(r"^    - cron: ", ship, re.M))
 

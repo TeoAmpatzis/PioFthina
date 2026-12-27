@@ -52,6 +52,7 @@ jobs:
     concurrency:
       group: scrape
       cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -101,6 +102,7 @@ jobs:
     concurrency:
       group: scrape
       cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     # 150 BestPrice pages at about 7.5 s are 19 minutes; the rest is headroom.
     timeout-minutes: 60
