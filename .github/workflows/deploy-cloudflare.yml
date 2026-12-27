@@ -1,7 +1,7 @@
 name: deploy-cloudflare
 
 # Builds on GitHub and deploys dist/ + dist-pages/ (static files only, four Workers) to Cloudflare Workers (no Cloudflare build is used).
-# Off until the repository variable CF_SITE_URL is set: the address the Worker is live at (the workers.dev one: bot rules on the domain could block the runner). No trailing slash.
+# Off until the repository variable CF_SITE_URL is set: the live address, https://piofthina.gr (the Workers have no workers.dev address). No trailing slash.
 # Secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID: in the `cloudflare` environment (main only), not in the repository.
 # Only the deploy job can read them; the build job never does.
 # workflow_run: the data workflows push with GITHUB_TOKEN, and such a push starts no `on: push` run.

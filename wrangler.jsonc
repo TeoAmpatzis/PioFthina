@@ -4,7 +4,7 @@
 {
   "name": "piofthina",
   "compatibility_date": "2026-11-01",
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
   // The privacy page says the site keeps no log of visits of its own.
   "observability": { "enabled": false },
