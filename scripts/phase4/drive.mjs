@@ -20,12 +20,12 @@ const LINES = ['cpu', 'mobo', 'ram', 'gpu', 'cooler', 'storage', 'case', 'psu', 
 
 const L = {
   el: {
-    use: { gaming: /^Gaming/, everyday: /^Καθημερινή χρήση/, creating: /^Δημιουργία/ },
+    use: { gaming: /^Gaming/, everyday: /^Σπίτι και γραφείο/, creating: /^Δημιουργία/ },
     stepByStep: 'Βήμα-βήμα', partList: 'Λίστα εξαρτημάτων', choose: 'Επιλογή', pickRow: /^(Διάλεξε|Πρόσθεσε) /, nextStep: 'Επόμενο βήμα',
     search: 'Αναζήτηση', fits: 'Χωράει', copyTitle: 'PioFthina · Το build μου',
   },
   en: {
-    use: { gaming: /^Gaming/, everyday: /^Everyday/, creating: /^Creating/ },
+    use: { gaming: /^Gaming/, everyday: /^Home and office/, creating: /^Creating/ },
     stepByStep: 'Step by step', partList: 'Part list', choose: 'Choose', pickRow: /^Choose /, nextStep: 'Next step',
     search: 'Search', fits: 'Fits', copyTitle: 'PioFthina · My build',
   },
