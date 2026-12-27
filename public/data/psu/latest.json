@@ -13713,9 +13713,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-27T16:29:09+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 266.6,
+   "merchant": "ForIT"
   },
   {
    "id": "eshop:PER.274517",
@@ -19213,9 +19213,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-27T16:29:09+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 124.9,
+   "merchant": "Getters"
   },
   {
    "id": "skroutz:50450853",
@@ -21495,9 +21495,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-27T16:29:09+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 20.96,
+   "merchant": "My24shop"
   },
   {
    "id": "shopflix:SF-10734296",
@@ -23235,8 +23235,8 @@
    "scrapedAt": "2026-12-27T16:29:09+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 62.05,
-   "merchant": "Ovolt"
+   "total": 61.72,
+   "merchant": "Dwyn"
   },
   {
    "id": "skroutz:54518778",
@@ -23805,9 +23805,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-27T16:29:09+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 22.47,
+   "merchant": "My24shop"
   },
   {
    "id": "bestprice:2156117142",
@@ -26711,9 +26711,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-27T16:29:09+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 24.45,
+   "merchant": "DiogeniStore"
   },
   {
    "id": "skroutz:50946804",
@@ -29805,8 +29805,8 @@
    "scrapedAt": "2026-12-27T16:29:09+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 77.63,
-   "merchant": "Megavison"
+   "total": 77.64,
+   "merchant": "Visionstudio"
   },
   {
    "id": "skroutz:67938677",
@@ -45284,7 +45284,7 @@
    "scrapedAt": "2026-12-27T16:29:09+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 285.95,
+   "total": 286.1,
    "merchant": "Best-offer"
   },
   {
@@ -70791,9 +70791,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-27T16:29:09+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 184.84,
+   "merchant": "My24shop"
   },
   {
    "id": "plaisio:5388066",

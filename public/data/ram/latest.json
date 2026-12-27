@@ -2415,9 +2415,9 @@
    "cas": 11,
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-27T16:27:50+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 85.5,
+   "merchant": "Dexter"
   },
   {
    "id": "bestprice:2154362766",
@@ -26812,7 +26812,7 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-27T16:27:50+00:00",
    "shipping": 0.0,
-   "total": 142.58,
+   "total": 143.23,
    "merchant": "Best-offer"
   },
   {
@@ -44033,8 +44033,8 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-27T16:27:50+00:00",
    "shipping": 0.0,
-   "total": 278.3,
-   "merchant": "Megavison"
+   "total": 278.31,
+   "merchant": "Visionstudio"
   },
   {
    "id": "bestprice:2154699690",
@@ -45794,9 +45794,9 @@
    "cas": null,
    "formFactor": "Server",
    "scrapedAt": "2026-12-27T16:27:50+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 158.31,
+   "merchant": "Gamestory"
   },
   {
    "id": "bestprice:2157966320",
@@ -89600,7 +89600,7 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-27T16:27:50+00:00",
    "shipping": 2.5,
-   "total": 858.06,
+   "total": 856.51,
    "merchant": "Ovolt"
   },
   {
@@ -106779,9 +106779,9 @@
    "cas": 32,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-27T16:27:50+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 690.14,
+   "merchant": "Dexter"
   },
   {
    "id": "eshop:PER.323759",
@@ -124887,9 +124887,9 @@
    "cas": 52,
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-27T16:27:50+00:00",
-   "shipping": 3.0,
-   "total": 184.74,
-   "merchant": "My24shop"
+   "shipping": 0.0,
+   "total": 231.3,
+   "merchant": "Wise Choice"
   },
   {
    "id": "bestprice:2162566684",
