@@ -113,7 +113,7 @@ export default function ModelPage({ cat, slug }: { cat: Category; slug: string }
   const gone = !!mine && 'res' in mine && mine.res.kind === 'gone';
   useEffect(() => {
     if (!name || !listings?.length) {
-      applyMeta(pageMeta(`/${cat}`, lang), undefined, gone); // until the model is known, and on the gone / error states, the category's
+      applyMeta(pageMeta(`/${cat}/${slug}`, lang), undefined, gone); // no model yet, gone or error: the category's texts, this page's canonical
       return;
     }
     const prices = listings.map((l) => l.price);

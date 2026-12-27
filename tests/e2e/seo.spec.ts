@@ -31,3 +31,12 @@ test('sitemap.xml is XML and robots.txt points at it', async ({ request }) => {
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:');
   expect(await (await request.get('/sitemap-gpu.xml')).text()).toContain('<urlset');
 });
+
+test('a product page keeps its own canonical when the product data does not load', async ({ page }) => {
+  await page.goto('/gpu');
+  const href = (await page.locator('a[href^="/gpu/"]').first().getAttribute('href'))!.split('?')[0];
+  await page.route('**/data/**', (route) => route.abort());
+  await page.goto(href);
+  await expect(page.locator('#main button').first()).toBeVisible(); // the error state
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${href}$`));
+});
