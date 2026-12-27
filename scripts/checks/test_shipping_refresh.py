@@ -63,8 +63,12 @@ class _P:
     def __init__(self, text): self.text = text
 card = '<li class="product-card-redesigned" data-raw-price="{}"><span class="product-card-fee-value">{}</span></li>'
 page = card.format("50.0", "6,00 €") + card.format("52.0", "Δωρεάν")
-offer = '<div class="prices__product" data-price="{}" data-shipping-cost="{}"></div>'
-page_bp = offer.format(5000, 600) + offer.format(5200, 0)
+def bp(cents, block, cls="i2-row", seller="Shop"):  # one offer card, as the live page writes it (2026-12-28)
+    return (f'<li class="i3-card {cls}" data-mid="1"><span class="i2-row__seller">{seller}</span><a data-price="{cents}"></a>'
+            f'<div class="i3-card-price">{block}</div></li>')
+paid = lambda total: f'<strong>x</strong><button><b>{total}</b> με μεταφορικά</button>'
+page_bp = (bp(4000, paid("41,00€"), "i2-sponsor i2-sponsor__body") + bp(5000, paid("56,00€")) + bp(5200, '<button>Δωρεάν μεταφορικά</button>')
+           + bp(4900, '<strong>49,00€</strong> + μεταφορικά') + f'<ul inert>{bp(5000, paid("50,10€"))}</ul>')
 _h.get = lambda s, url, **kw: _P(page_bp if "bestprice" in url else page)
 own = [(f(None, u, 50.0)["price"], f(None, u, 50.0)["total"]) for f, u in
        ((shipping.skroutz_offer, "https://www.skroutz.gr/s/1/x.html"), (shipping.bestprice_offer, "https://www.bestprice.gr/to/1/x.html"))]
@@ -72,4 +76,13 @@ other = shipping.bestprice_offer(None, "https://www.bestprice.gr/to/1/x.html", 8
 near = shipping.bestprice_offer(None, "https://www.bestprice.gr/to/1/x.html", 50.9)["total"]  # 1.8% off: still the listing's offer, as the site's 2%
 ok5 = own == [(50.0, 56.0)] * 2 and other == 52.0 and near == 56.0
 print("PASS the listing's own offer" if ok5 else f"FAIL own offer {own} {other} {near}")
-sys.exit(0 if ok and ok2 and ok3 and ok4 and ok5 else 1)
+full = shipping.bestprice_offer(None, "https://www.bestprice.gr/item/1/x.html", 50.0)
+ok6 = full == {"price": 50.0, "shipping": 6.0, "total": 56.0, "merchant": "Shop"}
+print("PASS the offer card" if ok6 else f"FAIL offer card {full}")
+page_bp = "<p>another layout</p>"
+cache = {"x": {"total": 9.0}}
+shipping.RUN_LEFT["bestprice"] = 5
+done = shipping._refresh("bestprice", [{"id": "x", "url": "https://www.bestprice.gr/item/1/x.html", "price": 9.0}], cache) if shipping.FETCHERS.update(bestprice=shipping.bestprice_offer) is None else None
+ok7 = done == 0 and cache == {"x": {"total": 9.0}}
+print("PASS a page without cards keeps the cached total" if ok7 else f"FAIL layout change {done} {cache}")
+sys.exit(0 if ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 else 1)

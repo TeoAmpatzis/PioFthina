@@ -5,8 +5,9 @@ Listing cards only show the lowest item price, so for aggregators the total need
 request per product:
   Skroutz:   /s/<sku>/shops_list?order_by=final_price — every shop's price and cheapest delivery
              fee ("Δωρεάν" / "2,50 € σε Skroutz Point"), shop name in `.merchant-logo img[alt]`.
-  BestPrice: the product page — every offer has `data-price` and `data-shipping-cost` (cents) and a
-             merchant id resolved through the page's embedded `"merchantsHash"`.
+  BestPrice: the product page — one `li.i3-card[data-mid]` per offer: price in `data-price` (cents),
+             total with delivery in `.i3-card-price button b`, "Δωρεάν μεταφορικά" or "+ μεταφορικά"
+             (not stated), shop in `.i2-row__seller`; sponsored cards are not offers.
   e-shop.gr: its own shop; free delivery from 90€, below that the fee isn't published (unknown).
 
 That is thousands of requests, so results are cached in public/data/<cat>/offers.json and each run
@@ -78,17 +79,26 @@ def skroutz_offer(s, url: str, listed: float) -> dict | None:
 
 def bestprice_offer(s, url: str, listed: float) -> dict | None:
     r = http.get(s, url, scope="bestprice-shipping", waits=SHIPPING_WAITS)
-    hash_m = re.search(r'"merchantsHash":(\{[^}]*\})', r.text)
-    merchants = json.loads(hash_m.group(1)) if hash_m else {}
+    page = HTMLParser(r.text)
+    for hidden in page.css("[inert], [data-other]"):
+        hidden.decompose()
+    cards = [c for c in page.css("li.i3-card[data-mid]") if "i2-sponsor" not in c.attributes["class"]]
+    if not cards:  # a changed layout: keep the cached total and show in the log, never store "no shipping"
+        raise ValueError("no offer cards on the page")
     offers = []
-    for p in HTMLParser(r.text).css(".prices__product"):
-        price, ship = p.attributes.get("data-price"), p.attributes.get("data-shipping-cost")
-        if not (price and ship and price.isdigit() and ship.isdigit()):
-            continue  # shipping not stated for this offer
-        offer = {"price": int(price) / 100, "shipping": int(ship) / 100,
-                 "total": round((int(price) + int(ship)) / 100, 2),
-                 "merchant": merchants.get(p.attributes.get("data-mid") or "")}
-        offers.append(offer)
+    for c in cards:
+        cents, block = c.css_first("[data-price]"), c.css_first(".i3-card-price")
+        cents = cents.attributes.get("data-price") if cents else None
+        if not (cents and cents.isdigit() and block):
+            continue
+        price = int(cents) / 100
+        bold = block.css_first("button b")
+        total = price if "Δωρεάν μεταφορικά" in block.text() else http.parse_price(bold.text()) if bold else None
+        if total is None:  # "+ μεταφορικά": the shop does not say how much
+            continue
+        seller = c.css_first(".i2-row__seller")
+        offers.append({"price": price, "shipping": round(total - price, 2), "total": total,
+                       "merchant": seller.text(strip=True) if seller else None})
     return _best(offers, listed)
 
 
@@ -147,7 +157,7 @@ def enrich(out_dir: Path, listings: list[dict], model_key) -> None:
     stale: dict[str, list[dict]] = {src: [] for src in FETCHERS}
     for ls in sorted(models.values(), key=len, reverse=True):  # most-listed models first
         for src in FETCHERS:
-            mine = [l for l in ls if l["source"] == src]
+            mine = [l for l in ls if l["source"] == src and "/to/" not in l["url"]]  # a /to/ link leaves for the shop: no offer page
             if not mine:
                 continue
             cheapest = min(mine, key=lambda l: l["price"])
