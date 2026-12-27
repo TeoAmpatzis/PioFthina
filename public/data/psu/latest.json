@@ -556,9 +556,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-26T21:08:40+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 106.73,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:62475604",
@@ -18719,9 +18719,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-26T21:08:40+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 59.71,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:23975615",
@@ -23595,9 +23595,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-26T21:08:40+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 22.47,
+   "merchant": "My24shop"
   },
   {
    "id": "shopflix:SF-05689177",
@@ -25781,9 +25781,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-26T21:08:40+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 84.02,
+   "merchant": "E-gate"
   },
   {
    "id": "bestprice:2154595449",

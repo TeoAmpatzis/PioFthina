@@ -3323,9 +3323,9 @@
    "scrapedAt": "2026-12-26T21:06:21+00:00",
    "lengthMm": 195.0,
    "minPsu": 250,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 188.63,
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-102762149",
@@ -4024,9 +4024,9 @@
    "scrapedAt": "2026-12-26T21:06:21+00:00",
    "lengthMm": null,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 375.83,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-13934085",
@@ -6328,9 +6328,9 @@
    "scrapedAt": "2026-12-26T21:06:21+00:00",
    "lengthMm": 242.0,
    "minPsu": 600,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 486.09,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-105325393",
@@ -16297,9 +16297,9 @@
    "scrapedAt": "2026-12-26T21:06:21+00:00",
    "lengthMm": 303.5,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1700.0,
+   "merchant": "Intecs"
   },
   {
    "id": "skroutz:59057388",
@@ -22844,9 +22844,9 @@
    "scrapedAt": "2026-12-26T21:06:21+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 232.17,
+   "merchant": "Best-offer"
   },
   {
    "id": "bestprice:2159902814",
