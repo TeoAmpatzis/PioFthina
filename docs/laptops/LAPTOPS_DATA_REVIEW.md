@@ -1,6 +1,6 @@
 # Laptops: data review (trial of 2026-12-06)
 
-Status: for the owner's review. Nothing is committed. The trial ran from this PC into `local/laptops/collection-20261206T155623Z/` (git-ignored; raw rows kept, so every parser change replays offline with `local/laptops/replay.py`). **Snif was not collected** (Cloudflare 403 from this PC; needs a CI probe through WARP). No price floor or cap was applied (owner, 2026-12-06).
+Status: for the owner's review. Nothing is committed. The trial ran from this PC into `local/laptops/collection-20261206T155623Z/` (git-ignored; raw rows kept, so every parser change replays offline with `local/laptops/replay.py`). **Snif was not collected** (not reachable from this PC). No price floor or cap was applied (owner, 2026-12-06).
 
 ## Counts
 
@@ -40,7 +40,7 @@ Of 3,789 models only 130 have both a Windows and a no-OS listing, median cheapes
 
 ## Run time
 
-The trial needed about 9 minutes for four sources, lists only, no shipping. `scrape-peripherals.yml` ran 56 to 67 minutes of its 90 on 2026-12-05 and 06, so laptops were added to it (`--category laptops` in both jobs; `main.PERIPHERALS`; `--skip-category laptops` in `scrape-shops.yml`). **Re-measure after the first real run**; if the prices job passes about 80 minutes, move laptops to their own `scrape-laptops.yml`. Laptops are lists only for every source (`capabilities.py`); the time of shipping and spec requests for laptops was not measured, so none run. Snif lists are supported (category checked in a browser); every scrape workflow, history included, runs the scraper through WARP, and no code reads robots.txt.
+The trial needed about 9 minutes for four sources, lists only, no shipping. `scrape-peripherals.yml` ran 56 to 67 minutes of its 90 on 2026-12-05 and 06, so laptops were added to it (`--category laptops` in both jobs; `main.PERIPHERALS`; `--skip-category laptops` in `scrape-shops.yml`). **Re-measure after the first real run**; if the prices job passes about 80 minutes, move laptops to their own `scrape-laptops.yml`. Laptops are lists only for every source (`capabilities.py`); the time of shipping and spec requests for laptops was not measured, so none run. Snif lists are supported (category checked in a browser).
 
 ## Open for the owner
 

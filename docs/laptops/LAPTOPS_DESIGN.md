@@ -20,7 +20,7 @@ Status (updated 2026-12-06 evening): Phases 1 and 2 are built on branch `feat/la
 | BestPrice | `/cat/2591/laptops.html`; pagination reports 50 pages (the cap), so more than 800 products and price slices are needed | **Verified** (cap), count **Assumed** |
 | Shopflix | `/c/2676/laptops` (Algolia; facet name comes from the live facet list, like the other categories) | page exists **Verified**, count **Assumed** |
 | e-shop.gr | laptops exist, titles carry full spec and maker code (`M1607KA-MB154W`); **list path not found** (two guesses returned a generic page) | open |
-| Snif | category id not found; `snif.gr` answers 403 (Cloudflare challenge) from this PC | open, needs a CI probe through WARP |
+| Snif | category id not found | open |
 
 Carried forward: e-shop's robots.txt disallows the `offset=` paging every e-shop list uses (the open question from monitors); another e-shop list adds to it.
 
@@ -56,7 +56,7 @@ Verified: `scrape-peripherals.yml` runs 60 to 93 minutes of its 90 (runs of 2026
 ## 7. Measurement plan (Phase 1 and 2)
 
 - Four sources from this PC into `local/laptops/collection-*/` (never `public/data/`); keep fetched pages so every parser change replays offline.
-- Snif: a manual CI probe through WARP, the pattern of the recent "manual BestPrice probe" commits. Also find e-shop's list path and Shopflix's facet name.
+- Also find e-shop's list path and Shopflix's facet name.
 - Data review for the owner: counts per source, every reject reason with samples, fifty random models on 2+ sources, the **cross-source join rate** (headphones: 41%), unknown share per field, price spread inside models (identity rule 4), expected list-file size and `MIN_MODELS`.
 
 ## 8. Site changes

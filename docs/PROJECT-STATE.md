@@ -16,7 +16,7 @@
 ## Πώς ενημερώνονται τα δεδομένα
 | Workflow | Τι κάνει | Πότε |
 | --- | --- | --- |
-| `scrape.yml` | Skroutz, μέσα από Cloudflare WARP (proxy) | ξυπνά κάθε 4 ώρες· μια πύλη αφήνει να τρέξει μόνο όταν τα δεδομένα του Skroutz είναι παλιότερα από 11 ώρες (περίπου 2 runs τη μέρα) |
+| `scrape.yml` | Skroutz | ξυπνά κάθε 4 ώρες· μια πύλη αφήνει να τρέξει μόνο όταν τα δεδομένα του Skroutz είναι παλιότερα από 11 ώρες (περίπου 2 runs τη μέρα) |
 | `scrape-shops.yml` | BestPrice, Shopflix, e-shop.gr | `17 1-23/2 * * *` (πύλη 5 ωρών) |
 | `history.yml` | εισαγωγή ιστορικού τιμών του Skroutz | **ξανά ενεργό από 2026-12-14** (καθημερινά, `37 3 * * *`· απόφαση Teo). Το `shipping.yml` ανανεώνει και τα μεταφορικά του Skroutz (2ο βήμα) |
 | `images.yml` (στο `PioFthina-Images`) | φωτογραφίες για μοντέλα που δεν έχουν | `50 */6 * * *` |
@@ -39,7 +39,7 @@ Skroutz, BestPrice, Shopflix, e-shop.gr, και νέες: Plaisio και PowerPC
 - Ζωντανό site: `node scripts/checks/site-check.mjs`, `node scripts/checks/freshness.mjs` (αποτυγχάνει όταν μια πηγή είναι παλιότερη από 30 ώρες).
 
 ## Τι άλλαξε 2026-11-10 και 2026-11-11 (έλεγχος συστήματος)
-Αναφορές: `docs/audits/full-system-audit/` (13 αρχεία, σειρά διορθώσεων στο `12-REMEDIATION-ROADMAP.md`).
+Αναφορές (ιδιωτικό repo): `docs/audits/full-system-audit/` (13 αρχεία, σειρά διορθώσεων στο `12-REMEDIATION-ROADMAP.md`).
 - Εκπτώσεις: κανόνας διαμέσου 30 ημερών, όριο 7% (οι εκπτώσεις ακριβώς 7% εμφανίζονται)· η αρχική σελίδα χρησιμοποιεί τον ίδιο κανόνα με τα σήματα και αφήνει έξω πτώσεις πάνω από 60%.
 - Αυτόματο build: η προτίμηση dual-channel μνήμης ισχύει μόνο μέχρι +15% στην τιμή.
 - Ασφάλεια: κεφαλίδες ασφαλείας και Content-Security-Policy στο `public/_headers` (Cloudflare) και στο `vercel.json` (τα hashes των inline scripts του `index.html` ελέγχονται από τεστ)· ο dev server δεν είναι ορατός στο δίκτυο χωρίς `DEV_HOST=1`.
