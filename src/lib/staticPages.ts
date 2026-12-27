@@ -1,7 +1,6 @@
 // One HTML file per address (audit P3-009): crawlers and link previews that run no JavaScript get each page's own
 // title, description, canonical address and preview tags. The file is index.html with a different <head>; the app
-// starts from it exactly as from index.html, and every model address gets its own file too (productPages). /search and
-// /compare get index.html unchanged.
+// starts from it exactly as from index.html, and every model address gets its own file too (productPages).
 import { CATEGORY_LIST, INFO_PAGES } from './routes';
 import { pageMeta, type Meta } from './pageMeta';
 import type { Category, ModelChunk, ModelEntry } from '../types';
@@ -34,12 +33,11 @@ export function modelMetaData(e: ModelEntry) {
   return { name: e.chip, low: Math.min(...prices), high: Math.max(...prices), shops: new Set(e.listings.map((l) => l.source)).size };
 }
 
-/** file name in dist → HTML, for every category and fixed page (Greek: the default language).
- * /search and /compare are index.html itself. */
+/** file name in dist → HTML, for the home page and every category and fixed page (Greek: the default language). */
 export function staticPages(indexHtml: string): Record<string, string> {
   const files: Record<string, string> = {};
-  for (const page of [...CATEGORY_LIST, 'builder', 'parts', 'deals', 'list', 'guide', ...INFO_PAGES]) files[`${page}/index.html`] = withMeta(indexHtml, pageMeta(`/${page}`, 'el'));
-  files['search/index.html'] = files['compare/index.html'] = indexHtml;
+  for (const page of [...CATEGORY_LIST, 'builder', 'parts', 'deals', 'list', 'guide', 'search', 'compare', ...INFO_PAGES]) files[`${page}/index.html`] = withMeta(indexHtml, pageMeta(`/${page}`, 'el'));
+  files['index.html'] = withMeta(indexHtml, pageMeta('/', 'el'));
   return files;
 }
 
