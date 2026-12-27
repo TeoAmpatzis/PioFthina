@@ -29,7 +29,8 @@ export const DEAL = {
     el: 'Το λέει το {source}· δεν το έχουμε επιβεβαιώσει με το ιστορικό.',
     en: '{source} says so; we have not confirmed it with the history.',
   },
-  low: { el: 'Ιστορικά χαμηλή', en: 'All-time low' },
+  low: { el: 'Χαμηλότερη που έχουμε καταγράψει', en: 'Lowest we have recorded' },
+  lowShort: { el: 'Νέο χαμηλό', en: 'New low' }, // the deals card: one line next to the other badge
   alone: { el: `${DEAL_NAME.alone.el} −{pct}%`, en: `${DEAL_NAME.alone.en} −{pct}%` },
   aloneHelp: {
     el: 'Κάτω από τη συνηθισμένη τιμή, αλλά οι άλλες τιμές είναι αρκετά υψηλότερες, οπότε δεν τη λέμε επιβεβαιωμένη.',

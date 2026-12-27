@@ -1,6 +1,6 @@
 // tests/unit/guide.test.ts — the step-by-step guide's three builds and budget input
 import { describe, expect, it } from 'vitest';
-import { BUDGET_PRESETS, cappedBudget, listHref, parseBudget, readGuide, threeBuilds, useKeyOf } from '../../src/lib/guide';
+import { BUDGET_PRESETS, cappedBudget, cpuChange, listHref, parseBudget, readGuide, shownTotal, threeBuilds, useKeyOf } from '../../src/lib/guide';
 import type { AutoFile } from '../../src/types';
 
 // 3 builds: totals 500, 750, 1250; grid 500..1500 step 50 = 21 points.
@@ -132,5 +132,27 @@ describe('readGuide', () => {
     expect(useKeyOf({ use: 'gaming', res: '1440p' })).toBe('gaming-1440p');
     expect(useKeyOf({ use: 'gaming' })).toBe('gaming-1080p');
     expect(useKeyOf({ use: 'everyday', res: '4k' })).toBe('everyday');
+  });
+});
+
+describe('D15: the reason for another processor', () => {
+  it('a lower tier is called weaker; the money goes to the card only when the card is better', () => {
+    expect(cpuChange(7, 5, true)).toBe('whyCpuWeakerCard');
+    expect(cpuChange(7, 5, false)).toBe('whyCpuWeaker');
+    expect(cpuChange(5, 7, true)).toBe('whyCpu');
+    expect(cpuChange(5, 5, false)).toBe('whyCpu');
+    expect(cpuChange(undefined, 5, true)).toBe('whyCpu');
+  });
+});
+
+describe('D13: the step counter', () => {
+  const total = (q: string) => {
+    const { answers, steps } = readGuide(new URLSearchParams(q));
+    return shownTotal(answers, steps);
+  };
+  it('one part: no total on the first question, then 3 on every step', () => {
+    expect(total('gstep=what')).toBeNull();
+    for (const q of ['gwhat=part&gstep=what', 'gwhat=part&gstep=part', 'gwhat=part&gpart=gpu&gstep=budget']) expect(total(q), q).toBe(3);
+    expect(total('gwhat=pc&gstep=use')).toBe(4);
   });
 });

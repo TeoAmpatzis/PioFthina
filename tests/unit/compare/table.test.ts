@@ -119,7 +119,7 @@ describe('compare table', () => {
   it('all-time low: its price, the month and how far today is above it; too little history says so', () => {
     const hist = days('2026-07-01', 90, (i) => (i === 10 ? 250 : 320));
     const t = buildTable('gpu', [{ ...a, entry: { history: hist, imported: null, dips: [] } }, b], 'en');
-    const low = row(t, 'All-time low')!;
+    const low = row(t, 'Lowest we have recorded')!;
     expect(low.values).toEqual(['€250.00', null]);
     expect(low.subs?.[0]).toMatch(/2026 · now \+€70\.00$/);
     expect(low.empty).toBe('too little history');

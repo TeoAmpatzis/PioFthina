@@ -1,5 +1,6 @@
 // V4 category page texts (Category.dc.html / CategoryAny / MobList boards).
 import type { Text } from '../../lib/i18n';
+import type { Category } from '../../types';
 
 export const CV = {
   clear: { el: 'Καθάρισε', en: 'Clear' },
@@ -15,7 +16,7 @@ export const CV = {
   declared: { el: 'Δηλωμένη από το κατάστημα', en: 'Declared by the shop' },
   ship: { el: 'Ξέρουμε τα μεταφορικά', en: 'Shipping known' },
   two: { el: 'Μόνο με 2+ τιμές', en: 'Only with 2+ prices' },
-  low: { el: 'Ιστορικά χαμηλές', en: 'All-time lows' },
+  low: { el: 'Οι χαμηλότερες που έχουμε καταγράψει', en: 'Lowest we have recorded' },
   active: { el: 'Ενεργά φίλτρα:', en: 'Active filters:' },
   quick: { el: 'Οι περισσότερες τιμές:', en: 'Most prices:' },
   sortBy: { el: 'Ταξινόμηση', en: 'Sort' },
@@ -41,6 +42,9 @@ export const CV = {
   offersLine: (n: string): Text => ({ el: `${n} τιμές · το πλήθος αλλάζει καθώς διαλέγεις`, en: `${n} offers · the number changes as you pick` }),
   day30: { el: '30 ημέρες', en: '30 days' },
   day30Short: { el: '30ημ.', en: '30d' },
+  day30Vs: { el: 'από πριν 30 ημ.', en: 'vs 30 days ago' },
+  day30Change: { el: 'Μεταβολή 30 ημ.', en: '30-day change' },
+  day30Since: { el: 'Σε σχέση με πριν από 30 ημέρες', en: 'Compared with 30 days ago' },
   noBase: { el: 'δεν έχουμε τιμή πριν από 30 ημέρες', en: 'no price from 30 days ago yet' },
   last30: { el: 'Τις τελευταίες 30 ημέρες:', en: 'In the last 30 days:' },
   isNew: { el: 'νέο', en: 'new' },
@@ -91,6 +95,17 @@ export function trendSentence(t: { pct: number | null; up: number; down: number;
  * that amount; every other part has no guide of its own, so its card offers the whole-PC guide (use, screen for gaming,
  * budget; up to 3 builds). That includes storage and the peripherals (QA audit).
  */
+
+/** What «Αξία για τα λεφτά» measures in each category that has it (src/lib/value.ts). */
+export const VALUE_HELP: Partial<Record<Category, Text>> = {
+  gpu: { el: 'Επιδόσεις στα παιχνίδια ανά ευρώ', en: 'Gaming performance per euro' },
+  cpu: { el: 'Επίπεδο στα παιχνίδια ανά ευρώ', en: 'Gaming tier per euro' },
+  ram: { el: 'GB ανά ευρώ· μετρούν και η ταχύτητα και η γενιά (η DDR5 περισσότερο)', en: 'GB per euro; speed and generation count too (DDR5 more)' },
+  storage: { el: 'GB ανά ευρώ· οι σκληροί δίσκοι μετρούν λιγότερο από τα SSD', en: 'GB per euro; hard drives count less than SSDs' },
+  psu: { el: 'Watt ανά ευρώ· μετρούν και το 80 PLUS και αν υπάρχουν 2+ τιμές', en: 'Watts per euro; the 80 PLUS rating and having 2+ prices count too' },
+  fan: { el: 'Ανεμιστήρες ανά ευρώ', en: 'Fans per euro' },
+  monitor: { el: 'Ανάλυση × Hz ανά ευρώ', en: 'Resolution × Hz per euro' },
+};
 
 /**
  * One line under a filter's heading (V4 boards), per category and filter key; `group` is the pills' heading. Here,

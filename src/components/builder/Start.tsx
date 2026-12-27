@@ -5,12 +5,13 @@
 
 import { Suspense, lazy, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { HeroPc } from '../../ui/art';
-import { ArrowRight, Briefcase, Gamepad2, HelpCircle, Info, ListChecks, ListOrdered, Palette, Sparkles } from 'lucide-react';
+import { ArrowRight, Info, ListChecks, ListOrdered, Sparkles } from 'lucide-react';
 import { Breadcrumbs } from '../../ui/nav';
 import type { AutoFile, BuilderIndex } from '../../types';
 import { autoFor, loadAuto } from '../../lib/autoPick';
 import { loadIndex } from '../../lib/builderIndex';
 import { BUDGET_PRESETS, parseBudget } from '../../lib/guide';
+import { USE_ICON } from '../../lib/uses';
 import type { View } from '../../lib/builderView';
 import { readBuild, writeBuild, type StoredBuild, type UseKind } from '../../lib/buildStore';
 import { formatPrice, formatWhole } from '../../lib/format';
@@ -30,12 +31,7 @@ const Toast = lazy(() => import('../../ui/overlays').then((m) => ({ default: m.T
 const ToastRegion = lazy(() => import('../../ui/overlays').then((m) => ({ default: m.ToastRegion })));
 import { NOT_STORED_TEXT, closeActive, readSavedBuilds } from '../../lib/savedBuilds';
 
-const USES: { id: UseKind; icon: typeof Gamepad2 }[] = [
-  { id: 'gaming', icon: Gamepad2 },
-  { id: 'everyday', icon: Briefcase },
-  { id: 'creating', icon: Palette },
-  { id: 'unsure', icon: HelpCircle },
-];
+const USES: UseKind[] = ['gaming', 'everyday', 'creating', 'unsure'];
 const RES: Res[] = ['1080p', '1440p', '4k'];
 
 // The board's chips (h40 r12; the chosen one, aria-pressed, inverted in builder.css).
@@ -155,7 +151,8 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
       <fieldset>
         <legend className="mb-2 text-sm font-semibold">{t(B.useQ)}</legend>
         <div className="grid gap-2 sm:grid-cols-2">
-          {USES.map(({ id, icon: Icon }) => {
+          {USES.map((id) => {
+            const Icon = USE_ICON[id];
             const on = prefs.use === id;
             return (
               <button

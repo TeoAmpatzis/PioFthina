@@ -3,8 +3,9 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { categoryIntent } from '../lib/categoryIntent';
 import { tr, useLang, type Text } from '../lib/i18n';
 import { formatPrice } from '../lib/format';
+import { useQuery } from '../lib/router';
 import { matchCategories, search, type Group, type PreparedIndex } from '../lib/search';
-import { clearSearches, completions, forgetSearch, readSearches, recordSearch } from '../lib/searchHistory';
+import { clearSearches, completions, forgetSearch, readSearches, recordSearch, searchedTerm, showsRecent } from '../lib/searchHistory';
 import type { Category } from '../types';
 import { UI, num } from './strings';
 import { useLeave } from './useLeave';
@@ -56,6 +57,14 @@ export function SearchBox({
 }) {
   const lang = useLang();
   const [q, setQ] = useState(initialQuery);
+  // On the results page the field keeps the searched words, to correct them; typing is replaced only when the address's `q` changes.
+  const query = useQuery();
+  const searched = searchedTerm(location.pathname, query);
+  const [followed, setFollowed] = useState('');
+  if (searched !== followed) {
+    setFollowed(searched);
+    if (searched) setQ(searched); // leaving the page keeps what the field holds, as before
+  }
   const [open, setOpen] = useState(initialOpen);
   const [index, setIndex] = useState<PreparedIndex | null>(null);
   const [active, setActive] = useState(-1);
@@ -106,7 +115,8 @@ export function SearchBox({
   const opts: { title?: string; icon?: LucideIcon; items: Opt[] }[] = [];
   const typing = q.trim().length > 0;
   const searchHref = (s: string) => `/search?q=${encodeURIComponent(s)}`;
-  if (!typing && recent.length) {
+  const recentShown = showsRecent(q, searched) && recent.length > 0;
+  if (recentShown) {
     // The title and the «Καθαρισμός» button sit above the listbox, not in it (a button is not an option).
     opts.push({ items: recent.map((r, i) => ({ id: `r-${i}`, href: searchHref(r), kind: 'recent', label: r, icon: Clock, rec: r })) });
   }
@@ -233,7 +243,7 @@ export function SearchBox({
         <div
           className={`ui-pop ${leaving ? 'ui-leave-pop pointer-events-none' : 'ui-enter-pop'} z-40 mt-2 overflow-y-auto p-1.5 ${variant === 'panel' ? 'relative max-h-none border-0 shadow-none' : 'absolute inset-x-0 max-h-[min(70vh,32rem)]'}`}
         >
-          {!typing && (
+          {recentShown && (
             <div className="flex items-center justify-between px-2.5 pb-1 pt-2">
               <span id={`${listId}-recent`} className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-faint">{tr(lang, UI.searchRecent)}</span>
               <button

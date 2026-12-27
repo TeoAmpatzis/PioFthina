@@ -8,7 +8,7 @@ import { DEAL, DEAL_NAME } from './dealStrings';
 type Props = { kind: 'confirmed' | 'alone'; pct: number } | { kind: 'declared'; pct: number; source: SourceName } | { kind: 'low' };
 
 /**
- * «Επιβεβαιωμένη −12%» (success), «Δηλωμένη από το κατάστημα −10%» (info), «Ιστορικά χαμηλή» (brand): always words,
+ * «Επιβεβαιωμένη −12%» (success), «Δηλωμένη από το κατάστημα −10%» (info), «Χαμηλότερη που έχουμε καταγράψει» (brand): always words,
  * never colour alone. The help is the focusable badge's description (always in the DOM for screen readers, drawn on
  * hover and keyboard focus, hidden by Esc); the badge is not a control, so no 44 px target. `align="end"` anchors
  * the help to the badge's right edge (use it for badges at the right end of a row at 360 px). `short`: the name without the
@@ -19,7 +19,7 @@ export function DealBadge(p: Props & { align?: 'start' | 'end'; short?: boolean 
   const id = useId();
   const [dismissed, setDismissed] = useState(false); // Esc hides the help (WCAG 1.4.13); leaving or refocusing brings it back
   const fill = (t: Text, v: Record<string, string>) => tr(lang, t).replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? '');
-  if (p.kind === 'low') return <Badge tone="brand">{tr(lang, DEAL.low)}</Badge>;
+  if (p.kind === 'low') return <Badge tone="brand">{tr(lang, p.short ? DEAL.lowShort : DEAL.low)}</Badge>;
   const help = p.kind === 'declared' ? fill(DEAL.declaredHelp, { source: SOURCES[p.source].label }) : tr(lang, p.kind === 'alone' ? DEAL.aloneHelp : DEAL.confirmedHelp);
   const tone = p.kind === 'confirmed' ? 'success' : p.kind === 'alone' ? 'warning' : 'info';
   return (

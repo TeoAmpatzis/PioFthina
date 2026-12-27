@@ -61,3 +61,9 @@ export function completions(q: string, names: string[]): string[] {
       if (w.length > last.length && w.length <= 24 && w.startsWith(last)) out.add(head ? `${head} ${w}` : w);
   return [...out].slice(0, 4);
 }
+
+/** The words the header's field holds: those of the results page on screen, nothing elsewhere. */
+export const searchedTerm = (path: string, query: string) => (path === '/search' ? (new URLSearchParams(query).get('q') ?? '') : '');
+
+/** «Πρόσφατα» shows in an empty box, and on the results page until the searched words are changed. */
+export const showsRecent = (typed: string, searched: string) => !typed.trim() || typed.trim() === searched.trim();

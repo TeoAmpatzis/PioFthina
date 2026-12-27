@@ -40,9 +40,9 @@ test('(β) «Βρες μου 3 προτάσεις» with PC / Gaming / 1.300 €
 test('the form maps each use, the slider, the presets and to the guide keys', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('lang', 'en'));
   await page.goto('/');
-  await form(page).getByRole('radio', { name: 'Home', exact: true }).click();
+  await form(page).getByRole('radio', { name: 'Home and office' }).click();
   expect(await params(page)).toEqual({ gwhat: 'pc', guse: 'everyday', gbudget: '1300', gstep: 'results' });
-  await form(page).getByRole('radio', { name: 'Creating' }).click();
+  await form(page).getByRole('radio', { name: 'Creating and streaming' }).click();
   expect(await params(page)).toMatchObject({ guse: 'creating', gstep: 'results' });
   // Gaming from 1.800 € is 1440p (the stage's rule too); the slider moves in 50 € steps.
   await form(page).getByRole('radio', { name: 'Gaming' }).click();
@@ -53,8 +53,8 @@ test('the form maps each use, the slider, the presets and to the guide keys', as
   await page.keyboard.press('ArrowRight');
   await expect(slider).toHaveValue('2050');
   expect(await params(page)).toMatchObject({ gbudget: '2050' });
-  // «I don't know» asks the use.
-  await form(page).getByRole('radio', { name: 'I don’t know' }).click();
+  // «Not sure» asks the use.
+  await form(page).getByRole('radio', { name: 'Not sure' }).click();
   expect(await params(page)).toEqual({ gwhat: 'pc', gbudget: '2050', gstep: 'use' });
 });
 

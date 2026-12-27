@@ -14,7 +14,7 @@ todo = [{"id": f"bestprice:{i}", "url": f"https://x/{i}", "price": 10.0} for i i
 seen = []
 
 
-def fetch(s, url):
+def fetch(s, url, price):
     seen.append(url)
     if len(seen) <= 2:
         raise RuntimeError("HTTP 403")
@@ -37,7 +37,7 @@ print("PASS pace" if ok2 else f"FAIL pace {sleeps} {shipping.PAUSE}")
 # the run allowance is shared: it ends the loop, and the next category gets only what is left
 shipping.RUN_LEFT["bestprice"] = 3
 seen.clear()
-shipping.FETCHERS["bestprice"] = lambda s, url: seen.append(url) or {"price": 10.0, "shipping": 1.0, "total": 11.0, "merchant": "m"}
+shipping.FETCHERS["bestprice"] = lambda s, url, price: seen.append(url) or {"price": 10.0, "shipping": 1.0, "total": 11.0, "merchant": "m"}
 d1 = shipping._refresh("bestprice", todo, {})
 d2 = shipping._refresh("bestprice", todo, {})
 ok3 = d1 == 3 and d2 == 0 and len(seen) == 3 and shipping.RUN_LEFT["bestprice"] == 0
@@ -53,9 +53,23 @@ _h.time.sleep = slept.append
 _h._failed_in_a_row.clear(); _h._opened_at.clear()
 fails = 0
 for _ in range(3):
-    try: shipping.bestprice_offer(None, "https://www.bestprice.gr/to/1/x.html")
+    try: shipping.bestprice_offer(None, "https://www.bestprice.gr/to/1/x.html", 10.0)
     except _h.CircuitOpen: break
     except RuntimeError: fails += 1
 ok4 = fails == 2 and len(calls) == 2 and not slept
 print("PASS blocked page: no retry, breaker after 2" if ok4 else f"FAIL no retry fails={fails} calls={len(calls)} slept={slept}")
-sys.exit(0 if ok and ok2 and ok3 and ok4 else 1)
+# QA A14: the total kept is the listing's own offer (its price), not another shop's lower total: the site shows only the former
+class _P:
+    def __init__(self, text): self.text = text
+card = '<li class="product-card-redesigned" data-raw-price="{}"><span class="product-card-fee-value">{}</span></li>'
+page = card.format("50.0", "6,00 €") + card.format("52.0", "Δωρεάν")
+offer = '<div class="prices__product" data-price="{}" data-shipping-cost="{}"></div>'
+page_bp = offer.format(5000, 600) + offer.format(5200, 0)
+_h.get = lambda s, url, **kw: _P(page_bp if "bestprice" in url else page)
+own = [(f(None, u, 50.0)["price"], f(None, u, 50.0)["total"]) for f, u in
+       ((shipping.skroutz_offer, "https://www.skroutz.gr/s/1/x.html"), (shipping.bestprice_offer, "https://www.bestprice.gr/to/1/x.html"))]
+other = shipping.bestprice_offer(None, "https://www.bestprice.gr/to/1/x.html", 80.0)["total"]  # no offer at that price: the lowest total, as before
+near = shipping.bestprice_offer(None, "https://www.bestprice.gr/to/1/x.html", 50.9)["total"]  # 1.8% off: still the listing's offer, as the site's 2%
+ok5 = own == [(50.0, 56.0)] * 2 and other == 52.0 and near == 56.0
+print("PASS the listing's own offer" if ok5 else f"FAIL own offer {own} {other} {near}")
+sys.exit(0 if ok and ok2 and ok3 and ok4 and ok5 else 1)

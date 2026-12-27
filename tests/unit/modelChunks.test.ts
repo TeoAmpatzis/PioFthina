@@ -10,6 +10,7 @@ import { slotModels } from '../../src/lib/builderData';
 import { allTimeLow, decodeList, groupModels, saleOf } from '../../src/lib/data';
 import { checkData, listFile, manifest, modelChunks, sameKind, searchFile, searchPhotosFile, type CategoryInput } from '../../src/lib/derive';
 import { importGlitches, sharedImportedDays, sharedImportedLows, untrustedPoints } from '../../src/lib/dips';
+import { fitOf, fits } from '../../src/lib/altFit';
 import { photoId } from '../../src/lib/images';
 import { MODEL_CHUNKS, loadModel, modelChunkOf, modelChunkPath } from '../../src/lib/modelData';
 import { SLOT_OF, slotOf, toPart } from '../../src/lib/pick';
@@ -273,7 +274,9 @@ describe('model chunks over today\'s data', () => {
         }
         for (const a of of('cheaper')) expect(a.price).toBeLessThanOrEqual(p * 0.95 + 1e-9);
         const cheaper = of('cheaper');
-        for (let i = 1; i < cheaper.length; i++) expect(rec.get(cheaper[i - 1].key)!).toBeGreaterThanOrEqual(rec.get(cheaper[i].key)!);
+        // Best score first, among those that fit and then among the rest (D20).
+        const fit = cheaper.map((a) => fits(cat, fitOf(cat, m), fitOf(cat, byKey.get(a.key)!)));
+        for (let i = 1; i < cheaper.length; i++) if (fit[i] === fit[i - 1]) expect(rec.get(cheaper[i - 1].key)!).toBeGreaterThanOrEqual(rec.get(cheaper[i].key)!);
         for (const a of of('similar')) {
           expect(a.price).toBeGreaterThan(p * 0.95 - 1e-9);
           expect(a.price).toBeLessThanOrEqual(p * 1.12 + 1e-9);
@@ -313,6 +316,22 @@ describe('"Other" cases (owner, 17/10)', () => {
     const byKey = new Map(cases.map((e) => [e.key, e]));
     for (const e of cases) for (const a of e.alternatives) expect(stated(byKey.get(a.key)!)).toBe(true);
   });
+});
+
+describe('D20: the alternatives that can take the place of the product come first', () => {
+  for (const cat of ['mobo', 'cooler', 'monitor', 'mouse', 'mousepad'] as const) {
+    it(cat, () => {
+      const fit = new Map(groupModels(inputs[cat]!.latest.listings, cfgOf(cat)).map((m) => [m.key, fitOf(cat, m)]));
+      let matching = 0;
+      for (const e of chunks[cat]!.flatMap((c) => Object.values(c.models)))
+        for (const kind of ['cheaper', 'similar']) {
+          const ok = e.alternatives.filter((a) => a.kind === kind).map((a) => fits(cat, fit.get(e.key), fit.get(a.key)));
+          matching += ok.filter(Boolean).length;
+          expect(ok, e.key).toEqual([...ok].sort((a, b) => Number(b) - Number(a)));
+        }
+      expect(matching).toBeGreaterThan(0);
+    });
+  }
 });
 
 describe('reviewer examples (fix round 1)', () => {

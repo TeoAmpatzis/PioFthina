@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
-import { ArrowRight, CircleHelp, Gamepad2, House, PcCase, PenLine, RefreshCw } from 'lucide-react';
+import { ArrowRight, PcCase, RefreshCw } from 'lucide-react';
 import { tr, useLang } from '../lib/i18n';
 import { formatWhole, timeAgo } from '../lib/format';
 import { afterFirstPaint } from '../lib/paint';
 import { guideHref } from '../lib/guideAddress';
+import { USE_ICON, USE_LABEL } from '../lib/uses';
 import { loadHome, type HomeFile } from '../lib/homeData';
 import { Segmented } from '../ui/Segmented';
 import { SOURCES } from '../lib/sources';
@@ -19,8 +20,8 @@ const Traces = lazy(() => sections().then((m) => ({ default: m.HomeTraces })));
 const Sections = lazy(() => sections().then((m) => ({ default: m.HomeSections })));
 
 const GUIDE = NAV.find((n) => n.id === 'guide')!.href;
-const USES = [['gaming', Gamepad2], ['everyday', House], ['creating', PenLine], ['unsure', CircleHelp]] as const;
-type Use = (typeof USES)[number][0];
+const USES = ['gaming', 'everyday', 'creating', 'unsure'] as const;
+type Use = (typeof USES)[number];
 /** The board's slider (500–3000, step 50) and its five quick amounts. */
 const MIN = 500;
 const MAX = 3000;
@@ -87,7 +88,7 @@ export function Home() {
               </div>
               <div className="home-field">
                 <span className="home-q" aria-hidden="true">{t('useQ')}</span>
-                <Segmented bare className="home-uses" label={t('useQ')} value={use} onChange={setUse} options={USES.map(([u, Icon]) => ({ v: u, label: <><Icon size={24} strokeWidth={1.9} aria-hidden="true" />{t(u)}</> }))} />
+                <Segmented bare className="home-uses" label={t('useQ')} value={use} onChange={setUse} options={USES.map((u) => { const Icon = USE_ICON[u]; return { v: u, label: <><Icon size={24} strokeWidth={1.9} aria-hidden="true" />{tr(lang, USE_LABEL[u])}</> }; })} />
               </div>
               <div className="home-field home-budget">
                 <div className="home-budget-head">

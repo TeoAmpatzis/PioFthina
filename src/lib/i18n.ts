@@ -54,5 +54,5 @@ export const T = {
   sortModel: { el: 'Προτεινόμενα', en: 'Recommended' },
   sortPerTb: { el: '€/TB: χαμηλότερο πρώτα', en: '€/TB: lowest first' },
   saleOnly: { el: 'Μόνο προσφορές', en: 'Deals only' },
-  allTimeLowValue: { el: 'Ιστορικό χαμηλό', en: 'All-time low' }, // before a price (neuter); the badge/chip label is allTimeLow
+  allTimeLowValue: { el: 'Χαμηλότερο που έχουμε καταγράψει', en: 'Lowest we have recorded' }, // before a price (neuter)
 } satisfies Record<string, Text>;

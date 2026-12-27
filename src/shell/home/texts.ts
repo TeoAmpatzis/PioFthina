@@ -47,7 +47,7 @@ export const S = {
   history: { el: 'Ιστορικό τιμής', en: 'Price history' },
   historyP: { el: 'Έως ένας χρόνος τιμών για κάθε προϊόν.', en: 'Up to a year of prices for every product.' },
   days30: { el: '30 ημέρες', en: '30 days' },
-  allTimeLow: { el: 'Ιστορικά χαμηλή', en: 'All-time low' },
+  allTimeLow: { el: 'Χαμηλότερη που έχουμε καταγράψει', en: 'Lowest we have recorded' },
   final: { el: 'Τελικό κόστος', en: 'Final cost' },
   finalP: { el: 'Η τελική τιμή με τα μεταφορικά, όπου τα ξέρουμε.', en: 'The final price with shipping, where we know it.' },
   freeShip: { el: 'δωρεάν μεταφορικά', en: 'free shipping' },
@@ -65,8 +65,8 @@ export const S = {
   dropsA: { el: 'Πέφτουν ', en: 'Falling ' },
   dropsB: { el: 'τώρα', en: 'now' },
   dropsP: {
-    el: `Προϊόντα που κοστίζουν τώρα τουλάχιστον ${pct}% λιγότερο από τη συνηθισμένη τιμή των τελευταίων ${REFERENCE_DAYS} ημερών.`,
-    en: `Products that now cost at least ${pct}% less than their usual price of the last ${REFERENCE_DAYS} days.`,
+    el: `Προϊόντα που κοστίζουν τώρα τουλάχιστον ${pct}% λιγότερο από τη συνηθισμένη τιμή των τελευταίων ${REFERENCE_DAYS} ημερών, χωρίς μεταφορικά.`,
+    en: `Products that now cost at least ${pct}% less than their usual price of the last ${REFERENCE_DAYS} days, excluding shipping.`,
   },
   dealFilter: { el: 'Φίλτρο κατηγορίας', en: 'Category filter' },
   all: { el: 'Όλα', en: 'All' },
@@ -136,10 +136,10 @@ export const CHECKS: [Text, Text, boolean][] = [
 
 /** The laptop finder's presets: a title, a line, and the /laptops filters they open (filter keys of LAPTOP_RULES). */
 export const FINDER: { title: Text; line: Text; query: string }[] = [
-  { title: { el: 'Καθημερινή χρήση', en: 'Everyday use' }, line: { el: 'Διαδίκτυο, γραφείο, ταινίες και σειρές. Τουλάχιστον 8 GB RAM και 256 GB δίσκος.', en: 'Web, office, streaming. At least 8 GB RAM and a 256 GB drive.' }, query: 'ramGB=8&ssdGB=256' },
-  { title: { el: 'Ελαφρύ για μετακινήσεις', en: 'Light for travel' }, line: { el: 'Οθόνη 14 ιντσών και τουλάχιστον 16 GB RAM.', en: '14-inch screen and at least 16 GB RAM.' }, query: 'screen=14-14.9&ramGB=16' },
-  { title: { el: 'Gaming', en: 'Gaming' }, line: { el: 'Αποκλειστική κάρτα γραφικών, οθόνη 120 Hz ή παραπάνω, 16 GB RAM.', en: 'Dedicated graphics, a 120 Hz screen or more, 16 GB RAM.' }, query: 'gpu=dedicated&refreshHz=120&ramGB=16' },
-  { title: { el: 'Δουλειά και δημιουργία', en: 'Work and creative' }, line: { el: '32 GB RAM και 1 TB δίσκος για βαριά προγράμματα.', en: '32 GB RAM and a 1 TB drive for heavy software.' }, query: 'ramGB=32&ssdGB=1000' },
-  { title: { el: 'Apple MacBook', en: 'Apple MacBook' }, line: { el: 'Όλα τα MacBook με macOS.', en: 'Every MacBook with macOS.' }, query: 'os=macos' },
-  { title: { el: 'Χωρίς λειτουργικό', en: 'Without an OS' }, line: { el: 'Χωρίς Windows ή με Linux: φθηνότερα, για όσους εγκαθιστούν δικό τους λειτουργικό.', en: 'No Windows, or Linux: cheaper, for those who install their own.' }, query: 'os=none,linux' },
+  { title: { el: 'Καθημερινή χρήση', en: 'Everyday use' }, line: { el: 'Διαδίκτυο, γραφείο, ταινίες και σειρές. Τουλάχιστον 8 GB RAM και 256 GB δίσκος.', en: 'Web, office, streaming. At least 8 GB RAM and a 256 GB drive.' }, query: 'ramGB=8&ssdGB=256&sort=price-asc' },
+  { title: { el: 'Ελαφρύ για μετακινήσεις', en: 'Light for travel' }, line: { el: 'Οθόνη 14 ιντσών και τουλάχιστον 16 GB RAM.', en: '14-inch screen and at least 16 GB RAM.' }, query: 'screen=14-14.9&ramGB=16&sort=price-asc' },
+  { title: { el: 'Gaming', en: 'Gaming' }, line: { el: 'Αποκλειστική κάρτα γραφικών, οθόνη 120 Hz ή παραπάνω, 16 GB RAM.', en: 'Dedicated graphics, a 120 Hz screen or more, 16 GB RAM.' }, query: 'gpu=dedicated&refreshHz=120&ramGB=16&sort=price-asc' },
+  { title: { el: 'Δουλειά και δημιουργία', en: 'Work and creative' }, line: { el: '32 GB RAM και 1 TB δίσκος για βαριά προγράμματα.', en: '32 GB RAM and a 1 TB drive for heavy software.' }, query: 'ramGB=32&ssdGB=1000&sort=price-asc' },
+  { title: { el: 'Apple MacBook', en: 'Apple MacBook' }, line: { el: 'Όλα τα MacBook με macOS.', en: 'Every MacBook with macOS.' }, query: 'os=macos&sort=price-asc' },
+  { title: { el: 'Χωρίς λειτουργικό', en: 'Without an OS' }, line: { el: 'Χωρίς Windows ή με Linux: φθηνότερα, για όσους εγκαθιστούν δικό τους λειτουργικό.', en: 'No Windows, or Linux: cheaper, for those who install their own.' }, query: 'os=none,linux&sort=price-asc' },
 ];

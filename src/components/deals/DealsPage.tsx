@@ -68,7 +68,7 @@ function Card({ row }: { row: DealRow }) {
       <Sparkline pts={row.spark} box={[200, 40]} width="100%" height={40} tone="p" area className="deals-spark" label={row.spark.length > 1 ? fill(tr(lang, DEALS.spark), { a: formatPrice(top, lang), b: formatPrice(row.price, lang) }) : undefined} />
       <span className="deals-tags">
         {row.kind === 'confirmed' ? <DealBadge kind={row.alone ? 'alone' : 'confirmed'} pct={row.pct} short /> : <DealBadge kind="declared" pct={row.pct} source={row.source} short />}
-        {row.low && <DealBadge kind="low" />}
+        {row.low && <DealBadge kind="low" short />}
       </span>
       <span className="deals-line">{fill(tr(lang, row.kind === 'confirmed' ? DEALS.confirmedLine : DEALS.declaredLine), { n: pct })}</span>
       <span className="deals-foot">

@@ -62,7 +62,7 @@ for (const size of SIZES) {
       test.setTimeout(120_000);
       await open(page);
       await expect(title(page)).toHaveText('Ολόκληρο PC ή ένα εξάρτημα;');
-      await expect(page.getByText('Ερώτηση 1 από 4')).toBeVisible();
+      await expect(page.getByText('Ερώτηση 1', { exact: true })).toBeVisible();
       await pick(page, 'Ολόκληρο PC');
       await expect(title(page)).toHaveText('Τι θα κάνεις κυρίως;');
       await expect(title(page)).toBeFocused();
@@ -289,7 +289,7 @@ test('the guide has the simple header on its questions (logo, progress, «Κλε
   await expect(page.locator('header input[role=combobox]')).toHaveCount(0);
   await header.getByRole('button', { name: 'Switch to English' }).click();
   await expect(title(page)).toHaveText('A whole PC or one part?');
-  await expect(page.getByText('Question 1 of 4')).toBeVisible();
+  await expect(page.getByText('Question 1', { exact: true })).toBeVisible();
   await page.goto('/guide?gwhat=pc&guse=gaming&gres=1440p&gbudget=1300&gstep=results');
   await expect(page.locator('header a[aria-current=page]').first()).toHaveText('Οδηγός'); // open() sets Greek on every load
   await expect(page.locator('[data-guide-header]')).toHaveCount(0);

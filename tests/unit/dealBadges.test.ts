@@ -22,7 +22,7 @@ describe('badgeFor', () => {
 
 const html = (p: Parameters<typeof DealBadge>[0]) => renderToStaticMarkup(createElement(DealBadge, p));
 
-it('chart label before a price keeps the neuter form', () => expect(T.allTimeLowValue.el).toBe('Ιστορικό χαμηλό'));
+it('chart label before a price keeps the neuter form', () => expect(T.allTimeLowValue.el).toBe('Χαμηλότερο που έχουμε καταγράψει'));
 
 describe('DealBadge', () => {
   it('English: words, tones, help with the source name', () => {
@@ -34,7 +34,8 @@ describe('DealBadge', () => {
     expect(d).toContain('Skroutz says so; we have not confirmed it with the history.');
     expect(d).toContain('role="tooltip"');
     expect(d).toContain('tabindex="0"');
-    expect(html({ kind: 'low' })).toMatch(/ui-badge--brand[^>]*>All-time low/);
+    expect(html({ kind: 'low' })).toMatch(/ui-badge--brand[^>]*>Lowest we have recorded/);
+    expect(html({ kind: 'low', short: true })).toContain('New low');
   });
   it('Greek: words, tones, help with the source name', () => {
     lang.v = 'el';
@@ -42,7 +43,7 @@ describe('DealBadge', () => {
     const d = html({ kind: 'declared', pct: 10, source: 'skroutz' });
     expect(d).toContain('Δηλωμένη από το κατάστημα −10%');
     expect(d).toContain('Το λέει το Skroutz· δεν το έχουμε επιβεβαιώσει με το ιστορικό.');
-    expect(html({ kind: 'low' })).toContain('Ιστορικά χαμηλή');
+    expect(html({ kind: 'low' })).toContain('Χαμηλότερη που έχουμε καταγράψει');
   });
   it('a deal at one price only: warning tone, its own words and help, in both languages', () => {
     lang.v = 'en';

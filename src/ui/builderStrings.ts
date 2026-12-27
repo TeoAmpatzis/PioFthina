@@ -1,5 +1,6 @@
 // Text of the PC builder screens, Greek and English. Kept apart from strings.ts (which is in every page's first
 // download) so these load only with the builder code.
+import { USE_LABEL } from '../lib/uses';
 import type { Forms, Text } from '../lib/text';
 import type { BuilderUseKey } from '../types';
 
@@ -77,7 +78,7 @@ export const BUILDER = {
   stepFailed: { el: 'Τα εξαρτήματα αυτού του βήματος δεν φορτώθηκαν.', en: "This step's parts didn't load." },
   notLoaded: { el: 'Η τιμή δεν φορτώθηκε ακόμη: {parts}', en: 'Price not loaded yet: {parts}' },
   // The budget line of the summary (task 14, #30): {x} is formatPrice, "€22.02 left" in English.
-  left: { el: 'απομένουν {x}', en: '{x} left' },
+  left: { el: 'απομένουν {x} πριν τα μεταφορικά', en: '{x} left before shipping' },
   over: { el: 'υπέρβαση {x}', en: '{x} over' },
   // Review, Copy list and the share link (task 13).
   myBuild: { el: 'Το build μου', en: 'My build' },
@@ -187,16 +188,16 @@ export const NOTE_FORMS: Forms = { el: ['σημείωση', 'σημειώσει�
 export const PROBLEM_FORMS: Forms = { el: ['πρόβλημα', 'προβλήματα'], en: ['problem', 'problems'] };
 /** The uses on the start screen: name and one line. */
 export const USE_TEXT = {
-  gaming: { label: { el: 'Gaming', en: 'Gaming' }, desc: { el: 'Η κάρτα γραφικών παίρνει το μεγαλύτερο μέρος.', en: 'The graphics card takes the biggest share.' } },
+  gaming: { label: USE_LABEL.gaming, desc: { el: 'Η κάρτα γραφικών παίρνει το μεγαλύτερο μέρος.', en: 'The graphics card takes the biggest share.' } },
   everyday: {
-    label: { el: 'Καθημερινή χρήση', en: 'Everyday' },
+    label: USE_LABEL.everyday,
     desc: { el: 'Γραφείο, σπουδές, internet· αρκούν ενσωματωμένα γραφικά.', en: 'Office, study, web; integrated graphics are enough.' },
   },
   creating: {
-    label: { el: 'Δημιουργία', en: 'Creating' },
+    label: USE_LABEL.creating,
     desc: { el: 'Μοντάζ, 3D, φωτογραφία· επεξεργαστής και μνήμη μετράνε.', en: 'Video, 3D, photos; CPU and memory matter.' },
   },
-  unsure: { label: { el: 'Δεν ξέρω ακόμα', en: 'Not sure' }, desc: { el: 'Ένα ισορροπημένο build.', en: 'A balanced build.' } },
+  unsure: { label: USE_LABEL.unsure, desc: { el: 'Ένα ισορροπημένο build.', en: 'A balanced build.' } },
 } satisfies Record<string, { label: Text; desc: Text }>;
 
 /** Fills a string's placeholders: fill('Step {n}/{total}', { n: 2, total: 9 }). */
@@ -207,8 +208,8 @@ export const PC_FOR = {
   'gaming-1080p': { el: 'Ένα gaming PC 1080p με 16 GB', en: 'A 1080p gaming PC with 16 GB' },
   'gaming-1440p': { el: 'Ένα gaming PC 1440p με 32 GB', en: 'A 1440p gaming PC with 32 GB' },
   'gaming-4k': { el: 'Ένα gaming PC 4K με 32 GB', en: 'A 4K gaming PC with 32 GB' },
-  everyday: { el: 'Ένα PC για καθημερινή χρήση με 16 GB', en: 'An everyday PC with 16 GB' },
-  creating: { el: 'Ένα PC για δημιουργία με 32 GB', en: 'A PC for creative work with 32 GB' },
+  everyday: { el: 'Ένα PC για σπίτι και γραφείο με 16 GB', en: 'A home and office PC with 16 GB' },
+  creating: { el: 'Ένα PC για δημιουργία και streaming με 32 GB', en: 'A creating and streaming PC with 32 GB' },
   // "Not sure" has the 1080p gaming minimums.
   unsure: { el: 'Ένα gaming PC 1080p με 16 GB', en: 'A 1080p gaming PC with 16 GB' },
 } satisfies Record<BuilderUseKey, Text>;

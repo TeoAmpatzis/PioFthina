@@ -1,3 +1,4 @@
+import { namedCategory } from './categoryIntent';
 import { makerOf, search, type Hit, type PreparedIndex, type SearchOffersFile } from './search';
 import { CATEGORY_LIST } from './routes';
 import { SOURCE_NAMES } from './sources';
@@ -72,6 +73,39 @@ export function searchResults(index: PreparedIndex, state: SearchState, offers: 
   const pages = Math.max(1, Math.ceil(all.length / SEARCH_PAGE_SIZE));
   const page = Math.min(state.page, pages);
   return { hits: all.slice((page - 1) * SEARCH_PAGE_SIZE, page * SEARCH_PAGE_SIZE), total: all.length, offers: all.reduce((n, r) => n + r.offers, 0), sources: seen.size, counts, sourceCounts, makerCounts, page, pages };
+}
+
+/**
+ * For a query that found nothing: close ones that find something, each under its own query. A query that names a category
+ * offers that category first, without the words that find nothing there ("iphone samsung ssd 1tb" → Samsung 1TB drives);
+ * then, as always, the query with its last words dropped.
+ */
+export function nearestResults(index: PreparedIndex, query: string, offers: SearchOffersFile): { q: string; rows: Row[] }[] {
+  const find = (words: string[], cat?: Category) => searchResults(index, { q: words.join(' '), ...(cat && { cat }), sort: 'relevance', page: 1 }, offers);
+  const out: { q: string; rows: Row[] }[] = [];
+  const named = namedCategory(query);
+  if (named) {
+    const kept: string[] = [];
+    for (const word of named.rest) if (find([...kept, word], named.cat).total) kept.push(word);
+    if (kept.length) out.push({ q: named.words.filter((w) => kept.includes(w) || !named.rest.includes(w)).join(' '), rows: find(kept, named.cat).hits.slice(0, 3) });
+  }
+  const words = query.split(/\s+/);
+  for (let n = words.length - 1; n > 0; n--) {
+    const r = find(words.slice(0, n));
+    if (!r.total) continue;
+    const rows = r.hits.slice(0, 3).filter((h) => !out[0]?.rows.some((f) => f.cat === h.cat && f.slug === h.slug));
+    if (rows.length) out.push({ q: words.slice(0, n).join(' '), rows });
+    break;
+  }
+  return out;
+}
+
+/** A strong match: every word of the query is in the name, or the query is in it once spaces are ignored ("rtx5070"). */
+export function isStrong(name: string, q: string) {
+  const words = (s: string) => s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const typed = words(q);
+  const lower = name.toLowerCase();
+  return typed.length > 0 && (typed.every((w) => lower.includes(w)) || words(name).join('').includes(typed.join('')));
 }
 
 /** Every maker of the results with its count, most models first; a ticked maker the other filters leave empty stays, with 0, so it can be unticked. */

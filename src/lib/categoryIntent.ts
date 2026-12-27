@@ -77,9 +77,34 @@ function filtersOf(cat: Category, named: string[], rest: string[]) {
   return p;
 }
 
-export function categoryIntent(query: string): { cat: Category; href: string } | null {
+/** How each Greek letter or pair gets typed in Latin (greeklish). */
+const LATIN: Record<string, string> = {
+  ου: '(?:ou|oy|u)', αι: '(?:ai|e)', ει: '(?:ei|i)', οι: '(?:oi|i)', μπ: '(?:mp|b)', ντ: '(?:nt|d)', γκ: '(?:gk|g)',
+  α: 'a', β: '[vb]', γ: '(?:gh|g|y)', δ: 'dh?', ε: 'e', ζ: 'z', η: '[ihn]', θ: '(?:th|8)', ι: 'i', κ: '[kc]', λ: 'l', μ: 'm', ν: 'n',
+  ξ: '(?:ks|x|3)', ο: 'o', π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', υ: '[yui]', φ: '(?:ph|f)', χ: '(?:ch|x|h)', ψ: '(?:ps|4)', ω: '[wov]',
+};
+const GREEKLISH = [...new Set(PHRASES.flatMap((c) => c.phrases.flat()).filter((w) => /^[α-ω]+$/.test(w)))].map((word) => ({
+  word,
+  re: new RegExp(`^${word.replace(/ου|αι|ει|οι|μπ|ντ|γκ|./g, (g) => LATIN[g])}$`),
+}));
+/** "karta grafikon" → "καρτα γραφικων": only words of a category's Greek names change. */
+const greek = (words: string[]) => words.map((w) => GREEKLISH.find((g) => g.re.test(w))?.word ?? w);
+
+/** The category a query names, with the words that name it and the ones left over. */
+export function namedCategory(query: string): { cat: Category; words: string[]; rest: string[] } | null {
   const words = split(query);
-  for (const { cat, phrases } of PHRASES) {
+  for (const list of [words, greek(words)])
+    for (const { cat, phrases } of PHRASES) {
+      const { named, rest } = take(list, phrases);
+      if (named.length) return { cat, words: list, rest };
+    }
+  return null;
+}
+
+export function categoryIntent(query: string): { cat: Category; href: string } | null {
+  const typed = split(query);
+  // Greeklish is read only when the words as typed name nothing.
+  for (const words of [typed, greek(typed)]) for (const { cat, phrases } of PHRASES) {
     const { named, rest } = take(words, phrases);
     const p = named.length ? filtersOf(cat, named, rest) : null;
     const qs = p?.toString().replace(/%2C/g, ',');
@@ -91,8 +116,11 @@ export function categoryIntent(query: string): { cat: Category; href: string } |
 /** For a query that found nothing: the categories it names, else those a word of it starts or finds models in. */
 export function closestCategories(index: PreparedIndex, query: string): Category[] {
   const words = split(query);
-  const named = PHRASES.filter((c) => take(words, c.phrases).named.length).map((c) => c.cat);
-  if (named.length) return named;
+  // As typed, else read as greeklish.
+  for (const list of [words, greek(words)]) {
+    const named = PHRASES.filter((c) => take(list, c.phrases).named.length).map((c) => c.cat);
+    if (named.length) return named;
+  }
   const names = PHRASES.map(({ cat, phrases }) => ({ cat, words: phrases.flat() }));
   const near = words.filter((w) => w.length > 2).flatMap((w) => [...matchCategories(w, names), ...search(index, w, 0).map((g) => g.cat)]);
   return [...new Set(near)].slice(0, 3);

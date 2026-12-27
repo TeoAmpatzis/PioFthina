@@ -164,13 +164,15 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
             {!pick && <p className="cv-count">{t(CV.pricesFrom(group.length, sources))}</p>}
           </div>
         );
-        // In the table the column header says «30d»; the pill keeps its own label only in the list.
+        // In the table the column header says «30-day change»; the pill keeps its own label only in the list.
+        // A4: a deal badge's percent has another base (the usual price, or the shop's own), so next to one the pill names its own.
+        const vs = !table && badges.some((b) => b !== 'low');
         const chgPill = (
-          <span className={`cv-chg${change == null || change === 0 ? ' cv-chg--none' : change > 0 ? ' cv-chg--up' : ' cv-chg--down'}`} title={t(CV.day30)}>
-            <span className="sr-only">{t(CV.day30)}: </span>
+          <span className={`cv-chg${vs ? ' cv-chg--vs' : ''}${change == null || change === 0 ? ' cv-chg--none' : change > 0 ? ' cv-chg--up' : ' cv-chg--down'}`} title={t(CV.day30Since)}>
+            <span className="sr-only">{t(CV.day30Since)}: </span>
             {!table && (
               <span className="cv-chg__l" aria-hidden="true">
-                {t(CV.day30Short)}
+                {t(vs ? CV.day30Vs : CV.day30Short)}
               </span>
             )}
             {change == null ? (
@@ -236,7 +238,7 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         <thead>
           <tr>
             <th scope="col">{th(CV.product)}</th>
-            <th scope="col">{th(CV.day30Short)}</th>
+            <th scope="col">{th(CV.day30Change)}</th>
             <th scope="col">{th(CV.lowestPrice)}</th>
             <th scope="col">
               <span className="sr-only">{th(CV.actions)}</span>

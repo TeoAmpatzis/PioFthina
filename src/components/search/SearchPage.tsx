@@ -2,7 +2,7 @@
 // match the query, with their price and offer counts per the chosen sources; the filters live in the address
 // (/search?q=rtx&cat=gpu&source=skroutz&min=100&sort=price-asc&page=2). The query is typed in the header's search box.
 import { ArrowRight, ChevronDown, Search as SearchIcon } from 'lucide-react';
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { categoryIntent, closestCategories } from '../../lib/categoryIntent';
 import { formatPrice } from '../../lib/format';
 import { fill, T, tr, useLang } from '../../lib/i18n';
@@ -13,7 +13,7 @@ import type { PreparedIndex, SearchOffersFile } from '../../lib/search';
 import { greekLayoutToLatin } from '../../lib/searchLayout';
 import { loadSearchPhotos, photoAt } from '../../lib/searchPhotos';
 import { Photo } from '../../ui/Photo';
-import { makerOptions, parseSearch, searchResults, searchUrl, type Row, type SearchState } from '../../lib/searchResults';
+import { isStrong, makerOptions, nearestResults, parseSearch, searchResults, searchUrl, type Row, type SearchState } from '../../lib/searchResults';
 import { SOURCES, SOURCE_NAMES } from '../../lib/sources';
 import { plural } from '../../lib/text';
 import { CATS, href } from '../../shell/nav';
@@ -91,13 +91,6 @@ function Landing({ manifest }: { manifest: Manifest | null }) {
   );
 }
 
-/** A strong match: every word of the query is in the name (a prefix, a part, or the whole model name). Only then is the first hit offered as «Αυτό ψάχνεις;». */
-const isStrong = (name: string, q: string) => {
-  const words = q.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const lower = name.toLowerCase();
-  return words.length > 0 && words.every((w) => lower.includes(w));
-};
-
 /** «Αυτό ψάχνεις;» = the first result, «Μήπως εννοείς» = the next two (relevance order, first page). */
 function Best({ rows, photos }: { rows: Row[]; photos: Partial<Record<Category, string>> }) {
   const lang = useLang();
@@ -133,7 +126,7 @@ function Best({ rows, photos }: { rows: Row[]; photos: Partial<Record<Category, 
   );
 }
 
-function None({ state, filtered, clearUrl, cats, nearest, photos }: { state: SearchState; filtered: boolean; clearUrl: string; cats: Category[]; nearest: { q: string; rows: Row[] } | null; photos: Partial<Record<Category, string>> }) {
+function None({ state, filtered, clearUrl, cats, nearest, photos }: { state: SearchState; filtered: boolean; clearUrl: string; cats: Category[]; nearest: { q: string; rows: Row[] }[]; photos: Partial<Record<Category, string>> }) {
   const lang = useLang();
   return (
     <div className="search-none">
@@ -141,11 +134,11 @@ function None({ state, filtered, clearUrl, cats, nearest, photos }: { state: Sea
         <h2 className="disp">{state.q ? fill(tr(lang, SEARCH.none), { q: state.q }) : tr(lang, SEARCH.landingText)}</h2>
         <p>{tr(lang, SEARCH.noneText)}</p>
         {filtered && <a className="ui-btn ui-btn--primary ui-cta tap self-start" href={clearUrl}>{tr(lang, UI.clearFilters)}</a>}
-        {nearest && (
-          <>
-            <h3 className="search-label">{fill(tr(lang, SEARCH.fewer), { q: nearest.q })}</h3>
+        {nearest.map((near) => (
+          <Fragment key={near.q}>
+            <h3 className="search-label">{fill(tr(lang, SEARCH.fewer), { q: near.q })}</h3>
             <ul className="search-near">
-              {nearest.rows.map((r) => (
+              {near.rows.map((r) => (
                 <li key={`${r.cat}-${r.slug}`}>
                   <a className="ui-gt" href={href.model(r.cat, r.slug)}>
                     <Tile cat={r.cat} rank={r.rank} photos={photos} />
@@ -155,8 +148,8 @@ function None({ state, filtered, clearUrl, cats, nearest, photos }: { state: Sea
                 </li>
               ))}
             </ul>
-          </>
-        )}
+          </Fragment>
+        ))}
       </div>
       <div className="search-none-side">
         <section className="ui-gt search-box">
@@ -227,20 +220,11 @@ export default function SearchPage() {
   const keep = intent ? { exact: true as const } : {};
   const update = (patch: Partial<SearchState>) => navigate(searchUrl({ ...state, ...patch, ...keep, page: 1 }));
   const clearUrl = searchUrl({ q: state.q, sort: 'relevance', page: 1, ...keep });
-  /** No result and no filter: the same query with its last words dropped, until something matches. */
-  const nearest = useMemo(() => {
-    if (!data || !result || result.total || filtered) return null;
-    const words = shownQ.split(/\s+/);
-    for (let n = words.length - 1; n > 0; n--) {
-      const q = words.slice(0, n).join(' ');
-      const r = searchResults(data.index, { q, sort: 'relevance', page: 1 }, data.offers);
-      if (r.total) return { q, rows: r.hits.slice(0, 3) };
-    }
-    return null;
-  }, [data, result, filtered, shownQ]);
+  /** No result and no filter: the closest query that does find something. */
+  const nearest = useMemo(() => (data && result && !result.total && !filtered ? nearestResults(data.index, shownQ, data.offers) : []), [data, result, filtered, shownQ]);
   // The photo ids of the categories on screen, fetched once the rows are there (icons until then).
   const [photos, setPhotos] = useState<Partial<Record<Category, string>>>({});
-  const shownCats = [...new Set([...(result?.hits ?? []), ...(nearest?.rows ?? [])].map((h) => h.cat))].join();
+  const shownCats = [...new Set([...(result?.hits ?? []), ...nearest.flatMap((n) => n.rows)].map((h) => h.cat))].join();
   const builtAt = data?.index.builtAt;
   useEffect(() => {
     let alive = true;
@@ -309,7 +293,7 @@ export default function SearchPage() {
         <div className="search-main">
           {error ? <div className="ui-gt"><ErrorState onRetry={() => { setError(false); setAttempt(attempt + 1); }} /></div>
             : !result ? <div aria-busy="true" className="ui-gt"><SkeletonRows rows={6} /></div>
-            : !result.total ? <None state={state} filtered={filtered} clearUrl={clearUrl} cats={[...new Set([...(state.cat ? [state.cat] : []), ...closestCategories(data!.index, shownQ), ...(nearest?.rows.map((r) => r.cat) ?? [])])]} nearest={nearest} photos={photos} />
+            : !result.total ? <None state={state} filtered={filtered} clearUrl={clearUrl} cats={[...new Set([...(state.cat ? [state.cat] : []), ...closestCategories(data!.index, shownQ), ...nearest.flatMap((n) => n.rows.map((r) => r.cat))])]} nearest={nearest} photos={photos} />
             : <>
               {/* The first thing of the results column, which holds a skeleton until the results replace it: the banner moves nothing that was already on screen. */}
               {found?.typed && (

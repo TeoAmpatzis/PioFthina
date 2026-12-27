@@ -39,6 +39,7 @@ import type {
   RamListing,
   StorageListing,
 } from '../types';
+import { fitOf, fits } from './altFit';
 import { pickAlternatives, type AltKind } from './alternatives';
 import { autoFiles, type AutoModels } from './autoBuild';
 import { tierOf } from '../engine/data/tiers';
@@ -687,6 +688,7 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
       cheaperBucket: same, // models in one bucket are the same kind (sameKind)
       key: m.key,
       strength: strengthOf(cat, m),
+      fit: fitOf(cat, m),
       valueBucket: `${m.segment}\0${kind?.(m.cheapest) ?? ''}`,
     };
   });
@@ -728,7 +730,7 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
     const { m } = it;
     const pool = it.cheaperBucket == null && cheaperKind ? [] : (pools.get(cheaperKind ? it.cheaperBucket! : it.valueBucket) ?? []);
     const variantKeys = new Set(it.fam ? families.get(it.fam.id)!.map((o) => o.m.key) : []);
-    const alts = pickAlternatives(it, pool, variantKeys);
+    const alts = pickAlternatives(it, pool, variantKeys, (o) => fits(cat, it.fit, o.fit));
     const entry: ModelEntry = {
       key: m.key,
       chip: visibleName(cat, m.chip, m.cheapest),

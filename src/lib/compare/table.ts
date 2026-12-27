@@ -64,7 +64,7 @@ function strictLowest(amounts: (number | null)[]): number | undefined {
 export const ROW_TEXT = {
   price: { el: 'Χαμηλότερη τιμή', en: 'Lowest price' },
   availability: { el: 'Διαθεσιμότητα', en: 'Availability' },
-  low: { el: 'Ιστορικά χαμηλή', en: 'All-time low' },
+  low: { el: 'Χαμηλότερη που έχουμε καταγράψει', en: 'Lowest we have recorded' },
   change: { el: 'Αλλαγή σε 30 ημέρες', en: 'Change in 30 days' },
   prices: { el: '{n} τιμές', en: '{n} prices' },
   price1: { el: '1 τιμή', en: '1 price' },

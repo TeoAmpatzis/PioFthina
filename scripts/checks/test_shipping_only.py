@@ -16,7 +16,7 @@ pathlib.Path.write_text = lambda *a, **k: 0  # shipping.enrich saves offers.json
 pages, first, cur = collections.Counter(), [], [None]
 
 
-def fake(s, url):
+def fake(s, url, price):
     pages[cur[0]] += 1
     return {"total": 1.0, "shipping": 0.0, "merchant": "x"}
 

@@ -27,6 +27,13 @@ export const PART_PRESETS: Record<GuidePart, readonly number[]> = {
 /** The budget tiles of the answers: a whole PC's four amounts, or the part's own. */
 export const presetsFor = (a: GuideAnswers): readonly number[] => (a.what === 'part' ? PART_PRESETS[a.part ?? 'gpu'] : BUDGET_PRESETS);
 
+/** Which reason the results give for another processor (tiers of the cheaper build's and of this one's): a lower tier is said, not sold (D15); the money is said to go to the card only when the card is better. */
+export const cpuChange = (before: number | undefined, now: number | undefined, betterCard: boolean) =>
+  before != null && now != null && now < before ? (betterCard ? 'whyCpuWeakerCard' : 'whyCpuWeaker') : 'whyCpu';
+
+/** The counter's total: none until «whole PC or one part» is answered, as the two have different lengths (D13). */
+export const shownTotal = (a: GuideAnswers, steps: readonly unknown[]) => (a.what ? steps.length : null);
+
 /** Each cheaper build costs at most this share of the next one (proposal; tune with the owner). */
 const STEP_DOWN = 0.85;
 

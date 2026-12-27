@@ -99,6 +99,10 @@ export const HOW_PRICES: InfoPageContent = {
           el: 'Τα άγνωστα μεταφορικά δεν σημαίνουν δωρεάν μεταφορά. Τα μεταφορικά ελέγχονται για τις χαμηλότερες τιμές κάθε προϊόντος και, όπου δεν είναι γνωστά, αναγράφεται σχετικά. Το e-shop.gr παρέχει δωρεάν μεταφορικά από 90 €· κάτω από αυτό το ποσό θεωρούνται άγνωστα.',
           en: 'Unknown shipping does not mean free shipping. Shipping is checked for the lowest offers of each product and, where it is not known, this is stated. e-shop.gr provides free shipping from €90; below that amount it is treated as unknown.',
         },
+        {
+          el: 'Η ταξινόμηση «Φθηνότερα» ακολουθεί τη μεγάλη τιμή της κάρτας: με τα μεταφορικά όπου είναι γνωστά, αλλιώς μόνο την τιμή προϊόντος. Το φίλτρο τιμής μετρά πάντοτε την τιμή προϊόντος χωρίς μεταφορικά, άρα μια κάρτα μπορεί να δείχνει ποσό πάνω από το όριο που ορίστηκε, και σε φθηνά προϊόντα η διαφορά μπορεί να είναι μεγάλη.',
+          en: 'The "Cheapest" sort follows the big price of the card: with shipping where it is known, otherwise the product price alone. The price filter always reads the product price without shipping, so a card may show an amount above the limit that was set, and on cheap products the difference can be large.',
+        },
         { el: 'Πριν από την αγορά, το τελικό ποσό και η διαθεσιμότητα πρέπει να επιβεβαιώνονται στο κατάστημα.', en: 'Before purchase, the final amount and the availability should be confirmed at the shop.' },
       ],
     },
@@ -129,8 +133,8 @@ export const HOW_PRICES: InfoPageContent = {
       ],
       bullets: [
         {
-          el: `**${DEAL_NAME.confirmed.el}**: ${DEAL.confirmedHelp.el} Συγκεκριμένα, η τιμή είναι τουλάχιστον ${percent(DEAL_THRESHOLD)} κάτω από τη διάμεσο των ημερήσιων χαμηλότερων τιμών των ${REFERENCE_DAYS} προηγούμενων ημερών (χωρίς τη σημερινή) και υπάρχουν τουλάχιστον ${MIN_POINTS} ημέρες στοιχείων στο διάστημα αυτό. Πρέπει επίσης μια δεύτερη προσφορά να κοστίζει το πολύ ${percent(NEXT_OFFER_MAX - 1)} περισσότερο· αλλιώς η πτώση εμφανίζεται ως «${DEAL_NAME.alone.el}». Δεν χαρακτηρίζεται ως τέτοια όταν η πτώση υπερβαίνει το ${HOME_MAX_DROP}% (συνήθως πρόκειται για εσφαλμένη καταχώριση), όταν το προϊόν πωλείται από λιγότερες από ${MIN_SHOPS} πηγές ή όταν παρακολουθείται από τον ιστότοπο λιγότερο από ${CONFIRMED_MIN_DAYS} ημέρες.`,
-          en: `**${DEAL_NAME.confirmed.en}**: ${DEAL.confirmedHelp.en} Specifically, the price is at least ${percent(DEAL_THRESHOLD)} below the median of the daily lowest prices of the previous ${REFERENCE_DAYS} days (not counting today) and we have at least ${MIN_POINTS} days of data in that window. A second offer must also cost at most ${percent(NEXT_OFFER_MAX - 1)} more; otherwise the drop is shown as "${DEAL_NAME.alone.en}". It is not designated as such when the drop exceeds ${HOME_MAX_DROP}% (usually an erroneous listing), when fewer than ${MIN_SHOPS} sources sell the product, or when the product has been tracked by the website for less than ${CONFIRMED_MIN_DAYS} days.`,
+          el: `**${DEAL_NAME.confirmed.el}**: ${DEAL.confirmedHelp.el} Συγκεκριμένα, η τιμή είναι τουλάχιστον ${percent(DEAL_THRESHOLD)} κάτω από τη διάμεσο των ημερήσιων χαμηλότερων τιμών των ${REFERENCE_DAYS} προηγούμενων ημερών (χωρίς τη σημερινή και χωρίς τιμές που αποτελούν προφανή σφάλματα των πηγών) και υπάρχουν τουλάχιστον ${MIN_POINTS} ημέρες στοιχείων στο διάστημα αυτό. Πρέπει επίσης μια δεύτερη προσφορά να κοστίζει το πολύ ${percent(NEXT_OFFER_MAX - 1)} περισσότερο· αλλιώς η πτώση εμφανίζεται ως «${DEAL_NAME.alone.el}». Δεν χαρακτηρίζεται ως τέτοια όταν η πτώση υπερβαίνει το ${HOME_MAX_DROP}% (συνήθως πρόκειται για εσφαλμένη καταχώριση), όταν το προϊόν πωλείται από λιγότερες από ${MIN_SHOPS} πηγές ή όταν παρακολουθείται από τον ιστότοπο λιγότερο από ${CONFIRMED_MIN_DAYS} ημέρες.`,
+          en: `**${DEAL_NAME.confirmed.en}**: ${DEAL.confirmedHelp.en} Specifically, the price is at least ${percent(DEAL_THRESHOLD)} below the median of the daily lowest prices of the previous ${REFERENCE_DAYS} days (not counting today or prices that are obvious errors of the sources) and we have at least ${MIN_POINTS} days of data in that window. A second offer must also cost at most ${percent(NEXT_OFFER_MAX - 1)} more; otherwise the drop is shown as "${DEAL_NAME.alone.en}". It is not designated as such when the drop exceeds ${HOME_MAX_DROP}% (usually an erroneous listing), when fewer than ${MIN_SHOPS} sources sell the product, or when the product has been tracked by the website for less than ${CONFIRMED_MIN_DAYS} days.`,
         },
         {
           el: `**${DEAL_NAME.declared.el}**: εμφανίζεται η έκπτωση που αναγράφει η ίδια η πηγή στη χαμηλότερη τιμή του προϊόντος. Παράδειγμα: «${declared.el}» Όταν ισχύουν και τα δύο, εμφανίζεται η «${DEAL_NAME.confirmed.el}».`,
@@ -148,12 +152,12 @@ export const HOW_PRICES: InfoPageContent = {
       heading: DEAL.low,
       paragraphs: [
         {
-          el: `Ισχύουν δύο κανόνες, ανάλογα με τη σελίδα. Στη σελίδα «Προσφορές» και στην αρχική η ετικέτα «${DEAL.low.el}» σημαίνει ότι η τιμή είναι χαμηλότερη από κάθε προηγούμενη τιμή που ξέρουμε (την καταγεγραμμένη από τον ιστότοπο και, όπου υπάρχει, του Skroutz για το μοντέλο), τουλάχιστον ${percent(LOWEST_MARGIN)} κάτω από τη συνηθισμένη τιμή των ${REFERENCE_DAYS} ημερών, και ότι υπάρχει ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών.`,
-          en: `Two rules apply, depending on the page. On the Deals page and the home page the "${DEAL.low.en}" label means the price is lower than every earlier price known (the one recorded by the website and, where there is one, Skroutz's for the model), at least ${percent(LOWEST_MARGIN)} below the usual price of ${REFERENCE_DAYS} days, and that there are at least ${LOWEST_MIN_DAYS} days of history.`,
+          el: `Ισχύουν δύο κανόνες, ανάλογα με τη σελίδα. Στη σελίδα «Προσφορές», στην αρχική και στις λίστες κατηγοριών η ετικέτα «${DEAL.low.el}» (στις «Προσφορές» σύντομα «${DEAL.lowShort.el}») σημαίνει ότι η τιμή είναι χαμηλότερη από κάθε προηγούμενη τιμή που ξέρουμε (την καταγεγραμμένη από τον ιστότοπο και, όπου υπάρχει, του Skroutz για το μοντέλο), τουλάχιστον ${percent(LOWEST_MARGIN)} κάτω από τη συνηθισμένη τιμή των ${REFERENCE_DAYS} ημερών, και ότι υπάρχει ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών.`,
+          en: `Two rules apply, depending on the page. On the Deals page, the home page and the category lists the "${DEAL.low.en}" label ("${DEAL.lowShort.en}" for short on the Deals page) means the price is lower than every earlier price known (the one recorded by the website and, where there is one, Skroutz's for the model), at least ${percent(LOWEST_MARGIN)} below the usual price of ${REFERENCE_DAYS} days, and that there are at least ${LOWEST_MIN_DAYS} days of history.`,
         },
         {
-          el: `Στις λίστες κατηγοριών και στη σελίδα προϊόντος ο κανόνας είναι πιο απλός: η σημερινή τιμή είναι ίση ή χαμηλότερη από κάθε προηγούμενη ημερήσια χαμηλή, με ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών, χωρίς το περιθώριο του ${percent(LOWEST_MARGIN)}.`,
-          en: `In the category lists and on the product page the rule is simpler: today's price is equal to or lower than every earlier daily low, with at least ${LOWEST_MIN_DAYS} days of history, without the ${percent(LOWEST_MARGIN)} margin.`,
+          el: `Στη σελίδα προϊόντος ο κανόνας είναι πιο απλός: η σημερινή τιμή είναι ίση ή χαμηλότερη από κάθε προηγούμενη ημερήσια χαμηλή, με ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών, χωρίς το περιθώριο του ${percent(LOWEST_MARGIN)}.`,
+          en: `On the product page the rule is simpler: today's price is equal to or lower than every earlier daily low, with at least ${LOWEST_MIN_DAYS} days of history, without the ${percent(LOWEST_MARGIN)} margin.`,
         },
       ],
     },
@@ -180,8 +184,8 @@ export const HOW_PRICES: InfoPageContent = {
           en: 'The default sort order, “Recommended”, rests on four criteria, weighted differently in each category: popularity (how many shops and sources sell the product), current generation or platform (e.g. DDR5, AM5, RTX 50), whether the price lies within a sensible range for the category and, where it can be measured, value for money. A confirmed deal adds a small advantage. Workstation and server products appear after the rest.',
         },
         {
-          el: 'Η σειρά δεν επηρεάζεται από εμπορική σχέση, χρηματοδότηση ή αμοιβή κανενός καταστήματος ή κατασκευαστή. Οι υπόλοιπες επιλογές ταξινόμησης (π.χ. χαμηλότερη τιμή) εφαρμόζουν αποκλειστικά το κριτήριο που αναγράφουν.',
-          en: 'The order is not affected by any commercial relationship, funding or payment from any shop or manufacturer. The other sort options (e.g. lowest price) apply only the criterion they state.',
+          el: 'Η σειρά δεν επηρεάζεται από εμπορική σχέση, χρηματοδότηση ή αμοιβή κανενός καταστήματος ή κατασκευαστή. Οι υπόλοιπες επιλογές ταξινόμησης (π.χ. χαμηλότερη τιμή) εφαρμόζουν αποκλειστικά το κριτήριο που αναγράφουν· στην «Αξία για τα λεφτά» αυτό διαφέρει ανά κατηγορία (π.χ. στις RAM GB ανά ευρώ, με βάρος στην ταχύτητα και στη γενιά) και γράφεται στο μενού της ταξινόμησης.',
+          en: 'The order is not affected by any commercial relationship, funding or payment from any shop or manufacturer. The other sort options (e.g. lowest price) apply only the criterion they state; for “Value for money” it differs by category (e.g. for RAM, GB per euro weighted by speed and generation) and is written in the sort menu.',
         },
       ],
     },

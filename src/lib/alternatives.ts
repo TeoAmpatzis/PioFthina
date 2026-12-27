@@ -46,15 +46,23 @@ function topN<T>(list: readonly T[], n: number, keep: (o: T) => boolean, cmp: (a
   return out;
 }
 
-/** The groups for `self` out of `pool` (self and the keys in `skip`, e.g. its own size variants, are left out). */
-export function pickAlternatives<T extends AltCandidate>(self: T, pool: readonly T[], skip: ReadonlySet<string> = new Set()): { kind: AltKind; item: T }[] {
+/**
+ * The groups for `self` out of `pool` (self and the keys in `skip`, e.g. its own size variants, are left out). In each
+ * group the models that can take its place come first (`fits`, lib/altFit.ts, D20); the others only fill the places
+ * left, so no product shows fewer than without the rule (owner 2026-12-27: nothing is removed).
+ */
+export function pickAlternatives<T extends AltCandidate>(self: T, pool: readonly T[], skip: ReadonlySet<string> = new Set(), fits: (o: T) => boolean = () => true): { kind: AltKind; item: T }[] {
   const p = self.price;
   const taken = new Set<string>([self.key, ...skip]);
-  const take = (kind: AltKind, keep: (o: T) => boolean, cmp: (a: T, b: T) => number) =>
-    topN(pool, ALT_PER_GROUP, (o) => !taken.has(o.key) && keep(o), cmp).map((item) => {
+  const take = (kind: AltKind, keep: (o: T) => boolean, cmp: (a: T, b: T) => number) => {
+    const free = (o: T) => !taken.has(o.key) && keep(o);
+    const first = topN(pool, ALT_PER_GROUP, (o) => free(o) && fits(o), cmp);
+    const rest = first.length < ALT_PER_GROUP ? topN(pool, ALT_PER_GROUP - first.length, (o) => free(o) && !fits(o), cmp) : [];
+    return [...first, ...rest].map((item) => {
       taken.add(item.key);
       return { kind, item };
     });
+  };
   const cheaper = take(
     'cheaper',
     (o) => o.price <= p * (1 - CHEAPER_BY) && o.price >= p * CHEAPER_FLOOR,

@@ -46,9 +46,9 @@ describe('one price format (#30)', () => {
     expect(formatPriceRange(300, 300, 'en')).toBe('€300');
   });
   it('"€22.02 left" in English, the amount first; Greek keeps its order', () => {
-    expect(fill(BUILDER.left.en, { x: formatPrice(22.02, 'en') })).toBe('€22.02 left');
+    expect(fill(BUILDER.left.en, { x: formatPrice(22.02, 'en') })).toBe('€22.02 left before shipping');
     expect(fill(BUILDER.over.en, { x: formatPrice(5, 'en') })).toBe('€5.00 over');
-    expect(fill(BUILDER.left.el, { x: formatPrice(22.02, 'el') })).toBe(`απομένουν 22,02${NBSP}€`);
+    expect(fill(BUILDER.left.el, { x: formatPrice(22.02, 'el') })).toBe(`απομένουν 22,02${NBSP}€ πριν τα μεταφορικά`);
   });
 });
 

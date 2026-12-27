@@ -17,7 +17,6 @@ import {
   Gamepad2,
   HardDrive,
   Headphones,
-  House,
   Layers,
   Link2,
   MemoryStick,
@@ -26,7 +25,6 @@ import {
   PcCase,
   Pencil,
   Mouse,
-  PenTool,
   Puzzle,
   RectangleHorizontal,
   Snowflake,
@@ -44,6 +42,8 @@ import {
   presetsFor,
   TIER_NAMES,
   cappedBudget,
+  cpuChange,
+  shownTotal,
   guideHref,
   listHref,
   parseBudget,
@@ -62,6 +62,7 @@ import { navigate, useQuery } from '../../lib/router';
 import { encodeShare } from '../../lib/share';
 import { SLOTS, type Slot } from '../../lib/slots';
 import { resLabel, TIER_SOURCE } from '../../lib/tierWords';
+import { USE_ICON, USE_LABEL } from '../../lib/uses';
 import { USE_MINIMUMS, type UseKey } from '../../lib/useMinimums';
 import { useMedia } from '../../lib/useMedia';
 import { LangSwitch } from '../../shell/controls';
@@ -91,14 +92,14 @@ const OPTIONS: Record<Question, Option[]> = {
   ],
   part: GUIDE_PARTS.map((p) => ({ value: p, label: PART_OPTS[p].label, desc: PART_OPTS[p].desc, icon: PART_ICON[p] })),
   use: [
-    { value: 'gaming', label: G.gaming, desc: G.gamingDesc, icon: Gamepad2 },
+    { value: 'gaming', label: USE_LABEL.gaming, desc: G.gamingDesc, icon: USE_ICON.gaming },
     {
       value: 'creating',
-      label: G.creating,
+      label: USE_LABEL.creating,
       desc: G.creatingDesc,
-      icon: PenTool,
+      icon: USE_ICON.creating,
     },
-    { value: 'everyday', label: G.everyday, desc: G.everydayDesc, icon: House },
+    { value: 'everyday', label: USE_LABEL.everyday, desc: G.everydayDesc, icon: USE_ICON.everyday },
   ],
   res: [
     { value: '1080p', label: G['1080p'], desc: G['1080pDesc'], icon: Monitor },
@@ -210,7 +211,7 @@ const Backdrop = () => (
 );
 
 /** The guide's own header (board L203–218): logo, title, progress «n / m» on the questions, language, «Κλείσε». */
-function Top({ lang, at, total }: { lang: Lang; at?: number; total?: number }) {
+function Top({ lang, at, total, shown }: { lang: Lang; at?: number; total?: number; shown?: number | null }) {
   const t = (x: Text) => tr(lang, x);
   return (
     <div data-guide-header className="guide-top">
@@ -225,7 +226,8 @@ function Top({ lang, at, total }: { lang: Lang; at?: number; total?: number }) {
               <span style={{ width: `${((at + 1) / total) * 100}%` }} />
             </span>
             <span className="num guide-prog__n">
-              {at + 1} / {total}
+              {at + 1}
+              {shown ? ` / ${shown}` : ''}
             </span>
           </div>
         ) : (
@@ -454,6 +456,7 @@ export default function GuidePage() {
 
   const at = steps.indexOf(step as GuideStep);
   const last = at === steps.length - 1;
+  const known = shownTotal(a, steps);
   const question = step as Question;
   const budgetStep = step === 'budget';
   const copy = budgetStep
@@ -472,13 +475,13 @@ export default function GuidePage() {
   return (
     <div className="guide-page">
       <Backdrop />
-      <Top lang={lang} at={at} total={steps.length} />
+      <Top lang={lang} at={at} total={steps.length} shown={known} />
       <div className="guide-wrap">
         <section aria-labelledby="guide-title" className="guide-q">
           {/* Only the question slides (stepMotion.ts): a transform on an ancestor would pin the phone's fixed bar to it. */}
           <div key={step} ref={questionRef} className="guide-q">
             <div className="guide-qhead">
-              <span className="guide-kicker">{fill(t(G.kicker), { n: at + 1, m: steps.length })}</span>
+              <span className="guide-kicker">{fill(t(known ? G.kicker : G.kickerFirst), { n: at + 1, m: known ?? '' })}</span>
               <h1 ref={titleRef} id="guide-title" tabIndex={-1} data-guide-title className="disp guide-h1 outline-none">
                 {t(copy.q)}
               </h1>
@@ -985,6 +988,7 @@ function Card({
             </li>
           ))}
         </ul>
+        <p className="text-sm text-muted">{t(G.shops)}</p>
         <div>
           <h3 className="text-sm font-semibold">{t(G.why)}</h3>
           {why(i > 0 ? builds[i - 1] : null).map((line) => (
@@ -1032,11 +1036,13 @@ function Card({
     if (!prev) return [t(builds.length === 1 ? G.whyOnly : builds.length === 2 ? G.whyCheapestOfTwo : G.whyCheapest)];
     const pair = (p: Part, q: Part) => (p.chip !== q.chip ? { new: p.chip, old: q.chip } : { new: p.name, old: q.name });
     const changes: string[] = [];
+    let betterCard = false;
     const pg = partOf(prev, 'gpu');
     if (gpu && pg && b.parts.gpu !== prev.parts.gpu) {
       const ta = tierOf('gpu', pg.chip, res, pg.vram)?.tier;
       const tb = tierOf('gpu', gpu.chip, res, gpu.vram)?.tier;
       const tiers = ta != null && tb != null && ta !== tb;
+      betterCard = ta != null && tb != null && tb > ta;
       changes.push(
         fill(t(tiers ? G.whyCardTier : G.whyCard), {
           ...pair(gpu, pg),
@@ -1045,9 +1051,13 @@ function Card({
           res: resLabel(res),
         }),
       );
-    } else if (gpu && !pg) changes.push(fill(t(G.whyCardAdd), { new: gpu.chip }));
+    } else if (gpu && !pg) {
+      betterCard = true;
+      changes.push(fill(t(G.whyCardAdd), { new: gpu.chip }));
+    }
     const pc = partOf(prev, 'cpu')!;
-    if (b.parts.cpu !== prev.parts.cpu) changes.push(fill(t(G.whyCpu), pair(cpu, pc)));
+    if (b.parts.cpu !== prev.parts.cpu)
+      changes.push(fill(t(G[cpuChange(tierOf('cpu', pc.chip, res)?.tier, tierOf('cpu', cpu.chip, res)?.tier, betterCard)]), pair(cpu, pc)));
     const price = fill(t(G.whyPrice), {
       x: formatPrice(b.total - prev.total, lang),
       prev: t(names[i - 1]),

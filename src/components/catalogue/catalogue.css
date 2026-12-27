@@ -114,6 +114,9 @@
   gap: 4px;
   align-self: start;
 }
+.catalogue-badges .ui-badge--brand {
+  white-space: normal; /* the longest label, wraps on a narrow card */
+}
 .catalogue-price {
   grid-area: price;
   min-width: 0;

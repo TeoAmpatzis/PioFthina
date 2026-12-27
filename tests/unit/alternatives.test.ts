@@ -38,6 +38,15 @@ describe('pickAlternatives', () => {
     expect(got.map((x) => `${x.kind}:${x.item.key}`)).toEqual(['similar:both']);
   });
 
+  it('D20: those that fit come first in each group, the others fill it: never fewer than without the rule', () => {
+    const pool = [self, ...Array.from({ length: 6 }, (_, i) => c(`x${i}`, 50 + i, { rec: i })), c('v1', 101, { value: 1 }), c('v2', 102, { value: 3 })];
+    const fits = (o: AltCandidate) => ['x0', 'x2', 'v1'].includes(o.key);
+    expect(pickAlternatives(self, pool, undefined, fits).map((x) => `${x.kind}:${x.item.key}`)).toEqual([
+      'cheaper:x2', 'cheaper:x0', 'cheaper:x5', 'cheaper:x4', 'similar:v1', 'similar:v2',
+    ]);
+    expect(pickAlternatives(self, pool, undefined, () => false)).toEqual(pickAlternatives(self, pool));
+  });
+
   it('no strength (a category without tiers, or a chip without one): no stronger group', () => {
     const pool = [c('me', 100), c('up', 120, { strength: 9 })];
     expect(pickAlternatives(pool[0], pool)).toEqual([]);

@@ -689,6 +689,19 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
+/* The longer label next to a deal badge: label over value, always two lines (wrapping made three at 360 px). */
+.cv-chg--vs {
+  height: auto;
+  min-height: 24px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2px 6px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.cv-chg--vs .cv-chg__l {
+  margin-inline-end: 0;
+}
 .cv-chg__l {
   margin-inline-end: 5px;
   font-weight: 600;

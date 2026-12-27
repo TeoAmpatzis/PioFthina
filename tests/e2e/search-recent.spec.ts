@@ -26,10 +26,12 @@ test('a search sent with Enter is remembered; the empty box then offers it, and 
   await page.goto('/search?q=ryzen');
   expect((await stored(page))?.items).toEqual(['rtx 5060']); // arriving by an address is not a search from the box
   await box(page).focus();
-  await expect(list(page).getByRole('option', { name: 'rtx 5060' })).toBeVisible();
+  await expect(list(page).getByRole('option', { name: 'rtx 5060', exact: true })).toBeVisible();
+  await expect(box(page)).toHaveValue('ryzen'); // the field keeps the searched words, and the recent ones still show
   await page.getByRole('button', { name: 'Καθαρισμός πρόσφατων αναζητήσεων' }).click();
   expect(await stored(page)).toBeNull();
-  await expect(list(page)).toHaveCount(0);
+  await expect(list(page).getByRole('option', { name: 'rtx 5060', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Καθαρισμός πρόσφατων αναζητήσεων' })).toHaveCount(0);
 });
 
 test('«Καθαρισμός» is reached with Tab, clears with Enter, and focus returns to the box', async ({ page }) => {

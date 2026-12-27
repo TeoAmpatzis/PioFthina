@@ -283,7 +283,7 @@ test('numbered pages: page 2 in the address, Back returns to page 1, a filter re
   await expect(nav.getByRole('button', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page');
   await expect(page.locator(`${products} a[data-product-link]`).first()).not.toHaveAttribute('href', firstOnPage1!);
   // The list's top is in view after the change.
-  await expect.poll(() => page.locator('#results').evaluate((el) => Math.abs(el.getBoundingClientRect().top) < 400)).toBe(true);
+  await expect.poll(() => page.locator('[id^="results-"]').evaluate((el) => Math.abs(el.getBoundingClientRect().top) < 400)).toBe(true);
   await page.goBack();
   await expect(page).toHaveURL(/\/gpu\?sort=price-asc$/);
   await expect(page.locator(`${products} a[data-product-link]`).first()).toHaveAttribute('href', firstOnPage1!);

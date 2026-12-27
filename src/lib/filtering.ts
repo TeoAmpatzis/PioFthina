@@ -3,6 +3,7 @@ import type { CategoryConfig } from './categories';
 import { matchesGroup, type CategoryRules, type ExtraFilter } from './categoryRules';
 import { groupModels, saleOf, type AllTimeLow, type Filters, type Model, type SortKey } from './data';
 import { shownAmount } from './offers';
+import { compileQuery, normText } from './search';
 import { recommendedScores } from './ranking';
 
 // The category page's filtering: the defaults, the active count, the multi-select values, the filter pass and the sort.
@@ -119,6 +120,9 @@ export function extraTest<L extends BaseListing>(x: ExtraFilter<L>, raw: string)
  */
 export type LowMemo = Map<string, AllTimeLow | null>;
 
+/** Each listing's searched text, normalised once (the facet counts run the filters many times). */
+const searchTexts = new WeakMap<BaseListing, string>();
+
 /** The models the filters let through, unsorted (what the page sorts, and what the facet counts count). */
 export function filterModels<L extends BaseListing>(
   all: L[],
@@ -128,7 +132,15 @@ export function filterModels<L extends BaseListing>(
   _imported: Imported = {},
   _lows?: LowMemo,
 ): Model<L>[] {
-  const q = f.query.trim().toLowerCase();
+  const literal = f.query.trim().toLowerCase();
+  const q = literal ? compileQuery(f.query) : null;
+  // The text as typed, or else normalised (any word order, "2χ16", Greek maker names): the second only adds results.
+  const matches = (l: L) => {
+    if (cfg.searchText(l).toLowerCase().includes(literal)) return true;
+    let text = searchTexts.get(l);
+    if (text === undefined) searchTexts.set(l, (text = normText(cfg.searchText(l))));
+    return q!(text);
+  };
   const tests = cfg.extraFilters
     .filter((x) => f.extra[x.key])
     .map((x) => {
@@ -139,7 +151,7 @@ export function filterModels<L extends BaseListing>(
     (l) =>
       (f.groups.length === 0 || f.groups.some((g) => matchesGroup(cfg, l, g))) &&
       (f.sources.length === 0 || f.sources.includes(l.source)) &&
-      (!q || cfg.searchText(l).toLowerCase().includes(q)) &&
+      (!q || matches(l)) &&
       (!f.declared || (l.drop ?? 0) > 0) &&
       (!f.ship || l.shipping != null) &&
       // Per listing, so a model's price is that of a listing that matches (e.g. the CL30 kit).

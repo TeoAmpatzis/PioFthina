@@ -286,7 +286,9 @@ main.site-main:has(> .home-page) {
   transition: transform var(--motion-base);
 }
 .home-uses button {
-  height: 74px;
+  min-height: 74px;
+  padding: 4px; /* «Δημιουργία και streaming» takes two lines */
+  line-height: 1.2;
   border-radius: 16px;
   display: flex;
   flex-direction: column;
@@ -577,7 +579,7 @@ main.site-main:has(> .home-page) {
   font-size: 28px;
 }
 .home-low {
-  height: 28px;
+  min-height: 28px;
   padding: 0 10px;
   border-radius: 14px;
   display: flex;

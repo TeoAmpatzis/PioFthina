@@ -33,7 +33,7 @@ test('a filter change animates the list, keeps the focus and leaves no copies', 
   await page.locator('.cv-active .cv-clear').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.cv-active')).toHaveCount(0);
-  await expect(page.locator('#results')).toBeFocused();
+  await expect(page.locator('[id^="results-"]')).toBeFocused();
 });
 
 test('table view: a removed row leaves as a copy with its columns, then goes', async ({ page }) => {
@@ -66,6 +66,6 @@ test('sidebar «Clear» keeps the keyboard focus', async ({ page }) => {
 test('reduced motion: no animation and no copies', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.locator('.cv-bar__sorts [role=radio]').nth(1).click();
-  expect(await page.locator('#results').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  expect(await page.locator('[id^="results-"]').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
   await expect(page.locator('.cv-ghost')).toHaveCount(0);
 });

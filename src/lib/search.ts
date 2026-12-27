@@ -31,8 +31,34 @@ export const fold = (s: string) =>
     .replace(/\p{M}/gu, '')
     .toLowerCase();
 
-/** Picker words may occur in any order; a number with a unit always matches the whole quantity. */
-export function pickerMatches(text: string, query: string): boolean {
+/** Makers as typed in Greek (folded). */
+const GREEK_MAKERS: Record<string, string> = {
+  κινγκστον: 'kingston', κορσερ: 'corsair', κορσαιρ: 'corsair', σαμσουνγκ: 'samsung', σαμσουγκ: 'samsung', λοτζιτεκ: 'logitech', λογκιτεκ: 'logitech',
+  ασους: 'asus', γκιγκαμπαιτ: 'gigabyte', ιντελ: 'intel', κρουσιαλ: 'crucial', σιγκειτ: 'seagate', ραιζερ: 'razer', φιλιπς: 'philips',
+  λενοβο: 'lenovo', ντελ: 'dell', σονι: 'sony', νοκτουα: 'noctua',
+};
+
+/** The one spelling both searches (and the catalogue's) compare: folded, "2 × 16" / "2χ16" → "2x16", Greek maker names in Latin. */
+export const normText = (s: string) =>
+  fold(s)
+    .replace(/(?<![\p{L}\p{N}.])(\d{1,2})\s*[x×χ]\s*(?=\d)/gu, '$1x') // a count only: "SN850X 2TB" stays two words
+    .replace(/(?<=\d)[×χ](?=\d)/g, 'x')
+    .replace(/[α-ω]{3,}/g, (w) => GREEK_MAKERS[w] ?? w);
+
+/** Words may occur in any order; a number with a unit always matches the whole quantity. The returned test takes `normText` text. */
+export function compileQuery(query: string): (haystack: string) => boolean {
+  const tests = (normText(query).match(/\d+(?:\.\d+)?\s*(?:w|gb|tb|mm)\b|\S+/g) ?? []).map((token) => {
+    const unit = /^(\d+(?:\.\d+)?)\s*(w|gb|tb|mm)$/.exec(token);
+    if (!unit) return (h: string) => h.includes(token);
+    // "32gb" is a capacity, not the sticks of a "2x32gb" kit.
+    const kit = unit[2] === 'gb' ? '(?<!\\dx)' : '';
+    const re = new RegExp(`(?<![\\d.])${kit}${unit[1].replace('.', '\\.')}\\s*${unit[2]}(?![\\p{L}\\p{N}])`, 'u');
+    return (h: string) => re.test(h);
+  });
+  return (haystack) => tests.every((t) => t(haystack));
+}
+/** The exact-spelling match ("16gb" also finds a "2x16GB" kit): kept, so the normalised one only ever adds results. */
+function literalMatches(text: string, query: string): boolean {
   const haystack = fold(text);
   const tokens = fold(query).match(/\d+(?:\.\d+)?\s*(?:w|gb|tb|mm)\b|\S+/g) ?? [];
   return tokens.every((token) => {
@@ -41,7 +67,9 @@ export function pickerMatches(text: string, query: string): boolean {
     return new RegExp(`(?<![\\d.])${unit[1].replace('.', '\\.')}\\s*${unit[2]}(?![\\p{L}\\p{N}])`, 'u').test(haystack);
   });
 }
-const words = (s: string) => fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+export const pickerMatches = (text: string, query: string): boolean => literalMatches(text, query) || compileQuery(query)(normText(text));
+const split = (s: string) => s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const words = (s: string) => split(fold(s));
 
 interface Entry {
   name: string;
@@ -50,6 +78,8 @@ interface Entry {
   rank: number;
   words: string[];
   compact: string; // letters and digits only, for "990pro" / "rtx5070"
+  /** The same read through `normText`, only when that differs ("2×16GB" → "2x16gb"). */
+  alt?: { words: string[]; compact: string };
 }
 export interface PreparedIndex {
   /** The index file's build: the photo files must carry the same one. */
@@ -63,7 +93,12 @@ export function prepare(file: SearchIndexFile): PreparedIndex {
     cats: (Object.entries(file.cats) as [Category, { m: SearchModel[]; mk: string[] }][]).map(([cat, c]) => ({
       cat,
       makers: c.mk,
-      entries: c.m.map(([name, price, slug], rank) => ({ name, price, slug: slug ?? nameSlug(name), rank, words: words(name), compact: words(name).join('') })),
+      entries: c.m.map(([name, price, slug], rank) => {
+        const plain = words(name);
+        const norm = normText(name);
+        const alt = norm === fold(name) ? undefined : { words: split(norm), compact: split(norm).join('') };
+        return { name, price, slug: slug ?? nameSlug(name), rank, words: plain, compact: plain.join(''), alt };
+      }),
     })),
   };
 }
@@ -98,7 +133,7 @@ export interface Group {
 }
 
 /** Every typed word must start a word of the name (3 if it is the whole word); digits may also match inside. */
-function score(tokens: string[], e: Entry): number {
+function score(tokens: string[], e: { words: string[]; compact: string }): number {
   let s = 0;
   for (const t of tokens) {
     if (e.words.includes(t)) s += 3;
@@ -113,26 +148,39 @@ function score(tokens: string[], e: Entry): number {
 export function search(index: PreparedIndex, query: string, perCat = 5): Group[] {
   const tokens = words(query);
   if (!tokens.length) return [];
-  const q = fold(query.trim());
-  const groups: Group[] = [];
+  const norm = split(normText(query));
+  const spellings = [fold(query.trim()), normText(query.trim())];
+  const whole = tokens.join('');
+  // A query with a number is a model: the category whose names are that model leads, not the one with most mentions of it.
+  const model = /\d/.test(whole);
+  const groups: (Group & { exact: number; starts: number; cover: number })[] = [];
   for (const c of index.cats) {
-    const scored: { e: Entry; s: number }[] = [];
+    const scored: { e: Entry; s: number; exact: number; starts: number }[] = [];
     for (const e of c.entries) {
-      const s = score(tokens, e);
-      if (s) scored.push({ e, s });
+      // As typed, or normalised: either finds the model.
+      const s = Math.max(score(tokens, e), score(norm, e.alt ?? e));
+      if (!s) continue;
+      // The model itself, whatever its capacity: "RTX 5070 12GB" is "rtx 5070", "RTX 5070 Ti 16GB" is not.
+      const exact = +(e.compact === whole || e.words.filter((w) => !/^\d+[gt]b$/.test(w)).join('') === whole);
+      scored.push({ e, s, exact, starts: model ? +e.compact.startsWith(whole) : 0 });
     }
-    const makers = q.length >= 2 ? c.makers.filter((m) => fold(m).startsWith(q)).slice(0, 2) : [];
+    const makers = spellings[0].length >= 2 ? c.makers.filter((m) => spellings.some((q) => fold(m).startsWith(q))).slice(0, 2) : [];
     if (!scored.length && !makers.length) continue;
-    scored.sort((a, b) => b.s - a.s || a.e.rank - b.e.rank);
+    scored.sort((a, b) => b.exact - a.exact || b.s - a.s || b.starts - a.starts || a.e.rank - b.e.rank);
     groups.push({
       cat: c.cat,
       total: scored.length,
       hits: scored.slice(0, perCat).map(({ e }) => ({ name: e.name, price: e.price, slug: e.slug, rank: e.rank })),
       makers,
       best: Math.max(scored[0]?.s ?? 0, makers.length ? tokens.length * 3 : 0),
+      exact: scored[0]?.exact ?? 0,
+      starts: scored[0]?.starts ?? 0,
+      // How much of the closest name the query is.
+      cover: model ? scored.reduce((max, x) => Math.max(max, whole.length / x.e.compact.length), 0) : 0,
     });
   }
-  return groups.sort((a, b) => b.best - a.best || b.total - a.total);
+  groups.sort((a, b) => b.exact - a.exact || b.best - a.best || b.starts - a.starts || b.cover - a.cover || b.total - a.total);
+  return groups.map(({ exact: _e, starts: _s, cover: _c, ...g }) => g);
 }
 
 /** Categories whose names (Greek, English or common words such as "vga", "ssd") start with the query. */

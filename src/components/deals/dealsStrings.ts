@@ -39,7 +39,7 @@ const HOW_STEPS: [Text, Text][] = [
     },
   ],
   [
-    { el: 'Ιστορικά χαμηλή', en: 'All-time low' },
+    { el: 'Νέο χαμηλό: η χαμηλότερη που έχουμε καταγράψει', en: 'New low: the lowest we have recorded' },
     {
       el: `Η τιμή είναι χαμηλότερη από κάθε προηγούμενη και τουλάχιστον ${pc(LOWEST_MARGIN)} κάτω από τη συνηθισμένη, με τουλάχιστον ${LOWEST_MIN_DAYS} ημέρες ιστορικού.`,
       en: `The price is lower than any earlier one and at least ${pc(LOWEST_MARGIN)} below the usual, with at least ${LOWEST_MIN_DAYS} days of history.`,
@@ -61,8 +61,8 @@ export const DEALS = {
   h1: { el: 'Προσφορές,', en: 'Deals,' },
   h1b: { el: 'και πόσο αληθινές είναι', en: 'and how real they are' },
   lead: {
-    el: `Μόνο πραγματικές πτώσεις: τιμές τουλάχιστον ${pc(DEAL_THRESHOLD)} κάτω από τη συνηθισμένη των τελευταίων ${REFERENCE_DAYS} ημερών. Οι εκπτώσεις που δηλώνουν τα καταστήματα έχουν δικό τους σήμα.`,
-    en: `Only real drops: prices at least ${pc(DEAL_THRESHOLD)} below their usual price of the last ${REFERENCE_DAYS} days. Discounts stated by shops get their own badge.`,
+    el: `Μόνο πραγματικές πτώσεις: τιμές τουλάχιστον ${pc(DEAL_THRESHOLD)} κάτω από τη συνηθισμένη των τελευταίων ${REFERENCE_DAYS} ημερών. Οι εκπτώσεις που δηλώνουν τα καταστήματα έχουν δικό τους σήμα. Οι τιμές είναι χωρίς μεταφορικά.`,
+    en: `Only real drops: prices at least ${pc(DEAL_THRESHOLD)} below their usual price of the last ${REFERENCE_DAYS} days. Discounts stated by shops get their own badge. Prices exclude shipping.`,
   },
   statDeals: { el: 'πτώσεις τιμής τώρα', en: 'price drops now' },
   statAge: { el: 'από τον τελευταίο έλεγχο', en: 'since the last check' },
@@ -80,7 +80,7 @@ export const DEALS = {
   tabsNext: { el: 'Επόμενες κατηγορίες', en: 'Next categories' },
   dropFrom: { el: 'Πτώση από', en: 'Drop from' },
   minLabel: { el: 'Ελάχιστη πτώση', en: 'Minimum drop' },
-  lowOnly: { el: 'Μόνο ιστορικά χαμηλές', en: 'All-time lows only' },
+  lowOnly: { el: 'Μόνο νέα χαμηλά', en: 'New lows only' },
   twoSources: { el: 'Μόνο από 2+ πηγές', en: 'Only from 2+ sources' },
   noPro: { el: 'Χωρίς server', en: 'No server parts' },
   sort: { el: 'Ταξινόμηση', en: 'Sort' },

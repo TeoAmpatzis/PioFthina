@@ -37,9 +37,17 @@ SHIPPING_WAITS = ()  # no retry: a blocked item page stayed blocked through 15 s
 MAX_AGE = timedelta(hours=36)
 PRICE_DRIFT = 0.01  # a cached total is reused while the listing price has moved less than 1%
 ESHOP_FREE_FROM = 90.0
+SAME_OFFER = 0.02  # the site's margin for "this total belongs to the listed price" (src/lib/data.ts)
 
 
-def skroutz_offer(s, url: str) -> dict | None:
+def _best(offers: list[dict], price: float) -> dict | None:
+    """The lowest total among the offers at the listing's own price (within SAME_OFFER); without one, the lowest total of all. The site shows a
+    total only for the offer whose price it lists (data.ownTotal), so another shop's lower total was thrown away (QA A14)."""
+    own = [o for o in offers if abs(o["price"] - price) <= SAME_OFFER * price]
+    return min(own or offers, key=lambda o: o["total"], default=None)
+
+
+def skroutz_offer(s, url: str, listed: float) -> dict | None:
     sku = re.search(r"/s/(\d+)/", url)
     if not sku:
         return None
@@ -48,7 +56,7 @@ def skroutz_offer(s, url: str) -> dict | None:
         f"https://www.skroutz.gr/s/{sku.group(1)}/shops_list?order_by=final_price",
         headers={"Turbo-Frame": "shops-list-frame"},
     )
-    best = None
+    offers = []
     for card in HTMLParser(r.text).css("li.product-card-redesigned"):
         fee_el = card.css_first(".product-card-fee-value")
         try:
@@ -64,16 +72,15 @@ def skroutz_offer(s, url: str) -> dict | None:
         logo = card.css_first(".merchant-logo img")
         offer = {"price": price, "shipping": fee, "total": round(price + fee, 2),
                  "merchant": logo.attributes.get("alt") if logo else None}
-        if best is None or offer["total"] < best["total"]:
-            best = offer
-    return best
+        offers.append(offer)
+    return _best(offers, listed)
 
 
-def bestprice_offer(s, url: str) -> dict | None:
+def bestprice_offer(s, url: str, listed: float) -> dict | None:
     r = http.get(s, url, scope="bestprice-shipping", waits=SHIPPING_WAITS)
     hash_m = re.search(r'"merchantsHash":(\{[^}]*\})', r.text)
     merchants = json.loads(hash_m.group(1)) if hash_m else {}
-    best = None
+    offers = []
     for p in HTMLParser(r.text).css(".prices__product"):
         price, ship = p.attributes.get("data-price"), p.attributes.get("data-shipping-cost")
         if not (price and ship and price.isdigit() and ship.isdigit()):
@@ -81,9 +88,8 @@ def bestprice_offer(s, url: str) -> dict | None:
         offer = {"price": int(price) / 100, "shipping": int(ship) / 100,
                  "total": round((int(price) + int(ship)) / 100, 2),
                  "merchant": merchants.get(p.attributes.get("data-mid") or "")}
-        if best is None or offer["total"] < best["total"]:
-            best = offer
-    return best
+        offers.append(offer)
+    return _best(offers, listed)
 
 
 FETCHERS = {"skroutz": skroutz_offer, "bestprice": bestprice_offer}
@@ -113,7 +119,7 @@ def _refresh(source: str, todo: list[dict], cache: dict) -> int:
                 break
             RUN_LEFT[source] -= 1
         try:
-            offer = FETCHERS[source](s, l["url"])
+            offer = FETCHERS[source](s, l["url"], l["price"])
         except http.CircuitOpen as e:  # the source is down: the rest waits for the next run
             print(f"  shipping {source}: {e}, stopping")
             break

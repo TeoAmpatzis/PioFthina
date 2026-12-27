@@ -31,7 +31,7 @@ import type { RowPick } from './ProductList';
 import { useMedia } from '../../lib/useMedia';
 import { afterFirstPaint } from '../../lib/paint';
 import { StatusLine, type SourceTimes } from '../../ui/nav';
-import { countText, CV, trendSentence } from './strings';
+import { countText, CV, trendSentence, VALUE_HELP } from './strings';
 
 // The phone filter and sort sheets are their own chunk, requested on the first tap.
 const BottomSheet = lazy(() => import('../BottomSheet'));
@@ -95,9 +95,9 @@ const modelCount = <L extends BaseListing>(records: CatalogueRecord<L>[], pickin
 /** The sorts, with the sort sheet's line under each (MobList board); `chip`: one of the toolbar's chips (Category board). */
 const SORTS: { key: SortKey; label: Text; help?: Text; chip?: boolean }[] = [
   { key: 'model', label: T.sortModel, chip: true, help: { el: 'Με πολλές τιμές και καλή τιμή, πρώτα τα πιο πρόσφατα μοντέλα', en: 'Many prices and a good price, newest models first' } },
-  { key: 'price-asc', label: { el: 'Φθηνότερα', en: 'Cheapest' }, chip: true, help: { el: 'Φθηνότερα πρώτα', en: 'Cheapest first' } },
+  { key: 'price-asc', label: { el: 'Φθηνότερα', en: 'Cheapest' }, chip: true, help: { el: 'Φθηνότερα πρώτα· με τα μεταφορικά όπου τα ξέρουμε, αλλιώς χωρίς', en: 'Cheapest first; with shipping where we know it, else without' } },
   { key: 'discount', label: { el: 'Μεγαλύτερη πτώση', en: 'Biggest drop' }, chip: true, help: { el: 'Σε σχέση με τις τελευταίες 30 ημέρες', en: 'Against the last 30 days' } },
-  { key: 'value', label: { el: 'Αξία για τα λεφτά', en: 'Value for money' }, chip: true, help: { el: 'Περισσότερο προϊόν ανά ευρώ', en: 'More product per euro' } },
+  { key: 'value', label: { el: 'Αξία για τα λεφτά', en: 'Value for money' }, chip: true },
   { key: 'price-desc', label: { el: 'Ακριβότερα πρώτα', en: 'Most expensive first' }, help: { el: 'Από την υψηλότερη τιμή προς τα κάτω', en: 'Highest price first' } },
   { key: 'offers', label: { el: 'Περισσότερες τιμές', en: 'Most prices' }, help: { el: 'Τα μοντέλα με τις περισσότερες τιμές πρώτα', en: 'The models with the most prices first' } },
   { key: 'per-tb', label: T.sortPerTb },
@@ -364,7 +364,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
   // only be the cheapest-first order without a badge, so it is hidden (kept, with a note, when an address already chose it).
   const anyDeal = anyDealIn(data.latest.listings, filters.segment, cfg);
   const sorts = SORTS.filter((s) => (s.key !== 'per-tb' || cfg.capacityTb) && (s.key !== 'value' || cfg.value) && (s.key !== 'discount' || discountSort(anyDeal, filters.sort) !== 'hidden')).map((s) =>
-    s.key === 'discount' && discountSort(anyDeal, filters.sort) === 'note' ? { ...s, help: CV.noDrops } : s,
+    s.key === 'discount' && discountSort(anyDeal, filters.sort) === 'note' ? { ...s, help: CV.noDrops } : s.key === 'value' ? { ...s, help: VALUE_HELP[cfg.id] } : s,
   );
   const sortLabel = t(sorts.find((s) => s.key === filters.sort)?.label ?? T.sortModel);
   const setSort = (sort: SortKey) => setFilters({ ...filters, sort, page: 1 });
@@ -499,7 +499,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
           )}
         </Suspense>
       )}
-      <div ref={top} className="catalogue-results" id="results">
+      <div ref={top} className="catalogue-results" id={`results-${cfg.id}`}>
         <ListMotion root={top} rows={rows} view={cards ? 'cards' : medium ? 'table' : 'list'} />
         {pick?.bar}
         {!wide && (
