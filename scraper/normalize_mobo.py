@@ -172,10 +172,10 @@ def make_listing(
         form = next((v for pattern, v in FORM if pattern.search(title)), "ATX")
 
     mem_m = re.search(r"Τύπος Μνήμης:\s*DDR([45])", specs) or MEMORY.search(title)
-    if mem_m:
-        memory = f"DDR{mem_m.group(1)}"
-    elif socket in ("AM5", "LGA1851", "sTR5"):
+    if socket in ("AM5", "LGA1851", "sTR5"):  # no DDR4 board has these, whatever a shop writes
         memory = "DDR5"
+    elif mem_m:
+        memory = f"DDR{mem_m.group(1)}"
     elif socket in ("AM4", "LGA1200", "LGA1151"):
         memory = "DDR4"
     else:

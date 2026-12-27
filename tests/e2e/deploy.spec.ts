@@ -40,3 +40,42 @@ test('the same build with a failed chunk shows the error screen and does not rel
   await expect(page.locator('#root')).toContainText(ERROR_SCREEN);
   expect(requests()).toBe(1);
 });
+
+// The browser may hold a manifest of one build while the data files are of the next (or the other way round).
+const DATA: [string, string, string][] = [['/gpu', '/data/gpu/list.v2.json', '.catalogue-count'], ['/', '/data/home.json', '[data-home-build]']];
+for (const [address, file, loaded] of DATA) {
+  test(`${file} of another build than the manifest: the manifest is read again, silently`, async ({ page }) => {
+    const old = '2000-01-01T00:00:00.000Z';
+    let manifests = 0;
+    await page.route('**/data/manifest.json', async (r) => {
+      const res = await r.fetch();
+      const json = (await res.json()) as { builtAt: string };
+      await r.fulfill({ response: res, json: manifests++ ? json : { ...json, builtAt: old } });
+    });
+    const urls: string[] = [];
+    let navigations = 0;
+    page.on('request', (r) => {
+      const u = new URL(r.url());
+      if (u.pathname === file) urls.push(u.search);
+      if (r.isNavigationRequest() && r.frame() === page.mainFrame()) navigations++;
+    });
+    await page.goto(address);
+    const { builtAt } = (await (await page.request.get('/data/manifest.json')).json()) as { builtAt: string };
+    await expect.poll(() => urls.at(-1)).toBe(`?v=${builtAt}`);
+    await expect(page.locator(loaded).first()).toBeVisible();
+    expect(urls).toContain(`?v=${old}`);
+    await expect(page.locator('#root')).not.toContainText(ERROR_SCREEN);
+    expect(navigations).toBe(1);
+  });
+}
+
+// index.html preloads the plain monitor list: a second download would cost a request and about 180 KB.
+test('/monitor downloads its list once', async ({ page }) => {
+  const urls: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().includes('/data/monitor/list.v2.json')) urls.push(new URL(r.url()).search);
+  });
+  await page.goto('/monitor');
+  await expect(page.locator('.catalogue-count')).toBeVisible();
+  expect(new Set(urls)).toEqual(new Set(['']));
+});

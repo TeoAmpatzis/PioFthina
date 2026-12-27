@@ -648,6 +648,8 @@
 }
 .product-alt-cmp:hover { background: rgb(var(--hover)); }
 .product-dash-note { margin-top: 12px; }
+.product-unusual { margin-top: 20px; }
+.product-unusual h3 { margin: 0 0 4px; font-size: 18px; }
 @media (max-width: 1180px) {
   .product-alt-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

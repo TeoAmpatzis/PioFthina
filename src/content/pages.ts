@@ -141,8 +141,8 @@ export const HOW_PRICES: InfoPageContent = {
           en: `**${DEAL_NAME.declared.en}**: the discount stated by the source itself on the product's lowest offer is shown. Example: "${declared.en}" Where both apply, "${DEAL_NAME.confirmed.en}" is shown.`,
         },
         {
-          el: `Πτώση πάνω από ${HOME_MAX_DROP}% δεν εμφανίζεται πουθενά: συνήθως πρόκειται για εσφαλμένη καταχώριση. Στην αρχική και στη σελίδα «Προσφορές» μια «${DEAL_NAME.confirmed.el}» περιλαμβάνεται μόνο όταν αφορά εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS). Η ένδειξη «${DEAL_NAME.alone.el}» δεν εμφανίζεται στην αρχική· στις «Προσφορές» περιλαμβάνεται για τα ίδια εξαρτήματα, όταν η επόμενη τιμή δεν υπερβαίνει το διπλάσιο.`,
-          en: `A drop above ${HOME_MAX_DROP}% is not shown anywhere: it is usually an erroneous listing. On the home page and the Deals page a "${DEAL_NAME.confirmed.en}" deal is included only when it concerns a part of the category's default view (not workstation, server or NAS). "${DEAL_NAME.alone.en}" is not shown on the home page; the Deals page includes it for the same parts, when the next price does not exceed double.`,
+          el: `Πτώση πάνω από ${HOME_MAX_DROP}% δεν εμφανίζεται πουθενά: συνήθως πρόκειται για εσφαλμένη καταχώριση. Στην αρχική και στη σελίδα «Προσφορές» μια «${DEAL_NAME.confirmed.el}» περιλαμβάνεται μόνο όταν αφορά εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS). Η ένδειξη «${DEAL_NAME.alone.el}» δεν εμφανίζεται στην αρχική· στις «Προσφορές» περιλαμβάνεται για τα ίδια εξαρτήματα, όσο κι αν απέχει η επόμενη τιμή, και έχει δική της επιλογή στο φίλτρο «Είδος».`,
+          en: `A drop above ${HOME_MAX_DROP}% is not shown anywhere: it is usually an erroneous listing. On the home page and the Deals page a "${DEAL_NAME.confirmed.en}" deal is included only when it concerns a part of the category's default view (not workstation, server or NAS). "${DEAL_NAME.alone.en}" is not shown on the home page; the Deals page includes it for the same parts, however far the next price is, and it has its own choice in the "Kind" filter.`,
         },
       ],
     },
@@ -222,6 +222,10 @@ export const HOW_PRICES: InfoPageContent = {
       ],
       mark: 'dot',
       bullets: [
+        {
+          el: `2026-12-27: μια πτώση με «${DEAL_NAME.alone.el}» μένει στις «Προσφορές» και όταν η επόμενη τιμή ξεπερνά το διπλάσιο. Οι ύποπτες τιμές, που πριν παραλείπονταν, εμφανίζονται στη σελίδα του προϊόντος με την ένδειξη «${DEAL.unusual.el}».`,
+          en: `2026-12-27: a drop marked "${DEAL_NAME.alone.en}" stays on the Deals page also when the next price is more than double. Suspect prices, left out before, are shown on the product page marked "${DEAL.unusual.en}".`,
+        },
         {
           el: `2026-12-26: η «${DEAL_NAME.confirmed.el}» απαιτεί και δεύτερη προσφορά έως ${percent(NEXT_OFFER_MAX - 1)} ακριβότερη. Τιμή πάνω από ${USUAL_HIGH} φορές τη συνηθισμένη επισημαίνεται ως «${DEAL.high.el}».`,
           en: `2026-12-26: "${DEAL_NAME.confirmed.en}" also needs a second offer at most ${percent(NEXT_OFFER_MAX - 1)} dearer. A price over ${USUAL_HIGH} times the usual one is marked "${DEAL.high.en}".`,

@@ -237,6 +237,9 @@
   font-weight: 700;
 }
 
+.deals-kind { margin-left: 0; }
+.deals-kind .ui-field { width: 17rem; max-width: 100%; } /* fixed: the counts arrive later and must not move the row */
+
 /* The skeleton is a .deals-count too: the room per width holds the longest line (1, 2, 3 lines), so CLS stays 0. */
 .deals-count {
   margin: 0;

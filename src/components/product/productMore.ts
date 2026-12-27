@@ -8,3 +8,4 @@ export { OffersTable } from './OffersTable';
 export { PriceHistory } from './PriceHistory';
 export { ReportError } from './ReportError';
 export { SpecGroups } from './SpecGroups';
+export { UnusualOffers } from './UnusualOffers';

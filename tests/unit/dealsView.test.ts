@@ -14,11 +14,13 @@ describe('deals page filters (filterDeals)', () => {
   it('only from 2+ sources', () => expect(names(filterDeals(rows, { ...all, twoSources: true }))).toEqual(['c', 'b']));
   it('only all-time lows', () => expect(names(filterDeals(rows, { ...all, lowOnly: true }))).toEqual(['b']));
   it('confirmed only', () => expect(names(filterDeals(rows, { ...all, kind: 'confirmed' }))).toEqual(['c', 'a']));
-  it('a deal at one price only (`alone`) is listed under all, not as confirmed or declared', () => {
+  it('a deal at one price only (`alone`) is listed under all and its own kind, not as confirmed or declared', () => {
     const list = [...rows, { ...row('d', 30, 'confirmed', 2), alone: true as const }];
     expect(names(filterDeals(list, all))).toEqual(['c', 'd', 'b', 'a']);
     expect(names(filterDeals(list, { ...all, kind: 'confirmed' }))).toEqual(['c', 'a']);
     expect(names(filterDeals(list, { ...all, kind: 'declared' }))).toEqual(['b']);
+    expect(names(filterDeals(list, { ...all, kind: 'alone' }))).toEqual(['d']);
+    expect(dealsQuery(parseDealsQuery('?kind=alone'))).toBe('/deals?kind=alone');
   });
   it('«Χωρίς server» (off by default) leaves out pro parts when on', () => {
     const pro = { ...row('p', 30, 'declared', 1), pro: true };

@@ -36,6 +36,7 @@ export const DEAL = {
     el: 'Κάτω από τη συνηθισμένη τιμή, αλλά οι άλλες τιμές είναι αρκετά υψηλότερες, οπότε δεν τη λέμε επιβεβαιωμένη.',
     en: 'Below the usual price, but the other prices are much higher, so we do not call it confirmed.',
   },
+  unusual: { el: 'Ασυνήθιστη τιμή, έλεγξε το κατάστημα', en: 'Unusual price, check the shop' },
   high: { el: 'Ασυνήθιστα ψηλή τιμή', en: 'Unusually high price' },
   highNote: {
     el: 'Πολύ πάνω από τη συνηθισμένη τιμή (περίπου {price}). Έλεγξε την προσφορά πριν αγοράσεις.',

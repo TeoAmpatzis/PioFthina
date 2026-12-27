@@ -28,7 +28,7 @@ export const MAX_DROP = 50;
 export const HOME_MAX_DROP = MAX_DROP;
 /** The home page's «Falling now» needs at least this many euros saved: -50% on a 5 € cable is not news (the deals page keeps every deal). */
 export const HOME_MIN_SAVING = 5;
-/** A deal is Confirmed only when a second offer is at most this many times its price (a default we picked, 2026-12-26; the owner has not chosen it). */
+/** A deal is Confirmed only when a second offer is at most this many times its price (owner 2026-12-27); else it is shown as `alone`, never left out. */
 export const NEXT_OFFER_MAX = 1.25;
 /**
  * A cheapest price over this many times the median of its whole earlier history is marked as unusually high.
@@ -134,7 +134,9 @@ export interface DealFields {
 }
 
 /** Median of every trusted daily low before today, when the price is far above it; else null. */
-function usualIfHigh(points: Point[] | undefined, price: number, today: string): number | null {
+function usualIfHigh(marked: Point[] | undefined, price: number, today: string): number | null {
+  // Owner 2026-12-28: no badge may disappear, so days a suspect offer set (`g`, derive.withSuspectLows) still count here.
+  const points = marked?.map((p) => ({ ...p, g: undefined }));
   const bad = untrustedPoints(points ?? []);
   const past = (points ?? []).filter((p) => p.d < today && !bad.has(p)).map((p) => p.min);
   if (past.length < MIN_POINTS) return null;

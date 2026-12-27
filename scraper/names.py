@@ -60,6 +60,18 @@ def fix_maker(title: str) -> str:
     return title
 
 
+# One spelling per maker for the maker field, whichever shop or category wrote it. Only capitals and spacing differ, so
+# no product key or address changes ("Coolermaster" is left out: a monitor's address is built from it).
+_SPELLINGS = {re.sub(r"[^a-z0-9]", "", v.lower()): v for v in (
+    "ADATA", "AGI", "Armaggeddon", "ASRock", "be quiet!", "BitFenix", "Ezdiy-Fab", "Force", "Gamdias", "HAVN", "Keep Out",
+    "Makki", "nJoy", "OWC", "Power On", "Qoltec", "Redragon", "Supercase", "Supermicro", "TooQ", "TRYX",
+)}
+
+
+def canonical_maker(brand: str) -> str:
+    return _SPELLINGS.get(re.sub(r"[^a-z0-9]", "", brand.lower()), brand)
+
+
 # BestPrice often has marketing colour names; Skroutz keeps the colour only in the slug.
 COLORS = [
     "Black", "White", "Grey", "Gray", "Silver", "Pink", "Blue", "Red", "Green", "Snow", "Mint", "Beige",
@@ -162,11 +174,42 @@ def model_key(chip: str) -> str:
 _FILLER = re.compile(r"(?:με|και|για|τα|επεξεργαστή)", re.I)
 
 
+# A connection word the filters already state. "Ασύρματη" is left out: "Ασύρματη Φόρτιση" names a feature.
+_CONNECTION = re.compile(r"σ[υύ]νδεσ[ηή]|ασ[υύ]ρματ(?:ος|ο|α)|ενσ[υύ]ρματ(?:ος|η|ο|α)", re.I)
+# Greek written straight after a model number ("2024Ασυρματα").
+_GLUED_GREEK = re.compile(r"(?<=[0-9A-Za-z])(?=[Ͱ-Ͽἀ-῿]{4,}$)")
+
+
+def _only_capitals(old: str, new: str) -> bool:
+    """`new` is `old` with other capitals (so the page address stays), and no short word ("HPE", "SFF") or maker
+    written in capitals ("HAVN") loses them."""
+    return old.lower() == new.lower() and all(
+        o == n or (len(o) > 3 and o not in _SPELLINGS.values()) for o, n in zip(old.split(), new.split()))
+
+
+def unify_capitals(listings: list[dict], key) -> None:
+    """An all-capitals name takes the most used mixed-case spelling among the listings with its `key`; a key that
+    keeps capitals never matches, so its history stays put."""
+    seen: dict[str, dict[str, int]] = {}
+    for l in listings:
+        chip = l.get("chip")
+        if chip and chip != chip.upper():
+            counts = seen.setdefault(key(l), {})
+            counts[chip] = counts.get(chip, 0) + 1
+    for l in listings:
+        chip = l.get("chip")
+        if chip and chip == chip.upper():
+            fits = {c: n for c, n in seen.get(key(l), {}).items() if _only_capitals(chip, c)}
+            if fits:
+                l["chip"] = min(fits, key=lambda c: (-fits[c], c))
+
+
 def tidy_label(chip: str) -> str:
     """A name without empty brackets and the Greek connecting words left before a Latin word or number ("Genius 25307 με Wired").
     Words that describe the product stay ("Μοβ", "Κάλυμμα", "7 Πλήκτρα"); the key (letters and digits) never changes."""
     kept: list[str] = []
-    for word in reversed(re.sub(r"\(\s*[,/.]?\s*\)", " ", chip).split()):
+    words = " ".join(_GLUED_GREEK.sub(" ", w) for w in re.sub(r"\(\s*[,/.]?\s*\)", " ", chip).split()).split()
+    for word in reversed([w for w in words if not _CONNECTION.fullmatch(w)]):
         if re.search(r"\w", word) and not (_FILLER.fullmatch(word) and not (kept and GREEK.search(kept[-1]))) or word in ("&", "+"):
             kept.append(word)
     return " ".join(reversed(kept)) or chip

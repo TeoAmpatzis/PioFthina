@@ -15,8 +15,10 @@ import { formatPrice } from '../../lib/format';
 import { productImage } from '../../lib/images';
 import type { Headline } from '../../lib/priceHeadline';
 import { contradictsHigh, MEDIAN_DAYS, medianSummary } from '../../lib/priceSummary';
+import { psuPower } from '../../lib/psuPower';
+import { psuProductKey } from '../../lib/psuProduct';
 import { visibleName } from '../../lib/titles';
-import type { BaseListing, GpuListing, ModelEntry } from '../../types';
+import type { BaseListing, GpuListing, ModelEntry, PsuListing } from '../../types';
 import { Badge } from '../../ui/Badge';
 import { DealBadge } from '../../ui/DealBadges';
 import { badgeFor, DEAL } from '../../ui/dealStrings';
@@ -175,6 +177,9 @@ export function ProductHeader({
                   <div data-lowest>
                     <PriceBlock headline={head} dealPct={sale?.pct ?? null} size="lg" />
                   </div>
+                  {cat === 'psu' && (l as PsuListing).ratedW != null && (
+                    <p className="text-sm text-muted" data-psu-power>{tr(lang, psuPower(psuProductKey(l as PsuListing)).text)}</p>
+                  )}
                   {model.cheapest.highRef != null && (
                     <p data-high className="text-sm text-muted">
                       <Badge tone="warning">{tr(lang, DEAL.high)}</Badge> {tr(lang, DEAL.highNote).replace('{price}', formatPrice(model.cheapest.highRef, lang))}

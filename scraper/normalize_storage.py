@@ -302,7 +302,7 @@ def _tier(text: str, vendor: str, media: str, iface: str | None, form: str | Non
 
 
 # Makers read only for the maker field, not for the name.
-MORE_MAKERS = ("CoreParts", "2-Power", "Super Talent", "Origin Storage", "AGI", "OWC", "Indilinx")
+MORE_MAKERS = ("Innovation IT", "CoreParts", "2-Power", "Super Talent", "Origin Storage", "AGI", "OWC", "Indilinx")
 
 
 def _maker(title: str, vendor: str) -> str:

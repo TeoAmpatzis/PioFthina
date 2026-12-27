@@ -30,6 +30,8 @@ export const MORE = {
   groupOther: { el: 'Έκδοση χωρίς δήλωση', en: 'Version not stated' },
   groupUnstated: { el: 'Δεν αναφέρεται', en: 'Not stated' },
   dashNote: { el: '«—»: η πηγή δεν το αναφέρει (π.χ. τα μεταφορικά). Μόνο ό,τι δηλώνεται εμφανίζεται.', en: '"—": the source does not state it (e.g. shipping). Only what is stated is shown.' },
+  unusualTitle: { el: 'Ασυνήθιστες τιμές', en: 'Unusual prices' },
+  unusualNote: { el: 'Απέχουν πολύ από τις άλλες τιμές του μοντέλου: μπορεί να είναι λάθος ή άλλο προϊόν. Δεν μετράνε στη χαμηλότερη τιμή, στο ιστορικό χαμηλό, στις προσφορές ή στο αυτόματο build.', en: 'Far from the model’s other prices: they may be wrong or another product. They do not count in the lowest price, the historical low, the deals or the automatic build.' },
   atSource: { el: 'στο {s}', en: 'at {s}' },
   plusShip: { el: '+ μεταφορικά', en: '+ shipping' },
   plusShipShort: { el: '+ μεταφ.', en: '+ ship.' },

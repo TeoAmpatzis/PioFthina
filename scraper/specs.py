@@ -123,6 +123,25 @@ def _sockets(text: str | None) -> str | None:
     return ",".join(sorted(found)) or None
 
 
+TITLE_SOCKET = re.compile(r"(?<![A-Za-z0-9-])(AM[45]|LGA\s?\d{4}|LGA\s?115X|115[x0156]|1200|1700|1851|2011|2066)(?![A-Za-z0-9])(?!(?:\s*-\s*\d+)?\s*rpm)", re.I)
+TITLE_HAS_SOCKETS = re.compile(r"socket|(?<![A-Za-z0-9])(?:AM[45]|LGA)", re.I)
+
+
+def fill_sockets(listings: list[dict], model_key) -> None:
+    """A cooler with no sockets from a spec page or a sibling takes the ones its model's shop titles name. Only when
+    they name both AMD and Intel: a one-sided list may be partial, and a socket left out hides the cooler in the builder."""
+    named: dict[str, set[str]] = {}
+    for l in listings:
+        if TITLE_HAS_SOCKETS.search(l["title"]):
+            for token in TITLE_SOCKET.findall(re.sub(r"(?<=\d)(?=AM[45])", " ", l["title"])):  # "2066AM4/AM5"
+                token = token.upper().replace(" ", "")
+                named.setdefault(model_key(l), set()).update(("1150", "1151", "1155", "1156") if token.endswith("115X") else (token,))
+    for l in listings:
+        found = named.get(model_key(l), set())
+        if not l.get("sockets") and {t.startswith("AM") for t in found} == {True, False}:
+            l["sockets"] = _sockets(",".join(sorted(found)))
+
+
 def _connector(text: str | None) -> str | None:
     """"4-Pin PWM" -> "4-pin PWM", "3-Pin" -> "3-pin"; anything else as written."""
     low = (text or "").lower()

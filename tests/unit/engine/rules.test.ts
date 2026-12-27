@@ -132,6 +132,26 @@ describe('rule 11: a cooler in the box or in the build (unknown → warning)', (
   it('pass: in the build', () => expect(status(11, [cpu({ coolerIncluded: false }), cooler()])).toBe('pass'));
   it('fail', () => expect(status(11, [cpu({ coolerIncluded: false })])).toBe('error'));
   it('unknown → warning', () => expect([status(11, [cpu({ coolerIncluded: null })]), basis(11, [cpu({ coolerIncluded: null })])]).toEqual(['warning', 'unknown']));
+  describe("the cooler maker's watts against the CPU's need: a note, never a warning", () => {
+    const with_ = (chip: string, key: string) => ruleResult(evaluate([cpu({ chip }, chip), { ...cooler(), key }]), 11)!;
+    it('below Intel\'s maximum power, or AMD\'s TDP with our margin → note with both figures', () => {
+      const intel = with_('Core Ultra 7 265K', 'deepcoolag300'); // 250 W against 150 W
+      expect([intel.status, intel.basis]).toEqual(['note', 'estimate']);
+      for (const t of [intel.message.el, intel.message.en]) expect(t).toMatch(/150 W.*250 W/);
+      const amd = with_('Ryzen 7 9700X', 'akasaakcc6603ep01'); // TDP 65 W × 1.35 = 88 W against 77 W
+      expect(amd.status).toBe('note');
+      for (const t of [amd.message.el, amd.message.en]) expect(t).toMatch(/77 W.*88 W.*65 W/);
+    });
+    it('no figure for the cooler: a note over 65 W, nothing at 65 W', () => {
+      const f = with_('Core Ultra 7 265K', 'nofigure');
+      expect([f.status, f.basis]).toEqual(['note', 'unknown']);
+      expect(with_('Ryzen 7 9700X', 'nofigure').status).toBe('pass');
+    });
+    it('enough watts, or a CPU we have no figures for → pass', () => {
+      expect(with_('Ryzen 7 9700X', 'deepcoolag400').status).toBe('pass');
+      expect(with_('Some CPU', 'nofigure').status).toBe('pass');
+    });
+  });
   it("the box-cooler table's value: pass, basis stated, the message names the cooler", () => {
     const c = cpu({ coolerIncluded: true, boxCooler: 'AMD Wraith Stealth' });
     expect([status(11, [c]), basis(11, [c])]).toEqual(['pass', 'stated']);

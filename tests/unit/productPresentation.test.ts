@@ -57,6 +57,17 @@ describe('product evidence presentation', () => {
     for (const html of Object.values(page({ ...listing, price: 1034, highRef: 200 }))) expect(html).toContain('10% above the usual price');
   });
 
+  it("a supply whose maker's watts differ says so by the price; others say nothing there", () => {
+    const psu = (over: object) => {
+      const l = { ...listing, id: 'p', title: 'Armaggeddon Voltron Bronze 300FX 600W 80 Plus Bronze', brand: 'Armaggeddon', chip: '600W Bronze', watts: 600, efficiency: 'Bronze', formFactor: 'ATX', price: 24, ...over } as unknown as BaseListing;
+      const c = CATEGORIES.psu as unknown as CategoryConfig<BaseListing>;
+      const entry = { chip: '600W Bronze', slug: '600w-bronze-atx', listings: [l], history: [], dips: [], imported: null } as unknown as ModelEntry;
+      return renderToStaticMarkup(createElement(ProductHeader, { cfg: c, model: groupModels([ownTotal(l)], c)[0], entry, photo: false, head: headlinePrice([l])!, crumbs: null }));
+    };
+    expect(psu({ ratedW: 300 })).toMatch(/data-psu-power[^>]*>The manufacturer states a rated power of 300 W/);
+    expect(psu({ title: 'Corsair CX600 600W 80 Plus Bronze', brand: 'Corsair' })).not.toContain('data-psu-power');
+  });
+
   it('identifies history and its median as family evidence rather than selected-product prices', () => {
     const entry = { chip: 'RTX 5070', listings: [], history: [], imported: null } as unknown as ModelEntry;
     const html = renderToStaticMarkup(createElement(PriceHistory, { cat: 'gpu', entry }));

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { formatPrice, shortAgo } from '../../lib/format';
 import { fill, T, tr, useLang, type Text } from '../../lib/i18n';
 import { storedImage } from '../../lib/images';
-import { loadDeals, dealsPage, dealsQuery, filterDeals, MINS, parseDealsQuery, SORTS, type DealsQuery, type Sort } from '../../lib/dealsView';
+import { loadDeals, dealsPage, dealsQuery, filterDeals, KINDS, MINS, parseDealsQuery, SORTS, type DealsQuery, type Kind, type Sort } from '../../lib/dealsView';
 import { loadManifest, oldestUpdatedAt } from '../../lib/manifest';
 import { navigate, useQuery } from '../../lib/router';
 import { useSkeletonWait } from '../../lib/skeleton';
@@ -15,6 +15,7 @@ import { SOURCES } from '../../lib/sources';
 import { CATS, href } from '../../shell/nav';
 import type { Category, DealRow } from '../../types';
 import { DealBadge } from '../../ui/DealBadges';
+import { DEAL_NAME } from '../../ui/dealStrings';
 import { Breadcrumbs } from '../../ui/nav';
 import { PillTabs, Segmented } from '../../ui/Segmented';
 import { PageNav } from '../../ui/PageNav';
@@ -149,12 +150,16 @@ export default function DealsPage() {
   // Every category stays a tab, in the site's order (a count of 0 leads to the empty state's ways out); the order never
   // changes when the data arrives, so the row does not move.
   const cats = CATEGORY_LIST;
-  const ordered = confirmedFirst(f.cat ? filtered.filter((r) => r.cat === f.cat) : filtered);
+  const inCat = (list: DealRow[]) => (f.cat ? list.filter((r) => r.cat === f.cat) : list);
+  const ordered = confirmedFirst(inCat(filtered));
   const pages = Math.max(1, Math.ceil(ordered.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const first = (current - 1) * PAGE_SIZE;
   const visible = ordered.slice(first, first + PAGE_SIZE);
   const num = (n: number) => n.toLocaleString(lang);
+  const kindName: Record<Kind, Text> = { all: DEALS.all, ...DEAL_NAME };
+  // How many each kind would show with the other filters as they are.
+  const kindCount = (kind: Kind) => (rows ? ` (${num(inCat(filterDeals(rows, { ...f, kind })).length)})` : '');
   const sortName: Record<Sort, Text> = { pct: DEALS.sortPct, eur: DEALS.sortEur, new: DEALS.sortNew, cheap: DEALS.sortCheap };
   const countLine = [
     fill(tr(lang, DEALS.showingRange), { from: num(first + 1), to: num(first + visible.length), total: num(ordered.length) }),
@@ -164,7 +169,6 @@ export default function DealsPage() {
   ].join(' · ');
 
   // The empty state's ways out, each with the number it would show (never a dead button).
-  const inCat = (list: DealRow[]) => (f.cat ? list.filter((r) => r.cat === f.cat) : list);
   const atMin = rows && f.min > MINS[0] ? inCat(filterDeals(rows, { ...f, min: MINS[0] })) : [];
   const defaults = useMemo(() => (rows ? filterDeals(rows, parseDealsQuery('')) : []), [rows]);
   const plain = inCat(defaults).length;
@@ -205,6 +209,12 @@ export default function DealsPage() {
         <SwitchRow className="deals-switch deals-extra" label={tr(lang, DEALS.lowOnly)} on={f.lowOnly} onChange={(v) => set({ lowOnly: v })} />
         <SwitchRow className="deals-switch deals-extra" label={tr(lang, DEALS.twoSources)} on={f.twoSources} onChange={(v) => set({ twoSources: v })} />
         <SwitchRow className="deals-switch deals-extra" label={tr(lang, DEALS.noPro)} on={f.noPro} onChange={(v) => set({ noPro: v })} />
+        <label className="deals-sort deals-kind deals-extra">
+          {tr(lang, DEALS.kind)}
+          <select className="ui-field" value={f.kind} onChange={(e) => set({ kind: e.target.value as Kind })}>
+            {KINDS.map((k) => <option key={k} value={k}>{tr(lang, kindName[k])}{kindCount(k)}</option>)}
+          </select>
+        </label>
         <label className="deals-sort deals-extra" id="deals-extra">
           {tr(lang, DEALS.sort)}
           <select className="ui-field" value={f.sort} onChange={(e) => set({ sort: e.target.value as Sort })}>
@@ -246,7 +256,7 @@ export default function DealsPage() {
         <>
           <p className="deals-count" aria-live="polite">{countLine}</p>
           <section aria-label={tr(lang, DEALS.crumb)}>
-            <ul key={`${f.cat}|${f.min}|${f.lowOnly}|${f.twoSources}|${f.noPro}|${f.sort}|${current}`} className={`deals-grid${changed ? ' ui-enter-fade' : ''}`}>{visible.map((r) => <Card key={`${r.cat}/${r.slug}`} row={r} />)}</ul>
+            <ul key={`${f.cat}|${f.min}|${f.lowOnly}|${f.twoSources}|${f.noPro}|${f.kind}|${f.sort}|${current}`} className={`deals-grid${changed ? ' ui-enter-fade' : ''}`}>{visible.map((r) => <Card key={`${r.cat}/${r.slug}`} row={r} />)}</ul>
           </section>
           <PageNav page={current} pages={pages} onPage={goPage} />
         </>

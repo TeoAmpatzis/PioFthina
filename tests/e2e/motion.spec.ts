@@ -43,7 +43,7 @@ test('a change of page cross-fades; the same page does not', async ({ page }) =>
 test('a slow category page shows one placeholder, shaped as filters and cards', async ({ page }) => {
   let release!: () => void;
   const held = new Promise<void>((r) => (release = r));
-  await page.route('**/data/cpu/list.v2.json', async (route) => {
+  await page.route('**/data/cpu/list.v2.json*', async (route) => {
     await held;
     await route.continue();
   });

@@ -6,14 +6,14 @@
 // (C) below the minimum; a PSU with no stated efficiency or an unknown maker last of all (answer 8: never first).
 // Within a group the verified parts first ("Fit not verified" after them), then: CPU / card by tier at the
 // resolution, then price (a use with no card: cards cheapest first); RAM by capacity, then €/GB; drives NVMe first
-// (the first drive), then €/TB; PSU ≥ the build's need first, then efficiency, then price; others by the category
-// pages' Recommended score (ranking.ts). No budget (no target): groups by the minimum only.
+// (the first drive), then €/TB; PSU ≥ the build's need first, then the ones whose maker states rated power, then
+// efficiency, then price; others by the category pages' Recommended score (ranking.ts). No budget (no target): groups by the minimum only.
 import { tierOf } from '../engine/data/tiers';
 import type { AutoFile, BaseListing, Category, CpuListing, GpuListing, PsuListing, RamListing, StorageListing } from '../types';
 import { CATEGORIES, type CategoryConfig } from './categories';
 import { storageType } from './categoryRules';
 import type { Model } from './data';
-import { blockedPsu } from './psuPower';
+import { blockedPsu, psuPower } from './psuPower';
 import { psuEfficiency } from './psuProduct';
 import { recommendedScores } from './ranking';
 import { SLOTS, type Slot } from './slots';
@@ -105,7 +105,8 @@ export function recommend(
       const i = EFFICIENCY.indexOf(psuEfficiency(l(m)) ?? '');
       return i < 0 ? EFFICIENCY.length : i;
     };
-    within = (a, b) => enough(a) - enough(b) || eff(a) - eff(b) || price(a) - price(b);
+    const rated = (m: AnyModel) => (psuPower(m.key).kind === 'rated' ? 0 : 1);
+    within = (a, b) => enough(a) - enough(b) || rated(a) - rated(b) || eff(a) - eff(b) || price(a) - price(b);
   } else {
     const cfg = CATEGORIES[slot as Category] as unknown as CategoryConfig<BaseListing>;
     const score = recommendedScores(models, slot as Category, cfg.value);

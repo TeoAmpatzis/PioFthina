@@ -1,7 +1,8 @@
 // Suspect prices (design 2026-11-08 WS1). One wrong price (a PSU class at €28.66 among ~€140, a 4 GB RAM kit at
 // €465) sets a model's cheapest price, its Recommended score, its "value" and the builder's pick. A listing whose price is
 // far from the other listings of its own model (PSU and RAM models are spec classes, so their listings are peers too)
-// is a probable wrong price: it is left out of the derived files and reported, never shown as a deal.
+// is a probable wrong price: the product page shows it apart, marked (ModelEntry.suspects), and it is left out of every
+// other derived file and reported, so it is never a lowest price or a deal.
 
 /** Below this share of the peers' median price. (0.4 flagged 1.2% of the real data, mostly natural spread inside RAM and PSU classes; 0.25 flags 0.4%.) */
 export const PEER_LOW = 0.25;

@@ -146,5 +146,11 @@ rows = [{"chip": c, "size": s} for c, s in (("Antec C8", "Full Tower"), ("Antec 
 normalize_case.settle(rows)
 expect("missing case size from the same model", [r["size"] for r in rows], ["Full Tower", "Full Tower", "Midi Tower", "Mini Tower", "Άλλο", "Άλλο"])
 
+# --- B5: "Mid ATX" / "Gaming Midi" without the word "Tower" is still a midi tower (the field only; names stay)
+rows = [{"chip": c, "size": "Άλλο", "title": t} for c, t in (("A", "Alphagear AG-VECTOR-BK Mid Vector Black"),
+        ("B", "Aerocool Rift Gaming Midi με Πλαϊνό Παράθυρο"), ("C", "MICRO ATX CASE DEEPFREEZE"), ("D", "Zalman MID-ATX"))]
+normalize_case.settle(rows)
+expect("midi from the title word", [r["size"] for r in rows], ["Midi Tower", "Midi Tower", "Άλλο", "Midi Tower"])
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

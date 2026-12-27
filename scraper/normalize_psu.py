@@ -67,7 +67,7 @@ VENDORS = [
     "Lian Li", "Fractal Design", "FSP Fortron", "FSP", "Super Flower", "SilverStone", "Montech", "Deepcool",
     "Chieftec", "Enermax", "Cougar", "Sharkoon", "Xilence", "Aerocool", "Endorfy", "Kolink", "LC-Power",
     "Mars Gaming", "Turbo-X", "White Shark", "Thermalright", "Adata", "XPG", "Powertech", "Gamemax",
-    "1stPlayer", "Antec", "EVGA", "Phanteks", "Arctic", "Inter-Tech", "Zalman", "Nox", "Tacens", "Akyga", "Power On",
+    "1stPlayer", "Antec", "EVGA", "Phanteks", "Arctic", "Inter-Tech", "Zalman", "Nox", "Tacens", "Akyga", "Power On", "1stCOOL",
 ]
 VENDOR_ALIASES = {
     "bequiet": "be quiet!", "be quiet": "be quiet!", "fsp fortron": "FSP", "fsp/fortron": "FSP",

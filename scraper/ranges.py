@@ -29,6 +29,15 @@ for _id, _cat, _field, _lo, _hi in RANGES:
     _BY_CAT.setdefault(_cat, []).append((_id, _field, _lo, _hi))
 
 
+def _speed_bounds(l: dict) -> dict[str, tuple[int, int]]:
+    """What a drive's interface can do (C13); site-only, v2 has no such range. No floor on SATA: small modules are slow."""
+    if l.get("iface") == "SATA":
+        return {"readMBs": (1, 600), "writeMBs": (1, 600)}
+    if l.get("iface") == "NVMe":  # the slowest real ones here read 1200 and write 600; PCIe 5.0 drives read from 7000
+        return {"readMBs": (4000 if l.get("pcie") == 5 else 800, 15000), "writeMBs": (600, 15000)}
+    return {}
+
+
 def check(cat: str, field: str, value) -> str | None:
     """The v2 id of the range `value` is outside of, else None (also for unknown / unchecked fields)."""
     if value is None or isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -51,6 +60,13 @@ def clean(cat: str, listings: list[dict], origin: str | None) -> Counter:
     """Set out-of-range values of `listings` to None and log each. `origin` names where the value came
     from (a maker); None = the listing's own site. Returns the dropped count per field."""
     dropped: Counter = Counter()
+    if cat == "storage":
+        for l in listings:
+            for f, (lo, hi) in _speed_bounds(l).items():
+                if l.get(f) and not lo <= l[f] <= hi:
+                    drop_log(cat, f, l[f], origin or l.get("source", "?"), "drive-speed")
+                    l[f] = None
+                    dropped[f] += 1
     for f in fields(cat):
         for l in listings:
             rid = check(cat, f, l.get(f))

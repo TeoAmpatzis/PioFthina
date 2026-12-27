@@ -64,6 +64,7 @@ import { allTimeLow, groupModels, mostCommon, saleOf, type Model } from './data'
 import { MODEL_CHUNKS, modelChunkOf } from './modelData';
 import { slotOf, toPart } from './pick';
 import { REGISTRY } from './registry';
+import { AGREE } from './sanity';
 import { modelSlug, nameSlug, slugLookup } from './slug';
 import { visibleName } from './titles';
 import { popularityRaw, recommendedScores } from './ranking';
@@ -163,6 +164,20 @@ export function withCurrentToday<L extends { price: number; source: string }>(hi
 }
 
 /**
+ * The past daily lows that a listing now judged suspect (`lows`, sanity.ts rule 'low') set itself: marked `g: 1`, so no
+ * low, usual price or deal reads them while the chart still draws them, hollow. The same source's own points within AGREE.
+ * shortcut: judged by today's price, so a suspect offer whose price moved more than that keeps its older points.
+ */
+export function withSuspectLows<L extends { price: number; source: string }>(history: History, lows: L[], modelKey: (l: L) => string): History {
+  const out: History = { ...history };
+  for (const l of lows) {
+    const k = modelKey(l);
+    if (out[k]) out[k] = out[k].map((p) => (!p.i && p.source === l.source && Math.abs(p.min - l.price) <= l.price * AGREE ? { ...p, g: 1 as const } : p));
+  }
+  return out;
+}
+
+/**
  * The daily lows the table needs from a model's history, chosen so that `allTimeLow` and the week
  * change (the catalogue rows) give exactly the same result as with the full history on the build day and the
  * day after (a build follows each data commit, up to 4 a day): the first point (start of the history), the lowest point
@@ -222,6 +237,8 @@ export interface CategoryInput {
   latest: Latest;
   history: History;
   imported: Imported;
+  /** Listings at a suspect price (sanity.ts), not in `latest`: only the product pages show them, marked. */
+  suspects?: BaseListing[];
   /** The scraper's specs.json (listing id -> product page fields): read at build time for validate/conflicts, never shipped. */
   specs?: Record<string, Record<string, unknown>>;
 }
@@ -725,6 +742,7 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
     };
   };
 
+  const suspects = new Map((input.suspects?.length ? groupModels(input.suspects, cfg) : []).map((m) => [m.key, m.listings]));
   const chunks: ModelChunk[] = Array.from({ length: MODEL_CHUNKS }, () => ({ v: 1, builtAt, sources: input.latest.sources, models: {} }));
   for (const it of items) {
     const { m } = it;
@@ -737,6 +755,7 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
       slug: it.slug,
       photo: !!image?.(cat, m.key), // as listFile's photo bitset
       listings: m.listings,
+      ...(suspects.has(m.key) && { suspects: suspects.get(m.key) }),
       history: m.history,
       dips: [...m.dips].map((p) => p.d).sort(),
       imported: m.imported,

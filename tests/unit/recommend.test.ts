@@ -56,6 +56,22 @@ describe('recommend: Recommended by use and budget left (answer 5, finding #5)',
     expect(order[0]).toBe('gold');
     expect(order.slice(-2).sort()).toEqual(['noeff', 'other']);
   });
+  it('a mining supply is never first, however cheap for its watts', () => {
+    const miner = model('qoltec|50350|1850|ATX|Platinum', 60, { brand: 'Qoltec', watts: 1850, efficiency: 'Platinum' });
+    const plain = model('corsair|rm|850|ATX|Gold', 120, { brand: 'Corsair', watts: 850, efficiency: 'Gold' });
+    expect(top([miner, plain], recommend('psu', [miner, plain], { use: 'gaming-1080p', target: null, psuWatts: 750 }))).toEqual([plain.key, miner.key]);
+  });
+  it('PSU: enough watts first, then the ones whose maker states rated power, then efficiency; none is dropped', () => {
+    const psus = [
+      model('corsair|rm|850|ATX|Platinum', 90, { brand: 'Corsair', watts: 850, efficiency: 'Platinum' }),
+      model('bequiet|system11|750|ATX|Bronze', 80, { brand: 'Be Quiet', watts: 750, efficiency: 'Bronze' }),
+      model('bequiet|pure12|850|ATX|Gold', 110, { brand: 'Be Quiet', watts: 850, efficiency: 'Gold' }),
+      model('bequiet|pure12|550|ATX|Gold', 60, { brand: 'Be Quiet', watts: 550, efficiency: 'Gold' }),
+    ];
+    expect(top(psus, recommend('psu', psus, { use: 'gaming-1080p', target: null, psuWatts: 650 }))).toEqual([
+      'bequiet|pure12|850|ATX|Gold', 'bequiet|system11|750|ATX|Bronze', 'corsair|rm|850|ATX|Platinum', 'bequiet|pure12|550|ATX|Gold',
+    ]);
+  });
   it('"Fit not verified" ranks after the verified parts inside its group, not after every group', () => {
     const four = model('Ryzen 3 4100', 60, { chip: 'Ryzen 3 4100', cores: 4, igpu: false });
     const all = [...cpus, four];

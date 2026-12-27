@@ -21,6 +21,7 @@ import capabilities  # noqa: E402
 import http_client  # noqa: E402
 import images  # noqa: E402
 import makers  # noqa: E402
+import names  # noqa: E402
 import overrides  # noqa: E402
 import ranges  # noqa: E402
 import shipping  # noqa: E402
@@ -238,6 +239,14 @@ def write_history(cat: str, model_key, out_dir: Path, listings: list[dict], fres
     return history
 
 
+def spell_makers(cat: str, listings: list[dict]) -> None:
+    if cat == "monitor":  # its settle() builds the name, and so the history key, from the stored maker
+        return
+    for l in listings:
+        if l.get("brand"):
+            l["brand"] = names.canonical_maker(l["brand"])
+
+
 def finish(cat: Category, out_dir: Path, listings: list[dict]) -> None:
     """Cached observations and shared fields, with early-category identity stable before publication."""
     specs.apply(cat.name, out_dir, listings)
@@ -251,6 +260,8 @@ def finish(cat: Category, out_dir: Path, listings: list[dict]) -> None:
     share_fields(accepted, cat.shared, cat.model_key)
     for fields, key in cat.shared_by:
         share_fields(accepted, fields, key)
+    if cat.name == "cooler":
+        specs.fill_sockets(accepted, cat.model_key)
     if disagreements:
         print(f"[{cat.name}] sites disagree by >5 (safer value kept): {dict(disagreements)}")
     if dropped:
@@ -258,6 +269,8 @@ def finish(cat: Category, out_dir: Path, listings: list[dict]) -> None:
     overrides.apply(cat.name, accepted, cat.model_key)  # manual fixes win over everything above
     if cat.name in specs.EARLY and cat.settle:
         cat.settle(listings)  # shared observations must not rename the next retained scrape
+    names.unify_capitals(listings, cat.model_key)
+    spell_makers(cat.name, listings)  # last, so listings kept from a failed source are spelled the same
 
 
 def stage(out_dir: Path, listings: list[dict], sources_meta: dict[str, dict], run_at: str) -> None:

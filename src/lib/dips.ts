@@ -66,6 +66,34 @@ export function isDipPrice(price: number, dips: Iterable<DailyLow>): boolean {
   return false;
 }
 
+/** A daily low below this share of the model's median is a wrong price (Pentium G4560: 3.71 € against ~66 €)... */
+export const FAR_LOW_RATIO = 0.1;
+/**
+ * ...when the days right before and right after its run are at least this share of the median. Not flagged: a price that
+ * drifted there (DDR5 64GB, 317 € in 2025 before the price rise), and a run at either end of the history (DDR4 4GB, ~30 €
+ * until the cheap kit sold out; today's price).
+ */
+const FAR_LOW_BACK = 0.2;
+
+/** The runs of days under FAR_LOW_RATIO of the median (see above), of any length. Works on any order; returns the input objects. */
+function farLows<T extends DailyLow>(points: readonly T[]): T[] {
+  if (points.length < 2 * DIP_MIN_POINTS + 1) return [];
+  const usual = median(points.map((p) => p.min));
+  const low = (p: T) => p.min < usual * FAR_LOW_RATIO;
+  if (!points.some(low)) return [];
+  const sorted = [...points].sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+  const back = (p: T | undefined) => p != null && p.min >= usual * FAR_LOW_BACK;
+  const out: T[] = [];
+  for (let s = 0; s < sorted.length; s++) {
+    if (!low(sorted[s])) continue;
+    let e = s;
+    while (e + 1 < sorted.length && low(sorted[e + 1])) e++;
+    if (back(sorted[s - 1]) && back(sorted[e + 1])) out.push(...sorted.slice(s, e + 1));
+    s = e;
+  }
+  return out;
+}
+
 /** Below this share of the history's median, an imported all-time low is a wrong price (RTX 5080: 199.29 € against ~1900 €). */
 const IMPORTED_LOW_RATIO = DIP_RATIO;
 
@@ -191,13 +219,14 @@ export function importGlitches<T extends HistoryPoint>(
 
 /**
  * The points left out of the line, the low, the median and the week change: the ones the build marked as import
- * glitches (`g: 1`), plus the C6 dips found among the rest. Without marks (list files, the scraper's raw history)
- * this is implausibleDips.
+ * glitches (`g: 1`), plus the C6 dips and the far lows found among the rest (list files and the scraper's raw history
+ * have no marks).
  */
 export function untrustedPoints<T extends DailyLow & { g?: 1 }>(points: readonly T[]): Set<T> {
   const marked = points.filter((p) => p.g === 1);
-  if (!marked.length) return implausibleDips(points);
-  const out = implausibleDips(points.filter((p) => p.g !== 1));
+  const rest = marked.length ? points.filter((p) => p.g !== 1) : points;
+  const out = implausibleDips(rest);
+  for (const p of farLows(rest)) out.add(p);
   for (const p of marked) out.add(p);
   return out;
 }

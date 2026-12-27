@@ -89,15 +89,25 @@ const continuous = (w: number, peak: number): Known => ({
     en: `The manufacturer states a continuous power of ${w} W. The ${peak} W figure is its momentary peak`,
   },
 });
-const QOLTEC: Known = {
+/** Made for mining rigs or servers: the maker's page names the use and the watts (read 2026-12-27; the pages stand beside the keys). */
+const MINING = { el: 'mining', en: 'mining' };
+const SERVER = { el: 'mining και server', en: 'mining and servers' };
+const mining = (watts: number, use: { el: string; en: string }, pcieOnly = false): Known => ({
+  watts,
+  text: {
+    el: `Ο κατασκευαστής το προορίζει για ${use.el}${pcieOnly ? ' και αναφέρει μόνο βύσματα PCI-E, όχι βύσμα μητρικής' : ''}`,
+    en: `The manufacturer sells it for ${use.en}${pcieOnly ? ' and lists only PCI-E connectors, none for a motherboard' : ''}`,
+  },
+});
+const FIRSTCOOL_MINER: Known = {
   watts: null,
   text: {
-    el: 'Μάλλον προορίζεται για mining ή server. Δεν βρήκαμε στοιχεία του κατασκευαστή για την ισχύ του',
-    en: 'Probably meant for mining or servers. We found no manufacturer figure for its power',
+    el: 'Μάλλον προορίζεται για mining. Δεν βρήκαμε σελίδα του κατασκευαστή που να το επιβεβαιώνει',
+    en: 'Probably meant for mining. We did not find a manufacturer page that confirms it',
   },
 };
 
-/** The shops' wattage is wrong or unfounded: what the maker's page says, at any wattage a shop gives. */
+/** Never proposed: the shops' wattage is wrong or unfounded, or the supply is made for mining rigs or servers. At any wattage a shop gives. */
 const KNOWN: Record<string, Known> = {
   'armaggeddon|voltronbronze300fx': rated(300, 600),
   'armaggeddon|voltronbronze350fx': rated(350, 362),
@@ -117,9 +127,20 @@ const KNOWN: Record<string, Known> = {
   'xilence|xp700r6': continuous(550, 700),
   'xilence|performancec|500': continuous(350, 500), // the same product: "PERFORMANCE C 500W XP500R6" at e-shop.gr
   // "Qoltec PCI-E 1800W": its title names no series, so each listing is a product of its own.
-  'id:bestprice:2165372893': QOLTEC,
-  'id:shopflix:SF-106978632': QOLTEC,
-  'id:skroutz:54344986': QOLTEC,
+  // qoltec.com/product/qoltec-PCI-E-1800w-power-supply-80-plus-platinum-gaming-miner-1 (50349)
+  'id:bestprice:2165372893': mining(1800, SERVER, true),
+  'id:shopflix:SF-106978632': mining(1800, SERVER, true),
+  'id:skroutz:54344986': mining(1800, SERVER, true),
+  'qoltec|50350': mining(1850, SERVER, true), // qoltec.com/product/qoltec-1850w-PCI-E-80-plus-platinum-gaming-miner
+  'qoltec|50342': mining(1650, { el: 'mining, server και σταθμούς εργασίας', en: 'mining, servers and workstations' }), // qoltec.com/product/qoltec-atx-1650w-power-supply-80-plus-platinum
+  'qoltec|50147': mining(1600, SERVER), // qoltec.com/product/qoltec-atx-power-supply-1600w-80-plus-gold-bitcoin-miner
+  // qoltec.com/product/qoltec-set-pci-e-smart-1600w-atx-silentline-350w-power-supply: the set with a 350 W ATX supply
+  'qoltec|50351': mining(1600, SERVER),
+  'qoltec|setsmart': mining(1600, SERVER),
+  'qoltec|smart': mining(1600, MINING), // qoltec.com/product/qoltec-atx-power-supply-smart-1600w (50177)
+  'lcpower|lc1800miningrev231': mining(1800, MINING), // lc-power.com/en/product/archive/pc-notebook-psus/lc1800-v231
+  '1stcool|miner1600': FIRSTCOOL_MINER,
+  '1stcool|ecp1600a1490': FIRSTCOOL_MINER,
 };
 
 const TEXT = {
@@ -145,7 +166,7 @@ export function psuPower(key: string): PsuPower {
   return { kind, text: TEXT[kind] };
 }
 
-/** Never proposed: its wattage is known to be wrong or unfounded. It stays listed and selectable. */
+/** Never proposed (KNOWN). It stays listed and selectable. */
 export const blockedPsu = (key: string): boolean => psuPower(key).kind === 'known';
 
 /** The watts to set against a need: the maker's where the shop's are wrong (`ratedW`, attached by derive); null = not known. */

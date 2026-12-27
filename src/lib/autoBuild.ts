@@ -17,7 +17,7 @@
 // from 1000 W: ATX 3.x.
 import { biosSupport, evaluate, powerEstimate, tierOf, type Context, type Finding, type Part, type RuleId } from '../engine';
 import { coolerWatts } from '../engine/data/coolerPower';
-import { cpuPowerRow } from '../engine/data/cpuPower';
+import { coolingNeed, cpuPowerRow } from '../engine/data/cpuPower';
 import type { AutoFile, BaseListing, BuilderIndex, CaseListing, CoolerListing, CpuListing, FanListing, GpuListing, MoboListing, PsuListing, RamListing, StorageListing } from '../types';
 import { cpuSocket, moboMemory, moboSocket, type Build } from './builderData';
 import { partOf } from './builderEngine';
@@ -113,14 +113,9 @@ const LONG_CARD_MM = 380;
 
 /** Over 65 W, or no figure to tell. Intel's PL2 is not its base power, so Intel reads the listing's TDP (some shops state PL2 there: over 65 too). */
 const overSixtyFive = (l: CpuListing) => !(((l.brand === 'AMD' ? cpuPowerRow(l.chip)?.watts : null) ?? l.tdp ?? Infinity) <= 65);
-/** The watts a cooler must be stated for: Intel's PL2, AMD's TDP x 1.35 (our margin; AMD states no PPT); null = no maker figure. */
-const coolingNeed = (l: CpuListing): number | null => {
-  const row = cpuPowerRow(l.chip);
-  return !row ? null : row.kind === 'TDP' ? row.watts * 1.35 : row.watts;
-};
 /** The cooler's maker states at least the CPU's limit; over 65 W only an approved cooler. */
 const cools = (m: AnyModel, l: CpuListing) => {
-  const need = coolingNeed(l);
+  const need = coolingNeed(l.chip);
   return need != null && coolerWatts(m.key) >= need && (!overSixtyFive(l) || STRONG_COOLERS.has(m.key));
 };
 /** The cooler in the box is enough up to 65 W only (no maker states a box cooler's watts). */

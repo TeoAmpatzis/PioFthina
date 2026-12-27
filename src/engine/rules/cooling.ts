@@ -1,4 +1,6 @@
 // Rules about cooling: 11 CPU cooler in the box, 21 fan positions, 22 a case without fans, 23 fan headers.
+import { coolerWatts } from '../data/coolerPower';
+import { coolingNeed, cpuWatts } from '../data/cpuPower';
 import { TYPICAL_FAN_HEADERS } from '../tables';
 import type { Build, Finding, Part } from '../types';
 import { all, bool, F, finding, keys, list, msg, nOf, num, one, str, unknown } from '../util';
@@ -7,7 +9,7 @@ export function rule11(b: Build): Finding[] {
   const cpu = one(b, 'cpu');
   if (!cpu) return [];
   const cooler = one(b, 'cooler');
-  if (cooler) return [finding(11, 'pass', 'stated', keys(cpu, cooler), msg('Υπάρχει ψύκτρα στο build.', "There's a cooler in the build."))];
+  if (cooler) return [coolerPower(cpu, cooler) ?? finding(11, 'pass', 'stated', keys(cpu, cooler), msg('Υπάρχει ψύκτρα στο build.', "There's a cooler in the build."))];
   const boxed = bool(cpu, 'coolerIncluded');
   // `boxCooler`: the cooler the maker's page names (src/engine/data/cpuBox.ts, set at build time with coolerIncluded).
   const named = str(cpu, 'boxCooler');
@@ -20,6 +22,23 @@ export function rule11(b: Build): Finding[] {
   return [finding(11, 'warning', 'unknown', keys(cpu),
     msg('Δεν ξέρουμε αν ο επεξεργαστής έχει ψύκτρα στη συσκευασία και δεν υπάρχει ψύκτρα στο build.', "We don't know whether the CPU comes with a cooler, and there's no cooler in the build."),
     msg('Έλεγξε τη συσκευασία στη σελίδα του επεξεργαστή, ή πρόσθεσε ψύκτρα.', "Check the packaging on the CPU's page, or add a cooler."))];
+}
+
+/** What the makers' watts say about the chosen cooler: a note only (makers measure differently), null when there is nothing to say. */
+function coolerPower(cpu: Part, cooler: Part): Finding | null {
+  const chip = str(cpu, 'chip') ?? cpu.name;
+  const states = coolerWatts(cooler.key), need = coolingNeed(chip), { base, max } = cpuWatts(chip);
+  if (!states) return (base ?? 0) > 65 ? finding(11, 'note', 'unknown', keys(cpu, cooler),
+    msg(`Δεν ξέρουμε για πόσα W είναι η ψύκτρα, και ο επεξεργαστής έχει TDP ${base} W.`, `We don't know how many watts the cooler is made for, and the CPU has a TDP of ${base} W.`),
+    msg('Έλεγξε στη σελίδα της ψύκτρας αν καλύπτει τον επεξεργαστή.', "Check on the cooler's page that it covers the CPU.")) : null;
+  if (need === null || states >= need) return null;
+  const w = Math.round(need);
+  const why = max !== null
+    ? msg(`ο επεξεργαστής φτάνει έως ${w} W`, `the CPU goes up to ${w} W`)
+    : msg(`για τον επεξεργαστή υπολογίζουμε περίπου ${w} W (TDP ${base} W και περιθώριο)`, `we estimate about ${w} W for the CPU (TDP ${base} W plus a margin)`);
+  return finding(11, 'note', 'estimate', keys(cpu, cooler),
+    msg(`Ο κατασκευαστής της ψύκτρας δηλώνει έως ${states} W, ενώ ${why.el}.`, `The cooler's maker states up to ${states} W, while ${why.en}.`),
+    msg(`Δες και ψύκτρες για τουλάχιστον ${w} W.`, `Consider a cooler made for at least ${w} W.`));
 }
 
 interface Mount { n: number; pos: string | null; size: number | null }

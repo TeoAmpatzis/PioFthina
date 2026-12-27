@@ -12,7 +12,7 @@ export { HOME_MAX_DROP };
 
 /**
  * The deals page keeps the home page's guards (ruling 2026-11-18): no row above HOME_MAX_DROP, and a confirmed row only
- * when `confirmed()` holds. Set to false to list every deal the badges show.
+ * when `confirmed()` holds (one that only one offer gives stays, under its own label). Set to false to list every deal the badges show.
  */
 export const DEALS_PAGE_GUARDS = true;
 
@@ -48,7 +48,7 @@ export function dealRows(chunks: Partial<Record<Category, ModelChunk[]>>, builtA
     const sale = aloneOf(row) ?? saleOf(model.listings, row);
     const pct = sale?.pct ?? row.drop ?? 0;
     if (!(pct > 0)) continue;
-    if (guards && (pct > HOME_MAX_DROP || (sale && !confirmed(cat, row, model.listings)))) continue;
+    if (guards && (pct > HOME_MAX_DROP || (sale && (alone ? isProRow(cat, row) : !confirmed(cat, row, model.listings))))) continue;
     const bad = untrustedPoints(model.history);
     const spark = model.history.filter((p) => p.d > from && p.d <= today && !bad.has(p)).sort((a, b) => a.d.localeCompare(b.d)).map((p) => p.min);
     rows.push({

@@ -24,7 +24,7 @@ import { withDeals } from './src/lib/deals';
 import { VALIDATION_MODE, validateLatest } from './src/data/validate';
 import { conflicts } from './src/data/validate/conflicts';
 import { compatFiles } from './src/lib/compatBuild';
-import { builderFiles, checkData, detailFile, listFile, manifest, modelChunks, searchFile, searchOffersFile, searchPhotosFile, withCurrentToday, withMakerTables, type CategoryInput, type ImageLookup } from './src/lib/derive';
+import { builderFiles, checkData, detailFile, listFile, manifest, modelChunks, searchFile, searchOffersFile, searchPhotosFile, withCurrentToday, withMakerTables, withSuspectLows, type CategoryInput, type ImageLookup } from './src/lib/derive';
 import { photoId } from './src/lib/images';
 import { SOURCE_NAMES } from './src/lib/sources';
 import { aliasFile, type AliasSource, type SlugOf } from './src/data/modelAliases';
@@ -155,8 +155,9 @@ export function derive(
     conflictTotal += c.conflicts.length;
     if (c.conflicts.length) conflicted.push(`${cat} ${c.conflicts.length}`);
     const withMakers = withMakerTables(cat, c.latest);
-    // A price far from the other listings of its own model is a probable wrong price (design WS1): left out of every
-    // derived file below, so it cannot set a model's cheapest price, its ranking or a builder pick; listed in the report.
+    // A price far from the other listings of its own model is a probable wrong price (design WS1): out of `clean`, so it
+    // cannot set a model's cheapest price, its ranking or a builder pick. The product page shows it apart, marked.
+    // One of a model with no other listing left has no page to show it: only in the report.
     const suspects = suspectListings(withMakers.listings, (l) => (CATEGORIES[cat].modelKey as (x: typeof l) => string)(l), cat !== 'ram' && cat !== 'psu');
     if (suspects.size) suspectReport[cat] = [...suspects.values()];
     suspectTotal += suspects.size;
@@ -164,21 +165,22 @@ export function derive(
     const clean = suspects.size ? { ...withMakers, listings: withMakers.listings.filter((l) => !suspects.has(listingKey(l))) } : withMakers;
     // Deals and "lowest" from the full history (design WS2): carried on every listing of the model.
     const key = CATEGORIES[cat].modelKey as (x: (typeof clean.listings)[number]) => string;
+    const lows = withMakers.listings.filter((l) => suspects.get(listingKey(l))?.rule === 'low');
     // QA A13: the pages read the history with its newest point set to the price they list.
-    const shownHistory = withCurrentToday(input.history, clean.listings, key);
+    const shownHistory = withSuspectLows(withCurrentToday(input.history, clean.listings, key), lows, key);
     const checked = { ...clean, listings: withDeals(clean.listings, key, shownHistory, input.imported, builtAt.slice(0, 10)) };
     latest[cat] = checked;
     history[cat] = input.history;
     const shown = { ...input, latest: checked, history: shownHistory };
     files[`data/${cat}/list.v2.json`] = JSON.stringify(listFile(cat, shown, builtAt, image));
     files[`data/${cat}/detail.json`] = JSON.stringify(detailFile(checked));
-    const chunks = modelChunks(cat, shown, builtAt, image);
+    const chunks = modelChunks(cat, { ...shown, suspects: withMakers.listings.filter((l) => suspects.has(listingKey(l))) }, builtAt, image);
     chunks.forEach((chunk, n) => (files[modelChunkPath(cat, n)] = JSON.stringify(chunk)));
     models[cat] = chunks;
   }
   console.log(`[data] validation (${VALIDATION_MODE}): ${rejectedTotal ? `${rejectedTotal} value(s) out of range — ${rejected.join(', ')}` : 'none'}`);
   console.log(`[data] conflicts (${VALIDATION_MODE}): ${conflictTotal ? `${conflictTotal} value(s) unknown or corrected — ${conflicted.join(', ')}` : 'none'}`);
-  console.log(`[data] suspect prices: ${suspectTotal ? `${suspectTotal} of ${listingTotal} listing(s) left out — ${Object.entries(suspectReport).map(([k, v]) => `${k} ${v.length}`).join(', ')}` : 'none'}`);
+  console.log(`[data] suspect prices: ${suspectTotal ? `${suspectTotal} of ${listingTotal} listing(s) marked, out of every lowest price — ${Object.entries(suspectReport).map(([k, v]) => `${k} ${v.length}`).join(', ')}` : 'none'}`);
   if (suspectTotal > listingTotal * 0.005) console.warn(`[data] WARNING: more than 0.5% of listings look mispriced (${suspectTotal}); check data/suspect-prices.json`);
   files['data/suspect-prices.json'] = JSON.stringify({ builtAt, total: suspectTotal, categories: suspectReport });
   const builder = builderFiles(latest, builtAt, image);

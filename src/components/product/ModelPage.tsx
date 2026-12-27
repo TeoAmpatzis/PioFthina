@@ -56,6 +56,7 @@ const Gone = lazy(() => rare().then((m) => ({ default: m.Gone })));
 const SelectionUnavailable = lazy(() => rare().then((m) => ({ default: m.SelectionUnavailable })));
 const PriceHistory = lazy(() => more().then((m) => ({ default: m.PriceHistory })));
 const SpecGroups = lazy(() => more().then((m) => ({ default: m.SpecGroups })));
+const UnusualOffers = lazy(() => more().then((m) => ({ default: m.UnusualOffers })));
 const Alternatives = lazy(() => more().then((m) => ({ default: m.Alternatives })));
 const ReportError = lazy(() => more().then((m) => ({ default: m.ReportError })));
 
@@ -347,6 +348,7 @@ function Product({ cat, entry, sources, crumbs, fit, selection }: ProductProps &
                 openAll={!!fit?.show}
               />
             )}
+            {entry.suspects && <UnusualOffers offers={entry.suspects} />}
           </Suspense>
           <StaleNotice staleIn={staleIn} cat={cat} />
         </div>

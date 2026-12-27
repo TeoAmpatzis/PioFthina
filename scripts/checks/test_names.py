@@ -92,6 +92,49 @@ for title, want in (
     expect(f"maker_of({title!r})", names.maker_of(title), want[0])
 expect("the model name keeps the title's words", names.split_vendor("Darflash Ft418 Pro"), ("Darflash", "Ft418 Pro"))
 
+# --- one spelling per maker (B2): capitals and spacing only, so no product key or address changes
+for brand, want in (("Adata", "ADATA"), ("Asrock", "ASRock"), ("Tryx", "TRYX"), ("Havn", "HAVN"), ("MAKKI", "Makki"), ("Agi", "AGI"),
+                    ("NJOY", "nJoy"), ("FORCE", "Force"), ("PowerOn", "Power On"), ("Be Quiet", "be quiet!"), ("Coolermaster", "Coolermaster"), ("MSI", "MSI")):
+    expect(f"canonical_maker({brand!r})", names.canonical_maker(brand), want)
+for title, want in (("1stCOOL WHITE STORM 350 350W", "1stCOOL"), ("In Win IP-P300KF7-2 300W", "In")):
+    expect(f"PSU maker of {title[:40]!r}", normalize_psu.vendor_of(title), want)
+import normalize_storage  # noqa: E402
+expect("storage maker of 'Innovation IT …'", normalize_storage._maker("Innovation IT Performance SSD 128GB M.2", "Innovation"), "Innovation IT")
+
+# --- a monitor's name and history key are built from its stored maker: finish() leaves that spelling alone
+import main, tempfile  # noqa: E402,E401
+from categories import CATEGORIES  # noqa: E402
+for cat, brand, want in (("monitor", "Asrock", "Asrock"), ("fan", "Asrock", "ASRock")):
+    rows = [{"id": "bestprice:1", "source": "bestprice", "brand": brand, "chip": f"{brand} X", "title": f"{brand} X", "price": 1.0,
+             "code": "X", "size": None}]
+    with tempfile.TemporaryDirectory() as tmp:
+        if cat == "fan":
+            main.finish(CATEGORIES[cat], __import__("pathlib").Path(tmp), rows)
+        else:
+            main.spell_makers(cat, rows)
+    expect(f"{cat} maker after finish", rows[0]["brand"], want)
+
+# --- C12: connection words and Greek glued to a model number go; descriptive words (and "wireless charging") stay
+for chip, want in (
+    ("Tacens MM116 με Σύνδεση Wired", "Tacens MM116 Wired"), ("MARVO Scorpion G950 με Σύνδεση", "MARVO Scorpion G950"),
+    ("Lamzu Maya X Ασύρματος", "Lamzu Maya X"), ("Redragon M602 Ενσύρματα", "Redragon M602"),
+    ("Apple AirPods Max 2024Ασυρματα Wired", "Apple AirPods Max 2024 Wired"), ("Logitech M185 910-002237Ασύρματο Mini", "Logitech M185 910-002237 Mini"),
+    ("Xiaomi Miiiw Smart Ασύρματη Φόρτιση", "Xiaomi Miiiw Smart Ασύρματη Φόρτιση"), ("Akyga 120ΜΜ", "Akyga 120ΜΜ"),
+):
+    expect(f"tidy_label({chip!r})", names.tidy_label(chip), want)
+    expect(f"same key for {chip!r}", names.model_key(names.tidy_label(chip)), names.model_key(chip))
+
+# --- C6: a name written all in capitals takes the mixed-case spelling another listing of the same model uses
+rows = [{"chip": c} for c in ("MSI SPATIUM M461 1TB", "MSI Spatium M461 1TB", "MSI Spatium M461 1TB", "MSI MAG CORELIQUID A13 240", "LENOVO SOLO")]
+names.unify_capitals(rows, lambda l: names.model_key(l["chip"]))
+expect("capitals unified", [r["chip"] for r in rows], ["MSI Spatium M461 1TB"] * 3 + ["MSI MAG CORELIQUID A13 240", "LENOVO SOLO"])
+rows = [{"chip": c} for c in ("HP HPE 480GB", "HP Hpe 480GB", "HAVN BF 360", "Havn BF 360", "MSI PRO B550S", "MSI Pro B550-S")]
+names.unify_capitals(rows, lambda l: names.model_key(l["chip"]))
+expect("acronyms, makers and other punctuation stay", [r["chip"] for r in rows][::2], ["HP HPE 480GB", "HAVN BF 360", "MSI PRO B550S"])
+rows = [{"chip": "RTX 5070 TI"}, {"chip": "RTX 5070 Ti"}]
+names.unify_capitals(rows, lambda l: l["chip"])  # a key that keeps capitals (GPU, CPU): nothing moves
+expect("capital-keeping key untouched", [r["chip"] for r in rows], ["RTX 5070 TI", "RTX 5070 Ti"])
+
 # --- connecting words left in a name (C12): they go, the key (letters and digits) never changes
 for chip, want in (
     ("Genius 25307 με Wired", "Genius 25307 Wired"), ("Weibo RF6300 Standard με και για τα 2 Χέρια Wireless", "Weibo RF6300 Standard 2 Χέρια Wireless"), ("Trust Yavi Earbud Μοβ", "Trust Yavi Earbud Μοβ"), ("Hama S0468538 10 Εως 30 Ημερες", "Hama S0468538 10 Εως 30 Ημερες"),

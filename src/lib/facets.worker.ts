@@ -5,7 +5,6 @@
 // category rules are categoryRules.ts (no React). A request that a newer one of the same category has already
 // replaced is skipped (the page drops its answer anyway).
 import type { Category, ListFile } from '../types';
-import { listUrl } from './columns';
 import { createFacetHandler, type FacetAnswer, type FacetRequest } from './facets';
 
 const scope = self as unknown as {
@@ -15,9 +14,9 @@ const scope = self as unknown as {
 
 const newest = new Map<Category, number>();
 const handle = createFacetHandler(
-  (cat) =>
-    fetch(listUrl(cat)).then((r) => {
-      if (!r.ok) throw new Error(`${listUrl(cat)}: HTTP ${r.status}`);
+  (_cat, url) =>
+    fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
       return r.json() as Promise<ListFile>;
     }),
   (req) => newest.get(req.cat) === req.id,

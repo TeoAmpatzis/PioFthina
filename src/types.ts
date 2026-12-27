@@ -345,7 +345,7 @@ export interface HistoryPoint {
   i?: 1; // imported from Skroutz's price history (Skroutz-only, so not used for sale detection)
   /**
    * Build-only, model chunks only (never in the scraper's history.json): an import glitch (task 7b, src/lib/dips.ts
-   * importGlitches), left out of the line, the low and the median like a C6 dip.
+   * importGlitches) or a day a suspect offer set (derive.withSuspectLows), left out of the line, the low and the median like a C6 dip.
    */
   g?: 1;
 }
@@ -501,6 +501,8 @@ export interface ModelEntry {
   /** The model has a stored photo (the same images index as list files' `photos` bitset): no request for one that hasn't. */
   photo: boolean;
   listings: BaseListing[]; // every listing with all its fields (url, scrapedAt…), cheapest first
+  /** Offers at a suspect price (src/lib/sanity.ts), cheapest first: shown with a mark, never part of `listings` or any figure. */
+  suspects?: BaseListing[];
   /**
    * The model's full history.json points, as the scraper wrote them (with `source`, and `i` for imported ones); import
    * glitches (task 7b) carry `g: 1`.

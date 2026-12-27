@@ -181,5 +181,13 @@ if V2.exists():
 else:
     print(f"SKIP table equality with v2 (ranges.ts not found at {V2})")
 
+# C13: drive speeds the interface cannot do (real shop values). Unknown interface and small SATA modules stay.
+drives = [case("bestprice", media="SSD", iface=i, pcie=g, readMBs=r, writeMBs=w) for i, g, r, w in (
+    ("NVMe", 5, 100200, 8200), ("NVMe", 4, 500, 520), ("NVMe", 4, 400, 400), ("NVMe", 5, 1000, 9600), ("SATA", None, 1011, 1011),
+    ("NVMe", 4, 1200, 600), ("NVMe", 3, 7400, 6500), ("SATA", None, 119, 25), (None, None, 3470, 3000))]
+ranges.clean("storage", drives, None)
+expect("impossible drive speeds dropped", [(l["readMBs"], l["writeMBs"]) for l in drives],
+       [(None, 8200), (None, None), (None, None), (None, 9600), (None, None), (1200, 600), (7400, 6500), (119, 25), (3470, 3000)])
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

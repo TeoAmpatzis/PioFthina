@@ -15,7 +15,7 @@ export function fromColumns<L>({ cols, rows }: Columns): L[] {
 
 /** Current list file format: it has its own file name (list.v2.json), so cached older code and files never meet. */
 export const LIST_FORMAT = 2;
-export const listUrl = (cat: string) => `/data/${cat}/list.v2.json`;
+export const listUrl = (cat: string, builtAt?: string) => `/data/${cat}/list.v2.json${builtAt ? `?v=${builtAt}` : ''}`;
 
 /** Throws a clear error for a list file of another format (instead of failing later while decoding). */
 export function assertListFormat(file: { v?: unknown }): void {

@@ -92,5 +92,10 @@ expect("an 'M' board without '-ITX' stays Micro ATX",
              "https://www.snif.gr/showproduct/1/asrock-b550m-pro4"),
        ("ASRock B550M Pro4", "Micro ATX"))
 
+# --- C8: there is no DDR4 AM5 or LGA1851 board; a shop's "DDR4" loses to the socket
+m = normalize_mobo.make_listing(source="skroutz", native_id="1", title="Asus Prime B860-Plus Wi-Fi", url="https://x/1", price=100.0,
+                                shop_count=None, scraped_at="", specs="ATX, Socket: Intel 1851, Τύπος Μνήμης: DDR4")
+expect("LGA1851 is DDR5 whatever a spec line says", (m.socket, m.memory), ("LGA1851", "DDR5"))
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

@@ -13,6 +13,7 @@ import type { CategoryRules } from './categoryRules';
 import { DEAL_THRESHOLD, LOWEST_MIN_DAYS, ownSince } from './deals';
 import { trustedImportedLow, untrustedPoints } from './dips';
 import { assertListFormat, decodeHist, decodePhotos, fromColumns, listUrl } from './columns';
+import { loadVersioned } from './manifest';
 
 // The site reads files derived at build time (src/lib/derive.ts); browsers cache them for a few
 // minutes (vercel.json), so switching tabs back and forth or reopening the site doesn't refetch.
@@ -81,7 +82,15 @@ export function decodeList(f: ListFile): CategoryData {
   };
 }
 
-const loadList = memo((cat: Category): Promise<CategoryData> => getJson<ListFile>(listUrl(cat)).then(decodeList));
+const listUrls = new Map<Category, string>();
+/** The URL a category's loaded list came from: the facet worker asks for the same one, so the HTTP cache answers. */
+export const listUrlOf = (cat: Category) => listUrls.get(cat);
+
+const loadList = memo((cat: Category): Promise<CategoryData> => {
+  const get = (url: string) => getJson<ListFile>(url).then((file) => (listUrls.set(cat, url), file));
+  const preloaded = typeof document !== 'undefined' && !!document.querySelector(`link[rel="preload"][href="${listUrl(cat)}"]`);
+  return loadVersioned((v) => listUrl(cat, v), get, preloaded).then(decodeList);
+});
 
 export const loadData = <L extends BaseListing>(cat: Category) => loadList(cat) as Promise<CategoryData<L>>;
 

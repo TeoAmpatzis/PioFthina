@@ -29,6 +29,10 @@ class ParseTests(unittest.TestCase):
         title = 'LG UltraGear G4 IPS HDR Gaming Οθόνη Υπολογιστή 27" FHD 1920x1080 144Hz 5ms GTG'
         self.assertNotIn('GTG', nm._name_code(title, 'LG') or '')
 
+    def test_hyphenated_inch_sizes(self):  # C8
+        self.assertEqual(p('Asus ROG SWIFT PG32UDCM GEN3 - 32-INCH QD-OLED 4K 240HZ').size, 32.0)
+        self.assertEqual(p('Lenovo LOQ 24-10 IPS/23.8-inch/1920x1080/200Hz').size, 23.8)
+
     def test_four_digit_refresh_is_complete_and_bounded(self):
         self.assertEqual(p('LG 25G590B-B 24.5" FHD 1000Hz').hz, 1000)
         for token in ('10000Hz', '59.94Hz', '59,94Hz', '165HzModel'):

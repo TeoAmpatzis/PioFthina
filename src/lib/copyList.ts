@@ -6,6 +6,7 @@ import type { PsuListing } from '../types';
 import type { ResolvedLine } from './builderOffers';
 import { formatPrice, merchantName } from './format';
 import { tr, type Lang, type Text } from './i18n';
+import { psuEfficiency } from './psuProduct';
 import { SOURCES } from './sources';
 import { STEP_NAME } from './wizard';
 import { BUILDER as B } from '../ui/builderStrings';
@@ -13,7 +14,8 @@ import { BUILDER as B } from '../ui/builderStrings';
 /** A PSU's specs as its picker card shows them: watts, efficiency (or "no stated efficiency"), form, ATX 3.x, modular. */
 export function psuText(p: PsuListing, lang: Lang): string {
   const modular = p.modular && { Full: B.fullModular, Semi: B.semiModular, Non: B.nonModular }[p.modular];
-  return [`${p.watts} W`, p.efficiency ? `80+ ${p.efficiency}` : tr(lang, B.noEfficiency), p.formFactor, p.atx3 && 'ATX 3.x', modular && tr(lang, modular)]
+  const eff = psuEfficiency(p);
+  return [`${p.watts} W`, eff ? `80+ ${eff}` : tr(lang, B.noEfficiency), p.formFactor, p.atx3 && 'ATX 3.x', modular && tr(lang, modular)]
     .filter(Boolean)
     .join(' · ');
 }
@@ -27,8 +29,9 @@ export function lineTitle(r: ResolvedLine, lang: Lang): string {
   if (r.line === 'psu') {
     const p = r.offer as PsuListing;
     // The specs state the efficiency and the watts: not twice (D8, «… 600W Bronze · 600 W · 80+ Bronze»).
-    const tail = ` ${p.efficiency}`;
-    const bare = p.efficiency && r.model.chip.endsWith(tail) ? r.model.chip.slice(0, -tail.length) : r.model.chip;
+    const eff = psuEfficiency(p);
+    const tail = ` ${eff}`;
+    const bare = eff && r.model.chip.endsWith(tail) ? r.model.chip.slice(0, -tail.length) : r.model.chip;
     const name = bare.replace(new RegExp(` ${p.watts}W(?= |$)`), '');
     return `${name} · ${psuText(p, lang)}`;
   }

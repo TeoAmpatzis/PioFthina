@@ -166,6 +166,9 @@ def make_listing(
     )
 
 
+MIDI_WORD = re.compile(r"(?<![\w-])Midi?(?![A-Za-z0-9])", re.I)  # "Mid ATX", "Gaming Midi": only a case says it
+
+
 def settle(listings: list[dict]) -> None:
     """A title that names no size ("Άλλο") takes the one the model's other listings agree on; two sizes, and it stays unknown."""
     sizes: dict[str, set[str]] = {}
@@ -176,3 +179,5 @@ def settle(listings: list[dict]) -> None:
         known = sizes.get(names.model_key(l["chip"]), ())
         if l["size"] == "Άλλο" and len(known) == 1:
             l["size"] = next(iter(known))
+        elif l["size"] == "Άλλο" and MIDI_WORD.search(l.get("title", "")):
+            l["size"] = "Midi Tower"

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { chartLine, implausibleDips, isDipPrice, withoutDips } from '../../src/lib/dips';
+import { chartLine, implausibleDips, isDipPrice, untrustedPoints, withoutDips } from '../../src/lib/dips';
 import { allTimeLow } from '../../src/lib/data';
 import { listFile, reduceHistory } from '../../src/lib/derive';
 import { decodeHist } from '../../src/lib/columns';
@@ -49,6 +49,28 @@ describe('implausibleDips (C6)', () => {
     const t = Date.now();
     implausibleDips(pts);
     expect(Date.now() - t).toBeLessThan(1000);
+  });
+});
+
+describe('untrustedPoints: under a tenth of the median', () => {
+  const lows = (prices: number[]) => [...untrustedPoints(series(prices))].map((p) => p.min);
+  it('Pentium G4560 shape: the whole 17-day run at 3.71 € between ~66 € days', () => {
+    expect(lows([...flat(60, 66.5), ...flat(17, 3.71), ...flat(30, 66.5)])).toEqual(flat(17, 3.71));
+  });
+  it('Supermicro shape: 0.03 € between days that were already cheap (18 €), median 68.75 €', () => {
+    expect(lows([...flat(60, 68.75), ...flat(6, 18.25), 0.03, ...flat(6, 73), ...flat(20, 102)])).toContain(0.03);
+  });
+  it('keeps a real price rise (DDR5 64GB: 361 → 317 € in 2025, over 3000 € now)', () => {
+    expect(lows([...flat(12, 361), ...flat(10, 317), ...flat(20, 365), ...flat(20, 900), ...flat(70, 3285)])).toEqual([]);
+  });
+  it('keeps a run with nothing before it (DDR4 4GB: ~30 € until the cheap kit was sold out) or after it (today)', () => {
+    expect(lows([...flat(20, 30), ...flat(60, 617)])).toEqual([]);
+    expect(lows([...flat(60, 164), ...flat(4, 11.5)])).toEqual([]);
+  });
+  it('needs enough points, and leaves the marked glitches out of the median', () => {
+    expect(lows([100, 5, 100])).toEqual([]);
+    const pts = series([...flat(12, 100), 5, ...flat(3, 100)]).map((p) => (p.min === 5 ? { ...p, g: 1 as const } : p));
+    expect([...untrustedPoints(pts)].map((p) => p.min)).toEqual([5]);
   });
 });
 

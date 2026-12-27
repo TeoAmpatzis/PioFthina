@@ -351,6 +351,27 @@ def _fill_screens(rows: list[dict], parsed: dict[str, dict]) -> None:
             r["screenInch"] = sizes[0]
 
 
+RESOLUTION = re.compile(r"(?<!\d)(\d{3,4})\s*[x×]\s*(\d{3,4})(?!\d)")
+
+
+# e-shop.gr writes "VIVOBOOK 15.6 INTEL" with no inch mark; only sizes laptops come in, never before a unit.
+BARE_SCREEN = re.compile(r"(?<![\d.,x])(13\.[36]|14\.5|15\.[36]|16\.1|17\.3)(?![\d.]|\s*(?:gb|tb|kg|ghz|mm))", re.I)
+
+
+def _fix_sizes(rows: list[dict]) -> None:
+    """Impossible memory and storage fields. Fields only, after naming: names and addresses stay."""
+    for r in rows:
+        text, ssd = _fold(r.get("identityTitle") or r["title"]), r["ssdGB"]
+        if not r["screenInch"] and (m := BARE_SCREEN.search(text)):
+            r["screenInch"] = float(m.group(1))
+        if ssd == 4100:  # "4.1TB" is the 4TB drive
+            r["ssdGB"] = 4000
+        elif any(str(ssd) in pair for pair in RESOLUTION.findall(text)):  # "128GB SSD 1920 x 1080"
+            r["ramGB"], r["ssdGB"] = _memory(RESOLUTION.sub(" ", text))
+        elif ssd and ssd < 32 and (m := re.search(r"\bssd\s*(\d)\s*tb\b", text)):  # "/16GB/SSD 1TB": the 16GB is the RAM
+            r["ramGB"], r["ssdGB"] = r["ramGB"] or ssd, int(m.group(1)) * 1000
+
+
 def settle(listings: list[dict]) -> None:
     """Rebuild identities from the original titles before sharing, history and photo keys; repeat safely."""
     parsed: dict[str, dict] = {}
@@ -452,3 +473,4 @@ def settle(listings: list[dict]) -> None:
         for r in rows:
             r["chip"] = final
     _fill_screens(live, parsed)
+    _fix_sizes(live)

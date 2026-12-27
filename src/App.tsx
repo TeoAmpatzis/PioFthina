@@ -5,6 +5,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { tr, useLang, type Text } from './lib/i18n';
 import { listUrl } from './lib/columns';
+import { loadManifest } from './lib/manifest';
 import { afterFirstPaint } from './lib/paint';
 import { readGuide } from './lib/guideAddress';
 import { navigate, notifyUrl, useLinkNavigation, usePath, useQuery } from './lib/router';
@@ -113,14 +114,18 @@ function startFirstPage() {
   // A category page needs its list. A product page never loads it: ModelPage requests only the manifest and its
   // model chunk (the photo comes from the chunk), and the list would share a phone's slow link with them and with
   // the photo, the page's LCP element (step 4 gate: /case/<model> phone 87, 254 KB of data).
-  const data = first.kind === 'category' ? listUrl(first.cat) : null;
-  if (data) {
-    const l = document.createElement('link');
-    l.rel = 'preload';
-    l.as = 'fetch';
-    l.href = data;
-    l.crossOrigin = 'anonymous';
-    document.head.append(l);
+  // /monitor: index.html already preloads the plain list, and data.ts uses that one; a second preload would download it twice.
+  if (first.kind === 'category' && !document.querySelector(`link[rel="preload"][href="${listUrl(first.cat)}"]`)) {
+    // The same URL data.ts asks for (`?v=` of the shared manifest request), or the preload is a second download.
+    const preload = (builtAt?: string) => {
+      const l = document.createElement('link');
+      l.rel = 'preload';
+      l.as = 'fetch';
+      l.href = listUrl(first.cat, builtAt);
+      l.crossOrigin = 'anonymous';
+      document.head.append(l);
+    };
+    void loadManifest().then((m) => preload(m.builtAt), () => preload());
   }
   prefetchPath(location.pathname);
 }

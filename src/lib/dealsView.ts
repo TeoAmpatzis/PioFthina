@@ -5,7 +5,10 @@ import { CATEGORY_LIST } from './routes';
 
 export const MINS = [7, 15, 25, 35] as const;
 export type Min = (typeof MINS)[number];
-export type Kind = 'all' | 'confirmed' | 'declared';
+/** `alone`: our own drop that only one offer gives (`DealRow.alone`), neither confirmed nor declared. */
+export const KINDS = ['all', 'confirmed', 'alone', 'declared'] as const;
+export type Kind = (typeof KINDS)[number];
+const kindOf = (r: DealRow): Kind => (r.alone ? 'alone' : r.kind);
 /** V4 board sort: biggest drop in %, biggest drop in €, most recent (the deal's start day, confirmed rows), cheapest. */
 export const SORTS = ['pct', 'eur', 'new', 'cheap'] as const;
 export type Sort = (typeof SORTS)[number];
@@ -37,7 +40,7 @@ const ORDER: Record<Sort, (a: DealRow, b: DealRow) => number> = {
 export function filterDeals(rows: DealRow[], f: Partial<DealFilters> & Pick<DealFilters, 'min' | 'lowOnly' | 'twoSources' | 'kind'>): DealRow[] {
   const by = ORDER[f.sort ?? 'pct'];
   return rows
-    .filter((r) => r.pct >= f.min && dropEur(r) >= HOME_MIN_SAVING && (!f.lowOnly || r.low) && (!f.twoSources || r.sources >= 2) && (f.kind === 'all' || (r.kind === f.kind && !r.alone)) && (!f.noPro || !r.pro))
+    .filter((r) => r.pct >= f.min && dropEur(r) >= HOME_MIN_SAVING && (!f.lowOnly || r.low) && (!f.twoSources || r.sources >= 2) && (f.kind === 'all' || kindOf(r) === f.kind) && (!f.noPro || !r.pro))
     .sort((a, b) => by(a, b) || a.name.localeCompare(b.name));
 }
 
@@ -53,7 +56,7 @@ export function parseDealsQuery(search: string): DealsQuery {
     min: (MINS as readonly number[]).includes(min) ? (min as Min) : 7,
     lowOnly: q.get('low') === '1',
     twoSources: q.get('two') === '1',
-    kind: kind === 'confirmed' || kind === 'declared' ? kind : 'all',
+    kind: (KINDS as readonly string[]).includes(kind ?? '') ? (kind as Kind) : 'all',
     noPro: q.get('nopro') === '1',
     sort: (SORTS as readonly string[]).includes(sort ?? '') ? (sort as Sort) : 'pct',
   };

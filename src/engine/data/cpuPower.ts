@@ -208,6 +208,12 @@ export function cpuPowerRow(name: string): (CpuPowerRow & { watts: number }) | u
   return r?.watts == null ? undefined : { ...r, watts: r.watts };
 }
 
+/** The watts a cooler must be stated for: Intel's PL2, AMD's TDP × 1.35 (our margin; AMD states no PPT); null = no maker figure. */
+export function coolingNeed(name: string): number | null {
+  const row = cpuPowerRow(name);
+  return !row ? null : row.kind === 'TDP' ? row.watts * 1.35 : row.watts;
+}
+
 /** The builder's one-line figure; the shop's TDP only when the maker publishes none. */
 export function cpuWattsText(name: string, shopTdp: number | null | undefined): string | null {
   const { base, max } = cpuWatts(name);

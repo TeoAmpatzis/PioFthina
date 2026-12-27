@@ -83,6 +83,7 @@ export const DEALS = {
   lowOnly: { el: 'Μόνο νέα χαμηλά', en: 'New lows only' },
   twoSources: { el: 'Μόνο από 2+ πηγές', en: 'Only from 2+ sources' },
   noPro: { el: 'Χωρίς server', en: 'No server parts' },
+  kind: { el: 'Είδος', en: 'Kind' },
   sort: { el: 'Ταξινόμηση', en: 'Sort' },
   sortPct: { el: 'Μεγαλύτερη πτώση %', en: 'Biggest drop %' },
   sortEur: { el: 'Μεγαλύτερη πτώση σε €', en: 'Biggest drop in €' },

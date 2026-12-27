@@ -161,7 +161,7 @@ test('stale generated discount claims disappear and failed feed can retry', asyn
     builtAt: '2026-01-01T00:00:00Z', updatedAt: '2026-01-01T00:00:00Z', categories: [], builds: [], keyLabels: {}, demo: null,
     deals: [{ href: '/gpu/family', cat: 'gpu', name: 'Expired discount', source: 'skroutz', date: '2026-01-01', checkedAt: '2026-01-01T12:00:00Z', price: 80, median: 100, percent: 20, n: 20, pts: [100, 80], img: null }],
   };
-  await page.route('**/data/home.json', (route) => route.fulfill(failed ? { status: 503, body: '{}' } : { json: feed }));
+  await page.route('**/data/home.json*', (route) => route.fulfill(failed ? { status: 503, body: '{}' } : { json: feed }));
   await page.addInitScript(() => localStorage.setItem('lang', 'en'));
   await page.goto('/');
   await expect(page.getByRole('alert')).toContainText('Homepage data could not be loaded');
@@ -175,7 +175,7 @@ test('mobile delayed feed keeps the hero and the stats band where they settle', 
   await page.setViewportSize({ width: 360, height: 800 });
   let release!: () => void;
   const held = new Promise<void>((resolve) => { release = resolve; });
-  await page.route('**/data/home.json', async (route) => { await held; await route.fallback(); });
+  await page.route('**/data/home.json*', async (route) => { await held; await route.fallback(); });
   await page.goto('/');
   const stats = page.locator('.home-stats');
   await expect(stats).toBeVisible();

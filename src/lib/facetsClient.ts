@@ -4,7 +4,7 @@
 // wins: an older one resolves null at once and its answer is dropped. The page asks only after its first paint.
 import type { Category } from '../types';
 import { rulesOf } from './categoryRules';
-import { loadData, type CategoryData, type Filters } from './data';
+import { listUrlOf, loadData, type CategoryData, type Filters } from './data';
 import { facetPasses, optionsOf, shownListings, type FacetAnswer, type FacetCounts, type FacetRequest } from './facets';
 import { idle, runSliced, type Schedule } from './slices';
 
@@ -149,7 +149,7 @@ export function createFacetsClient({ makeWorker, loadMain = loadData, schedule =
           fallback(); // the worker failed, or answered with an error (e.g. another build's list file)
         });
         try {
-          w.postMessage({ id, cat, version, filters, hidden });
+          w.postMessage({ id, cat, version, url: listUrlOf(cat), filters, hidden });
         } catch {
           fail(); // e.g. a value that can't be cloned: the main thread counts
         }

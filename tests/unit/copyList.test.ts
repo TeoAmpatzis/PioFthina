@@ -55,6 +55,11 @@ describe('Copy list names the variant and the PSU maker + model (#27, task 12 re
     expect(copyListText([line], opts)).toContain(`— ${eur(119)} — Skroutz`);
   });
 
+  it('a listing without an efficiency shows the one its product has in the other shops, once, as its name does', () => {
+    const own = { ...psuRow, chip: 'Corsair RM850e 850W Gold', efficiency: null, productEfficiency: 'Gold' } as BaseListing;
+    expect(lineTitle(resolveLine('psu', model('x', 'Corsair RM850e 850W Gold', own), 1), 'en')).toMatch(/^Corsair RM850e · 850 W · 80\+ Gold · ATX/);
+  });
+
   it('the wattage is said once, also when the listing states no efficiency but its product has one', () => {
     const own = { ...psuRow, chip: 'Corsair RM850e 850W Gold', efficiency: null } as BaseListing;
     expect(lineTitle(resolveLine('psu', model('x', 'Corsair RM850e 850W Gold', own), 1), 'en')).toMatch(/^Corsair RM850e Gold · 850 W · no stated efficiency/);

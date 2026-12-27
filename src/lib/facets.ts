@@ -7,6 +7,7 @@
 
 import type { BaseListing, Category, DailyLow, Imported, ListFile, SourceName } from '../types';
 import type { CategoryRules, ExtraFilter } from './categoryRules';
+import { listUrl } from './columns';
 import { matchesGroup, rulesOf } from './categoryRules';
 import { decodeList, type CategoryData, type Filters, type Segment } from './data';
 import { defaultFilters } from './filtering';
@@ -144,6 +145,8 @@ export interface FacetRequest {
   cat: Category;
   /** The page's list file (`builtAt`): counts from another build would not match the page's rows. */
   version: string;
+  /** Where the page's list came from (data.listUrlOf); absent: the `version`'s URL. */
+  url?: string;
   filters: Filters;
   /** Pick mode: qualified keys of listings "Only compatible" hides; null = count every listing. */
   hidden: string[] | null;
@@ -167,14 +170,14 @@ interface Loaded {
  * `current` (the worker: is it still its category's newest request?) skips requests replaced while the file loaded.
  */
 export function createFacetHandler(
-  load: (cat: Category) => Promise<ListFile>,
+  load: (cat: Category, url: string) => Promise<ListFile>,
   current: (req: FacetRequest) => boolean = () => true,
 ): (req: FacetRequest) => Promise<FacetAnswer> {
   const cache = new Map<Category, Promise<Loaded>>();
-  const loaded = (cat: Category) => {
+  const loaded = (cat: Category, url: string) => {
     let p = cache.get(cat);
     if (!p) {
-      p = load(cat).then((file) => {
+      p = load(cat, url).then((file) => {
         const data = decodeList(file);
         return { data, options: optionsOf(rulesOf(cat), data.latest.listings) };
       });
@@ -185,7 +188,7 @@ export function createFacetHandler(
   };
   return async (req) => {
     try {
-      const { data, options } = await loaded(req.cat);
+      const { data, options } = await loaded(req.cat, req.url ?? listUrl(req.cat, req.version));
       if (!current(req)) return { id: req.id, ok: false, error: 'superseded' };
       if (data.builtAt !== req.version) {
         cache.delete(req.cat);

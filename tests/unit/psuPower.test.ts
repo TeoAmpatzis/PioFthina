@@ -50,6 +50,8 @@ describe('psuPower', () => {
     ['lianli|eg1200|1000|SFX|Gold', 'unchecked'], // the title of another model
     ['xilence|performancec|650|ATX|Standard', 'unchecked'],
     ['id:shopflix:SF-1', 'unchecked'],
+    ['supermicro|pws2k01pq|2000|ATX|Platinum', 'unchecked'], // its maker sells it for workstations and desktops
+    ['chieftec|smart|600|ATX|Standard', 'unchecked'], // "Smart" of another maker
     ['constructor|x|1|ATX|?', 'unchecked'],
   ])('%s: %s', (key, want) => {
     expect(kind(key)).toBe(want);
@@ -70,8 +72,27 @@ describe('psuPower', () => {
     expect(tr('en', p.text)).toMatch(figures);
     expect(blockedPsu(key)).toBe(true);
   });
+  // Keys as today's listings give them (public/data/psu/latest.json).
+  it.each([
+    ['Qoltec 1850W 80 Plus Platinum (50350)', 'Qoltec', 1850, 'Platinum', 1850],
+    ['Qoltec 1650W Full Wired 80 Plus Platinum (50342)', 'Qoltec', 1650, 'Platinum', 1650],
+    ['Qoltec 1600W Μαύρο Full Wired 80 Plus Gold (50147)', 'Qoltec', 1600, 'Gold', 1600],
+    ['Qoltec 50351 1600W', 'Qoltec', 1600, null, 1600],
+    ['Qoltec PCI-E Smart 1600W Full Wired', 'Qoltec', 1600, null, 1600],
+    ['QOLTEC SET PCI-E SMART 1600W + ATX SILENTLINE 350W POWER SUPPLY', 'Qoltec', 1600, null, 1600],
+    ['LC-Power LC1800 Mining Edition rev. 2.31 1800W Full Wired 80 Plus Gold', 'LC-Power', 1800, 'Gold', 1800],
+    ['1stCOOL Miner 1600 1600W Semi Modular 80 Plus Gold', '1stCOOL', 1600, 'Gold', null],
+    ['1stCOOL 1600W Μαύρο Semi Modular 80 Plus Gold (ECP-1600A-14-90)', '1stCOOL', 1600, 'Gold', null],
+  ])('mining / server supply %s: never proposed, the text says what is confirmed', (title, brand, watts, efficiency, makerWatts) => {
+    const key = psuProductKey({ id: 'x:1', title, brand, watts, efficiency, formFactor: 'ATX' });
+    const p = psuPower(key);
+    expect(blockedPsu(key)).toBe(true);
+    expect(p.watts).toBe(makerWatts);
+    expect(tr('en', p.text)).toMatch(makerWatts == null ? /^Probably meant for mining.*did not find/ : /^The manufacturer sells it for .*mining/);
+    expect(tr('el', p.text)).toMatch(makerWatts == null ? /^Μάλλον προορίζεται για mining.*Δεν βρήκαμε/ : /^Ο κατασκευαστής το προορίζει για .*mining/);
+  });
   it.each(['armaggeddon|voltronbronze235fx|470|ATX|Bronze', 'id:bestprice:2165372893', 'id:shopflix:SF-106978632', 'id:skroutz:54344986'])(
-    'no maker figure for %s: the label gives no number, never picked',
+    'no figure in the text for %s: the label gives no number, never picked',
     (key) => {
       expect(psuPower(key).kind).toBe('known');
       expect(tr('el', psuPower(key).text) + tr('en', psuPower(key).text)).not.toMatch(/\d/);

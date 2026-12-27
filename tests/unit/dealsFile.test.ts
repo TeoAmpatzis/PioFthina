@@ -26,6 +26,13 @@ describe('deals.json rows (dealRows)', () => {
     expect(dealRows(chunks({ ...entry, listings: [deal, other] }), at)[0]).not.toHaveProperty('alone');
   });
 
+  it('a deal at one price only stays however dear the next offer is (never as Confirmed); a workstation part still does not', () => {
+    const deal = { ...listing, dealPct: 20, dealRef: 100, dealAlone: true } as BaseListing;
+    const far = { ...listing, id: 'bestprice:1', source: 'bestprice', price: 280, dealAlone: true } as BaseListing;
+    expect(dealRows(chunks({ ...entry, listings: [deal, far] }), at)).toMatchObject([{ alone: true, pct: 20, ref: 100 }]);
+    expect(dealRows(chunks({ ...entry, listings: [{ ...deal, chip: 'RTX A2000' }, { ...far, chip: 'RTX A2000' }] }), at)).toEqual([]);
+  });
+
   it('without our deal, a drop the cheapest offer declares is a declared row with that percent', () => {
     const declared = { ...listing, source: 'bestprice', shopCount: 3, drop: 10 } as BaseListing;
     const [row] = dealRows(chunks({ ...entry, listings: [declared] }), at);

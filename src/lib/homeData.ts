@@ -1,5 +1,6 @@
 import type { Res } from '../engine/data/tiers';
 import type { BuilderUseKey, Category, SourceName } from '../types';
+import { loadVersioned } from './manifest';
 import type { Slot } from './slots';
 
 export interface HomeDeal {
@@ -74,9 +75,13 @@ export function dealIsFresh(deal: Pick<HomeDeal, 'date' | 'checkedAt'>, now = Da
 let pending: Promise<HomeFile> | undefined;
 /** Small post-paint feed. Failed requests are forgotten so Retry performs a real new request. */
 export function loadHome(): Promise<HomeFile> {
-  pending ??= fetch('/data/home.json').then(async (r) => {
-    if (!r.ok) throw new Error(`home.json: HTTP ${r.status}`);
-    return r.json() as Promise<HomeFile>;
-  }).catch((error: unknown) => { pending = undefined; throw error; });
+  pending ??= loadVersioned(
+    (v) => `/data/home.json${v ? `?v=${v}` : ''}`,
+    async (url) => {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`home.json: HTTP ${r.status}`);
+      return r.json() as Promise<HomeFile>;
+    },
+  ).catch((error: unknown) => { pending = undefined; throw error; });
   return pending;
 }

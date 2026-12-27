@@ -175,5 +175,20 @@ cards = [{"title": t, "partner": "Biostar", "chip": "RTX 3080", "vram": 10, "len
 main.share_fields(cards, ("lengthMm", "minPsu"), normalize.biostar_key)
 expect("Biostar part code joins the two shops", [(c["lengthMm"], c["minPsu"]) for c in cards], [(330.0, 750), (330.0, 750), (None, None)])
 
+# C5: a cooler no spec page covers takes the sockets its own shop titles name; a stated value is never touched.
+def cooler(chip, title, sockets=None):
+    return {"chip": chip, "title": title, "sockets": sockets}
+rows = [cooler("a", "Deepcool AK500 για Socket AM4/AM5/1200/115x/1700"), cooler("a", "Deepcool AK500 Digital"),
+        cooler("b", "NOCTUA NH-D12L FAN 1200-1700 RPM"), cooler("c", "Jonsbo CR-1200 Socket AM4"), cooler("d", "Krux AM4", "LGA1700"),
+        cooler("e", "Be Quiet Dark Rock Pro για Socket 1200 / 1700"), cooler("f", "Power Train Socket AM4")]
+specs.fill_sockets(rows, lambda l: l["chip"])
+want = "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851"
+got = [l["sockets"] for l in rows]
+glued = [cooler("g", "NOCTUA NH-D12L FAN FOR SOCKET 1155/1150/1700/2011/2066AM4/AM5"), cooler("h", "X Socket AM4 / LGA115x")]
+specs.fill_sockets(glued, lambda l: l["chip"])
+assert glued[0]["sockets"] == "AM4,AM5,LGA1150,LGA1155,LGA1700,LGA1851,LGA2011,LGA2066", glued[0]["sockets"]
+assert glued[1]["sockets"] == "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156", glued[1]["sockets"]
+assert got == [want, want, None, None, "LGA1700", None, None], got
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)
