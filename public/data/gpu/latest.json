@@ -347,9 +347,9 @@
    "scrapedAt": "2026-12-27T07:42:37+00:00",
    "lengthMm": null,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 505.82,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2159902806",
@@ -424,8 +424,8 @@
    "lengthMm": 249.0,
    "minPsu": 600,
    "shipping": 0.0,
-   "total": 344.99,
-   "merchant": "hardware-hub.gr"
+   "total": 349.74,
+   "merchant": "Best-offer"
   },
   {
    "id": "eshop:PER.245288",
@@ -594,9 +594,9 @@
    "scrapedAt": "2026-12-27T07:42:37+00:00",
    "lengthMm": 167.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 102.89,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "bestprice:2156609503",
@@ -1916,7 +1916,7 @@
    "lengthMm": 146.0,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 74.39,
+   "total": 74.28,
    "merchant": "hardware-hub.gr"
   },
   {
@@ -2430,9 +2430,9 @@
    "scrapedAt": "2026-12-27T07:42:37+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 78.32,
+   "merchant": "Laptop.bg"
   },
   {
    "id": "bestprice:2156840876",
@@ -4841,9 +4841,9 @@
    "scrapedAt": "2026-12-27T07:42:37+00:00",
    "lengthMm": 150.8,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 379.34,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-100132812",
@@ -5445,7 +5445,7 @@
    "lengthMm": 247.3,
    "minPsu": 550,
    "shipping": 0.0,
-   "total": 504.31,
+   "total": 500.44,
    "merchant": "Tech-Machine"
   },
   {
@@ -6329,7 +6329,7 @@
    "lengthMm": 270.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 552.21,
+   "total": 552.19,
    "merchant": "Tech-Machine"
   },
   {
@@ -17700,8 +17700,8 @@
    "lengthMm": 303.5,
    "minPsu": 850,
    "shipping": 0.0,
-   "total": 2032.78,
-   "merchant": "Megavison"
+   "total": 2032.79,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "skroutz:68122211",
@@ -22674,8 +22674,8 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 1461.03,
-   "merchant": "Techstores"
+   "total": 1460.03,
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-201926506",
@@ -25185,7 +25185,7 @@
    "lengthMm": null,
    "minPsu": 450,
    "shipping": 0.0,
-   "total": 137.06,
+   "total": 137.14,
    "merchant": "hardware-hub.gr"
   },
   {
@@ -29048,9 +29048,9 @@
    "scrapedAt": "2026-12-27T07:42:37+00:00",
    "lengthMm": 304.0,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 816.65,
+   "merchant": "Laptop.bg"
   },
   {
    "id": "eshop:PER.300315",
