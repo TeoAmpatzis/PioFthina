@@ -7,11 +7,35 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "public/data/**"
+    # Skip only files the site, its build and its tests never read; anything else (and any new file type) runs everything.
+    # A build step or test that starts reading a skipped file must re-include it here.
+    paths:
+      - "**"
+      - "!public/data/**"
+      - "!docs/**"
+      - "!*.md"
+      - "!scripts/checks/*.py"
+      - "!.github/workflows/**"
+      - ".github/workflows/ci.yml"
+      - "!scraper/**"
+      - "scraper/model_aliases.json"
+      - "scraper/category_ids.py"
+      - "scraper/categories.py"
   pull_request:
-    paths-ignore:
-      - "public/data/**"
+    # Skip only files the site, its build and its tests never read; anything else (and any new file type) runs everything.
+    # A build step or test that starts reading a skipped file must re-include it here.
+    paths:
+      - "**"
+      - "!public/data/**"
+      - "!docs/**"
+      - "!*.md"
+      - "!scripts/checks/*.py"
+      - "!.github/workflows/**"
+      - ".github/workflows/ci.yml"
+      - "!scraper/**"
+      - "scraper/model_aliases.json"
+      - "scraper/category_ids.py"
+      - "scraper/categories.py"
   schedule:
     - cron: "41 4 * * *"
   workflow_dispatch:
@@ -47,9 +71,20 @@ jobs:
       - run: npm run check
       - run: node --test scripts/checks/js-budget.test.mjs scripts/checks/freshness.test.mjs && node scripts/checks/js-budget.mjs
 
+  # The same tests as one job, split over 6 machines; builder-gate is the slowest spec and gets its own.
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        tests:
+          - "builder-gate"
+          - "--grep-invert=builder-gate.spec --shard=1/5"
+          - "--grep-invert=builder-gate.spec --shard=2/5"
+          - "--grep-invert=builder-gate.spec --shard=3/5"
+          - "--grep-invert=builder-gate.spec --shard=4/5"
+          - "--grep-invert=builder-gate.spec --shard=5/5"
     env:
       # The pinned data is an older commit than the live site, so comparing it with the live manifest ("more than 30% fewer") says nothing about the code; the scheduled run on live data keeps the full check.
       DATA_CHECK: ${{ github.event_name != 'schedule' && !inputs.live && 'off' || '' }}
@@ -63,7 +98,7 @@ jobs:
       - run: npm run ci:apply-data
         if: github.event_name != 'schedule' && !inputs.live
       - run: npx playwright install --with-deps chromium
-      - run: npm run e2e
+      - run: npm run e2e -- ${{ matrix.tests }}
 
   # Touch devices (iPhone, Pixel, iPad portrait and landscape): the same engine with their screen, pixel density, touch and
   # no hover, on a subset of the specs (playwright.config.ts, `npm run e2e:mobile`). One job per device, in parallel, so
