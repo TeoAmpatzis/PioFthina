@@ -2,7 +2,8 @@
 // category, always in the same order. A spec the data doesn't state is shown as "label —", never
 // skipped, so the order stays the same from row to row. Values are the most common across a model's
 // listings (as v1's builder takes them).
-import { tr, type Lang } from '../lib/i18n';
+import { cpuWatts } from '../engine/data/cpuPower';
+import { tr, type Lang, type Text } from '../lib/i18n';
 import { GROUP_NAMES, MOUSE_CONNECTION, mouseConnection, padSize, laptopCpuName } from '../lib/categoryRules';
 import { mostCommon } from '../lib/data';
 import { cpuThreads } from '../lib/cpuThreads';
@@ -42,8 +43,27 @@ export const clockOf = (lang: Lang, ls: CpuListing[]) => {
   const c = ls.length ? cpuClockGhz(ls.map((l) => l.title)) : null;
   return c == null ? null : `${c[0] === c[1] ? num(lang, c[0], 2) : `${num(lang, c[0], 2)}–${num(lang, c[1], 2)}`} GHz`;
 };
+const WATTS_LABEL = {
+  base: { el: 'Βασική ισχύς (TDP)', en: 'Base power (TDP)' },
+  max: { el: 'Μέγιστη ισχύς (turbo)', en: 'Max power (turbo)' },
+  shop: { el: 'TDP (από κατάστημα)', en: 'TDP (from shops)' },
+} satisfies Record<string, Text>;
+/** A CPU's base and max power, the maker's figures; the shops' TDP mixes the two, so it shows only when the maker's are unknown, under its own label. */
+export function cpuPowerSpecs(ls: CpuListing[]): { label: Text; watts: number | null }[] {
+  const { base, max } = cpuWatts(String(ls[0]?.chip));
+  return base == null && max == null
+    ? [{ label: WATTS_LABEL.shop, watts: pick(ls, (l) => l.tdp) ?? null }, { label: WATTS_LABEL.max, watts: null }]
+    : [{ label: WATTS_LABEL.base, watts: base }, { label: WATTS_LABEL.max, watts: max }];
+}
 export const w = (lang: Lang, el: string, en: string) => (lang === 'el' ? el : en);
 export const mm = (lang: Lang, n: number | null) => (n == null ? null : `${num(lang, n)} mm`);
+/** A cooler's sockets: the stated ones, then those only a shop title names (`socketsTitle`), marked as such. */
+export function coolerSocketList(ls: BaseListing[], lang: Lang, keep: (socket: string) => boolean = () => true): string | null {
+  const read = (f: (l: CoolerListing) => string | null | undefined) =>
+    (pick(ls as L<CoolerListing>, f) ?? '').split(',').map((x) => x.trim()).filter((x) => x && keep(x));
+  const titled = read((l) => l.socketsTitle).join(', ');
+  return [read((l) => l.sockets).join(', '), titled && `${w(lang, 'από τίτλο', 'from title')}: ${titled}`].filter(Boolean).join(' · ') || null;
+}
 /** "μήκος 300 mm": a labelled value, or null when unknown. */
 const labelled = (label: string, v: string | null) => (v == null ? null : `${label} ${v}`);
 
@@ -117,12 +137,11 @@ const SPECS: { [C in Category]: (ls: BaseListing[], lang: Lang) => Spec[] } = {
     const threads = threadsOf(ls, cores);
     const clock = clockOf(lang, ls);
     const igpu = pick(ls, (l) => l.igpu);
-    const tdp = pick(ls, (l) => l.tdp);
     return [
       { label: w(lang, 'πυρήνες', 'cores'), value: cores == null ? null : `${cores} ${w(lang, 'πυρήνες', 'cores')}${threads == null ? '' : ` / ${threads} ${w(lang, 'νήματα', 'threads')}`}` },
       { label: 'socket', value: pick(ls, (l) => l.socket) },
       { label: w(lang, 'γραφικά', 'graphics'), value: igpu == null ? null : igpu ? w(lang, 'με γραφικά', 'with graphics') : w(lang, 'χωρίς γραφικά', 'no graphics') },
-      { label: 'TDP', value: tdp == null ? null : `TDP ${tdp} W` },
+      ...cpuPowerSpecs(ls).map(({ label, watts }) => ({ label: tr(lang, label), value: labelled(tr(lang, label), watts == null ? null : `${watts} W`) })),
       { label: w(lang, 'ρολόι', 'clock'), value: clock },
     ];
   },
@@ -212,16 +231,13 @@ const SPECS: { [C in Category]: (ls: BaseListing[], lang: Lang) => Spec[] } = {
   cooler: (raw, lang) => {
     const ls = raw as L<CoolerListing>;
     const aio = pick(ls, (l) => l.type) === 'AIO';
-    const sockets = pick(ls, (l) => l.sockets)
-      ?.split(',')
-      .map((x) => x.trim())
-      .filter((x) => /^(AM5|AM4|LGA1851|LGA1700)$/.test(x));
+    const sockets = coolerSocketList(ls, lang, (x) => /^(AM5|AM4|LGA1851|LGA1700)$/.test(x));
     return [
       { label: w(lang, 'τύπος', 'type'), value: aio ? 'AIO' : w(lang, 'Αέρα', 'Air') },
       aio
         ? { label: w(lang, 'ψυγείο', 'radiator'), value: labelled(w(lang, 'ψυγείο', 'radiator'), mm(lang, pick(ls, (l) => l.radiator))) }
         : { label: w(lang, 'ύψος', 'height'), value: labelled(w(lang, 'ύψος', 'height'), mm(lang, pick(ls, (l) => l.heightMm))) },
-      { label: 'sockets', value: sockets?.length ? sockets.join(', ') : null },
+      { label: 'sockets', value: sockets },
     ];
   },
   monitor: (raw, lang) => {

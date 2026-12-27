@@ -1,3 +1,4 @@
+import { cpuWatts } from '../engine/data/cpuPower';
 import type { BaseListing, DailyLow, Imported } from '../types';
 import type { CategoryRules } from './categoryRules';
 import type { CategoryConfig } from './categories';
@@ -13,7 +14,7 @@ export interface CatalogueRecord<L extends BaseListing> extends CatalogueProduct
 /** Secondary ranges use only measurements present in the source contract. */
 export const RANGE_FIELDS = {
   gpu: { field: 'lengthMm', label: { el: 'Μήκος (mm)', en: 'Length (mm)' } },
-  cpu: { field: 'tdp', label: { el: 'TDP (W)', en: 'TDP (W)' } },
+  cpu: { field: 'tdp', label: { el: 'Βασική ισχύς, TDP (W)', en: 'Base power, TDP (W)' } },
   ram: { field: 'speed', label: { el: 'Ταχύτητα (MT/s)', en: 'Speed (MT/s)' } },
   storage: {
     field: 'capacity',
@@ -42,7 +43,8 @@ export const RANGE_UNITS: Record<string, string> = {
 export function numericValue(l: BaseListing, cat: string): number | null {
   const range = RANGE_FIELDS[cat as keyof typeof RANGE_FIELDS];
   if (!range) return null;
-  const value = (l as unknown as Record<string, unknown>)[range.field];
+  // A CPU: the maker's base power; the shops' TDP (base or turbo) only without it.
+  const value = (cat === 'cpu' ? cpuWatts(l.chip).base : null) ?? (l as unknown as Record<string, unknown>)[range.field];
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 /** Family ranking/history remain family evidence; every price/spec/source gate is listing-local. */

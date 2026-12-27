@@ -120,6 +120,10 @@ describe('rule 10: cooler supports the socket', () => {
     expect(status(10, [cpu({ socket: 'LGA1700' }), c])).toBe('pass');
     // a list of title sockets
     expect(status(10, [cpu({ socket: 'LGA1200' }), cooler({ sockets: 'AM5', socketsTitle: 'LGA1200,LGA1851' })])).toBe('unknown');
+    // no stated sockets at all: the title's socket still asks, naming it; a title never proves a socket is unsupported
+    const bare = cooler({ sockets: null, socketsTitle: 'AM4' });
+    expect(ruleResult(evaluate([am4, bare]), 10)!.message.en).toContain('AM4');
+    expect(status(10, [cpu({ socket: 'AM5' }), bare])).toBe('unknown');
   });
 });
 

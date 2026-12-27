@@ -20,7 +20,7 @@ import type {
   RamListing,
   StorageListing,
 } from '../types';
-import { clockOf, mm, pick, threadsOf, w, type L } from './specs';
+import { clockOf, coolerSocketList, cpuPowerSpecs, mm, pick, threadsOf, w, type L } from './specs';
 import { num } from './strings';
 
 // ---- The product page's full specs (step 4, task 9): the same fields as the spec line above, plus the ones the
@@ -179,7 +179,6 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
   },
   cpu: (raw, lang) => {
     const ls = raw as L<CpuListing>;
-    const tdp = pick(ls, (l) => l.tdp);
     const cores = pick(ls, (l) => l.cores);
     const threads = threadsOf(ls, cores);
     const clock = clockOf(lang, ls);
@@ -190,7 +189,7 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
       ['general', w(lang, 'Συσκευασία', 'Packaging'), pick(ls, (l) => l.packaging)],
       ['general', w(lang, 'Ενσωματωμένα γραφικά', 'Integrated graphics'), yesNo(lang, pick(ls, (l) => l.igpu))],
       ['general', w(lang, 'Ψύκτρα στο κουτί', 'Cooler in the box'), yesNo(lang, pick(ls, (l) => l.coolerIncluded))],
-      ['power', 'TDP', tdp == null ? null : `${num(lang, tdp)} W`],
+      ...cpuPowerSpecs(ls).map(({ label, watts }): Row => ['power', tr(lang, label), watts == null ? null : `${num(lang, watts)} W`]),
       ['connections', 'Socket', pick(ls, (l) => l.socket)],
     ];
   },
@@ -328,17 +327,14 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
   cooler: (raw, lang) => {
     const ls = raw as L<CoolerListing>;
     const aio = pick(ls, (l) => l.type) === 'AIO';
-    const sockets = pick(ls, (l) => l.sockets)
-      ?.split(',')
-      .map((x) => x.trim())
-      .filter(Boolean);
+    const sockets = coolerSocketList(ls, lang);
     return [
       ['general', w(lang, 'Τύπος', 'Type'), aio ? 'AIO' : w(lang, 'Αέρα', 'Air')],
       ['general', 'RGB', yesNo(lang, ls.some((l) => l.rgb))],
       aio
         ? ['dimensions', w(lang, 'Ψυγείο', 'Radiator'), mm(lang, pick(ls, (l) => l.radiator))]
         : ['dimensions', w(lang, 'Ύψος', 'Height'), mm(lang, pick(ls, (l) => l.heightMm))],
-      ['connections', 'Sockets', sockets?.length ? sockets.join(', ') : null],
+      ['connections', 'Sockets', sockets],
     ];
   },
   monitor: (raw, lang) => {

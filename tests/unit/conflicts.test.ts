@@ -171,9 +171,11 @@ describe('conflicts: rules on small inputs', () => {
     const e = lat([mk('a:1', { chip: 'A', size: 'SFF / Cube', maxBoard: 'ATX' })]);
     expect(conflicts('case', e, {}).conflicts[0].values).toEqual(['ATX in SFF / Cube']);
   });
-  it('G4: a cooler with no sockets field gets nothing', () => {
+  it('G4: a cooler with no sockets field keeps what its title names apart, never as `sockets` (QA C5)', () => {
     const a = lat([{ id: 'c:1', title: 'Cooler X AM4', chip: 'Cooler X', sockets: null }]);
-    expect(values(conflicts('cooler', a, {}).latest, 'cooler', 'coolerx', 'socketsTitle')).toEqual([undefined]);
+    const out = conflicts('cooler', a, {}).latest;
+    expect(values(out, 'cooler', 'coolerx', 'socketsTitle')).toEqual(['AM4']);
+    expect(values(out, 'cooler', 'coolerx', 'sockets')).toEqual([null]);
   });
 });
 

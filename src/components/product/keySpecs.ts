@@ -24,7 +24,7 @@ export const MIN_SPECS = 4;
  * page's group (its pills and row dot, labelled as the pills are), 'rgb' = whether a listing says RGB; only specs
  * the columns don't already show.
  * - gpu: VRAM, Memory + length, PSU ≥
- * - cpu: Cores, Socket + graphics, TDP, clock
+ * - cpu: Cores, Socket + graphics, base power, max power, clock
  * - mobo: Chipset, Socket, Size, Memory (four already)
  * - ram: Type (Desktop / Laptop), CL + memory type (DDR5…), kit, speed
  * - psu: Type + power, efficiency, cables
@@ -39,7 +39,7 @@ export const FILL: Record<Category, (number | 'group' | 'rgb')[]> = {
   laptops: [], // the table columns already carry screen, memory, storage, graphics and OS
   mousepad: [], // the table columns already carry size and dimensions
   gpu: [1, 2],
-  cpu: [2, 3, 4], // graphics, TDP, clock
+  cpu: [2, 3, 4, 5], // graphics, base power, max power, clock
   mobo: [],
   ram: ['group', 1, 2],
   psu: [0, 1, 2],

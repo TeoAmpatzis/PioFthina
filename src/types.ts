@@ -57,7 +57,8 @@ export interface CpuListing extends BaseListing {
   coolerIncluded?: boolean | null; // a cooler in the box; null = not stated
   /** Build time (src/engine/data/cpuBox.ts): the cooler the maker's page names for a Box CPU with one in the box. */
   boxCooler?: string | null;
-  tdp?: number | null; // W
+  /** W, as the shops state it: base for some Intel chips, turbo for others. Read engine/data/cpuPower.ts cpuWatts first. */
+  tdp?: number | null;
 }
 
 export interface MoboListing extends BaseListing {
