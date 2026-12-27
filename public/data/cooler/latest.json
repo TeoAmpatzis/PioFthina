@@ -13704,9 +13704,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,FM1,FM2,FM2+,LGA1200,LGA1700,LGA1800,LGA1851",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 93.5,
+   "merchant": "Techsupport"
   },
   {
    "id": "bestprice:2160173440",
@@ -23932,9 +23932,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
    "heightMm": 157.0,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 74.54,
+   "merchant": "Visionstudio"
   },
   {
    "id": "bestprice:2165255070",
@@ -25284,7 +25284,7 @@
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
    "heightMm": null,
    "shipping": 2.5,
-   "total": 65.31,
+   "total": 67.53,
    "merchant": "MG Manager"
   },
   {
@@ -26427,8 +26427,8 @@
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851,LGA2011,LGA2011-3,LGA2066",
    "heightMm": null,
    "shipping": 0.0,
-   "total": 94.42,
-   "merchant": "evomag"
+   "total": 95.2,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-103441131",
@@ -26578,9 +26578,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851,LGA2011,LGA2011-3,LGA2066",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 117.07,
+   "merchant": "ForIT"
   },
   {
    "id": "bestprice:2160172044",
@@ -28862,9 +28862,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 73.05,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-103315942",
@@ -29397,7 +29397,7 @@
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1366,LGA1700,LGA1851,LGA2011,LGA2011-3,LGA2066",
    "heightMm": null,
    "shipping": 4.0,
-   "total": 111.35,
+   "total": 111.52,
    "merchant": "Ovolt"
   },
   {
@@ -33509,8 +33509,8 @@
    "sockets": "AM4,AM5,LGA1200,LGA1700,LGA1851",
    "heightMm": null,
    "shipping": 0.0,
-   "total": 126.87,
-   "merchant": "Gplay"
+   "total": 132.5,
+   "merchant": "Techsupport"
   },
   {
    "id": "shopflix:SF-100433599",
@@ -34265,9 +34265,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 74.32,
+   "merchant": "evomag"
   },
   {
    "id": "skroutz:66083419",
@@ -35234,9 +35234,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1366",
    "heightMm": 160.0,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 33.49,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:18073736",
@@ -35253,9 +35253,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,LGA1150,LGA1151,LGA1155,LGA1156,LGA1366,LGA775",
    "heightMm": 65.0,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 20.85,
+   "merchant": "ForIT"
   },
   {
    "id": "bestprice:2155446625",
@@ -35880,9 +35880,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM3,AM3+,AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1366,LGA1700,LGA1800,LGA1851,LGA775",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 92.04,
+   "merchant": "evomag"
   },
   {
    "id": "bestprice:2157756798",
@@ -36146,9 +36146,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "LGA4677",
    "heightMm": 64.0,
-   "shipping": 2.5,
-   "total": 84.94,
-   "merchant": "ForIT"
+   "shipping": 0.0,
+   "total": 94.34,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-105915627",
@@ -36773,9 +36773,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,FM2+,LGA1150,LGA1151,LGA1155,LGA1156,LGA775",
    "heightMm": 158.0,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 50.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-203059535",
@@ -37210,9 +37210,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
    "heightMm": 157.0,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 30.4,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-203484068",
@@ -37267,9 +37267,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,FM2+,LGA1150,LGA1151,LGA1155,LGA1156,LGA775",
    "heightMm": 165.0,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 117.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-203546846",
@@ -37856,9 +37856,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM2,AM2+,AM3,AM3+,FM1,FM2+,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1366,LGA2011,LGA2011-3,LGA775",
    "heightMm": 134.0,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 185.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-103272321",
@@ -38446,7 +38446,7 @@
    "sockets": "AM4,AM5,LGA1200,LGA1366,LGA1700,LGA1851,LGA2011",
    "heightMm": null,
    "shipping": 0.0,
-   "total": 209.21,
+   "total": 207.33,
    "merchant": "Visionstudio"
   },
   {
@@ -41678,8 +41678,8 @@
    "sockets": "AM4,AM5,LGA1700,LGA1851",
    "heightMm": null,
    "shipping": 0.0,
-   "total": 278.26,
-   "merchant": "Visionstudio"
+   "total": 287.27,
+   "merchant": "PIC Computer"
   },
   {
    "id": "shopflix:SF-202764029",
@@ -42304,9 +42304,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1700,LGA1851",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 287.27,
+   "merchant": "PIC Computer"
   },
   {
    "id": "bestprice:2160077754",
@@ -42475,9 +42475,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1700,LGA1851",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 223.14,
+   "merchant": "Eurosupplies"
   },
   {
    "id": "bestprice:2163449858",
@@ -42627,9 +42627,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1700,LGA1851",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 240.68,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-104051608",
@@ -43007,9 +43007,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1200,LGA1366,LGA1700,LGA1851",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 46.4,
+   "merchant": "Getters"
   },
   {
    "id": "skroutz:69549416",
@@ -43026,9 +43026,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1200,LGA1366,LGA1700,LGA1851",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 42.4,
+   "merchant": "Getters"
   },
   {
    "id": "skroutz:69820746",
@@ -43045,9 +43045,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": null,
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 300.9,
+   "merchant": "Getters"
   },
   {
    "id": "plaisio:4843924",
@@ -43271,9 +43271,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1700,LGA1851",
    "heightMm": 152.0,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 30.5,
+   "merchant": "Gaming Parts"
   },
   {
    "id": "skroutz:62468570",
@@ -44127,9 +44127,9 @@
    "drop": 18,
    "sockets": "AM4,AM5,LGA1700,LGA1851",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 118.67,
+   "merchant": "Visionstudio"
   },
   {
    "id": "skroutz:70066541",
@@ -46218,9 +46218,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM3,AM3+,AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851,LGA2011-3,LGA2066",
    "heightMm": null,
-   "shipping": 2.5,
-   "total": 85.7,
-   "merchant": "PriveShop"
+   "shipping": 0.0,
+   "total": 90.37,
+   "merchant": "Globi"
   },
   {
    "id": "bestprice:2163331400",
@@ -47397,9 +47397,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM5",
    "heightMm": null,
-   "shipping": 0.0,
-   "total": 141.19,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 157.52,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-200123659",
@@ -47455,7 +47455,7 @@
    "sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,FM2+,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1366,LGA1700,LGA1851,LGA2011,LGA2011-3,LGA2066",
    "heightMm": null,
    "shipping": 4.0,
-   "total": 142.93,
+   "total": 143.16,
    "merchant": "Ovolt"
   },
   {
@@ -47549,9 +47549,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851,TR4",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 156.64,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-18047923",
@@ -48443,9 +48443,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 348.41,
+   "merchant": "E-gate"
   },
   {
    "id": "skroutz:58328878",
@@ -48994,9 +48994,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 149.08,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:60799862",
@@ -53277,9 +53277,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
    "heightMm": 156.7,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 26.47,
+   "merchant": "Visionstudio"
   },
   {
    "id": "skroutz:71176312",
@@ -54056,9 +54056,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": null,
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 105.83,
+   "merchant": "Visionstudio"
   },
   {
    "id": "skroutz:71277931",
@@ -55500,9 +55500,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM5",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 43.49,
+   "merchant": "E-gate"
   },
   {
    "id": "skroutz:69820933",
@@ -55634,9 +55634,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM3,AM3+,AM5,FM1,FM2,FM2+,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851,LGA2011",
    "heightMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 59.95,
+   "merchant": "Shoplando"
   },
   {
    "id": "skroutz:69624735",
@@ -55767,9 +55767,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM5,LGA1700,LGA1851",
    "heightMm": 170.0,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 29.67,
+   "merchant": "Shoplando"
   },
   {
    "id": "shopflix:SF-106282404",
@@ -57086,9 +57086,9 @@
    "scrapedAt": "2026-12-27T21:40:01+00:00",
    "sockets": "AM3,AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
    "heightMm": 157.0,
-   "shipping": 5.0,
-   "total": 25.7,
-   "merchant": "Dexter"
+   "shipping": 2.5,
+   "total": 26.4,
+   "merchant": "Tetrabyte"
   },
   {
    "id": "shopflix:SF-105871798",

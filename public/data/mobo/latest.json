@@ -6248,9 +6248,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 185.65,
+   "merchant": "Eshopexpress"
   },
   {
    "id": "bestprice:2159625300",
@@ -24815,9 +24815,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 139.99,
+   "merchant": "Best-offer"
   },
   {
    "id": "skroutz:69471230",
@@ -26239,7 +26239,7 @@
    "rgbHeader": null,
    "clearCmos": null,
    "shipping": 2.5,
-   "total": 445.89,
+   "total": 445.19,
    "merchant": "Ovolt"
   },
   {
@@ -32708,9 +32708,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 75.79,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-00061231",
@@ -62030,7 +62030,7 @@
    "rgbHeader": null,
    "clearCmos": null,
    "shipping": 2.5,
-   "total": 51.2,
+   "total": 50.9,
    "merchant": "Techhive"
   },
   {
@@ -63622,8 +63622,8 @@
    "rgbHeader": null,
    "clearCmos": null,
    "shipping": 3.5,
-   "total": 80.17,
-   "merchant": "E-gate"
+   "total": 86.4,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2157925178",
@@ -65809,7 +65809,7 @@
    "rgbHeader": null,
    "clearCmos": null,
    "shipping": 2.5,
-   "total": 90.4,
+   "total": 90.41,
    "merchant": "evomag"
   },
   {
@@ -72192,9 +72192,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 116.61,
+   "merchant": "evomag"
   },
   {
    "id": "plaisio:4823672",
@@ -72362,8 +72362,8 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 126.07,
-   "merchant": "PIC Computer"
+   "total": 131.48,
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-100379956",
@@ -73050,7 +73050,7 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 132.15,
+   "total": 132.87,
    "merchant": "Best-offer"
   },
   {
@@ -74383,8 +74383,8 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 102.9,
-   "merchant": "ForIT"
+   "total": 104.72,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-105928509",
@@ -75152,8 +75152,8 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 2.5,
-   "total": 75.4,
-   "merchant": "Megavison"
+   "total": 75.41,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-106659725",
@@ -76484,9 +76484,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 111.71,
+   "merchant": "Gplay"
   },
   {
    "id": "bestprice:2163790037",
@@ -76872,9 +76872,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": 5.0,
-   "total": 119.89,
-   "merchant": "Dexter"
+   "shipping": 0.0,
+   "total": 124.42,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-105321214",
@@ -79653,9 +79653,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 233.86,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-105219179",
@@ -81916,7 +81916,7 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 225.0,
+   "total": 226.0,
    "merchant": "Techsupport"
   },
   {
@@ -82509,8 +82509,8 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 184.39,
-   "merchant": "hardware-hub.gr"
+   "total": 183.66,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-104839247",
@@ -83615,9 +83615,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": 5.0,
-   "total": 118.49,
-   "merchant": "Dexter"
+   "shipping": 0.0,
+   "total": 122.79,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-105165658",
@@ -84126,8 +84126,8 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 182.91,
-   "merchant": "Visionstudio"
+   "total": 188.0,
+   "merchant": "Computer-data"
   },
   {
    "id": "plaisio:4695879",
@@ -84466,9 +84466,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": 3.0,
-   "total": 113.08,
-   "merchant": "My24shop"
+   "shipping": 0.0,
+   "total": 128.0,
+   "merchant": "Intecs"
   },
   {
    "id": "plaisio:4695917",
@@ -87117,8 +87117,8 @@
    "rgbHeader": null,
    "clearCmos": null,
    "shipping": 2.5,
-   "total": 53.9,
-   "merchant": "PriveShop"
+   "total": 67.6,
+   "merchant": "evomag"
   },
   {
    "id": "eshop:PER.261192",
@@ -87633,7 +87633,7 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 2.5,
-   "total": 77.09,
+   "total": 76.59,
    "merchant": "hardware-hub.gr"
   },
   {
@@ -88484,7 +88484,7 @@
    "rgbHeader": null,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 94.18,
+   "total": 94.27,
    "merchant": "hardware-hub.gr"
   },
   {
@@ -90789,9 +90789,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 264.58,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-104762385",
@@ -90876,7 +90876,7 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 271.25,
+   "total": 271.18,
    "merchant": "Best-offer"
   },
   {
@@ -91984,9 +91984,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 235.72,
+   "merchant": "Smart PC"
   },
   {
    "id": "shopflix:SF-104762387",
@@ -100001,9 +100001,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 159.3,
+   "merchant": "MG Manager"
   },
   {
    "id": "bestprice:2156193903",
@@ -102518,8 +102518,8 @@
    "rgbHeader": true,
    "clearCmos": true,
    "shipping": 0.0,
-   "total": 175.81,
-   "merchant": "Laptop.bg"
+   "total": 180.75,
+   "merchant": "Visionstudio"
   },
   {
    "id": "plaisio:4686195",
@@ -103114,8 +103114,8 @@
    "rgbHeader": true,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 163.83,
-   "merchant": "My24shop"
+   "total": 181.64,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-203701229",
@@ -103285,9 +103285,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": 5.0,
-   "total": 184.65,
-   "merchant": "Dexter"
+   "shipping": 0.0,
+   "total": 192.9,
+   "merchant": "TWO DOTS"
   },
   {
    "id": "bestprice:2158207821",
@@ -104013,9 +104013,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": 5.0,
-   "total": 297.0,
-   "merchant": "Dexter"
+   "shipping": 0.0,
+   "total": 327.44,
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-105218505",
@@ -104956,9 +104956,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": 7.0,
-   "total": 356.82,
-   "merchant": "Dexter"
+   "shipping": 0.0,
+   "total": 361.5,
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-105141540",
@@ -106204,9 +106204,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 284.38,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-104801505",
@@ -107321,8 +107321,8 @@
    "rgbHeader": true,
    "clearCmos": true,
    "shipping": 0.0,
-   "total": 325.47,
-   "merchant": "Best-offer"
+   "total": 325.6,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-104769902",
@@ -110737,9 +110737,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 130.31,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "bestprice:2164689036",
@@ -118736,9 +118736,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 755.6,
+   "merchant": "Techstores"
   },
   {
    "id": "skroutz:54780220",
@@ -119598,7 +119598,7 @@
    "rgbHeader": null,
    "clearCmos": null,
    "shipping": 2.5,
-   "total": 859.41,
+   "total": 858.04,
    "merchant": "Ovolt"
   },
   {

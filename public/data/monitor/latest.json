@@ -126731,9 +126731,9 @@
    "revision": null,
    "scrapedAt": "2026-12-27T14:20:09+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 16.0,
+   "total": 168.25,
+   "merchant": "MobileHub",
    "gtin": "0199272056171",
    "pgSize": 27.0,
    "pgWidth": 1920,
@@ -130673,9 +130673,9 @@
    "revision": null,
    "scrapedAt": "2026-12-27T14:20:09+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 5.0,
+   "total": 146.62,
+   "merchant": "Easytechnology",
    "pgSize": 21.5,
    "pgWidth": 1920,
    "pgHeight": 1080,
@@ -131302,9 +131302,9 @@
    "revision": null,
    "scrapedAt": "2026-12-27T14:20:09+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 0.0,
+   "total": 159.0,
+   "merchant": "e-Lenovo.gr",
    "pgSize": 23.8,
    "pgWidth": 1920,
    "pgHeight": 1080,
@@ -135946,9 +135946,9 @@
    "revision": null,
    "scrapedAt": "2026-12-27T14:20:09+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 7.0,
+   "total": 373.0,
+   "merchant": "MrCheap",
    "gtin": "4711377304450",
    "pgSize": 26.5,
    "pgWidth": 2560,
@@ -138539,9 +138539,9 @@
    "revision": null,
    "scrapedAt": "2026-12-27T14:20:09+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 10.0,
+   "total": 723.04,
+   "merchant": "eCosmos",
    "gtin": "4711377160780",
    "pgSize": 31.5,
    "pgWidth": 3840,
@@ -141686,9 +141686,9 @@
    "revision": null,
    "scrapedAt": "2026-12-27T14:20:09+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 18.0,
+   "total": 247.39,
+   "merchant": "MobileHub",
    "gtin": "4711377018487",
    "pgSize": 31.5,
    "pgWidth": 1920,
@@ -147568,9 +147568,9 @@
    "revision": null,
    "scrapedAt": "2026-12-27T14:20:09+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 4.9,
+   "total": 103.9,
+   "merchant": "Toner Refill",
    "pgSize": 22.0,
    "pgWidth": 1680,
    "pgHeight": 1050,
@@ -154673,9 +154673,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 14.2,
+   "total": 154.73,
+   "merchant": "Buychoice"
   },
   {
    "id": "shopflix:SF-12987681",
@@ -154761,9 +154761,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 18.0,
+   "total": 183.62,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:42894222",
@@ -154914,9 +154914,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 258.9,
+   "merchant": "Mg Manager"
   },
   {
    "id": "shopflix:SF-13023426",
@@ -154983,9 +154983,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 706.5,
+   "merchant": "t-Support"
   },
   {
    "id": "bestprice:2156360910",
@@ -155139,9 +155139,9 @@
    ],
    "pgEnergy": "A",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 18.0,
+   "total": 396.28,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-11767215",
@@ -155208,9 +155208,9 @@
    ],
    "pgEnergy": "G",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 24.0,
+   "total": 437.16,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-00071261",
@@ -155296,9 +155296,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 13.0,
+   "total": 268.71,
+   "merchant": "Buychoice"
   },
   {
    "id": "shopflix:SF-106131908",
@@ -155382,9 +155382,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 359.5,
+   "merchant": "t-Support"
   },
   {
    "id": "skroutz:58350428",
@@ -155474,9 +155474,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 22.0,
+   "total": 402.16,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-102770190",
@@ -155646,9 +155646,9 @@
    ],
    "pgEnergy": "B",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 270.78,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:58350360",
@@ -155804,9 +155804,9 @@
    ],
    "pgEnergy": "C",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 16.0,
+   "total": 143.8,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-203614647",
@@ -155952,9 +155952,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 18.0,
+   "total": 176.96,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-201040882",
@@ -156197,9 +156197,9 @@
    "gtin": "8721038008708",
    "pgSize": 27.0,
    "pgPanel": "IPS",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 8.2,
+   "total": 257.69,
+   "merchant": "e-Gate"
   },
   {
    "id": "bestprice:2162794666",
@@ -156247,9 +156247,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 242.82,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2164571528",
@@ -156298,9 +156298,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 350.33,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-200096348",
@@ -156369,9 +156369,9 @@
    ],
    "pgEnergy": "C",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 328.21,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:61987123",
@@ -156438,9 +156438,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 22.0,
+   "total": 481.25,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:59715485",
@@ -156982,9 +156982,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 9.92,
+   "total": 182.59,
+   "merchant": "ThinkScreen"
   },
   {
    "id": "skroutz:57284499",
@@ -157176,9 +157176,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 280.0,
+   "merchant": "t-Support"
   },
   {
    "id": "skroutz:55759487",
@@ -157310,9 +157310,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 205.26,
+   "merchant": "AsisNet"
   },
   {
    "id": "bestprice:2157795392",
@@ -157359,9 +157359,9 @@
    ],
    "pgEnergy": "G",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 309.5,
+   "merchant": "AsisNet"
   },
   {
    "id": "skroutz:37309715",
@@ -157445,9 +157445,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 18.6,
+   "total": 105.5,
+   "merchant": "Syncom"
   },
   {
    "id": "eshop:PER.290519",
@@ -157793,9 +157793,9 @@
     "HDMI",
     "DisplayPort"
    ],
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 142.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-203555728",
@@ -157842,9 +157842,9 @@
    "pgPanel": "VA",
    "pgHdr": true,
    "pgCurved": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 191.0,
+   "merchant": "UniMax"
   },
   {
    "id": "bestprice:2163342568",
@@ -157893,9 +157893,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 1097.56,
+   "merchant": "e-Gate"
   },
   {
    "id": "skroutz:45819885",
@@ -158044,9 +158044,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 486.9,
+   "merchant": "Mg Manager"
   },
   {
    "id": "skroutz:39203925",
@@ -158266,9 +158266,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 306.99,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:34160254",
@@ -158389,9 +158389,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 163.74,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:55701038",
@@ -158452,9 +158452,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 22.0,
+   "total": 181.64,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-105163551",
@@ -158733,9 +158733,9 @@
    ],
    "pgEnergy": "G",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 216.0,
+   "merchant": "EasyOffers"
   },
   {
    "id": "skroutz:56882446",
@@ -159248,9 +159248,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 199.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "bestprice:2163079311",
@@ -159294,9 +159294,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 232.0,
+   "merchant": "UniMax"
   },
   {
    "id": "bestprice:2162795929",
@@ -159342,9 +159342,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 315.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-202605869",
@@ -159405,9 +159405,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 18.0,
+   "total": 190.38,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:68618557",
@@ -159495,9 +159495,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 18.0,
+   "total": 387.87,
+   "merchant": "BeQ.gr"
   },
   {
    "id": "bestprice:2163716682",
@@ -159652,9 +159652,9 @@
    ],
    "pgEnergy": "G",
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 22.0,
+   "total": 513.07,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-105327161",
@@ -159952,9 +159952,9 @@
    ],
    "pgEnergy": "G",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 18.0,
+   "total": 428.74,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:26385430",
@@ -160038,9 +160038,9 @@
    ],
    "pgEnergy": "G",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 14.0,
+   "total": 343.21,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-12222122",
@@ -160127,9 +160127,9 @@
    ],
    "pgEnergy": "G",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 32.0,
+   "total": 691.63,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:26875565",
@@ -160236,9 +160236,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 32.0,
+   "total": 360.3,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-200310960",
@@ -160305,9 +160305,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 34.0,
+   "total": 391.6,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-105678920",
@@ -160393,9 +160393,9 @@
    ],
    "pgEnergy": "C",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 28.0,
+   "total": 252.26,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-201115759",
@@ -160482,9 +160482,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 15.0,
+   "total": 427.0,
+   "merchant": "PcLoot"
   },
   {
    "id": "bestprice:2164082281",
@@ -160532,9 +160532,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 28.0,
+   "total": 444.5,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2159814249",
@@ -160664,9 +160664,9 @@
    ],
    "pgEnergy": "G",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 173.95,
+   "merchant": "Etd"
   },
   {
    "id": "skroutz:51074741",
@@ -160749,9 +160749,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 199.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-203509178",
@@ -160923,9 +160923,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 329.79,
+   "merchant": "eCosmos"
   },
   {
    "id": "shopflix:SF-19363826",
@@ -161010,9 +161010,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 24.0,
+   "total": 258.2,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:57932585",

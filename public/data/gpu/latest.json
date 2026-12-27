@@ -16129,9 +16129,9 @@
    "scrapedAt": "2026-12-27T21:31:09+00:00",
    "lengthMm": 303.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1695.4,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "bestprice:2160396061",

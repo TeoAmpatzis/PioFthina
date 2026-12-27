@@ -13599,9 +13599,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-27T21:35:57+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 266.53,
+   "merchant": "Best-offer"
   },
   {
    "id": "eshop:PER.274517",
@@ -18056,9 +18056,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-27T21:35:57+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 953.56,
+   "merchant": "Gplay"
   },
   {
    "id": "eshop:PER.666356",
@@ -19022,9 +19022,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-27T21:35:57+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 87.4,
+   "merchant": "Getters"
   },
   {
    "id": "skroutz:50450853",
@@ -54012,9 +54012,9 @@
    "formFactor": "SFX",
    "scrapedAt": "2026-12-27T21:35:57+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 111.49,
+   "merchant": "Visionstudio"
   },
   {
    "id": "bestprice:2163359108",
@@ -64073,9 +64073,9 @@
    "formFactor": "SFX",
    "scrapedAt": "2026-12-27T21:35:57+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 116.5,
+   "merchant": "The Console Club"
   },
   {
    "id": "eshop:PER.261182",
