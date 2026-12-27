@@ -410,7 +410,7 @@ export const PRIVACY: InfoPageContent = {
         { el: 'Δεν τηρούνται λογαριασμοί χρηστών ούτε κωδικοί πρόσβασης.', en: 'No user accounts or passwords are kept.' },
         { el: 'Δεν υπάρχουν φόρμες· η επικοινωνία γίνεται μέσω ηλεκτρονικού ταχυδρομείου.', en: 'There are no forms; communication takes place by email.' },
         { el: 'Δεν χρησιμοποιούνται cookies για στατιστικούς ή διαφημιστικούς σκοπούς.', en: 'No cookies are used for statistical or advertising purposes.' },
-        { el: 'Δεν χρησιμοποιούνται Google Analytics, Facebook Pixel ή παρόμοια εργαλεία.', en: 'No Google Analytics, Facebook Pixel or similar tools are used.' },
+        { el: 'Δεν χρησιμοποιούνται Google Analytics, Facebook Pixel ή εργαλεία διαφημιστικής παρακολούθησης.', en: 'No Google Analytics, Facebook Pixel or advertising tracking tools are used.' },
         { el: 'Δεν ζητούνται όνομα, διεύθυνση ηλεκτρονικού ταχυδρομείου ή τοποθεσία και δεν πωλούνται δεδομένα σε τρίτους.', en: 'No name, email address or location is requested, and no data is sold to third parties.' },
       ],
     },
@@ -433,8 +433,8 @@ export const PRIVACY: InfoPageContent = {
         },
       ],
       note: {
-        el: 'Οι γραμματοσειρές και τα αρχεία του ιστότοπου, εκτός από τις φωτογραφίες προϊόντων, φορτώνονται από τη διεύθυνση του ιστότοπου και όχι από τρίτους (Google, καταστήματα). Τα καταστήματα δεν λαμβάνουν πληροφορίες για τις σελίδες που επισκέπτεται ο χρήστης.',
-        en: 'The fonts and files of the website, except the product photographs, are loaded from the address of the website and not from third parties (Google, shops). The shops do not receive information about the pages the user visits.',
+        el: 'Οι γραμματοσειρές και τα αρχεία του ιστότοπου, εκτός από τις φωτογραφίες προϊόντων και το script στατιστικών της Cloudflare, φορτώνονται από τη διεύθυνση του ιστότοπου και όχι από τρίτους (Google, καταστήματα). Τα καταστήματα δεν λαμβάνουν πληροφορίες για τις σελίδες που επισκέπτεται ο χρήστης.',
+        en: 'The fonts and files of the website, except the product photographs and the Cloudflare statistics script, are loaded from the address of the website and not from third parties (Google, shops). The shops do not receive information about the pages the user visits.',
       },
     },
     {
@@ -486,8 +486,8 @@ export const PRIVACY: InfoPageContent = {
       heading: { el: 'Στατιστικά επισκεψιμότητας', en: 'Visitor statistics' },
       paragraphs: [
         {
-          el: 'Προς το παρόν δεν χρησιμοποιούνται εργαλεία στατιστικών (analytics). Αν προστεθούν, αυτή η ενότητα θα ενημερωθεί με το εργαλείο, τα δεδομένα που συλλέγει, τη νομική βάση και τον τρόπο συγκατάθεσης, πριν ενεργοποιηθούν.',
-          en: 'No analytics tools are used at the moment. If they are added, this section will be updated with the tool, the data it collects, the legal basis and how consent works, before they are switched on.',
+          el: '**Cloudflare Web Analytics (Cloudflare, Inc.)**: μετρά τις επισκέψεις συγκεντρωτικά. Συλλέγει τη διεύθυνση της σελίδας, τη σελίδα προέλευσης, τον τύπο προγράμματος περιήγησης και συσκευής, τη χώρα και τους χρόνους φόρτωσης. Δεν χρησιμοποιεί cookies ούτε localStorage και δεν παρακολουθεί τους επισκέπτες από επίσκεψη σε επίσκεψη. Νομική βάση: έννομο συμφέρον (άρθρο 6 παρ. 1 στοιχ. στ΄ ΓΚΠΔ). Μπορείτε να αντιταχθείτε γράφοντας στο email επικοινωνίας.',
+          en: '**Cloudflare Web Analytics (Cloudflare, Inc.)**: measures visits in aggregate. It collects the page address, the referring page, the type of browser and device, the country and load times. It uses neither cookies nor localStorage and does not track visitors from one visit to the next. Legal basis: legitimate interest (Art. 6(1)(f) GDPR). You may object by writing to the contact email.',
         },
       ],
     },
