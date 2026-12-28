@@ -34,6 +34,12 @@ export function autoFor(file: AutoFile, use: UseKey, budget: number): { kind: 'b
   return { kind: 'build', build: { parts, prices, fanQty: b[0], total: total(b, n) } };
 }
 
+/** Whether a bigger budget would propose nothing else: the build is the one at the grid's top (D16). */
+export function isStrongest(file: AutoFile, use: UseKey, b: AutoChoice): boolean {
+  const top = autoFor(file, use, file.grid.to);
+  return top.kind === 'build' && file.slots.every((s) => top.build.parts[s] === b.parts[s]);
+}
+
 /** What the use costs at least (the minimum build's total), or null when no build exists. */
 export function minimumTotal(file: AutoFile, use: UseKey): number | null {
   const low = file.builds[file.min?.[use] ?? -1];

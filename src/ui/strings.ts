@@ -11,6 +11,11 @@ export const UI = {
     el: 'Το σύνολο περιλαμβάνει μη επιβεβαιωμένη τιμή: μπορεί να αλλάξει αν χρειαστεί άλλο τροφοδοτικό ή καλώδιο.',
     en: 'The total includes an unconfirmed price: it may change if another power supply or cable is needed.',
   },
+  // The automatic build at the top of its use: a bigger budget proposes the same one (D16; the guide and the builder's start).
+  strongestBuild: {
+    el: 'Είναι το πιο δυνατό PC που προτείνουμε για αυτή τη χρήση. Με περισσότερα χρήματα η πρόταση δεν αλλάζει.',
+    en: 'This is the strongest PC we suggest for this use. More money does not change the suggestion.',
+  },
   catalogueAdd: { el: 'Στο build', en: 'Add to build' },
   cataloguePrice: { el: "Τιμή", en: "Price" },
   catalogueProducts: { el: "προϊόντα", en: "products" },

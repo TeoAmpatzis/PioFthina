@@ -35,7 +35,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import type { Res } from '../../engine/data/tiers';
-import { loadAuto, type AutoChoice } from '../../lib/autoPick';
+import { isStrongest, loadAuto, type AutoChoice } from '../../lib/autoPick';
 import { loadIndex } from '../../lib/builderIndex';
 import { formatPrice, formatWhole } from '../../lib/format';
 import {
@@ -396,6 +396,7 @@ export default function GuidePage() {
         titleRef={titleRef}
         chips={chips(steps)}
         result={result}
+        strongest={!!auto && !!builds && isStrongest(auto, key, builds[builds.length - 1])}
         failed={failed || partsFailed}
         retry={retry}
         partOf={partOf}
@@ -781,6 +782,7 @@ function Results({
   titleRef,
   chips,
   result,
+  strongest,
   failed,
   retry,
   partOf,
@@ -792,6 +794,8 @@ function Results({
   titleRef: RefObject<HTMLHeadingElement>;
   chips: ReactNode;
   result: ReturnType<typeof threeBuilds> | null;
+  /** The last card is the use's strongest build: more money would not change it (D16). */
+  strongest: boolean;
   failed: boolean;
   retry: () => void;
   partOf: (b: AutoChoice, s: Slot) => Part | undefined;
@@ -871,6 +875,7 @@ function Results({
               lang={lang}
               partOf={partOf}
               tiers={tiers!}
+              strongest={strongest && i === builds.length - 1}
               open={isOpen(i)}
               desktop={desktop}
               onToggle={() => setOpened((o) => ({ ...o, [i]: !isOpen(i) }))}
@@ -891,6 +896,7 @@ function Card({
   lang,
   partOf,
   tiers,
+  strongest,
   open,
   desktop,
   onToggle,
@@ -903,6 +909,7 @@ function Card({
   lang: Lang;
   partOf: (b: AutoChoice, s: Slot) => Part | undefined;
   tiers: Tiers;
+  strongest: boolean;
   open: boolean;
   desktop: boolean;
   onToggle: () => void;
@@ -972,6 +979,11 @@ function Card({
         </p>
       )}
       <p className="text-sm text-muted">{fill(t(G.left), { x: formatPrice((a.budget ?? 0) - b.total, lang) })}</p>
+      {strongest && (
+        <p data-strongest className="text-sm text-muted">
+          {t(UI.strongestBuild)}
+        </p>
+      )}
       <p data-tier className="text-sm">
         {gpu ? <TierLabel kind="gpu" chip={gpu.chip} res={res} vram={gpu.vram} /> : <TierLabel kind="cpu" chip={cpu.chip} res={res} />}
       </p>

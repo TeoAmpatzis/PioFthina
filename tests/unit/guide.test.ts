@@ -1,6 +1,7 @@
 // tests/unit/guide.test.ts — the step-by-step guide's three builds and budget input
 import { describe, expect, it } from 'vitest';
 import { BUDGET_PRESETS, cappedBudget, cpuChange, listHref, parseBudget, readGuide, shownTotal, threeBuilds, useKeyOf } from '../../src/lib/guide';
+import { isStrongest } from '../../src/lib/autoPick';
 import type { AutoFile } from '../../src/types';
 
 // 3 builds: totals 500, 750, 1250; grid 500..1500 step 50 = 21 points.
@@ -19,6 +20,15 @@ const file = {
   uses: { 'gaming-1080p': [...Array(5).fill(0), ...Array(10).fill(1), ...Array(6).fill(2)] },
   min: { 'gaming-1080p': 0 },
 } as unknown as AutoFile;
+
+it('D16: only the build of the grid top is the strongest; a cheaper one is not', () => {
+  const at = (budget: number) => {
+    const r = threeBuilds(file, 'gaming-1080p', budget);
+    return r.kind === 'builds' && isStrongest(file, 'gaming-1080p', r.builds[r.builds.length - 1]);
+  };
+  expect(at(1300)).toBe(true); // the same build as at 1500, the top
+  expect(at(800)).toBe(false);
+});
 
 const totals = (r: ReturnType<typeof threeBuilds>) => (r.kind === 'builds' ? r.builds.map((b) => b.total) : r);
 
