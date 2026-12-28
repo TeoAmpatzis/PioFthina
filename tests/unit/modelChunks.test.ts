@@ -248,7 +248,7 @@ describe('model chunks over today\'s data', () => {
       const rec = recommendedScores(scored, cat, cfgOf(cat).value);
       for (const e of entries) {
         const m = byKey.get(e.key)!;
-        const p = m.cheapest.price;
+        const p = m.cheapest.highRef ?? m.cheapest.price;
         const of = (k: string) => e.alternatives.filter((a) => a.kind === k);
         for (const k of ['cheaper', 'similar', 'stronger']) expect(of(k).length).toBeLessThanOrEqual(4);
         expect(new Set(e.alternatives.map((a) => a.key)).size).toBe(e.alternatives.length);

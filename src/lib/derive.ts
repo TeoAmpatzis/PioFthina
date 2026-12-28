@@ -746,7 +746,8 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
     const { m } = it;
     const pool = it.cheaperBucket == null && cheaperKind ? [] : (pools.get(cheaperKind ? it.cheaperBucket! : it.valueBucket) ?? []);
     const variantKeys = new Set(it.fam ? families.get(it.fam.id)!.map((o) => o.m.key) : []);
-    const alts = pickAlternatives(it, pool, variantKeys, (o) => fits(cat, it.fit, o.fit));
+    // An unusually high price (A1) picks its alternatives from the usual one, or they would be as dear as the mistake.
+    const alts = pickAlternatives({ ...it, price: m.cheapest.highRef ?? it.price }, pool, variantKeys, (o) => fits(cat, it.fit, o.fit));
     const entry: ModelEntry = {
       key: m.key,
       chip: visibleName(cat, m.chip, m.cheapest),
