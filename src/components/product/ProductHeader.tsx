@@ -99,7 +99,10 @@ export function ProductHeader({
   const makers = new Set(entry.listings.map((x) => (cat === 'gpu' ? (x as GpuListing).partner : x.brand)).filter(Boolean)).size;
   const sources = new Set(entry.listings.map((x) => x.source)).size;
   const brand = kind ? model.cheapest.brand : null;
-  const makerBadge = [brand, makers > 1 ? tr(lang, PRODUCT.makers).replace('{n}', String(makers)) : brand ? null : model.cheapest.brand].filter(Boolean).join(' · ');
+  // C1: a mixed model says whose product the big price is, not only how many makers it has.
+  const cheapestMaker = cat === 'gpu' ? (l as GpuListing).partner : l.brand;
+  const mixed = makers > 1 ? [tr(lang, PRODUCT.makers).replace('{n}', String(makers)), cheapestMaker && tr(lang, PRODUCT.cheapestMaker).replace('{m}', cheapestMaker)] : [brand ? null : model.cheapest.brand];
+  const makerBadge = [brand, ...mixed].filter(Boolean).join(' · ');
   const name = visibleName(cat, model.chip, model.cheapest);
   const cut = SPEC_NAMES.has(cat) ? 0 : name.indexOf(' ') + 1;
 

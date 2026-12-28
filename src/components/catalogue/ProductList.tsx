@@ -3,7 +3,7 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import type { CategoryConfig } from '../../lib/categories';
 import type { CatalogueRecord } from '../../lib/catalogueFilters';
 import { MAX_DROP } from '../../lib/deals';
-import { aloneOf, mostCommon, saleOf, type Model } from '../../lib/data';
+import { aloneOf, saleOf, type Model } from '../../lib/data';
 import { headlinePrice } from '../../lib/priceHeadline';
 import { productHref } from '../../lib/productSelection';
 import { CompareButton } from '../compare/CompareButton';
@@ -104,8 +104,8 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         // The photo is the whole family's, so the filtered offers don't change whether it is only an example.
         const example = !pick && (photos?.has(family.key) ?? false) && isExamplePhoto(cfg, family);
         const change = chg?.[family.key];
-        // A card's length is the model's most common one, as on the product page (ui/specs.ts), not the cheapest listing's.
-        const specOf = cfg.id === 'gpu' && !pick ? { ...l, lengthMm: mostCommon(family.listings.map((x) => (x as BaseListing & { lengthMm?: number | null }).lengthMm)) } : l;
+        // A card's length is every offer's of the model, as on the product page (ui/specs.ts), not the cheapest listing's.
+        const specOf = cfg.id === 'gpu' && !pick ? { ...l, lengthMm: family.listings.map((x) => (x as BaseListing & { lengthMm?: number | null }).lengthMm) } : l;
         const known = [cfg.id === 'gpu' && gpu.vram ? `${gpu.vram} GB ${gpu.memType ?? ''}`.trim() : '', ...productSpecs(cfg.id, specOf, lang).map((s) => s.value)]
           .filter(Boolean)
           .slice(0, 3)

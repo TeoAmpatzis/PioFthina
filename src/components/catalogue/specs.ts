@@ -4,6 +4,7 @@ import { cpuWatts } from '../../engine/data/cpuPower';
 import { cpuThreads } from '../../lib/cpuThreads';
 import { formatPrice } from '../../lib/format';
 import { MODULAR_LABEL, laptopCpuName, mouseConnection, padSize } from '../../lib/categoryRules';
+import { mmRange } from '../../ui/specs';
 
 interface Spec {
   label: Text;
@@ -63,7 +64,8 @@ export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): S
     }
     case 'gpu':
       return [
-        spec('Μήκος', 'Length', number('lengthMm', ' mm')),
+        // A list passes every length of the model (C1): a range when they differ.
+        spec('Μήκος', 'Length', mmRange(lang, [l.lengthMm].flat() as (number | null)[])),
         spec('Προτεινόμενο PSU', 'Recommended PSU', number('minPsu', ' W'), true),
         spec('Βύσμα', 'Connector', null),
       ];

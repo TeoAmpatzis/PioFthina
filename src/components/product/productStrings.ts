@@ -12,6 +12,7 @@ export const PRODUCT = {
   lowestFinal: { el: 'Χαμηλότερη τελική τιμή τώρα', en: 'Lowest final price now' },
   lowestNow: { el: 'Χαμηλότερη τιμή τώρα', en: 'Lowest price now' },
   makers: { el: '{n} κατασκευαστές', en: '{n} makers' },
+  cheapestMaker: { el: 'φθηνότερη: {m}', en: 'cheapest: {m}' },
   fromSources: { el: '{p} από {n} πηγές', en: '{p} from {n} sources' },
   fromSource: { el: '{p} από 1 πηγή', en: '{p} from 1 source' },
   watch: { el: 'Στη λίστα μου', en: 'Save to my list' },
