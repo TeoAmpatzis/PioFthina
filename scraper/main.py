@@ -260,6 +260,8 @@ def finish(cat: Category, out_dir: Path, listings: list[dict]) -> None:
     share_fields(accepted, cat.shared, cat.model_key)
     for fields, key in cat.shared_by:
         share_fields(accepted, fields, key)
+    if cat.name == "storage":  # a model can hold SATA and NVMe drives: a shared speed must still fit the interface
+        dropped.update(ranges.clean(cat.name, accepted, None))
     if cat.name == "cooler":
         specs.fill_sockets(accepted, cat.model_key)
     if disagreements:

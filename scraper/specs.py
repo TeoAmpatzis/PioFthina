@@ -129,17 +129,33 @@ TITLE_HAS_SOCKETS = re.compile(r"socket|(?<![A-Za-z0-9])(?:AM[45]|LGA)", re.I)
 
 def fill_sockets(listings: list[dict], model_key) -> None:
     """A cooler with no sockets from a spec page or a sibling takes the ones its model's shop titles name. Only when
-    they name both AMD and Intel: a one-sided list may be partial, and a socket left out hides the cooler in the builder."""
+    they name both AMD and Intel: a one-sided list may be partial, and a socket left out hides the cooler in the builder.
+    A stored Intel-only list (C5) also takes AM4/AM5, but only from a BestPrice title that names them next to one of
+    those same Intel sockets: other titles add "AM4" to Intel-only, SP5 and LGA4189 coolers."""
     named: dict[str, set[str]] = {}
+    both: dict[str, set[str]] = {}  # the sockets of BestPrice titles that name AMD and Intel
     for l in listings:
         if TITLE_HAS_SOCKETS.search(l["title"]):
+            tokens: set[str] = set()
             for token in TITLE_SOCKET.findall(re.sub(r"(?<=\d)(?=AM[45])", " ", l["title"])):  # "2066AM4/AM5"
                 token = token.upper().replace(" ", "")
-                named.setdefault(model_key(l), set()).update(("1150", "1151", "1155", "1156") if token.endswith("115X") else (token,))
+                tokens.update(("1150", "1151", "1155", "1156") if token.endswith("115X") else (token,))
+            if tokens:
+                named.setdefault(model_key(l), set()).update(tokens)
+                if l.get("source") == "bestprice" and {t.startswith("AM") for t in tokens} == {True, False}:
+                    both.setdefault(model_key(l), set()).update(tokens)
     for l in listings:
-        found = named.get(model_key(l), set())
-        if not l.get("sockets") and {t.startswith("AM") for t in found} == {True, False}:
-            l["sockets"] = _sockets(",".join(sorted(found)))
+        key = model_key(l)
+        found = named.get(key, set())
+        if not l.get("sockets"):
+            if {t.startswith("AM") for t in found} == {True, False}:
+                l["sockets"] = _sockets(",".join(sorted(found)))
+            continue
+        stored = set(l["sockets"].split(","))
+        title = set((_sockets(",".join(sorted(both.get(key, ())))) or "").split(",")) - {""}
+        amd = {s for s in title if s.startswith("AM")}
+        if amd - stored and (title - amd) & stored:
+            l["sockets"] = ",".join(sorted(stored | amd))
 
 
 def _connector(text: str | None) -> str | None:

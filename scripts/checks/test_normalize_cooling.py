@@ -222,5 +222,11 @@ for title, chip in (("Noctua Fan NF-A12x25 G2 PWM", "Noctua NF-A12x25 G2 PWM 120
 expect("no size and no known series stays no fan (Corsair LX360: the pack is not stated)",
        fan("plaisio", "CORSAIR Case Fan LX360 RGB iCUE Black", "https://www.plaisio.gr/x/corsair-case-fan-lx360-rgb-icue-black_5346584"), None)
 
+# --- C8: with full dimensions the size field is the face, not the thickness; the name (and address) stays as it was
+for title, want in (("NOCTUA NF-A12X15-PWM CHROMAX BLACK SWAP, 120X120X15MM", 120),
+                    ("ARCTIC S4028-15K 40X28MM DC FAN FOR SERVER APPLICATION", 40),
+                    ("Darkflash S31 Case Fan 25mm με ARGB Φωτισμό", 25)):
+    expect(f"size of {title[:40]!r}", fan("eshop", title, "https://www.e-shop.gr/x").size, want)
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

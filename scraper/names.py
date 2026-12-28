@@ -66,6 +66,7 @@ _SPELLINGS = {re.sub(r"[^a-z0-9]", "", v.lower()): v for v in (
     "ADATA", "AGI", "Armaggeddon", "ASRock", "be quiet!", "BitFenix", "Ezdiy-Fab", "Force", "Gamdias", "HAVN", "Keep Out",
     "Makki", "nJoy", "OWC", "Power On", "Qoltec", "Redragon", "Supercase", "Supermicro", "TooQ", "TRYX",
 )}
+_SPELLINGS["acerpredator"] = "Acer"  # a product line of the maker, not a maker of its own
 
 
 def canonical_maker(brand: str) -> str:

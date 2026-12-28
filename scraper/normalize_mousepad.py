@@ -346,7 +346,7 @@ def settle(listings: list[dict]) -> None:
             final = f"{label} #{suffix}"
         taken.add(names.model_key(final))
         for row in family:
-            row["chip"] = final
+            row["chip"] = names.tidy_label(final)  # after numbering: the key (letters and digits) is the same
 
 
 PHOTO_TOLERANCE = 1.08  # stated lengths within 8% are one pad ("237mm" and "240mm" on one Disney pad)

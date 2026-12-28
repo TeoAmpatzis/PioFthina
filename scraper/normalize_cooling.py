@@ -46,6 +46,9 @@ FAN_TRANSLATE = [
 GREEK_MM = re.compile(r"(?<=\d)ΜΜ(?![\w-])")
 FAN_SIZE = re.compile(r"(?<!\d)(\d{2,3})\s*mm\b", re.I)
 FAN_SIZE_CM = re.compile(r"(?<!\d)(\d{1,2})\s*cm\b", re.I)  # e-shop: "12CM"
+# "120x120x25mm", "40X28MM": the last number is the thickness. The name keeps the number it was built with (its address),
+# the size field takes the face.
+FAN_BOX = re.compile(r"(?<![\d.])(\d{2,3})\s*[x×]\s*(?:\1\s*[x×]\s*)?(?:10|15|20|25|28|38)\s*mm\b", re.I)
 # Fallback: the size in the model name ("NZXT F140Q", "Corsair RS140", "Endorfy Zephyr 120").
 NAME_SIZE = re.compile(r"(?<!\d)(40|50|60|70|80|92|120|140|180|200|230)(?!\d)")
 # Arctic encodes it in centimetres: P12/F12 = 120mm, P14 = 140mm, P8 = 80mm, P9 = 92mm (Shopflix titles).
@@ -125,6 +128,7 @@ def make_fan_listing(
     if not name or not names.valid_vendor(vendor) or FAN_EXCLUDE.search(name):
         return None
     text = f"{title} {slug} {specs}"
+    box = FAN_BOX.search(title)
     return FanListing(
         id=f"{source}:{native_id}",
         source=source,
@@ -134,7 +138,7 @@ def make_fan_listing(
         shopCount=shop_count,
         brand=names.maker_of(parsed),
         chip=f"{vendor} {name} {size}mm" + (f" ×{pack}" if pack > 1 else ""),
-        size=size,
+        size=int(box.group(1)) if box else size,
         pack=pack,
         rgb=bool(RGB.search(text)) and not NO_LED.search(text),
         pwm=bool(re.search(r"PWM", text, re.I)),

@@ -99,6 +99,11 @@ for brand, want in (("Adata", "ADATA"), ("Asrock", "ASRock"), ("Tryx", "TRYX"), 
 for title, want in (("1stCOOL WHITE STORM 350 350W", "1stCOOL"), ("In Win IP-P300KF7-2 300W", "In")):
     expect(f"PSU maker of {title[:40]!r}", normalize_psu.vendor_of(title), want)
 import normalize_storage  # noqa: E402
+for title, want in (("PSU Corsair RM850x 850W", "Corsair"), ("Keep-Out FX700 700W", "Keep Out")):
+    expect(f"PSU maker of {title!r}", normalize_psu.vendor_of(title), want)
+for title, want in (("SODIMM 8GB DDR4 3200", "Other"), ("MMI1022/2GB DDR2", "Other"), ("Memory Kingston 8GB DDR4", "Kingston")):
+    expect(f"RAM maker of {title!r}", normalize_ram.vendor_of(title), want)
+expect("a product line is not a maker", names.canonical_maker("Acer Predator"), "Acer")
 expect("storage maker of 'Innovation IT …'", normalize_storage._maker("Innovation IT Performance SSD 128GB M.2", "Innovation"), "Innovation IT")
 
 # --- a monitor's name and history key are built from its stored maker: finish() leaves that spelling alone

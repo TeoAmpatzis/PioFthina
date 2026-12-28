@@ -310,6 +310,8 @@ def _maker(title: str, vendor: str) -> str:
     alone names ("(Κωδ. 1-M2SSD001)"). The model's name keeps `vendor`, so its address and history stay where they are."""
     if "M2SSD001" in title:
         return "Indilinx"
+    if vendor == "Innovation":  # "SSD Innovation IT …": the maker's name is both words, wherever it stands
+        return "Innovation IT"
     fixed = names.fix_maker(title)
     known = next((m for m in MORE_MAKERS if fixed.lower().startswith(m.lower() + " ")), None)
     if known or fixed == title:

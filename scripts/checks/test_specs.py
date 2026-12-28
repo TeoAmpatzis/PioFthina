@@ -190,5 +190,19 @@ assert glued[0]["sockets"] == "AM4,AM5,LGA1150,LGA1155,LGA1700,LGA1851,LGA2011,L
 assert glued[1]["sockets"] == "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156", glued[1]["sockets"]
 assert got == [want, want, None, None, "LGA1700", None, None], got
 
+# C5: an Intel-only stored list takes AM4/AM5 only from a BestPrice title naming them beside one of its Intel sockets.
+def shop_cooler(source, title, sockets):
+    return dict(cooler(title, title, sockets), source=source)
+added = [shop_cooler("bestprice", "Adata Levante II 240 για Socket AM4 / AM5 / 1200 / 1700", "LGA1700,LGA1851")]
+kept = [shop_cooler(*row) for row in (
+    ("skroutz", "Noctua NH-L9i chromax.black Socket AM4/AM5/1200/115x", "LGA1200"),
+    ("skroutz", "Arctic Freezer i35 RGB Socket 115x/1200/1700/AM4", "LGA1700,LGA1851"),
+    ("skroutz", "CoolerMaster I70C Socket AM4/AM5/1200/115x/1700", "LGA1700,LGA1851"),
+    ("bestprice", "Silverstone XE360-SP5 120mm για Socket AM5", "SP5"),
+    ("bestprice", "Noctua NH-U12S DX-4189 για Socket AM4 / AM5", "LGA4189"))]
+specs.fill_sockets(added + kept, lambda l: l["chip"])
+assert added[0]["sockets"] == "AM4,AM5,LGA1700,LGA1851", added[0]["sockets"]
+assert [l["sockets"] for l in kept] == ["LGA1200", "LGA1700,LGA1851", "LGA1700,LGA1851", "SP5", "LGA4189"], kept
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)
