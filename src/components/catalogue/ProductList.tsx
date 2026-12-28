@@ -18,7 +18,7 @@ import { Photo } from '../../ui/Photo';
 import { PriceBlock } from '../../ui/PriceBlock';
 import { PRODUCT } from '../product/productStrings';
 import { visibleName } from '../../lib/titles';
-import { productSpecs } from './specs';
+import { lineValues, productSpecs } from './specs';
 import { CV } from './strings';
 import './catalogue.css';
 import './v4.css';
@@ -106,9 +106,9 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         const change = chg?.[family.key];
         // A card's length is every offer's of the model, as on the product page (ui/specs.ts), not the cheapest listing's.
         const specOf = cfg.id === 'gpu' && !pick ? { ...l, lengthMm: family.listings.map((x) => (x as BaseListing & { lengthMm?: number | null }).lengthMm) } : l;
-        const known = [cfg.id === 'gpu' && gpu.vram ? `${gpu.vram} GB ${gpu.memType ?? ''}`.trim() : '', ...productSpecs(cfg.id, specOf, lang).map((s) => s.value)]
-          .filter(Boolean)
-          .slice(0, 3)
+        const vram = cfg.id === 'gpu' && gpu.vram ? `${gpu.vram} GB ${gpu.memType ?? ''}`.trim() : '';
+        const line = lineValues(cfg.id, productSpecs(cfg.id, specOf, lang), lang);
+        const known = (vram ? [vram, ...line].slice(0, 3) : line)
           .join(' · ')
           .replace(/(\d) (?=(?:W|GB|TB|MB|MHz|GHz|mm|Hz|RPM)\b)/g, '$1 '); // no orphan unit on a narrow line
         // Rows and table print no brand line: the count joins the specs line.
