@@ -345,17 +345,17 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
     const prices: number[] = [];
     const main: number[] = [];
     // The list counts models, so a bar counts models too (each at its cheapest price); pick mode lists offers.
-    // A6: each at the amount its card shows. A1: a price marked unusually high stays listed but sets no end of the scale.
-    const cheapest = new Map<string, { price: number; amount: number; pro: boolean; high: boolean }>();
+    // A6: each at the amount its card shows. A1: a price marked unusually high or low stays listed but sets no end of the scale.
+    const cheapest = new Map<string, { price: number; amount: number; pro: boolean; odd: boolean }>();
     for (const l of data.latest.listings) {
       // The bars count the parts the list shows: with the Desktop view on, the server / HEDT ones are not in them (they
       // used to fill the last bar), and the Server view gets its own scale. 'all' counts everything.
       const inView = !cfg.segments || filters.segment === 'all' || (cfg.segmentOf?.(l) ?? (cfg.isPro(l) ? 'pro' : 'main')) === filters.segment;
       if (inView && typeof l.price === 'number' && Number.isFinite(l.price) && l.price > 0) {
         const amount = shownAmount(l);
-        const high = l.highRef != null;
+        const odd = l.highRef != null || l.lowRef != null;
         if (picking) {
-          if (!high) {
+          if (!odd) {
             prices.push(amount);
             if (!cfg.isPro(l)) main.push(amount);
           }
@@ -363,7 +363,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
           const k = cfg.modelKey(l);
           const c = cheapest.get(k);
           // Equal product prices: the card shows the offer with known shipping (sortOffers).
-          if (!c || l.price < c.price || (l.price === c.price && amount > c.amount)) cheapest.set(k, { price: l.price, amount, pro: cfg.isPro(l), high });
+          if (!c || l.price < c.price || (l.price === c.price && amount > c.amount)) cheapest.set(k, { price: l.price, amount, pro: cfg.isPro(l), odd });
         }
       }
       const n = numericValue(l, cfg.id);
@@ -373,7 +373,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
       }
     }
     for (const c of cheapest.values()) {
-      if (c.high) continue;
+      if (c.odd) continue;
       prices.push(c.amount);
       if (!c.pro) main.push(c.amount);
     }

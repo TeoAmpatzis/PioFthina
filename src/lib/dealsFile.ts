@@ -42,7 +42,7 @@ export function dealRows(chunks: Partial<Record<Category, ModelChunk[]>>, builtA
   const rows: DealRow[] = [];
   for (const cat of CATEGORY_LIST) for (const chunk of chunks[cat] ?? []) for (const model of Object.values(chunk.models)) {
     const row = model.listings.reduce<BaseListing | undefined>((m, l) => (!m || l.price < m.price ? l : m), undefined);
-    if (!row) continue;
+    if (!row || row.lowRef != null) continue; // an unusually low price is no deal, the shop's own drop included
     // Ours either way (the 30-day rule); `alone` = no second offer near it, so the page does not call it Confirmed.
     const alone = !!aloneOf(row);
     const sale = aloneOf(row) ?? saleOf(model.listings, row);

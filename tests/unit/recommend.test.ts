@@ -45,6 +45,11 @@ describe('recommend: Recommended by use and budget left (answer 5, finding #5)',
     const disputed = model('armaggeddon|voltronbronze300fx|600|ATX|Bronze', 24, { brand: 'Armaggeddon', watts: 600, efficiency: 'Bronze' });
     expect(groupOf('psu', disputed, { use: 'gaming-1080p', target: null, psuWatts: 550 })).toBe(3);
   });
+  it('a PSU counts with the fewest watts the shops state; an unusually low price is never first', () => {
+    const at = (row: object) => groupOf('psu', model('corsair|rm850e|1000|ATX|Gold', 180, { brand: 'Corsair', watts: 1000, efficiency: 'Gold', ...row }), { use: 'gaming-1080p', target: null, psuWatts: 900 });
+    expect([at({}), at({ lowestW: 850 })]).toEqual([1.5, 2]);
+    expect(groupOf('gpu', model('RX 9070 XT', 90, { chip: 'RX 9070 XT', vram: 16, lowRef: 650 }), { use: 'gaming-1440p', target: 700, psuWatts: null })).toBe(3);
+  });
   it('a PSU with no stated efficiency or an unknown maker is never first (answer 8)', () => {
     const psus = [
       model('other', 40, { brand: 'Other', watts: 850, efficiency: 'Gold' }),

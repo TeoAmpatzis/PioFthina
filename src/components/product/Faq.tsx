@@ -10,7 +10,7 @@ import { formatPrice } from '../../lib/data';
 import { DEAL_THRESHOLD, NEXT_OFFER_MAX } from '../../lib/deals';
 import { tr, useLang, type Lang, type Text } from '../../lib/i18n';
 import { headlinePrice } from '../../lib/priceHeadline';
-import { contradictsHigh, medianSummary } from '../../lib/priceSummary';
+import { contradictsMark, medianSummary } from '../../lib/priceSummary';
 import { SOURCES } from '../../lib/sources';
 import type { BaseListing, Category, ModelEntry } from '../../types';
 import { DEAL_NAME } from '../../ui/dealStrings';
@@ -34,7 +34,7 @@ function common(ls: readonly BaseListing[], k: string): string | number | boolea
 export function questions(cat: Category, entry: ModelEntry, lang: Lang): QA[] {
   const s = medianSummary(entry.history, entry.listings[0]);
   const now =
-    s.kind === 'ok' && !contradictsHigh(s, entry.listings[0])
+    s.kind === 'ok' && !contradictsMark(s, entry.listings[0])
       ? s.dir === 'equal'
         ? t('Τώρα η χαμηλότερη τιμή είναι ίδια με τη συνηθισμένη των τελευταίων 30 ημερών.', 'Right now the lowest price is at the usual price of the last 30 days.')
         : t(

@@ -9,6 +9,7 @@ import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, HOME_MIN_SAVING, LOW
 import type { Lang, Text } from '../lib/i18n';
 import { MEDIAN_DAYS, MEDIAN_MIN_POINTS } from '../lib/priceSummary';
 import { CONTACT_EMAIL, OWNER_LOCATION, OWNER_NAME, PRIVACY_UPDATED, REPO_URL, TERMS_UPDATED } from '../lib/site';
+import { PEER_LOW } from '../lib/sanity';
 import { TIER_HELP } from '../lib/tierText';
 import { DEAL, DEAL_NAME } from '../ui/dealStrings';
 import { SOURCE_NAMES } from '../lib/sources';
@@ -218,6 +219,10 @@ export const HOW_PRICES: InfoPageContent = {
       ],
       mark: 'dot',
       bullets: [
+        {
+          el: `2026-12-28: σε μοντέλα με δύο ή τρεις τιμές, μια τιμή που απέχει πολύ και από τις άλλες και από το ιστορικό του μοντέλου εμφανίζεται χωριστά με την ένδειξη «${DEAL.unusual.el}». Αν ένα μοντέλο με έως τρεις τιμές έχει χαμηλότερη τιμή κάτω από το ${percent(PEER_LOW)} της συνηθισμένης και δεν την επιβεβαιώνει άλλη πηγή, παίρνει την ίδια ένδειξη και δεν μετρά ως προσφορά ή νέο χαμηλό. Όταν τα καταστήματα δίνουν άλλη ισχύ για το ίδιο τροφοδοτικό, ο PC Builder υπολογίζει με τη μικρότερη.`,
+          en: `2026-12-28: for models with two or three prices, a price far from both the others and the model's own history is shown apart, marked "${DEAL.unusual.en}". When the lowest price of a model with up to three prices is under ${percent(PEER_LOW)} of its usual one and no other source confirms it, it gets the same mark and counts neither as a deal nor as a new low. When shops state different power for the same power supply, the PC Builder counts the lowest.`,
+        },
         {
           el: `2026-12-28: η ετικέτα «${DEAL.low.el}» βγαίνει με τον ίδιο κανόνα σε όλες τις σελίδες, και στη σελίδα προϊόντος. Το φίλτρο και ο ρυθμιστής τιμής μετρούν το ίδιο ποσό με την κάρτα, με τα μεταφορικά όπου είναι γνωστά.`,
           en: `2026-12-28: the "${DEAL.low.en}" label follows one rule on every page, the product page included. The price filter and slider count the same amount as the card, with shipping where it is known.`,

@@ -151,12 +151,13 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
                 </Suspense>
               </span>
             )}
-            {(badges.length > 0 || l.highRef != null || row?.badge) && (
+            {(badges.length > 0 || l.highRef != null || l.lowRef != null || row?.badge) && (
               <span className="catalogue-badges">
                 {badges.map((b) =>
                   b === 'confirmed' || b === 'alone' ? <DealBadge key={b} kind={b} pct={(sale ?? alone)!.pct} /> : b === 'declared' ? <DealBadge key={b} kind={b} pct={l.drop!} source={l.source} /> : <DealBadge key={b} kind={b} />,
                 )}
                 {l.highRef != null && <Badge tone="warning">{t(DEAL.high)}</Badge>}
+                {l.lowRef != null && <Badge tone="warning">{t(DEAL.unusual)}</Badge>}
                 {row?.badge}
               </span>
             )}

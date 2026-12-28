@@ -10,7 +10,7 @@ import { CONFIRMED_MIN_DAYS } from '../../lib/deals';
 import { untrustedPoints } from '../../lib/dips';
 import { tr, useLang, type Text } from '../../lib/i18n';
 import { lowSentence } from '../../lib/lowSentence';
-import { availableRanges, contradictsHigh, medianSummary, rangeStart, type HistoryRange } from '../../lib/priceSummary';
+import { availableRanges, contradictsMark, medianSummary, rangeStart, type HistoryRange } from '../../lib/priceSummary';
 import { SOURCES } from '../../lib/sources';
 import type { Category, ModelEntry } from '../../types';
 import { dayText } from '../../lib/dayText';
@@ -76,7 +76,7 @@ export function PriceHistory({ cat, entry }: { cat: Category; entry: ModelEntry 
       ? summary.since && summary.days != null && summary.days < CONFIRMED_MIN_DAYS
         ? tr(lang, MORE.tracking).replace('{d}', `${summary.since.slice(8, 10)}/${summary.since.slice(5, 7)}`).replace('{n}', String(summary.days))
         : tr(lang, MORE.medianFew)
-      : contradictsHigh(summary, entry.listings[0]) ? '' : tr(lang, summary.dir === 'below' ? MORE.nowBelow : summary.dir === 'above' ? MORE.nowAbove : MORE.nowEqual).replace('{n}', String(summary.pct));
+      : contradictsMark(summary, entry.listings[0]) ? '' : tr(lang, summary.dir === 'below' ? MORE.nowBelow : summary.dir === 'above' ? MORE.nowAbove : MORE.nowEqual).replace('{n}', String(summary.pct));
 
   const stats = (() => {
     if (!line.length) return [];

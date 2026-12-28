@@ -1,7 +1,7 @@
 // Suspect prices (design 2026-11-08 WS1): a listing far from the other listings of its own model is a probable
 // wrong price. It must be flagged, the normal spread must not be, and a model with too few peers is never judged.
 import { describe, expect, it } from 'vitest';
-import { MIN_PEERS, PEER_HIGH, PEER_LOW, suspectListings } from '../../src/lib/sanity';
+import { MIN_PEERS, oddFrom, PEER_HIGH, PEER_LOW, suspectListings } from '../../src/lib/sanity';
 
 type L = { id: string; source: string; price: number; key: string };
 const around = (key: string, centre: number, n: number): L[] =>
@@ -49,6 +49,28 @@ describe('suspect prices', () => {
     const copy = JSON.stringify(ls);
     expect([...run(ls).keys()]).toEqual([...run(ls).keys()]);
     expect(JSON.stringify(ls)).toBe(copy);
+  });
+});
+
+// QA A1 (2026-12-28): 2 or 3 listings are too few to judge each other, so the model's own history must agree.
+describe('a model of 2 or 3 listings, judged with its history', () => {
+  const small = (usual: number | null, ...prices: number[]) => {
+    const ls = prices.map((price, i): L => ({ id: `${i}`, source: ['skroutz', 'bestprice', 'shopflix'][i], price, key: 'm' }));
+    return [...suspectListings(ls, (l) => l.key, true, (_, l) => (usual == null ? null : oddFrom(l.price, usual))).values()].map((s) => [s.rule, s.price]);
+  };
+  it('flags the one far from both the others and the usual price', () => {
+    expect(small(119.81, 126.9, 137.9, 21451.88)).toEqual([['high', 21451.88]]); // Antec CX60M
+    expect(small(26.54, 34.1, 178.9)).toEqual([['high', 178.9]]); // Deepcool AG400
+    expect(small(767.18, 96.12, 1459, 1531.95)).toEqual([['low', 96.12]]); // Xeon Gold 5222
+  });
+  it('judges nothing when only one of the two says so, or without a history', () => {
+    expect(small(57.54, 59.35, 376.27, 483.36)).toEqual([]); // Contour RollerMouse: its history is the cheap, wrong offer
+    expect(small(215.07, 1344.02, 1344.02)).toEqual([]);
+    expect(small(null, 126.9, 137.9, 21451.88)).toEqual([]);
+  });
+  it('never takes a model\'s only listing, nor all of them', () => {
+    expect(small(100, 9000)).toEqual([]);
+    expect(small(100, 10, 9000)).toEqual([]);
   });
 });
 

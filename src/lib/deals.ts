@@ -8,6 +8,7 @@
 
 import type { DailyLow, Imported } from '../types';
 import { trustedImportedLow, untrustedPoints } from './dips';
+import { ABOUT, confirmedLow, MIN_PEERS, oddFrom, PEER_LOW, type Odd } from './sanity';
 
 export const DEAL_THRESHOLD = 0.07;
 export const LOWEST_MARGIN = 0.03;
@@ -49,7 +50,7 @@ export interface Lowest {
   since: string;
 }
 
-type Point = DailyLow & { g?: 1; i?: 1 };
+type Point = DailyLow & { g?: 1; i?: 1; source?: string };
 
 const DAY = 864e5;
 const median = (values: number[]) => {
@@ -131,17 +132,30 @@ export interface DealFields {
   lowestSince?: string;
   /** The usual price, present only when today's cheapest is over USUAL_HIGH times it. */
   highRef?: number;
+  /** The usual price, only on a listing under sanity.PEER_LOW of it whose model has too few listings to judge it by. */
+  lowRef?: number;
 }
 
-/** Median of every trusted daily low before today, when the price is far above it; else null. */
-function usualIfHigh(marked: Point[] | undefined, price: number, today: string): number | null {
+/** Every trusted daily low before today; empty with fewer than MIN_POINTS. */
+function pastLows(marked: Point[] | undefined, today: string): Point[] {
   // Owner 2026-12-28: no badge may disappear, so days a suspect offer set (`g`, derive.withSuspectLows) still count here.
   const points = marked?.map((p) => ({ ...p, g: undefined }));
   const bad = untrustedPoints(points ?? []);
-  const past = (points ?? []).filter((p) => p.d < today && !bad.has(p)).map((p) => p.min);
-  if (past.length < MIN_POINTS) return null;
-  const usual = median(past);
-  return price > usual * USUAL_HIGH ? Math.round(usual * 100) / 100 : null;
+  const past = (points ?? []).filter((p) => p.d < today && !bad.has(p));
+  return past.length < MIN_POINTS ? [] : past;
+}
+
+/**
+ * Whether an offer is far from its model's usual price (the median of its past daily lows). Null also with too little
+ * history, and when the model stood at about this price for MIN_POINTS days: for a low price only another source's days
+ * count, since a wrong low offer writes itself into the daily lows (HP 500: 55 € for 20 days, then a 6 € offer for 24).
+ */
+export function oddAgainstPast(points: Point[] | undefined, l: { source: string; price: number }, today: string): Odd {
+  const past = pastLows(points, today);
+  const odd = past.length ? oddFrom(l.price, median(past.map((p) => p.min))) : null;
+  if (!odd) return null;
+  const backing = past.filter((p) => Math.abs(p.min - l.price) <= l.price * ABOUT && (odd === 'high' || p.source !== l.source));
+  return backing.length >= MIN_POINTS ? null : odd;
 }
 
 /**
@@ -168,10 +182,16 @@ export function withDeals<L extends { source: string; price: number }>(
     const price = sorted[0];
     const shops = new Set(group.map((l) => l.source)).size;
     // A family key mixes makers: a lone listing far under the family's middle price is a different product, not a drop.
-    const highRef = usualIfHigh(history[key], price, today);
-    if (highRef != null) {
-      fields.set(key, { highRef });
+    const past = pastLows(history[key], today);
+    const usual = past.length ? median(past.map((p) => p.min)) : null;
+    if (usual != null && price > usual * USUAL_HIGH) {
+      fields.set(key, { highRef: Math.round(usual * 100) / 100 });
       continue; // far above usual: neither a deal nor a low, even when the last 30 days were dearer still
+    }
+    const cheapest = group.find((l) => l.price === price)!;
+    if (usual != null && group.length <= MIN_PEERS && oddAgainstPast(history[key], cheapest, today) === 'low' && !confirmedLow(cheapest, group)) {
+      fields.set(key, { lowRef: usual });
+      continue; // as likely a wrong price as a real one: neither a deal nor a low
     }
     if (group.length >= 5 && price < sorted[Math.floor(sorted.length / 2)] * OUTLIER_SHARE) continue;
     const deal = dealOf(history[key], price, shops, today);
@@ -181,6 +201,6 @@ export function withDeals<L extends { source: string; price: number }>(
   }
   return listings.map((l) => {
     const f = fields.get(modelKey(l));
-    return f ? { ...l, ...f } : l;
+    return f && !(f.lowRef != null && l.price >= f.lowRef * PEER_LOW) ? { ...l, ...f } : l;
   });
 }

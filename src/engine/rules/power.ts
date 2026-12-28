@@ -108,19 +108,22 @@ export function powerEstimate(b: Build): PowerEstimate {
  *
  * `ratedW` is what the supply's maker says where the shop's watts are known to be wrong: a number is compared instead
  * of them; 'unknown' (mislabelled, no maker figure) keeps the error or warning the shop's own figure gives; never a pass.
+ * `lowestW`: shops state different watts for this supply, and the fewest are compared.
  */
 export function rule14(b: Build): Finding[] {
   const psu = one(b, 'psu');
   if (!psu) return [];
-  const gpu = one(b, 'gpu'), cpu = one(b, 'cpu'), shop = num(psu, 'watts'), rated = num(psu, 'ratedW');
-  const found = compareWatts(b, psu, gpu, cpu, rated ?? shop);
+  const gpu = one(b, 'gpu'), cpu = one(b, 'cpu'), shop = num(psu, 'watts'), rated = num(psu, 'ratedW'), lowest = num(psu, 'lowestW');
+  const found = compareWatts(b, psu, gpu, cpu, rated ?? lowest ?? shop);
   if (rated !== null) {
     const says = rated === shop || shop === null ? msg('', '') : msg(` (το κατάστημα γράφει ${shop} W)`, ` (the shop says ${shop} W)`);
     return found.map((f) => ({ ...f, message: msg(
       `${f.message.el} Τα ${rated} W είναι η ισχύς που δηλώνει ο κατασκευαστής του τροφοδοτικού${says.el}.`,
       `${f.message.en} The ${rated} W figure is the one stated by the power supply's manufacturer${says.en}.`) }));
   }
-  if (str(psu, 'ratedW') !== 'unknown') return found;
+  if (str(psu, 'ratedW') !== 'unknown') return lowest === null ? found : found.map((f) => ({ ...f, message: msg(
+    `${f.message.el} Οι πηγές διαφωνούν για την ισχύ του τροφοδοτικού (αυτό το κατάστημα γράφει ${shop} W), οπότε υπολογίζουμε με τη μικρότερη, ${lowest} W.`,
+    `${f.message.en} The sources disagree about the power supply's wattage (this shop says ${shop} W), so we count the lowest, ${lowest} W.`) }));
   const e = powerEstimate(b), need = Math.max(e.makerW ?? 0, e.formulaW ?? e.formulaWithoutCpuW ?? 0);
   const doubt = msg(`η ισχύς που γράφει το κατάστημα (${shop} W) δεν επιβεβαιώνεται από τον κατασκευαστή.`, `the shop's wattage (${shop} W) isn't confirmed by the manufacturer.`);
   return found.map((f) => f.status === 'error' || f.status === 'warning'
