@@ -2,11 +2,8 @@
 import type { AutoFile } from '../types';
 import { autoFor, closestOver, type AutoChoice } from './autoPick';
 import type { Text } from './i18n';
-import type { GuideAnswers, GuidePart } from './guideAddress';
+import { BUDGET_PRESETS, type GuideAnswers, type GuidePart } from './guideAddress';
 import type { UseKey } from './useMinimums';
-
-/** Owner decision 2026-11-17: one budget row; "2.500 € +" opens the free amount field. */
-export const BUDGET_PRESETS = [900, 1300, 1800, 2500] as const;
 
 /** One part: four amounts that fit that part's prices in the Greek market (the fifth tile, «last +», opens the free field). */
 export const PART_PRESETS: Record<GuidePart, readonly number[]> = {
@@ -69,7 +66,7 @@ export function parseBudget(text: string): number | null {
   return n > 0 ? n : null;
 }
 
-export { guideHref, readGuide, stepsOf, type GuideAnswers, type GuideStep } from './guideAddress';
+export { BUDGET_PRESETS, guideHref, readGuide, stepsOf, type GuideAnswers, type GuideStep } from './guideAddress';
 
 /** The auto.json use of the answers: gaming at its screen (1080p when none), the other uses as they are. */
 export const useKeyOf = (a: GuideAnswers): UseKey => (a.use === 'everyday' || a.use === 'creating' ? a.use : `gaming-${a.res ?? '1080p'}`);

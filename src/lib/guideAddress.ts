@@ -2,6 +2,9 @@
 // entry chunk (which header the guide's page shows) without the builds' code.
 import type { Res } from '../engine/data/tiers';
 
+/** Owner decision 2026-11-17: one budget row for a whole PC on the home page, the guide and the builder (D3). */
+export const BUDGET_PRESETS = [900, 1300, 1800, 2500] as const;
+
 /** The parts the guide can find, in the order it lists them (every one has its own category page and price cap). */
 export const GUIDE_PARTS = ['gpu', 'cpu', 'mobo', 'ram', 'storage', 'psu', 'case', 'cooler', 'fan', 'monitor', 'mouse', 'headphones', 'mousepad'] as const;
 export type GuidePart = (typeof GUIDE_PARTS)[number];

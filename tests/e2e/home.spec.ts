@@ -46,16 +46,16 @@ test('the form maps each use, the slider, the presets and to the guide keys', as
   expect(await params(page)).toMatchObject({ guse: 'creating', gstep: 'results' });
   // Gaming from 1.800 € is 1440p (the stage's rule too); the slider moves in 50 € steps.
   await form(page).getByRole('radio', { name: 'Gaming' }).click();
-  await form(page).getByRole('group', { name: 'Quick amounts' }).getByRole('button', { name: /2,000/ }).click();
-  expect(await params(page)).toEqual({ gwhat: 'pc', guse: 'gaming', gres: '1440p', gbudget: '2000', gstep: 'results' });
+  await form(page).getByRole('group', { name: 'Quick amounts' }).getByRole('button', { name: /1,800/ }).click();
+  expect(await params(page)).toEqual({ gwhat: 'pc', guse: 'gaming', gres: '1440p', gbudget: '1800', gstep: 'results' });
   const slider = form(page).getByRole('slider');
   await slider.focus();
   await page.keyboard.press('ArrowRight');
-  await expect(slider).toHaveValue('2050');
-  expect(await params(page)).toMatchObject({ gbudget: '2050' });
+  await expect(slider).toHaveValue('1850');
+  expect(await params(page)).toMatchObject({ gbudget: '1850' });
   // «Not sure» asks the use.
   await form(page).getByRole('radio', { name: 'Not sure' }).click();
-  expect(await params(page)).toEqual({ gwhat: 'pc', gbudget: '2050', gstep: 'use' });
+  expect(await params(page)).toEqual({ gwhat: 'pc', gbudget: '1850', gstep: 'use' });
 });
 
 test('(γ) the sections follow the board order, the ready builds have 4 different names; (δ) no «ερωτήσεις» on the home page', async ({ page }) => {
