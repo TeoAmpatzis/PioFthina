@@ -189,5 +189,14 @@ ranges.clean("storage", drives, None)
 expect("impossible drive speeds dropped", [(l["readMBs"], l["writeMBs"]) for l in drives],
        [(None, 8200), (None, None), (None, None), (None, 9600), (None, None), (1200, 600), (7400, 6500), (119, 25), (3470, 3000)])
 
+# C13: a speed the model shares from its SATA drive is checked again for the NVMe one
+import main, tempfile  # noqa: E402,E401
+from categories import CATEGORIES  # noqa: E402
+pair = [{"id": f"skroutz:{n}", "source": "skroutz", "chip": "WD Blue 500GB", "title": "WD Blue 500GB", "brand": "WD", "price": 1.0,
+         "media": "SSD", "iface": i, "readMBs": r} for n, (i, r) in enumerate((("SATA", 560), ("NVMe", None)))]
+with tempfile.TemporaryDirectory() as tmp:
+    main.finish(CATEGORIES["storage"], __import__("pathlib").Path(tmp), pair)
+expect("a SATA speed is not shared onto an NVMe drive", [l["readMBs"] for l in pair], [560, None])
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

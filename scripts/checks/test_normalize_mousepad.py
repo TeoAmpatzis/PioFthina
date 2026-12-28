@@ -161,6 +161,10 @@ class SettleTests(unittest.TestCase):
                          [("Spartan Gear Ares 2 XXL", "XXL"), ("Spartan Gear Ares 2 XL", "XL"), ("Spartan Gear Ares 2 XL", "XL")])
         self.assertEqual((rows[2]["widthMm"], rows[2]["heightMm"]), (520, 350))
 
+    def test_empty_brackets_left_by_a_colour_leave_the_name(self):  # C12
+        r = settled(("eshop", "CORSAIR MOUSEPAD MM EXTENDED 3XL ANTI-FRAY (1220X590X2, BLACK)"))[0]
+        self.assertNotIn("(", r["chip"])
+
 
 if __name__ == "__main__":
     unittest.main()

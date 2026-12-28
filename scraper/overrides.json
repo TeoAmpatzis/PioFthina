@@ -1151,6 +1151,30 @@
    "source": "https://www.lc-power.com/en/lc-cc-120-w4/",
    "date": "2026-12-25",
    "note": "Heat sink 150 x 120 x 73 mm on the maker's page (it labels no axis; the 120 mm fan leaves 150 as the height); the shops' 120 is the width. Remove once the shops or makers give 150."
+  },
+  {
+   "cat": "cpu",
+   "model": "Core i9-13900KF",
+   "set": {"cores": 24},
+   "source": "https://www.intel.com/content/www/us/en/products/sku/230497/intel-core-i913900kf-processor-36m-cache-up-to-5-80-ghz/specifications.html",
+   "date": "2026-12-28",
+   "note": "Intel states 24 cores (8 P + 16 E); one shop listing says 16. Remove once every listing says 24."
+  },
+  {
+   "cat": "cpu",
+   "model": "EPYC 9334",
+   "set": {"cores": 32},
+   "source": "https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9334.html",
+   "date": "2026-12-28",
+   "note": "AMD states 32 cores, 64 threads; one shop title writes 64 as the core count. Remove once every listing says 32."
+  },
+  {
+   "cat": "cpu",
+   "model": "Xeon Silver 4309Y",
+   "set": {"socket": "LGA4189"},
+   "source": "https://www.intel.com/content/www/us/en/products/sku/215275/intel-xeon-silver-4309y-processor-12m-cache-2-80-ghz/specifications.html",
+   "date": "2026-12-28",
+   "note": "Intel states FCLGA4189; one shop page files it under LGA1151. Remove once every listing says LGA4189."
   }
  ]
 }

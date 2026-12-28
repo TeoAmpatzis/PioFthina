@@ -129,7 +129,6 @@ DESCRIPTOR = re.compile(r"^(?:(?:Desktop|Laptop|Server|Memory|RAM|SO-?DIMM|Modul
 
 
 def vendor_of(title: str) -> str:
-    first = title.split(" ", 1)[0]  # an unknown maker stays as the shop wrote it
     title = names.fix_maker(DESCRIPTOR.sub("", title))
     low = title.lower()
     for v in VENDORS:
@@ -138,8 +137,9 @@ def vendor_of(title: str) -> str:
     for alias, v in VENDOR_ALIASES.items():
         if low.startswith(alias + " "):
             return v
-    # Titles like "8GB DDR4 ..." or "2 Power ..." start with a spec, not a vendor.
-    return first if re.match(r"[A-Za-z]", first) and not first.upper().startswith("DDR") else "Other"
+    # An unknown maker stays as the shop wrote it. "8GB DDR4 ..." starts with a spec and "MMI1022/2GB" is a part number.
+    first = title.split(" ", 1)[0]
+    return first if re.match(r"[A-Za-z]", first) and not re.search(r"/|\d{3}", first) and not first.upper().startswith("DDR") else "Other"
 
 
 def bare_kit(title: str, total: int) -> tuple[int, int] | None:
