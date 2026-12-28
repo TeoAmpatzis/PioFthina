@@ -75,8 +75,8 @@ import { DataState } from '../../ui/DataState';
 import { Wordmark } from '../../ui/logos';
 import { PriceBlock } from '../../ui/PriceBlock';
 import { UI } from '../../ui/strings';
-import { GUIDE as G, PART_NAME, PART_OPTS } from './guideStrings';
-import { GUIDE_PARTS, type GuidePart } from '../../lib/guideAddress';
+import { FIT_OPTS, GUIDE as G, PART_NAME, PART_OPTS } from './guideStrings';
+import { FIT, FIT_ANY, GUIDE_PARTS, isFitPart, type GuidePart } from '../../lib/guideAddress';
 import './guide.css';
 
 type Question = Exclude<GuideStep, 'budget'>;
@@ -85,7 +85,7 @@ const PART_ICON: Record<GuidePart, LucideIcon> = {
   monitor: Monitor, mouse: Mouse, headphones: Headphones, mousepad: RectangleHorizontal,
 };
 type Option = { value: string; label: Text; desc?: Text; icon: LucideIcon };
-const OPTIONS: Record<Question, Option[]> = {
+const OPTIONS: Record<Exclude<Question, 'fit'>, Option[]> = {
   what: [
     { value: 'pc', label: G.pc, desc: G.pcDesc, icon: PcCase },
     { value: 'part', label: G.part, desc: G.partDesc, icon: Puzzle },
@@ -112,19 +112,31 @@ const OPTIONS: Record<Question, Option[]> = {
     { value: '4k', label: G['4k'], desc: G['4kDesc'], icon: Tv },
   ],
 };
+/** A question's tiles; what a part must match depends on the part (D19). */
+const optionsOf = (s: Question, a: GuideAnswers): Option[] => {
+  if (s !== 'fit') return OPTIONS[s];
+  if (!isFitPart(a.part)) return [];
+  const icon = a.part === 'ram' ? MemoryStick : Cpu;
+  return (FIT[a.part].values as readonly string[]).map((v) => ({ value: v, ...FIT_OPTS[v], icon }));
+};
 /** The skip button answers with these and moves on (a whole PC, gaming, Full HD; one part = the graphics card, A4 #10). */
 const DONT_KNOW: Record<Question, string> = {
   what: 'pc',
   part: 'gpu',
+  fit: FIT_ANY,
   use: 'gaming',
   res: '1080p',
 };
 const COPY: Record<Question, { q: Text; sub: Text; skip: Text; key: Text }> = {
   what: { q: G.whatQ, sub: G.whatSub, skip: G.whatSkip, key: G.whatKey },
   part: { q: G.partQ, sub: G.partSub, skip: G.partSkip, key: G.partKey },
+  fit: { q: G.fitCpuQ, sub: G.fitCpuSub, skip: G.fitSkip, key: G.fitKey },
   use: { q: G.useQ, sub: G.useSub, skip: G.useSkip, key: G.useKey },
   res: { q: G.resQ, sub: G.resSub, skip: G.resSkip, key: G.resKey },
 };
+/** The «what it must match» question in the part's own words. */
+const copyOf = (s: Question, a: GuideAnswers) =>
+  s === 'fit' && a.part === 'mobo' ? { ...COPY.fit, q: G.fitMoboQ, sub: G.fitMoboSub } : s === 'fit' && a.part === 'ram' ? { ...COPY.fit, q: G.fitRamQ, sub: G.fitRamSub } : COPY[s];
 const GRID = {
   1: 'lg:grid-cols-1',
   2: 'lg:grid-cols-2',
@@ -187,7 +199,8 @@ const forText = (a: GuideAnswers, lang: Lang) =>
 
 function answerText(s: GuideStep, a: GuideAnswers, lang: Lang): string {
   if (s === 'budget') return a.budget ? formatWhole(a.budget, lang) : '';
-  const o = OPTIONS[s].find((x) => x.value === a[s]);
+  if (s === 'fit' && a.fit === FIT_ANY) return tr(lang, G.fitAny);
+  const o = optionsOf(s, a).find((x) => x.value === a[s]);
   return o ? tr(lang, o.label) : '';
 }
 
@@ -259,7 +272,7 @@ export default function GuidePage() {
   const params = new URLSearchParams(query);
   const asked = params.get('gstep');
   // /guide with nothing in it is the intro (board step 0); any answer or step goes to the questions.
-  const intro = !asked && ![...params.keys()].some((k) => /^g(what|part|use|res|budget)$/.test(k));
+  const intro = !asked && ![...params.keys()].some((k) => /^g(what|part|fit|use|res|budget)$/.test(k));
   const { answers: a, steps, step } = useMemo(() => readGuide(new URLSearchParams(query)), [query]);
   // A step that can't be shown yet (an earlier answer is missing) is put right in the address, so App's header matches.
   useEffect(() => {
@@ -268,6 +281,7 @@ export default function GuidePage() {
 
   // auto.json once the guide has painted (src/lib/paint.ts); a failure offers a retry.
   const [builtAt, setBuiltAt] = useState<string | null>(null);
+  const [today, setToday] = useState<Record<string, number[]> | null>(null); // one part's amounts from the day's prices (D19)
   const [auto, setAuto] = useState<AutoFile | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -276,7 +290,10 @@ export default function GuidePage() {
     const cancel = afterFirstPaint(() => {
       loadIndex()
         .then((i) => {
-          if (live) setBuiltAt(i.builtAt);
+          if (live) {
+            setBuiltAt(i.builtAt);
+            setToday(i.partBudgets ?? null);
+          }
           return loadAuto(i.builtAt);
         })
         .then(
@@ -466,8 +483,9 @@ export default function GuidePage() {
         sub: pc ? G.budgetSub : G.budgetPart,
         skip: null,
       }
-    : COPY[question];
-  const opts = budgetStep ? [] : OPTIONS[question];
+    : copyOf(question, a);
+  const opts = budgetStep ? [] : optionsOf(question, a);
+  const presets = presetsFor(a, today);
   const choose = (value: string) => go({ ...a, [question]: value }, step as GuideStep, true);
   const advanceWith = (value: string) => {
     window.clearTimeout(timer.current);
@@ -490,7 +508,9 @@ export default function GuidePage() {
             </div>
             {budgetStep ? (
               <Budget
+                key={presets.join()} // other amounts start afresh: an amount that is no longer a tile goes to the field
                 a={a}
+                presets={presets}
                 pc={pc}
                 lang={lang}
                 onChange={(budget) => go({ ...a, budget }, 'budget', true)}
@@ -703,6 +723,7 @@ function Bar({
 /** The budget: the owner's four amounts, «2.500 € +» (moves to the field), the always-visible free amount, the preview. */
 function Budget({
   a,
+  presets,
   pc,
   lang,
   onChange,
@@ -710,6 +731,7 @@ function Budget({
   panel,
 }: {
   a: GuideAnswers;
+  presets: readonly number[];
   pc: boolean;
   lang: Lang;
   onChange: (b: number | undefined) => void;
@@ -717,7 +739,6 @@ function Budget({
   panel: ReactNode;
 }) {
   const t = (x: Text) => tr(lang, x);
-  const presets = presetsFor(a);
   const preset = presets.includes(a.budget ?? 0);
   const [text, setText] = useState(a.budget && !preset ? String(a.budget) : '');
   const field = useRef<HTMLInputElement>(null);

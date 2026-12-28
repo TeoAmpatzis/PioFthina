@@ -51,6 +51,25 @@ export const GUIDE = {
   partSub: { el: 'Θα δεις τη λίστα του, με τιμή έως το budget σου.', en: 'You will see its list, up to your budget.' },
   partSkip: { el: 'Δεν ξέρω (θα πάμε σε κάρτα γραφικών)', en: 'Not sure (we’ll go with a graphics card)' },
   partKey: { el: 'Εξάρτημα', en: 'Part' },
+  // What the part must match (D19): the processor of the PC (its socket) or the memory type, with where to see it.
+  fitKey: { el: 'Ταιριάζει με', en: 'Fits' },
+  fitCpuQ: { el: 'Τι επεξεργαστή έχει τώρα το PC σου;', en: 'Which processor does your PC have now?' },
+  fitCpuSub: {
+    el: 'Θα δεις επεξεργαστές για την ίδια υποδοχή (socket). Στα Windows: Ρυθμίσεις, Σύστημα, Πληροφορίες. Πριν αγοράσεις, δες στη σελίδα της μητρικής σου ότι υποστηρίζει το νέο μοντέλο.',
+    en: 'You will see processors for the same socket. In Windows: Settings, System, About. Before you buy, check on your motherboard’s page that it supports the new model.',
+  },
+  fitMoboQ: { el: 'Τι επεξεργαστή θα βάλεις πάνω της;', en: 'Which processor will go on it?' },
+  fitMoboSub: {
+    el: 'Κάθε μητρική δέχεται συγκεκριμένους επεξεργαστές. Στα Windows βλέπεις τον δικό σου από Ρυθμίσεις, Σύστημα, Πληροφορίες.',
+    en: 'Each motherboard takes certain processors. In Windows you can see yours in Settings, System, About.',
+  },
+  fitRamQ: { el: 'Τι μνήμη παίρνει το PC σου;', en: 'Which memory does your PC take?' },
+  fitRamSub: {
+    el: 'Η μία δεν μπαίνει στη θέση της άλλης. Το γράφει το αυτοκόλλητο πάνω στη μνήμη και η σελίδα της μητρικής σου.',
+    en: 'One type does not fit in another’s slot. The sticker on your memory and your motherboard’s page say which it is.',
+  },
+  fitSkip: { el: 'Άλλο ή δεν ξέρω (θα τα δεις όλα)', en: 'Other or not sure (you’ll see them all)' },
+  fitAny: { el: 'όλα', en: 'all' },
   gpu: { el: 'Κάρτα γραφικών', en: 'Graphics card' },
   gpuDesc: { el: 'Για πιο γρήγορα παιχνίδια.', en: 'For faster games.' },
   cpu: { el: 'Επεξεργαστής', en: 'Processor' },
@@ -146,7 +165,17 @@ export const GUIDE = {
   openInBuilder: { el: 'Άνοιξέ το στον builder', en: 'Open it in the builder' },
 } satisfies Record<string, Text>;
 
-/** The part lines of a result card, in the builder's order. */
+/** The tiles of the «what it must match» question: per value of guideAddress FIT. */
+export const FIT_OPTS: Record<string, { label: Text; desc: Text }> = {
+  am5: { label: { el: 'Ryzen 7000, 8000 ή 9000', en: 'Ryzen 7000, 8000 or 9000' }, desc: { el: 'Υποδοχή AM5', en: 'Socket AM5' } },
+  am4: { label: { el: 'Ryzen 1000 έως 5000', en: 'Ryzen 1000 to 5000' }, desc: { el: 'Υποδοχή AM4', en: 'Socket AM4' } },
+  lga1851: { label: { el: 'Intel Core Ultra', en: 'Intel Core Ultra' }, desc: { el: 'Υποδοχή LGA1851', en: 'Socket LGA1851' } },
+  lga1700: { label: { el: 'Intel Core 12ης, 13ης ή 14ης γενιάς', en: 'Intel Core 12th, 13th or 14th gen' }, desc: { el: 'Υποδοχή LGA1700', en: 'Socket LGA1700' } },
+  ddr5: { label: { el: 'DDR5', en: 'DDR5' }, desc: { el: 'Όλα τα PC με Ryzen 7000 και νεότερο', en: 'Every PC with a Ryzen 7000 or newer' } },
+  ddr4: { label: { el: 'DDR4', en: 'DDR4' }, desc: { el: 'Όλα τα PC με Ryzen 1000 έως 5000', en: 'Every PC with a Ryzen 1000 to 5000' } },
+  ddr3: { label: { el: 'DDR3', en: 'DDR3' }, desc: { el: 'Παλιά PC, περίπου πριν το 2016', en: 'Old PCs, from about before 2016' } },
+};
+
 /** The part question's tiles: name and one line each. */
 export const PART_OPTS: Record<GuidePart, { label: Text; desc: Text }> = {
   gpu: { label: { el: 'Κάρτα γραφικών', en: 'Graphics card' }, desc: { el: 'Για πιο γρήγορα παιχνίδια.', en: 'For faster games.' } },
@@ -164,6 +193,7 @@ export const PART_OPTS: Record<GuidePart, { label: Text; desc: Text }> = {
   mousepad: { label: { el: 'Mousepad', en: 'Mousepad' }, desc: { el: 'Μια καλή επιφάνεια για το ποντίκι.', en: 'A good surface for the mouse.' } },
 };
 
+/** The part lines of a result card, in the builder's order. */
 export const PART_NAME: Record<Slot, Text> = {
   cpu: { el: 'Επεξεργαστής', en: 'Processor' },
   mobo: { el: 'Μητρική', en: 'Motherboard' },

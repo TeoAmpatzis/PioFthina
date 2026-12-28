@@ -8,19 +8,35 @@ export const BUDGET_PRESETS = [900, 1300, 1800, 2500] as const;
 /** The parts the guide can find, in the order it lists them (every one has its own category page and price cap). */
 export const GUIDE_PARTS = ['gpu', 'cpu', 'mobo', 'ram', 'storage', 'psu', 'case', 'cooler', 'fan', 'monitor', 'mouse', 'headphones', 'mousepad'] as const;
 export type GuidePart = (typeof GUIDE_PARTS)[number];
-export type GuideStep = 'what' | 'part' | 'use' | 'res' | 'budget';
+/**
+ * The parts that must match the PC the visitor has (D19): the list's own filter and the values the guide asks about.
+ * `param` is both the list's address parameter and the listing's field. Not the cooler: its list has no socket filter.
+ */
+const SOCKETS = ['am5', 'am4', 'lga1851', 'lga1700'] as const;
+export const FIT = {
+  cpu: { param: 'socket', values: SOCKETS },
+  mobo: { param: 'socket', values: SOCKETS },
+  ram: { param: 'type', values: ['ddr5', 'ddr4', 'ddr3'] },
+} as const;
+export type FitPart = keyof typeof FIT;
+export const isFitPart = (p: GuidePart | undefined): p is FitPart => !!p && p in FIT;
+/** The answer «not sure»: the list opens without that filter. */
+export const FIT_ANY = 'any';
+export type GuideStep = 'what' | 'part' | 'fit' | 'use' | 'res' | 'budget';
 export interface GuideAnswers {
   what?: 'pc' | 'part';
   part?: GuidePart;
+  /** One of the part's FIT values, or FIT_ANY. */
+  fit?: string;
   use?: 'gaming' | 'everyday' | 'creating';
   res?: Res;
   budget?: number;
 }
 const VALUES = { what: ['pc', 'part'], part: GUIDE_PARTS, use: ['gaming', 'everyday', 'creating'], res: ['1080p', '1440p', '4k'] } as const;
-const ORDER = ['what', 'part', 'use', 'res', 'budget'] as const;
+const ORDER = ['what', 'part', 'fit', 'use', 'res', 'budget'] as const;
 
 /**
- * The answers in the address, the steps they lead to (the part question only for one part, the screen only for a gaming
+ * The answers in the address, the steps they lead to (the part question only for one part, what it must match only for the parts of FIT, the screen only for a gaming
  * PC; an unanswered use counts as gaming) and the step to show: the one in `gstep` when every step before it is
  * answered, else the first open one. `results` needs every answer and a whole PC (one part ends at its category list).
  */
@@ -30,6 +46,8 @@ export function readGuide(q: URLSearchParams): { answers: GuideAnswers; steps: G
     const v = q.get(`g${k}`);
     if (v && (VALUES[k] as readonly string[]).includes(v)) (answers as Record<string, string>)[k] = v;
   }
+  const fit = q.get('gfit');
+  if (fit && isFitPart(answers.part) && (fit === FIT_ANY || (FIT[answers.part].values as readonly string[]).includes(fit))) answers.fit = fit;
   const budget = Math.round(Number(q.get('gbudget')));
   if (budget > 0 && budget <= 1_000_000) answers.budget = budget;
   const steps = stepsOf(answers);
@@ -43,7 +61,7 @@ export function readGuide(q: URLSearchParams): { answers: GuideAnswers; steps: G
 /** The questions these answers lead to, in order. One part asks no use: its list (`listHref`) does not depend on it. */
 export function stepsOf(a: GuideAnswers): GuideStep[] {
   const part = a.what === 'part';
-  return ORDER.filter((s) => (s === 'part' ? part : s === 'use' ? !part : s === 'res' ? !part && (a.use ?? 'gaming') === 'gaming' : true));
+  return ORDER.filter((s) => (s === 'part' ? part : s === 'fit' ? part && isFitPart(a.part) : s === 'use' ? !part : s === 'res' ? !part && (a.use ?? 'gaming') === 'gaming' : true));
 }
 
 /** The guide's address for these answers at `step` (only g… parameters, always in the same order). */

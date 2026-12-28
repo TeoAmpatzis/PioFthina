@@ -67,6 +67,7 @@ import { REGISTRY } from './registry';
 import { AGREE } from './sanity';
 import { modelSlug, nameSlug, slugLookup } from './slug';
 import { visibleName } from './titles';
+import { partBudgets } from './partBudgets';
 import { popularityRaw, recommendedScores } from './ranking';
 import type { SearchIndexFile, SearchModel, SearchOffersFile } from './search';
 import { SOURCE_NAMES } from './sources';
@@ -500,7 +501,7 @@ export function builderFiles(all: Partial<Record<Category, Latest>>, builtAt: st
   // The automatic builds and each use's cheapest build (task 10), from the step files' rows grouped as the browser does.
   const rowModels = Object.fromEntries(SLOTS.map((s) => [s, slotModels(s, fromColumns(slots[s]) as never[])])) as unknown as AutoModels;
   const { file: auto, minimum } = autoFiles(rowModels, builtAt, { chipLengths });
-  return { index: { v: 2, builtAt, slots: counts, chipLengths, minimum, coverage }, slots, extras, auto };
+  return { index: { v: 2, builtAt, slots: counts, chipLengths, minimum, coverage, partBudgets: partBudgets(all) }, slots, extras, auto };
 }
 
 export function manifest(
