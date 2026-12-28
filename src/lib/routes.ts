@@ -9,6 +9,9 @@ export const CATEGORY_LIST = (Object.keys(REGISTRY) as Category[]).filter((c) =>
 export const INFO_PAGES = ['about', 'contact', 'privacy', 'how-prices', 'terms'] as const;
 export type InfoPage = (typeof INFO_PAGES)[number];
 
+/** The category pages kept mounted: the open one first, then the one before it (App). */
+export const keepRecent = (kept: Category[], open: Category): Category[] => [open, ...kept.filter((c) => c !== open)].slice(0, 2);
+
 export type Route =
   | { kind: 'home' }
   | { kind: 'category'; cat: Category }

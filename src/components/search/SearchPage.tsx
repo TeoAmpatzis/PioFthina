@@ -2,7 +2,7 @@
 // match the query, with their price and offer counts per the chosen sources; the filters live in the address
 // (/search?q=rtx&cat=gpu&source=skroutz&min=100&sort=price-asc&page=2). The query is typed in the header's search box.
 import { ArrowRight, ChevronDown, Search as SearchIcon } from 'lucide-react';
-import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { categoryIntent, closestCategories } from '../../lib/categoryIntent';
 import { formatPrice } from '../../lib/format';
 import { fill, T, tr, useLang } from '../../lib/i18n';
@@ -10,10 +10,11 @@ import { loadManifest } from '../../lib/manifest';
 import { navigate, useQuery } from '../../lib/router';
 import { CATEGORY_LIST } from '../../lib/routes';
 import type { PreparedIndex, SearchOffersFile } from '../../lib/search';
+import { loadSearchFiles } from '../../lib/searchFiles';
 import { greekLayoutToLatin } from '../../lib/searchLayout';
 import { loadSearchPhotos, photoAt } from '../../lib/searchPhotos';
 import { Photo } from '../../ui/Photo';
-import { isStrong, makerOptions, nearestResults, parseSearch, searchResults, searchUrl, type Row, type SearchState } from '../../lib/searchResults';
+import { isStrong, makerOptions, namedCategoryUrl, nearestResults, parseSearch, searchResults, searchUrl, type Row, type SearchState } from '../../lib/searchResults';
 import { SOURCES, SOURCE_NAMES } from '../../lib/sources';
 import { plural } from '../../lib/text';
 import { CATS, href } from '../../shell/nav';
@@ -36,8 +37,8 @@ const EXAMPLES = ['rtx 5060', 'ryzen 7 9800x3d', '32gb ddr5', 'rx 9070 xt', '1tb
 
 /** The offers per model and source (/data/search-offers.json): only this page needs them, so the shell never loads them. */
 let offersPromise: Promise<SearchOffersFile> | null = null;
-function loadSearchOffers(): Promise<SearchOffersFile> {
-  if (!offersPromise) {
+function loadSearchOffers(fresh = false): Promise<SearchOffersFile> {
+  if (fresh || !offersPromise) {
     offersPromise = loadManifest()
       .then((m) => fetch(`/data/search-offers.json?v=${encodeURIComponent(m.builtAt)}`))
       .then((r) => {
@@ -199,7 +200,7 @@ export default function SearchPage() {
       loadManifest().then((m) => alive && setManifest(m), () => {});
       return () => { alive = false; };
     }
-    Promise.all([loadSearchIndex(), loadSearchOffers()]).then(([index, offers]) => { if (alive) { setData({ index, offers }); setError(false); } }, () => { if (alive) setError(true); });
+    loadSearchFiles(loadSearchIndex, loadSearchOffers).then((files) => { if (alive) { setData(files); setError(false); } }, () => { if (alive) setError(true); });
     return () => { alive = false; };
   }, [attempt, hasQ, to]);
   // A query that finds nothing but reads as Latin keys typed on the Greek layout («ρτχ 5060») shows the Latin reading's results (board «typo»); `exact=1` turns that off.
@@ -220,6 +221,9 @@ export default function SearchPage() {
   const keep = intent ? { exact: true as const } : {};
   const update = (patch: Partial<SearchState>) => navigate(searchUrl({ ...state, ...patch, ...keep, page: 1 }));
   const clearUrl = searchUrl({ q: state.q, sort: 'relevance', page: 1, ...keep });
+  // «οθόνη samsung» finds nothing as a name: its category word becomes the category filter. Back returns to the page before the search.
+  const inNamed = useMemo(() => (data && result && !result.total && !filtered && !state.exact ? namedCategoryUrl(data.index, shownQ, data.offers) : null), [data, result, filtered, state.exact, shownQ]);
+  useLayoutEffect(() => { if (inNamed) navigate(inNamed, { replace: true }); }, [inNamed]);
   /** No result and no filter: the closest query that does find something. */
   const nearest = useMemo(() => (data && result && !result.total && !filtered ? nearestResults(data.index, shownQ, data.offers) : []), [data, result, filtered, shownQ]);
   // The photo ids of the categories on screen, fetched once the rows are there (icons until then).
@@ -240,7 +244,7 @@ export default function SearchPage() {
   const quoted = fill(tr(lang, SEARCH.quoted), { q: shownQ });
   const crumbs = <Breadcrumbs items={[{ label: tr(lang, UI.home), href: '/' }, { label: tr(lang, SEARCH.crumb) }]} />;
 
-  if (to) return <section className="search-page"><SkeletonRows rows={6} /></section>;
+  if (to || inNamed) return <section className="search-page"><SkeletonRows rows={6} /></section>;
 
   if (!state.q) {
     return (

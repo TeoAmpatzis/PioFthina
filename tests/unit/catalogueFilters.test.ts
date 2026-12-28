@@ -68,6 +68,21 @@ describe('individual catalogue records', () => {
     const f = { ...defaultFilters(cfg.groups), maxPrice: 0 };
     expect(decodeFilters(new URLSearchParams(encodeFilters(f, cfg)), cfg)).toEqual(f);
   });
+  it('H5: a page turn or another view reuses the filter pass, a filter does not, and sorting one list leaves the other', () => {
+    const f = defaultFilters(cfg.groups);
+    const first = filterCatalogue(all, f, cfg);
+    const order = first.map((p) => p.key);
+    const next = filterCatalogue(all, { ...f, page: 2, view: 'table' }, cfg);
+    expect(next).not.toBe(first);
+    expect(next[0]).toBe(first[0]);
+    sortCatalogue(next, { ...f, sort: 'price-desc' }, cfg);
+    expect(filterCatalogue(all, f, cfg).map((p) => p.key)).toEqual(order);
+    expect(filterCatalogue(all, { ...f, maxPrice: 350 }, cfg).map((p) => p.listing.price)).toEqual([300]);
+    // The Recommended order needs its scores even right after a price sort.
+    const fresh = [...all];
+    filterCatalogue(fresh, { ...f, sort: 'price-asc' }, cfg);
+    expect(filterCatalogue(fresh, f, cfg)[0].family.score).toBeDefined();
+  });
   it('never lends a sibling discount or measurement to a product', () => {
     // The build marks every listing of a model at a deal; only the offer that is itself under the typical price is one.
     const siblings = [

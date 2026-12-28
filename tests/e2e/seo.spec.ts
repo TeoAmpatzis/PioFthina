@@ -18,8 +18,9 @@ test('a model page has Product JSON-LD with lowPrice', async ({ page }) => {
   await page.goto(href!);
   const ld = page.locator('script[type="application/ld+json"]');
   await expect(ld).toHaveCount(1);
-  const json = JSON.parse((await ld.textContent())!);
-  expect(json['@type']).toBe('Product');
+  const all = JSON.parse((await ld.textContent())!) as { '@type': string }[];
+  expect(all.map((x) => x['@type'])).toEqual(['Product', 'BreadcrumbList']);
+  const json = all[0] as unknown as { offers: { lowPrice: number; offerCount: number } };
   expect(json.offers.lowPrice).toBeGreaterThan(0);
   expect(json.offers.offerCount).toBeGreaterThan(0);
 });

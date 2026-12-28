@@ -67,9 +67,9 @@ export function useSite(): SiteInfo | null {
 }
 
 let indexPromise: Promise<PreparedIndex> | null = null;
-/** The search index (/data/search.json), loaded on the first hover, focus or touch of a search box. */
-export function loadSearchIndex(): Promise<PreparedIndex> {
-  if (!indexPromise) {
+/** The search index (/data/search.json), loaded on the first hover, focus or touch of a search box; `fresh`: asked for again (searchFiles.ts). */
+export function loadSearchIndex(fresh = false): Promise<PreparedIndex> {
+  if (fresh || !indexPromise) {
     indexPromise = loadManifest()
       .then((m) => fetch(`/data/search.json?v=${encodeURIComponent(m.builtAt)}`))
       .then((r) => {

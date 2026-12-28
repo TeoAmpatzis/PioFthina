@@ -2,7 +2,10 @@
 // config: decodeFilters drops an unknown value silently, so comparing the text of the address is not enough.
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, type CategoryConfig } from '../../src/lib/categories';
-import { categoryIntent, closestCategories } from '../../src/lib/categoryIntent';
+import { categoryIntent, closestCategories, suggest } from '../../src/lib/categoryIntent';
+import { CATEGORY_LIST } from '../../src/lib/routes';
+import { CATS } from '../../src/shell/nav';
+import { tr } from '../../src/lib/i18n';
 import { MOBO_SOCKETS, MONITOR_RULES, STORAGE_RULES } from '../../src/lib/categoryRules';
 import { decodeFilters } from '../../src/lib/filterUrl';
 import { prepare } from '../../src/lib/search';
@@ -76,6 +79,15 @@ describe('a query that names a category', () => {
     },
   );
 
+  it('every name and word of every category opens that category, in both languages', () => {
+    const products = ['macbook', 'chromebook', 'airpods'];
+    for (const cat of CATEGORY_LIST) {
+      const { name, one = name, words } = CATS[cat];
+      for (const w of [tr('el', name), tr('en', name), tr('el', one), tr('en', one), ...words])
+        if (!products.includes(w)) expect(categoryIntent(w)?.cat, `${cat}: ${w}`).toBe(cat);
+    }
+  });
+
   it('opens every socket pill of the boards as that pill', () => {
     for (const socket of MOBO_SOCKETS) expect(open(`motherboard ${socket}`)).toEqual({ cat: 'mobo', groups: [socket] });
   });
@@ -91,6 +103,11 @@ describe('a query that names a category', () => {
 
 describe('a query that found nothing', () => {
   const index = prepare({ cats: { mouse: { m: [['Logitech G502', 40]], mk: ['Logitech'] } } });
+  it('the dropdown shows the other words inside the named category', () => {
+    expect(suggest(index, 'ποντίκι logitech')).toMatchObject({ q: 'logitech', groups: [{ cat: 'mouse' }] });
+    expect(suggest(index, 'οθόνη logitech').groups).toEqual([]);
+    expect(suggest(index, 'logitech').q).toBe('logitech');
+  });
   const close = (q: string): Category[] => closestCategories(index, q);
   it('points at the categories it names, else where one of its words finds models', () => {
     expect(close('samsung monitor')).toEqual(['monitor']);

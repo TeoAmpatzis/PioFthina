@@ -274,7 +274,7 @@ export default function dataFiles(): Plugin {
         mkdirSync(dirname(join(dir, file)), { recursive: true });
         writeFileSync(join(dir, file), body);
       };
-      const pages = staticPages(index);
+      const pages = staticPages(index, chunksOf);
       for (const [file, html] of Object.entries(pages)) write(outDir, file, html);
       const split = `${outDir}-pages`;
       rmSync(split, { recursive: true, force: true });

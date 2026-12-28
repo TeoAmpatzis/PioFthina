@@ -75,6 +75,14 @@ export function searchResults(index: PreparedIndex, state: SearchState, offers: 
   return { hits: all.slice((page - 1) * SEARCH_PAGE_SIZE, page * SEARCH_PAGE_SIZE), total: all.length, offers: all.reduce((n, r) => n + r.offers, 0), sources: seen.size, counts, sourceCounts, makerCounts, page, pages };
 }
 
+/** A query that found nothing but names a category next to a product («οθόνη samsung»): the address of its other words inside that category, when they find something there. */
+export function namedCategoryUrl(index: PreparedIndex, query: string, offers: SearchOffersFile): string | null {
+  const named = namedCategory(query);
+  if (!named?.rest.length) return null;
+  const state: SearchState = { q: named.rest.join(' '), cat: named.cat, sort: 'relevance', page: 1 };
+  return searchResults(index, state, offers).total ? searchUrl(state) : null;
+}
+
 /**
  * For a query that found nothing: close ones that find something, each under its own query. A query that names a category
  * offers that category first, without the words that find nothing there ("iphone samsung ssd 1tb" → Samsung 1TB drives);

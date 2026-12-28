@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PAGE_GROUPS, productPages, staticPages, withMeta } from '../../src/lib/staticPages';
 import { CATEGORY_LIST } from '../../src/lib/routes';
+import { sitemaps } from '../../src/lib/sitemap';
 import type { ModelChunk } from '../../src/types';
 
 const index = readFileSync('index.html', 'utf8');
@@ -27,9 +28,24 @@ describe('per-address pages', () => {
     for (const p of ['deals', 'guide', 'gpu', 'privacy', 'terms']) expect(pages[`${p}/index.html`]).not.toContain('name="robots"');
   });
   it('the rest of index.html is unchanged: same scripts, same length apart from the head values', () => {
-    const html = pages['gpu/index.html'];
+    const html = pages['builder/index.html'];
     expect(html.match(/<script[\s\S]*?<\/script>/g)).toEqual(index.match(/<script[\s\S]*?<\/script>/g));
     expect(html.slice(html.indexOf('</head>'))).toBe(index.slice(index.indexOf('</head>')));
+  });
+  it('a category page adds its breadcrumbs, heading and links to its most listed models, and keeps the app scripts', () => {
+    const model = (slug: string, n: number) => ({ chip: `${slug} <8GB>`, slug, listings: Array.from({ length: n }, () => ({ price: 100, source: 'skroutz' })) });
+    const chunk = { models: { a: model('few', 1), b: model('many', 3), c: model('none', 0) } } as unknown as ModelChunk;
+    const html = staticPages(index, [['gpu', [chunk]]])['gpu/index.html'];
+    for (const script of index.match(/<script[\s\S]*?<\/script>/g)!) expect(html).toContain(script);
+    expect(html).toContain('"@type":"BreadcrumbList"');
+    const noscript = html.match(/<div id="root"><\/div>\s*<noscript>([\s\S]*?)<\/noscript>/)![1];
+    expect(noscript).toContain('<h1>Κάρτες γραφικών</h1>');
+    expect([...noscript.matchAll(/href="\/gpu\/([^"]+)"/g)].map((m) => m[1])).toEqual(['many', 'few']);
+    expect(noscript).toContain('many &lt;8GB&gt;');
+  });
+  it('QA section 6 #11: no page, sitemap or robots.txt names the old address', () => {
+    const maps = sitemaps({ gpu: [{ models: { a: { slug: 'a' } } } as unknown as ModelChunk] }, '2026-12-28T10:00:00Z');
+    for (const [file, text] of Object.entries({ ...pages, ...maps, 'robots.txt': readFileSync('public/robots.txt', 'utf8') })) expect(text, file).not.toMatch(/vercel\.app|gpu-prices-gr/);
   });
   it('names are escaped', () => {
     const html = withMeta(index, { title: 'A "27" <b> & co', description: 'd', canonical: 'https://x/y' });
@@ -49,6 +65,15 @@ describe('model pages', () => {
     expect(pages.map(([file]) => file)).toEqual(['gpu/rtx-5070-12gb.html']);
     expect(pages[0][1]).toContain('<title>RTX 5070 12GB — Τιμές Καρτών Γραφικών — PioFthina</title>');
     expect(pages[0][1]).toContain('<link rel="canonical" href="https://piofthina.gr/gpu/rtx-5070-12gb" />');
+  });
+
+  it('carries Product and BreadcrumbList JSON-LD, and the price per source without JavaScript', () => {
+    const odd = { models: { a: { chip: 'X </script> 8GB', slug: 'x', listings: [{ price: 650.5, source: 'skroutz' }, { price: 700, source: 'skroutz' }, { price: 640, source: 'bestprice' }] } } } as unknown as ModelChunk;
+    const html = productPages(index, 'gpu', [odd])[0][1];
+    const [product, crumbs] = JSON.parse(html.match(/<script type="application\/ld\+json" data-jsonld>([\s\S]*?)<\/script>/)![1]);
+    expect(product).toMatchObject({ '@type': 'Product', name: 'X </script> 8GB', offers: { lowPrice: 640, highPrice: 700, offerCount: 2 } });
+    expect(crumbs.itemListElement.map((c: { item: string }) => c.item)).toEqual(['https://piofthina.gr/', 'https://piofthina.gr/parts', 'https://piofthina.gr/gpu', 'https://piofthina.gr/gpu/x']);
+    expect(html.match(/<noscript>[\s\S]*<\/noscript>/)![0]).toMatch(/BestPrice: 640[\s\S]*Skroutz: 650/);
   });
 
   // A category on an extra Worker also needs the main site's fallback and that Worker's config.
