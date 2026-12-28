@@ -9305,8 +9305,8 @@
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 272.76,
-   "merchant": "Omelio"
+   "total": 309.9,
+   "merchant": "you.gr"
   },
   {
    "id": "plaisio:5179726",
@@ -9605,9 +9605,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 124.64,
+   "merchant": "Smart PC"
   },
   {
    "id": "bestprice:2164505226",
@@ -13674,9 +13674,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 266.53,
+   "merchant": "Best-offer"
   },
   {
    "id": "eshop:PER.274517",
@@ -17185,8 +17185,8 @@
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 49.16,
-   "merchant": "evomag"
+   "total": 54.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-105940110",
@@ -20066,9 +20066,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
-   "shipping": 5.0,
-   "total": 38.64,
-   "merchant": "Dexter"
+   "shipping": 3.5,
+   "total": 43.5,
+   "merchant": "Techsupport"
   },
   {
    "id": "skroutz:57910118",
@@ -21189,9 +21189,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
-   "shipping": 5.0,
-   "total": 36.72,
-   "merchant": "Dexter"
+   "shipping": 2.5,
+   "total": 40.9,
+   "merchant": "Visionstudio"
   },
   {
    "id": "skroutz:61020327",
@@ -23460,9 +23460,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 23.51,
+   "merchant": "PC1"
   },
   {
    "id": "bestprice:2155100118",
@@ -25646,9 +25646,9 @@
    "formFactor": "TFX",
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 84.02,
+   "merchant": "E-gate"
   },
   {
    "id": "skroutz:18672145",
@@ -25780,8 +25780,8 @@
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 112.0,
-   "merchant": "Visionstudio"
+   "total": 119.0,
+   "merchant": "Techsupport"
   },
   {
    "id": "shopflix:SF-103151821",
@@ -27602,9 +27602,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 38.49,
+   "merchant": "OC Tech"
   },
   {
    "id": "skroutz:17672257",
@@ -34279,8 +34279,8 @@
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 78.04,
-   "merchant": "ForIT"
+   "total": 88.19,
+   "merchant": "Omelio"
   },
   {
    "id": "bestprice:2160387274",
@@ -45075,8 +45075,8 @@
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
    "shipping": 3.5,
-   "total": 51.5,
-   "merchant": "Techsupport"
+   "total": 58.43,
+   "merchant": "Gplay"
   },
   {
    "id": "bestprice:2154682491",
@@ -49707,9 +49707,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
-   "shipping": 3.5,
-   "total": 67.36,
-   "merchant": "Laptop.bg"
+   "shipping": 2.5,
+   "total": 72.5,
+   "merchant": "Tetrabyte"
   },
   {
    "id": "bestprice:2160191501",
@@ -58599,9 +58599,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
-   "shipping": 0.0,
-   "total": 91.5,
-   "merchant": "Techsupport"
+   "shipping": 2.5,
+   "total": 92.2,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-103440957",
@@ -70453,9 +70453,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-28T03:01:42+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 208.42,
+   "merchant": "Wise Choice"
   },
   {
    "id": "plaisio:5388066",
