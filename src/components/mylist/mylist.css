@@ -684,26 +684,36 @@ p.list-dlg-note {
   .list-sel--aside {
     display: none;
   }
+  /* The last hint and «Clear the selection» share a row, so an empty selection leaves no blank rows under the buttons (D10). */
   .list-sel--inline {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     min-height: 0;
+  }
+  .list-sel--inline > * {
+    grid-column: 1 / -1;
+  }
+  .list-sel--inline > .list-sel-hint:has(+ .list-sel-clear) {
+    grid-column: 1;
+    align-self: center;
+  }
+  .list-sel--inline > .list-sel-clear {
+    grid-column: 2;
+    align-self: center;
   }
   .list-sel--inline .list-sel-note {
     display: none;
   }
 }
 @media (max-width: 767px) {
-  /* The row keeps its two columns; the checkbox sits on the photo's corner (a 44 px target) instead of taking a column. */
+  /* The checkbox has its own narrow column, off the photo (D10); its 44 px target reaches into the gaps on both sides. */
   .list-item--pick {
-    position: relative;
+    grid-template-columns: 24px auto minmax(0, 1fr);
   }
   .list-item--pick .list-check {
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    z-index: 1;
     width: 44px;
     height: 44px;
+    margin-inline: -10px;
   }
   .list-sel--inline .ui-btn {
     width: 100%;
