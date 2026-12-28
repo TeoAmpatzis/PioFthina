@@ -38,7 +38,7 @@ for (const width of [360, 1440]) {
         const min = Math.floor(first.price);
         const max = Math.ceil(first.price);
         const shown = sortOffers(ls.filter((l) => shownAmount(l) >= min && shownAmount(l) <= max))[0];
-        if (offerTotal(shown) == null) {
+        if (shown && offerTotal(shown) == null) {
           found = { key, min, max };
           break;
         }
