@@ -15,7 +15,7 @@ const urlset = (paths: string[], lastmod: string) =>
 export function sitemaps(models: Record<string, ModelChunk[]>, builtAt: string): Record<string, string> {
   const lastmod = builtAt.slice(0, 10);
   const files: Record<string, string> = {
-    'sitemap-pages.xml': urlset(['/', ...CATEGORY_LIST.map((c) => `/${c}`), '/builder', ...(COMPARE_DEFAULT || process.env.VITE_COMPARE === '1' ? ['/compare'] : []), '/deals', '/guide', ...INFO_PAGES.map((p) => `/${p}`)], lastmod),
+    'sitemap-pages.xml': urlset(['/', ...CATEGORY_LIST.map((c) => `/${c}`), '/parts', '/builder', ...(COMPARE_DEFAULT || process.env.VITE_COMPARE === '1' ? ['/compare'] : []), '/deals', '/guide', ...INFO_PAGES.map((p) => `/${p}`)], lastmod),
   };
   for (const cat of CATEGORY_LIST) {
     const slugs = (models[cat] ?? []).flatMap((c) => Object.values(c.models).map((e) => `/${cat}/${e.slug}`)).sort();

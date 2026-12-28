@@ -276,11 +276,11 @@ test('numbered pages: page 2 in the address, Back returns to page 1, a filter re
   const nav = page.getByRole('navigation', { name: 'Result pages' });
   await expect(nav).toBeVisible({ timeout: 20_000 });
   await expect(page.locator(products)).toHaveCount(24); // cards: 24 a page
-  await expect(nav.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('link', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
   const firstOnPage1 = await page.locator(`${products} a[data-product-link]`).first().getAttribute('href');
-  await nav.getByRole('button', { name: 'Page 2' }).click();
+  await nav.getByRole('link', { name: 'Page 2' }).click();
   await expect(page).toHaveURL(/\/gpu\?sort=price-asc&page=2$/);
-  await expect(nav.getByRole('button', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('link', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page');
   await expect(page.locator(`${products} a[data-product-link]`).first()).not.toHaveAttribute('href', firstOnPage1!);
   // The list's top is in view after the change.
   await expect.poll(() => page.locator('[id^="results-"]').evaluate((el) => Math.abs(el.getBoundingClientRect().top) < 400)).toBe(true);
@@ -289,7 +289,7 @@ test('numbered pages: page 2 in the address, Back returns to page 1, a filter re
   await expect(page.locator(`${products} a[data-product-link]`).first()).toHaveAttribute('href', firstOnPage1!);
   await page.goForward();
   await expect(page).toHaveURL(/page=2/);
-  await expect(nav.getByRole('button', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('link', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page');
   // A filter change starts again at page 1 (and keeps the sort).
   await page.locator('aside').getByRole('checkbox').first().check();
   await expect(page).not.toHaveURL(/page=/);
@@ -297,11 +297,11 @@ test('numbered pages: page 2 in the address, Back returns to page 1, a filter re
   // Back to a plain address at page 2: Back goes to the plain address's page 1.
   await page.goto('/gpu');
   await expect(nav).toBeVisible({ timeout: 20_000 });
-  await nav.getByRole('button', { name: 'Next' }).click();
+  await nav.getByRole('link', { name: 'Next' }).click();
   await expect(page).toHaveURL(/\/gpu\?page=2$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/gpu$/);
-  await expect(nav.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('link', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
   // A page past the end shows the last one and the address follows.
   await page.goto('/gpu?page=9999');
   await expect(nav).toBeVisible({ timeout: 20_000 });
@@ -319,7 +319,7 @@ test('numbered pages on a phone: «Page x of N» between the arrows, 30 rows a p
   await expect(nav).toBeVisible({ timeout: 20_000 });
   await expect(page.locator(products)).toHaveCount(30);
   await expect(nav.getByText(/^Page 1 of \d+$/)).toBeVisible();
-  await nav.getByRole('button', { name: 'Next' }).click();
+  await nav.getByRole('link', { name: 'Next' }).click();
   await expect(page).toHaveURL(/\/ram\?page=2$/);
   await expect(nav.getByText(/^Page 2 of \d+$/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

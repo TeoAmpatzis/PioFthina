@@ -46,14 +46,15 @@ export function pageMeta(path: string, lang: Lang, data?: ModelMeta): Meta {
   };
 }
 
-/** The page's JSON-LD as script text: `product` (a model page) and its breadcrumbs; null when it has neither. `<` is escaped, so a name can't close the script. */
+/** The page's JSON-LD as script text: `product` (a model page), its breadcrumbs and, on the home page, the WebSite (Google's site name); null when it has none. `<` is escaped, so a name can't close the script. */
 export function jsonLdText(meta: Meta, product?: object): string | null {
   const crumbs = meta.crumbs && {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: meta.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: c.href ? SITE + c.href : meta.canonical })),
   };
-  const all = [product, crumbs].filter(Boolean);
+  const site = meta.canonical === `${SITE}/` && { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PioFthina', url: meta.canonical };
+  const all = [product, crumbs, site].filter(Boolean);
   return all.length ? JSON.stringify(all).replace(/</g, '\\u003c') : null;
 }
 
