@@ -1,10 +1,10 @@
 import { ArrowRight, Clock, Search, X, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { categoryIntent } from '../lib/categoryIntent';
+import { categoryIntent, suggest } from '../lib/categoryIntent';
 import { tr, useLang, type Text } from '../lib/i18n';
 import { formatPrice } from '../lib/format';
 import { useQuery } from '../lib/router';
-import { matchCategories, search, type Group, type PreparedIndex } from '../lib/search';
+import { matchCategories, type PreparedIndex } from '../lib/search';
 import { clearSearches, completions, forgetSearch, readSearches, recordSearch, searchedTerm, showsRecent } from '../lib/searchHistory';
 import type { Category } from '../types';
 import { UI, num } from './strings';
@@ -109,7 +109,8 @@ export function SearchBox({
     const hits = matchCategories(q, setup.sections.map((s) => ({ cat: s.id, words: [tr('el', s.name), tr('en', s.name), ...s.words] })));
     return intent && !hits.includes(intent.cat) ? [intent.cat, ...hits] : hits;
   }, [q, setup.sections, intent]);
-  const groups: Group[] = useMemo(() => (index && q.trim() ? search(index, q) : []), [index, q]);
+  // `term`: the words the groups were found with (without a category's name: «οθόνη samsung»).
+  const { q: term, groups } = useMemo(() => (index && q.trim() ? suggest(index, q) : { q, groups: [] }), [index, q]);
 
   const sectionOf = (id: Category | 'builder') => setup.sections.find((s) => s.id === id)!;
   const opts: { title?: string; icon?: LucideIcon; items: Opt[] }[] = [];
@@ -149,7 +150,7 @@ export function SearchBox({
           meta: `${tr(lang, UI.from)} ${formatPrice(h.price, lang)}`,
         })),
         ...(g.total > g.hits.length
-          ? [{ id: `a-${g.cat}`, href: setup.href.all(g.cat, q), kind: 'all' as const, rec: q.trim(), label: `${tr(lang, UI.seeAllIn)} ${tr(lang, s.name)} (${num(lang, g.total)})` }]
+          ? [{ id: `a-${g.cat}`, href: setup.href.all(g.cat, term), kind: 'all' as const, rec: q.trim(), label: `${tr(lang, UI.seeAllIn)} ${tr(lang, s.name)} (${num(lang, g.total)})` }]
           : []),
       ],
     });

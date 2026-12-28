@@ -9,7 +9,7 @@ import { loadManifest } from './lib/manifest';
 import { afterFirstPaint } from './lib/paint';
 import { readGuide } from './lib/guideAddress';
 import { navigate, notifyUrl, useLinkNavigation, usePath, useQuery } from './lib/router';
-import { CATEGORY_LIST, matchRoute, redirectLegacyLink } from './lib/routes';
+import { CATEGORY_LIST, keepRecent, matchRoute, redirectLegacyLink } from './lib/routes';
 import type { Category } from './types';
 import { CompareTray, useTrayVisible } from './components/compare/CompareTray';
 import { COMPARE_ENABLED } from './lib/compare/flag';
@@ -132,7 +132,7 @@ function startFirstPage() {
 
 const SECTIONS: SearchSetup['sections'] = [...CATEGORY_LIST.map((c) => ({ id: c, ...CATS[c] })), { id: 'builder', ...BUILDER }];
 const SEARCH: SearchSetup = {
-  load: loadSearchIndex,
+  load: () => loadSearchIndex(),
   sections: SECTIONS,
   href: {
     section: (id) => (id === 'builder' ? href.builder : href.category(id)),
@@ -170,12 +170,12 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  // Visited category pages (and the builder) stay mounted, hidden, so their filters and state survive
-  // switching back and forth (as in v1).
+  // The last two category pages (and the builder) stay mounted, hidden, so going back to one is immediate. An older one is
+  // dropped (QA H7: every page kept its whole list in the DOM); useFilterState remembers its filters.
   const activeCat: Category | null = route.kind === 'category' ? route.cat : null;
   // (Updated while rendering, React's pattern for remembering earlier renders.)
   const [visited, setVisited] = useState<Category[]>([]);
-  if (activeCat && !visited.includes(activeCat)) setVisited([...visited, activeCat]);
+  if (activeCat && visited[0] !== activeCat) setVisited(keepRecent(visited, activeCat));
   const [builderSeen, setBuilderSeen] = useState(false);
   // The info hero's slot for InfoPage's extras: a ref callback, so a client-side visit (chunk already loaded, slot and
   // page committed together) re-renders with it before paint.
@@ -232,7 +232,7 @@ export default function App() {
         <ErrorBoundary resetKey={path}>
           <Suspense fallback={<PageSkeleton kind={route.kind} />}>
             {route.kind === 'home' && <Home />}
-            {visited.map((c) => (
+            {CATEGORY_LIST.filter((c) => visited.includes(c)).map((c) => (
               <div key={c} hidden={activeCat !== c}>
                 {/* V4 hero: title and count line, and the room of the insight card the page's own chunk draws (CategoryLayout). */}
                 <section className="cat-hero">

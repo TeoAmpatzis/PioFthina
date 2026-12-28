@@ -1,7 +1,9 @@
 // Per-page <title>, description and canonical address (SEO phase 1), and a model page's Product JSON-LD (phase 2).
+import { catCrumbs } from '../shell/nav';
 import { CAT_PAGE, PAGE } from '../shell/texts';
 import { matchRoute } from './routes';
 import { tr, type Lang } from './text';
+import type { Crumb } from '../ui/nav';
 
 export const SITE = 'https://piofthina.gr';
 const SITE_DESC: Record<Lang, string> = {
@@ -11,7 +13,7 @@ const SITE_DESC: Record<Lang, string> = {
 
 export type ModelMeta = { name: string; low: number; high?: number; shops: number };
 /** `noindex`: a personal page (/list) that crawlers must not keep: staticPages writes the tag, applyMeta sets it. */
-export type Meta = { title: string; description: string; canonical: string; noindex?: boolean };
+export type Meta = { title: string; description: string; canonical: string; noindex?: boolean; /** The page's own breadcrumbs, for the BreadcrumbList. */ crumbs?: Crumb[] };
 
 const eur = (n: number, lang: Lang) => n.toLocaleString(lang === 'el' ? 'el-GR' : 'en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -29,6 +31,7 @@ export function pageMeta(path: string, lang: Lang, data?: ModelMeta): Meta {
           ? `${data.name}: χαμηλότερη τιμή ${eur(data.low, lang)} € σε ${shops}. Ιστορικό τιμών και σύγκριση στο PioFthina.`
           : `${data.name}: lowest price €${eur(data.low, lang)} across ${shops}. Price history and comparison on PioFthina.`,
       canonical,
+      crumbs: catCrumbs(lang, route.cat, data.name),
     };
   }
   const page = route.kind === 'category' || route.kind === 'model' ? CAT_PAGE[route.cat] : route.kind === 'info' ? PAGE[route.page] : PAGE[route.kind];
@@ -39,7 +42,19 @@ export function pageMeta(path: string, lang: Lang, data?: ModelMeta): Meta {
     description: page.subtitle && route.kind !== 'home' ? tr(lang, page.subtitle) : SITE_DESC[lang],
     canonical,
     ...(route.kind === 'list' ? { noindex: true } : {}),
+    ...(route.kind === 'category' ? { crumbs: catCrumbs(lang, route.cat) } : {}),
   };
+}
+
+/** The page's JSON-LD as script text: `product` (a model page) and its breadcrumbs; null when it has neither. `<` is escaped, so a name can't close the script. */
+export function jsonLdText(meta: Meta, product?: object): string | null {
+  const crumbs = meta.crumbs && {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: meta.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: c.href ? SITE + c.href : meta.canonical })),
+  };
+  const all = [product, crumbs].filter(Boolean);
+  return all.length ? JSON.stringify(all).replace(/</g, '\\u003c') : null;
 }
 
 /** schema.org Product with an AggregateOffer for a model page. */
@@ -65,7 +80,7 @@ function setHead(selector: string, make: () => HTMLElement, attr: string, value:
   el.setAttribute(attr, value);
 }
 
-/** Writes the meta into the document head; `ld` (a model page) adds the JSON-LD script, anything else removes it; `noindex` marks a gone product. */
+/** Writes the meta into the document head; `ld` = a model page's Product, written with the breadcrumbs as one JSON-LD script (a page with neither has none); `noindex` marks a gone product. */
 export function applyMeta(meta: Meta, ld?: object, noindex = false) {
   document.title = meta.title;
   // A product that is no longer sold answers HTTP 200 on static hosting: tell crawlers not to keep the address.
@@ -74,11 +89,12 @@ export function applyMeta(meta: Meta, ld?: object, noindex = false) {
   setHead('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' }), 'content', meta.description);
   setHead('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), 'href', meta.canonical);
   document.head.querySelector('script[data-jsonld]')?.remove();
-  if (ld) {
+  const text = noindex ? null : jsonLdText(meta, ld);
+  if (text) {
     const s = document.createElement('script');
     s.type = 'application/ld+json';
     s.dataset.jsonld = '';
-    s.textContent = JSON.stringify(ld).replace(/</g, '\u003c');
+    s.textContent = text;
     document.head.appendChild(s);
   }
 }

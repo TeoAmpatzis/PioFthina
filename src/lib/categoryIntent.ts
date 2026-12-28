@@ -6,7 +6,7 @@ import { CATS } from '../shell/nav';
 import type { Category } from '../types';
 import { tr } from './i18n';
 import { CATEGORY_LIST } from './routes';
-import { fold, matchCategories, search, type PreparedIndex } from './search';
+import { fold, matchCategories, search, type Group, type PreparedIndex } from './search';
 
 /** Section words that are product names: they stay a product search. */
 const PRODUCT_WORDS = new Set(['macbook', 'chromebook', 'airpods']);
@@ -111,6 +111,15 @@ export function categoryIntent(query: string): { cat: Category; href: string } |
     if (qs != null) return { cat, href: `/${cat}${qs && `?${qs}`}` };
   }
   return null;
+}
+
+/** The dropdown's models: the whole query's, else («οθόνη samsung») those of its other words (`q`) in the category it names, as /search does. */
+export function suggest(index: PreparedIndex, query: string): { q: string; groups: Group[] } {
+  const groups = search(index, query);
+  const named = groups.length ? null : namedCategory(query);
+  if (!named?.rest.length) return { q: query, groups };
+  const q = named.rest.join(' ');
+  return { q, groups: search(index, q).filter((g) => g.cat === named.cat) };
 }
 
 /** For a query that found nothing: the categories it names, else those a word of it starts or finds models in. */

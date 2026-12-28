@@ -5,6 +5,7 @@ import { CATEGORIES, type CategoryConfig } from '../../src/lib/categories';
 import { type Filters } from '../../src/lib/data';
 import { clearedFilters, defaultFilters } from '../../src/lib/filtering';
 import { decodeFilters, encodeFilters, leavePick } from '../../src/lib/filterUrl';
+import { openingFilters } from '../../src/lib/useFilterState';
 import type { BaseListing } from '../../src/types';
 
 const mobo = CATEGORIES.mobo as unknown as CategoryConfig<BaseListing>;
@@ -86,6 +87,20 @@ describe('pick mode in the URL', () => {
     // The pick default sort is not carried over to the normal page.
     expect(encode(leavePick(decode('pick=1&q=x')))).toBe('q=x');
     expect(leavePick(decode('q=x'))).toEqual(decode('q=x'));
+  });
+});
+
+describe('H7: a category page opened again', () => {
+  const was = { ...defaultFilters(mobo.groups), minPrice: 100 };
+  it('a plain link brings its filters back, out of pick mode', () => {
+    expect(openingFilters(mobo, null, false, was)).toEqual(was);
+    expect(openingFilters(mobo, null, false, { ...was, pick: true })).toMatchObject({ pick: false, minPrice: 100 });
+  });
+  it('the address wins, and an entry the page wrote itself means the defaults', () => {
+    expect(openingFilters(mobo, new URLSearchParams('max=50'), false, was)).toMatchObject({ maxPrice: 50 });
+    expect(openingFilters(mobo, new URLSearchParams('max=50'), false, was).minPrice).toBeUndefined();
+    expect(openingFilters(mobo, null, true, was)).toEqual(defaultFilters(mobo.groups));
+    expect(openingFilters(mobo, null, false, undefined)).toEqual(defaultFilters(mobo.groups));
   });
 });
 

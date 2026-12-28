@@ -1,8 +1,13 @@
 // One HTML file per address (audit P3-009): crawlers and link previews that run no JavaScript get each page's own
 // title, description, canonical address and preview tags. The file is index.html with a different <head>; the app
 // starts from it exactly as from index.html, and every model address gets its own file too (productPages).
+// Categories and models also carry their JSON-LD and, in a <noscript> the app never shows, the page's heading, prices and links (QA H1).
 import { CATEGORY_LIST, INFO_PAGES } from './routes';
-import { pageMeta, type Meta } from './pageMeta';
+import { formatPrice } from './format';
+import { jsonLdText, pageMeta, productJsonLd, type Meta } from './pageMeta';
+import { SOURCES } from './sources';
+import { tr } from './text';
+import { CATS } from '../shell/nav';
 import type { Category, ModelChunk, ModelEntry } from '../types';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -27,16 +32,51 @@ export function withMeta(html: string, meta: Meta): string {
   return html;
 }
 
+const ROOT = '<div id="root"></div>';
+/** `html` (withMeta) with the page's JSON-LD in the head and `body` after the app's root. Neither changes what a browser with JavaScript shows. */
+function withContent(html: string, meta: Meta, h1: string, body: string, product?: object): string {
+  if (!html.includes(ROOT)) throw new Error('staticPages: index.html has no empty #root');
+  const crumbs = (meta.crumbs ?? []).map((c) => (c.href ? `<a href="${esc(c.href)}">${esc(c.label)}</a>` : esc(c.label))).join(' / ');
+  return html
+    // `data-jsonld`: the app replaces this script with its own (pageMeta.ts applyMeta).
+    .replace('</head>', () => `  <script type="application/ld+json" data-jsonld>${jsonLdText(meta, product)}</script>\n  </head>`)
+    .replace(ROOT, () => `${ROOT}\n    <noscript><nav>${crumbs}</nav><h1>${esc(h1)}</h1><p>${esc(meta.description)}</p>${body}</noscript>`);
+}
+const list = (items: string[]) => (items.length ? `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>` : '');
+
+/** A category's most listed models, linked from its page's <noscript>. */
+const TOP_MODELS = 40;
+const topModels = (cat: Category, chunks: ModelChunk[]) =>
+  list(
+    chunks
+      .flatMap((c) => Object.values(c.models))
+      .filter((e) => e.listings.length)
+      .sort((a, b) => b.listings.length - a.listings.length || a.slug.localeCompare(b.slug))
+      .slice(0, TOP_MODELS)
+      .map((e) => `<a href="/${cat}/${esc(e.slug)}">${esc(e.chip)}</a>: ${formatPrice(modelMetaData(e).low, 'el')}`),
+  );
+
+/** The cheapest price per source, cheapest first. */
+function sourcePrices(e: ModelEntry): string {
+  const low = new Map<ModelEntry['listings'][number]['source'], number>();
+  for (const l of e.listings) low.set(l.source, Math.min(l.price, low.get(l.source) ?? Infinity));
+  return list([...low].sort((a, b) => a[1] - b[1]).map(([s, price]) => `${esc(SOURCES[s].label)}: ${formatPrice(price, 'el')}`));
+}
+
 /** What a model page's head says (the Worker builds it on request). */
 export function modelMetaData(e: ModelEntry) {
   const prices = e.listings.map((l) => l.price);
   return { name: e.chip, low: Math.min(...prices), high: Math.max(...prices), shops: new Set(e.listings.map((l) => l.source)).size };
 }
 
-/** file name in dist → HTML, for the home page and every category and fixed page (Greek: the default language). */
-export function staticPages(indexHtml: string): Record<string, string> {
+/** file name in dist → HTML, for the home page and every category and fixed page (Greek: the default language). `chunksOf`: the models each category's page links. */
+export function staticPages(indexHtml: string, chunksOf: [Category, ModelChunk[]][] = []): Record<string, string> {
   const files: Record<string, string> = {};
   for (const page of [...CATEGORY_LIST, 'builder', 'parts', 'deals', 'list', 'guide', 'search', 'compare', ...INFO_PAGES]) files[`${page}/index.html`] = withMeta(indexHtml, pageMeta(`/${page}`, 'el'));
+  for (const cat of CATEGORY_LIST) {
+    const meta = pageMeta(`/${cat}`, 'el');
+    files[`${cat}/index.html`] = withContent(files[`${cat}/index.html`], meta, tr('el', CATS[cat].name), topModels(cat, chunksOf.find(([c]) => c === cat)?.[1] ?? []));
+  }
   files['index.html'] = withMeta(indexHtml, pageMeta('/', 'el'));
   return files;
 }
@@ -50,6 +90,10 @@ export function productPages(indexHtml: string, cat: Category, chunks: ModelChun
   return chunks.flatMap((c) =>
     Object.values(c.models)
       .filter((e) => e.listings.length)
-      .map((e): [string, string] => [`${cat}/${e.slug}.html`, withMeta(indexHtml, pageMeta(`/${cat}/${e.slug}`, 'el', modelMetaData(e)))]),
+      .map((e): [string, string] => {
+        const data = modelMetaData(e);
+        const meta = pageMeta(`/${cat}/${e.slug}`, 'el', data);
+        return [`${cat}/${e.slug}.html`, withContent(withMeta(indexHtml, meta), meta, e.chip, sourcePrices(e), productJsonLd(meta, data))];
+      }),
   );
 }

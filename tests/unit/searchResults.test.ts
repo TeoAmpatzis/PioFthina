@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { prepare } from '../../src/lib/search';
-import { makerOptions, parseSearch, searchResults as run, searchUrl } from '../../src/lib/searchResults';
+import { makerOptions, namedCategoryUrl, parseSearch, searchResults as run, searchUrl } from '../../src/lib/searchResults';
 import type { SearchOffersFile } from '../../src/lib/search';
 
 const index = prepare({ cats: { gpu: { m: Array.from({ length: 31 }, (_, i) => [`Κάρτα RTX 5070 ${i}`, 100 + i, `card-${i}`]), mk: [] }, cpu: { m: [['RTX processor', 50]], mk: [] } } });
@@ -93,6 +93,15 @@ describe('«Ψάξε ακριβώς» (exact=1)', () => {
     expect(parseSearch('?q=a&exact=1').exact).toBe(true);
     expect(parseSearch('?q=a').exact).toBeUndefined();
     expect(searchUrl(parseSearch('?q=a&exact=1'))).toBe('/search?q=a&exact=1');
+  });
+});
+
+describe('F5: a category word next to a product', () => {
+  it('opens the other words inside that category, only when they find something there', () => {
+    expect(namedCategoryUrl(index, 'κάρτα γραφικών 5070', offers)).toBe(searchUrl(parseSearch('?q=5070&cat=gpu')));
+    expect(namedCategoryUrl(index, 'οθόνη 5070', offers)).toBeNull();
+    expect(namedCategoryUrl(index, 'κάρτα γραφικών', offers)).toBeNull();
+    expect(namedCategoryUrl(index, 'zzz', offers)).toBeNull();
   });
 });
 

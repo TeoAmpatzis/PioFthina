@@ -61,12 +61,12 @@ function stableScores<L extends BaseListing>(all: L[], f: Filters, cfg: Category
   }
   return scores;
 }
-export function filterCatalogue<L extends BaseListing>(
+function filterRecords<L extends BaseListing>(
   all: L[],
   f: Filters,
   cfg: CategoryRules<L>,
-  history: Record<string, DailyLow[]> = {},
-  imported: Imported = {},
+  history: Record<string, DailyLow[]>,
+  imported: Imported,
 ): CatalogueRecord<L>[] {
   const scores = f.sort === 'model' ? stableScores(all, f, cfg) : null;
   // `two` is applied below, after the listing-level filters (price, spec range): two offers that both pass, not two that exist.
@@ -90,6 +90,30 @@ export function filterCatalogue<L extends BaseListing>(
       .filter(({ listing }) => passes(listing))
       .map((p) => ({ ...p, family }));
   });
+}
+/**
+ * The last filter passes per listings array (QA H5): a page turn, the cards/table switch and a price sort ask for the same
+ * records again, and a quick chip that isn't ticked counts exactly the rows on screen.
+ */
+const PASSES = 3; // the rows, the quick chips and the socket pills of one click
+const passes = new WeakMap<object, { cfg: unknown; key: string; records: CatalogueRecord<BaseListing>[] }[]>();
+const NO_HISTORY = {};
+const NO_IMPORTED = {};
+export function filterCatalogue<L extends BaseListing>(
+  all: L[],
+  f: Filters,
+  cfg: CategoryRules<L>,
+  history: Record<string, DailyLow[]> = NO_HISTORY,
+  imported: Imported = NO_IMPORTED,
+): CatalogueRecord<L>[] {
+  const extra = Object.entries(f.extra).filter(([, v]) => v).sort(([a], [b]) => (a < b ? -1 : 1));
+  // Only the Recommended order leaves something on the records (the scores); page, size, view and pick mode change none.
+  const key = JSON.stringify({ ...f, extra, sort: f.sort === 'model', page: 0, per: 0, view: 0, compat: 0, pick: 0 });
+  const seen = passes.get(all) ?? [];
+  const hit = seen.find((p) => p.cfg === cfg && p.key === key);
+  const pass = hit ?? { cfg, key, records: filterRecords(all, f, cfg, history, imported) as unknown as CatalogueRecord<BaseListing>[] };
+  passes.set(all, [pass, ...seen.filter((p) => p !== pass)].slice(0, PASSES));
+  return pass.records.slice() as unknown as CatalogueRecord<L>[]; // a copy: sortCatalogue sorts in place
 }
 /**
  * What a quick chip or a pill counts: the products that pass every current filter except the chip's own (the `extra` keys and,
