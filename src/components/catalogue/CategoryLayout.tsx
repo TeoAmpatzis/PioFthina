@@ -9,7 +9,7 @@ import { ArrowDownUp, Check, ChevronLeft, ChevronRight, LayoutGrid, List, ListFi
 import type { BaseListing, MoboListing, Trend } from '../../types';
 import { type CategoryData, type Filters, type SortKey } from '../../lib/data';
 import { DEFAULT_PER, activeFilterCount, clearedFilters, extraValues, pageSize } from '../../lib/filtering';
-import { moboPlatform, sidebarOptions } from '../../lib/categoryRules';
+import { matchesGroup, moboPlatform, sidebarOptions } from '../../lib/categoryRules';
 import { pageList } from '../../ui/Pagination';
 import { priceSpan } from './priceBins';
 import type { CategoryConfig } from '../../lib/categories';
@@ -25,7 +25,7 @@ import SortMenu from './SortMenu';
 import { anyDealIn, discountSort, filterCatalogue, filterWithout, sortCatalogue, numericValue, type CatalogueRecord } from '../../lib/catalogueFilters';
 import type { ArtCategory } from '../../ui/art';
 import { encodeOfferChoice } from '../../lib/productSelection';
-import { sortOffers } from '../../lib/offers';
+import { shownAmount, sortOffers } from '../../lib/offers';
 import { UI } from '../../ui/strings';
 import type { RowPick } from './ProductList';
 import { useMedia } from '../../lib/useMedia';
@@ -212,6 +212,13 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
   );
   const draftCount = modelCount(draftRecords, picking);
   const options = useMemo(() => sidebarOptions(cfg, data.latest.listings), [data, cfg]);
+  const present = useMemo(
+    () => ({
+      sources: new Set<string>(data.latest.listings.map((l) => l.source)),
+      groups: new Set(cfg.groups.filter((g) => data.latest.listings.some((l) => matchesGroup(cfg, l, g)))),
+    }),
+    [data, cfg],
+  );
   // «Οι περισσότερες τιμές:» the eight models (GPU: chips) with the most offers, toggling the hidden quick filter.
   const quickKey = cfg.id === 'gpu' ? 'chip' : 'model';
   const quick = useMemo(() => {
@@ -314,19 +321,25 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
     const prices: number[] = [];
     const main: number[] = [];
     // The list counts models, so a bar counts models too (each at its cheapest price); pick mode lists offers.
-    const cheapest = new Map<string, { price: number; pro: boolean }>();
+    // A6: each at the amount its card shows. A1: a price marked unusually high stays listed but sets no end of the scale.
+    const cheapest = new Map<string, { price: number; amount: number; pro: boolean; high: boolean }>();
     for (const l of data.latest.listings) {
       // The bars count the parts the list shows: with the Desktop view on, the server / HEDT ones are not in them (they
       // used to fill the last bar), and the Server view gets its own scale. 'all' counts everything.
       const inView = !cfg.segments || filters.segment === 'all' || (cfg.segmentOf?.(l) ?? (cfg.isPro(l) ? 'pro' : 'main')) === filters.segment;
       if (inView && typeof l.price === 'number' && Number.isFinite(l.price) && l.price > 0) {
+        const amount = shownAmount(l);
+        const high = l.highRef != null;
         if (picking) {
-          prices.push(l.price);
-          if (!cfg.isPro(l)) main.push(l.price);
+          if (!high) {
+            prices.push(amount);
+            if (!cfg.isPro(l)) main.push(amount);
+          }
         } else {
           const k = cfg.modelKey(l);
           const c = cheapest.get(k);
-          if (!c || l.price < c.price) cheapest.set(k, { price: l.price, pro: cfg.isPro(l) });
+          // Equal product prices: the card shows the offer with known shipping (sortOffers).
+          if (!c || l.price < c.price || (l.price === c.price && amount > c.amount)) cheapest.set(k, { price: l.price, amount, pro: cfg.isPro(l), high });
         }
       }
       const n = numericValue(l, cfg.id);
@@ -336,8 +349,9 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
       }
     }
     for (const c of cheapest.values()) {
-      prices.push(c.price);
-      if (!c.pro) main.push(c.price);
+      if (c.high) continue;
+      prices.push(c.amount);
+      if (!c.pro) main.push(c.amount);
     }
     prices.sort((a, b) => a - b);
     main.sort((a, b) => a - b);
@@ -417,6 +431,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
               filters={filters}
               onChange={(f) => setFilters({ ...f, page: 1 })}
               options={options}
+              present={present}
               counts={sheetOpen ? undefined : counts}
               top={pick?.toggle}
               onSkip={skipToResults}
@@ -461,6 +476,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
                 filters={draft}
                 onChange={setDraft}
                 options={options}
+                present={present}
                 counts={counts}
                 top={pick?.draftToggle?.(draft, setDraft)}
                 bounds={bounds}

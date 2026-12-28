@@ -60,7 +60,7 @@ import {
   withoutSharedLow,
   type SharedDays,
 } from './dips';
-import { allTimeLow, groupModels, mostCommon, saleOf, type Model } from './data';
+import { groupModels, mostCommon, saleOf, type Model } from './data';
 import { MODEL_CHUNKS, modelChunkOf } from './modelData';
 import { slotOf, toPart } from './pick';
 import { REGISTRY } from './registry';
@@ -660,21 +660,18 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
   const kind = SAME_KIND[cat];
   const cheaperKind = CHEAPER_KIND[cat];
   const slot = slotOf(cat) ?? undefined;
-  const day = builtAt.slice(0, 10);
-  // As the category page has them for its Recommended sort (data.filterModels): the site's sale and the all-time low,
-  // the low from what the page gets (listFile: the reduced history without the dips and import glitches, `imported`
-  // without a shared or dip low; both from trustedHistory).
+  // As the category page has them for its Recommended sort (data.filterModels): the site's sale and the all-time low
+  // (the build's mark on the listings, A5).
   const bad = sharedImportedLows(input.imported);
   const days = sharedDaysOf(input.history);
   const models = groupModels(input.latest.listings, cfg).map((m) => {
     const t = trustedHistory((input.history[m.key] ?? []) as HistoryPoint[], input.imported[m.key], bad, days);
     const { points: history, untrusted: dips } = t;
     const imported = t.imported ?? null;
-    const reduced = reduceHistory(dips.size ? history.filter((p) => !dips.has(p)) : history, day).map(([d, min]) => ({ d, min }));
     return {
       ...m,
       sale: saleOf(m.listings, m.cheapest),
-      low: allTimeLow(reduced, imported ?? undefined, m.cheapest.price),
+      low: m.cheapest.lowestSince ? { since: m.cheapest.lowestSince } : null,
       history,
       dips,
       imported,
@@ -748,7 +745,8 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
     const { m } = it;
     const pool = it.cheaperBucket == null && cheaperKind ? [] : (pools.get(cheaperKind ? it.cheaperBucket! : it.valueBucket) ?? []);
     const variantKeys = new Set(it.fam ? families.get(it.fam.id)!.map((o) => o.m.key) : []);
-    const alts = pickAlternatives(it, pool, variantKeys, (o) => fits(cat, it.fit, o.fit));
+    // An unusually high price (A1) picks its alternatives from the usual one, or they would be as dear as the mistake.
+    const alts = pickAlternatives({ ...it, price: m.cheapest.highRef ?? it.price }, pool, variantKeys, (o) => fits(cat, it.fit, o.fit));
     const entry: ModelEntry = {
       key: m.key,
       chip: visibleName(cat, m.chip, m.cheapest),

@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { GPU_RULES } from '../../src/lib/categoryRules';
 import { decodeList } from '../../src/lib/data';
 import { formatPrice } from '../../src/lib/format';
-import { offerTotal, sortOffers } from '../../src/lib/offers';
+import { offerTotal, shownAmount, sortOffers } from '../../src/lib/offers';
 import type { GpuListing, ListFile } from '../../src/types';
 import { PUBLISHED } from './published';
 
@@ -37,7 +37,7 @@ for (const width of [360, 1440]) {
         const first = sortOffers(ls)[0];
         const min = Math.floor(first.price);
         const max = Math.ceil(first.price);
-        const shown = sortOffers(ls.filter((l) => l.price >= min && l.price <= max))[0];
+        const shown = sortOffers(ls.filter((l) => shownAmount(l) >= min && shownAmount(l) <= max))[0];
         if (offerTotal(shown) == null) {
           found = { key, min, max };
           break;
@@ -91,11 +91,11 @@ for (const width of [360, 1440]) {
       let found: { key: string; min: number; max: number; price: number; cheapest: number } | null = null;
       for (const [key, ls] of models) {
         const [cheap, ...rest] = sortOffers(ls);
-        const dearer = rest.find((l) => Math.floor(l.price) > cheap.price + 1);
+        const dearer = rest.find((l) => Math.floor(shownAmount(l)) > shownAmount(cheap) + 1);
         if (!dearer) continue;
-        const min = Math.floor(dearer.price);
-        const max = Math.ceil(dearer.price);
-        const shown = sortOffers(ls.filter((l) => l.price >= min && l.price <= max))[0];
+        const min = Math.floor(shownAmount(dearer));
+        const max = Math.ceil(shownAmount(dearer));
+        const shown = sortOffers(ls.filter((l) => shownAmount(l) >= min && shownAmount(l) <= max))[0];
         found = { key, min, max, price: shown.price, cheapest: cheap.price };
         break;
       }
@@ -165,7 +165,7 @@ test('mobile filters isolate drafts, trap focus, cancel on Escape, and apply one
   await expect(page.locator(products).first()).toBeVisible();
   await opener.click();
   await expect(dialog.getByRole('spinbutton', { name: /Μέγιστη τιμή|Maximum price/ })).toHaveValue('300');
-  const reset = dialog.getByRole('button', { name: /^(Καθάρισε όλα|Clear all)$/ }); // V4 sheet header (MobList board)
+  const reset = dialog.getByRole('button', { name: /^(Καθαρισμός όλων|Clear all)$/ }); // V4 sheet header (MobList board)
   await reset.click();
   await expect(dialog.getByRole('spinbutton', { name: /Μέγιστη τιμή|Maximum price/ })).toHaveValue('');
   await expect(page).toHaveURL(/max=300/);

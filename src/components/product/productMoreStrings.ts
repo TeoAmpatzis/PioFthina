@@ -11,6 +11,10 @@ export const MORE = {
   alt_stronger: { el: 'Ισχυρότερες', en: 'Stronger' },
   altTier: { el: 'επίπεδο {n}', en: 'tier {n}' },
   altSame: { el: 'ίδια τιμή', en: 'same price' },
+  altFromUsual: {
+    el: 'Η σημερινή τιμή του είναι ασυνήθιστα υψηλή, γι’ αυτό οι διαφορές μετράνε από τη συνηθισμένη του, {price}.',
+    en: 'Its price today is unusually high, so the differences are measured from its usual price, {price}.',
+  },
   altOpen: { el: 'Δες το', en: 'Open' },
   altCompare: { el: 'Σύγκρινε', en: 'Compare' },
   offersTitle: { el: 'Τιμές', en: 'Prices' },

@@ -170,7 +170,7 @@ export function filterModels<L extends BaseListing>(
   return grouped.filter(
     (m) =>
       (!cfg.segments || f.segment === 'all' || f.segment === m.segment) &&
-      (f.maxPrice == null || m.cheapest.price <= f.maxPrice) &&
+      (f.maxPrice == null || shownAmount(m.cheapest) <= f.maxPrice) &&
       (!f.saleOnly || m.sale != null) &&
       (!f.lowOnly || m.low != null) &&
       (!f.two || m.listings.length >= 2),

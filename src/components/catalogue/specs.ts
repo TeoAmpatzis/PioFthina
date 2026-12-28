@@ -4,6 +4,7 @@ import { cpuWatts } from '../../engine/data/cpuPower';
 import { cpuThreads } from '../../lib/cpuThreads';
 import { formatPrice } from '../../lib/format';
 import { MODULAR_LABEL, laptopCpuName, mouseConnection, padSize } from '../../lib/categoryRules';
+import { mmRange } from '../../ui/specs';
 
 interface Spec {
   label: Text;
@@ -14,6 +15,16 @@ const PAD_SIZE_EL: Record<string, string> = { Small: 'Μικρό', Medium: 'Με
 /** The name already says "3x", "x3", "3 pack", "3 τεμ" or "3pcs": the card must not say it twice. */
 export const statesPack = (text: string, n: number): boolean =>
   [...text.matchAll(/(\d+)\s*(?:x(?![a-z])|×|-?pack|pcs|τεμ)|[x×]\s*(\d+)/gi)].some((m) => Number(m[1] ?? m[2]) === n);
+/**
+ * The values of a list row's spec line. RAM and power supplies keep the same four fields in the same places (A7): one the
+ * data does not state reads "label —", so the third figure is never a CL on one card and a €/GB on the next. ATX 3.x
+ * follows them when stated. Other categories: the first three stated values.
+ */
+export function lineValues(cat: Category, specs: Spec[], lang: Lang): string[] {
+  if (cat !== 'ram' && cat !== 'psu') return specs.map((s) => s.value).filter((v): v is string => !!v).slice(0, 3);
+  const flag = (s: Spec) => tr('en', s.label) === 'Standard';
+  return [...specs.filter((s) => !flag(s)).map((s) => s.value ?? `${tr(lang, s.label)} —`), ...specs.filter(flag).flatMap((s) => s.value ?? [])];
+}
 /** Read the selected listing only. Absent measurements stay absent, including unsupported source fields. */
 export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): Spec[] {
   const l = listing as unknown as Record<string, unknown>;
@@ -63,7 +74,8 @@ export function productSpecs(cat: Category, listing: BaseListing, lang: Lang): S
     }
     case 'gpu':
       return [
-        spec('Μήκος', 'Length', number('lengthMm', ' mm')),
+        // A list passes every length of the model (C1): a range when they differ.
+        spec('Μήκος', 'Length', mmRange(lang, [l.lengthMm].flat() as (number | null)[])),
         spec('Προτεινόμενο PSU', 'Recommended PSU', number('minPsu', ' W'), true),
         spec('Βύσμα', 'Connector', null),
       ];

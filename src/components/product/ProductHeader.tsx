@@ -8,7 +8,7 @@
 import { lazy, Suspense, useMemo, type ReactNode } from 'react';
 import type { CategoryConfig } from '../../lib/categories';
 import { MAX_DROP } from '../../lib/deals';
-import { allTimeLow, aloneOf, saleOf, type Model } from '../../lib/data';
+import { aloneOf, saleOf, type Model } from '../../lib/data';
 import { isExamplePhoto } from '../../lib/examplePhoto';
 import { T, tr, useLang } from '../../lib/i18n';
 import { formatPrice } from '../../lib/format';
@@ -54,7 +54,7 @@ export function ProductHeader({
 }: {
   cfg: CategoryConfig<BaseListing>;
   model: Model<BaseListing>;
-  /** The model's history (the 30-day pill, the all-time low). */
+  /** The model's history (the 30-day pill). */
   entry: ModelEntry;
   /** The model has a stored photo (ModelEntry.photo): without one no photo is requested, the category art shows. */
   photo: boolean;
@@ -74,9 +74,10 @@ export function ProductHeader({
   const example = isExamplePhoto(cfg, model);
   const l = head.listing;
   const sale = saleOf(model.listings, model.cheapest);
-  const low = useMemo(() => allTimeLow(entry.history.filter((p) => !entry.dips.includes(p.d)), entry.imported ?? undefined, l.price), [entry, l.price]);
+  // One rule on every page (A5): the build's (deals.ts lowestOf), carried on the listings.
+  const low = l.lowestSince != null && l.price <= model.cheapest.price + 0.005;
   const alone = aloneOf(model.cheapest);
-  const badges = badgeFor({ confirmed: sale != null, alone: alone != null, declared: (l.drop ?? 0) > 0 && l.drop! <= MAX_DROP, low: low != null });
+  const badges = badgeFor({ confirmed: sale != null, alone: alone != null, declared: (l.drop ?? 0) > 0 && l.drop! <= MAX_DROP, low });
   // The tier lines only when the chip has a tier (R2: no «δεν έχουμε επίπεδο» lines in the hero).
   const kind = cat === 'gpu' || cat === 'cpu' ? cat : null;
   const tier = entry.tier != null ? kind : null;
@@ -98,7 +99,10 @@ export function ProductHeader({
   const makers = new Set(entry.listings.map((x) => (cat === 'gpu' ? (x as GpuListing).partner : x.brand)).filter(Boolean)).size;
   const sources = new Set(entry.listings.map((x) => x.source)).size;
   const brand = kind ? model.cheapest.brand : null;
-  const makerBadge = [brand, makers > 1 ? tr(lang, PRODUCT.makers).replace('{n}', String(makers)) : brand ? null : model.cheapest.brand].filter(Boolean).join(' · ');
+  // C1: a mixed model says whose product the big price is, not only how many makers it has.
+  const cheapestMaker = cat === 'gpu' ? (l as GpuListing).partner : l.brand;
+  const mixed = makers > 1 ? [tr(lang, PRODUCT.makers).replace('{n}', String(makers)), cheapestMaker && tr(lang, PRODUCT.cheapestMaker).replace('{m}', cheapestMaker)] : [brand ? null : model.cheapest.brand];
+  const makerBadge = [brand, ...mixed].filter(Boolean).join(' · ');
   const name = visibleName(cat, model.chip, model.cheapest);
   const cut = SPEC_NAMES.has(cat) ? 0 : name.indexOf(' ') + 1;
 

@@ -74,7 +74,9 @@ export function filterCatalogue<L extends BaseListing>(
   if (scores) for (const family of families) family.score = scores.get(family.key);
   return families.flatMap((family) => {
     const passes = (l: L) => {
-      if ((f.maxPrice != null && l.price > f.maxPrice) || (f.minPrice != null && l.price < f.minPrice)) return false;
+      // One price rule (A6): the limits read the amount the card shows, as the "Cheapest" sort does.
+      if (f.maxPrice != null && shownAmount(l) > f.maxPrice) return false;
+      if (f.minPrice != null && shownAmount(l) < f.minPrice) return false;
       const v = numericValue(l, cfg.id);
       if (f.numericMin != null || f.numericMax != null) {
         if (v == null) {

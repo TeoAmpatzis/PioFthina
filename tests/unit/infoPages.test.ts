@@ -44,12 +44,12 @@ describe('info pages', () => {
     expect([...dates].sort().reverse()).toEqual(dates);
   });
 
-  it('the two "all-time low" rules wait for the same history, so one number in the text is true for both', () => {
+  it('the chart figure and the label wait for the same history (data.ts and deals.ts)', () => {
     expect(LOW_MIN_DAYS).toBe(LOWEST_MIN_DAYS);
   });
 
-  it('the list/product rule text quotes the constant that rule runs on (data.ts LOW_MIN_DAYS)', () => {
-    const rule = HOW_PRICES.sections.find((s) => s.id === 'lowest')!.paragraphs![1] as Both;
+  it('the low-label rule text quotes the constant that rule runs on', () => {
+    const rule = HOW_PRICES.sections.find((s) => s.id === 'lowest')!.paragraphs![0] as Both;
     expect(rule.el).toContain(`${LOW_MIN_DAYS} ημερών`);
     expect(rule.en).toContain(`${LOW_MIN_DAYS} days`);
   });

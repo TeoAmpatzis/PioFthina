@@ -57,6 +57,21 @@ export function cpuPowerSpecs(ls: CpuListing[]): { label: Text; watts: number | 
 }
 export const w = (lang: Lang, el: string, en: string) => (lang === 'el' ? el : en);
 export const mm = (lang: Lang, n: number | null) => (n == null ? null : `${num(lang, n)} mm`);
+/** "221–281 mm" when the offers' cards differ (C1: the most common length misleads whoever checks the case). */
+export const mmRange = (lang: Lang, values: (number | null | undefined)[]): string | null => {
+  const v = values.filter((x): x is number => x != null);
+  if (!v.length) return null;
+  const min = Math.min(...v);
+  const max = Math.max(...v);
+  return min === max ? mm(lang, min) : `${num(lang, min)}–${mm(lang, max)}`;
+};
+/** The makers behind a model's offers, cheapest first: named up to four, else counted (C1: never one of many alone). */
+export const makersText = (lang: Lang, values: (string | null | undefined)[]): string | null => {
+  const names = new Map<string, string>();
+  for (const v of values) if (v && !names.has(v.toLowerCase())) names.set(v.toLowerCase(), v);
+  if (!names.size) return null;
+  return names.size <= 4 ? [...names.values()].join(', ') : `${num(lang, names.size)} ${w(lang, 'κατασκευαστές', 'makers')}`;
+};
 /** A cooler's sockets: the stated ones, then those only a shop title names (`socketsTitle`), marked as such. */
 export function coolerSocketList(ls: BaseListing[], lang: Lang, keep: (socket: string) => boolean = () => true): string | null {
   const read = (f: (l: CoolerListing) => string | null | undefined) =>
@@ -127,7 +142,7 @@ const SPECS: { [C in Category]: (ls: BaseListing[], lang: Lang) => Spec[] } = {
     const psu = pick(ls, (l) => l.minPsu);
     return [
       { label: 'VRAM', value: vram == null ? null : `${vram} GB${mem ? ` ${mem}` : ''}` },
-      { label: w(lang, 'μήκος', 'length'), value: labelled(w(lang, 'μήκος', 'length'), mm(lang, pick(ls, (l) => l.lengthMm))) },
+      { label: w(lang, 'μήκος', 'length'), value: labelled(w(lang, 'μήκος', 'length'), mmRange(lang, ls.map((l) => l.lengthMm))) },
       { label: w(lang, 'τροφοδοτικό', 'PSU'), value: psu == null ? null : `${w(lang, 'τροφοδοτικό', 'PSU')} ≥ ${num(lang, psu)} W` },
     ];
   },

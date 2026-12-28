@@ -23,8 +23,8 @@ const isProRow = (id: Category, row: BaseListing): boolean => {
 };
 
 /**
- * A drop a visitor can check: a part of the category's default view (no workstation, server or NAS parts) that a second
- * listing confirms (the next offer is not more than twice the price).
+ * A drop a visitor can check: a part of the category's default view (no workstation, server or NAS parts) with a second
+ * listing at most twice the price (a backstop: the build's own Confirmed rule is the tighter NEXT_OFFER_MAX).
  */
 export function confirmed(id: Category, row: BaseListing, listings: BaseListing[]): boolean {
   if (isProRow(id, row)) return false;

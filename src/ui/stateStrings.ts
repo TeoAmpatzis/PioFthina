@@ -5,7 +5,7 @@ import { SOURCE_NAMES } from '../lib/sources';
 /** One place for the data-state wording (empty, error, gone); `DataState` renders it. */
 export const STATE = {
   empty: { el: 'Δεν βρήκαμε προϊόντα με αυτά τα φίλτρα.', en: "We didn't find any products with these filters." },
-  emptyAction: { el: 'Καθάρισε τα φίλτρα', en: 'Clear the filters' },
+  emptyAction: { el: 'Καθαρισμός φίλτρων', en: 'Clear the filters' },
   error: { el: 'Δεν φόρτωσαν οι τιμές. Δοκίμασε ξανά.', en: "The prices didn't load. Try again." },
   errorAction: { el: 'Δοκίμασε ξανά', en: 'Try again' },
   gone: {

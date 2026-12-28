@@ -5,7 +5,7 @@
 
 import { Bug, Cpu, Database, Gauge, Heart, History, Info, Link as LinkIcon, Mail, Monitor, Receipt, Scale, Server, ShieldCheck, ShoppingCart, Tag, TrendingDown, TriangleAlert, User, X, type LucideIcon } from 'lucide-react';
 import { PRODUCT } from '../components/product/productStrings';
-import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, MIN_SHOPS, NEXT_OFFER_MAX, REFERENCE_DAYS, USUAL_HIGH } from '../lib/deals';
+import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, HOME_MIN_SAVING, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, MIN_SHOPS, NEXT_OFFER_MAX, REFERENCE_DAYS, USUAL_HIGH } from '../lib/deals';
 import type { Lang, Text } from '../lib/i18n';
 import { MEDIAN_DAYS, MEDIAN_MIN_POINTS } from '../lib/priceSummary';
 import { CONTACT_EMAIL, OWNER_LOCATION, OWNER_NAME, PRIVACY_UPDATED, REPO_URL, TERMS_UPDATED } from '../lib/site';
@@ -100,8 +100,8 @@ export const HOW_PRICES: InfoPageContent = {
           en: 'Unknown shipping does not mean free shipping. Shipping is checked for the lowest offers of each product and, where it is not known, this is stated. e-shop.gr provides free shipping from €90; below that amount it is treated as unknown.',
         },
         {
-          el: 'Η ταξινόμηση «Φθηνότερα» ακολουθεί τη μεγάλη τιμή της κάρτας: με τα μεταφορικά όπου είναι γνωστά, αλλιώς μόνο την τιμή προϊόντος. Το φίλτρο τιμής μετρά πάντοτε την τιμή προϊόντος χωρίς μεταφορικά, άρα μια κάρτα μπορεί να δείχνει ποσό πάνω από το όριο που ορίστηκε, και σε φθηνά προϊόντα η διαφορά μπορεί να είναι μεγάλη.',
-          en: 'The "Cheapest" sort follows the big price of the card: with shipping where it is known, otherwise the product price alone. The price filter always reads the product price without shipping, so a card may show an amount above the limit that was set, and on cheap products the difference can be large.',
+          el: 'Η ταξινόμηση «Φθηνότερα», το φίλτρο τιμής και ο ρυθμιστής τιμής των κατηγοριών ακολουθούν όλα τη μεγάλη τιμή της κάρτας: με τα μεταφορικά όπου είναι γνωστά, αλλιώς την τιμή προϊόντος («+ μεταφορικά»). Όπου τα μεταφορικά δεν είναι γνωστά, το τελικό ποσό στο κατάστημα μπορεί να είναι υψηλότερο.',
+          en: 'The "Cheapest" sort, the price filter and the price slider of the categories all follow the big price of the card: with shipping where it is known, otherwise the product price ("+ shipping"). Where shipping is not known, the final amount at the shop can be higher.',
         },
         { el: 'Πριν από την αγορά, το τελικό ποσό και η διαθεσιμότητα πρέπει να επιβεβαιώνονται στο κατάστημα.', en: 'Before purchase, the final amount and the availability should be confirmed at the shop.' },
       ],
@@ -141,8 +141,8 @@ export const HOW_PRICES: InfoPageContent = {
           en: `**${DEAL_NAME.declared.en}**: the discount stated by the source itself on the product's lowest offer is shown. Example: "${declared.en}" Where both apply, "${DEAL_NAME.confirmed.en}" is shown.`,
         },
         {
-          el: `Πτώση πάνω από ${HOME_MAX_DROP}% δεν εμφανίζεται πουθενά: συνήθως πρόκειται για εσφαλμένη καταχώριση. Στην αρχική και στη σελίδα «Προσφορές» μια «${DEAL_NAME.confirmed.el}» περιλαμβάνεται μόνο όταν αφορά εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS). Η ένδειξη «${DEAL_NAME.alone.el}» δεν εμφανίζεται στην αρχική· στις «Προσφορές» περιλαμβάνεται για τα ίδια εξαρτήματα, όσο κι αν απέχει η επόμενη τιμή, και έχει δική της επιλογή στο φίλτρο «Είδος».`,
-          en: `A drop above ${HOME_MAX_DROP}% is not shown anywhere: it is usually an erroneous listing. On the home page and the Deals page a "${DEAL_NAME.confirmed.en}" deal is included only when it concerns a part of the category's default view (not workstation, server or NAS). "${DEAL_NAME.alone.en}" is not shown on the home page; the Deals page includes it for the same parts, however far the next price is, and it has its own choice in the "Kind" filter.`,
+          el: `Πτώση πάνω από ${HOME_MAX_DROP}% δεν εμφανίζεται πουθενά: συνήθως πρόκειται για εσφαλμένη καταχώριση. Στην αρχική και στη σελίδα «Προσφορές» μια «${DEAL_NAME.confirmed.el}» περιλαμβάνεται μόνο όταν αφορά εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS). Η ένδειξη «${DEAL_NAME.alone.el}» δεν εμφανίζεται στην αρχική· στις «Προσφορές» περιλαμβάνεται για τα ίδια εξαρτήματα, όσο κι αν απέχει η επόμενη τιμή, και έχει δική της επιλογή στο φίλτρο «Είδος». Στις «Προσφορές» και στην αρχική δεν εμφανίζονται πτώσεις με όφελος κάτω από ${HOME_MIN_SAVING} €.`,
+          en: `A drop above ${HOME_MAX_DROP}% is not shown anywhere: it is usually an erroneous listing. On the home page and the Deals page a "${DEAL_NAME.confirmed.en}" deal is included only when it concerns a part of the category's default view (not workstation, server or NAS). "${DEAL_NAME.alone.en}" is not shown on the home page; the Deals page includes it for the same parts, however far the next price is, and it has its own choice in the "Kind" filter. Drops that save under €${HOME_MIN_SAVING} are not shown on the Deals page or the home page.`,
         },
       ],
     },
@@ -152,12 +152,8 @@ export const HOW_PRICES: InfoPageContent = {
       heading: DEAL.low,
       paragraphs: [
         {
-          el: `Ισχύουν δύο κανόνες, ανάλογα με τη σελίδα. Στη σελίδα «Προσφορές», στην αρχική και στις λίστες κατηγοριών η ετικέτα «${DEAL.low.el}» (στις «Προσφορές» σύντομα «${DEAL.lowShort.el}») σημαίνει ότι η τιμή είναι χαμηλότερη από κάθε προηγούμενη τιμή που ξέρουμε (την καταγεγραμμένη από τον ιστότοπο και, όπου υπάρχει, του Skroutz για το μοντέλο), τουλάχιστον ${percent(LOWEST_MARGIN)} κάτω από τη συνηθισμένη τιμή των ${REFERENCE_DAYS} ημερών, και ότι υπάρχει ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών.`,
-          en: `Two rules apply, depending on the page. On the Deals page, the home page and the category lists the "${DEAL.low.en}" label ("${DEAL.lowShort.en}" for short on the Deals page) means the price is lower than every earlier price known (the one recorded by the website and, where there is one, Skroutz's for the model), at least ${percent(LOWEST_MARGIN)} below the usual price of ${REFERENCE_DAYS} days, and that there are at least ${LOWEST_MIN_DAYS} days of history.`,
-        },
-        {
-          el: `Στη σελίδα προϊόντος ο κανόνας είναι πιο απλός: η σημερινή τιμή είναι ίση ή χαμηλότερη από κάθε προηγούμενη ημερήσια χαμηλή, με ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών, χωρίς το περιθώριο του ${percent(LOWEST_MARGIN)}.`,
-          en: `On the product page the rule is simpler: today's price is equal to or lower than every earlier daily low, with at least ${LOWEST_MIN_DAYS} days of history, without the ${percent(LOWEST_MARGIN)} margin.`,
+          el: `Ο κανόνας είναι ένας για όλες τις σελίδες: η ετικέτα «${DEAL.low.el}» (στις «Προσφορές» σύντομα «${DEAL.lowShort.el}») σημαίνει ότι η τιμή είναι χαμηλότερη από κάθε προηγούμενη τιμή που ξέρουμε (την καταγεγραμμένη από τον ιστότοπο και, όπου υπάρχει, του Skroutz για το μοντέλο), τουλάχιστον ${percent(LOWEST_MARGIN)} κάτω από τη συνηθισμένη τιμή των ${REFERENCE_DAYS} ημερών, και ότι υπάρχει ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών.`,
+          en: `One rule applies on every page: the "${DEAL.low.en}" label ("${DEAL.lowShort.en}" for short on the Deals page) means the price is lower than every earlier price known (the one recorded by the website and, where there is one, Skroutz's for the model), at least ${percent(LOWEST_MARGIN)} below the usual price of ${REFERENCE_DAYS} days, and that there are at least ${LOWEST_MIN_DAYS} days of history.`,
         },
       ],
     },
@@ -222,6 +218,10 @@ export const HOW_PRICES: InfoPageContent = {
       ],
       mark: 'dot',
       bullets: [
+        {
+          el: `2026-12-28: η ετικέτα «${DEAL.low.el}» βγαίνει με τον ίδιο κανόνα σε όλες τις σελίδες, και στη σελίδα προϊόντος. Το φίλτρο και ο ρυθμιστής τιμής μετρούν το ίδιο ποσό με την κάρτα, με τα μεταφορικά όπου είναι γνωστά.`,
+          en: `2026-12-28: the "${DEAL.low.en}" label follows one rule on every page, the product page included. The price filter and slider count the same amount as the card, with shipping where it is known.`,
+        },
         {
           el: `2026-12-27: μια πτώση με «${DEAL_NAME.alone.el}» μένει στις «Προσφορές» και όταν η επόμενη τιμή ξεπερνά το διπλάσιο. Οι ύποπτες τιμές, που πριν παραλείπονταν, εμφανίζονται στη σελίδα του προϊόντος με την ένδειξη «${DEAL.unusual.el}».`,
           en: `2026-12-27: a drop marked "${DEAL_NAME.alone.en}" stays on the Deals page also when the next price is more than double. Suspect prices, left out before, are shown on the product page marked "${DEAL.unusual.en}".`,

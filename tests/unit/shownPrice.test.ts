@@ -19,12 +19,13 @@ const listing = (id: string, price: number, extra: Partial<GpuListing> = {}): Gp
 } as GpuListing);
 const shipped = listing('a', 48, { shipping: 4, total: 52 });
 
-describe('the price filter reads the product price, the sort the shown one (A6: open owner decision)', () => {
+describe('the price filter and the sort read the amount on the card (A6)', () => {
   const f = defaultFilters(cfg.groups);
-  it('a product stays under a maximum its product price fits, also when the price with shipping is over it', () => {
-    expect(filterCatalogue([shipped], { ...f, maxPrice: 50 }, cfg)).toHaveLength(1);
-    expect(applyFilters([shipped], { ...f, maxPrice: 50 }, cfg)).toHaveLength(1);
-    expect(filterCatalogue([shipped], { ...f, minPrice: 50 }, cfg)).toHaveLength(0);
+  it('a product whose price with shipping is over the maximum is out, also when its product price fits', () => {
+    expect(filterCatalogue([shipped], { ...f, maxPrice: 50 }, cfg)).toHaveLength(0);
+    expect(applyFilters([shipped], { ...f, maxPrice: 50 }, cfg)).toHaveLength(0);
+    expect(filterCatalogue([shipped], { ...f, maxPrice: 52 }, cfg)).toHaveLength(1);
+    expect(filterCatalogue([shipped], { ...f, minPrice: 50 }, cfg)).toHaveLength(1);
   });
   it('"Cheapest" orders by the amount on the card and keeps every product', () => {
     const sort = { ...f, sort: 'price-asc' as const };
@@ -33,7 +34,7 @@ describe('the price filter reads the product price, the sort the shown one (A6: 
   });
 });
 
-describe('the product page keeps its own low rule (A5: open owner decision)', () => {
+describe('the product page shows the low badge by the same rule as the lists (A5)', () => {
   const model = (l: GpuListing) => groupModels([l], cfg)[0];
   const day = (n: number) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
   const header = (l: GpuListing) => {
@@ -41,8 +42,8 @@ describe('the product page keeps its own low rule (A5: open owner decision)', ()
     const entry = { listings: [l], history, dips: [], imported: null, tier: null } as unknown as ModelEntry;
     return renderToStaticMarkup(createElement(ProductHeader as never, { cfg, model: model(l), entry, head: headlinePrice([l])!, crumbs: null } as never));
   };
-  it('a price equal to the lowest one keeps the badge, without the build mark the lists read', () => expect(header(listing('a', 100))).toContain('Χαμηλότερη που έχουμε καταγράψει'));
-  it('a dearer price has none', () => expect(header(listing('a', 101))).not.toContain('Χαμηλότερη που έχουμε καταγράψει'));
+  it('the build mark gives the badge', () => expect(header(listing('a', 97, { lowestSince: day(90) }))).toContain('Χαμηλότερη που έχουμε καταγράψει'));
+  it('a price only equal to an earlier low has none (A11: never next to «at the usual price»)', () => expect(header(listing('a', 100))).not.toContain('Χαμηλότερη που έχουμε καταγράψει'));
 });
 
 it('every category with «Αξία για τα λεφτά» says what it measures (A12)', () => {

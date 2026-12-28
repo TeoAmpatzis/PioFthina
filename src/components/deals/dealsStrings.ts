@@ -1,5 +1,5 @@
 import { MINS } from '../../lib/dealsView';
-import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS } from '../../lib/deals';
+import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, HOME_MIN_SAVING, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS } from '../../lib/deals';
 import type { Text } from '../../lib/i18n';
 import { SOURCE_NAMES, SOURCES } from '../../lib/sources';
 
@@ -34,8 +34,8 @@ const HOW_STEPS: [Text, Text][] = [
   [
     { el: 'Τι κρύβουμε', en: 'What we hide' },
     {
-      el: `Πτώσεις πάνω από ${HOME_MAX_DROP}% (συνήθως είναι λάθος καταχώριση). Κάθε «Επιβεβαιωμένη» χρειάζεται και δεύτερη προσφορά που τη στηρίζει.`,
-      en: `Drops above ${HOME_MAX_DROP}% (usually a wrong listing). A "Confirmed" deal also needs a second offer that backs it up.`,
+      el: `Πτώσεις πάνω από ${HOME_MAX_DROP}% (συνήθως είναι λάθος καταχώριση) και όσες γλιτώνουν λιγότερα από ${HOME_MIN_SAVING} €. Κάθε «Επιβεβαιωμένη» χρειάζεται και δεύτερη προσφορά που τη στηρίζει.`,
+      en: `Drops above ${HOME_MAX_DROP}% (usually a wrong listing) and those that save under €${HOME_MIN_SAVING}. A "Confirmed" deal also needs a second offer that backs it up.`,
     },
   ],
   [
@@ -61,10 +61,11 @@ export const DEALS = {
   h1: { el: 'Προσφορές,', en: 'Deals,' },
   h1b: { el: 'και πόσο αληθινές είναι', en: 'and how real they are' },
   lead: {
-    el: `Μόνο πραγματικές πτώσεις: τιμές τουλάχιστον ${pc(DEAL_THRESHOLD)} κάτω από τη συνηθισμένη των τελευταίων ${REFERENCE_DAYS} ημερών. Οι εκπτώσεις που δηλώνουν τα καταστήματα έχουν δικό τους σήμα. Οι τιμές είναι χωρίς μεταφορικά.`,
-    en: `Only real drops: prices at least ${pc(DEAL_THRESHOLD)} below their usual price of the last ${REFERENCE_DAYS} days. Discounts stated by shops get their own badge. Prices exclude shipping.`,
+    el: `Πρώτα οι πτώσεις που μετρήσαμε εμείς: τιμές τουλάχιστον ${pc(DEAL_THRESHOLD)} κάτω από τη συνηθισμένη των τελευταίων ${REFERENCE_DAYS} ημερών. Οι εκπτώσεις που μόνο δηλώνουν τα καταστήματα έχουν δικό τους σήμα και αριθμό. Οι τιμές είναι χωρίς μεταφορικά.`,
+    en: `Drops we measured come first: prices at least ${pc(DEAL_THRESHOLD)} below their usual price of the last ${REFERENCE_DAYS} days. Discounts only stated by shops have their own badge and count. Prices exclude shipping.`,
   },
-  statDeals: { el: 'πτώσεις τιμής τώρα', en: 'price drops now' },
+  statDeals: { el: 'επιβεβαιωμένες πτώσεις τώρα', en: 'confirmed price drops now' },
+  statOthers: { el: '+ {a} με μία τόσο χαμηλή τιμή · {d} δηλωμένες', en: '+ {a} with one price this low · {d} declared' },
   statAge: { el: 'από τον τελευταίο έλεγχο', en: 'since the last check' },
   how: { el: 'Πώς τις βρίσκουμε', en: 'How we find them' },
   howTitle: { el: 'Πώς βρίσκουμε τις προσφορές', en: 'How we find deals' },

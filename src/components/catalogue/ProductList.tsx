@@ -3,7 +3,7 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import type { CategoryConfig } from '../../lib/categories';
 import type { CatalogueRecord } from '../../lib/catalogueFilters';
 import { MAX_DROP } from '../../lib/deals';
-import { aloneOf, mostCommon, saleOf, type Model } from '../../lib/data';
+import { aloneOf, saleOf, type Model } from '../../lib/data';
 import { headlinePrice } from '../../lib/priceHeadline';
 import { productHref } from '../../lib/productSelection';
 import { CompareButton } from '../compare/CompareButton';
@@ -18,7 +18,7 @@ import { Photo } from '../../ui/Photo';
 import { PriceBlock } from '../../ui/PriceBlock';
 import { PRODUCT } from '../product/productStrings';
 import { visibleName } from '../../lib/titles';
-import { productSpecs } from './specs';
+import { lineValues, productSpecs } from './specs';
 import { CV } from './strings';
 import './catalogue.css';
 import './v4.css';
@@ -104,11 +104,11 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         // The photo is the whole family's, so the filtered offers don't change whether it is only an example.
         const example = !pick && (photos?.has(family.key) ?? false) && isExamplePhoto(cfg, family);
         const change = chg?.[family.key];
-        // A card's length is the model's most common one, as on the product page (ui/specs.ts), not the cheapest listing's.
-        const specOf = cfg.id === 'gpu' && !pick ? { ...l, lengthMm: mostCommon(family.listings.map((x) => (x as BaseListing & { lengthMm?: number | null }).lengthMm)) } : l;
-        const known = [cfg.id === 'gpu' && gpu.vram ? `${gpu.vram} GB ${gpu.memType ?? ''}`.trim() : '', ...productSpecs(cfg.id, specOf, lang).map((s) => s.value)]
-          .filter(Boolean)
-          .slice(0, 3)
+        // A card's length is every offer's of the model, as on the product page (ui/specs.ts), not the cheapest listing's.
+        const specOf = cfg.id === 'gpu' && !pick ? { ...l, lengthMm: family.listings.map((x) => (x as BaseListing & { lengthMm?: number | null }).lengthMm) } : l;
+        const vram = cfg.id === 'gpu' && gpu.vram ? `${gpu.vram} GB ${gpu.memType ?? ''}`.trim() : '';
+        const line = lineValues(cfg.id, productSpecs(cfg.id, specOf, lang), lang);
+        const known = (vram ? [vram, ...line].slice(0, 3) : line)
           .join(' · ')
           .replace(/(\d) (?=(?:W|GB|TB|MB|MHz|GHz|mm|Hz|RPM)\b)/g, '$1 '); // no orphan unit on a narrow line
         // Rows and table print no brand line: the count joins the specs line.
@@ -132,7 +132,8 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
             {cards && (
               <p className="cv-brand">
                 {/* Graphics cards and processors: the brand is the chip's maker, true of every offer. */}
-                {[mixed && !tier ? null : l.brand, mixed ?? (pick ? t(CV.prices(group.length)) : null)].filter(Boolean).join(' · ')}
+                {/* A name that starts with its brand says it already (G16). */}
+                {[(mixed && !tier) || name.toLowerCase().startsWith(l.brand.toLowerCase()) ? null : l.brand, mixed ?? (pick ? t(CV.prices(group.length)) : null)].filter(Boolean).join(' · ')}
               </p>
             )}
             <a data-product-link href={href} title={name}>

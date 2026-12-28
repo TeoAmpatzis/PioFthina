@@ -20,7 +20,7 @@ import type {
   RamListing,
   StorageListing,
 } from '../types';
-import { clockOf, coolerSocketList, cpuPowerSpecs, mm, pick, threadsOf, w, type L } from './specs';
+import { clockOf, coolerSocketList, cpuPowerSpecs, type L, makersText, mm, mmRange, pick, threadsOf, w } from './specs';
 import { num } from './strings';
 
 // ---- The product page's full specs (step 4, task 9): the same fields as the spec line above, plus the ones the
@@ -69,7 +69,7 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
     const os = pick(ls, (l) => l.os);
     const hz = pick(ls, (l) => l.refreshHz);
     return [
-      ['general', w(lang, 'Κατασκευαστής', 'Maker'), pick(ls, (l) => l.brand)],
+      ['general', w(lang, 'Κατασκευαστής', 'Maker'), makersText(lang, ls.map((l) => l.brand))],
       ['general', w(lang, 'Οθόνη', 'Screen'), screen == null ? null : `${num(lang, screen)}"`],
       ['general', w(lang, 'Επεξεργαστής', 'Processor'), cpu == null ? null : laptopCpuName(cpu)],
       ['general', 'RAM', ram == null ? null : `${num(lang, ram)} GB`],
@@ -89,7 +89,7 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
     const shapes = { rectangular: ['Ορθογώνιο', 'Rectangular'], round: ['Στρογγυλό', 'Round'], heart: ['Καρδιά', 'Heart'] } as const;
     const surfaces = { cloth: ['Υφασμάτινη', 'Cloth'], glass: ['Γυάλινη', 'Glass'], leatherette: ['Δερματίνη', 'Leatherette'], plastic: ['Πλαστική', 'Plastic'], silicone: ['Σιλικόνη', 'Silicone'] } as const;
     return [
-      ['general', w(lang, 'Κατασκευαστής', 'Maker'), pick(ls, (l) => l.brand)],
+      ['general', w(lang, 'Κατασκευαστής', 'Maker'), makersText(lang, ls.map((l) => l.brand))],
       ['general', w(lang, 'Μέγεθος', 'Size'), pick(ls, (l) => l.size)],
       ['general', w(lang, 'Διαστάσεις', 'Dimensions'), padSize({ widthMm: pick(ls, (l) => l.widthMm) ?? null, heightMm: pick(ls, (l) => l.heightMm) ?? null })],
       ['general', w(lang, 'Πάχος', 'Thickness'), thickness == null ? null : `${num(lang, thickness)} mm`],
@@ -114,7 +114,7 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
     const driver = pick(ls, (l) => l.driverMm);
     const battery = pick(ls, (l) => l.batteryHours);
     return [
-      ['general', w(lang, 'Κατασκευαστής', 'Maker'), pick(ls, (l) => l.brand)],
+      ['general', w(lang, 'Κατασκευαστής', 'Maker'), makersText(lang, ls.map((l) => l.brand))],
       ['general', w(lang, 'Είδος', 'Kind'), type == null ? null : tr(lang, HEADPHONES_TYPE[type])],
       ['general', w(lang, 'Τύπος', 'Type'), form == null ? null : tr(lang, GROUP_NAMES[form])],
       ['general', 'Gaming', yesNo(lang, pick(ls, (l) => l.gaming))],
@@ -144,7 +144,7 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
     const hz = pick(ls, (l) => l.pollingHz);
     const buttons = pick(ls, (l) => l.buttons);
     return [
-      ['general', w(lang, 'Κατασκευαστής', 'Maker'), pick(ls, (l) => l.brand)],
+      ['general', w(lang, 'Κατασκευαστής', 'Maker'), makersText(lang, ls.map((l) => l.brand))],
       ['general', w(lang, 'Χρήση', 'Use'), gaming == null ? null : gaming ? 'Gaming' : w(lang, 'Γραφείου', 'Office')],
       ['general', w(lang, 'Κουμπιά', 'Buttons'), buttons == null ? null : String(buttons)],
       ['general', 'RGB', yesNo(lang, pick(ls, (l) => l.rgb))],
@@ -162,14 +162,14 @@ const FULL: { [C in Category]: (ls: BaseListing[], lang: Lang, est?: Estimate) =
     const ls = raw as L<GpuListing>;
     const vram = pick(ls, (l) => l.vram);
     const psu = pick(ls, (l) => l.minPsu);
-    const len = pick(ls, (l) => l.lengthMm);
+    const len = mmRange(lang, ls.map((l) => l.lengthMm));
     // No measured length: the chip's range, marked as an estimate.
     const lenRow: Row =
       len != null || !est
-        ? ['dimensions', w(lang, 'Μήκος', 'Length'), mm(lang, len)]
+        ? ['dimensions', w(lang, 'Μήκος', 'Length'), len]
         : ['dimensions', w(lang, 'Μήκος', 'Length'), `≈ ${num(lang, est.min)}–${num(lang, est.max)} mm`, w(lang, 'εκτίμηση', 'estimate')];
     return [
-      ['general', w(lang, 'Κατασκευαστής', 'Maker'), pick(ls, (l) => l.partner)],
+      ['general', w(lang, 'Κατασκευαστής', 'Maker'), makersText(lang, ls.map((l) => l.partner))],
       ['general', w(lang, 'Επεξεργαστής γραφικών', 'Graphics chip'), pick(ls, (l) => l.chip)],
       ['general', 'VRAM', vram == null ? null : `${vram} GB`],
       ['general', w(lang, 'Τύπος μνήμης', 'Memory type'), pick(ls, (l) => l.memType)],

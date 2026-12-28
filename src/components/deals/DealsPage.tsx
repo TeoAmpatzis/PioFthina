@@ -157,6 +157,7 @@ export default function DealsPage() {
   const first = (current - 1) * PAGE_SIZE;
   const visible = ordered.slice(first, first + PAGE_SIZE);
   const num = (n: number) => n.toLocaleString(lang);
+  const ofRank = (n: number) => filtered.filter((r) => rank(r) === n).length;
   const kindName: Record<Kind, Text> = { all: DEALS.all, ...DEAL_NAME };
   // How many each kind would show with the other filters as they are.
   const kindCount = (kind: Kind) => (rows ? ` (${num(inCat(filterDeals(rows, { ...f, kind })).length)})` : '');
@@ -185,7 +186,12 @@ export default function DealsPage() {
           <p className="deals-lead">{tr(lang, DEALS.lead)}</p>
         </div>
         <div className="deals-stats">
-          <div className="ui-glass deals-stat"><strong className="disp num">{rows ? num(filtered.length) : '—'}</strong><span>{tr(lang, DEALS.statDeals)}</span></div>
+          {/* A3: the confirmed count is not mixed with the single-offer and shop-declared ones. */}
+          <div className="ui-glass deals-stat">
+            <strong className="disp num">{rows ? num(ofRank(0)) : '—'}</strong>
+            <span>{tr(lang, DEALS.statDeals)}</span>
+            <span className="num">{fill(tr(lang, DEALS.statOthers), { a: rows ? num(ofRank(1)) : '—', d: rows ? num(ofRank(2)) : '—' })}</span>
+          </div>
           <div className="ui-glass deals-stat"><strong className="disp num">{checked ? shortAgo(checked, lang) : '—'}</strong><span>{tr(lang, DEALS.statAge)}</span></div>
         </div>
       </div>
