@@ -72,6 +72,13 @@ describe('recommend: Recommended by use and budget left (answer 5, finding #5)',
       'bequiet|pure12|850|ATX|Gold', 'bequiet|system11|750|ATX|Bronze', 'corsair|rm|850|ATX|Platinum', 'bequiet|pure12|550|ATX|Gold',
     ]);
   });
+  it('a cheap PSU of unchecked power never ranks over a dearer one whose maker states it', () => {
+    const cheap = model('corsair|cx|750|ATX|Bronze', 50, { brand: 'Corsair', watts: 750, efficiency: 'Bronze' });
+    const rated = model('fsp|vitagm|750|ATX|Gold', 200, { brand: 'FSP', watts: 750, efficiency: 'Gold' });
+    const weak = model('fsp|vitabd|550|ATX|Bronze', 42, { brand: 'FSP', watts: 550, efficiency: 'Bronze' });
+    const all = [cheap, weak, rated];
+    expect(top(all, recommend('psu', all, { use: 'gaming-1080p', target: 50, psuWatts: 650 }))).toEqual([rated.key, cheap.key, weak.key]);
+  });
   it('"Fit not verified" ranks after the verified parts inside its group, not after every group', () => {
     const four = model('Ryzen 3 4100', 60, { chip: 'Ryzen 3 4100', cores: 4, igpu: false });
     const all = [...cpus, four];
