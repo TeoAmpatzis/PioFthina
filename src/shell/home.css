@@ -1262,8 +1262,8 @@ main.site-main:has(> .home-page) {
     justify-content: space-between;
     white-space: normal !important;
   }
-  /* A long "over budget" note wraps beside the price instead of adding a row that would cover the lower tags. */
-  .home-stage .pcstage-card > .home-diff--over {
+  /* The budget note (under or over) wraps beside the price instead of adding a row that would cover the lower tags. */
+  .home-stage .pcstage-card > .home-diff {
     flex: 0 1 10em;
     white-space: normal; /* .num keeps figures on one line */
     text-align: center;

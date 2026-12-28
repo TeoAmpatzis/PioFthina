@@ -221,6 +221,7 @@
 .list-saved {
   display: flex;
   flex-wrap: wrap;
+  white-space: normal; /* .num keeps figures on one line: the sentence ran out of the card on phones */
   align-items: center;
   gap: 4px 8px;
   font-size: 13px;
