@@ -660,7 +660,6 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
   const kind = SAME_KIND[cat];
   const cheaperKind = CHEAPER_KIND[cat];
   const slot = slotOf(cat) ?? undefined;
-  const day = builtAt.slice(0, 10);
   // As the category page has them for its Recommended sort (data.filterModels): the site's sale and the all-time low
   // (the build's mark on the listings, A5).
   const bad = sharedImportedLows(input.imported);

@@ -22,7 +22,7 @@ export const statesPack = (text: string, n: number): boolean =>
  */
 export function lineValues(cat: Category, specs: Spec[], lang: Lang): string[] {
   if (cat !== 'ram' && cat !== 'psu') return specs.map((s) => s.value).filter((v): v is string => !!v).slice(0, 3);
-  const flag = (s: Spec) => s.label.en === 'Standard';
+  const flag = (s: Spec) => tr('en', s.label) === 'Standard';
   return [...specs.filter((s) => !flag(s)).map((s) => s.value ?? `${tr(lang, s.label)} —`), ...specs.filter(flag).flatMap((s) => s.value ?? [])];
 }
 /** Read the selected listing only. Absent measurements stay absent, including unsupported source fields. */
