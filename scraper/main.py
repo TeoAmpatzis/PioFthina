@@ -460,6 +460,7 @@ def enrich_shipping(cat: Category, listings: list[dict]) -> None:
     start = time.monotonic()
     try:
         shipping.enrich(DATA_DIR / cat.name, allowed(cat, listings, capabilities.SHIPPING), cat.model_key)
+        shipping.own_shops(cat.name, listings)
     finally:
         print(http_client.summary(f"{cat.name} shipping", {label: time.monotonic() - start}))
         http_client.set_label(None)
