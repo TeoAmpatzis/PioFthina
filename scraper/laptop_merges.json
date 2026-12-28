@@ -6,7 +6,7 @@
  {"name": "Acer Aspire Lite 15.6\" Ryzen 7 5825U 8GB 512GB", "brand": "Acer", "cpu": "ryzen 7 5825u", "ramGB": 8, "ssdGB": 512, "gpu": "", "parts": ["al1548pr52r"]},
  {"name": "Acer Nitro V16 16\" Ryzen 5 240 16GB 512GB RTX 5050", "brand": "Acer", "cpu": "ryzen 5 240", "ramGB": 16, "ssdGB": 512, "gpu": "rtx 5050", "parts": ["anv1642r309"]},
  {"name": "Acer TravelMate 14\" Ryzen 5 8540U 16GB 512GB", "brand": "Acer", "cpu": "ryzen 5 8540u", "ramGB": 16, "ssdGB": 512, "gpu": "", "parts": ["tmp41442tcor8m9"]},
- {"name": "Asus Art P16 16\" Ryzen AI HX 370 64GB 2TB RTX 5070", "brand": "Asus", "cpu": "ryzen ai hx 370", "ramGB": 64, "ssdGB": 2000, "gpu": "rtx 5070", "parts": ["h7606wpsr229x"]},
+ {"name": "Asus ProArt P16 16\" Ryzen AI HX 370 64GB 2TB RTX 5070", "brand": "Asus", "cpu": "ryzen ai hx 370", "ramGB": 64, "ssdGB": 2000, "gpu": "rtx 5070", "parts": ["h7606wpsr229x"]},
  {"name": "Asus Expert Book 14\" Ryzen AI 330 16GB 512GB", "brand": "Asus", "cpu": "ryzen ai 330", "ramGB": 16, "ssdGB": 512, "gpu": "", "parts": ["pm3406ckaly0291w"]},
  {"name": "Asus Expert Book B3 14\" Ultra 5 225H 16GB 512GB", "brand": "Asus", "cpu": "ultra 5 225h", "ramGB": 16, "ssdGB": 512, "gpu": "", "parts": ["b3405ccaly3270x"]},
  {"name": "Asus ExpertBook 14\" Ultra 7 358H 32GB 1TB ARC B390", "brand": "Asus", "cpu": "ultra 7 358h", "ramGB": 32, "ssdGB": 1000, "gpu": "arc b390", "parts": ["b9406caath1544x"]},
