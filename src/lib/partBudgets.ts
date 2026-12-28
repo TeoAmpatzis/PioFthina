@@ -52,8 +52,8 @@ export function partBudgets(all: Partial<Record<Category, { listings: BaseListin
     };
     put(part, listings);
     if (!isFitPart(part)) continue;
-    const { param, values } = FIT[part];
-    for (const v of values) put(`${part}:${v}`, listings.filter((l) => String((l as unknown as Record<string, unknown>)[param]).toLowerCase() === v));
+    const { param, values, field = param } = FIT[part] as { param: string; values: readonly string[]; field?: string };
+    for (const v of values) put(`${part}:${v}`, listings.filter((l) => String((l as unknown as Record<string, unknown>)[field] ?? '').toLowerCase().split(',').includes(v)));
   }
   return out;
 }

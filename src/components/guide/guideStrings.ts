@@ -68,6 +68,11 @@ export const GUIDE = {
     el: 'Η μία δεν μπαίνει στη θέση της άλλης. Το γράφει το αυτοκόλλητο πάνω στη μνήμη και η σελίδα της μητρικής σου.',
     en: 'One type does not fit in another’s slot. The sticker on your memory and your motherboard’s page say which it is.',
   },
+  fitCoolerQ: { el: 'Ποιον επεξεργαστή θα ψύχει;', en: 'Which processor will it cool?' },
+  fitCoolerSub: {
+    el: 'Κάθε ψύκτρα πιάνει σε συγκεκριμένες υποδοχές (socket). Στα Windows βλέπεις τον επεξεργαστή σου από Ρυθμίσεις, Σύστημα, Πληροφορίες.',
+    en: 'Each cooler fits certain sockets. In Windows you can see your processor in Settings, System, About.',
+  },
   fitSkip: { el: 'Άλλο ή δεν ξέρω (θα τα δεις όλα)', en: 'Other or not sure (you’ll see them all)' },
   fitAny: { el: 'όλα', en: 'all' },
   gpu: { el: 'Κάρτα γραφικών', en: 'Graphics card' },

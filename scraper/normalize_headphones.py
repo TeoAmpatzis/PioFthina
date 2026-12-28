@@ -437,6 +437,13 @@ def settle(listings: list[dict]) -> None:
                 row["reject"] = "identity-conflict"
             else:
                 valid.append(row)
+        # A shop's "wired / wireless" category wording on a wired model (AKG K72) loses to another listing that says wired,
+        # when no listing of the model names a radio. The name is read from the titles, so no key changes.
+        if (any(r.get("connection") == "wired" for r in valid)
+                and not any(r.get(f) for r in valid for f in ("bluetooth", "rf", "batteryHours", "anc"))):
+            for row in valid:
+                if _sniff_connection(row) == "both":
+                    row["connection"], row["trueWireless"] = "wired", False
         # A pair stated as "both" fits a wired and a wireless title alike; only wired-only against wireless-only splits a name.
         known = {c for c in (_sniff_connection(r) for r in valid) if c in ("wired", "wireless")}
         families = defaultdict(list)

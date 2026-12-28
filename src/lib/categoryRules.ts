@@ -42,6 +42,8 @@ export interface ExtraFilter<L extends BaseListing> {
   single?: boolean;
   /** The label of a value that is not one of the options (an older link's "≥ N"), or null. */
   legacy?: (value: string) => Text | null;
+  /** What an older link's value is called now (used only when it is no current choice). */
+  alias?: (value: string) => string;
   /**
    * Exact-match filters (`oneOf`): the one option value a listing matches (`test(l, v)` ⇔ `matchValue(l) === v`),
    * so the facet counts bucket a model's listings once instead of testing every option (163 makers × 2,600 cases).
@@ -252,7 +254,12 @@ function yesNo<L extends BaseListing>(key: string, label: Text, get: (l: L) => b
   };
 }
 
-const vendorFilter = <L extends BaseListing>(): ExtraFilter<L> => oneOf<L>('brand', VENDOR, (l) => l.brand);
+// Makers an older link names as they were before `maker` (displayNames, B2) corrected them.
+const OLD_MAKERS: Record<string, string> = { coolermaster: 'cooler-master', mobile: 'mobile-pixels' };
+const vendorFilter = <L extends BaseListing>(): ExtraFilter<L> => ({
+  ...oneOf<L>('brand', VENDOR, (l) => l.maker ?? l.brand),
+  alias: (v) => OLD_MAKERS[v] ?? v,
+});
 const atLeastLabel = (label: Text): Text =>
   typeof label === 'string' ? label : { el: `${label.el} (τουλάχιστον)`, en: `${label.en} (at least)` };
 
@@ -608,6 +615,13 @@ export const COOLER_RULES: CategoryRules<CoolerListing> = {
   isPro: () => false,
   searchText: (l) => `${l.chip} ${l.title}`,
   extraFilters: [
+    // A cooler takes several sockets (comma-joined `sockets`): a listing matches any of them.
+    {
+      key: 'socket',
+      label: 'Socket',
+      options: () => MOBO_SOCKETS.map((v) => ({ value: v.toLowerCase(), label: v })),
+      test: (l, v) => (l.sockets ?? '').toLowerCase().split(',').includes(v),
+    },
     oneOf('radiator', { el: 'Ακριβές μέγεθος ψυγείου AIO', en: 'Exact AIO radiator size' }, (l) => l.radiator, {
       order: 'asc',
       minCount: 3,
@@ -1066,7 +1080,7 @@ export const LAPTOP_RULES: CategoryRules<LaptopListing> = {
 const modelFilter = <L extends BaseListing>(key: (l: L) => string): ExtraFilter<L> => ({
   ...oneOf<L>('model', { el: 'Μοντέλο', en: 'Model' }, key),
   // The model's name for its active-filter chip: one per key, as the first listing names it.
-  options: (ls) => [...new Map(ls.map((l) => [slug(key(l)), l.chip] as const).reverse()).entries()].map(([value, label]) => ({ value, label })),
+  options: (ls) => [...new Map(ls.map((l) => [slug(key(l)), l.label ?? l.chip] as const).reverse()).entries()].map(([value, label]) => ({ value, label })),
   hidden: true,
 });
 for (const r of [CPU_RULES, MOBO_RULES, RAM_RULES, PSU_RULES, CASE_RULES, FAN_RULES, COOLER_RULES, STORAGE_RULES, MONITOR_RULES, MOUSE_RULES, HEADPHONES_RULES, MOUSEPAD_RULES, LAPTOP_RULES] as unknown as CategoryRules<BaseListing>[])

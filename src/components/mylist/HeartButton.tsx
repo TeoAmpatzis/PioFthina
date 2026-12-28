@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { fill, tr, useLang, type Text } from '../../lib/i18n';
 import { useMyList } from '../../lib/myList';
 import { showToast } from '../../lib/toast';
+import { preloadToast } from '../../shell/ToastSlot';
 import type { Category } from '../../types';
 import { LIST } from './myListStrings';
 import { useDrops } from './useDrops';
@@ -24,6 +25,10 @@ export function HeartButton({ cat, slug, price, name, labels }: { cat: Category;
       aria-pressed={on}
       title={label}
       data-heart={`${cat}/${slug}`}
+      // The message's code is on its way before the click (M28).
+      onPointerEnter={() => void preloadToast().catch(() => {})}
+      onPointerDown={() => void preloadToast().catch(() => {})}
+      onFocus={() => void preloadToast().catch(() => {})}
       className={labels ? 'ui-btn ui-btn--secondary tap' : `ui-btn ui-btn--ghost ui-btn--icon tap-square h-11 min-h-11 w-11 min-w-11 shrink-0 ${on ? 'text-heart' : ''}`}
       onClick={() => {
         const saved = items.find((i) => i.cat === cat && i.slug === slug);

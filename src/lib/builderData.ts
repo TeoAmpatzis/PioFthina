@@ -403,8 +403,9 @@ const ACCESSORY = /μετατροπ[εέ]ας|adapter|bracket|mounting\s*kit|β[
 const CASE_FAN = /\b(?:case\s+fan|uni[\s-]?fan|(?:pure|silent|light)\s+wings|eurux)\b|\bfan\s+(?:nf-?|prime|tuf|rs\d|rx\d|lx\d|\d{2,3}\s*mm)|\bnf-[afsp]\d/i;
 const CPU_COOLER_WORD = /dual\s+fan|cpu|cooler|heat|hydroshift|atmos/i;
 export const junkCooler = (m: Model<CoolerListing>): boolean =>
-  ACCESSORY.test(m.chip) ||
-  (m.cheapest.type === 'Air' && coolerSockets(m).length === 0 && CASE_FAN.test(m.chip) && !CPU_COOLER_WORD.test(m.chip));
+  // The shops' own name: the shown one may have lost the Greek word that says what it is ("βάση").
+  ACCESSORY.test(m.cheapest.chip) ||
+  (m.cheapest.type === 'Air' && coolerSockets(m).length === 0 && CASE_FAN.test(m.cheapest.chip) && !CPU_COOLER_WORD.test(m.cheapest.chip));
 
 // ---------- The listing a builder row shows (task 7, owner answer 11) ----------
 
@@ -450,7 +451,8 @@ export function builderRow<S extends Slot>(slot: S, m: Model<SlotListing[S]>): R
     // The row listing's own title first: Review and Copy list name that variant (copyList.ownTitle).
     row.title = [...new Set([listing.title, ...m.listings.map((l) => l.title)])].join(' | ');
     // The model's name, whichever listing the row is (a power supply's is its product name; a card's chip is a rule input).
-    row.chip = m.chip;
+    // The raw name, which is the key (the row carries `label` too); a power supply's is its product name.
+    row.chip = slot === 'psu' ? m.chip : m.cheapest.chip;
   }
   return Object.assign(row, slotFields(slot, m));
 }

@@ -209,5 +209,13 @@ class ChargingPlugTests(unittest.TestCase):  # C8, 2026-12-27
         self.assertEqual(connection("Apple EarPods Lightning"), "wired")
 
 
+class ShopCategoryWordingTests(unittest.TestCase):  # C8, 2026-12-28
+    def test_both_words_lose_to_a_wired_listing_unless_a_radio_is_named(self):
+        rows = settled(("shopflix", "AKG K72 Ασύρματα/Ενσύρματα Over Ear Ακουστικά Μαύρο"), ("skroutz", "AKG K72 3.5mm Μαύρα"),
+                       ("shopflix", "JBL Tune 500 Ασύρματα/Ενσύρματα On Ear Ακουστικά Bluetooth"), ("skroutz", "JBL Tune 500 3.5mm"))
+        self.assertEqual([r["connection"] for r in rows], ["wired", "wired", "both", "wired"])
+        self.assertEqual(rows[0]["chip"], rows[1]["chip"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -263,7 +263,7 @@ export function groupModels<L extends BaseListing>(listings: L[], cfg: CategoryR
     const pro = cfg.isPro(first);
     return {
       key,
-      chip: several.has(first.chip) ? `${first.chip} ${cfg.variant!(first)}` : first.chip,
+      chip: several.has(first.chip) ? `${first.label ?? first.chip} ${cfg.variant!(first)}` : (first.label ?? first.chip),
       group: cfg.group(first),
       pro,
       segment: cfg.segmentOf?.(first) ?? (pro ? 'pro' : 'main'),

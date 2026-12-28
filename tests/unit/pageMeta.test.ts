@@ -22,6 +22,8 @@ describe('pageMeta', () => {
   });
   it('canonical has no query string or trailing slash; home is the bare site', () => {
     expect(pageMeta('/gpu/?cat=1', 'el').canonical).toBe('https://piofthina.gr/gpu');
+    // G16: one place writes the search tab's title, however the page was opened.
+    expect(pageMeta('/search?q=ssd', 'en')).toMatchObject({ title: 'ssd — Search — PioFthina', canonical: 'https://piofthina.gr/search' });
     expect(pageMeta('/', 'el').canonical).toBe('https://piofthina.gr/');
   });
   it('a numbered list page (?page=2+) says so in the title, the canonical stays', () => {

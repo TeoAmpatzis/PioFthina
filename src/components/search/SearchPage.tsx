@@ -216,7 +216,6 @@ export default function SearchPage() {
   }, [data, state]);
   const result = found?.result ?? null;
   const shownQ = found?.q ?? state.q; // the query the results are for (the Latin reading when the Greek text found nothing)
-  useEffect(() => { document.title = `${shownQ ? `${shownQ} — ` : ''}${tr(lang, SEARCH.title)} — PioFthina`; }, [shownQ, lang]);
   // Results of a category's name (reached with a filter) stay results when the last filter is taken off.
   const keep = intent ? { exact: true as const } : {};
   const update = (patch: Partial<SearchState>) => navigate(searchUrl({ ...state, ...patch, ...keep, page: 1 }));

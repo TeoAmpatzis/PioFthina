@@ -100,7 +100,7 @@ export default function ComparePage() {
           <div className="cmp-acts">
             <button type="button" className="ui-btn ui-btn--primary ui-cta cmp-act tap" onClick={copyLink}>
               {copied ? <Check className="h-[18px] w-[18px]" aria-hidden="true" /> : <Share2 className="h-[18px] w-[18px]" aria-hidden="true" />}
-              {tr(lang, copied ? TOP.copied : TOP.share)}
+              <span className="ui-keep-width" data-other={tr(lang, copied ? TOP.share : TOP.copied)}>{tr(lang, copied ? TOP.copied : TOP.share)}</span>
             </button>
             {n < MAX_ITEMS ? (
               <a href={`/${cat}`} className="cmp-act cmp-act--soft tap">
