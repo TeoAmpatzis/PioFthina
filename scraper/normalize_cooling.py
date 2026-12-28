@@ -23,7 +23,7 @@ NO_LED = re.compile(r"Χωρίς\s*Led|CHoris[\s-]*Led", re.I)
 
 FAN_CUT = re.compile(
     r"\s(?:Case\s+Fan|Ανεμιστήρας|\d{2,3}\s*mm|\d{1,2}\s*cm|με|with|\(?\d+\s*(?:τμχ|pcs)|\d+-?Pack|"
-    r"(?:Triple|Dual)\s+Pack)\b.*$",
+    r"(?:Triple|Dual)[\s-]+Pack)\b.*$",
     re.I,
 )
 # "Fan" is dropped everywhere (not only e-shop's "... PWM FAN 40MM"), so "Lian Li Uni Fan SL"
@@ -59,7 +59,9 @@ ARCTIC_MM = {"8": 80, "9": 92, "12": 120, "14": 140}
 NOCTUA_SIZE = re.compile(r"\bNoctua\b.*?\bNF-[AFPS](8|9|12|14)(?!\d)", re.I)
 PACK = re.compile(r"(?<!\d)(\d{1,2})\s*(?:τμχ|tmch|pcs\b|-?Pack\b|x\s*Fans?\b)", re.I)
 PACK_WORD = {"dual": 2, "triple": 3}
-PACK_WORDS = re.compile(r"\b(Dual|Triple)\s+Pack\b", re.I)
+PACK_WORDS = re.compile(r"\b(Dual|Triple)[\s-]+Pack\b", re.I)
+# A reverse fan is its own product, also when the word comes after the size, where FAN_CUT cuts it off.
+REVERSE = re.compile(r"\bRevers(?:e|al)\b", re.I)
 FAN_EXCLUDE = re.compile(
     r"controller|hub\b|splitter|καλώδι|\bcable|adapter|grill|φίλτρο|filter|screw|βίδ|bracket|"
     r"laptop|notebook|\bvga\b|\bgpu\b",
@@ -124,6 +126,8 @@ def make_fan_listing(
     for pattern, english in FAN_TRANSLATE:
         rest = pattern.sub(english, rest)
     name = names.clean_name(FAN_CUT.sub("", " " + FAN_LEADING.sub("", rest)), FAN_NOISE)
+    if name and REVERSE.search(rest) and not REVERSE.search(name):
+        name += " Reverse"
     # Checked on the model name only: "... PWM W. SPLITTER" is still a fan, "FAN HUB" is not.
     if not name or not names.valid_vendor(vendor) or FAN_EXCLUDE.search(name):
         return None
