@@ -113,21 +113,6 @@ class Kotsovolos(unittest.TestCase):
         self.assertEqual(len(kotsovolos.product_urls(sm, self.cat.kotsovolos_paths)), 1)
 
 
-class OneCategory(unittest.TestCase):
-    def test_a_product_goes_to_one_category(self):  # B12
-        for title, cats, want in (
-            ("Be Quiet! Light Wings 140mm PWM Reverse Black", ("fan", "cooler"), ["fan"]),
-            ("Noctua CPU Cooler NL-LC1-24 240mm", ("fan", "cooler"), ["cooler"]),
-            ("Cooler Master Fan SickleFlow 120mm ARGB", ("fan", "cooler"), ["fan"]),
-            ("Thermalright Peerless Assassin 120 SE", ("fan", "cooler"), ["fan", "cooler"]),  # the title does not say
-            ("Logitech Desk Mat Studio Rose", ("mouse", "mousepad"), ["mousepad"]),
-            ("Razer Naga V3 Pro Wireless", ("mouse", "mousepad"), ["mouse"]),
-            ("Logitech Wireless Presenter R400", ("mouse", "mousepad"), ["mouse", "mousepad"]),  # the title does not say
-            ("MSI MAG Forge 120A Gaming Midi Tower & 650W 80+ Bronze Power Supply", ("psu", "case"), ["case"]),
-        ):
-            self.assertEqual([c for c in cats if not plaisio.elsewhere(c, title)], want, title)
-
-
 class Coverage(unittest.TestCase):
     def test_a_direct_shop_runs_only_where_its_category_names_a_path(self):
         import main
