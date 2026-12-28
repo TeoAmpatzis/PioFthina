@@ -511,6 +511,16 @@
   justify-content: space-between;
   gap: 12px;
 }
+/* Wider: stays at the bottom of the screen while a long question (the 13 parts) scrolls under it (D12). */
+@media (min-width: 768px) {
+  .guide-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    padding-block: 12px;
+    background: rgb(var(--page) / 0.94);
+  }
+}
 .guide-back {
   display: flex;
   align-items: center;
