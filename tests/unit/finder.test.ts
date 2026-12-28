@@ -9,7 +9,7 @@ it('every laptop preset opens the cheapest first («με τις χαμηλότε
   for (const { query, line } of FINDER) {
     const f = decodeFilters(new URLSearchParams(query), CATEGORIES.laptops);
     expect(f.sort, query).toBe('price-asc');
-    expect(f.maxPrice, query).toBe(Number(line.el.match(/Έως (\d+) €/)?.[1] ?? 0) || null);
+    expect(f.maxPrice, query).toBe(Number((line as { el: string }).el.match(/Έως (\d+) €/)?.[1] ?? 0) || null);
   }
 });
 
