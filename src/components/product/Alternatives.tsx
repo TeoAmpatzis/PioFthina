@@ -25,7 +25,9 @@ const GROUPS: { kind: Alt['kind']; icon: LucideIcon }[] = [
 
 export function Alternatives({ cat, icon, entry }: { cat: Category; icon: LucideIcon; entry: ModelEntry }) {
   const lang = useLang();
-  const price = useMemo(() => Math.min(...entry.listings.map((l) => l.price)), [entry]);
+  // The same base that picked them (derive.modelChunks): the usual price when today's is marked unusually high.
+  const usual = entry.listings.find((l) => l.highRef != null)?.highRef;
+  const price = useMemo(() => usual ?? Math.min(...entry.listings.map((l) => l.price)), [entry, usual]);
   // This model's own spec values: an alternative's values it does not share are marked as the difference.
   const own = useMemo(() => new Set(specsOf(cat, entry.listings, lang).map((s) => s.value)), [cat, entry, lang]);
   const groups = GROUPS.map((g) => ({ ...g, items: entry.alternatives.filter((a) => a.kind === g.kind) })).filter((g) => g.items.length > 0);
@@ -36,6 +38,7 @@ export function Alternatives({ cat, icon, entry }: { cat: Category; icon: Lucide
       <div className="product-sec-head">
         <h2 className="disp product-h2">{tr(lang, UI.alternativesTitle)}</h2>
         <p className="product-sub">{tr(lang, MORE.altSub)}</p>
+        {usual != null && <p className="product-sub">{tr(lang, MORE.altFromUsual).replace('{price}', formatPrice(usual, lang))}</p>}
       </div>
       {groups.map((g) => (
         <div key={g.kind} data-alt-list={g.kind} className="product-alt-group">
