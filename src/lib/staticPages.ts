@@ -1,7 +1,8 @@
 // One HTML file per address (audit P3-009): crawlers and link previews that run no JavaScript get each page's own
 // title, description, canonical address and preview tags. The file is index.html with a different <head>; the app
 // starts from it exactly as from index.html, and every model address gets its own file too (productPages).
-// Categories and models also carry their JSON-LD and, in a <noscript> the app never shows, the page's heading, prices and links (QA H1).
+// Home, /parts, categories and models also carry, in a <noscript> the app never shows, the page's heading, prices and links (QA H1),
+// and their JSON-LD where they have one.
 import { CATEGORY_LIST, INFO_PAGES } from './routes';
 import { formatPrice } from './format';
 import { jsonLdText, pageMeta, productJsonLd, type Meta } from './pageMeta';
@@ -10,6 +11,7 @@ import { SOURCES } from './sources';
 import { tr } from './text';
 import { CATS } from '../shell/nav';
 import type { AliasFile, Category, ModelChunk, ModelEntry } from '../types';
+import { PAGE } from '../shell/texts';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -38,12 +40,19 @@ const ROOT = '<div id="root"></div>';
 function withContent(html: string, meta: Meta, h1: string, body: string, product?: object): string {
   if (!html.includes(ROOT)) throw new Error('staticPages: index.html has no empty #root');
   const crumbs = (meta.crumbs ?? []).map((c) => (c.href ? `<a href="${esc(c.href)}">${esc(c.label)}</a>` : esc(c.label))).join(' / ');
-  return html
-    // `data-jsonld`: the app replaces this script with its own (pageMeta.ts applyMeta).
-    .replace('</head>', () => `  <script type="application/ld+json" data-jsonld>${jsonLdText(meta, product)}</script>\n  </head>`)
-    .replace(ROOT, () => `${ROOT}\n    <noscript><nav>${crumbs}</nav><h1>${esc(h1)}</h1><p>${esc(meta.description)}</p>${body}</noscript>`);
+  const ld = jsonLdText(meta, product);
+  // `data-jsonld`: the app replaces this script with its own (pageMeta.ts applyMeta).
+  if (ld) html = html.replace('</head>', () => `  <script type="application/ld+json" data-jsonld>${ld}</script>\n  </head>`);
+  return html.replace(ROOT, () => `${ROOT}\n    <noscript>${crumbs && `<nav>${crumbs}</nav>`}<h1>${esc(h1)}</h1><p>${esc(meta.description)}</p>${body}</noscript>`);
 }
 const list = (items: string[]) => (items.length ? `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>` : '');
+
+/** Every category and main page, linked from the home page's and /parts' <noscript>. */
+const siteLinks = () =>
+  list([
+    ...CATEGORY_LIST.map((c) => `<a href="/${c}">${esc(tr('el', CATS[c].name))}</a>`),
+    ...(['parts', 'builder', 'deals', 'guide', ...INFO_PAGES] as const).map((p) => `<a href="/${p}">${esc(tr('el', PAGE[p].title))}</a>`),
+  ]);
 
 /** A category's most listed models, linked from its page's <noscript>. */
 const TOP_MODELS = 40;
@@ -78,7 +87,10 @@ export function staticPages(indexHtml: string, chunksOf: [Category, ModelChunk[]
     const meta = pageMeta(`/${cat}`, 'el');
     files[`${cat}/index.html`] = withContent(files[`${cat}/index.html`], meta, tr('el', CATS[cat].name), topModels(cat, chunksOf.find(([c]) => c === cat)?.[1] ?? []));
   }
-  files['index.html'] = withMeta(indexHtml, pageMeta('/', 'el'));
+  const parts = pageMeta('/parts', 'el');
+  files['parts/index.html'] = withContent(files['parts/index.html'], parts, tr('el', PAGE.parts.title), siteLinks());
+  const home = pageMeta('/', 'el');
+  files['index.html'] = withContent(withMeta(indexHtml, home), home, tr('el', PAGE.home.title), siteLinks());
   return files;
 }
 

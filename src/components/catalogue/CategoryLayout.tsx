@@ -3,13 +3,14 @@
 // V4 (Category.dc.html, CategoryAny, MobList boards): help card, insight card and art in the hero, quick chips (motherboards:
 // platform and socket pills), sort chips, cards/table, numbered pages (V4 R2), and below 1024 px a sticky bar with the
 // filter and sort sheets.
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDownUp, Check, ChevronLeft, ChevronRight, LayoutGrid, List, ListFilter, Table } from 'lucide-react';
 import type { BaseListing, MoboListing, Trend } from '../../types';
 import { type CategoryData, type Filters, type SortKey } from '../../lib/data';
 import { DEFAULT_PER, activeFilterCount, clearedFilters, extraValues, pageSize } from '../../lib/filtering';
 import { matchesGroup, moboPlatform, sidebarOptions } from '../../lib/categoryRules';
+import { encodeFilters } from '../../lib/filterUrl';
 import { pageList } from '../../ui/Pagination';
 import { priceSpan } from './priceBins';
 import type { CategoryConfig } from '../../lib/categories';
@@ -305,6 +306,29 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
     top.current?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     requestAnimationFrame(() => top.current?.querySelector<HTMLElement>('a[data-product-link]')?.focus({ preventScroll: true }));
   };
+  // The pager is real links, so a crawler can follow the pages (Google does not click buttons); a plain click stays here.
+  const pageLink = (n: number) => {
+    const qs = encodeFilters({ ...filters, page: n }, cfg);
+    return {
+      href: `/${cfg.id}${qs ? `?${qs}` : ''}`,
+      onClick: (e: MouseEvent) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // a new tab or window: the browser's own
+        e.preventDefault();
+        goPage(n);
+      },
+    };
+  };
+  // An arrow with nowhere to go stays a disabled button: a link can't be disabled.
+  const pageStep = (n: number, label: Text, children: ReactNode) =>
+    n < 1 || n > pages ? (
+      <button type="button" className="cv-pager__step" disabled aria-label={t(label)}>
+        {children}
+      </button>
+    ) : (
+      <a className="cv-pager__step" aria-label={t(label)} {...pageLink(n)}>
+        {children}
+      </a>
+    );
   const reset = () => setFilters(clearedFilters(filters, cfg.groups, true));
   const skipToResults = () => {
     const first = top.current?.querySelector<HTMLElement>('a[data-product-link]');
@@ -623,10 +647,14 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
           <div className="catalogue-pagination cv-foot">
             {pages > 1 && (
               <nav className="cv-pager" aria-label={t(CV.pages)}>
-                <button type="button" className="cv-pager__step" disabled={page <= 1} onClick={() => goPage(page - 1)} aria-label={t(CV.prev)}>
-                  <ChevronLeft size={18} aria-hidden="true" />
-                  <span className="cv-pager__word">{t(CV.prev)}</span>
-                </button>
+                {pageStep(
+                  page - 1,
+                  CV.prev,
+                  <>
+                    <ChevronLeft size={18} aria-hidden="true" />
+                    <span className="cv-pager__word">{t(CV.prev)}</span>
+                  </>,
+                )}
                 <ol className="cv-pager__list">
                   {pageList(page, pages).map((n, i) =>
                     n == null ? (
@@ -635,24 +663,27 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
                       </li>
                     ) : (
                       <li key={n}>
-                        <button
-                          type="button"
+                        <a
                           className={`cv-pager__n${n === page ? ' ui-grad' : ''}`}
                           aria-current={n === page ? 'page' : undefined}
                           aria-label={t(CV.page(num(n)))}
-                          onClick={() => goPage(n)}
+                          {...pageLink(n)}
                         >
                           {num(n)}
-                        </button>
+                        </a>
                       </li>
                     ),
                   )}
                 </ol>
                 <span className="cv-pager__of">{t(CV.pageOf(num(page), num(pages)))}</span>
-                <button type="button" className="cv-pager__step" disabled={page >= pages} onClick={() => goPage(page + 1)} aria-label={t(CV.next)}>
-                  <span className="cv-pager__word">{t(CV.next)}</span>
-                  <ChevronRight size={18} aria-hidden="true" />
-                </button>
+                {pageStep(
+                  page + 1,
+                  CV.next,
+                  <>
+                    <span className="cv-pager__word">{t(CV.next)}</span>
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </>,
+                )}
               </nav>
             )}
             <span className="cv-foot__seen">{t(CV.shown(num(first + 1), num(shownRows), num(rows.length)))}</span>

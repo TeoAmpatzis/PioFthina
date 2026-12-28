@@ -22,6 +22,11 @@ describe('per-address pages', () => {
     expect(pages['index.html']).toContain('<link rel="canonical" href="https://piofthina.gr/" />');
     for (const p of ['search', 'compare']) expect(pages[`${p}/index.html`]).toContain(`<link rel="canonical" href="https://piofthina.gr/${p}" />`);
   });
+  it('the home page and /parts link every category without JavaScript; only the home page states the WebSite', () => {
+    for (const file of ['index.html', 'parts/index.html']) for (const c of CATEGORY_LIST) expect(pages[file].match(/<noscript>[\s\S]*<\/noscript>/)![0]).toContain(`<a href="/${c}">`);
+    expect(pages['index.html']).toContain('"@type":"WebSite","name":"PioFthina","url":"https://piofthina.gr/"');
+    expect(pages['parts/index.html']).not.toContain('application/ld+json');
+  });
   it('/list is a page of its own and noindex; no other page is', () => {
     expect(pages['list/index.html']).toContain('<title>Η λίστα μου — PioFthina</title>');
     expect(pages['list/index.html']).toContain('<meta name="robots" content="noindex" />');

@@ -12,6 +12,7 @@ describe('sitemaps', () => {
     expect(out['sitemap-gpu.xml'].match(/<url>/g)).toHaveLength(3);
     expect(out['sitemap-cpu.xml']).toContain('/cpu/ryzen-5-7600');
     expect(out['sitemap-pages.xml']).toContain('<loc>https://piofthina.gr/</loc>');
+    expect(out['sitemap-pages.xml']).toContain('<loc>https://piofthina.gr/parts</loc>');
     expect(out['sitemap-pages.xml']).toContain('<loc>https://piofthina.gr/deals</loc>');
     expect(out['sitemap-pages.xml']).toContain('<loc>https://piofthina.gr/guide</loc>');
     expect(out['sitemap-pages.xml']).toContain('<loc>https://piofthina.gr/terms</loc>');
