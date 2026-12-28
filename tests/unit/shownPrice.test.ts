@@ -19,12 +19,13 @@ const listing = (id: string, price: number, extra: Partial<GpuListing> = {}): Gp
 } as GpuListing);
 const shipped = listing('a', 48, { shipping: 4, total: 52 });
 
-describe('the price filter reads the product price, the sort the shown one (A6: open owner decision)', () => {
+describe('the price filter and the sort read the amount on the card (A6)', () => {
   const f = defaultFilters(cfg.groups);
-  it('a product stays under a maximum its product price fits, also when the price with shipping is over it', () => {
-    expect(filterCatalogue([shipped], { ...f, maxPrice: 50 }, cfg)).toHaveLength(1);
-    expect(applyFilters([shipped], { ...f, maxPrice: 50 }, cfg)).toHaveLength(1);
-    expect(filterCatalogue([shipped], { ...f, minPrice: 50 }, cfg)).toHaveLength(0);
+  it('a product whose price with shipping is over the maximum is out, also when its product price fits', () => {
+    expect(filterCatalogue([shipped], { ...f, maxPrice: 50 }, cfg)).toHaveLength(0);
+    expect(applyFilters([shipped], { ...f, maxPrice: 50 }, cfg)).toHaveLength(0);
+    expect(filterCatalogue([shipped], { ...f, maxPrice: 52 }, cfg)).toHaveLength(1);
+    expect(filterCatalogue([shipped], { ...f, minPrice: 50 }, cfg)).toHaveLength(1);
   });
   it('"Cheapest" orders by the amount on the card and keeps every product', () => {
     const sort = { ...f, sort: 'price-asc' as const };

@@ -100,8 +100,8 @@ export const HOW_PRICES: InfoPageContent = {
           en: 'Unknown shipping does not mean free shipping. Shipping is checked for the lowest offers of each product and, where it is not known, this is stated. e-shop.gr provides free shipping from €90; below that amount it is treated as unknown.',
         },
         {
-          el: 'Η ταξινόμηση «Φθηνότερα» ακολουθεί τη μεγάλη τιμή της κάρτας: με τα μεταφορικά όπου είναι γνωστά, αλλιώς μόνο την τιμή προϊόντος. Το φίλτρο τιμής μετρά πάντοτε την τιμή προϊόντος χωρίς μεταφορικά, άρα μια κάρτα μπορεί να δείχνει ποσό πάνω από το όριο που ορίστηκε, και σε φθηνά προϊόντα η διαφορά μπορεί να είναι μεγάλη.',
-          en: 'The "Cheapest" sort follows the big price of the card: with shipping where it is known, otherwise the product price alone. The price filter always reads the product price without shipping, so a card may show an amount above the limit that was set, and on cheap products the difference can be large.',
+          el: 'Η ταξινόμηση «Φθηνότερα», το φίλτρο τιμής και ο ρυθμιστής τιμής των κατηγοριών ακολουθούν όλα τη μεγάλη τιμή της κάρτας: με τα μεταφορικά όπου είναι γνωστά, αλλιώς την τιμή προϊόντος («+ μεταφορικά»). Όπου τα μεταφορικά δεν είναι γνωστά, το τελικό ποσό στο κατάστημα μπορεί να είναι υψηλότερο.',
+          en: 'The "Cheapest" sort, the price filter and the price slider of the categories all follow the big price of the card: with shipping where it is known, otherwise the product price ("+ shipping"). Where shipping is not known, the final amount at the shop can be higher.',
         },
         { el: 'Πριν από την αγορά, το τελικό ποσό και η διαθεσιμότητα πρέπει να επιβεβαιώνονται στο κατάστημα.', en: 'Before purchase, the final amount and the availability should be confirmed at the shop.' },
       ],
