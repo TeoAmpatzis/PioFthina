@@ -244,10 +244,10 @@ class LabelTests(unittest.TestCase):  # 2026-12-27
         self.assertEqual([r["chip"] for r in rows], ['Asus ProArt P16 16" Ryzen AI HX 370 64GB 2TB RTX 5070 Ti',
                                                      'Lenovo ThinkBook G9 16" Ultra 5 325 16GB 512GB'])
 
-    def test_a_screen_resolution_is_not_a_capacity(self):  # C4: fields only, the name and its address stay
+    def test_a_screen_resolution_is_not_a_capacity(self):  # C4
         r = settled(("eshop", 'Energizer EnergyBook 15.6" Intel 6500Y 4GB / 128GB SSD 1920 x 1080 IPS Windows 11'))[0]
         self.assertEqual((r["ramGB"], r["ssdGB"]), (4, 128))
-        self.assertEqual(r["chip"], 'Energizer EnergyBook 15.6" 6500Y 4GB 1920GB')
+        self.assertEqual(r["chip"], 'Energizer EnergyBook 15.6" 6500Y 4GB 128GB')
 
     def test_ram_written_before_the_ssd_word_is_not_the_drive(self):
         r = settled(("eshop", 'Laptop GPD Win Mini GPD07-WMini884016001B Ryzen 7 8840U/7" FHD/16GB/SSD 1TB/Win 11'))[0]
@@ -255,7 +255,7 @@ class LabelTests(unittest.TestCase):  # 2026-12-27
 
     def test_4_1tb_is_the_4tb_drive(self):
         r = settled(("skroutz", 'Lenovo ThinkPad T16g Gen 3 16" (Ultra 9-285HX/64GB/4.1TB SSD)'))[0]
-        self.assertEqual(r["ssdGB"], 4000)
+        self.assertEqual((r["ssdGB"], r["chip"]), (4000, 'Lenovo ThinkPad T16g Gen 3 16" Ultra 9 285HX 64GB 4TB'))
 
     def test_a_bare_decimal_screen_size_fills_the_field(self):  # B5: the name stays as it was
         r = settled(("eshop", 'LAPTOP ASUS VIVOBOOK 15.6 INTEL CORE 3 304 8GB 256GB WIN 11 HOME'))[0]
