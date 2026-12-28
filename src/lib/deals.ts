@@ -26,7 +26,7 @@ export const LOWEST_MIN_DAYS = 60;
  */
 export const MAX_DROP = 50;
 export const HOME_MAX_DROP = MAX_DROP;
-/** The home page's «Falling now» needs at least this many euros saved: -50% on a 5 € cable is not news (the deals page keeps every deal). */
+/** «Falling now» and the deals page need at least this many euros saved: -50% on a 5 € cable is not news. */
 export const HOME_MIN_SAVING = 5;
 /** A deal is Confirmed only when a second offer is at most this many times its price (owner 2026-12-27); else it is shown as `alone`, never left out. */
 export const NEXT_OFFER_MAX = 1.25;

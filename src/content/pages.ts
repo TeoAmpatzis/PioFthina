@@ -5,7 +5,7 @@
 
 import { Bug, Cpu, Database, Gauge, Heart, History, Info, Link as LinkIcon, Mail, Monitor, Receipt, Scale, Server, ShieldCheck, ShoppingCart, Tag, TrendingDown, TriangleAlert, User, X, type LucideIcon } from 'lucide-react';
 import { PRODUCT } from '../components/product/productStrings';
-import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, MIN_SHOPS, NEXT_OFFER_MAX, REFERENCE_DAYS, USUAL_HIGH } from '../lib/deals';
+import { CONFIRMED_MIN_DAYS, DEAL_THRESHOLD, HOME_MAX_DROP, HOME_MIN_SAVING, LOWEST_MARGIN, LOWEST_MIN_DAYS, MIN_POINTS, MIN_SHOPS, NEXT_OFFER_MAX, REFERENCE_DAYS, USUAL_HIGH } from '../lib/deals';
 import type { Lang, Text } from '../lib/i18n';
 import { MEDIAN_DAYS, MEDIAN_MIN_POINTS } from '../lib/priceSummary';
 import { CONTACT_EMAIL, OWNER_LOCATION, OWNER_NAME, PRIVACY_UPDATED, REPO_URL, TERMS_UPDATED } from '../lib/site';
@@ -141,8 +141,8 @@ export const HOW_PRICES: InfoPageContent = {
           en: `**${DEAL_NAME.declared.en}**: the discount stated by the source itself on the product's lowest offer is shown. Example: "${declared.en}" Where both apply, "${DEAL_NAME.confirmed.en}" is shown.`,
         },
         {
-          el: `Πτώση πάνω από ${HOME_MAX_DROP}% δεν εμφανίζεται πουθενά: συνήθως πρόκειται για εσφαλμένη καταχώριση. Στην αρχική και στη σελίδα «Προσφορές» μια «${DEAL_NAME.confirmed.el}» περιλαμβάνεται μόνο όταν αφορά εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS). Η ένδειξη «${DEAL_NAME.alone.el}» δεν εμφανίζεται στην αρχική· στις «Προσφορές» περιλαμβάνεται για τα ίδια εξαρτήματα, όσο κι αν απέχει η επόμενη τιμή, και έχει δική της επιλογή στο φίλτρο «Είδος».`,
-          en: `A drop above ${HOME_MAX_DROP}% is not shown anywhere: it is usually an erroneous listing. On the home page and the Deals page a "${DEAL_NAME.confirmed.en}" deal is included only when it concerns a part of the category's default view (not workstation, server or NAS). "${DEAL_NAME.alone.en}" is not shown on the home page; the Deals page includes it for the same parts, however far the next price is, and it has its own choice in the "Kind" filter.`,
+          el: `Πτώση πάνω από ${HOME_MAX_DROP}% δεν εμφανίζεται πουθενά: συνήθως πρόκειται για εσφαλμένη καταχώριση. Στην αρχική και στη σελίδα «Προσφορές» μια «${DEAL_NAME.confirmed.el}» περιλαμβάνεται μόνο όταν αφορά εξάρτημα της προεπιλεγμένης προβολής της κατηγορίας (όχι workstation, server ή NAS). Η ένδειξη «${DEAL_NAME.alone.el}» δεν εμφανίζεται στην αρχική· στις «Προσφορές» περιλαμβάνεται για τα ίδια εξαρτήματα, όσο κι αν απέχει η επόμενη τιμή, και έχει δική της επιλογή στο φίλτρο «Είδος». Στις «Προσφορές» και στην αρχική δεν εμφανίζονται πτώσεις με όφελος κάτω από ${HOME_MIN_SAVING} €.`,
+          en: `A drop above ${HOME_MAX_DROP}% is not shown anywhere: it is usually an erroneous listing. On the home page and the Deals page a "${DEAL_NAME.confirmed.en}" deal is included only when it concerns a part of the category's default view (not workstation, server or NAS). "${DEAL_NAME.alone.en}" is not shown on the home page; the Deals page includes it for the same parts, however far the next price is, and it has its own choice in the "Kind" filter. Drops that save under €${HOME_MIN_SAVING} are not shown on the Deals page or the home page.`,
         },
       ],
     },
