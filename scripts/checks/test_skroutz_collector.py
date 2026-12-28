@@ -27,6 +27,14 @@ def page(native_id="123", next_href=None, **kwargs):
 
 
 class CollectorTests(unittest.TestCase):
+    def test_free_delivery_mark_counts_only_for_the_price_on_the_card(self):  # QA A10/A14
+        def shipping(price, label):
+            html = card(price=price).replace('</li>', f'<span class="unified-delivery-label-content">{label}</span></li>')
+            found = skroutz.parse(html, AT, CATEGORIES['cpu'])[0]
+            return [(l.to_dict().get('shipping'), l.to_dict().get('total')) for l in found]
+        self.assertEqual(shipping('180,00 €', 'Δωρεάν παράδοση Μεθαύριο'), [(0.0, 180.0)])
+        self.assertEqual(shipping('180,00 €', 'Παράδοση Μεθαύριο'), [(None, None)])
+
     def test_observed_mouse_cards_recover_the_model_from_the_same_list_page(self):
         html = (Path(__file__).parent / 'fixtures/mouse-skroutz-identity.html').read_text(encoding='utf-8')
         found, _ = skroutz.parse(html, AT, CATEGORIES['mouse'])

@@ -124,6 +124,11 @@ class RejectTests(unittest.TestCase):
             ("Maxell DIGITAL SOUNDBAR TV SPEAKER MXSP-SB3000", "not-headphones"),
             ("Replacement Ear Pads for Sony WH-1000XM5", "accessory"),
             ("JBL Tune 500 Μεταχειρισμένα", "used"),
+            ("ΑΝΤΑΛΛΑΚΤΙΚΟ ΚΑΛΩΔΙΟ ΑΚΟΥΣΤΙΚΩΝ AIAIAI C01", "accessory"),
+            ("WHITE SHARK HEADSET CABLE 3,5MM X 2F.3PIN - 3,5MM M.4PIN 0,2M WS-354P-2X35", "accessory"),
+            ("Ακουστικά bluetooth MINGGE 910 για το Samsung Iphone 7 Plus Αθλητικά", "no-identity"),
+            ("NEDIS HPWD1100BK WIRED HEADPHONES, ON-EAR, FOLDABLE, 1.2 M ROUND CABLE, BLACK", None),
+            ("SONORA HPTV-100 ΕΝΣΥΡΜΑΤΑ ON-EAR ΣΤΕΡΕΟΦΩΝΙΚΑ ΑΚΟΥΣΤΙΚΑ ΤΗΛΕΟΡΑΣΗΣ ΜΕ ΚΑΛΩΔΙΟ ΜΗΚΟΥΣ 6M", None),
         )
         for title, reason in cases:
             with self.subTest(title=title):

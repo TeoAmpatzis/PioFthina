@@ -73,7 +73,7 @@ const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k)
 
 export type ModelResolution =
   | { kind: 'ok'; entry: ModelEntry; sources: ModelChunk['sources']; builtAt: string }
-  | { kind: 'moved'; slug: string; cat?: Category } // `cat`: moved to another category
+  | { kind: 'moved'; slug: string; cat?: Category } // `cat`: a move (category_moves.json), mostly to another category
   | { kind: 'gone' };
 
 /**
@@ -100,8 +100,8 @@ export async function resolveModel(cat: Category, slug: string, aliases?: Record
   try {
     const { builtAt } = await loadManifest();
     const { slugs, moves = {} } = await loadAliases(builtAt);
-    const from = `/${cat}/${slug}`;
-    if (has(moves, from)) {
+    const from = Object.keys(moves).find((a) => a.startsWith(`/${cat}/`) && slugLookup(cat, a.slice(cat.length + 2)) === k);
+    if (from) {
       const [, newCat, newSlug] = moves[from].split('/');
       return { kind: 'moved', cat: newCat as Category, slug: newSlug };
     }
@@ -117,7 +117,7 @@ export async function resolveModel(cat: Category, slug: string, aliases?: Record
  * page's set of slugs left in the current chain; it is emptied when the chain ends.
  */
 export function guardMoved(res: ModelResolution, slug: string, visited: Set<string>): ModelResolution {
-  // Another category's page exists (staticPages.activeMoves), also under the same slug: no loop.
+  // The end of a move is a page that exists (staticPages.activeMoves), also under the same slug: no loop.
   if (res.kind !== 'moved' || res.cat) {
     visited.clear();
     return res;

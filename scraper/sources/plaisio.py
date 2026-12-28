@@ -62,6 +62,8 @@ def split_title(cat: Category, title: str) -> tuple[str, str]:
 COOLER_WORD = re.compile(r"\b(?:cooler(?!\s*master)|liquid|hydro|water|aio)\b", re.I)
 PAD_WORD = re.compile(r"mouse\s*pad|mousepad|mat\s*pad|desk\s*mat", re.I)
 FAN_WORD = re.compile(r"\bfans?\b|\bwings\b", re.I)
+# The type right after the maker ("Fazn Fan 120mm", "Lian Li UNI FAN TL - LCD FLEX"): a fan even when it names no model or size.
+FAN_FIRST = re.compile(r"^\S+\s+(?:Li\s+UNI\s+)?(?:Case\s+)?Fan\b", re.I)
 MOUSE_WORD = re.compile(r"\bmouse\b|\bwireless\b(?!\s+charg)", re.I)  # "Razer Naga V3 Pro Wireless"
 
 
@@ -71,8 +73,8 @@ def elsewhere(cat: str, title: str) -> bool:
     if cat == "fan":
         return bool(COOLER_WORD.search(title))
     if cat == "cooler":  # a bare size is not enough ("Peerless Assassin 120" is a cooler): the title must say fan
-        return bool(FAN_WORD.search(title)) and not COOLER_WORD.search(title) and normalize_cooling.make_fan_listing(
-            source="plaisio", native_id="", title=title, url="", price=1.0, shop_count=None, scraped_at="") is not None
+        return bool(FAN_WORD.search(title)) and not COOLER_WORD.search(title) and (FAN_FIRST.search(title) is not None or normalize_cooling.make_fan_listing(
+            source="plaisio", native_id="", title=title, url="", price=1.0, shop_count=None, scraped_at="") is not None)
     if cat == "mouse":
         return bool(PAD_WORD.search(title))
     if cat == "mousepad":

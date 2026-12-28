@@ -277,6 +277,8 @@ class ParseTests(unittest.TestCase):
             "Dongle": "not-mouse", "Charging Dock": "not-mouse", "Replacement Cable": "not-mouse",
             "USB Cable for M171": "not-mouse", "Replacement Mouse Shell": "not-mouse",
             "Replacement Switch": "not-mouse", "Replacement Shell": "not-mouse", "Wrist Rest": "not-mouse",
+            "Spotlight Presentation Remote": "not-mouse", "R500s Laser Pointer": "not-mouse", "Mouse Dock Pro": "not-mouse",
+            "K120 Wireless Keyboard": "not-mouse", "Στήριγμα Καρπού Gel": "not-mouse",
             "Presenter": "not-mouse", "Trackpad": "not-mouse", "Graphics Tablet": "not-mouse",
             "Game Controller": "not-mouse", "Combo Keyboard & Mouse": "bundle",
             "Mouse + Mousepad": "bundle", "Mouse + Headset": "bundle", "Σετ Mouse": "bundle",

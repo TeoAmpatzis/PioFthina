@@ -62,9 +62,12 @@ PACK_WORD = {"dual": 2, "triple": 3}
 PACK_WORDS = re.compile(r"\b(Dual|Triple)[\s-]+Pack\b", re.I)
 # A reverse fan is its own product, also when the word comes after the size, where FAN_CUT cuts it off.
 REVERSE = re.compile(r"\bRevers(?:e|al)\b", re.I)
+# Fans in one frame are named by the frame: "CORSAIR Case Fan LX360 RGB" is three 120 mm fans. Read only when the title gives no fan size.
+FAN_FRAME = re.compile(r"(?<!\d)(240|280|360|420)(?!\d)")
+FRAME_FANS = {"240": (120, 2), "280": (140, 2), "360": (120, 3), "420": (140, 3)}
 FAN_EXCLUDE = re.compile(
     r"controller|hub\b|splitter|καλώδι|\bcable|adapter|grill|φίλτρο|filter|screw|βίδ|bracket|"
-    r"laptop|notebook|\bvga\b|\bgpu\b",
+    r"laptop|notebook|\bvga\b|\bgpu\b|thermal\s+(?:paste|pad|grease|compound)|πάστα",
     re.I,
 )
 
@@ -105,6 +108,7 @@ def make_fan_listing(
 ) -> FanListing | None:
     title = re.sub(r"\s+", " ", title).strip()
     slug = url.replace("-", " ")
+    frame_pack = 1
     if price <= 0:
         return None
     if size_m := FAN_SIZE.search(title) or FAN_SIZE.search(slug):
@@ -115,11 +119,13 @@ def make_fan_listing(
         size = int(size_m.group(1))
     elif size_m := ARCTIC_SIZE.search(title) or NOCTUA_SIZE.search(title):
         size = ARCTIC_MM[size_m.group(1)]
+    elif (size_m := FAN_FRAME.search(title)) and re.search(r"\bfans?\b", title, re.I):
+        size, frame_pack = FRAME_FANS[size_m.group(1)]
     else:
         return None
     pack_m = PACK.search(title) or PACK.search(slug)
     words_m = PACK_WORDS.search(title)
-    pack = int(pack_m.group(1)) if pack_m else PACK_WORD[words_m.group(1).lower()] if words_m else 1
+    pack = int(pack_m.group(1)) if pack_m else PACK_WORD[words_m.group(1).lower()] if words_m else frame_pack
     # The name is read from the title with look-alike capitals made Latin ("Uni Ιnfinity", "Duο", "120ΜΜ").
     parsed = FAN_PREFIX.sub("", names.prepare(GREEK_MM.sub("", title)))
     vendor, rest = names.split_vendor(parsed)
@@ -201,6 +207,9 @@ COOLER_EXCLUDE = re.compile(
     r"adapter|μετατροπ|\bdie\b|shroud|flow\s+meter",
     re.I,
 )
+# A cooler for a graphics card names the card in the title, mostly after the words the name is cut at ("EISWOLF 2 AIO … RADEON RX
+# 6800 … GPU WATER BLOCK"). A bare "GPU" is not enough: e-shop writes "AIO GPU LIQUID COOLER" on Lian Li's CPU coolers.
+GPU_COOLER = re.compile(r"\b(?:Radeon|GeForce)\b|\b(?:RTX|GTX|RX)\s?\d{4}\b|\b(?:GPU|VGA)\s+(?:water\s*)?block", re.I)
 # OEM boxed-cooler part number with no model words ("Intel E97379-003", "EKL 22227"): not a product to compare.
 # Also one token with 3+ digit runs ("Spire 9T206B1H3G", "Spire 5E34B3-HH"); real short models ("A26", "S6-4710", "ETS-TD60") have at most 2; 12 chars max keeps "RR-212S-25PZ-R1".
 PART_NUMBER_ONLY = re.compile(r"^(?:[A-Z]?\d{5,}(?:-\d+)?|(?=.{1,12}$)(?:[A-Z-]*\d+(?!\d)){3}[A-Z0-9-]*)$", re.I)
@@ -220,7 +229,8 @@ def make_cooler_listing(
     rest = GREEK_CUT.sub("", COOLER_LEADING.sub("", rest))
     name = names.clean_name(COOLER_CUT.sub("", " " + rest), COOLER_NOISE)
     # Parts are checked on the model name only: "… AIO GPU LIQUID COOLER" is still a CPU AIO.
-    if not name or not names.valid_vendor(vendor) or COOLER_EXCLUDE.search(name) or PART_NUMBER_ONLY.match(name):
+    if not name or not names.valid_vendor(vendor) or COOLER_EXCLUDE.search(name) or PART_NUMBER_ONLY.match(name) \
+            or GPU_COOLER.search(title):
         return None
 
     radiator = None

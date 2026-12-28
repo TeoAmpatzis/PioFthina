@@ -171,6 +171,10 @@ def _parse_page(html: str, scraped_at: str, cat: Category) -> _Page:
             drop = card.css_first(".badge-price_drop_bottom_badge")
             if drop and (m := re.search(r"-\s*(\d{1,2})\s*%", drop.text())):
                 listing.drop = int(m.group(1))
+            # The card's delivery label belongs to the price it shows: used only when that is this listing's price, not a range.
+            label = card.css_first(".unified-delivery-label-content")
+            if label and "Δωρεάν παράδοση" in label.text() and " - " not in text and http.parse_price(text) == price:
+                listing.shipping, listing.total = 0.0, price
             # Product photo on Skroutz's image host (scdn.gr), for the images workflow (main.image_urls).
             img = card.css_first('img[src*="sku_main_images"]')
             image = _image_url(img.attributes.get("src")) if img else None

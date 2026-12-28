@@ -33,7 +33,8 @@ UNSUPPORTED: dict[tuple[str, str], frozenset[str]] = {
 }
 
 
-# Shops read directly (2026-12-06): their lists only, in every category they have a list for. No spec pages, shipping or price history.
+# Shops read directly (2026-12-06): their lists only, in every category they have a list for. No spec pages, shipping pages or price history
+# (Plaisio's shipping comes from its published prices: shipping.OWN_SHOPS).
 LIST_ONLY_SOURCES = frozenset({"powerpc", "plaisio", "kotsovolos"})
 
 

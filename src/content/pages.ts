@@ -96,8 +96,8 @@ export const HOW_PRICES: InfoPageContent = {
           en: `When it is not known, the product price is shown with "${PRICE.plusShipping.en}". The total of another shop is never stated: every amount shown belongs to the same offer.`,
         },
         {
-          el: 'Τα άγνωστα μεταφορικά δεν σημαίνουν δωρεάν μεταφορά. Τα μεταφορικά ελέγχονται για τις χαμηλότερες τιμές κάθε προϊόντος και, όπου δεν είναι γνωστά, αναγράφεται σχετικά. Το e-shop.gr παρέχει δωρεάν μεταφορικά από 90 €· κάτω από αυτό το ποσό θεωρούνται άγνωστα.',
-          en: 'Unknown shipping does not mean free shipping. Shipping is checked for the lowest offers of each product and, where it is not known, this is stated. e-shop.gr provides free shipping from €90; below that amount it is treated as unknown.',
+          el: 'Τα άγνωστα μεταφορικά δεν σημαίνουν δωρεάν μεταφορά. Τα μεταφορικά ελέγχονται για τις χαμηλότερες τιμές κάθε προϊόντος και, όπου δεν είναι γνωστά, αναγράφεται σχετικά. Για το e-shop.gr και το Πλαίσιο ισχύουν οι χρεώσεις που δημοσιεύουν: δωρεάν από 90 € και 85 € αντίστοιχα, αλλιώς 3,50 € και 3 €· για κουτιά κάτω από αυτά τα ποσά θεωρούνται άγνωστα. Σε δυσπρόσιτες περιοχές, εκτός του δικτύου διανομής τους ή για ογκώδη προϊόντα η χρέωση μπορεί να είναι μεγαλύτερη.',
+          en: 'Unknown shipping does not mean free shipping. Shipping is checked for the lowest offers of each product and, where it is not known, this is stated. For e-shop.gr and Plaisio the charges they publish are used: free from €90 and €85 respectively, otherwise €3.50 and €3; for cases below those amounts it is treated as unknown. In remote areas, outside their delivery network or for bulky products the charge can be higher.',
         },
         {
           el: 'Η ταξινόμηση «Φθηνότερα», το φίλτρο τιμής και ο ρυθμιστής τιμής των κατηγοριών ακολουθούν όλα τη μεγάλη τιμή της κάρτας: με τα μεταφορικά όπου είναι γνωστά, αλλιώς την τιμή προϊόντος («+ μεταφορικά»). Όπου τα μεταφορικά δεν είναι γνωστά, το τελικό ποσό στο κατάστημα μπορεί να είναι υψηλότερο.',

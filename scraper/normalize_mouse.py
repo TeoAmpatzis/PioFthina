@@ -167,7 +167,9 @@ def rejection_reason(title: str) -> str | None:
     text = INCLUDED_ACCESSORY.sub('', text)
     if re.search(r"mouse\s*pad|mousepad|μαξιλαρακι|\bbungee\b|\bfeet\b|\bskates\b|grip\s*tape|"
                  r"\breceiver\b|\bdongle\b|charging\s*dock|usb\s*hub|replacement\s*(?:mouse\s*)?(?:switch|shell)|\bcable\b|"
-                 r"wrist\s*rest|\bpresenter\b|\btrackpad\b|graphics\s*tablet|game\s*controller", text):
+                 r"wrist\s*rest|στηριγμα\s+καρπου|\bpresenter\b|\bpresentation\b|laser\s*pointer|\bmouse\s+dock\b|\btrackpad\b|graphics\s*tablet|game\s*controller", text):
+        return "not-mouse"
+    if re.search(r"\bkeyboard\b|πληκτρολογι", text) and not re.search(r"mouse|ποντικι", text):  # shops file keyboards with the mice
         return "not-mouse"
     return None
 

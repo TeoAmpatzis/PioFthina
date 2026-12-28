@@ -85,4 +85,23 @@ shipping.RUN_LEFT["bestprice"] = 5
 done = shipping._refresh("bestprice", [{"id": "x", "url": "https://www.bestprice.gr/item/1/x.html", "price": 9.0}], cache) if shipping.FETCHERS.update(bestprice=shipping.bestprice_offer) is None else None
 ok7 = done == 0 and cache == {"x": {"total": 9.0}}
 print("PASS a page without cards keeps the cached total" if ok7 else f"FAIL layout change {done} {cache}")
-sys.exit(0 if ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 else 1)
+# the shops with a published price list: free from their limit, the standard fee below it, a cheap case (bulky) unknown
+rows = [{"source": s, "price": p} for s, p in (("eshop", 90.0), ("eshop", 89.99), ("plaisio", 85.0), ("plaisio", 20.0), ("skroutz", 5.0))]
+shipping.own_shops("mouse", rows)
+ok8 = [(r.get("shipping"), r.get("total")) for r in rows] == [(0.0, 90.0), (3.5, 93.49), (0.0, 85.0), (3.0, 23.0), (None, None)]
+shipping.own_shops("case", rows)
+ok8 = ok8 and rows[1]["shipping"] is None and rows[1]["total"] is None and rows[2]["shipping"] == 0
+print("PASS published price lists" if ok8 else f"FAIL published price lists {rows}")
+# "free delivery" read on the list page survives a run without an offers record; a record at the same price wins; an old total does not stay
+import json
+import tempfile
+from pathlib import Path
+shipping.BUDGET.update(skroutz=0, bestprice=0)
+rows = [{"id": f"skroutz:{i}", "source": "skroutz", "url": "u", "price": 50.0, "shipping": f, "total": 50.0 + f} for i, f in enumerate((0.0, 0.0, 2.5))]
+with tempfile.TemporaryDirectory() as d, redirect_stdout(io.StringIO()):
+    Path(d, "offers.json").write_text(json.dumps({"skroutz:1": {"price": 50.0, "shipping": 2.0, "total": 52.0, "merchant": "m", "listingPrice": 50.0,
+                                                                "checked": "2026-12-28T00:00:00+00:00"}}), encoding="utf-8")
+    shipping.enrich(Path(d), rows, lambda l: l["id"])
+ok9 = [r["shipping"] for r in rows] == [0.0, 2.0, None]
+print("PASS free delivery from the list page" if ok9 else f"FAIL free delivery from the list page {rows}")
+sys.exit(0 if ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 else 1)

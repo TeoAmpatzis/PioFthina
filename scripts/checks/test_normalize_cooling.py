@@ -219,8 +219,16 @@ for title, chip in (("Noctua Fan NF-A12x25 G2 PWM", "Noctua NF-A12x25 G2 PWM 120
                     ("Noctua Fan NF-S12A PWM", "Noctua NF-S12A PWM 120mm")):
     l = fan("plaisio", title, "https://www.plaisio.gr/anavathmisi-diktia/anavathmisi-pc/anemistirakia-psiktres/x_1")
     expect(f"Plaisio '{title}' is a fan of the series' size", getattr(l, "chip", l), chip)
-expect("no size and no known series stays no fan (Corsair LX360: the pack is not stated)",
-       fan("plaisio", "CORSAIR Case Fan LX360 RGB iCUE Black", "https://www.plaisio.gr/x/corsair-case-fan-lx360-rgb-icue-black_5346584"), None)
+expect("a frame of fans: the other shops write this LX360 as '120mm 3τμχ'",
+       getattr(fan("plaisio", "CORSAIR Case Fan LX360 RGB iCUE Black", "https://www.plaisio.gr/x/corsair-case-fan-lx360-rgb-icue-black_5346584"), "chip", None),
+       "Corsair LX360 iCUE 120mm ×3")
+expect("no size and no known series stays no fan",
+       fan("plaisio", "Lian Li UNI FAN TL - LCD FLEX Wireless Black", "https://www.plaisio.gr/x/1"), None)
+expect("thermal paste is no fan", fan("plaisio", "CORSAIR Thermal Paste TM40 Performance", "https://www.plaisio.gr/x/1"), None)
+expect("a graphics card's cooler is no CPU cooler",
+       cooler("eshop", "ALPHACOOL EISWOLF 2 AIO - 360MM RADEON RX 6800/6800X /6900 REFERENCE DESIGN & GPU WATER BLOCK", "https://www.e-shop.gr/x"), None)
+expect("e-shop's 'AIO GPU LIQUID COOLER' on a CPU AIO stays",
+       cooler("eshop", "LIAN LI GALAHAD II LCD 360 BLACK - AIO GPU LIQUID COOLER WITH ARGB FANS", "https://www.e-shop.gr/x") is not None, True)
 
 # --- C8: with full dimensions the size field is the face, not the thickness; the name (and address) stays as it was
 for title, want in (("NOCTUA NF-A12X15-PWM CHROMAX BLACK SWAP, 120X120X15MM", 120),

@@ -8,7 +8,7 @@ request per product:
   BestPrice: the product page — one `li.i3-card[data-mid]` per offer: price in `data-price` (cents),
              total with delivery in `.i3-card-price button b`, "Δωρεάν μεταφορικά" or "+ μεταφορικά"
              (not stated), shop in `.i2-row__seller`; sponsored cards are not offers.
-  e-shop.gr: its own shop; free delivery from 90€, below that the fee isn't published (unknown).
+  e-shop.gr, Plaisio: one shop each, so its published delivery prices are used (OWN_SHOPS), without any request.
 
 That is thousands of requests, so results are cached in public/data/<cat>/offers.json and each run
 refreshes a budget per site: the cheapest listing per model and site, most-listed models first,
@@ -37,7 +37,10 @@ PAUSE = {"skroutz": (1.2, 2.5), "bestprice": (3.0, 5.0)}
 SHIPPING_WAITS = ()  # no retry: a blocked item page stayed blocked through 15 s and 45 s retries in every run (2026-12-07), and each retry cost ~65 s; the page is tried again next run
 MAX_AGE = timedelta(hours=36)
 PRICE_DRIFT = 0.01  # a cached total is reused while the listing price has moved less than 1%
-ESHOP_FREE_FROM = 90.0
+# (free from, standard fee below that, shop name), as each shop publishes them (read 2026-12-28): e-shop.gr outside remote areas
+# (3 € and the 0.50 € it adds to every order),
+# Plaisio inside its own delivery network. Both charge more for bulky orders, so a case below the limit stays unknown.
+OWN_SHOPS = {"eshop": (90.0, 3.5, "e-shop.gr"), "plaisio": (85.0, 3.0, None)}
 SAME_OFFER = 0.02  # the site's margin for "this total belongs to the listed price" (src/lib/data.ts)
 
 
@@ -103,6 +106,16 @@ def bestprice_offer(s, url: str, listed: float) -> dict | None:
 
 
 FETCHERS = {"skroutz": skroutz_offer, "bestprice": bestprice_offer}
+
+
+def own_shops(category: str, listings: list[dict]) -> None:
+    """Shipping of the shops that publish one price list: every category, no request."""
+    for l in listings:
+        if l["source"] not in OWN_SHOPS:
+            continue
+        free_from, fee, l["merchant"] = OWN_SHOPS[l["source"]]
+        l["shipping"] = 0.0 if l["price"] >= free_from else None if category == "case" else fee
+        l["total"] = None if l["shipping"] is None else round(l["price"] + l["shipping"], 2)
 
 
 def _fresh(entry: dict | None, listing: dict, now: datetime) -> bool:
@@ -179,12 +192,9 @@ def enrich(out_dir: Path, listings: list[dict], model_key) -> None:
     path.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     for l in listings:
-        l["shipping"] = l["total"] = l["merchant"] = None
-        if l["source"] == "eshop":
-            l["merchant"] = "e-shop.gr"
-            if l["price"] >= ESHOP_FREE_FROM:
-                l["shipping"], l["total"] = 0.0, l["price"]
-            continue
         entry = cache.get(l["id"])
+        # The list page itself said "free delivery" at this price (sources/skroutz.py): kept until the offers page says more.
+        free = l["source"] == "skroutz" and l.get("shipping") == 0 and l.get("total") == l["price"]
+        l["shipping"], l["total"], l["merchant"] = (0.0, l["price"], None) if free else (None, None, None)
         if _usable(entry, l) and entry.get("total") is not None:
             l["shipping"], l["total"], l["merchant"] = entry["shipping"], entry["total"], entry["merchant"]
