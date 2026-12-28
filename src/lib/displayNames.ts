@@ -110,7 +110,7 @@ function stated(m: Model, get: (l: Row) => string | undefined): string | undefin
   return all.size === 1 ? [...all][0] : undefined;
 }
 
-/** "#2" becomes the first difference all its siblings can be told by; at most one of them may state none. */
+/** "#2" becomes the first difference all its siblings state; failing that, the first where only one of them states none. */
 function tellApart(models: Model[]): void {
   const groups = new Map<string, Model[]>();
   for (const m of models) {
@@ -119,16 +119,18 @@ function tellApart(models: Model[]): void {
   }
   for (const group of groups.values()) {
     if (group.length < 2 || !group.some((m) => NUMBER.test(m.was))) continue;
-    for (const get of DIFFERENCES) {
+    // Judged by the names it gives: a value the name already has tells nothing apart.
+    const told = DIFFERENCES.map((get) => {
       const values = group.map((m) => stated(m, get));
-      if (new Set(values).size !== group.length) continue;
-      group.forEach((m, i) => {
+      const names = group.map((m, i) => {
         const base = m.name.replace(NUMBER, '');
         const v = values[i];
-        m.name = v && !form(base).includes(form(v)) ? `${base} ${v}` : base;
+        return v && !form(base).includes(form(v)) ? `${base} ${v}` : base;
       });
-      break;
-    }
+      return { values, names };
+    }).filter((t) => new Set(t.names.map(form)).size === group.length);
+    const best = told.find((t) => !t.values.includes(undefined)) ?? told[0];
+    if (best) group.forEach((m, i) => (m.name = best.names[i]));
   }
 }
 

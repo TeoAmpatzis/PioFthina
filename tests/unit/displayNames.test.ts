@@ -24,6 +24,14 @@ describe('names as shown (C2, C6, C12, B2)', () => {
     expect(shown('laptops', ls)).toEqual(['Lenovo E16 16GB IPS', 'Lenovo E16 16GB OLED', 'HP 4 G2i', 'HP 4 G2i GR keyboard']);
     expect(withDisplayNames('laptops', ls, key).map((l) => l.chip)).toEqual(ls.map((l) => l.chip)); // keys untouched
   });
+  it('a detail every sibling states wins over one only some state', () => {
+    const ls = [listing('Acer B 16GB', { panel: 'IPS', colour: 'black' }), listing('Acer B 16GB #2', { colour: 'silver' })];
+    expect(shown('laptops', ls)).toEqual(['Acer B 16GB Black', 'Acer B 16GB Silver']);
+  });
+  it('a code that differs only by a hyphen tells nothing apart', () => {
+    const ls = [listing('Apple NANO-TEXTURE', { code: 'NANO-TEXTURE' }), listing('Apple NANOTEXTURE #2', { code: 'NANOTEXTURE', panel: 'IPS' })];
+    expect(shown('monitor', ls)).toEqual(['Apple NANO-TEXTURE', 'Apple NANOTEXTURE IPS']);
+  });
   it('a number stays when nothing tells them apart, and goes when there is no sibling', () => {
     expect(shown('laptops', [listing('Acer A 16GB', { panel: 'IPS' }), listing('Acer A 16GB #2', { panel: 'IPS' })])).toEqual(['Acer A 16GB', 'Acer A 16GB #2']);
     expect(shown('headphones', [listing('JBL Zone #2')])).toEqual(['JBL Zone']);
