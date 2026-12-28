@@ -58,6 +58,8 @@ class IdentityTests(unittest.TestCase):
         ("Apple AirPods 4 with Active Noise Cancellation Earbud Λευκά", "Apple", "AirPods 4 ANC", "white"),
         ("Apple AirPods 4 (2024) Ακουστικά Bluetooth Earbud Ανθεκτικά στο Νερό", "Apple", "AirPods 4", None),
         ("Earfun Air Pro 4+ In-ear", "Earfun", "Air Pro 4 Plus", None),
+        ("Ακουστικά bluetooth MINGGE 910 4.1 ακουστικά bluetooth για το Samsung Iphone 7 Plus Αθλητικά", "Mingge", "910 4.1", None),
+        ("Logitech PlayGear Mod For Sony PSP Gaming Headset Over Ear Black", "Logitech", "PlayGear Mod For Sony PSP", "black"),
         ("Sony WH-CH520 Ασύρματα Bluetooth Ακουστικά On Ear Μαύρα", "Sony", "WH-CH520", "black"),
         ("Allocacoc Ακουστικά Ψείρες In Ear Earbeans Nano Μωβ", "Allocacoc", "Earbeans Nano", "purple"),
         ("4SMARTS TWS HEADSET SKYBUDS AIR WHITE", "4Smarts", "SKYBUDS AIR", "white"),
@@ -126,7 +128,7 @@ class RejectTests(unittest.TestCase):
             ("JBL Tune 500 Μεταχειρισμένα", "used"),
             ("ΑΝΤΑΛΛΑΚΤΙΚΟ ΚΑΛΩΔΙΟ ΑΚΟΥΣΤΙΚΩΝ AIAIAI C01", "accessory"),
             ("WHITE SHARK HEADSET CABLE 3,5MM X 2F.3PIN - 3,5MM M.4PIN 0,2M WS-354P-2X35", "accessory"),
-            ("Ακουστικά bluetooth MINGGE 910 για το Samsung Iphone 7 Plus Αθλητικά", "no-identity"),
+            ("Ακουστικά bluetooth για το Samsung Iphone 7 Plus Αθλητικά", "no-identity"),  # names the phone only
             ("NEDIS HPWD1100BK WIRED HEADPHONES, ON-EAR, FOLDABLE, 1.2 M ROUND CABLE, BLACK", None),
             ("SONORA HPTV-100 ΕΝΣΥΡΜΑΤΑ ON-EAR ΣΤΕΡΕΟΦΩΝΙΚΑ ΑΚΟΥΣΤΙΚΑ ΤΗΛΕΟΡΑΣΗΣ ΜΕ ΚΑΛΩΔΙΟ ΜΗΚΟΥΣ 6M", None),
         )

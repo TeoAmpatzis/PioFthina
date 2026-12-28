@@ -86,7 +86,6 @@ class RejectTests(unittest.TestCase):
         ("Razer Goliathus Chroma Medium Μεταχειρισμένο", "used"),
         ("Lazerbuilt - Squishmallows ασύρματο ποντίκι και mouse mat", "bundle"),
         ("Corsair Mouse Harpoon V2 Wireless", "not-mousepad"),
-        ("Μαξιλάρι Ποντικιού Apple Magic Mouse", "not-mousepad"),
         ("Logitech Spotlight 2 Presentation Remote Graphite", "not-mousepad"),
         ("Defender Motion Underfloor Mat Under Gaming Chair", "not-mousepad"),
     )
@@ -94,6 +93,7 @@ class RejectTests(unittest.TestCase):
         "Razer Pro Glide XXL", "Trust GXT 756 Glide Mouse Pad XL", "Cooler Master MP510 Glides Extended",
         "Spacer SP-PAD-GAME-B 900 X 300 X 3 Mm Natural Rubber Foam + Fabric Black",
         "Mouse Pad Minnie Mouse Large", "Mouse Pad Gel Wrist Rest Ugreen", "Mouse Pad Laptop Desk Mat 90x45 Καφέ",
+        "Μαξιλάρι Ποντικιού Apple Magic Mouse",  # a plain pad, shown with the mouse on it
         "Diablo Chairs Diablo X-forge 160x60 Protective Desk Mat",
         "Αντιολισθητικό Mousepad XL για το ποντίκι και το πληκτρολόγιο, 80x30 cm",
     )

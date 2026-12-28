@@ -52,7 +52,7 @@ SEEN_BRANDS = (
     "SAVIO", "Misde", "Rebel", "Lorgar", "Mibro", "EGOBOO", "Lenyes", "Fairphone", "Tonsil", "Abyss", "Kouvolsen", "Mad Catz",
     "Power Dynamics", "Manhattan", "Kaku", "BuddyPhones", "Hileo", "Intenso", "Mozos", "Lexon", "Aqirys", "Rampage",
     "Jazwares", "Somostel", "SmartSound", "KNG", "Neumann", "Onanoff", "Audio Master", "Avantone", "Spirit of Gamer",
-    "Inpods", "JH Audio", "Sonic Gear", "Crystal Audio", "Volte-Tel", "Zagg",
+    "Inpods", "JH Audio", "Sonic Gear", "Crystal Audio", "Volte-Tel", "Zagg", "Mingge",
 )
 _BRANDS = {v.casefold(): v for v in names.VENDORS}
 _BRANDS.update({v.casefold(): v for v in BRAND_LIST + SEEN_BRANDS})
@@ -282,11 +282,15 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None]:
     """(brand, model, colour, part number); brand 'Other' and an empty model when the title gives no identity."""
     text = _fold(names.prepare(html.unescape(title)))
     makers = list(BRAND_PATTERN.finditer(text))
+    device, cut = next(((i, f.start()) for i, m in enumerate(makers) if (f := FOR_DEVICE.search(text[:m.start()]))), (None, 0))
+    # A title that opens with its maker keeps the words after "for" ("Logitech Zone … for Microsoft Teams").
+    if device is not None and (device == 0 or makers[0].start() > 12):
+        text, makers = text[:cut], makers[:device]
     brands = {BRAND_NAMES[m.group().casefold()] for m in makers}
     # Several makers: only the one that opens the title is the maker ("Soundcore by Anker ...", "Logitech G Pro X");
     # a title that opens with a non-maker prefix ("Ακουστικά Sony MDRE9LP", "Headset H111 Logitech 981-000593") still
     # takes its first maker when only one maker is named.
-    if not makers or (len(brands) > 1 and makers[0].start() > 12) or FOR_DEVICE.search(text[:makers[0].start()]):
+    if not makers or (len(brands) > 1 and makers[0].start() > 12):
         return "Other", "", None, None
     brand = BRAND_NAMES[makers[0].group().casefold()]
     before, text = text[:makers[0].start()], text[makers[0].start():]

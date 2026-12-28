@@ -154,9 +154,8 @@ def rejection_reason(title: str) -> str | None:
     if re.search(r"(?<!\w)ποντικι(?!\w)|\b(?:wireless|optical|wired|bluetooth)\s+mouse\b|\bmouse\s+(?:wireless|yoga|bungee|holder|rest)\b", text) \
             and not re.search(PAD_FOLDED, text) or re.search(r"\b\d{3,5}\s*dpi\b", text):
         return "not-mousepad"
-    # With the pad words out, a "mouse" still in the title is a mouse ("Corsair Mouse Harpoon") or something for one ("Μαξιλάρι
-    # Ποντικιού Apple Magic Mouse"). "Mouse/Keyboard Pad" and the Disney mice are pads.
-    if re.search(r"(?<![\w-])mouse(?![\w-])", bare) and not re.search(r"minnie|mickey|keyboard|πληκτρολογι", bare):
+    # A title with a "mouse" and no pad word is a mouse ("Corsair Mouse Harpoon"); "Μαξιλάρι Ποντικιού Apple Magic Mouse" is a pad.
+    if re.search(r"(?<![\w-])mouse(?![\w-])", bare) and not re.search(PAD_FOLDED + r"|μαξιλαρι\s+ποντικι", text) and not re.search(r"minnie|mickey|keyboard|πληκτρολογι", bare):
         return "not-mousepad"
     return None
 

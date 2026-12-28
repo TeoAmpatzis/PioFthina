@@ -120,6 +120,9 @@ class OneCategory(unittest.TestCase):
             ("Noctua CPU Cooler NL-LC1-24 240mm", ("fan", "cooler"), ["cooler"]),
             ("Cooler Master Fan SickleFlow 120mm ARGB", ("fan", "cooler"), ["fan"]),
             ("Thermalright Peerless Assassin 120 SE", ("fan", "cooler"), ["fan", "cooler"]),  # the title does not say
+            ("CORSAIR Case Fan LX360 RGB iCUE Black", ("fan", "cooler"), ["fan"]),
+            ("Fazn Fan 120mm Black", ("fan", "cooler"), ["fan", "cooler"]),  # no model: no fan page takes it, so it stays a cooler
+            ("Lian Li UNI FAN TL - LCD FLEX Wireless Black", ("fan", "cooler"), ["fan", "cooler"]),  # no size
             ("Logitech Desk Mat Studio Rose", ("mouse", "mousepad"), ["mousepad"]),
             ("Razer Naga V3 Pro Wireless", ("mouse", "mousepad"), ["mouse"]),
             ("Logitech Wireless Presenter R400", ("mouse", "mousepad"), ["mouse", "mousepad"]),  # the title does not say
