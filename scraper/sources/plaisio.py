@@ -61,6 +61,7 @@ def split_title(cat: Category, title: str) -> tuple[str, str]:
 # Case fans and coolers, and mice and mouse pads, reach both categories of their pair: the title decides which one.
 COOLER_WORD = re.compile(r"\b(?:cooler(?!\s*master)|liquid|hydro|water|aio)\b", re.I)
 PAD_WORD = re.compile(r"mouse\s*pad|mousepad|mat\s*pad|desk\s*mat", re.I)
+FAN_WORD = re.compile(r"\bfans?\b|\bwings\b", re.I)
 MOUSE_WORD = re.compile(r"\bmouse\b|\bwireless\b(?!\s+charg)", re.I)  # "Razer Naga V3 Pro Wireless"
 
 
@@ -69,8 +70,8 @@ def elsewhere(cat: str, title: str) -> bool:
     A title that does not say stays in both."""
     if cat == "fan":
         return bool(COOLER_WORD.search(title))
-    if cat == "cooler":  # fans often lack the word "Fan": what the fan normalizer reads as one, with no cooler word
-        return not COOLER_WORD.search(title) and normalize_cooling.make_fan_listing(
+    if cat == "cooler":  # a bare size is not enough ("Peerless Assassin 120" is a cooler): the title must say fan
+        return bool(FAN_WORD.search(title)) and not COOLER_WORD.search(title) and normalize_cooling.make_fan_listing(
             source="plaisio", native_id="", title=title, url="", price=1.0, shop_count=None, scraped_at="") is not None
     if cat == "mouse":
         return bool(PAD_WORD.search(title))

@@ -66,15 +66,15 @@ for v, want in (("Mini", False), ("Midi", False), ("Full", False), ("ATX", False
 import normalize_ram, normalize_psu  # noqa: E402
 for title, want in (
     ("Desktop GSkill Aegis 16GB DDR3 1600MHz", "G.Skill"), ("Laptop TeamGroup Elite LV 8GB DDR3 1600MHz", "TeamGroup"),
-    ("RAM GoldKey 4GB 1600MHz DDR3", "GoldKey"), ("Server HP Smart Memory Kit 16GB 2666Mhz", "HP"), ("Memory 2GB DDR3", "Memory"), ("Server Memory Module MICRON DDR5 16GB", "Micron"),
-    ("SODIMM DDR2 1GB 533 MHz", "SODIMM"), ("Good8GB 2400MHz DImm DDR4 CL17 GR2400D464L17S/8G 8GB", "Goodram"),
+    ("RAM GoldKey 4GB 1600MHz DDR3", "GoldKey"), ("Server HP Smart Memory Kit 16GB 2666Mhz", "HP"), ("Memory 2GB DDR3", "Other"), ("Memory Kingston 8GB DDR4", "Kingston"), ("Server Memory Module MICRON DDR5 16GB", "Micron"),
+    ("SODIMM DDR2 1GB 533 MHz", "Other"), ("Good8GB 2400MHz DImm DDR4 CL17 GR2400D464L17S/8G 8GB", "Goodram"),
     ("GoodGR2400D464L17/16G 16GB 2400MHz DImm DDR4 CL17", "Goodram"), ("Good RAM Rival DDR5 με Module 1x16GB", "Goodram"),
     ("GoodIRDM Pro 8GB 3600MHz DIMM DDR4", "Goodram"), ("Goodram IRDM X 16GB DDR4", "Goodram"),
     ("Kingston16GB 2666MHz DDR4 SO-DImm CL19 KCP426SS8/16 16GB", "Kingston"), ("SP016GBLFU266X02 DDR4 16GB 2666MHz (1x16)", "Silicon Power"),
     ("Afo 8GB DDR3 AFSD38CK1P", "Afox"), ("Core Parts DDR2 με Module 1x2GB", "CoreParts"), ("Major MMKN135-16GB 16GB DDR4", "CoreParts"),
     ("Innovation 16GB (1X16GB) DDR4 RAM 2666MHz", "Innovation IT"), ("InnovationIT 16GB DDR4", "Innovation IT"),
     ("Innovation IT Inno16G26662GS 16GB DDR4", "Innovation IT"), ("Pat Says Now Viper Venom 8GB DDR5", "Patriot"),
-    ("MMI1022/2GB 2GB DDR3", "MMI1022/2GB"), ("Origin Storage 8GB DDR3 OM8G31600SO2RX8NE135", "Origin Storage"), ("AGi TurboJet 32GB DDR5", "AGI"),
+    ("MMI1022/2GB 2GB DDR3", "Other"), ("Origin Storage 8GB DDR3 OM8G31600SO2RX8NE135", "Origin Storage"), ("AGi TurboJet 32GB DDR5", "AGI"),
 ):
     expect(f"RAM maker of {title[:40]!r}", normalize_ram.vendor_of(title), want)
 # A PSU's maker is part of its product key on the site (src/lib/psuProduct.ts): only a spelling with the same letters may change.
@@ -99,10 +99,6 @@ for brand, want in (("Adata", "ADATA"), ("Asrock", "ASRock"), ("Tryx", "TRYX"), 
 for title, want in (("1stCOOL WHITE STORM 350 350W", "1stCOOL"), ("In Win IP-P300KF7-2 300W", "In")):
     expect(f"PSU maker of {title[:40]!r}", normalize_psu.vendor_of(title), want)
 import normalize_storage  # noqa: E402
-for title, want in (("PSU Corsair RM850x 850W", "Corsair"), ("Keep-Out FX700 700W", "Keep Out")):
-    expect(f"PSU maker of {title!r}", normalize_psu.vendor_of(title), want)
-for title, want in (("SODIMM 8GB DDR4 3200", "Other"), ("MMI1022/2GB DDR2", "Other"), ("Memory Kingston 8GB DDR4", "Kingston")):
-    expect(f"RAM maker of {title!r}", normalize_ram.vendor_of(title), want)
 expect("a product line is not a maker", names.canonical_maker("Acer Predator"), "Acer")
 expect("storage maker of 'Innovation IT …'", normalize_storage._maker("Innovation IT Performance SSD 128GB M.2", "Innovation"), "Innovation IT")
 

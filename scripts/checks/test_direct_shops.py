@@ -119,6 +119,7 @@ class OneCategory(unittest.TestCase):
             ("Be Quiet! Light Wings 140mm PWM Reverse Black", ("fan", "cooler"), ["fan"]),
             ("Noctua CPU Cooler NL-LC1-24 240mm", ("fan", "cooler"), ["cooler"]),
             ("Cooler Master Fan SickleFlow 120mm ARGB", ("fan", "cooler"), ["fan"]),
+            ("Thermalright Peerless Assassin 120 SE", ("fan", "cooler"), ["fan", "cooler"]),  # the title does not say
             ("Logitech Desk Mat Studio Rose", ("mouse", "mousepad"), ["mousepad"]),
             ("Razer Naga V3 Pro Wireless", ("mouse", "mousepad"), ["mouse"]),
             ("Logitech Wireless Presenter R400", ("mouse", "mousepad"), ["mouse", "mousepad"]),  # the title does not say

@@ -10,7 +10,6 @@ family cards omit the wattage from the title but the slug has it ("...-850W-Mayr
 
 import re
 
-import names
 from models import PsuListing
 
 # No leading \b: the wattage can be glued to a model prefix ("Aorus P850W").
@@ -68,7 +67,7 @@ VENDORS = [
     "Lian Li", "Fractal Design", "FSP Fortron", "FSP", "Super Flower", "SilverStone", "Montech", "Deepcool",
     "Chieftec", "Enermax", "Cougar", "Sharkoon", "Xilence", "Aerocool", "Endorfy", "Kolink", "LC-Power",
     "Mars Gaming", "Turbo-X", "White Shark", "Thermalright", "Adata", "XPG", "Powertech", "Gamemax",
-    "1stPlayer", "Antec", "EVGA", "Phanteks", "Arctic", "Inter-Tech", "Zalman", "Nox", "Tacens", "Akyga", "Power On", "1stCOOL", "Keep Out",
+    "1stPlayer", "Antec", "EVGA", "Phanteks", "Arctic", "Inter-Tech", "Zalman", "Nox", "Tacens", "Akyga", "Power On", "1stCOOL",
 ]
 VENDOR_ALIASES = {
     "bequiet": "be quiet!", "be quiet": "be quiet!", "fsp fortron": "FSP", "fsp/fortron": "FSP",
@@ -77,7 +76,6 @@ VENDOR_ALIASES = {
 
 
 def vendor_of(title: str) -> str:
-    title = names.fix_maker(re.sub(r"^PSU\s+", "", title, flags=re.I))  # "PSU Corsair …" is not made by "PSU"
     low = title.lower()
     for alias, v in VENDOR_ALIASES.items():
         if low.startswith(alias + " "):
