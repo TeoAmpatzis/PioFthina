@@ -1,10 +1,13 @@
 // The guide's amounts for one part (D19), written into /data/builder/index.json at build time from the day's prices, so
-// they follow the market: 10%, 25%, 50% and 75% of the offers worth proposing, rounded up.
+// they follow the market: 10%, 25%, 50% and 75% of the offers worth proposing, rounded up (cheap accessories: 25% to 90%).
 import type { BaseListing, Category, CpuListing, GpuListing, MoboListing, PsuListing, RamListing, StorageListing } from '../types';
 import { CPU_RULES, GPU_RULES, MOBO_RULES, PSU_RULES, RAM_RULES } from './categoryRules';
 import { FIT, GUIDE_PARTS, isFitPart, type GuidePart } from './guideAddress';
 
 const STEPS = [0.1, 0.25, 0.5, 0.75];
+/** Where thousands of offers cost a few euros: the lowest tenth of the mice is under 5 €. */
+const HIGHER = [0.25, 0.5, 0.75, 0.9];
+const CHEAP = new Set<GuidePart>(['fan', 'mouse', 'headphones', 'mousepad']);
 
 /** Which offers count: not the parts for servers and laptops, nor sizes nobody would buy today (they pulled the amounts down). */
 const WORTH: Partial<Record<GuidePart, (l: never) => boolean>> = {
@@ -24,11 +27,11 @@ const roundUp = (p: number) => {
 };
 
 /** Four rising amounts of some prices, or null when they are too few or too alike. */
-export function amountsOf(prices: number[]): number[] | null {
+export function amountsOf(prices: number[], steps = STEPS): number[] | null {
   const sorted = [...prices].sort((a, b) => a - b);
   if (sorted.length < 10) return null;
-  const out = [...new Set(STEPS.map((q) => roundUp(sorted[Math.floor(q * (sorted.length - 1))])))];
-  return out.length === STEPS.length ? out : null;
+  const out = [...new Set(steps.map((q) => roundUp(sorted[Math.floor(q * (sorted.length - 1))])))];
+  return out.length === steps.length ? out : null;
 }
 
 /** Per part ("ram") and per thing it must match ("ram:ddr5"); a missing key leaves the guide's own fixed amounts. */
@@ -44,7 +47,7 @@ export function partBudgets(all: Partial<Record<Category, { listings: BaseListin
         const k = model ? model(l) : l.id;
         lows.set(k, Math.min(lows.get(k) ?? Infinity, l.price));
       }
-      const amounts = amountsOf([...lows.values()]);
+      const amounts = amountsOf([...lows.values()], CHEAP.has(part) ? HIGHER : STEPS);
       if (amounts) out[key] = amounts;
     };
     put(part, listings);

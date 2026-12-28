@@ -34,7 +34,7 @@ const T_SERIES = intelCompare('230577,96140,230579');
 const NO_TURBO = intelCompare('219435,96163');
 /** 8th to 11th generation: Intel's page has one power row, "TDP" (its base figure), and no maximum. Core i3-10105 not read (the page showed no product). */
 const OLD_A = { ...intelCompare('199271,199311,199283,203473'), checked: '2026-12-28' };
-const OLD_B = { ...intelCompare('212277,134898,129939,134870'), checked: '2026-12-28' };
+const OLD_B = { ...intelCompare('203474,212277,134898,129939,134870'), checked: '2026-12-28' };
 const P300 = { source: 'https://www.intel.com/content/www/us/en/products/sku/236846/intel-processor-300-6m-cache-up-to-3-90-ghz/specifications.html', checked: '2026-12-27' };
 const AMD_TABLE = 'https://www.amd.com/en/products/specifications/processors.html';
 export const CPU_POWER: CpuPowerRow[] = [

@@ -186,6 +186,8 @@ describe('D19: one part, amounts from the day’s prices', () => {
     Array.from({ length: n }, (_, i) => ({ id: `${type}${capacity}-${i}`, chip: type, type, capacity, formFactor: 'Desktop', price: from + i * 20 }));
   it('four rising amounts; too few prices or all alike give none', () => {
     expect(amountsOf(Array.from({ length: 101 }, (_, i) => 100 + i * 10))).toEqual([200, 350, 600, 850]);
+    const mice = Array.from({ length: 101 }, (_, i) => ({ id: `m${i}`, price: 100 + i * 10 }));
+    expect(partBudgets({ mouse: { listings: mice as never } }).mouse).toEqual([350, 600, 850, 1000]); // cheap accessories start higher
     expect(amountsOf([100, 200, 300])).toBeNull();
     expect(amountsOf(Array(50).fill(80))).toBeNull();
   });
