@@ -166,9 +166,16 @@ export function psuPower(key: string): PsuPower {
   return { kind, text: TEXT[kind] };
 }
 
+/** What the site says about the power of a listing (or a model by its cheapest one): the shops' disagreement (derive.withLowestWatts) first. */
+export const psuPowerText = (key: string, l: { lowestW?: number | null } | undefined): Text =>
+  l?.lowestW == null ? psuPower(key).text : {
+    el: `Οι πηγές διαφωνούν για την ισχύ του. Υπολογίζουμε με τη μικρότερη, ${l.lowestW} W`,
+    en: `The sources disagree about its power. We count the lowest figure, ${l.lowestW} W`,
+  };
+
 /** Never proposed (KNOWN). It stays listed and selectable. */
 export const blockedPsu = (key: string): boolean => psuPower(key).kind === 'known';
 
-/** The watts to set against a need: the maker's where the shop's are wrong (`ratedW`, attached by derive); null = not known. */
-export const realWatts = (l: { watts: number; ratedW?: number | 'unknown' | null } | undefined): number | null =>
-  !l || l.ratedW === 'unknown' ? null : (l.ratedW ?? l.watts);
+/** The watts to set against a need: the maker's where the shop's are wrong (`ratedW`), the fewest where shops disagree (`lowestW`), both attached by derive; null = not known. */
+export const realWatts = (l: { watts: number; ratedW?: number | 'unknown' | null; lowestW?: number | null } | undefined): number | null =>
+  !l || l.ratedW === 'unknown' ? null : (l.ratedW ?? l.lowestW ?? l.watts);

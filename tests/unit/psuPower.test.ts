@@ -1,7 +1,7 @@
 // What the site says about a power supply's wattage (docs/qa/psu-series-proposal.md, owner 2026-12-26).
 import { describe, expect, it } from 'vitest';
 import { tr } from '../../src/lib/i18n';
-import { blockedPsu, psuPower, realWatts } from '../../src/lib/psuPower';
+import { blockedPsu, psuPower, psuPowerText, realWatts } from '../../src/lib/psuPower';
 import { partOf } from '../../src/lib/builderEngine';
 import { slotModels } from '../../src/lib/builderData';
 import { withMakerTables } from '../../src/lib/derive';
@@ -29,6 +29,23 @@ describe('psuPower', () => {
     expect(toPart('psu', model).fields.ratedW).toBe(ratedW);
     expect(partOf('psu', model as never).fields.ratedW).toBe(ratedW);
     expect(realWatts(model.cheapest)).toBe(ratedW === 'unknown' ? null : (ratedW ?? watts));
+  });
+  // Titles as the shops write them (public/data/psu/latest.json, 2026-12-28).
+  it('shops that state different watts for one model: the fewest count, on the listing that claims more', () => {
+    const l = (source: string, title: string, brand: string, watts: number) => ({ id: `${source}:${title}`, source, title, brand, watts, efficiency: 'Gold', formFactor: 'ATX', chip: '', price: 50 });
+    const lowest = (...ls: ReturnType<typeof l>[]) => (withMakerTables('psu', { updatedAt: '', sources: {}, listings: ls } as unknown as Latest).listings as PsuListing[]).map((x) => x.lowestW ?? null);
+    expect(lowest(l('bestprice', 'Corsair RMe Series RM850e 1000W', 'Corsair', 1000), l('shopflix', 'Corsair RM850e 850W Black', 'Corsair', 850))).toEqual([850, null]);
+    // A series sold at several wattages, a year in the name, one shop with two versions: no disagreement.
+    expect(lowest(l('bestprice', 'FSP Vita GM 850W', 'FSP', 850), l('shopflix', 'FSP Vita GM 750W', 'FSP', 750))).toEqual([null, null]);
+    expect(lowest(l('bestprice', 'Seasonic Focus GX 2024 1000W', 'Seasonic', 1000), l('shopflix', 'Seasonic Focus GX 2024 750W', 'Seasonic', 750))).toEqual([null, null]);
+    expect(lowest(l('skroutz', 'GameMax RGB-750 PRO 700W', 'GameMax', 700), l('skroutz', 'GameMax RGB-750 PRO ATX3 750W', 'GameMax', 750))).toEqual([null, null]);
+    // Watts read from the page address, not the title, are no statement about this model.
+    expect(lowest(l('skroutz', 'MSI MAG A650BNL Full Wired', 'MSI', 550), l('bestprice', 'MSI MAG A650BNL 650W', 'MSI', 650))).toEqual([null, null]);
+    // The maker's own figure wins.
+    expect(lowest(l('skroutz', 'Lian Li EG1200 1200W', 'Lian Li', 1200), l('shopflix', 'Lian Li EG1200 1000W', 'Lian Li', 1000))).toEqual([null, null]);
+    expect(realWatts({ watts: 1000, lowestW: 850 })).toBe(850);
+    expect(tr('el', psuPowerText('corsair|rm850e|1000|ATX|Gold', { lowestW: 850 }))).toContain('Οι πηγές διαφωνούν');
+    expect(psuPowerText('corsair|rm850e|850|ATX|Gold', {})).toBe(psuPower('corsair|rm850e|850|ATX|Gold').text);
   });
   it.each([
     ['bequiet|system11|650|ATX|Bronze', 'rated'],

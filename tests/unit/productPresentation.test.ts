@@ -53,6 +53,8 @@ describe('product evidence presentation', () => {
     expect(high.header).toContain('Unusually high price');
     expect(high.header).not.toContain('data-usual');
     expect(high.history).toContain('€940.00'); // the usual price figure stays
+    expect(page({ ...listing, lowRef: 9000 }).header).toMatch(/data-low.*Unusual price, check the shop.*€9,000\.00/);
+    for (const html of Object.values(page({ ...listing, lowRef: 9000 }))) expect(html).not.toMatch(/(below|above|at) the usual price\b(?! \(about)/i);
     // "above" agrees with the mark: it stays everywhere
     for (const html of Object.values(page({ ...listing, price: 1034, highRef: 200 }))) expect(html).toContain('10% above the usual price');
   });
@@ -65,6 +67,7 @@ describe('product evidence presentation', () => {
       return renderToStaticMarkup(createElement(ProductHeader, { cfg: c, model: groupModels([ownTotal(l)], c)[0], entry, photo: false, head: headlinePrice([l])!, crumbs: null }));
     };
     expect(psu({ ratedW: 300 })).toMatch(/data-psu-power[^>]*>The manufacturer states a rated power of 300 W/);
+    expect(psu({ lowestW: 500 })).toMatch(/data-psu-power[^>]*>The sources disagree about its power\. We count the lowest figure, 500 W/);
     expect(psu({ title: 'Corsair CX600 600W 80 Plus Bronze', brand: 'Corsair' })).not.toContain('data-psu-power');
   });
 

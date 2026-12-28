@@ -286,6 +286,14 @@ describe("rule 14: PSU vs the maker figure and the whole-build estimate (owner's
     expect(message.en).toContain(`stated by the power supply's manufacturer (the shop says ${formula + 200} W)`);
     expect(message.en).not.toMatch(GREEK);
   });
+  it('shops that disagree: the fewest watts are checked, and the message does not call them the maker\'s (lowestW)', () => {
+    const parts = [...base(2000).slice(0, -1), psu(formula + 200, { lowestW: maker - 50 })];
+    expect(status(14, parts)).toBe('error');
+    const { message } = ruleResult(evaluate(parts), 14)!;
+    expect(message.el).toContain(`αυτό το κατάστημα γράφει ${formula + 200} W`);
+    expect(message.en).toContain(`we count the lowest, ${maker - 50} W`);
+    expect(message.en).not.toContain("stated by the power supply's manufacturer");
+  });
   it('the same figure as the shop\'s: no "the shop says"', () => {
     const { message } = ruleResult(evaluate([...base(2000).slice(0, -1), psu(500, { ratedW: 500 })]), 14)!;
     expect(message.en).toContain("stated by the power supply's manufacturer.");

@@ -90,5 +90,9 @@ export function medianSummary(points: readonly (DailyLow & { i?: 1 })[], cheapes
   return { kind: 'ok', dir, pct, median, price: price.min };
 }
 
-/** A product marked unusually high (`highRef`) after 30 dearer days: "below the usual price" would contradict the mark, so nobody says it. */
-export const contradictsHigh = (s: MedianSummary, cheapest?: { highRef?: number | null }): boolean => s.kind === 'ok' && s.dir === 'below' && cheapest?.highRef != null;
+/**
+ * The marks compare with the whole history, this summary with 30 days. After 30 dearer days "below the usual price" would
+ * contradict "unusually high" (`highRef`); beside an unusually low price (`lowRef`), whose own days fill the 30, nothing is said.
+ */
+export const contradictsMark = (s: MedianSummary, cheapest?: { highRef?: number | null; lowRef?: number | null }): boolean =>
+  s.kind === 'ok' && (cheapest?.lowRef != null || (s.dir === 'below' && cheapest?.highRef != null));

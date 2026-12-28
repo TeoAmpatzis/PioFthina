@@ -46,7 +46,7 @@ import { tierOf } from '../engine/data/tiers';
 import { specsOf } from '../ui/specs';
 import { CATEGORIES, CATEGORY_IDS, type CategoryConfig } from './categories';
 import { psuPower } from './psuPower';
-import { psuBaseKey, psuProductKey, psuRowKey } from './psuProduct';
+import { psuBaseKey, psuProductKey, psuRowKey, titleStatesWatts } from './psuProduct';
 import { OTHER, storageType } from './categoryRules';
 import { boxCooler } from '../engine/data/cpuBox';
 import { casePsu } from '../engine/data/casePsu';
@@ -64,7 +64,7 @@ import { groupModels, mostCommon, saleOf, type Model } from './data';
 import { MODEL_CHUNKS, modelChunkOf } from './modelData';
 import { slotOf, toPart } from './pick';
 import { REGISTRY } from './registry';
-import { AGREE } from './sanity';
+import { ABOUT } from './sanity';
 import { modelSlug, nameSlug, slugLookup } from './slug';
 import { visibleName } from './titles';
 import { partBudgets } from './partBudgets';
@@ -166,14 +166,14 @@ export function withCurrentToday<L extends { price: number; source: string }>(hi
 
 /**
  * The past daily lows that a listing now judged suspect (`lows`, sanity.ts rule 'low') set itself: marked `g: 1`, so no
- * low, usual price or deal reads them while the chart still draws them, hollow. The same source's own points within AGREE.
+ * low, usual price or deal reads them while the chart still draws them, hollow. The same source's own points within ABOUT.
  * shortcut: judged by today's price, so a suspect offer whose price moved more than that keeps its older points.
  */
 export function withSuspectLows<L extends { price: number; source: string }>(history: History, lows: L[], modelKey: (l: L) => string): History {
   const out: History = { ...history };
   for (const l of lows) {
     const k = modelKey(l);
-    if (out[k]) out[k] = out[k].map((p) => (!p.i && p.source === l.source && Math.abs(p.min - l.price) <= l.price * AGREE ? { ...p, g: 1 as const } : p));
+    if (out[k]) out[k] = out[k].map((p) => (!p.i && p.source === l.source && Math.abs(p.min - l.price) <= l.price * ABOUT ? { ...p, g: 1 as const } : p));
   }
   return out;
 }
@@ -391,13 +391,38 @@ export function withPsuProducts(latest: Latest): Latest {
   };
   return {
     ...latest,
-    listings: listings.map((l) => {
+    listings: withLowestWatts(listings.map((l) => {
       const eff = l.efficiency ? null : attach(psuBaseKey(l));
       const own = eff ? { ...l, productEfficiency: eff } : l;
       const { watts } = psuPower(psuProductKey(own));
       return watts === undefined ? own : { ...own, ratedW: watts ?? 'unknown' };
-    }) as Latest['listings'],
+    })) as Latest['listings'],
   };
+}
+
+/**
+ * Shops that disagree on one model's watts: a listing that claims more than another shop's title gets `lowestW`, the
+ * fewest stated. Most series are sold at several wattages, so only a name that carries one of the stated wattages
+ * ("RM850e" at 850 and 1000 W) is one size. The maker's figure (psuPower) wins where we have it.
+ */
+function withLowestWatts(listings: PsuListing[]): PsuListing[] {
+  const series = (l: PsuListing) => {
+    const [maker, name] = psuBaseKey(l).split('|');
+    return name ? `${maker}|${name}` : null;
+  };
+  const stated = new Map<string, PsuListing[]>();
+  for (const l of listings) {
+    const k = series(l);
+    if (k && titleStatesWatts(l)) stated.set(k, [...(stated.get(k) ?? []), l]);
+  }
+  return listings.map((l) => {
+    const k = series(l);
+    const all = (k && stated.get(k)) || [];
+    if (!all.some((o) => k!.split('|')[1].match(/\d+/g)?.includes(String(o.watts)))) return l;
+    const lowest = Math.min(...all.map((o) => o.watts));
+    const disputed = l.watts > lowest && all.some((o) => o.watts === lowest && o.source !== l.source) && psuPower(psuProductKey(l)).kind === 'unchecked';
+    return disputed ? { ...l, lowestW: lowest } : l;
+  });
 }
 
 export const detailFile = (latest: Latest): Record<string, string> =>
@@ -498,8 +523,9 @@ export function builderFiles(all: Partial<Record<Category, Latest>>, builtAt: st
   };
   // Rule 6 estimates: fitContext over the offered cards (the gpu step file's rows; the browser reads them from the index).
   const chipLengths = Object.fromEntries(fitContext(offeredGpus).chips);
-  // The automatic builds and each use's cheapest build (task 10), from the step files' rows grouped as the browser does.
-  const rowModels = Object.fromEntries(SLOTS.map((s) => [s, slotModels(s, fromColumns(slots[s]) as never[])])) as unknown as AutoModels;
+  // The automatic builds and each use's cheapest build (task 10), from the step files' rows grouped as the browser does,
+  // without the unusually low prices (lowRef).
+  const rowModels = Object.fromEntries(SLOTS.map((s) => [s, slotModels(s, fromColumns(slots[s]) as never[]).filter((m) => m.cheapest.lowRef == null)])) as unknown as AutoModels;
   const { file: auto, minimum } = autoFiles(rowModels, builtAt, { chipLengths });
   return { index: { v: 2, builtAt, slots: counts, chipLengths, minimum, coverage, partBudgets: partBudgets(all) }, slots, extras, auto };
 }
@@ -724,7 +750,8 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
   for (const arr of families.values()) arr.sort((a, b) => a.fam!.order - b.fam!.order || a.price - b.price || byKey(a, b));
   // The alternatives' pool (lib/alternatives.ts): the "same kind" bucket where the category has one (an unknown
   // socket / size has none), else the same segment and kind.
-  const pools = bucketsOf((it) => (cheaperKind ? it.cheaperBucket : it.valueBucket));
+  // An unusually low price (lowRef) is nobody's cheaper alternative.
+  const pools = bucketsOf((it) => (it.m.cheapest.lowRef != null ? null : cheaperKind ? it.cheaperBucket : it.valueBucket));
 
   const alternative = (kind: AltKind, o: Item): ModelEntry['alternatives'][number] => {
     const spec = altSpec(cat, o.m.listings);

@@ -2,7 +2,7 @@
 // of the 30 days before today, with enough history and at least two shops; "lowest" is strictly under every earlier
 // low and at least 3% under that reference. A shop's own claim, a flat price, a one-day spike never make one.
 import { describe, expect, it } from 'vitest';
-import { DEAL_THRESHOLD, LOWEST_MARGIN, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS, dealOf, dealSince, lowestOf, withDeals } from '../../src/lib/deals';
+import { DEAL_THRESHOLD, LOWEST_MARGIN, MIN_POINTS, MIN_SHOPS, REFERENCE_DAYS, dealOf, dealSince, lowestOf, oddAgainstPast, withDeals } from '../../src/lib/deals';
 import { aloneOf, saleOf } from '../../src/lib/data';
 import type { BaseListing } from '../../src/types';
 
@@ -123,6 +123,28 @@ describe('withDeals: one offer at the price, and a price far above the usual one
     expect(run([300.01, 400]).map((l) => l.highRef)).toEqual([100, 100]);
     expect(run([300, 400])[0].highRef).toBeUndefined();
     expect(run([500], series(MIN_POINTS - 1, () => 100))[0].highRef).toBeUndefined(); // too little history to say
+  });
+
+  it('marks a price under a quarter of the usual one that nothing confirms: no deal, no low', () => {
+    const [lone] = run([24]);
+    expect(lone).toMatchObject({ lowRef: 100 });
+    expect(lone).not.toHaveProperty('lowestSince');
+    expect(run([25])[0].lowRef).toBeUndefined();
+    expect(run([24, 25])[0].lowRef).toBeUndefined(); // a second source agrees
+    expect(run([24, 40]).map((l) => l.lowRef)).toEqual([100, undefined]);
+    expect(run([24, 90, 95, 100])[0].lowRef).toBeUndefined(); // enough listings for sanity.ts to judge it by
+    expect(run([24], series(MIN_POINTS - 1, () => 100))[0].lowRef).toBeUndefined();
+  });
+
+  it('a price the model stood at for MIN_POINTS days is not odd; for a low one only another source\'s days count', () => {
+    const past = (days: number, min: number, source: string) => series(60, (age) => (age <= days ? min : 100)).map((p) => ({ ...p, source: p.min === min ? source : 'skroutz' }));
+    const odd = (points: Parameters<typeof oddAgainstPast>[0], price: number) => oddAgainstPast(points, { source: 'shopflix', price }, TODAY);
+    expect(odd(past(20, 20, 'shopflix'), 20)).toBe('low');
+    expect(odd(past(20, 20, 'bestprice'), 20)).toBeNull();
+    expect(odd(past(MIN_POINTS - 1, 20, 'bestprice'), 20)).toBe('low');
+    expect(odd(past(20, 900, 'shopflix'), 900)).toBeNull();
+    expect(odd(past(MIN_POINTS - 1, 900, 'shopflix'), 900)).toBe('high');
+    expect(odd(series(MIN_POINTS - 1, () => 100), 900)).toBeNull();
   });
 
   it('a price far above usual stays marked when the last 30 days were dearer still: no deal, no low', () => {

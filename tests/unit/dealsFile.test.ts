@@ -39,6 +39,10 @@ describe('deals.json rows (dealRows)', () => {
     expect(row).toMatchObject({ kind: 'declared', pct: 10, low: false, sources: 1, source: 'bestprice', shops: 3 });
   });
 
+  it('an unusually low price (lowRef) gives no row, whatever drop its shop declares', () => {
+    expect(dealRows(chunks({ ...entry, listings: [{ ...listing, drop: 10, lowRef: 400 } as BaseListing] }), at)).toEqual([]);
+  });
+
   it('a drop only on a dearer offer gives no row', () => {
     const dearer = { ...listing, id: 'shopflix:1', source: 'shopflix', price: 95, drop: 15 } as BaseListing;
     expect(dealRows(chunks({ ...entry, listings: [listing, dearer] }), at)).toEqual([]);

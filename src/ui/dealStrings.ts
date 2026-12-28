@@ -42,4 +42,8 @@ export const DEAL = {
     el: 'Πολύ πάνω από τη συνηθισμένη τιμή (περίπου {price}). Έλεγξε την προσφορά πριν αγοράσεις.',
     en: 'Far above the usual price (about {price}). Check the offer before buying.',
   },
+  lowNote: {
+    el: 'Πολύ κάτω από τη συνηθισμένη τιμή (περίπου {price}). Έλεγξε την προσφορά πριν αγοράσεις.',
+    en: 'Far below the usual price (about {price}). Check the offer before buying.',
+  },
 } satisfies Record<string, Text>;

@@ -4,7 +4,7 @@
 
 import { useEffect, useState } from 'react';
 import { ArrowLeftRight, ExternalLink, Plus, RotateCw, X } from 'lucide-react';
-import type { Category, StorageListing } from '../../types';
+import type { Category, PsuListing, StorageListing } from '../../types';
 import { CATEGORIES } from '../../lib/categories';
 import { formatPrice } from '../../lib/data';
 import { SLOTS, type Slot } from '../../lib/builderData';
@@ -26,7 +26,7 @@ import { UI } from '../../ui/strings';
 import { BUILDER as B } from '../../ui/builderStrings';
 import { retryOrReload } from '../../lib/builderIndex';
 import { lineNotice, lineTitle } from '../../lib/copyList';
-import { psuPower } from '../../lib/psuPower';
+import { psuPowerText } from '../../lib/psuPower';
 
 /** A line of the list: a slot, or the second drive (chosen from the storage step's parts). */
 type Line = Slot | 'storage2';
@@ -107,7 +107,7 @@ export default function PartList({ state, openLine, setOpen }: { state: BuilderS
                       ) : slot !== 'psu' && (
                         <div className="builder-part-spec truncate text-xs text-muted" title={specLine(slot, display!, lang)}>{specLine(slot, display!, lang)}</div>
                       )}
-                      {slot === 'psu' && <div className="min-h-10 text-xs text-muted" data-psu-power>{t(psuPower(m.key).text)}</div>}
+                      {slot === 'psu' && <div className="min-h-10 text-xs text-muted" data-psu-power>{t(psuPowerText(m.key, m.cheapest as PsuListing))}</div>}
                       <div className="builder-part-fit">
                         <FitBadge rating={ratingOf(findings, line === 'storage2' ? `${m.key}#2` : m.key, state.parts)} lang={lang} />
                       </div>

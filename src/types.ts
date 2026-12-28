@@ -30,6 +30,7 @@ export interface BaseListing {
   dealRef?: number | null; // that typical price (median of the daily lows of the 30 days before the build)
   dealAlone?: boolean | null; // the deal is one offer's alone: shown, not Confirmed (lib/deals.ts NEXT_OFFER_MAX)
   highRef?: number | null; // the usual price, only when today's cheapest is far above it (lib/deals.ts USUAL_HIGH)
+  lowRef?: number | null; // the usual price, only on a listing far below it that the model's few other listings do not confirm (lib/deals.ts)
   lowestSince?: string | null; // the model is at its lowest price in all the history since this day
   img?: string | null; // builder step file rows only: the model's stored photo ("<cat>/<id>")
   ship?: number | null; // builder step file rows only (task 7): the row's shipping (0 = free), null = not known
@@ -242,6 +243,8 @@ export interface PsuListing extends BaseListing {
   // Build time (derive.withPsuProducts): the maker's watts where the shop's are known to be wrong (lib/psuPower);
   // 'unknown' = mislabelled and no maker figure. Absent = nothing against the shop's figure.
   ratedW?: number | 'unknown';
+  // Build time (derive.withLowestWatts): another shop states fewer watts for the same model, and these are the fewest.
+  lowestW?: number | null;
 }
 
 export interface CaseListing extends BaseListing {

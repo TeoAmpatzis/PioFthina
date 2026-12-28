@@ -21,7 +21,7 @@ import type { Plugin } from 'vite';
 import type { AliasFile, Category, DealsFile, History, Imported, Latest, Manifest, ModelChunk } from './src/types';
 import { CATEGORIES, CATEGORY_IDS } from './src/lib/categories';
 import { listingKey, suspectListings, type Suspect } from './src/lib/sanity';
-import { withDeals } from './src/lib/deals';
+import { oddAgainstPast, withDeals } from './src/lib/deals';
 import { VALIDATION_MODE, validateLatest } from './src/data/validate';
 import { conflicts } from './src/data/validate/conflicts';
 import { compatFiles } from './src/lib/compatBuild';
@@ -192,8 +192,8 @@ export function derive(
     const withMakers = withMakerTables(cat, c.latest);
     // A price far from the other listings of its own model is a probable wrong price (design WS1): out of `clean`, so it
     // cannot set a model's cheapest price, its ranking or a builder pick. The product page shows it apart, marked.
-    // One of a model with no other listing left has no page to show it: only in the report.
-    const suspects = suspectListings(withMakers.listings, (l) => (CATEGORIES[cat].modelKey as (x: typeof l) => string)(l), cat !== 'ram' && cat !== 'psu');
+    const suspects = suspectListings(withMakers.listings, (l) => (CATEGORIES[cat].modelKey as (x: typeof l) => string)(l), cat !== 'ram' && cat !== 'psu',
+      (k, l) => oddAgainstPast(input.history[k], l, builtAt.slice(0, 10)));
     if (suspects.size) suspectReport[cat] = [...suspects.values()];
     suspectTotal += suspects.size;
     listingTotal += withMakers.listings.length;

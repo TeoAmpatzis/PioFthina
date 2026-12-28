@@ -133,6 +133,9 @@ export function psuBaseKey(l: PsuTitle): string {
   return series ? `${alnum(psuMaker(l))}|${series}|${l.watts}|${l.formFactor}` : `id:${l.id}`;
 }
 
+/** The title itself writes the watts: the scraper reads missing ones from the page address, which can name another model. */
+export const titleStatesWatts = (l: Pick<PsuTitle, 'title' | 'watts'>): boolean => [...l.title.matchAll(WATTS)].some((m) => Number(m[2]) === l.watts);
+
 /**
  * The builder's key of a power supply: its base key + its efficiency ("corsair|rm850e|850|ATX|Gold"; "?" = not stated
  * and not attached), since one series is sold at two efficiencies under one name (Asus Prime 750W Bronze and Gold, the

@@ -14,8 +14,8 @@ import { T, tr, useLang } from '../../lib/i18n';
 import { formatPrice } from '../../lib/format';
 import { productImage } from '../../lib/images';
 import type { Headline } from '../../lib/priceHeadline';
-import { contradictsHigh, MEDIAN_DAYS, medianSummary } from '../../lib/priceSummary';
-import { psuPower } from '../../lib/psuPower';
+import { contradictsMark, MEDIAN_DAYS, medianSummary } from '../../lib/priceSummary';
+import { psuPowerText } from '../../lib/psuPower';
 import { psuProductKey } from '../../lib/psuProduct';
 import { visibleName } from '../../lib/titles';
 import type { BaseListing, GpuListing, ModelEntry, PsuListing } from '../../types';
@@ -85,7 +85,7 @@ export function ProductHeader({
   // number), else the history's (same window, lib/priceSummary).
   const usual = useMemo(() => {
     const s = medianSummary(entry.history, model.cheapest);
-    return s.kind === 'ok' && !contradictsHigh(s, model.cheapest) ? s : null;
+    return s.kind === 'ok' && !contradictsMark(s, model.cheapest) ? s : null;
   }, [entry, model]);
   // «New in our list» only when the history really is young (under 30 days); an older model that just lacks 10 daily prices
   // in the window gets no pill rather than a false "new".
@@ -181,12 +181,17 @@ export function ProductHeader({
                   <div data-lowest>
                     <PriceBlock headline={head} dealPct={sale?.pct ?? null} size="lg" />
                   </div>
-                  {cat === 'psu' && (l as PsuListing).ratedW != null && (
-                    <p className="text-sm text-muted" data-psu-power>{tr(lang, psuPower(psuProductKey(l as PsuListing)).text)}</p>
+                  {cat === 'psu' && ((l as PsuListing).ratedW != null || (l as PsuListing).lowestW != null) && (
+                    <p className="text-sm text-muted" data-psu-power>{tr(lang, psuPowerText(psuProductKey(l as PsuListing), l as PsuListing))}</p>
                   )}
                   {model.cheapest.highRef != null && (
                     <p data-high className="text-sm text-muted">
                       <Badge tone="warning">{tr(lang, DEAL.high)}</Badge> {tr(lang, DEAL.highNote).replace('{price}', formatPrice(model.cheapest.highRef, lang))}
+                    </p>
+                  )}
+                  {l.lowRef != null && (
+                    <p data-low className="text-sm text-muted">
+                      <Badge tone="warning">{tr(lang, DEAL.unusual)}</Badge> {tr(lang, DEAL.lowNote).replace('{price}', formatPrice(l.lowRef, lang))}
                     </p>
                   )}
                   <span className="product-seller">

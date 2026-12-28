@@ -26,11 +26,11 @@ describe('suspect offers', () => {
 
   it('their own past daily lows are marked untrusted, never deleted; imported days and other sources stay trusted', () => {
     const history = { k: [
-      { d: '2026-12-01', min: 0.5, source: 'skroutz', i: 1 }, { d: '2026-12-02', min: 0.51, source: 'skroutz' }, { d: '2026-12-03', min: 0.5, source: 'bestprice' }, { d: '2026-12-04', min: 8, source: 'skroutz' },
+      { d: '2026-12-01', min: 0.5, source: 'skroutz', i: 1 }, { d: '2026-12-02', min: 0.51, source: 'skroutz' }, { d: '2026-12-03', min: 0.5, source: 'bestprice' }, { d: '2026-12-04', min: 8, source: 'skroutz' }, { d: '2026-12-05', min: 0.42, source: 'skroutz' },
     ], other: [{ d: '2026-12-02', min: 0.5, source: 'skroutz' }] } as History;
     const out = withSuspectLows(history, [offer('y', 0.5)], () => 'k');
-    expect(out.k.map((p) => p.g)).toEqual([undefined, 1, undefined, undefined]);
-    expect(out.k.map((p) => p.min)).toEqual([0.5, 0.51, 0.5, 8]);
+    expect(out.k.map((p) => p.g)).toEqual([undefined, 1, undefined, undefined, 1]);
+    expect(out.k.map((p) => p.min)).toEqual([0.5, 0.51, 0.5, 8, 0.42]);
     expect(out.other).toBe(history.other);
   });
 

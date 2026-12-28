@@ -14,7 +14,7 @@ import type { AutoFile, BaseListing, Category, CpuListing, GpuListing, PsuListin
 import { CATEGORIES, type CategoryConfig } from './categories';
 import { storageType } from './categoryRules';
 import type { Model } from './data';
-import { blockedPsu, psuPower } from './psuPower';
+import { blockedPsu, psuPower, realWatts } from './psuPower';
 import { psuEfficiency } from './psuProduct';
 import { recommendedScores } from './ranking';
 import { SLOTS, type Slot } from './slots';
@@ -42,7 +42,7 @@ const cheapRow = (m: AnyModel) => m.cheapest;
 
 /** The part meets the use's minimum (a PSU: the build's recommended watts). Without a use everything meets it. */
 export function meetsMinimum(slot: Slot, m: AnyModel, use: UseKey | null, psuWatts: number | null): boolean {
-  if (slot === 'psu') return psuWatts == null || (cheapRow(m) as PsuListing).watts >= psuWatts;
+  if (slot === 'psu') return psuWatts == null || (realWatts(cheapRow(m) as PsuListing) ?? 0) >= psuWatts;
   if (!use) return true;
   const min = USE_MINIMUMS[use];
   switch (slot) {
@@ -68,9 +68,9 @@ const badPsu = (m: AnyModel) => {
   return blockedPsu(m.key) || !l.brand || l.brand === 'Other' || psuEfficiency(l) == null;
 };
 
-/** 0 = A, 1 = B, 1.5 = a strong enough PSU whose power its maker does not state as rated, 2 = C, 3 = a PSU that is never first. */
+/** 0 = A, 1 = B, 1.5 = a strong enough PSU whose power its maker does not state as rated, 2 = C, 3 = a PSU that is never first, or an unusually low price. */
 export function groupOf(slot: Slot, m: AnyModel, ctx: RecommendContext): number {
-  if (slot === 'psu' && badPsu(m)) return 3;
+  if (m.cheapest.lowRef != null || (slot === 'psu' && badPsu(m))) return 3;
   if (!meetsMinimum(slot, m, ctx.use, ctx.psuWatts)) return 2;
   if (slot === 'psu' && psuPower(m.key).kind !== 'rated') return 1.5;
   return ctx.target != null && m.cheapest.price > OVER * ctx.target ? 1 : 0;
@@ -102,7 +102,7 @@ export function recommend(
     within = (a, b) => nvme(a) - nvme(b) || price(a) / l(a).capacity - price(b) / l(b).capacity;
   } else if (slot === 'psu') {
     const l = (m: AnyModel) => cheapRow(m) as PsuListing;
-    const enough = (m: AnyModel) => (ctx.psuWatts == null || l(m).watts >= ctx.psuWatts ? 0 : 1);
+    const enough = (m: AnyModel) => (ctx.psuWatts == null || (realWatts(l(m)) ?? 0) >= ctx.psuWatts ? 0 : 1);
     const eff = (m: AnyModel) => {
       const i = EFFICIENCY.indexOf(psuEfficiency(l(m)) ?? '');
       return i < 0 ? EFFICIENCY.length : i;
