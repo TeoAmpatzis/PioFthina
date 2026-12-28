@@ -85,6 +85,13 @@ export function staticPages(indexHtml: string, chunksOf: [Category, ModelChunk[]
  * assets-only Workers (wrangler.<group>.jsonc, routes /<cat>/*), written to dist-pages/<group>. The rest stay in dist. */
 export const PAGE_GROUPS: Record<string, Category[]> = { headphones: ['headphones'], mice: ['mouse', 'mousepad'], screens: ['laptops', 'monitor'] };
 
+/** The category moves (scraper/category_moves.json: old address -> new) to redirect in this build: only those whose new
+ * page exists and whose old page does not. Cloudflare follows a redirect even when the old page's file is there. */
+export function activeMoves(raw: unknown, pages: ReadonlySet<string>): Record<string, string> {
+  const address = /^\/[\w-]+\/[\w.-]+$/; // nothing that could break a line of _redirects
+  return Object.fromEntries(Object.entries((raw ?? {}) as Record<string, string>).filter(([from, to]) => address.test(from) && address.test(to) && pages.has(to) && !pages.has(from)));
+}
+
 /** `<cat>/<slug>.html` (served at /<cat>/<slug>) → HTML, for every model of the chunks that has a listing. */
 export function productPages(indexHtml: string, cat: Category, chunks: ModelChunk[]): [string, string][] {
   return chunks.flatMap((c) =>

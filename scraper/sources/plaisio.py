@@ -11,6 +11,8 @@ import math
 import re
 
 import http_client as http
+import normalize_cooling
+import normalize_mouse
 from categories import Category
 from normalize import now_iso
 
@@ -56,6 +58,28 @@ def split_title(cat: Category, title: str) -> tuple[str, str]:
     return re.sub(r"\s+", " ", head).strip(), " ".join(filter(None, [f"Τύπος Μνήμης: DDR{ddr.group(1)}" if ddr else "", f"LGA{sock.group(1)}" if sock else "", spec.replace("/", " ")]))
 
 
+# Case fans and coolers, and mice and mouse pads, reach both categories of their pair: the title decides which one.
+COOLER_WORD = re.compile(r"\b(?:cooler(?!\s*master)|liquid|hydro|water|aio)\b", re.I)
+PAD_WORD = re.compile(r"mouse\s*pad|mousepad|mat\s*pad|desk\s*mat", re.I)
+FAN_WORD = re.compile(r"\bfans?\b|\bwings\b", re.I)
+MOUSE_WORD = re.compile(r"\bmouse\b|\bwireless\b(?!\s+charg)", re.I)  # "Razer Naga V3 Pro Wireless"
+
+
+def elsewhere(cat: str, title: str) -> bool:
+    """Whether the title is clearly the other category's product (for a PSU: a case sold with one).
+    A title that does not say stays in both."""
+    if cat == "fan":
+        return bool(COOLER_WORD.search(title))
+    if cat == "cooler":  # a bare size is not enough ("Peerless Assassin 120" is a cooler): the title must say fan
+        return bool(FAN_WORD.search(title)) and not COOLER_WORD.search(title) and normalize_cooling.make_fan_listing(
+            source="plaisio", native_id="", title=title, url="", price=1.0, shop_count=None, scraped_at="") is not None
+    if cat == "mouse":
+        return bool(PAD_WORD.search(title))
+    if cat == "mousepad":
+        return bool(MOUSE_WORD.search(title)) and not PAD_WORD.search(title) and normalize_mouse.rejection_reason(title) is None
+    return cat == "psu" and bool(re.search(r"\btower\b", title, re.I))
+
+
 def listing_of(p: dict, cat: Category, scraped_at: str):
     """One product object -> a listing, or None (hidden price, not orderable online, no title)."""
     price = p.get("price")
@@ -64,7 +88,7 @@ def listing_of(p: dict, cat: Category, scraped_at: str):
     if "online" not in (p.get("obtainability") or []):
         return None
     title = re.sub(r"\s+", " ", p.get("name") or p.get("productName") or "").strip()
-    if not title or not p.get("slug"):
+    if not title or not p.get("slug") or elsewhere(cat.name, title):
         return None
     url = f"{BASE}/product{p.get('primaryCategoryPath', '')}/{p['slug']}"
     title, specs = split_title(cat, title)

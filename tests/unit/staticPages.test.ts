@@ -1,7 +1,7 @@
 // Audit P3-009: every address gets its own title, description, canonical and preview tags without JavaScript.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { PAGE_GROUPS, productPages, staticPages, withMeta } from '../../src/lib/staticPages';
+import { activeMoves, PAGE_GROUPS, productPages, staticPages, withMeta } from '../../src/lib/staticPages';
 import { CATEGORY_LIST } from '../../src/lib/routes';
 import { sitemaps } from '../../src/lib/sitemap';
 import type { ModelChunk } from '../../src/types';
@@ -54,6 +54,14 @@ describe('per-address pages', () => {
   });
   it('a missing tag in index.html is an error, not a silent skip', () => {
     expect(() => withMeta(index.replace('property="og:url"', 'property="og:x"'), { title: 't', description: 'd', canonical: 'c' })).toThrow(/og:url/);
+  });
+});
+
+describe('category moves', () => {
+  it('redirects only when the new page exists and the old one does not; a malformed file gives none', () => {
+    const pages = new Set(['/fan/a', '/fan/b', '/cooler/b']);
+    expect(activeMoves({ '/cooler/a': '/fan/a', '/cooler/b': '/fan/b', '/cooler/c': '/fan/c', '/cooler/d e': '/fan/a', '/cooler/f': 3 }, pages)).toEqual({ '/cooler/a': '/fan/a' });
+    for (const raw of [null, [], 'x', ['/fan/a']]) expect(activeMoves(raw, pages)).toEqual({});
   });
 });
 

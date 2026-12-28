@@ -8,6 +8,8 @@ export interface Aliases {
   keys: Record<Category, Record<string, string>>;
   /** old address segment -> final one, per category (product pages). */
   slugs: Record<Category, Record<string, string>>;
+  /** Old address -> new one in another category. */
+  moves?: Record<string, string>;
 }
 
 /** The two lookups; the build already validated the records and collapsed their chains (modelAliases.aliasFile). */
@@ -18,7 +20,7 @@ function lookups(file: AliasFile): Aliases {
     keys[cat] = Object.fromEntries(file.cats[cat].map((r) => [r.oldKey, r.newKey]));
     slugs[cat] = Object.fromEntries(file.cats[cat].map((r) => [r.oldSlug, r.newSlug]));
   }
-  return { keys, slugs };
+  return { keys, slugs, moves: file.moves };
 }
 
 const cache = new Map<string, Promise<Aliases>>();

@@ -12,7 +12,7 @@
 // - `vite` (dev): serves the same files from memory, re-derived when the scraper's files change.
 
 import { sitemaps } from './src/lib/sitemap';
-import { PAGE_GROUPS, productPages, staticPages } from './src/lib/staticPages';
+import { activeMoves, PAGE_GROUPS, productPages, staticPages } from './src/lib/staticPages';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -114,7 +114,7 @@ const ALIASES_PATH = join(process.cwd(), 'scraper', 'model_aliases.json');
  * a non-readable key's slug is not derivable from the key); any other key's is the key's form, which the lookups
  * (slug.slugLookup) match with every spelling of the address.
  */
-export function aliasesJson(models: Partial<Record<Category, ModelChunk[]>>, builtAt: string, raw: AliasSource): string {
+export function aliasesJson(models: Partial<Record<Category, ModelChunk[]>>, builtAt: string, raw: AliasSource, moves: Record<string, string> = {}): string {
   const slugs = new Map<string, string>();
   for (const [cat, chunks] of Object.entries(models))
     for (const chunk of chunks) for (const e of Object.values(chunk.models)) slugs.set(`${cat}\0${e.key}`, e.slug);
@@ -122,14 +122,30 @@ export function aliasesJson(models: Partial<Record<Category, ModelChunk[]>>, bui
     if (cat === 'gpu' || cat === 'cpu' || cat === 'ram' || cat === 'psu') return nameSlug(key);
     return (which === 'new' ? slugs.get(`${cat}\0${key}`) : undefined) ?? key.toLowerCase();
   };
-  return JSON.stringify(aliasFile(raw, builtAt, slugOf));
+  return JSON.stringify({ ...aliasFile(raw, builtAt, slugOf), moves });
+}
+
+/** The category moves this build redirects. A missing or broken file means none: it must not stop a data deploy. */
+function categoryMoves(models: Partial<Record<Category, ModelChunk[]>>): Record<string, string> {
+  try {
+    const raw: unknown = JSON.parse(readFileSync(join(process.cwd(), 'scraper', 'category_moves.json'), 'utf8'));
+    const pages = new Set<string>();
+    for (const [cat, chunks] of Object.entries(models))
+      for (const chunk of chunks) for (const e of Object.values(chunk.models)) if (e.listings.length) pages.add(`/${cat}/${e.slug}`);
+    const moves = activeMoves(raw, pages);
+    console.log(`[data] category moves redirected: ${Object.keys(moves).length}`);
+    return moves;
+  } catch (e) {
+    console.warn(`[data] WARNING: no category moves redirected: ${(e as Error).message}`);
+    return {};
+  }
 }
 
 /** Every derived file, by its path under the site root. */
 export function derive(
   builtAt: string,
   image?: ImageLookup,
-): { files: Record<string, string>; manifest: Manifest; models: Partial<Record<Category, ModelChunk[]>> } {
+): { files: Record<string, string>; manifest: Manifest; models: Partial<Record<Category, ModelChunk[]>>; moves: Record<string, string> } {
   const inputs = readInputs();
   const files: Record<string, string> = {};
   const latest: Partial<Record<Category, Latest>> = {};
@@ -189,7 +205,8 @@ export function derive(
   for (const [slot, file] of Object.entries(builder.slots)) files[`data/builder/${slot}.json`] = JSON.stringify(file);
   for (const [slot, file] of Object.entries(builder.extras)) files[`data/builder/${slot}-extra.json`] = JSON.stringify(file);
   for (const [path, chunk] of Object.entries(compatFiles(latest, builtAt))) files[path] = JSON.stringify(chunk);
-  files['data/aliases.json'] = aliasesJson(models, builtAt, readJson<AliasSource>(ALIASES_PATH, {}));
+  const moves = categoryMoves(models);
+  files['data/aliases.json'] = aliasesJson(models, builtAt, readJson<AliasSource>(ALIASES_PATH, {}), moves);
   files['data/search.json'] = JSON.stringify(searchFile(latest, builtAt));
   files['data/search-offers.json'] = JSON.stringify(searchOffersFile(latest, builtAt));
   for (const [cat, f] of Object.entries(searchPhotosFile(latest, builtAt, image))) files[`data/search-photos/${cat}.json`] = JSON.stringify(f);
@@ -199,7 +216,7 @@ export function derive(
   files['data/home.json'] = JSON.stringify(homeFile(latest, models, builder.auto, builder.slots, builtAt, deals));
   const m = manifest(latest, builder.slots, builtAt, history);
   files['data/manifest.json'] = JSON.stringify(m);
-  return { files, manifest: m, models };
+  return { files, manifest: m, models, moves };
 }
 
 async function liveManifest(): Promise<Manifest | null> {
@@ -244,6 +261,7 @@ export default function dataFiles(): Plugin {
   let building = false;
   let generated = new Set<string>(); // the data/ paths this build emits (generateBundle)
   let chunksOf: [Category, ModelChunk[]][] = []; // for the model pages (closeBundle)
+  let moves: Record<string, string> = {}; // for _redirects (closeBundle)
   let devImages: ImageLookup | undefined;
   // Dev: re-derive when any scraper file changed (its modification times are the cache key).
   const devFiles = () => {
@@ -280,8 +298,9 @@ export default function dataFiles(): Plugin {
       rmSync(split, { recursive: true, force: true });
       const dirs = new Set([outDir]);
       let count = 0;
+      const groupOf = (cat: string) => Object.keys(PAGE_GROUPS).find((g) => (PAGE_GROUPS[g] as string[]).includes(cat));
       for (const [cat, chunks] of chunksOf) {
-        const group = Object.keys(PAGE_GROUPS).find((g) => PAGE_GROUPS[g].includes(cat));
+        const group = groupOf(cat);
         const dir = group ? join(split, group) : outDir;
         if (!dirs.has(dir)) {
           // Each extra Worker answers only /<cat>/*: it needs its own headers and 404 (the app).
@@ -297,6 +316,15 @@ export default function dataFiles(): Plugin {
         }
       }
       console.log(`[data] per-address pages: ${Object.keys(pages).length} files, model pages: ${count}`);
+      // A moved product's redirect is on the Worker that answers its old address, before that file's wildcard rules.
+      for (const dir of dirs) {
+        const lines = Object.entries(moves).flatMap(([from, to]) => {
+          const group = groupOf(from.split('/')[1]);
+          return (group ? join(split, group) : outDir) === dir ? [`${from} ${to} 301\n`] : [];
+        });
+        const file = join(dir, '_redirects');
+        if (lines.length) write(dir, '_redirects', lines.join('') + (existsSync(file) ? readFileSync(file, 'utf8') : ''));
+      }
       for (const dir of dirs) {
         const n = (readdirSync(dir, { recursive: true, withFileTypes: true })).filter((d) => d.isFile()).length;
         console.log(`[data] ${relative(process.cwd(), dir)}: ${n} files`);
@@ -318,7 +346,8 @@ export default function dataFiles(): Plugin {
       const builtAt = new Date().toISOString();
       const images = await imageLookup();
       this.info(`product photos: ${images.count} in the images index`);
-      const { files, manifest: next, models } = derive(builtAt, images.lookup);
+      const { files, manifest: next, models, moves: active } = derive(builtAt, images.lookup);
+      moves = active;
       // Deliberate overrides for planned data changes (e.g. merging duplicate products): the
       // problems are still listed in the build log, then published anyway.
       const override =

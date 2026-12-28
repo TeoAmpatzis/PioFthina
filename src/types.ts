@@ -470,6 +470,8 @@ export interface AliasFile {
   v: 1;
   builtAt: string;
   cats: Record<Category, AliasRecord[]>;
+  /** Products now in another category, old address -> new (vite-plugin-data.ts categoryMoves). */
+  moves?: Record<string, string>;
 }
 
 /** /data/manifest.json — counts per category; the next build compares its data against them. */
