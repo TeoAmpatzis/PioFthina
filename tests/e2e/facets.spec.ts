@@ -15,7 +15,7 @@ test('/case: listing facet counts arrive from the worker and follow source/spec 
   await page.goto('/case');
   await loaded(page);
   await expect
-    .poll(async () => (await counts(page)).every((n) => /^\d+$/.test(n)), {
+    .poll(async () => (await counts(page)).every((n) => /^\d[\d.,]*$/.test(n)), {
       timeout: 20_000,
     })
     .toBe(true);
@@ -57,7 +57,7 @@ test('/case: filling delayed counts does not move checkbox rows', async ({ page 
   const before = await boxes();
   expect((await counts(page)).every((n) => n === '')).toBe(true);
   release();
-  await expect.poll(async () => (await counts(page)).every((n) => /^\d+$/.test(n))).toBe(true);
+  await expect.poll(async () => (await counts(page)).every((n) => /^\d[\d.,]*$/.test(n))).toBe(true);
   expect(await boxes()).toEqual(before);
 });
 
@@ -86,7 +86,7 @@ test('/case: changed filters hide stale counts until the new worker answer', asy
   });
   await page.goto('/case');
   await loaded(page);
-  await expect.poll(async () => (await counts(page)).every((n) => /^\d+$/.test(n))).toBe(true);
+  await expect.poll(async () => (await counts(page)).every((n) => /^\d[\d.,]*$/.test(n))).toBe(true);
   await page.evaluate(() => {
     (window as unknown as { holdFacets: boolean }).holdFacets = true;
   });
@@ -96,5 +96,5 @@ test('/case: changed filters hide stale counts until the new worker answer', asy
   await expect.poll(async () => (await counts(page)).every((n) => n === '')).toBe(true);
   await expect(side(page).locator('input:disabled')).toHaveCount(0);
   await page.evaluate(() => (window as unknown as { releaseFacets: () => void }).releaseFacets());
-  await expect.poll(async () => (await counts(page)).every((n) => /^\d+$/.test(n))).toBe(true);
+  await expect.poll(async () => (await counts(page)).every((n) => /^\d[\d.,]*$/.test(n))).toBe(true);
 });
