@@ -82,5 +82,11 @@ for title in ("1STPLAYER ACK 850W Full Wired 80 Plus Bronze", "1STPLAYER ACK 750
               "Adata XPG Pylon II 750W", "Fractal Design Ion SFX 650W Gold"):
     expect("not caught by a sibling's rule: " + title, form(title, "Τύπος:ATX / SFX"), "SFX")
 
+# Two supplies sold together are no 1600W supply; a "+" of the 80 PLUS badge or the name is not a second one.
+for title, want in (("QOLTEC SET PCI-E SMART 1600W + ATX SILENTLINE 350W POWER SUPPLY", False), ("NJOY Alpha+ 1000W Μαύρο", True),
+                    ("LIAN LI EDGE 1000W WHITE 80+ GOLD (WITH USB HUB), FULLY MODULAR ATX", True), ("Montech Titan PLA 1000W 1000W 80+ Platinum", True)):
+    expect("one supply: " + title, normalize_psu.make_listing(source="eshop", native_id="1", title=title, url="https://www.e-shop.gr/x", price=99.0,
+                                                               shop_count=None, scraped_at="") is not None, want)
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

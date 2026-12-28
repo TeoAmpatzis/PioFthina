@@ -73,9 +73,13 @@ SIZES = [
 IS_CASE = re.compile(r"Tower|Cube|SFF|HTPC|Κουτί|ΚΟΥΤΙ|Kouti|ΘΗΚΗ|Θήκη|Chass?is|Cases?\b", re.I)
 EXCLUDE = re.compile(
     r"riser|dust\s*filter|φίλτρο|\bstand\b|handle|bracket|\bmount\b|καλώδι|\bcable|adapter|\bkit\b|"
-    r"side\s*panel|πάνελ|\bfan\b|ανεμιστήρ",
+    r"side\s*panel|πάνελ|\bfan\b|ανεμιστήρ|"
+    # A part sold under the case's name ("CORSAIR CASE FRONT PANEL 5400 AIR"), tools, a desk with a PC inside. Only a name that
+    # opens with the panel is one: "ProArt PA401 Mesh Panel" and "O11 Vision Compact 2 Top Panels" are cases.
+    r"^(?:[a-z]+\s+)?panel\b|\btool\s*kit\b|\bdesk\b",
     re.I,
 )
+LIAN_LI_DESK = re.compile(r"^DK-?0\d", re.I)  # Lian Li's DK series are desks; Darkflash DK431 is a case
 WINDOW = re.compile(r"Παράθυρο|Parathyro|Window|Tempered\s*Glass|\bTG\b|Glass", re.I)
 # Fans in the box when a title says so: "with 7 Fans", "WITH 3X ARGB FANS", "3XARGB FANS", "4 FANS",
 # "με 3 ανεμιστήρες", "3x 120mm ARGB fans". A count with another word before "fans" is something else
@@ -143,7 +147,7 @@ def make_listing(
         rest = pattern.sub(english, rest)
     name = maker_name(vendor, names.clean_name(rest, NOISE), parsed)
     # Accessories are checked on the model name only: a case "… WITH 3X ARGB FAN" is still a case.
-    if not name or not names.valid_vendor(vendor) or EXCLUDE.search(name):
+    if not name or not names.valid_vendor(vendor) or EXCLUDE.search(name) or (vendor == "Lian Li" and LIAN_LI_DESK.search(name)):
         return None
     size = next((v for pattern, v in SIZES if pattern.search(text)), "Άλλο")
     # BestPrice appends the category name ("... Κουτί Υπολογιστή με Πλαϊνό Παράθυρο").

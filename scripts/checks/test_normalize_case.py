@@ -152,5 +152,13 @@ rows = [{"chip": c, "size": "Άλλο", "title": t} for c, t in (("A", "Alphagea
 normalize_case.settle(rows)
 expect("midi from the title word", [r["size"] for r in rows], ["Midi Tower", "Midi Tower", "Άλλο", "Midi Tower"])
 
+# --- parts, tools and desks a shop files with the cases (QA B7)
+for title in ("CORSAIR CASE FRONT PANEL 5400 AIR (TEMPERED GLASS, BLACK)", "CORSAIR CASE PANORAMIC PANEL 4500X FRAME (TEMPERED GLASS, WHITE)",
+              "CORSAIR DIY PRECISION TOOLKIT CASE", "Lian Li DK07X Wood-Standing Desk Station Case", "Lian Li DK07 Wood Edition Case"):
+    expect(f"'{title}' is no case", chip("eshop", title, "https://www.e-shop.gr/x-p-PER.1", ESHOP), None)
+for title in ("Asus ProArt PA401 Mesh Panel Midi Tower", "Darkflash DK431 Midi Tower", "Grandia GD09 Desktop Case",
+              "LIAN LI O11 VISION COMPACT BLACK EATX/ATX 2 TOP PANELS 360AIO TOWER PC CASE"):
+    expect(f"'{title}' is a case", chip("eshop", title, "https://www.e-shop.gr/x-p-PER.1", ESHOP) is not None, True)
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

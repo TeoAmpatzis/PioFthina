@@ -112,6 +112,10 @@ INCLUDED_ACCESSORY = re.compile(
     r"\b(?:with|includes|including|με)\s+(?:a\s+)?(?:usb\s+)?(?:nano\s+)?(?:receiver|dongle|δεκτη|charging\s+cable|καλωδιο)\b", re.I)
 HEADPHONE_WORD = re.compile(r"headphones?|headset|earphones?|earbuds?|ακουστικ|ψειρ|handsfree|hands[- ]free|\bbuds\b|\btws\b", re.I)
 CABLE_ONLY = re.compile(r"(?:^|\s)(?:cable|καλωδιο)\b", re.I)
+# A part of a headphone names the headphone too: "WHITE SHARK HEADSET CABLE", "ΑΝΤΑΛΛΑΚΤΙΚΟ ΚΑΛΩΔΙΟ ΑΚΟΥΣΤΙΚΩΝ", "ΑΝΤΑΛΛΑΚΤΙΚΟ HEADBAND …".
+SPARE_PART = re.compile(r"\b(?:headset|headphones?|earphones?)\s+cable\b|καλωδιο\s+(?:για\s+)?ακουστικ|^\s*ανταλλακτικ", re.I)
+# The maker a title names after "for" is the phone's, not the headphone's: "MINGGE 910 … Ακουστικά για το Samsung Iphone 7 Plus".
+FOR_DEVICE = re.compile(r"(?<!\w)(?:για|for)\s+(?:(?:το|τα|την|the)\s+)?$", re.I)
 
 WIRED_WORD = r"\bwired\b|\bενσυρματ\w*"
 WIRELESS_WORD = r"\bwireless\b|\bασυρματ\w*"
@@ -269,7 +273,7 @@ def rejection_reason(title: str) -> str | None:
     text = INCLUDED_ACCESSORY.sub("", text)
     if NOT_HEADPHONES.search(text):
         return "not-headphones"
-    if ACCESSORY.search(text) or (CABLE_ONLY.search(text) and not HEADPHONE_WORD.search(text)):
+    if ACCESSORY.search(text) or SPARE_PART.search(text) or (CABLE_ONLY.search(text) and not HEADPHONE_WORD.search(text)):
         return "accessory"
     return None
 
@@ -282,7 +286,7 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None]:
     # Several makers: only the one that opens the title is the maker ("Soundcore by Anker ...", "Logitech G Pro X");
     # a title that opens with a non-maker prefix ("Ακουστικά Sony MDRE9LP", "Headset H111 Logitech 981-000593") still
     # takes its first maker when only one maker is named.
-    if not makers or (len(brands) > 1 and makers[0].start() > 12):
+    if not makers or (len(brands) > 1 and makers[0].start() > 12) or FOR_DEVICE.search(text[:makers[0].start()]):
         return "Other", "", None, None
     brand = BRAND_NAMES[makers[0].group().casefold()]
     before, text = text[:makers[0].start()], text[makers[0].start():]

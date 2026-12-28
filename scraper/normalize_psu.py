@@ -60,6 +60,8 @@ def form_of(title: str, url: str, specs: str) -> str:
 # version digit is required so "ATX 300W" never matches.
 ATX3 = re.compile(r"\bAT(?:X|CH)\s?3[.\s]\d\b", re.I)
 EXCLUDE = re.compile(r"καλώδι|\bcable|extension|adapter|αντάπτορ|tester|bracket|βάση|sleeved|^Power\s+Supply\b", re.I)  # last: bare "Power Supply …" names no maker (HP/Dell replacement units, "Power Supply 700W")
+# Two supplies in one box ("SET PCI-E SMART 1600W + ATX SILENTLINE 350W"): neither wattage is the product's.
+TWO_SUPPLIES = re.compile(r"\d{3,4}\s*W(?:ATTS?)?\s*\+[^+]*?(?<!\d)\d{3,4}\s*W(?:ATTS?)?(?![A-Za-z])", re.I)
 MIN_WATTS, MAX_WATTS = 150, 3000
 
 VENDORS = [
@@ -92,7 +94,7 @@ def make_listing(
     shop_count: int | None, scraped_at: str, specs: str = "",
 ) -> PsuListing | None:
     title = re.sub(r"\s+", " ", title).strip()
-    if EXCLUDE.search(title) or price <= 0:
+    if EXCLUDE.search(title) or TWO_SUPPLIES.search(title) or price <= 0:
         return None
     w = WATTS.search(title) or SLUG_WATTS.search(url)
     if not w or not MIN_WATTS <= int(w.group(1)) <= MAX_WATTS:

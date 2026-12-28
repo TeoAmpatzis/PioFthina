@@ -73,10 +73,12 @@ NOISE = re.compile(
     r"(?<![\w-])(?:gaming|gamer|rgb|argb|led|extended|edition|πολ[υύ]χρωμο|(?:gel\s+)?(?:with|με)\s+wrist\s*(?:support|rest)|"
     r"wrist\s*(?:support|rest)|στ[ήη]ριγμα\s+καρπο[ύυ]|στ[ήη]ριξη\s+καρπο[ύυ]|σε|χρ[ωώ]μα|με|φωτισμ[όο]ς?|φωτιζ[όο]μεν\w*|\+)(?![\w-])", re.I)
 DERIVED_REJECTS = {"no-identity", "identity-conflict"}
-# Things that are not a mousepad: a pad for a notebook, mouse skates, a wrist rest on its own (checked without a pad word).
+# Things that are not a mousepad: a pad for a notebook, mouse skates, a presenter (Plaisio lists them with the pads), a mat for the
+# floor under a chair, a wrist rest on its own (checked without a pad word).
 ACCESSORY = re.compile(
     r"notebook\s*(?:pad|stand)|laptop\s*(?:pad|stand)|lap\s*desk|cooling\s*pad|\bskates?\b|\bfeet\b|mouse\s*glides?|"
-    r"\b(?:cleaner|cleaning|trackpad|touchpad)\b|graphics?\s*tablet|\barmrest\b|\bsleeve\b")
+    r"\b(?:cleaner|cleaning|trackpad|touchpad)\b|graphics?\s*tablet|\barmrest\b|\bsleeve\b|\bpresent(?:er|ation)\b|laser\s*pointer|"
+    r"\bunder\s*-?floor\b|\b(?:floor|chair)\s*mats?\b|\bunder\s+(?:\w+\s+)?chair\b|χαλακι\s+(?:για\s+)?καρεκλ")
 WRIST_ONLY = re.compile(r"wrist\s*(?:rest|support|pad)|palm\s*rest|στηριγμα\s+καρπου|στηριξη\s+καρπου")
 MOUSE_WORD = r"(?:mouse|mice|ποντικι\w*|keyboard|πληκτρολογι\w*|headset|ακουστικ\w*)"
 # The print-on-demand sellers' pads: fixed shapes (round 20 cm, 23x19, heart 23x20, 22x18), designs from a catalogue.
@@ -141,6 +143,8 @@ def rejection_reason(title: str) -> str | None:
     if re.search(rf"(?<![\w-]){MOUSE_WORD}(?![\w-])", bare) and not re.search(r"minnie|mickey|μικι\s*μαους", bare) and \
             re.search(r"\s[+&]\s|\b(?:combo|bundle|kit|set|σετ|two\s*pack|με\s+ποντικι\w*|και\s+(?:mouse|ποντικι\w*))\b", bare):
         return "bundle"
+    if re.search(rf"ποντικι\s+και\s+{PAD_FOLDED}", text):  # the mouse named first: "ασύρματο ποντίκι και mouse mat"
+        return "bundle"
     # "Razer Viper V3 Pro + Gigantus V2": two products. "Rubber Foam + Fabric" is one pad made of two materials.
     if re.search(r"\s\+\s(?!(?:fabric|cloth|rubber|foam|leather|gel|plastic|silicone|υφασμα\w*|καουτσουκ\w*|δερμα\w*|αφρος)\b)", text):
         return "bundle"
@@ -149,6 +153,10 @@ def rejection_reason(title: str) -> str | None:
     # A mouse a shop lists beside the pads: the nominative "ποντικι" (a pad says "ποντικιου"/"ποντικιων") with a cable or sensor word.
     if re.search(r"(?<!\w)ποντικι(?!\w)|\b(?:wireless|optical|wired|bluetooth)\s+mouse\b|\bmouse\s+(?:wireless|yoga|bungee|holder|rest)\b", text) \
             and not re.search(PAD_FOLDED, text) or re.search(r"\b\d{3,5}\s*dpi\b", text):
+        return "not-mousepad"
+    # With the pad words out, a "mouse" still in the title is a mouse ("Corsair Mouse Harpoon") or something for one ("Μαξιλάρι
+    # Ποντικιού Apple Magic Mouse"). "Mouse/Keyboard Pad" and the Disney mice are pads.
+    if re.search(r"(?<![\w-])mouse(?![\w-])", bare) and not re.search(r"minnie|mickey|keyboard|πληκτρολογι", bare):
         return "not-mousepad"
     return None
 
