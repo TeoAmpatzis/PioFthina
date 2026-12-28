@@ -7,7 +7,7 @@ import { nameSlug } from './slug';
  * A model of the index: [name, cheapest price] or, when its address isn't just the name as a slug (graphics
  * cards, processors, memory, power supplies and drives: their address is the model key), [name, price, slug].
  */
-export type SearchModel = [string, number] | [string, number, string];
+export type SearchModel = [string, number] | [string, number, string] | [string, number, string, string];
 
 /**
  * The offers file (search-offers.json), loaded with the index only by the search page: per category, one row per
@@ -93,9 +93,9 @@ export function prepare(file: SearchIndexFile): PreparedIndex {
     cats: (Object.entries(file.cats) as [Category, { m: SearchModel[]; mk: string[] }][]).map(([cat, c]) => ({
       cat,
       makers: c.mk,
-      entries: c.m.map(([name, price, slug], rank) => {
+      entries: c.m.map(([name, price, slug, was], rank) => {
         const plain = words(name);
-        const norm = normText(name);
+        const norm = normText(was ? `${name} ${was}` : name); // `was`: the shops' own name, searched too
         const alt = norm === fold(name) ? undefined : { words: split(norm), compact: split(norm).join('') };
         return { name, price, slug: slug ?? nameSlug(name), rank, words: plain, compact: plain.join(''), alt };
       }),

@@ -903,6 +903,8 @@ export function searchFile(all: Partial<Record<Category, Latest>>, builtAt: stri
       m: models.map(({ m }): SearchModel => {
         const slug = modelSlug(cat, m);
         const name = visibleName(cat, m.chip, m.cheapest);
+        // A corrected name (`label`) is still found by what the shops call it (capitals alone need no second name).
+        if (m.cheapest.label && m.cheapest.label.toLowerCase() !== m.cheapest.chip.toLowerCase()) return [name, m.cheapest.price, slug, m.cheapest.chip];
         return slug === nameSlug(name) ? [name, m.cheapest.price] : [name, m.cheapest.price, slug];
       }),
       mk: [...new Set(latest.listings.map(maker).filter((x): x is string => !!x))].sort((a, b) => a.localeCompare(b)),

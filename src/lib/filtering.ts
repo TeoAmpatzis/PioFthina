@@ -88,11 +88,12 @@ export function knownFilters<L extends BaseListing>(f: Filters, cfg: CategoryRul
   const extra: Record<string, string> = {};
   for (const [key, raw] of Object.entries(f.extra)) {
     const x = cfg.extraFilters.find((e) => e.key === key);
-    const values = extraValues(raw);
+    const given = extraValues(raw);
+    const values = x?.alias ? given.map((v) => (x.options(listings).some((o) => o.value === v) ? v : x.alias!(v))) : given;
     const kept = values.filter(
       (v) => x && (x.legacy?.(v) != null || (x.matchValue && listings.some((l) => x.matchValue!(l) === v)) || x.options(listings).some((o) => o.value === v)),
     );
-    if (kept.length !== values.length) dropped = true;
+    if (kept.length !== values.length || values.some((v, i) => v !== given[i])) dropped = true;
     if (kept.length) extra[key] = kept.join(',');
   }
   return dropped ? { ...f, extra } : f;
@@ -135,10 +136,12 @@ export function filterModels<L extends BaseListing>(
   const literal = f.query.trim().toLowerCase();
   const q = literal ? compileQuery(f.query) : null;
   // The text as typed, or else normalised (any word order, "2χ16", Greek maker names): the second only adds results.
+  // A corrected name (`label`) is searched with the shops' own.
+  const searched = (l: L) => (l.label ? `${cfg.searchText(l)} ${l.label}` : cfg.searchText(l));
   const matches = (l: L) => {
-    if (cfg.searchText(l).toLowerCase().includes(literal)) return true;
+    if (searched(l).toLowerCase().includes(literal)) return true;
     let text = searchTexts.get(l);
-    if (text === undefined) searchTexts.set(l, (text = normText(cfg.searchText(l))));
+    if (text === undefined) searchTexts.set(l, (text = normText(searched(l))));
     return q!(text);
   };
   const tests = cfg.extraFilters

@@ -18,6 +18,10 @@ export interface BaseListing {
   shopCount: number | null;
   brand: string;
   chip: string;
+  // Build-time, display only (src/lib/displayNames.ts): the name shown where it differs from `chip`, and the maker the
+  // filters show where `brand` is not one. Keys, addresses and saved PCs stay on `chip` and `brand`.
+  label?: string;
+  maker?: string;
   scrapedAt: string;
   // Best price + delivery across the product's shops (scraper/shipping.py); VAT is always included.
   // null = not known (not checked yet, or the shop doesn't publish its fee); absent in older data.

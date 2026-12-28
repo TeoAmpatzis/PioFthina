@@ -22,6 +22,7 @@ import type { AliasFile, Category, DealsFile, History, Imported, Latest, Manifes
 import { CATEGORIES, CATEGORY_IDS } from './src/lib/categories';
 import { listingKey, suspectListings, type Suspect } from './src/lib/sanity';
 import { withDeals } from './src/lib/deals';
+import { withDisplayNames } from './src/lib/displayNames';
 import { VALIDATION_MODE, validateLatest } from './src/data/validate';
 import { conflicts } from './src/data/validate/conflicts';
 import { compatFiles } from './src/lib/compatBuild';
@@ -55,7 +56,8 @@ function readInputs(): Partial<Record<Category, CategoryInput>> {
     const known = new Set<string>(SOURCE_NAMES);
     const latest: Latest = {
       ...raw,
-      listings: raw.listings.filter((l) => known.has(l.source)),
+      // Shown names and filter makers (display only), from all of a category's listings before anything splits them.
+      listings: withDisplayNames(cat, raw.listings.filter((l) => known.has(l.source)), CATEGORIES[cat].modelKey as (l: Latest['listings'][number]) => string),
       sources: Object.fromEntries(Object.entries(raw.sources).filter(([s]) => known.has(s))) as Latest['sources'],
     };
     out[cat] = {
