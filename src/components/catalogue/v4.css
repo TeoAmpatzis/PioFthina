@@ -982,6 +982,15 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* 320 px: «Προτεινόμενα» needs the icon's room (G11). */
+@media (max-width: 379px) {
+  .cv-xbar__sort {
+    padding: 0 4px;
+  }
+  .cv-xbar__sort svg {
+    display: none;
+  }
+}
 .cv-xbar .cv-view button {
   width: 38px;
   height: 36px;
