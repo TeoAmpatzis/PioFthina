@@ -9,7 +9,7 @@ import { ArrowDownUp, Check, ChevronLeft, ChevronRight, LayoutGrid, List, ListFi
 import type { BaseListing, MoboListing, Trend } from '../../types';
 import { type CategoryData, type Filters, type SortKey } from '../../lib/data';
 import { DEFAULT_PER, activeFilterCount, clearedFilters, extraValues, pageSize } from '../../lib/filtering';
-import { moboPlatform, sidebarOptions } from '../../lib/categoryRules';
+import { matchesGroup, moboPlatform, sidebarOptions } from '../../lib/categoryRules';
 import { pageList } from '../../ui/Pagination';
 import { priceSpan } from './priceBins';
 import type { CategoryConfig } from '../../lib/categories';
@@ -212,6 +212,13 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
   );
   const draftCount = modelCount(draftRecords, picking);
   const options = useMemo(() => sidebarOptions(cfg, data.latest.listings), [data, cfg]);
+  const present = useMemo(
+    () => ({
+      sources: new Set<string>(data.latest.listings.map((l) => l.source)),
+      groups: new Set(cfg.groups.filter((g) => data.latest.listings.some((l) => matchesGroup(cfg, l, g)))),
+    }),
+    [data, cfg],
+  );
   // «Οι περισσότερες τιμές:» the eight models (GPU: chips) with the most offers, toggling the hidden quick filter.
   const quickKey = cfg.id === 'gpu' ? 'chip' : 'model';
   const quick = useMemo(() => {
@@ -424,6 +431,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
               filters={filters}
               onChange={(f) => setFilters({ ...f, page: 1 })}
               options={options}
+              present={present}
               counts={sheetOpen ? undefined : counts}
               top={pick?.toggle}
               onSkip={skipToResults}
@@ -468,6 +476,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
                 filters={draft}
                 onChange={setDraft}
                 options={options}
+                present={present}
                 counts={counts}
                 top={pick?.draftToggle?.(draft, setDraft)}
                 bounds={bounds}

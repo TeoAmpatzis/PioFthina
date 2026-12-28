@@ -136,3 +136,10 @@ describe('B3: laptop storage, and lists that keep their own order', () => {
   });
   it('PCIe stays newest first', () => expect(values('storage', 'pcie', [])).toEqual(['5', '4', '3']));
 });
+
+it('an option no product of the category has is marked, so the sidebar leaves it out (B4)', () => {
+  const ls = [{ source: 'skroutz', price: 50, capacity: 500, media: 'SSD', tbw: 100, chip: 'A', title: 'A', brand: 'A' }] as unknown as BaseListing[];
+  const tbw = sidebarOptions(rules('storage'), ls).tbw;
+  expect(tbw.filter((o) => !o.none).map((o) => o.value)).toEqual(['le150']);
+  expect(tbw.some((o) => o.none)).toBe(true);
+});

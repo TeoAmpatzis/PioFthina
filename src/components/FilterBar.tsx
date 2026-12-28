@@ -39,6 +39,8 @@ interface Props<L extends BaseListing> {
   bare?: boolean;
   top?: ReactNode;
   onSkip?: () => void;
+  /** Shops and groups with at least one product in the category; the others are not offered (B4). */
+  present?: { sources: ReadonlySet<string>; groups: ReadonlySet<string> };
   bounds?: {
     price?: [number, number];
     numeric?: [number, number];
@@ -114,7 +116,7 @@ function More({ rows, label, less, search }: { rows: { id: string; name: string;
 }
 
 /** The category's filter sidebar (V4 board): price histogram, folding multi-choice sections; the phone sheet edits a draft. */
-export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onChange, options, counts, bare, top, onSkip, bounds, prices, priceUnit = 'offers' }: Props<L>) {
+export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onChange, options, counts, bare, top, onSkip, bounds, prices, priceUnit = 'offers', present }: Props<L>) {
   const lang = useLang();
   const t = (x: Text) => tr(lang, x);
   const set = <K extends keyof Filters>(key: K, value: Filters[K]) => onChange({ ...f, [key]: value });
@@ -138,7 +140,7 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
   };
   const extraRows = (x: ExtraFilter<L>) => {
     const values = extraValues(f.extra[x.key]);
-    const opts = options[x.key] ?? [];
+    const opts: Option[] = (options[x.key] ?? []).filter((o: Option) => !o.none || values.includes(o.value));
     // An older link's value that is no option now ("?vram=16" = ≥ 16GB): ticked, so it can be taken off.
     const legacy = values.filter((v) => !opts.some((o) => o.value === v)).map((v) => ({ value: v, label: x.legacy?.(v) ?? v }));
     const row = (o: Option) => check(o.value, t(o.label), values.includes(o.value), () => pickExtra(x, o.value), counts?.extra[x.key]?.[o.value]);
@@ -260,11 +262,11 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
         {/* Motherboards: the main sockets are the pills above the list (platform, then its sockets); the sidebar has the full socket tree. */}
         {cfg.id !== 'mobo' && (
           <Section title={t(cfg.groupLabel)} help={GROUP_HELP[cfg.id] && t(GROUP_HELP[cfg.id])} picked={f.groups.length}>
-            {cfg.groups.map((g) => check(g, groupName(g, lang), f.groups.includes(g), () => set('groups', toggle(f.groups, g)), counts?.groups[g]))}
+            {cfg.groups.filter((g) => !present || present.groups.has(g) || f.groups.includes(g)).map((g) => check(g, groupName(g, lang), f.groups.includes(g), () => set('groups', toggle(f.groups, g)), counts?.groups[g]))}
           </Section>
         )}
         {cfg.extraFilters
-          .filter((x) => !x.hidden && ((options[x.key]?.length ?? 1) > 0 || extraValues(f.extra[x.key]).length > 0))
+          .filter((x) => !x.hidden && ((options[x.key]?.some((o: Option) => !o.none) ?? true) || extraValues(f.extra[x.key]).length > 0))
           .map((x, i) => (
             <Section key={x.key} title={t(x.label)} help={FILTER_HELP[cfg.id]?.[x.key] && t(FILTER_HELP[cfg.id][x.key])} picked={extraValues(f.extra[x.key]).length} closed={x.closed ?? i >= 4}>
               {extraRows(x)}
@@ -298,7 +300,7 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
           </Section>
         )}
         <Section title={t(CV.shop)} closed picked={f.sources.length}>
-          {SOURCE_NAMES.map((source) =>
+          {SOURCE_NAMES.filter((s) => !present || present.sources.has(s) || f.sources.includes(s)).map((source) =>
             check(source, SOURCES[source].label, f.sources.includes(source), () => set('sources', toggle(f.sources, source)), counts?.sources[source]),
           )}
         </Section>

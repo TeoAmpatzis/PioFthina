@@ -1080,7 +1080,8 @@ export const RULES = {
 /** A category's rules for code that handles every category alike (the facet worker and its fallback). */
 export const rulesOf = (cat: Category) => RULES[cat] as unknown as CategoryRules<BaseListing>;
 
-export type SidebarOption = { value: string; label: Text; group?: string; sub?: string; folded?: boolean };
+/** `none`: no product of the category has it, so the sidebar leaves it out unless it is ticked (B4). */
+export type SidebarOption = { value: string; label: Text; group?: string; sub?: string; folded?: boolean; none?: true };
 
 /** A long flat list shows this many values (the popular ones) until «Δες άλλους N»; one more is not worth folding. */
 const SHORT = 6;
@@ -1118,7 +1119,8 @@ export function sidebarOptions<L extends BaseListing>(cfg: CategoryRules<L>, lis
       opts = opts.filter((o, i) => !opts[i + step] || !count(o).listings || count(o).listings !== count(opts[i + step]).listings);
     }
     opts.sort((a, b) => Number(LAST.has(a.value)) - Number(LAST.has(b.value)));
-    if (opts.length <= SHORT + 1) return opts;
+    opts = opts.map((o) => (count(o).listings ? o : { ...o, none: true }));
+    if (opts.filter((o) => !o.none).length <= SHORT + 1) return opts;
     // By prices where models are specs shared across makers ("850W Gold" says little); makers keep the order shown.
     const weight = x.order === 'models' ? models : (o: SidebarOption) => count(o).listings;
     const top = new Set([...opts].sort((a, b) => weight(b) - weight(a)).slice(0, SHORT));
