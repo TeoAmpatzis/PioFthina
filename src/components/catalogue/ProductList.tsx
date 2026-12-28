@@ -31,6 +31,9 @@ const DataState = lazy(() => import('../../ui/DataState').then((m) => ({ default
 // "My list" (Task 3.4): the heart's code and the list's store are not in the category page's script; the heart's room is kept.
 const HeartButton = lazy(() => import('../mylist/HeartButton').then((m) => ({ default: m.HeartButton })));
 
+/** The first rows' photos load at once (they are on screen); the rest when scrolled near. */
+const EAGER = 6;
+
 /** Pick mode (`?pick=1`, src/components/PickView.tsx): what a model's row adds. */
 export interface RowExtra<L extends BaseListing> {
   /** Conservative exact-listing fit badge; absent outside pick mode. */
@@ -82,7 +85,7 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
   const tier = cfg.id === 'gpu' || cfg.id === 'cpu' ? cfg.id : null;
   const body = (
     <>
-      {rows.map((group) => {
+      {rows.map((group, i) => {
         // Decision 10 over the offers that passed the filters: the row's price is one of the offers it stands for.
         const head = headlinePrice(group.map((p) => p.listing))!;
         const p = group.find((r) => r.listing === head.listing)!;
@@ -117,7 +120,7 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
         const cls = `catalogue-item${cards ? (pick ? '' : ' cv-item') : ' cv-row'}${pick ? ' catalogue-item--pick' : ''}${extra?.dim ? ' opacity-50' : ''}`;
         const art = (
           <span className="cv-art" title={example && !cards ? t(T.examplePhoto) : undefined}>
-            <Photo image={productImage(cfg.id, family.key, photos?.has(family.key) ?? false)} size={cards ? 'lg' : 'md'} icon={cfg.icon} alt="" />
+            <Photo image={productImage(cfg.id, family.key, photos?.has(family.key) ?? false)} size={cards ? 'lg' : 'md'} icon={cfg.icon} alt="" eager={i < EAGER} />
             {cards && !pick && top?.has(family.key) && <span className="cv-art__n">{t(CV.prices(group.length))}</span>}
             {example &&
               (cards ? (

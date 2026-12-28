@@ -5,11 +5,11 @@ import type { ProductImage } from '../lib/images';
 const PX = { sm: 40, md: 56, tile: 60, hero: 110, lg: 160 } as const;
 
 /**
- * Product photo with fixed size (no layout shift), lazy-loaded. While it loads the tile is the neutral
+ * Product photo with fixed size (no layout shift), lazy-loaded unless `eager` (the first cards on screen). While it loads the tile is the neutral
  * sunken surface (not a blank white square in dark mode: UX-09); once loaded it turns white, because
  * shop photos are on white. No photo, or a failed one: the category icon.
  */
-export function Photo({ image, size, icon: Icon, alt }: { image: ProductImage | null; size: keyof typeof PX; icon: LucideIcon; alt: string }) {
+export function Photo({ image, size, icon: Icon, alt, eager }: { image: ProductImage | null; size: keyof typeof PX; icon: LucideIcon; alt: string; eager?: boolean }) {
   const [state, setState] = useState<{ src: string; s: 'ok' | 'failed' } | null>(null);
   const px = PX[size];
   const tile = 'shrink-0 rounded-lg border border-photo-ring';
@@ -26,7 +26,8 @@ export function Photo({ image, size, icon: Icon, alt }: { image: ProductImage | 
       src={`${image.src}-${px <= 48 ? 96 : 320}.webp`}
       width={px}
       height={px}
-      loading="lazy"
+      loading={eager ? 'eager' : 'lazy'}
+      data-loading={loaded ? undefined : ''}
       decoding="async"
       alt={alt}
       onLoad={() => setState({ src: image.src, s: 'ok' })}

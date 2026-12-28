@@ -69,7 +69,7 @@ export default function CopyList({ state, lang, date, toolbar = false, linkId = 
       className="bld-act tap"
     >
       {copied === what ? <Check className="h-4 w-4" aria-hidden="true" /> : <Icon className="h-4 w-4" aria-hidden="true" />}
-      <span className="bld-act__label" aria-live="polite">{t(copied === what ? B.copied : label)}</span>
+      <span className="bld-act__label ui-keep-width" data-other={t(copied === what ? label : B.copied)} aria-live="polite">{t(copied === what ? B.copied : label)}</span>
     </button>
   );
   return (

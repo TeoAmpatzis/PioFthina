@@ -468,6 +468,18 @@
     font-weight: 500;
   }
   /* Board .sk: a soft light sweep across the placeholder (still under "reduce motion": the sweep waits off-box). */
+  /* A label that changes on click («Copy» → «Copied») keeps the wider one's width: `data-other` holds the other text, unseen. */
+  .ui-keep-width {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .ui-keep-width::after {
+    content: attr(data-other);
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
   .ui-skeleton {
     position: relative;
     overflow: hidden;

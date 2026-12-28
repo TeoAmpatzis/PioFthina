@@ -507,6 +507,18 @@
     radial-gradient(120px 90px at 30% 20%, rgb(var(--brand-grad-from) / 0.14), transparent 70%),
     radial-gradient(120px 90px at 80% 90%, rgb(var(--brand-grad-to) / 0.12), transparent 70%);
 }
+/* A photo still on its way: the light strip of `.ui-skeleton` crosses its tile. */
+@media (prefers-reduced-motion: no-preference) {
+  .cv-item .cv-art:has(> img[data-loading])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 20%, rgb(var(--fg) / 0.07) 50%, transparent 80%);
+    transform: translateX(-100%);
+    animation: ui-shimmer 1.4s ease-in-out infinite;
+  }
+}
 .cv-item .cv-art > img,
 .cv-item .cv-art > span:first-child {
   position: relative;
