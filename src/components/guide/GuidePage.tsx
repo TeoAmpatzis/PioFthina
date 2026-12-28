@@ -979,10 +979,10 @@ function Card({
         <p className="text-sm font-medium">{fill(t(G.parts), { n: slots.filter((s) => s !== 'fan').length })}</p>
         <ul className="flex flex-col divide-y divide-line text-sm">
           {slots.map((s) => (
-            <li key={s} data-part={s} className="relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 py-2">
+            <li key={s} data-part={s} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 py-2">
               <span className="text-xs text-muted">{s === 'fan' ? fill(t(G.fans), { n: b.fanQty }) : t(PART_NAME[s])}</span>
               <span className="row-span-2 self-center tabular-nums">{formatPrice(b.prices[s] ?? 0, lang)}</span>
-              <a data-part-name href={`/${s}/${partOf(b, s)!.slug}`} className="min-w-0 [overflow-wrap:anywhere] after:absolute after:inset-0 hover:text-accent hover:underline">
+              <a data-part-name href={`/${s}/${partOf(b, s)!.slug}`} className="min-w-0 [overflow-wrap:anywhere] hover:text-accent hover:underline">
                 {partOf(b, s)!.name}
               </a>
             </li>
