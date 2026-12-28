@@ -132,7 +132,8 @@ export default function ProductList<L extends BaseListing>({ cfg, products, card
             {cards && (
               <p className="cv-brand">
                 {/* Graphics cards and processors: the brand is the chip's maker, true of every offer. */}
-                {[mixed && !tier ? null : l.brand, mixed ?? (pick ? t(CV.prices(group.length)) : null)].filter(Boolean).join(' · ')}
+                {/* A name that starts with its brand says it already (G16). */}
+                {[(mixed && !tier) || name.toLowerCase().startsWith(l.brand.toLowerCase()) ? null : l.brand, mixed ?? (pick ? t(CV.prices(group.length)) : null)].filter(Boolean).join(' · ')}
               </p>
             )}
             <a data-product-link href={href} title={name}>

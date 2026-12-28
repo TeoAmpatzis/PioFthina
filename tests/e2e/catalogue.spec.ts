@@ -165,7 +165,7 @@ test('mobile filters isolate drafts, trap focus, cancel on Escape, and apply one
   await expect(page.locator(products).first()).toBeVisible();
   await opener.click();
   await expect(dialog.getByRole('spinbutton', { name: /Μέγιστη τιμή|Maximum price/ })).toHaveValue('300');
-  const reset = dialog.getByRole('button', { name: /^(Καθάρισε όλα|Clear all)$/ }); // V4 sheet header (MobList board)
+  const reset = dialog.getByRole('button', { name: /^(Καθαρισμός όλων|Clear all)$/ }); // V4 sheet header (MobList board)
   await reset.click();
   await expect(dialog.getByRole('spinbutton', { name: /Μέγιστη τιμή|Maximum price/ })).toHaveValue('');
   await expect(page).toHaveURL(/max=300/);

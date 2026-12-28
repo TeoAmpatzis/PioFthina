@@ -13,7 +13,7 @@ describe('DataState', () => {
   it('Greek: exact sentences and action labels', () => {
     lang.v = 'el';
     expect(html('empty', () => {})).toContain('Δεν βρήκαμε προϊόντα με αυτά τα φίλτρα.');
-    expect(html('empty', () => {})).toContain('Καθάρισε τα φίλτρα');
+    expect(html('empty', () => {})).toContain('Καθαρισμός φίλτρων');
     expect(html('error', () => {})).toContain('Δεν φόρτωσαν οι τιμές. Δοκίμασε ξανά.');
     expect(html('error', () => {})).toContain('Δοκίμασε ξανά');
     expect(html('gone')).toContain('δεν πωλείται αυτή τη στιγμή σε καμία από τις 7 πηγές');

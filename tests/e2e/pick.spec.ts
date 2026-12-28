@@ -234,7 +234,7 @@ test('everything hidden: the empty state says how many and turns "Only compatibl
   await expect(rows(page).first()).toBeVisible();
 
   // Clearing the filters leaves the mode alone: still pick mode, still "Only compatible" off.
-  await page.locator('main aside').getByRole('button', { name: /^(Clear|Καθάρισε) \(\d+\)$/ }).first().click(); // V4 «Καθάρισε (n)»
+  await page.locator('main aside').getByRole('button', { name: /^(Clear|Καθαρισμός) \(\d+\)$/ }).first().click(); // V4 «Καθαρισμός (n)»
   await expect.poll(() => new URL(page.url()).search).toBe('?pick=1&compat=0');
   expect(errors).toEqual([]);
 });

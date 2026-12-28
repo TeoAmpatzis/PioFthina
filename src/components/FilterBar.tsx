@@ -12,7 +12,7 @@ import { SOURCES, SOURCE_NAMES } from '../lib/sources';
 import { RANGE_FIELDS, RANGE_UNITS } from '../lib/catalogueFilters';
 import { RangeSlider } from './catalogue/RangeSlider';
 import { priceBins } from './catalogue/priceBins';
-import { CV, FILTER_HELP, GROUP_HELP } from './catalogue/strings';
+import { CV, FILTER_HELP, GROUP_HELP, countText } from './catalogue/strings';
 import { UI } from '../ui/strings';
 
 const DEFAULT_BOUNDS: Record<string, { price: [number, number]; numeric?: [number, number]; step?: number }> = {
@@ -130,7 +130,7 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
     <label className="catalogue-filter-option cv-opt" key={key}>
       <input type="checkbox" className="ui-check" checked={checked} onChange={change} disabled={count === 0 && !checked} />
       <span>{label}</span>
-      {withCount && <span className="catalogue-filter-count">{count ?? ''}</span>}
+      {withCount && <span className="catalogue-filter-count">{count == null ? '' : countText(count, lang)}</span>}
     </label>
   );
   const pickExtra = (x: ExtraFilter<L>, value: string) => {
@@ -312,7 +312,7 @@ export default function FilterBar<L extends BaseListing>({ cfg, filters: f, onCh
         </Section>
         <label className="cv-last">
           <span>{t(CV.confirmedOnly)}</span>
-          {counts?.sale != null && <span className="catalogue-filter-count">{counts.sale}</span>}
+          {counts?.sale != null && <span className="catalogue-filter-count">{countText(counts.sale, lang)}</span>}
           <input type="checkbox" className="cv-switch" checked={f.saleOnly} onChange={() => set('saleOnly', !f.saleOnly)} />
         </label>
       </div>

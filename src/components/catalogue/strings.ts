@@ -3,8 +3,8 @@ import type { Text } from '../../lib/i18n';
 import type { Category } from '../../types';
 
 export const CV = {
-  clear: { el: 'Καθάρισε', en: 'Clear' },
-  clearAll: { el: 'Καθάρισε όλα', en: 'Clear all' },
+  clear: { el: 'Καθαρισμός', en: 'Clear' },
+  clearAll: { el: 'Καθαρισμός όλων', en: 'Clear all' },
   price: { el: 'Τιμή', en: 'Price' },
   allPrices: { el: 'όλες οι τιμές', en: 'all prices' },
   priceBar: (from: string, to: string): Text => ({ el: `Από ${from} έως ${to}`, en: `From ${from} to ${to}` }),
