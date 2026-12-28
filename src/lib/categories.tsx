@@ -280,7 +280,7 @@ export const PSU: CategoryConfig<PsuListing> = {
   sortByGroup: false,
   tierScore: (m) => m.listings.length * 1e5 + m.cheapest.watts,
   value: psuValue,
-  before: [{ header: TYPE, className: 'hidden sm:table-cell', cell: (m) => m.cheapest.formFactor }],
+  before: [{ header: TYPE, className: 'hidden sm:table-cell', cell: (m, lang) => groupName(m.cheapest.formFactor, lang) }],
   after: [{ header: CHEAPEST_FROM, cardLabel: CHEAPEST_FROM, maker: (l) => l.brand, className: 'hidden sm:table-cell', cell: (m) => m.cheapest.brand }],
 };
 
