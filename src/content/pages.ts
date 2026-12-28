@@ -152,12 +152,8 @@ export const HOW_PRICES: InfoPageContent = {
       heading: DEAL.low,
       paragraphs: [
         {
-          el: `Ισχύουν δύο κανόνες, ανάλογα με τη σελίδα. Στη σελίδα «Προσφορές», στην αρχική και στις λίστες κατηγοριών η ετικέτα «${DEAL.low.el}» (στις «Προσφορές» σύντομα «${DEAL.lowShort.el}») σημαίνει ότι η τιμή είναι χαμηλότερη από κάθε προηγούμενη τιμή που ξέρουμε (την καταγεγραμμένη από τον ιστότοπο και, όπου υπάρχει, του Skroutz για το μοντέλο), τουλάχιστον ${percent(LOWEST_MARGIN)} κάτω από τη συνηθισμένη τιμή των ${REFERENCE_DAYS} ημερών, και ότι υπάρχει ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών.`,
-          en: `Two rules apply, depending on the page. On the Deals page, the home page and the category lists the "${DEAL.low.en}" label ("${DEAL.lowShort.en}" for short on the Deals page) means the price is lower than every earlier price known (the one recorded by the website and, where there is one, Skroutz's for the model), at least ${percent(LOWEST_MARGIN)} below the usual price of ${REFERENCE_DAYS} days, and that there are at least ${LOWEST_MIN_DAYS} days of history.`,
-        },
-        {
-          el: `Στη σελίδα προϊόντος ο κανόνας είναι πιο απλός: η σημερινή τιμή είναι ίση ή χαμηλότερη από κάθε προηγούμενη ημερήσια χαμηλή, με ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών, χωρίς το περιθώριο του ${percent(LOWEST_MARGIN)}.`,
-          en: `On the product page the rule is simpler: today's price is equal to or lower than every earlier daily low, with at least ${LOWEST_MIN_DAYS} days of history, without the ${percent(LOWEST_MARGIN)} margin.`,
+          el: `Ο κανόνας είναι ένας για όλες τις σελίδες: η ετικέτα «${DEAL.low.el}» (στις «Προσφορές» σύντομα «${DEAL.lowShort.el}») σημαίνει ότι η τιμή είναι χαμηλότερη από κάθε προηγούμενη τιμή που ξέρουμε (την καταγεγραμμένη από τον ιστότοπο και, όπου υπάρχει, του Skroutz για το μοντέλο), τουλάχιστον ${percent(LOWEST_MARGIN)} κάτω από τη συνηθισμένη τιμή των ${REFERENCE_DAYS} ημερών, και ότι υπάρχει ιστορικό τουλάχιστον ${LOWEST_MIN_DAYS} ημερών.`,
+          en: `One rule applies on every page: the "${DEAL.low.en}" label ("${DEAL.lowShort.en}" for short on the Deals page) means the price is lower than every earlier price known (the one recorded by the website and, where there is one, Skroutz's for the model), at least ${percent(LOWEST_MARGIN)} below the usual price of ${REFERENCE_DAYS} days, and that there are at least ${LOWEST_MIN_DAYS} days of history.`,
         },
       ],
     },

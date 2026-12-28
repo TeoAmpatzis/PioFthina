@@ -7,7 +7,7 @@ import { VALIDATION_MODE, validateLatest } from '../../src/data/validate';
 import { CATEGORIES, CATEGORY_IDS, type CategoryConfig } from '../../src/lib/categories';
 import { chunkOf } from '../../src/lib/compatChunks';
 import { slotModels } from '../../src/lib/builderData';
-import { allTimeLow, decodeList, groupModels, saleOf } from '../../src/lib/data';
+import { decodeList, groupModels, saleOf } from '../../src/lib/data';
 import { checkData, listFile, manifest, modelChunks, sameKind, searchFile, searchPhotosFile, type CategoryInput } from '../../src/lib/derive';
 import { importGlitches, sharedImportedDays, sharedImportedLows, untrustedPoints } from '../../src/lib/dips';
 import { fitOf, fits } from '../../src/lib/altFit';
@@ -239,13 +239,11 @@ describe('model chunks over today\'s data', () => {
     });
 
     it(`${cat}: alternatives (R2) — up to 4 cheaper / similar / stronger, from the same kind, never its own variants`, () => {
-      // The Recommended score as the category page computes it: from what its list file gives (reduced history,
-      // imported lows without dips).
-      const page = decodeList(listFile(cat, input, BUILT));
+      // The Recommended score as the category page computes it: the build's sale and low marks.
       const scored = models.map((m) => ({
         ...m,
         sale: saleOf(m.listings, m.cheapest),
-        low: allTimeLow(page.history[m.key], page.imported[m.key], m.cheapest.price),
+        low: m.cheapest.lowestSince ? { since: m.cheapest.lowestSince } : null,
       }));
       const rec = recommendedScores(scored, cat, cfgOf(cat).value);
       for (const e of entries) {

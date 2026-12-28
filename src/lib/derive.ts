@@ -60,7 +60,7 @@ import {
   withoutSharedLow,
   type SharedDays,
 } from './dips';
-import { allTimeLow, groupModels, mostCommon, saleOf, type Model } from './data';
+import { groupModels, mostCommon, saleOf, type Model } from './data';
 import { MODEL_CHUNKS, modelChunkOf } from './modelData';
 import { slotOf, toPart } from './pick';
 import { REGISTRY } from './registry';
@@ -661,20 +661,18 @@ export function modelChunks(cat: Category, input: CategoryInput, builtAt: string
   const cheaperKind = CHEAPER_KIND[cat];
   const slot = slotOf(cat) ?? undefined;
   const day = builtAt.slice(0, 10);
-  // As the category page has them for its Recommended sort (data.filterModels): the site's sale and the all-time low,
-  // the low from what the page gets (listFile: the reduced history without the dips and import glitches, `imported`
-  // without a shared or dip low; both from trustedHistory).
+  // As the category page has them for its Recommended sort (data.filterModels): the site's sale and the all-time low
+  // (the build's mark on the listings, A5).
   const bad = sharedImportedLows(input.imported);
   const days = sharedDaysOf(input.history);
   const models = groupModels(input.latest.listings, cfg).map((m) => {
     const t = trustedHistory((input.history[m.key] ?? []) as HistoryPoint[], input.imported[m.key], bad, days);
     const { points: history, untrusted: dips } = t;
     const imported = t.imported ?? null;
-    const reduced = reduceHistory(dips.size ? history.filter((p) => !dips.has(p)) : history, day).map(([d, min]) => ({ d, min }));
     return {
       ...m,
       sale: saleOf(m.listings, m.cheapest),
-      low: allTimeLow(reduced, imported ?? undefined, m.cheapest.price),
+      low: m.cheapest.lowestSince ? { since: m.cheapest.lowestSince } : null,
       history,
       dips,
       imported,
