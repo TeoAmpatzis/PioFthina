@@ -22,6 +22,7 @@ describe('CPU power: base and max shown apart', () => {
     expect(POWER(I5, 'el')!.map((i) => i.label)).toEqual(['Βασική ισχύς (TDP)', 'Μέγιστη ισχύς (turbo)']);
   });
   it('a chip without a shop TDP still has both (i5-14600K)', () => expect(POWER(cpu('Core i5-14600K'))!.map((i) => i.value)).toEqual(['125 W', '181 W']));
+  it('older Intel chips take the base their page states (i5-4460, G6400T)', () => expect([POWER(cpu('Core i5-4460'))![0].value, POWER(cpu('Pentium G6400T'))![0].value]).toEqual(['84 W', '35 W']));
   it('AMD publishes no max: only the base', () => expect(POWER(cpu('Ryzen 5 7600', 65))).toEqual([{ label: 'Base power (TDP)', value: '65 W' }]));
   it('an older Intel chip has only the "TDP" of its page: a base, never a max', () => expect(POWER(cpu('Core i5-10600K', 182))).toEqual([{ label: 'Base power (TDP)', value: '125 W' }]));
   it('no maker figure: the shops\' TDP under its own label; nothing at all: no row', () => {

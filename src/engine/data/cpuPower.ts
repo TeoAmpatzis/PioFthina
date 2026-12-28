@@ -35,6 +35,10 @@ const NO_TURBO = intelCompare('219435,96163');
 /** 8th to 11th generation: Intel's page has one power row, "TDP" (its base figure), and no maximum. Core i3-10105 not read (the page showed no product). */
 const OLD_A = { ...intelCompare('199271,199311,199283,203473'), checked: '2026-12-28' };
 const OLD_B = { ...intelCompare('203474,212277,134898,129939,134870'), checked: '2026-12-28' };
+/** Older and embedded Intel chips, read 2026-12-28: one power row, "TDP", and no maximum. */
+const OLD_C = { ...intelCompare('77480,80817,80806,97452'), checked: '2026-12-28' };
+const OLD_D = { ...intelCompare('201899,195306,203902,199288'), checked: '2026-12-28' };
+const OLD_E = { ...intelCompare('199285,199289'), checked: '2026-12-28' };
 const P300 = { source: 'https://www.intel.com/content/www/us/en/products/sku/236846/intel-processor-300-6m-cache-up-to-3-90-ghz/specifications.html', checked: '2026-12-27' };
 const AMD_TABLE = 'https://www.amd.com/en/products/specifications/processors.html';
 export const CPU_POWER: CpuPowerRow[] = [
@@ -128,6 +132,16 @@ export const CPU_POWER: CpuPowerRow[] = [
   { models: ['Core i3-10100F'], kind: 'PL2', watts: null, source: OLD_A.source, checked: OLD_A.checked, base: 65, baseFrom: OLD_A },
   { models: ['Core i5-10400'], kind: 'PL2', watts: null, source: OLD_A.source, checked: OLD_A.checked, base: 65, baseFrom: OLD_A },
   { models: ['Core i5-10600K'], kind: 'PL2', watts: null, source: OLD_A.source, checked: OLD_A.checked, base: 125, baseFrom: OLD_A },
+  { models: ['Celeron G3930'], kind: 'PL2', watts: null, source: OLD_C.source, checked: OLD_C.checked, base: 51, baseFrom: OLD_C },
+  { models: ['Core i3-4130'], kind: 'PL2', watts: null, source: OLD_C.source, checked: OLD_C.checked, base: 54, baseFrom: OLD_C },
+  { models: ['Core i5-4460'], kind: 'PL2', watts: null, source: OLD_C.source, checked: OLD_C.checked, base: 84, baseFrom: OLD_C },
+  { models: ['Core i7-4790'], kind: 'PL2', watts: null, source: OLD_C.source, checked: OLD_C.checked, base: 84, baseFrom: OLD_C },
+  { models: ['Celeron G5905'], kind: 'PL2', watts: null, source: OLD_D.source, checked: OLD_D.checked, base: 58, baseFrom: OLD_D },
+  { models: ['Core i7-9700E'], kind: 'PL2', watts: null, source: OLD_D.source, checked: OLD_D.checked, base: 65, baseFrom: OLD_D },
+  { models: ['Core i9-10900E'], kind: 'PL2', watts: null, source: OLD_D.source, checked: OLD_D.checked, base: 65, baseFrom: OLD_D },
+  { models: ['Pentium G6400'], kind: 'PL2', watts: null, source: OLD_D.source, checked: OLD_D.checked, base: 58, baseFrom: OLD_D },
+  { models: ['Pentium G6400T'], kind: 'PL2', watts: null, source: OLD_E.source, checked: OLD_E.checked, base: 35, baseFrom: OLD_E },
+  { models: ['Pentium G6600'], kind: 'PL2', watts: null, source: OLD_E.source, checked: OLD_E.checked, base: 58, baseFrom: OLD_E },
   { models: ['Athlon 200GE'], kind: 'TDP', watts: 35, source: AMD_TABLE, checked: '2026-10-12' }, // "AMD Athlon™ 200GE": Default TDP 35 W
   { models: ['Athlon 300GE'], kind: 'TDP', watts: 35, source: AMD_TABLE, checked: '2026-10-12' }, // "AMD Athlon™ 300GE": Default TDP 35 W
   { models: ['Athlon 3000G'], kind: 'TDP', watts: 35, source: AMD_TABLE, checked: '2026-10-12' }, // "AMD Athlon™ 3000G": Default TDP 35 W
