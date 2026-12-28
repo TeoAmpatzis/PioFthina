@@ -35,8 +35,11 @@ export function pageMeta(path: string, lang: Lang, data?: ModelMeta): Meta {
     };
   }
   const page = route.kind === 'category' || route.kind === 'model' ? CAT_PAGE[route.cat] : route.kind === 'info' ? PAGE[route.page] : PAGE[route.kind];
-  const n = route.kind === 'category' ? Number(new URLSearchParams(path.split('#')[0].split('?')[1]).get('page')) : 0;
-  const title = tr(lang, page.title) + (n >= 2 ? (lang === 'el' ? ` — σελίδα ${n}` : ` — page ${n}`) : ''); // the canonical stays the bare list
+  const query = new URLSearchParams(path.split('#')[0].split('?')[1]);
+  const n = route.kind === 'category' ? Number(query.get('page')) : 0;
+  const q = route.kind === 'search' ? query.get('q')?.trim() : '';
+  // The canonical stays the bare page, with no page number or search words.
+  const title = (q ? `${q} — ` : '') + tr(lang, page.title) + (n >= 2 ? (lang === 'el' ? ` — σελίδα ${n}` : ` — page ${n}`) : '');
   return {
     title: route.kind === 'home' ? `PioFthina — ${title}` : `${title} — PioFthina`,
     description: page.subtitle && route.kind !== 'home' ? tr(lang, page.subtitle) : SITE_DESC[lang],

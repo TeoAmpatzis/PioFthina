@@ -608,6 +608,13 @@ export const COOLER_RULES: CategoryRules<CoolerListing> = {
   isPro: () => false,
   searchText: (l) => `${l.chip} ${l.title}`,
   extraFilters: [
+    // A cooler takes several sockets (comma-joined `sockets`): a listing matches any of them.
+    {
+      key: 'socket',
+      label: 'Socket',
+      options: () => MOBO_SOCKETS.map((v) => ({ value: v.toLowerCase(), label: v })),
+      test: (l, v) => (l.sockets ?? '').toLowerCase().split(',').includes(v),
+    },
     oneOf('radiator', { el: 'Ακριβές μέγεθος ψυγείου AIO', en: 'Exact AIO radiator size' }, (l) => l.radiator, {
       order: 'asc',
       minCount: 3,

@@ -10,12 +10,13 @@ export const GUIDE_PARTS = ['gpu', 'cpu', 'mobo', 'ram', 'storage', 'psu', 'case
 export type GuidePart = (typeof GUIDE_PARTS)[number];
 /**
  * The parts that must match the PC the visitor has (D19): the list's own filter and the values the guide asks about.
- * `param` is both the list's address parameter and the listing's field. Not the cooler: its list has no socket filter.
+ * `param` is the list's address parameter and, unless `field` says otherwise, the listing's field (a cooler lists several sockets).
  */
 const SOCKETS = ['am5', 'am4', 'lga1851', 'lga1700'] as const;
 export const FIT = {
   cpu: { param: 'socket', values: SOCKETS },
   mobo: { param: 'socket', values: SOCKETS },
+  cooler: { param: 'socket', field: 'sockets', values: SOCKETS },
   ram: { param: 'type', values: ['ddr5', 'ddr4', 'ddr3'] },
 } as const;
 export type FitPart = keyof typeof FIT;

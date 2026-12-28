@@ -131,6 +131,10 @@ describe('readGuide', () => {
     expect(listHref(read('gwhat=part&gpart=mobo&gfit=any&gbudget=200').answers)).toBe('/mobo?max=200'); // «not sure»
     expect(read('gwhat=part&gpart=cpu&gbudget=300').step).toBe('fit');
   });
+  it('D19: a cooler asks the socket too', () => {
+    expect(read('gwhat=part&gpart=cooler&gbudget=60').step).toBe('fit');
+    expect(listHref(read('gwhat=part&gpart=cooler&gfit=am5&gbudget=60').answers)).toBe('/cooler?socket=am5&max=60');
+  });
   it('D19: an answer of another part is no answer', () => {
     expect(read('gwhat=part&gpart=ram&gfit=am5').answers.fit).toBeUndefined();
     expect(read('gwhat=part&gpart=gpu&gfit=any').answers.fit).toBeUndefined();

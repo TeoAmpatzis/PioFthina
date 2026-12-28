@@ -137,7 +137,7 @@ const COPY: Record<Question, { q: Text; sub: Text; skip: Text; key: Text }> = {
 };
 /** The «what it must match» question in the part's own words. */
 const copyOf = (s: Question, a: GuideAnswers) =>
-  s === 'fit' && a.part === 'mobo' ? { ...COPY.fit, q: G.fitMoboQ, sub: G.fitMoboSub } : s === 'fit' && a.part === 'ram' ? { ...COPY.fit, q: G.fitRamQ, sub: G.fitRamSub } : COPY[s];
+  s !== 'fit' ? COPY[s] : a.part === 'mobo' ? { ...COPY.fit, q: G.fitMoboQ, sub: G.fitMoboSub } : a.part === 'ram' ? { ...COPY.fit, q: G.fitRamQ, sub: G.fitRamSub } : a.part === 'cooler' ? { ...COPY.fit, q: G.fitCoolerQ, sub: G.fitCoolerSub } : COPY.fit;
 const GRID = {
   1: 'lg:grid-cols-1',
   2: 'lg:grid-cols-2',
