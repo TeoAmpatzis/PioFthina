@@ -14,6 +14,7 @@ import { fromColumns } from '../../src/lib/columns';
 import { groupModels, type Model } from '../../src/lib/data';
 import { isUnusual } from '../../src/lib/offers';
 import { autoCandidates } from '../../src/lib/autoBuild';
+import { psuPower } from '../../src/lib/psuPower';
 import { autoFor, recommend, stepTarget, type AutoChoice } from '../../src/lib/recommend';
 import { SLOTS, type Slot } from '../../src/lib/slots';
 import { USE_KEYS, USE_MINIMUMS, engineUseOf, type UseKey } from '../../src/lib/useMinimums';
@@ -64,6 +65,7 @@ for (const use of USE_KEYS) {
     if ((cpu.cores ?? 0) < USE_MINIMUMS[use].cores) fail(`${use} ${budget}: ${cpu.cores} cores`);
     const e = powerEstimate(parts);
     const watts = (byKey.psu.get(b.parts.psu!)!.cheapest as unknown as { watts: number }).watts;
+    if (psuPower(b.parts.psu!).kind !== 'rated') fail(`${use} ${budget}: the PSU's power is not stated by its maker`);
     if (watts < Math.max(e.makerW ?? 0, e.formulaW ?? 0)) fail(`${use} ${budget}: PSU ${watts} W under ${e.makerW}/${e.formulaW}`);
     if (use.startsWith('gaming') || use === 'unsure') {
       if (!b.parts.gpu) fail(`${use} ${budget}: no card`);

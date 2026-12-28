@@ -5,11 +5,17 @@
 // that meet the use's minimums (useMinimums.ts) and pass the engine with the CPU; then every CPU with a tier, and for
 // gaming every card with a tier at the resolution, with the cheapest cooler (when the CPU has none in the box), case,
 // fans (the fan plan, when the case doesn't bring them) and PSU (≥ the larger of the card maker's figure and the
-// whole-build formula, known maker, stated efficiency; the ones whose maker states continuous or rated power first,
-// psuPower.ts). A build is kept only with no engine error or warning (notes and
-// "not verified" are said in the builder, not blocking; rule 27's band is a warning, so it holds). For a budget the
-// best card tier wins, then the CPU tier, then the lower price. The parts are the builder's rows (their offer is never
-// an unusual one: builderData.rowListing skips those).
+// whole-build formula, known maker, stated efficiency; only ones whose maker states continuous or rated power,
+// psuPower.ts, owner 2026-12-27). A build is kept only with no engine error or warning (notes and
+// "not verified" are said in the builder, not blocking; rule 27's band is a warning, so it holds). For a budget a build
+// without rule 30's note ("CPU well above the card", D5) wins, then the best card tier, then the rest's level, then the
+// CPU tier, then the lower price. The parts are the builder's rows (their offer is never an unusual one:
+// builderData.rowListing skips those).
+//
+// Levels (D1/D16): the same CPU and card with better other parts, for what is left of the budget: 1 = a board above the
+// entry chipsets, a PCIe 4.0 drive and a Gold supply; 2 = also 32 GB; 3 = also 2 TB. Together they may cost up to
+// EXTRA_SHARE of the budget, so they never hold a better card back by more than that. A bigger budget never gets a lower
+// card or CPU tier, older or less memory, or a lower level than a smaller one (D15).
 //
 // Minimum quality (D6/D14): a cooler whose maker states at least the CPU's limit (over 65 W one of three approved ones);
 // a board above the entry chipsets for a CPU over 65 W or a card that asks for 650 W or more; two memory sticks; a supply
@@ -24,7 +30,7 @@ import { partOf } from './builderEngine';
 import { storageType } from './categoryRules';
 import type { Model } from './data';
 import { fanPlan } from './fanPlan';
-import { blockedPsu, psuPower } from './psuPower';
+import { psuPower } from './psuPower';
 import { psuEfficiency } from './psuProduct';
 import { SLOTS, type Slot } from './slots';
 import { USE_KEYS, USE_MINIMUMS, engineUseOf, ramSpeedOk, type UseKey } from './useMinimums';
@@ -60,7 +66,20 @@ export interface AutoPick {
   cpuTier: number;
   /** 0 = no graphics card. */
   gpuTier: number;
+  /** DDR generation and capacity (GB) of the memory. */
+  ddr: number;
+  ramGb: number;
+  /** How good the other parts are (LEVELS), and what that costs over level 0 with the same CPU and card (€). */
+  level: number;
+  extra: number;
+  /** Rule 30 notes that the CPU is well above the card. */
+  overCpu: boolean;
 }
+
+/** The top level of the other parts, see the header. */
+const LEVELS = 3;
+/** The share of a budget that levels above 0 may take. */
+export const EXTRA_SHARE = 0.075;
 
 const price = (m: AnyModel) => m.cheapest.price;
 const byPrice = <M extends AnyModel>(ms: M[]) => [...ms].sort((a, b) => price(a) - price(b));
@@ -122,9 +141,9 @@ const cools = (m: AnyModel, l: CpuListing) => {
 const boxCooled = (l: CpuListing) => l.coolerIncluded === true && !overSixtyFive(l);
 /** The supply the card's maker asks for (0 = no card, or not stated). */
 const cardAsks = (gpu: AnyModel | null) => (gpu ? (powerEstimate([partOf('gpu', gpu)]).makerW ?? 0) : 0);
-const goodSupply = (l: PsuListing, need: number) => {
+const goodSupply = (l: PsuListing, need: number, gold: boolean) => {
   const e = psuEfficiency(l);
-  return need >= 800 ? GOLD_UP.has(e ?? '') && (need < 1000 || l.atx3 === true) : e != null && e !== 'Standard';
+  return gold || need >= 800 ? GOLD_UP.has(e ?? '') && (need < 1000 || l.atx3 === true) : e != null && e !== 'Standard';
 };
 
 const knownMaker = (l: PsuListing) => !!l.brand && l.brand !== 'Other';
@@ -148,10 +167,12 @@ export function autoCandidates(models: AutoModels, use: UseKey, ctx: Context = {
     ];
   const ram = byPrice(models.ram.filter((m) => (m.cheapest as RamListing).capacity >= min.ramGb && ramSpeedOk((m.cheapest as RamListing).type, (m.cheapest as RamListing).speed)));
   const drives = byPrice(models.storage.filter((m) => storageType(m.cheapest as StorageListing) === 'NVMe' && (m.cheapest as StorageListing).capacity >= min.storageGb));
+  const drivesAt = (level: number) =>
+    level === 0 ? drives : drives.filter((m) => ((m.cheapest as StorageListing).pcie ?? 0) >= 4 && (level < 3 || (m.cheapest as StorageListing).capacity >= 2000));
   const coolers = byPrice(models.cooler);
   const cases = byPrice(models.case);
   const fans = models.fan;
-  const psus = byPrice(models.psu.filter((m) => !blockedPsu(m.key) && knownMaker(m.cheapest as PsuListing)));
+  const psus = byPrice(models.psu.filter((m) => psuPower(m.key).kind === 'rated' && knownMaker(m.cheapest as PsuListing)));
   const out: AutoPick[] = [];
   const cache = new Map<string, unknown>();
   for (const p of PLATFORMS) {
@@ -166,37 +187,51 @@ export function autoCandidates(models: AutoModels, use: UseKey, ctx: Context = {
     );
     for (const cpu of cpus) {
       const cpuPart = partOf('cpu', cpu.m);
-      // Board, RAM and drive depend on what the card asks for, not on which card it is.
-      const baseFor = (asks: number) => {
-        const better = asks >= 650 || overSixtyFive(cpu.m.cheapest as CpuListing);
-        return memo(cache, `base|${p.socket}|${p.memory}|${cpu.m.key}|${better}|${asks >= 800}`, () => {
+      // Board, RAM and drive depend on what the card asks for and the level, not on which card it is.
+      const baseFor = (asks: number, level: number) => {
+        const better = level > 0 || asks >= 650 || overSixtyFive(cpu.m.cheapest as CpuListing);
+        return memo(cache, `base|${p.socket}|${p.memory}|${cpu.m.key}|${better}|${asks >= 800}|${level}`, () => {
           const chipset = (m: AnyModel) => (m.cheapest as MoboListing).chipset;
           const board = cheapest('mobo', better ? boards.filter((m) => chipset(m) && !ENTRY_CHIPSETS.has(chipset(m)!)) : boards, [cpuPart], c, LATER.base);
-          const kits = asks >= 800 ? sticks.filter((m) => (m.cheapest as RamListing).capacity >= 32) : sticks;
+          const kits = asks >= 800 || level >= 2 ? sticks.filter((m) => (m.cheapest as RamListing).capacity >= 32) : sticks;
           const kit = board && cheapest('ram', kits, [cpuPart, board.part], c, LATER.base);
-          const drive = kit && cheapest('storage', drives, [cpuPart, board.part, kit.part], c, LATER.base);
+          const drive = kit && cheapest('storage', drivesAt(level), [cpuPart, board.part, kit.part], c, LATER.base);
           if (!board || !kit || !drive) return null;
           return { base: { cpu: cpu.m, mobo: board.m, ram: kit.m, storage: drive.m } as Build, parts: [cpuPart, board.part, kit.part, drive.part] };
         });
       };
       for (const g of gpus) {
-        const b = baseFor(cardAsks(g?.m ?? null));
-        const pick = b && complete(b.base, b.parts, g?.m ?? null, { coolers, cases, fans, psus, memo: cache }, c);
-        if (pick) out.push({ ...pick, cpuTier: cpu.tier, gpuTier: g?.tier ?? 0 });
+        const asks = cardAsks(g?.m ?? null);
+        const at: AutoPick[] = [];
+        for (let level = 0; level <= LEVELS; level++) {
+          const b = baseFor(asks, level);
+          const pick = b && complete(b.base, b.parts, g?.m ?? null, { coolers, cases, fans, psus, memo: cache }, c, level > 0);
+          if (!pick) break;
+          const last = at[at.length - 1];
+          // The level below has these parts already: it is this level.
+          if (last && SLOTS.every((s) => last.parts[s] === pick.parts[s])) {
+            last.level = level;
+            continue;
+          }
+          const kit = b.base.ram!.cheapest as RamListing;
+          at.push({ ...pick, cpuTier: cpu.tier, gpuTier: g?.tier ?? 0, ddr: kit.type === 'DDR5' ? 5 : 4, ramGb: kit.capacity, level, extra: cents(pick.total - (at[0] ?? pick).total) });
+        }
+        out.push(...at);
       }
     }
   }
   return out;
 }
 
-/** The rest of a build around CPU, board, RAM and drive: card, cooler, case, fans, PSU; null when nothing passes. */
+/** The rest of a build around CPU, board, RAM and drive: card, cooler, case, fans, PSU (`gold`: Gold or better); null when nothing passes. */
 function complete(
   base: Build,
   baseParts: Part[],
   gpu: AnyModel | null,
   lists: { coolers: AnyModel[]; cases: AnyModel[]; fans: AnyModel[]; psus: AnyModel[]; memo: Map<string, unknown> },
   c: Context,
-): Omit<AutoPick, 'cpuTier' | 'gpuTier'> | null {
+  gold: boolean,
+): Pick<AutoPick, 'parts' | 'prices' | 'fanQty' | 'total' | 'overCpu'> | null {
   const b: Build = { ...base };
   const parts = [...baseParts];
   if (gpu) {
@@ -204,7 +239,8 @@ function complete(
     b.gpu = gpu as Build['gpu'];
   }
   // Rule 27's band, rule 12 (no card: the CPU's own graphics)… before the steps whose choices are memoised.
-  if (!passes(evaluate(parts, c), '', false, LATER.gpu)) return null;
+  const early = evaluate(parts, c);
+  if (!passes(early, '', false, LATER.gpu)) return null;
   const asks = cardAsks(gpu);
   const cpu = base.cpu!.cheapest as CpuListing;
   // A cooler when the box has none, and over 65 W always (rule 11 then passes without one).
@@ -251,9 +287,7 @@ function complete(
   }
   const need = watts(parts) ?? 0;
   // The last part: its check is the whole build's (rule 22 included).
-  const strong = lists.psus.filter((m) => (m.cheapest as PsuListing).watts >= need && goodSupply(m.cheapest as PsuListing, need));
-  // A supply whose maker states continuous or rated power; when none passes, the cheapest other one, so no build is lost.
-  const psu = cheapest('psu', strong.filter((m) => psuPower(m.key).kind === 'rated'), parts, c) ?? cheapest('psu', strong, parts, c);
+  const psu = cheapest('psu', lists.psus.filter((m) => (m.cheapest as PsuListing).watts >= need && goodSupply(m.cheapest as PsuListing, need, gold)), parts, c);
   if (!psu) return null;
   b.psu = psu.m as Build['psu'];
   const prices: AutoPick['prices'] = {};
@@ -265,7 +299,7 @@ function complete(
     prices[s] = cents(m.cheapest.price * (s === 'fan' ? fanQty : 1));
   }
   const total = cents(Object.values(prices).reduce((n, v) => n + v, 0));
-  return { parts: keys, prices, fanQty, total };
+  return { parts: keys, prices, fanQty, total, overCpu: early.some((f) => f.rule === 30) };
 }
 
 /**
@@ -295,20 +329,25 @@ function fansFor(b: Build, parts: Part[], watts: number | null, fans: AnyModel[]
 /** A use that needs no card (office): the strongest CPU it gets, so a budget slider still moves it but not to a gaming chip (owner may tune, 2026-12-05). */
 export const NO_CARD_CPU_TIER_CAP = 6;
 
+/** What a bigger budget never lowers (D15). */
+const KEPT = ['gpuTier', 'cpuTier', 'ddr', 'ramGb', 'level'] as const;
+/** What makes a build better, the most important first (see the header). */
+const rank = (p: AutoPick) => [p.overCpu ? 0 : 1, p.gpuTier, p.level, p.cpuTier, -p.total];
+const better = (a: AutoPick, b: AutoPick) => {
+  const [x, y] = [rank(a), rank(b)];
+  const i = x.findIndex((v, k) => v !== y[k]);
+  return i >= 0 && x[i] > y[i];
+};
+
 /**
- * The build for a budget: the best card tier, then CPU tier, then the lower price; null when none fits the budget.
+ * The build for a budget: the best by `rank`; null when none fits the budget.
  * `cpuCap`: candidates above this CPU tier are skipped while any other fits (a use that needs no card).
+ * `prev`: a smaller budget's build; the result is never below it in KEPT, so it is `prev` itself when nothing beats it.
  */
-export function bestFor(cands: AutoPick[], budget: number, cpuCap = Infinity): AutoPick | null {
-  let best: AutoPick | null = null;
-  for (const capped of [true, false]) {
-    for (const p of cands) {
-      if (p.total > budget || (capped && p.cpuTier > cpuCap)) continue;
-      if (!best || p.gpuTier > best.gpuTier || (p.gpuTier === best.gpuTier && (p.cpuTier > best.cpuTier || (p.cpuTier === best.cpuTier && p.total < best.total)))) best = p;
-    }
-    if (best) break;
-  }
-  return best;
+export function bestFor(cands: AutoPick[], budget: number, cpuCap = Infinity, prev: AutoPick | null = null): AutoPick | null {
+  const fits = cands.filter((p) => p.total <= budget && p.extra <= EXTRA_SHARE * budget && (!prev || KEPT.every((k) => p[k] >= prev[k])));
+  const capped = fits.filter((p) => p.cpuTier <= cpuCap);
+  return (capped.length ? capped : fits).reduce<AutoPick | null>((a, p) => (!a || better(p, a) ? p : a), null);
 }
 
 /** The cheapest candidate: what the use costs at least today. */
@@ -337,12 +376,14 @@ export function autoFiles(models: AutoModels, builtAt: string, ctx: Context = {}
     if (low && !buildIndex.has(low)) buildIndex.set(low, builds.push(encode(low)) - 1);
     min[use] = low ? buildIndex.get(low)! : -1;
     uses[use] = [];
+    let prev = low;
     for (let budget = AUTO_GRID.from; budget <= AUTO_GRID.to; budget += AUTO_GRID.step) {
-      const p = bestFor(cands, budget, USE_MINIMUMS[same].card === 'no' ? NO_CARD_CPU_TIER_CAP : Infinity);
+      const p = bestFor(cands, budget, USE_MINIMUMS[same].card === 'no' ? NO_CARD_CPU_TIER_CAP : Infinity, prev);
       if (!p) {
         uses[use].push(-1);
         continue;
       }
+      prev = p;
       if (!buildIndex.has(p)) buildIndex.set(p, builds.push(encode(p)) - 1);
       uses[use].push(buildIndex.get(p)!);
     }

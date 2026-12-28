@@ -497,7 +497,8 @@ export function slotFields<S extends Slot>(slot: S, m: Model<SlotListing[S]>): R
       };
     case 'psu':
       // SFX-L when a title says so (task 7): rule 16 tells it from SFX.
-      return { formFactor: psuForm(any as Model<PsuListing>) };
+      // ATX 3.x when any offer of the product says so: a blank one must not hide it from the rules and the automatic build.
+      return { formFactor: psuForm(any as Model<PsuListing>), atx3: (any as Model<PsuListing>).listings.some((l) => l.atx3 === true) || null };
     default:
       return {};
   }

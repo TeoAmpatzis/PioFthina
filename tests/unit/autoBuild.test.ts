@@ -2,12 +2,14 @@
 // today's real data is scripts/checks/auto-build.test.mts.
 import { describe, expect, it } from 'vitest';
 import { evaluate, powerEstimate } from '../../src/engine';
-import { AUTO_GRID, autoCandidates, autoFiles, bestFor, cheapestPick, NO_CARD_CPU_TIER_CAP, type AutoModels, type AutoPick } from '../../src/lib/autoBuild';
+import { AUTO_GRID, autoCandidates, autoFiles, bestFor, cheapestPick, EXTRA_SHARE, NO_CARD_CPU_TIER_CAP, type AutoModels, type AutoPick } from '../../src/lib/autoBuild';
+import { slotFields } from '../../src/lib/builderData';
 import { partOf } from '../../src/lib/builderEngine';
 import { autoFor } from '../../src/lib/recommend';
 import type { Model } from '../../src/lib/data';
 import { SLOTS, type Slot } from '../../src/lib/slots';
 import { engineUseOf, ramSpeedOk } from '../../src/lib/useMinimums';
+import type { PsuListing } from '../../src/types';
 
 const model = (key: string, price: number, row: Record<string, unknown>) => {
   const cheapest = { id: key, chip: key, price, ...row };
@@ -41,11 +43,12 @@ const models: AutoModels = {
     model('small', 50, { size: 'Midi Tower', maxBoard: 'ATX', gpuMaxMm: 400, coolerMaxMm: 170, fanSlots: 2, fansIncluded: [] }),
   ],
   psu: [
-    model('other1000', 40, { brand: 'Other', watts: 1000, efficiency: 'Gold', formFactor: 'ATX' }),
-    model('noeff1000', 45, { brand: 'Corsair', watts: 1000, efficiency: null, formFactor: 'ATX' }),
-    model('corsair650', 70, { brand: 'Corsair', watts: 650, efficiency: 'Bronze', formFactor: 'ATX' }),
-    model('corsair850', 110, { brand: 'Corsair', watts: 850, efficiency: 'Gold', formFactor: 'ATX' }),
-    model('corsair1000', 160, { brand: 'Corsair', watts: 1000, efficiency: 'Gold', formFactor: 'ATX' }),
+    // Keys of products whose maker states rated or continuous power (psuPower.ts): only those are proposed.
+    model('fsp|advangm|1000|ATX|Gold', 40, { brand: 'Other', watts: 1000, efficiency: 'Gold', formFactor: 'ATX' }),
+    model('fsp|advangm|1000|ATX|?', 45, { brand: 'FSP', watts: 1000, efficiency: null, formFactor: 'ATX' }),
+    model('fsp|vitabd|650|ATX|Bronze', 70, { brand: 'FSP', watts: 650, efficiency: 'Bronze', formFactor: 'ATX' }),
+    model('fsp|vitagm|850|ATX|Gold', 110, { brand: 'FSP', watts: 850, efficiency: 'Gold', formFactor: 'ATX' }),
+    model('fsp|vitagm|1000|ATX|Gold', 160, { brand: 'FSP', watts: 1000, efficiency: 'Gold', formFactor: 'ATX' }),
   ],
   fan: [model('fan3', 20, { size: 120, pack: 3 }), model('fan1', 9, { size: 120, pack: 1 })],
 };
@@ -87,7 +90,7 @@ describe('autoCandidates + bestFor (answers 5–6)', () => {
     expect(p.gpuTier).toBe(0);
   });
   it('bestFor: a CPU cap skips stronger chips, and yields when nothing else fits', () => {
-    const pick = (cpuTier: number, total: number) => ({ cpuTier, gpuTier: 0, total, parts: {} }) as unknown as AutoPick;
+    const pick = (cpuTier: number, total: number) => ({ cpuTier, gpuTier: 0, total, level: 0, extra: 0, parts: {} }) as unknown as AutoPick;
     const cands = [pick(10, 900), pick(5, 600), pick(6, 700)];
     expect(bestFor(cands, 5000)!.cpuTier).toBe(10);
     expect(bestFor(cands, 5000, NO_CARD_CPU_TIER_CAP)!.cpuTier).toBe(6);
@@ -113,17 +116,62 @@ describe('a power supply that is never proposed', () => {
   });
 });
 
-describe('the power supply of an automatic build: a verified one first (owner 2026-12-26)', () => {
+describe('the power supply of an automatic build: only one whose maker states its power (owner 2026-12-27)', () => {
   const psu = (key: string, price: number, watts: number) => model(key, price, { brand: 'FSP', watts, efficiency: 'Gold', formFactor: 'ATX' });
-  const picks = (add: ReturnType<typeof psu>[]) => new Set(autoCandidates({ ...models, psu: [...models.psu, ...add] }, 'gaming-1080p').map((p) => p.parts.psu));
+  const picks = (list: ReturnType<typeof psu>[]) => new Set(autoCandidates({ ...models, psu: list }, 'gaming-1080p').map((p) => p.parts.psu));
+  const unchecked = psu('corsair|rme|1000|ATX|Gold', 10, 1000);
   it('the cheapest verified supply wins over a cheaper unchecked one', () => {
     const [cheap, dear] = [psu('fsp|vitagm|1000|ATX|Gold', 200, 1000), psu('fsp|vitagm|850|ATX|Gold', 300, 850)];
-    expect(picks([cheap, dear])).toEqual(new Set([cheap.key]));
+    expect(picks([unchecked, cheap, dear])).toEqual(new Set([cheap.key]));
   });
-  it('no verified supply is strong enough: the cheapest other one, so the build keeps its supply', () => {
+  it('an unchecked supply is never proposed, not even when nothing else is strong enough', () => {
     const small = psu('bequiet|system11|450|ATX|Bronze', 10, 100); // 100 W: under every build's need
-    expect(picks([small])).toEqual(picks([]));
-    expect(picks([]).size).toBeGreaterThan(0);
+    expect(picks([unchecked, small])).toEqual(new Set());
+  });
+  it('a row says ATX 3.x when any offer of the product does', () => {
+    const offers = [{ id: 'a', price: 90, atx3: null, formFactor: 'ATX', title: 'a' }, { id: 'b', price: 95, atx3: true, formFactor: 'ATX', title: 'b' }];
+    const of = (listings: unknown[]) => slotFields('psu', { key: 'k', chip: 'k', cheapest: listings[0], listings } as unknown as Model<PsuListing>).atx3;
+    expect(of(offers)).toBe(true);
+    expect(of(offers.slice(0, 1))).toBeNull();
+  });
+});
+
+describe('the other parts and the budget (D1, D5, D15, D16)', () => {
+  const pick = (o: Partial<AutoPick>) => ({ parts: {}, prices: {}, fanQty: 0, total: 1000, cpuTier: 6, gpuTier: 5, ddr: 4, ramGb: 16, level: 0, extra: 0, overCpu: false, ...o }) as AutoPick;
+  it('a CPU well above the card only when no balanced build fits', () => {
+    const [over, balanced] = [pick({ cpuTier: 8, overCpu: true, total: 800 }), pick({ cpuTier: 5, total: 900 })];
+    expect(bestFor([over, balanced], 1000)).toBe(balanced);
+    expect(bestFor([over, balanced], 850)).toBe(over);
+  });
+  it('better other parts before a faster CPU, up to their share of the budget', () => {
+    const [plain, good, fast] = [pick({}), pick({ level: 1, extra: 60, total: 1060 }), pick({ cpuTier: 7, total: 1100 })];
+    expect(bestFor([plain, good, fast], 1200)).toBe(good);
+    const dear = pick({ level: 2, extra: EXTRA_SHARE * 1200 + 1, total: 1150 });
+    expect(bestFor([plain, dear], 1200)).toBe(plain);
+  });
+  const kept: { what: string; had: Partial<AutoPick>; next: Partial<AutoPick> }[] = [
+    { what: 'card', had: { gpuTier: 6 }, next: { cpuTier: 9 } },
+    { what: 'CPU', had: { cpuTier: 8 }, next: { gpuTier: 6, cpuTier: 7 } },
+    { what: 'memory type', had: { ddr: 5 }, next: { gpuTier: 6 } },
+    { what: 'memory size', had: { ramGb: 32 }, next: { gpuTier: 6 } },
+    { what: 'level', had: { level: 1 }, next: { gpuTier: 6 } },
+  ];
+  it.each(kept)('a bigger budget never lowers the $what', ({ had, next }) => {
+    const prev = pick(had);
+    expect(bestFor([prev, pick(next)], 2000, Infinity, prev)).toBe(prev);
+    expect(bestFor([prev, pick({ ...had, gpuTier: 7 })], 2000, Infinity, prev)!.gpuTier).toBe(7);
+  });
+  it('level 1: a better board, drive and supply; 2: 32 GB; 3: 2 TB; and what they cost', () => {
+    const board = (key: string, price: number, chipset: string) => model(key, price, { ...models.mobo[0].cheapest, id: key, chip: key, price, chipset });
+    const drive = (key: string, price: number, pcie: number, capacity: number) => model(key, price, { ...models.storage[0].cheapest, id: key, chip: key, price, pcie, capacity });
+    const all = { ...models, mobo: [board('a620', 60, 'A620'), board('b650', 90, 'B650')], storage: [drive('gen3', 50, 3, 1000), drive('gen4', 60, 4, 1000), drive('gen4big', 110, 4, 2000)] } as AutoModels;
+    const ps = autoCandidates(all, 'gaming-1080p').filter((p) => p.parts.cpu === 'Ryzen 5 7600|true' && p.parts.gpu === 'b570');
+    expect(ps.map((p) => p.level)).toEqual([0, 1, 2, 3]);
+    expect(ps[0].parts).toMatchObject({ mobo: 'a620', storage: 'gen3', psu: 'fsp|vitabd|650|ATX|Bronze', ram: 'DDR5 16GB (2×8GB) 6000MHz' });
+    expect(ps[1].parts).toMatchObject({ mobo: 'b650', storage: 'gen4', psu: 'fsp|vitagm|850|ATX|Gold', ram: 'DDR5 16GB (2×8GB) 6000MHz' });
+    expect(ps[2].parts).toMatchObject({ storage: 'gen4', ram: 'DDR5 32GB (2×16GB) 6000MHz' });
+    expect(ps[3].parts).toMatchObject({ storage: 'gen4big', ram: 'DDR5 32GB (2×16GB) 6000MHz' });
+    for (const p of ps) expect(p.extra).toBeCloseTo(p.total - ps[0].total, 2);
   });
 });
 
@@ -200,12 +248,12 @@ describe('minimum quality (D6/D14, owner 2026-12-26)', () => {
     expect(of(ps, 'Ryzen 7 7800X3D', 'b570').mobo).toBe('b650');
   });
   it('no supply below Bronze; Gold from 800 W; ATX 3.x from 1000 W', () => {
-    const psu = (key: string, price: number, efficiency: string, atx3: boolean | null = null) => model(key, price, { brand: 'Corsair', watts: 1000, efficiency, atx3, formFactor: 'ATX' }) as Row;
-    const psus = [psu('std', 20, 'Standard'), psu('bronze', 40, 'Bronze'), psu('gold', 60, 'Gold'), psu('atx3', 80, 'Gold', true)];
+    const psu = (series: string, price: number, efficiency: string, atx3: boolean | null = null) => model(`${series}|1000|ATX|${efficiency}`, price, { brand: 'FSP', watts: 1000, efficiency, atx3, formFactor: 'ATX' }) as Row;
+    const psus = [psu('fsp|vitagm', 20, 'Standard'), psu('fsp|vitagm', 40, 'Bronze'), psu('fsp|vitagm', 60, 'Gold'), psu('fsp|advangm', 80, 'Gold', true)];
     const at = (w: number) => of(builds({ psu: psus, gpu: card(w) }), 'Ryzen 5 7600').psu;
-    expect(at(750)).toBe('bronze');
-    expect(at(800)).toBe('gold');
-    expect(at(1000)).toBe('atx3');
+    expect(at(750)).toBe('fsp|vitagm|1000|ATX|Bronze');
+    expect(at(800)).toBe('fsp|vitagm|1000|ATX|Gold');
+    expect(at(1000)).toBe('fsp|advangm|1000|ATX|Gold');
   });
   it('from 800 W: 2x16 GB and a case for a 380 mm card; a case that states no length never', () => {
     const kase = (key: string, price: number, gpuMaxMm: number | null) => model(key, price, { ...models.case[0].cheapest, id: key, chip: key, price, gpuMaxMm }) as Row;
