@@ -10,6 +10,7 @@
 import type { CaseFans, CaseListing, CasePosition } from '../types';
 import type { Model } from './data';
 import { caseFanMounts, caseFansIncluded, gpuPsu, type Build } from './builderData';
+import { cpuWatts } from '../engine/data/cpuPower';
 import type { Text } from './i18n';
 import { plural, type Forms } from './text';
 
@@ -54,13 +55,14 @@ export function includedText(c: Model<CaseListing>): { text: Text; known: boolea
 }
 
 /**
- * Build that needs more airflow: a ≥ 750 W recommendation, a top CPU or a TDP of 125 W and up. `watts`: the build's
- * recommended PSU (the engine's power estimate, builderState.ts), null while unknown.
+ * Build that needs more airflow: a ≥ 750 W recommendation, a top CPU or a base power of 125 W and up (the maker's figure;
+ * the shop's only when the maker states none, B13). `watts`: the build's recommended PSU (the engine's power estimate,
+ * builderState.ts), null while unknown.
  */
 export function highPower(b: Build, watts: number | null = null): boolean {
   watts ??= 0;
   const gpu = b.gpu ? (gpuPsu(b.gpu.cheapest) ?? 0) : 0;
-  const cpu = b.cpu ? /^(Ryzen 9|Core i9|Core Ultra 9)\b/.test(b.cpu.chip) || (b.cpu.cheapest.tdp ?? 0) >= 125 : false;
+  const cpu = b.cpu ? /^(Ryzen 9|Core i9|Core Ultra 9)\b/.test(b.cpu.chip) || (cpuWatts(b.cpu.chip).base ?? b.cpu.cheapest.tdp ?? 0) >= 125 : false;
   return watts >= 750 || gpu >= 750 || cpu;
 }
 

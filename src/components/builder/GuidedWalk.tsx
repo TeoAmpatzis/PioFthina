@@ -195,7 +195,8 @@ export default function GuidedWalk({ state, header, onStep }: { state: BuilderSt
           {step === 'storage' && <SecondDrive state={state} auto={auto} lang={lang} />}
           {step === 'case' && state.slotReady('case') && <FansSection state={state} auto={auto} lang={lang} />}
 
-          <div className="flex items-center gap-2 border-t border-line pt-3">
+          {/* From 1024 px it stays at the bottom of the screen while the products scroll (D12); narrower, the summary bar has the arrows. */}
+          <div className="flex items-center gap-2 border-t border-line pt-3 lg:sticky lg:bottom-0 lg:z-10 lg:bg-panel lg:pb-3">
             {back && (
               <button type="button" onClick={back} className="tap inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-muted ring-1 ring-inset ring-line hover:bg-hover hover:text-fg">
                 <ChevronLeft className="h-4 w-4" /> {t(G.back)}
@@ -207,7 +208,7 @@ export default function GuidedWalk({ state, header, onStep }: { state: BuilderSt
                 onClick={next}
                 className="tap ml-auto inline-flex items-center gap-1 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-panel hover:bg-accent/90"
               >
-                {t(canSkip ? G.skip : G.next)} <ChevronRight className="h-4 w-4" />
+                {canSkip ? t(G.skip) : `${t(G.next)}: ${t(STEP_NAME[STEPS[index + 1]])}`} <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
           </div>

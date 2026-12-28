@@ -204,6 +204,14 @@ function Body({ cat, refs, shared }: { cat: Category; refs: CompareRef[]; shared
         {top}
         {failed}
         {ok[0] && <One cat={cat} s={ok[0]} rows={rows} shared={shared} />}
+        {states[0].status === 'gone' && (
+          <EmptyState
+            icon={Scale}
+            title={tr(lang, CMP.gone)}
+            text={refs[0].slug}
+            action={shared ? <LinkButton variant="primary" href="/parts">{tr(lang, P.browse)}</LinkButton> : <Button onClick={() => removeWithUndo(refs[0], refs[0].slug)}>{tr(lang, P.remove)}</Button>}
+          />
+        )}
       </>
     );
 
@@ -484,7 +492,8 @@ function RowView({ row, columns, lang, special, faded }: { row: CompareRow; colu
                   {row.tags[c] && <span className="ui-badge">{row.tags[c]}</span>}
                 </span>
               ) : (
-                <span className="cmp-v cmp-v--none">{row.empty ?? tr(lang, ROW_TEXT.notStated)}</span>
+                // A product no longer sold has nothing to state: a dash, not a column of «not stated» (D10).
+                <span className="cmp-v cmp-v--none">{c < 0 ? '—' : (row.empty ?? tr(lang, ROW_TEXT.notStated))}</span>
               ))}
             {sub && <span className="cmp-faint">{sub}</span>}
           </td>

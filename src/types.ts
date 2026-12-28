@@ -426,6 +426,8 @@ export interface BuilderIndex {
   minimum: Partial<Record<BuilderUseKey, { total: number; parts: Partial<Record<Slot, string>> } | null>>;
   /** % of graphics cards / cases / coolers whose measurements are known (all models, not just offered). */
   coverage: { gpu: number; case: number; cooler: number };
+  /** The guide's amounts for one part from the day's prices (partBudgets.ts): "ram", "ram:ddr5" → four rising amounts. */
+  partBudgets?: Record<string, number[]>;
 }
 export type BuilderUseKey = 'gaming-1080p' | 'gaming-1440p' | 'gaming-4k' | 'everyday' | 'creating' | 'unsure';
 

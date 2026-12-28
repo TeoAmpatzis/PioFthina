@@ -3,7 +3,8 @@
 // Loaded lazily by the builder (byte rule 11: not in /builder's first paint).
 //
 // Order of a step: (A) meets the use's minimum and costs ≤ 115% of the step's target; (B) meets it but costs more;
-// (C) below the minimum; a PSU with no stated efficiency or an unknown maker last of all (answer 8: never first).
+// (C) below the minimum; a PSU with no stated efficiency or an unknown maker last of all (answer 8: never first). A PSU
+// whose maker does not state rated power comes after every strong enough one that does, whatever the price (owner 2026-12-27).
 // Within a group the verified parts first ("Fit not verified" after them), then: CPU / card by tier at the
 // resolution, then price (a use with no card: cards cheapest first); RAM by capacity, then €/GB; drives NVMe first
 // (the first drive), then €/TB; PSU ≥ the build's need first, then the ones whose maker states rated power, then
@@ -67,10 +68,11 @@ const badPsu = (m: AnyModel) => {
   return blockedPsu(m.key) || !l.brand || l.brand === 'Other' || psuEfficiency(l) == null;
 };
 
-/** 0 = A, 1 = B, 2 = C, 3 = a PSU that is never first. */
+/** 0 = A, 1 = B, 1.5 = a strong enough PSU whose power its maker does not state as rated, 2 = C, 3 = a PSU that is never first. */
 export function groupOf(slot: Slot, m: AnyModel, ctx: RecommendContext): number {
   if (slot === 'psu' && badPsu(m)) return 3;
   if (!meetsMinimum(slot, m, ctx.use, ctx.psuWatts)) return 2;
+  if (slot === 'psu' && psuPower(m.key).kind !== 'rated') return 1.5;
   return ctx.target != null && m.cheapest.price > OVER * ctx.target ? 1 : 0;
 }
 
@@ -105,8 +107,7 @@ export function recommend(
       const i = EFFICIENCY.indexOf(psuEfficiency(l(m)) ?? '');
       return i < 0 ? EFFICIENCY.length : i;
     };
-    const rated = (m: AnyModel) => (psuPower(m.key).kind === 'rated' ? 0 : 1);
-    within = (a, b) => enough(a) - enough(b) || rated(a) - rated(b) || eff(a) - eff(b) || price(a) - price(b);
+    within = (a, b) => enough(a) - enough(b) || eff(a) - eff(b) || price(a) - price(b);
   } else {
     const cfg = CATEGORIES[slot as Category] as unknown as CategoryConfig<BaseListing>;
     const score = recommendedScores(models, slot as Category, cfg.value);

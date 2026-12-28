@@ -141,7 +141,7 @@ for (const width of WIDTHS) {
             const step = await evaluate(`new URL(location.href).searchParams.get('step') || 'cpu'`);
             record(`${width} ${lang} ${page} step-${step}`, await evaluate(AUDIT));
             await screenshot(`${width}-${lang}-builder-step-${step}`);
-            if (!(await click('button', '/^\\s*(Επόμενο|Next|Παράλειψη|Skip)\\s*$/'))) break;
+            if (!(await click('button', '/^\\s*(Επόμενο: .+|Next: .+|Παράλειψη|Skip)\\s*$/'))) break;
             await sleep(1200);
           }
           return true;

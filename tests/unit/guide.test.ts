@@ -1,6 +1,8 @@
 // tests/unit/guide.test.ts — the step-by-step guide's three builds and budget input
 import { describe, expect, it } from 'vitest';
-import { BUDGET_PRESETS, cappedBudget, cpuChange, listHref, parseBudget, readGuide, shownTotal, threeBuilds, useKeyOf } from '../../src/lib/guide';
+import { BUDGET_PRESETS, cappedBudget, cpuChange, listHref, parseBudget, readGuide, presetsFor, shownTotal, threeBuilds, useKeyOf } from '../../src/lib/guide';
+import { isStrongest } from '../../src/lib/autoPick';
+import { amountsOf, partBudgets } from '../../src/lib/partBudgets';
 import type { AutoFile } from '../../src/types';
 
 // 3 builds: totals 500, 750, 1250; grid 500..1500 step 50 = 21 points.
@@ -19,6 +21,15 @@ const file = {
   uses: { 'gaming-1080p': [...Array(5).fill(0), ...Array(10).fill(1), ...Array(6).fill(2)] },
   min: { 'gaming-1080p': 0 },
 } as unknown as AutoFile;
+
+it('D16: only the build of the grid top is the strongest; a cheaper one is not', () => {
+  const at = (budget: number) => {
+    const r = threeBuilds(file, 'gaming-1080p', budget);
+    return r.kind === 'builds' && isStrongest(file, 'gaming-1080p', r.builds[r.builds.length - 1]);
+  };
+  expect(at(1300)).toBe(true); // the same build as at 1500, the top
+  expect(at(800)).toBe(false);
+});
 
 const totals = (r: ReturnType<typeof threeBuilds>) => (r.kind === 'builds' ? r.builds.map((b) => b.total) : r);
 
@@ -107,10 +118,22 @@ describe('readGuide', () => {
     expect(read('gwhat=pc&guse=creating&gres=4k').steps).toEqual(['what', 'use', 'budget']);
   });
   it('a single part asks which part and the budget (no use: it would not change the list), and ends at its list with the budget as the price cap', () => {
-    const g = read('gwhat=part&gpart=cpu&gbudget=300');
+    const g = read('gwhat=part&gpart=psu&gbudget=100');
     expect(g.steps).toEqual(['what', 'part', 'budget']);
-    expect(read('gwhat=part&gpart=cpu&gstep=use').step).toBe('budget');
-    expect(listHref(g.answers)).toBe('/cpu?max=300');
+    expect(read('gwhat=part&gpart=psu&gstep=use').step).toBe('budget');
+    expect(listHref(g.answers)).toBe('/psu?max=100');
+  });
+  it('D19: a processor, board or memory also asks what it must match, and the list opens with that filter', () => {
+    const g = read('gwhat=part&gpart=cpu&gfit=am5&gbudget=300');
+    expect(g.steps).toEqual(['what', 'part', 'fit', 'budget']);
+    expect(listHref(g.answers)).toBe('/cpu?socket=am5&max=300');
+    expect(listHref(read('gwhat=part&gpart=ram&gfit=ddr4&gbudget=200').answers)).toBe('/ram?type=ddr4&max=200');
+    expect(listHref(read('gwhat=part&gpart=mobo&gfit=any&gbudget=200').answers)).toBe('/mobo?max=200'); // «not sure»
+    expect(read('gwhat=part&gpart=cpu&gbudget=300').step).toBe('fit');
+  });
+  it('D19: an answer of another part is no answer', () => {
+    expect(read('gwhat=part&gpart=ram&gfit=am5').answers.fit).toBeUndefined();
+    expect(read('gwhat=part&gpart=gpu&gfit=any').answers.fit).toBeUndefined();
   });
   it('the step in the address counts only when every earlier step is answered', () => {
     expect(read('gstep=use&gwhat=pc').step).toBe('use');
@@ -150,9 +173,31 @@ describe('D13: the step counter', () => {
     const { answers, steps } = readGuide(new URLSearchParams(q));
     return shownTotal(answers, steps);
   };
-  it('one part: no total on the first question, then 3 on every step', () => {
-    expect(total('gstep=what')).toBeNull();
-    for (const q of ['gwhat=part&gstep=what', 'gwhat=part&gstep=part', 'gwhat=part&gpart=gpu&gstep=budget']) expect(total(q), q).toBe(3);
+  it('one part: no total until the part is known (some ask what they must match), then the same on every step', () => {
+    for (const q of ['gstep=what', 'gwhat=part&gstep=what', 'gwhat=part&gstep=part']) expect(total(q), q).toBeNull();
+    for (const q of ['gwhat=part&gpart=gpu&gstep=part', 'gwhat=part&gpart=gpu&gstep=budget']) expect(total(q), q).toBe(3);
+    for (const q of ['gwhat=part&gpart=ram&gstep=part', 'gwhat=part&gpart=ram&gstep=fit']) expect(total(q), q).toBe(4);
     expect(total('gwhat=pc&gstep=use')).toBe(4);
+  });
+});
+
+describe('D19: one part, amounts from the day’s prices', () => {
+  const ram = (n: number, type: string, capacity: number, from: number) =>
+    Array.from({ length: n }, (_, i) => ({ id: `${type}${capacity}-${i}`, chip: type, type, capacity, formFactor: 'Desktop', price: from + i * 20 }));
+  it('four rising amounts; too few prices or all alike give none', () => {
+    expect(amountsOf(Array.from({ length: 101 }, (_, i) => 100 + i * 10))).toEqual([200, 350, 600, 850]);
+    const mice = Array.from({ length: 101 }, (_, i) => ({ id: `m${i}`, price: 100 + i * 10 }));
+    expect(partBudgets({ mouse: { listings: mice as never } }).mouse).toEqual([350, 600, 850, 1000]); // cheap accessories start higher
+    expect(amountsOf([100, 200, 300])).toBeNull();
+    expect(amountsOf(Array(50).fill(80))).toBeNull();
+  });
+  it('each memory type has its own amounts, and small sticks do not pull them down', () => {
+    const b = partBudgets({ ram: { listings: [...ram(40, 'DDR4', 16, 100), ...ram(40, 'DDR5', 32, 500), ...ram(200, 'DDR4', 4, 10)] as never } });
+    expect(b['ram:ddr4'][0]).toBeGreaterThanOrEqual(100);
+    expect(b['ram:ddr5'][0]).toBeGreaterThanOrEqual(500);
+    expect(presetsFor({ what: 'part', part: 'ram', fit: 'ddr5' }, b)).toBe(b['ram:ddr5']);
+    expect(presetsFor({ what: 'part', part: 'ram', fit: 'any' }, b)).toBe(b.ram);
+    expect(presetsFor({ what: 'part', part: 'fan' }, b)).toHaveLength(4); // nothing from the day: the fixed ones
+    expect(presetsFor({ what: 'pc' }, b)).toEqual([...BUDGET_PRESETS]);
   });
 });

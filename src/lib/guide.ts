@@ -2,19 +2,16 @@
 import type { AutoFile } from '../types';
 import { autoFor, closestOver, type AutoChoice } from './autoPick';
 import type { Text } from './i18n';
-import type { GuideAnswers, GuidePart } from './guideAddress';
+import { BUDGET_PRESETS, FIT, FIT_ANY, isFitPart, type GuideAnswers, type GuidePart } from './guideAddress';
 import type { UseKey } from './useMinimums';
 
-/** Owner decision 2026-11-17: one budget row; "2.500 € +" opens the free amount field. */
-export const BUDGET_PRESETS = [900, 1300, 1800, 2500] as const;
-
-/** One part: four amounts that fit that part's prices in the Greek market (the fifth tile, «last +», opens the free field). */
+/** One part: four amounts while the build's own ones (partBudgets.ts, from the day's prices) are not loaded; prices of 2026-12-28 (the fifth tile, «last +», opens the free field). */
 export const PART_PRESETS: Record<GuidePart, readonly number[]> = {
-  gpu: [250, 450, 800, 1300],
-  cpu: [120, 220, 350, 550],
+  gpu: [350, 600, 950, 2100],
+  cpu: [100, 180, 300, 400],
   mobo: [90, 140, 220, 350],
-  ram: [50, 90, 150, 250],
-  storage: [50, 90, 150, 250],
+  ram: [150, 300, 600, 1100],
+  storage: [100, 170, 300, 600],
   psu: [50, 90, 140, 200],
   case: [50, 80, 120, 180],
   cooler: [25, 50, 90, 150],
@@ -24,15 +21,19 @@ export const PART_PRESETS: Record<GuidePart, readonly number[]> = {
   headphones: [40, 80, 150, 300],
   mousepad: [10, 20, 35, 60],
 };
-/** The budget tiles of the answers: a whole PC's four amounts, or the part's own. */
-export const presetsFor = (a: GuideAnswers): readonly number[] => (a.what === 'part' ? PART_PRESETS[a.part ?? 'gpu'] : BUDGET_PRESETS);
+/** The budget tiles of the answers: a whole PC's four amounts, or the part's own from today's prices (`today`, the index file's partBudgets). */
+export function presetsFor(a: GuideAnswers, today: Record<string, number[]> | null = null): readonly number[] {
+  if (a.what !== 'part') return BUDGET_PRESETS;
+  const part = a.part ?? 'gpu';
+  return today?.[`${part}:${a.fit}`] ?? today?.[part] ?? PART_PRESETS[part];
+}
 
 /** Which reason the results give for another processor (tiers of the cheaper build's and of this one's): a lower tier is said, not sold (D15); the money is said to go to the card only when the card is better. */
 export const cpuChange = (before: number | undefined, now: number | undefined, betterCard: boolean) =>
   before != null && now != null && now < before ? (betterCard ? 'whyCpuWeakerCard' : 'whyCpuWeaker') : 'whyCpu';
 
-/** The counter's total: none until «whole PC or one part» is answered, as the two have different lengths (D13). */
-export const shownTotal = (a: GuideAnswers, steps: readonly unknown[]) => (a.what ? steps.length : null);
+/** The counter's total: none until «whole PC or one part», and for one part which, are answered, as their lengths differ (D13). */
+export const shownTotal = (a: GuideAnswers, steps: readonly unknown[]) => (a.what === 'pc' || a.part ? steps.length : null);
 
 /** Each cheaper build costs at most this share of the next one (proposal; tune with the owner). */
 const STEP_DOWN = 0.85;
@@ -69,13 +70,14 @@ export function parseBudget(text: string): number | null {
   return n > 0 ? n : null;
 }
 
-export { guideHref, readGuide, stepsOf, type GuideAnswers, type GuideStep } from './guideAddress';
+export { BUDGET_PRESETS, guideHref, readGuide, stepsOf, type GuideAnswers, type GuideStep } from './guideAddress';
 
 /** The auto.json use of the answers: gaming at its screen (1080p when none), the other uses as they are. */
 export const useKeyOf = (a: GuideAnswers): UseKey => (a.use === 'everyday' || a.use === 'creating' ? a.use : `gaming-${a.res ?? '1080p'}`);
 
-/** One part ends at its category list, recommended order, with the budget as the list's own price cap (`max`). */
-export const listHref = (a: GuideAnswers) => `/${a.part ?? 'gpu'}?max=${a.budget}`;
+/** One part ends at its category list, recommended order, with what it must match (D19) and the budget as the list's own filters. */
+export const listHref = (a: GuideAnswers) =>
+  `/${a.part ?? 'gpu'}?${isFitPart(a.part) && a.fit && a.fit !== FIT_ANY ? `${FIT[a.part].param}=${a.fit}&` : ''}max=${a.budget}`;
 
 export const TIER_NAMES: Record<1 | 2 | 3, Text[]> = {
   1: [{ el: 'Η πρότασή μας', en: 'Our suggestion' }],

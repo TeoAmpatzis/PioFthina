@@ -186,17 +186,20 @@ for (const size of SIZES) {
       await expect(page.getByText('Ερώτηση 3 από 3')).toBeVisible();
     });
 
-    test('one part: graphics card or CPU → budget ends at the category list capped at the budget (no use question)', async ({ page }) => {
+    test('one part: CPU → the processor it replaces → budget ends at the category list with that socket, capped at the budget (no use question)', async ({ page }) => {
       await open(page);
       await pick(page, 'Ένα εξάρτημα');
-      await expect(page.getByText('Ερώτηση 2 από 3')).toBeVisible();
+      await expect(page.getByText('Ερώτηση 2', { exact: true })).toBeVisible(); // no total until the part is known
       await pick(page, 'Επεξεργαστής');
-      await expect(page.getByText('Ερώτηση 3 από 3')).toBeVisible();
+      await expect(page.getByText('Ερώτηση 3 από 4')).toBeVisible();
+      await expect(title(page)).toHaveText('Τι επεξεργαστή έχει τώρα το PC σου;');
+      await pick(page, /Ryzen 7000/);
+      await expect(page.getByText('Ερώτηση 4 από 4')).toBeVisible();
       await expect(title(page)).toHaveText('Μέχρι πόσα θες να δώσεις;');
       await expect(page.locator('[data-guide-preview]')).toHaveCount(0);
       await page.getByLabel('Άλλο ποσό').fill('300');
       await bar(page).getByRole('button', { name: 'Δες τη λίστα' }).click();
-      await expect(page).toHaveURL(/\/cpu\?max=300$/);
+      await expect(page).toHaveURL(/\/cpu\?socket=am5&max=300$/);
       await page.goBack();
       await expect(title(page)).toHaveText('Μέχρι πόσα θες να δώσεις;');
     });

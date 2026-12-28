@@ -341,7 +341,7 @@ export default function MyListPage() {
       <button type="button" className="ui-btn ui-btn--primary ui-cta tap" disabled={verdict.kind !== 'ok'} onClick={compareThem}>{tr(lang, PAGE_LIST.selCompare)}</button>
       <span className="list-sel-hint">{verdict.kind === 'many' ? tr(lang, PAGE_LIST.selTooMany) : verdict.kind === 'ok' ? ' ' : tr(lang, PAGE_LIST.selNeed)}</span>
       <button type="button" className="ui-btn ui-btn--secondary tap" disabled={toBuilder.kind !== 'ok'} onClick={toBuilderNow}>{tr(lang, PAGE_LIST.selBuilder)}</button>
-      <span className="list-sel-hint">{toBuilder.kind === 'bad' ? tr(lang, toBuilder.why === 'dup' ? PAGE_LIST.selBuilderDup : PAGE_LIST.selBuilderCat) : ' '}</span>
+      <span className="list-sel-hint">{toBuilder.kind === 'ok' ? ' ' : tr(lang, toBuilder.kind === 'bad' && toBuilder.why === 'cat' ? PAGE_LIST.selBuilderCat : PAGE_LIST.selBuilderDup)}</span>
       <button type="button" className="list-sel-clear" disabled={picked.length === 0} onClick={() => setTicked(new Set())}>{tr(lang, PAGE_LIST.selClear)}</button>
       <span className="list-sel-note">{tr(lang, PAGE_LIST.selNote)}</span>
     </section>

@@ -23,6 +23,7 @@ describe('CPU power: base and max shown apart', () => {
   });
   it('a chip without a shop TDP still has both (i5-14600K)', () => expect(POWER(cpu('Core i5-14600K'))!.map((i) => i.value)).toEqual(['125 W', '181 W']));
   it('AMD publishes no max: only the base', () => expect(POWER(cpu('Ryzen 5 7600', 65))).toEqual([{ label: 'Base power (TDP)', value: '65 W' }]));
+  it('an older Intel chip has only the "TDP" of its page: a base, never a max', () => expect(POWER(cpu('Core i5-10600K', 182))).toEqual([{ label: 'Base power (TDP)', value: '125 W' }]));
   it('no maker figure: the shops\' TDP under its own label; nothing at all: no row', () => {
     expect(POWER(cpu('Xeon E-2414', 55))).toEqual([{ label: 'TDP (from shops)', value: '55 W' }]);
     expect(POWER(cpu('Xeon E-2414'))).toBeUndefined();

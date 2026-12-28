@@ -3,7 +3,7 @@ import { ArrowRight, PcCase, RefreshCw } from 'lucide-react';
 import { tr, useLang } from '../lib/i18n';
 import { formatWhole, timeAgo } from '../lib/format';
 import { afterFirstPaint } from '../lib/paint';
-import { guideHref } from '../lib/guideAddress';
+import { BUDGET_PRESETS, guideHref } from '../lib/guideAddress';
 import { USE_ICON, USE_LABEL } from '../lib/uses';
 import { loadHome, type HomeFile } from '../lib/homeData';
 import { Segmented } from '../ui/Segmented';
@@ -22,10 +22,9 @@ const Sections = lazy(() => sections().then((m) => ({ default: m.HomeSections })
 const GUIDE = NAV.find((n) => n.id === 'guide')!.href;
 const USES = ['gaming', 'everyday', 'creating', 'unsure'] as const;
 type Use = (typeof USES)[number];
-/** The board's slider (500–3000, step 50) and its five quick amounts. */
+/** The board's slider (500–3000, step 50); its quick amounts are the guide's and the builder's (D3). */
 const MIN = 500;
 const MAX = 3000;
-const PRESETS = [700, 1000, 1300, 2000, 3000];
 /** The hero's store dots (decision 12: one colour per source), in the board's order. */
 const DOTS: [SourceName, string][] = [['skroutz', 'S'], ['bestprice', 'B'], ['shopflix', 'Sh'], ['eshop', 'e'], ['powerpc', 'P'], ['plaisio', 'Pl'], ['kotsovolos', 'Ko']];
 
@@ -97,7 +96,7 @@ export function Home() {
                 </div>
                 <input id="home-budget" type="range" min={MIN} max={MAX} step={50} value={budget} aria-valuetext={formatWhole(budget, lang)} onChange={(e) => setBudget(Number(e.target.value))} style={{ '--fill': fill } as CSSProperties} />
                 <div role="group" aria-label={t('presets')} className="home-presets">
-                  {PRESETS.map((v) => <button key={v} type="button" className="num" aria-pressed={budget === v} onClick={() => setBudget(v)}>{formatWhole(v, lang)}</button>)}
+                  {BUDGET_PRESETS.map((v) => <button key={v} type="button" className="num" aria-pressed={budget === v} onClick={() => setBudget(v)}>{formatWhole(v, lang)}</button>)}
                 </div>
               </div>
               <div className="home-actions">

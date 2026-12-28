@@ -8,7 +8,7 @@ import { HeroPc } from '../../ui/art';
 import { ArrowRight, Info, ListChecks, ListOrdered, Sparkles } from 'lucide-react';
 import { Breadcrumbs } from '../../ui/nav';
 import type { AutoFile, BuilderIndex } from '../../types';
-import { autoFor, loadAuto } from '../../lib/autoPick';
+import { autoFor, isStrongest, loadAuto } from '../../lib/autoPick';
 import { loadIndex } from '../../lib/builderIndex';
 import { BUDGET_PRESETS, parseBudget } from '../../lib/guide';
 import { USE_ICON } from '../../lib/uses';
@@ -230,6 +230,7 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
             </button>
           </p>
         )}
+        {pick?.kind === 'build' && key && auto && isStrongest(auto, key, pick.build) && <p className="text-sm text-muted">{t(UI.strongestBuild)}</p>}
         {pick?.kind === 'above' && auto && <p className="text-sm text-muted">{fill(t(B.aboveRange), { max: formatWhole(auto.grid.to, lang) })}</p>}
         {autoFailed && (
           <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted">

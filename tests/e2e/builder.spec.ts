@@ -10,7 +10,7 @@ const TEXT = {
   buildForMe: { el: "Φτιάξ' το για μένα", en: 'Build it for me' },
   stepByStep: { el: 'Βήμα-βήμα', en: 'Step by step' },
   choose: { el: 'Επιλογή', en: 'Choose' },
-  next: { el: /^\s*(Επόμενο|Παράλειψη)\s*$/, en: /^\s*(Next|Skip)\s*$/ },
+  next: { el: /^\s*(Επόμενο: .+|Παράλειψη)\s*$/, en: /^\s*(Next: .+|Skip)\s*$/ }, // «Επόμενο: Μητρική» names the step it leads to
   review: { el: 'Σύνοψη', en: 'Review' },
   retry: { el: 'Δοκίμασε ξανά', en: 'Try again' },
   // Budget chips in whole euros, the sign on the language's side (task 14, #30).
