@@ -807,6 +807,24 @@
   }
 }
 
+/* «Αρχική» wears .guide-close's key. Icon only below the desktop, and the logo is the symbol alone on phones, so the
+   progress bar keeps its room. After the 767px block on purpose (same specificity as .guide-close there). */
+@media (max-width: 1023px) {
+  .guide-home {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+  .guide-home .guide-close__t {
+    display: none;
+  }
+}
+@media (max-width: 479px) {
+  .guide-logo svg:last-child {
+    display: none;
+  }
+}
+
 /* ---------- The same depth as the buttons ---------- */
 .guide-card {
   box-shadow: var(--slab-shadow);

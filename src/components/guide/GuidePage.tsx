@@ -17,6 +17,7 @@ import {
   Gamepad2,
   HardDrive,
   Headphones,
+  House,
   Layers,
   Link2,
   MemoryStick,
@@ -223,7 +224,7 @@ const Backdrop = () => (
   </div>
 );
 
-/** The guide's own header (board L203–218): logo, title, progress «n / m» on the questions, language, «Κλείσε». */
+/** The guide's own header (board L203–218): logo, «Αρχική», title, progress «n / m» on the questions, language, «Κλείσε». */
 function Top({ lang, at, total, shown }: { lang: Lang; at?: number; total?: number; shown?: number | null }) {
   const t = (x: Text) => tr(lang, x);
   return (
@@ -231,6 +232,12 @@ function Top({ lang, at, total, shown }: { lang: Lang; at?: number; total?: numb
       <div className="shell-bar guide-top__bar">
         <a href="/" aria-label={t(UI.homeLink)} className="guide-logo">
           <Wordmark className="text-[21px]" />
+        </a>
+        <a href="/" aria-label={t(UI.home)} className="guide-close guide-home tap-square">
+          <House size={16} strokeWidth={2.6} aria-hidden="true" />
+          <span className="guide-close__t" aria-hidden="true">
+            {t(UI.home)}
+          </span>
         </a>
         <span className="guide-top__title">{t(G.title)}</span>
         {at != null && total ? (
