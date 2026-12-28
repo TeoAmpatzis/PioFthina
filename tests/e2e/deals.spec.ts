@@ -25,7 +25,7 @@ for (const width of [1440, 360]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/deals');
     await expect(page.locator('main h1')).toHaveText('Προσφορές, και πόσο αληθινές είναι');
-    await expect(page.locator('.deals-lead')).toContainText('πραγματικές πτώσεις');
+    await expect(page.locator('.deals-lead')).toContainText('Πρώτα οι πτώσεις που μετρήσαμε εμείς');
     await expect(cards(page).first()).toBeVisible();
     const rows = await rowsOf(page);
     await expect(cards(page)).toHaveCount(Math.min(24, ordered(rows, '').length));

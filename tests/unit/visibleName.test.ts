@@ -69,7 +69,7 @@ describe('visibleName', () => {
       expect(entries.map((e) => e.key)).toEqual(keys);
       expect(entries.map((e) => e.slug)).toEqual(slugs);
       const html =
-        '<title>t</title><meta name="description" content=""><meta property="og:url" content=""><meta property="og:title" content=""><meta name="twitter:title" content=""><meta property="og:description" content=""><meta name="twitter:description" content=""></head>';
+        '<title>t</title><meta name="description" content=""><meta property="og:url" content=""><meta property="og:title" content=""><meta name="twitter:title" content=""><meta property="og:description" content=""><meta name="twitter:description" content=""></head><body><div id="root"></div></body>';
       for (const [, page] of productPages(html, cat, chunks)) expect(names.some((n) => page.includes(`<title>${n} — `))).toBe(true);
       const found = searchFile({ [cat]: latest }, BUILT).cats[cat]!.m;
       expect(found.map((m) => m[0]).sort()).toEqual(names);

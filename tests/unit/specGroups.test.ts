@@ -7,6 +7,7 @@ import { CATEGORY_IDS } from '../../src/lib/categories';
 import { candidates, fitContext, slotModels } from '../../src/lib/builderData';
 import { modelChunks, type CategoryInput } from '../../src/lib/derive';
 import { SPEC_GROUP_ORDER, specGroups } from '../../src/ui/specGroups';
+import { num } from '../../src/ui/strings';
 import type { BaseListing, CaseListing, Category, GpuListing, History, Imported, Latest, ModelEntry, StorageListing } from '../../src/types';
 
 const base = { id: 'x:1', source: 'skroutz', title: 't', url: 'u', price: 100, shopCount: 1, scrapedAt: '2026-10-17' } as const;
@@ -118,11 +119,13 @@ describe('GPU length estimate (builder.fitContext rule)', () => {
     expect(dims.items[0].tag).toBe('estimate');
     expect(specGroups('gpu', e!.listings, 'el', e!.lengthEstimate).find((g) => g.id === 'dimensions')!.items[0].tag).toBe('εκτίμηση');
   });
-  it('a measured card shows its length without a tag, an unmeasured one of a chip without an estimate shows nothing', () => {
+  it('a measured card shows its length (a range when its offers differ) without a tag, an unmeasured one of a chip without an estimate shows nothing', () => {
     if (!gpus.length) return;
     const m = gpus.find(measured)!;
     const item = specGroups('gpu', m.listings, 'en', m.lengthEstimate).find((g) => g.id === 'dimensions')!.items[0];
-    expect(item.value).toMatch(/^\d[\d.,]* mm$/);
+    const lengths = m.listings.flatMap((l) => (l as GpuListing).lengthMm ?? []);
+    const [min, max] = [Math.min(...lengths), Math.max(...lengths)];
+    expect(item.value).toBe(min === max ? `${num('en', min)} mm` : `${num('en', min)}–${num('en', max)} mm`);
     expect(item.tag).toBeUndefined();
     const none = gpus.find((g) => !g.lengthEstimate && !measured(g))!;
     expect(specGroups('gpu', none.listings, 'en', none.lengthEstimate).some((g) => g.id === 'dimensions')).toBe(false);
