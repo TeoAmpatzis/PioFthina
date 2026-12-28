@@ -63,6 +63,13 @@ describe('category moves', () => {
     expect(activeMoves({ '/cooler/a': '/fan/a', '/cooler/b': '/fan/b', '/cooler/c': '/fan/c', '/cooler/d e': '/fan/a', '/cooler/f': 3 }, pages)).toEqual({ '/cooler/a': '/fan/a' });
     for (const raw of [null, [], 'x', ['/fan/a']]) expect(activeMoves(raw, pages)).toEqual({});
   });
+  it('goes straight to the last address: moves and renames in any order, many to one, never in circles', () => {
+    const live = new Set(['/fan/c-120mm', '/gpu/x']);
+    const moves = { '/cooler/a': '/fan/b', '/cooler/a2': '/fan/b', '/fan/b': '/fan/b2', '/fan/c120mm': '/gpu/x', '/fan/l1': '/fan/l2', '/fan/l2': '/fan/l1', '/cooler/z': '/fan/old' };
+    const renames = { '/fan/b2': '/fan/c-120mm', '/fan/old': '/gpu/x' };
+    const to = '/fan/c-120mm';
+    expect(activeMoves(moves, live, renames)).toEqual({ '/cooler/a': to, '/cooler/a2': to, '/fan/b': to, '/cooler/z': '/gpu/x', '/fan/old': '/gpu/x' });
+  });
 });
 
 describe('model pages', () => {

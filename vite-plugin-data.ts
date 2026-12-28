@@ -12,12 +12,13 @@
 // - `vite` (dev): serves the same files from memory, re-derived when the scraper's files change.
 
 import { sitemaps } from './src/lib/sitemap';
-import { activeMoves, PAGE_GROUPS, productPages, staticPages } from './src/lib/staticPages';
+import { activeMoves, PAGE_GROUPS, productPages, renamedAddresses, staticPages } from './src/lib/staticPages';
+import { joinMovedHistory, withJoinedKeys } from './src/lib/historyJoin';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { dirname, join, relative, resolve } from 'node:path';
 import type { Plugin } from 'vite';
-import type { Category, DealsFile, History, Imported, Latest, Manifest, ModelChunk } from './src/types';
+import type { AliasFile, Category, DealsFile, History, Imported, Latest, Manifest, ModelChunk } from './src/types';
 import { CATEGORIES, CATEGORY_IDS } from './src/lib/categories';
 import { listingKey, suspectListings, type Suspect } from './src/lib/sanity';
 import { withDeals } from './src/lib/deals';
@@ -114,7 +115,7 @@ const ALIASES_PATH = join(process.cwd(), 'scraper', 'model_aliases.json');
  * a non-readable key's slug is not derivable from the key); any other key's is the key's form, which the lookups
  * (slug.slugLookup) match with every spelling of the address.
  */
-export function aliasesJson(models: Partial<Record<Category, ModelChunk[]>>, builtAt: string, raw: AliasSource, moves: Record<string, string> = {}): string {
+export function aliasesJson(models: Partial<Record<Category, ModelChunk[]>>, builtAt: string, raw: AliasSource): string {
   const slugs = new Map<string, string>();
   for (const [cat, chunks] of Object.entries(models))
     for (const chunk of chunks) for (const e of Object.values(chunk.models)) slugs.set(`${cat}\0${e.key}`, e.slug);
@@ -122,17 +123,26 @@ export function aliasesJson(models: Partial<Record<Category, ModelChunk[]>>, bui
     if (cat === 'gpu' || cat === 'cpu' || cat === 'ram' || cat === 'psu') return nameSlug(key);
     return (which === 'new' ? slugs.get(`${cat}\0${key}`) : undefined) ?? key.toLowerCase();
   };
-  return JSON.stringify({ ...aliasFile(raw, builtAt, slugOf), moves });
+  return JSON.stringify(aliasFile(raw, builtAt, slugOf));
 }
 
-/** The category moves this build redirects. A missing or broken file means none: it must not stop a data deploy. */
-function categoryMoves(models: Partial<Record<Category, ModelChunk[]>>): Record<string, string> {
+/** scraper/category_moves.json. A missing or broken file means no moves: it must not stop a data deploy. */
+function rawMoves(): unknown {
   try {
-    const raw: unknown = JSON.parse(readFileSync(join(process.cwd(), 'scraper', 'category_moves.json'), 'utf8'));
+    return JSON.parse(readFileSync(join(process.cwd(), 'scraper', 'category_moves.json'), 'utf8'));
+  } catch (e) {
+    console.warn(`[data] WARNING: no category moves read: ${(e as Error).message}`);
+    return {};
+  }
+}
+
+/** The category moves this build redirects. */
+function categoryMoves(raw: unknown, models: Partial<Record<Category, ModelChunk[]>>, aliases: AliasFile['cats']): Record<string, string> {
+  try {
     const pages = new Set<string>();
     for (const [cat, chunks] of Object.entries(models))
       for (const chunk of chunks) for (const e of Object.values(chunk.models)) if (e.listings.length) pages.add(`/${cat}/${e.slug}`);
-    const moves = activeMoves(raw, pages);
+    const moves = activeMoves(raw, pages, renamedAddresses(aliases));
     console.log(`[data] category moves redirected: ${Object.keys(moves).length}`);
     return moves;
   } catch (e) {
@@ -147,6 +157,15 @@ export function derive(
   image?: ImageLookup,
 ): { files: Record<string, string>; manifest: Manifest; models: Partial<Record<Category, ModelChunk[]>>; moves: Record<string, string> } {
   const inputs = readInputs();
+  const moveList = rawMoves();
+  let aliasSource = readJson<AliasSource>(ALIASES_PATH, {});
+  try {
+    const joined = joinMovedHistory(inputs, moveList, (JSON.parse(aliasesJson({}, builtAt, aliasSource)) as AliasFile).cats);
+    aliasSource = withJoinedKeys(aliasSource, joined);
+    console.log(`[data] moved, renamed or merged products whose older price history was joined: ${joined.length}`);
+  } catch (e) {
+    console.warn(`[data] WARNING: moved products show no older price history: ${(e as Error).message}`);
+  }
   const files: Record<string, string> = {};
   const latest: Partial<Record<Category, Latest>> = {};
   const history: Partial<Record<Category, History>> = {};
@@ -205,8 +224,9 @@ export function derive(
   for (const [slot, file] of Object.entries(builder.slots)) files[`data/builder/${slot}.json`] = JSON.stringify(file);
   for (const [slot, file] of Object.entries(builder.extras)) files[`data/builder/${slot}-extra.json`] = JSON.stringify(file);
   for (const [path, chunk] of Object.entries(compatFiles(latest, builtAt))) files[path] = JSON.stringify(chunk);
-  const moves = categoryMoves(models);
-  files['data/aliases.json'] = aliasesJson(models, builtAt, readJson<AliasSource>(ALIASES_PATH, {}), moves);
+  const aliases = JSON.parse(aliasesJson(models, builtAt, aliasSource)) as AliasFile;
+  const moves = categoryMoves(moveList, models, aliases.cats);
+  files['data/aliases.json'] = JSON.stringify({ ...aliases, moves });
   files['data/search.json'] = JSON.stringify(searchFile(latest, builtAt));
   files['data/search-offers.json'] = JSON.stringify(searchOffersFile(latest, builtAt));
   for (const [cat, f] of Object.entries(searchPhotosFile(latest, builtAt, image))) files[`data/search-photos/${cat}.json`] = JSON.stringify(f);
@@ -322,6 +342,7 @@ export default function dataFiles(): Plugin {
           const group = groupOf(from.split('/')[1]);
           return (group ? join(split, group) : outDir) === dir ? [`${from} ${to} 301\n`] : [];
         });
+        if (lines.length > 1_900) this.warn(`${dir}: ${lines.length} redirects; Cloudflare takes 2,000 fixed ones per Worker`);
         const file = join(dir, '_redirects');
         if (lines.length) write(dir, '_redirects', lines.join('') + (existsSync(file) ? readFileSync(file, 'utf8') : ''));
       }

@@ -8,7 +8,7 @@ export interface Aliases {
   keys: Record<Category, Record<string, string>>;
   /** old address segment -> final one, per category (product pages). */
   slugs: Record<Category, Record<string, string>>;
-  /** Old address -> new one in another category. */
+  /** Old address -> new one, mostly in another category. */
   moves?: Record<string, string>;
 }
 

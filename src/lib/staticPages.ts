@@ -5,10 +5,11 @@
 import { CATEGORY_LIST, INFO_PAGES } from './routes';
 import { formatPrice } from './format';
 import { jsonLdText, pageMeta, productJsonLd, type Meta } from './pageMeta';
+import { slugLookup } from './slug';
 import { SOURCES } from './sources';
 import { tr } from './text';
 import { CATS } from '../shell/nav';
-import type { Category, ModelChunk, ModelEntry } from '../types';
+import type { AliasFile, Category, ModelChunk, ModelEntry } from '../types';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -85,11 +86,46 @@ export function staticPages(indexHtml: string, chunksOf: [Category, ModelChunk[]
  * assets-only Workers (wrangler.<group>.jsonc, routes /<cat>/*), written to dist-pages/<group>. The rest stay in dist. */
 export const PAGE_GROUPS: Record<string, Category[]> = { headphones: ['headphones'], mice: ['mouse', 'mousepad'], screens: ['laptops', 'monitor'] };
 
-/** The category moves (scraper/category_moves.json: old address -> new) to redirect in this build: only those whose new
- * page exists and whose old page does not. Cloudflare follows a redirect even when the old page's file is there. */
-export function activeMoves(raw: unknown, pages: ReadonlySet<string>): Record<string, string> {
+/** Any spelling of an address in the form a model is looked up under (slug.slugLookup). */
+const lookupForm = (address: string) => {
+  const [, cat, segment] = address.split('/');
+  return `/${cat}/${slugLookup(cat, segment)}`;
+};
+
+/** The renames of model_aliases.json as addresses: a move may end at a model that was renamed later, and the reverse. */
+export const renamedAddresses = (cats: AliasFile['cats']): Record<string, string> =>
+  Object.fromEntries(Object.entries(cats).flatMap(([cat, records]) => records.map((r) => [`/${cat}/${r.oldSlug}`, `/${cat}/${r.newSlug}`])));
+
+/** The moves (scraper/category_moves.json: old address -> new, any number of old ones to one new) to redirect in this build,
+ * each straight to its last address (moves and `renames` followed to the end). Only those that end at an existing page and
+ * whose old page does not exist: Cloudflare follows a redirect even when the old page's file is there. */
+export function activeMoves(raw: unknown, pages: ReadonlySet<string>, renames: Record<string, string> = {}): Record<string, string> {
   const address = /^\/[\w-]+\/[\w.-]+$/; // nothing that could break a line of _redirects
-  return Object.fromEntries(Object.entries((raw ?? {}) as Record<string, string>).filter(([from, to]) => address.test(from) && address.test(to) && pages.has(to) && !pages.has(from)));
+  const moves = Object.entries((raw ?? {}) as Record<string, unknown>).filter((m): m is [string, string] => address.test(m[0]) && typeof m[1] === 'string' && address.test(m[1]));
+  const page = new Map([...pages].map((p) => [lookupForm(p), p]));
+  const next = new Map([...Object.entries(renames), ...moves].map(([from, to]) => [lookupForm(from), to]));
+  const last = (from: string): string | undefined => {
+    const seen = new Set<string>();
+    for (let at = lookupForm(from); !seen.has(at); ) {
+      seen.add(at);
+      const to = next.get(at);
+      if (to === undefined) return undefined;
+      at = lookupForm(to);
+      if (page.has(at)) return pages.has(to) ? to : page.get(at);
+    }
+    return undefined; // a cycle
+  };
+  const out: Record<string, string> = {};
+  for (const [from] of moves) {
+    const to = page.has(lookupForm(from)) ? undefined : last(from);
+    if (to) out[from] = to;
+  }
+  // A rename whose model has since left its category: data/aliases.json alone would lead to an address with no page.
+  for (const from of Object.keys(renames)) {
+    const to = page.has(lookupForm(from)) || !address.test(from) ? undefined : last(from);
+    if (to && to.split('/')[1] !== from.split('/')[1]) out[from] ??= to;
+  }
+  return out;
 }
 
 /** `<cat>/<slug>.html` (served at /<cat>/<slug>) → HTML, for every model of the chunks that has a listing. */
