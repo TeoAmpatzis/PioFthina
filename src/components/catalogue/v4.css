@@ -509,7 +509,7 @@
 }
 /* A photo still on its way: the light strip of `.ui-skeleton` crosses its tile. */
 @media (prefers-reduced-motion: no-preference) {
-  .cv-item .cv-art:has(> img[data-loading])::after {
+  :is(.cv-item, .cv-row) .cv-art:has(> img[data-loading])::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -687,6 +687,9 @@
 /* Rows / table: thumb, name, price, 30-day pill, actions. */
 .cv-row .cv-art {
   grid-area: photo;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
 }
 .cv-chg {
   grid-area: chg;
