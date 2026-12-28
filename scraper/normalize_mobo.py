@@ -62,6 +62,26 @@ CHIPSET = re.compile(
     r"(?<![A-Za-z0-9])([ABHQXZ][1-9]\d{2}E?|TRX[45]0|WRX[89]0|W[4-8]\d0|C[2-7]\d{2}|X[3-9]99)(?!\d)",
     re.I,
 )
+# Plaisio (and some e-shop titles) write the chipset before the series: "B850M TUF GAMING PLUS" = "TUF GAMING B850M-PLUS".
+CHIPSET_FIRST = {vendor: re.compile(rf"^((?:[ABHQXZ][1-9]\d{{2}}[A-Z]{{0,2}}|TRX[45]0|WRX[89]0E?|W[4-8]\d0)(?:-\w+)*)\s+({series})(?=\s|$)", re.I)
+                 for vendor, series in (("Asus", r"Prime|TUF\s+Gaming|ROG\s+(?:Strix|Crosshair|Maximus)|ProArt|Pro\s+WS|Pro"),
+                                        ("MSI", r"Pro|MAG|MPG|MEG"), ("Sapphire", r"Pulse|Nitro\+|Pure|Toxic"))}
+# A socket number the noise above leaves behind: "B860M DS3H /1851", "B760 DS3H GEN5 - 1700", "PRO H610M-E 1700 D4".
+SOCKET_LEFT = re.compile(r"(?:\s*[/-])*\s*(?<![\w-])(?:1200|1700|1851)(?![\w-])")
+
+
+def tidy_name(vendor: str, name: str) -> str:
+    """One spelling for a board: no socket number, the chipset once and after the series."""
+    words = SOCKET_LEFT.sub(" ", name).split()
+    chipsets = [m.group(1).upper() if (m := CHIPSET.match(w)) else None for w in words]
+    for i, w in enumerate(words):
+        if CHIPSET.fullmatch(w) and chipsets.count(chipsets[i]) > 1:  # "X870E ROG CROSSHAIR X870E HERO"
+            del words[i]
+            break
+    name = " ".join(words)
+    return CHIPSET_FIRST[vendor].sub(r"\2 \1", name) if vendor in CHIPSET_FIRST else name
+
+
 CHIPSET_SOCKET = [
     (re.compile(r"^(A620|B650E?|X670E?|B840|B850|X870E?)$"), "AM5"),
     (re.compile(r"^(A320|B350|X370|B450|X470|A520|B550|X570)$"), "AM4"),
@@ -190,7 +210,7 @@ def make_listing(
         price=round(price, 2),
         shopCount=shop_count,
         brand=vendor,
-        chip=f"{vendor} {name}",
+        chip=names.unless_apart("mobo", f"{vendor} {name}", f"{vendor} {tidy_name(vendor, name)}"),
         chipset=chipset,
         socket=socket,
         formFactor=form,

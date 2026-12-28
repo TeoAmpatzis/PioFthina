@@ -1175,6 +1175,30 @@
    "source": "https://www.intel.com/content/www/us/en/products/sku/215275/intel-xeon-silver-4309y-processor-12m-cache-2-80-ghz/specifications.html",
    "date": "2026-12-28",
    "note": "Intel states FCLGA4189; one shop page files it under LGA1151. Remove once every listing says LGA4189."
+  },
+  {
+   "cat": "mobo",
+   "model": "asusprowstrx50sagewifi",
+   "set": {"formFactor": "E-ATX"},
+   "source": "https://www.bestprice.gr/item/2159284354/asus-pro-ws-trx50-sage-wifi-motherboard-ceb-me-amd-str5-socket.html",
+   "date": "2026-12-28",
+   "note": "BestPrice and Skroutz file it as CEB, which the site groups under E-ATX; another shop's title states no size and reads as ATX. Remove once every listing says E-ATX."
+  },
+  {
+   "cat": "mobo",
+   "model": "asusprowswrx90esagese",
+   "set": {"formFactor": "E-ATX"},
+   "source": "https://www.bestprice.gr/item/2159374871/asus-pro-ws-wrx90e-sage-se-motherboard-eeb-me-amd-str5-socket.html",
+   "date": "2026-12-28",
+   "note": "BestPrice files it as EEB, which the site groups under E-ATX; another shop's title states no size and reads as ATX. Remove once every listing says E-ATX."
+  },
+  {
+   "cat": "mobo",
+   "model": "asusrogcrosshairx870eedition20",
+   "set": {"formFactor": "E-ATX"},
+   "source": "https://www.bestprice.gr/item/2164443760/asus-rog-crosshair-x870e-edition-20-motherboard-extended-atx-me-amd-am5-socket.html",
+   "date": "2026-12-28",
+   "note": "BestPrice files it as Extended ATX; another shop's title states no size and reads as ATX. Remove once every listing says E-ATX."
   }
  ]
 }

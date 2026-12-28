@@ -7,10 +7,11 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { loadManifest } from '../../lib/manifest';
 import { DROPS_CHECK, type ListItem } from '../../lib/myList';
 import { afterFirstPaint } from '../../lib/paint';
-import type { ModelEntry } from '../../types';
+import type { Category, ModelEntry } from '../../types';
 
-/** `price`: the model's cheapest product price today (no shipping), what `ListItem.savedPrice` was measured with. */
-export type Loaded = { status: 'ok'; entry: ModelEntry; price: number } | { status: 'gone' } | { status: 'error' };
+/** `price`: the model's cheapest product price today (no shipping), what `ListItem.savedPrice` was measured with.
+ * `cat`: the category the product is in now (a moved one is no longer in the saved one). */
+export type Loaded = { status: 'ok'; cat: Category; entry: ModelEntry; price: number } | { status: 'gone' } | { status: 'error' };
 
 const MAX_IN_FLIGHT = 3;
 const results = new Map<string, Loaded>();
@@ -31,15 +32,10 @@ const subscribe = (l: () => void) => {
 
 async function fetchItem(i: Ref): Promise<Loaded> {
   try {
-    const { loadModel, resolveModel } = await import('../../lib/modelData');
+    const { loadSaved } = await import('../../lib/modelData');
     const { builtAt } = await loadManifest();
-    let entry = await loadModel(i.cat, i.slug, builtAt);
-    if (!entry) {
-      // Renamed since it was saved: follow the alias, inside the same build.
-      const moved = await resolveModel(i.cat, i.slug);
-      if (moved.kind === 'moved') entry = await loadModel(i.cat, moved.slug, builtAt);
-    }
-    return entry?.listings.length ? { status: 'ok', entry, price: Math.min(...entry.listings.map((l) => l.price)) } : { status: 'gone' };
+    const { cat, entry } = await loadSaved(i, builtAt);
+    return entry?.listings.length ? { status: 'ok', cat, entry, price: Math.min(...entry.listings.map((l) => l.price)) } : { status: 'gone' };
   } catch {
     return { status: 'error' }; // kept for this visit: a reload asks again
   }

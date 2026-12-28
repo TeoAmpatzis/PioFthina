@@ -111,6 +111,15 @@ export async function resolveModel(cat: Category, slug: string, aliases?: Record
   }
 }
 
+/** A saved product (My list, compare) of one build, with the category it is in now: loadModel, else where its old address leads. */
+export async function loadSaved(ref: { cat: Category; slug: string }, builtAt: string): Promise<{ cat: Category; entry: ModelEntry | null }> {
+  const entry = await loadModel(ref.cat, ref.slug, builtAt);
+  const moved = entry ? null : await resolveModel(ref.cat, ref.slug);
+  if (moved?.kind !== 'moved') return { cat: ref.cat, entry };
+  const cat = moved.cat ?? ref.cat;
+  return { cat, entry: await loadModel(cat, moved.slug, builtAt) };
+}
+
 /**
  * The page's guard against alias loops (validated tables have none, but a bad table must not hang the page):
  * a `moved` to the same slug, or to a slug already left during this redirect chain, is `gone`. `visited` is the

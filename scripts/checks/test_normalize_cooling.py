@@ -72,13 +72,13 @@ l = fan("shopflix", "Kit LED ανεμιστήρων Aerocool MIRAGE-12PRO 120mm 
 expect("Shopflix 'Kit LED ανεμιστήρων Aerocool MIRAGE-12PRO' -> brand Aerocool",
        (l.brand, l.chip) if hasattr(l, "chip") else l, ("Aerocool", "Aerocool MIRAGE-12PRO 120mm"))
 
-# --- 13. e-shop's Greek "120ΜΜ" in mid-name: the key stays (the Sync edition stays apart from the plain EX12)
+# --- 13. e-shop's Greek "120ΜΜ" in mid-name: read as the size, written once (the Sync edition stays apart from the plain EX12)
 l = fan("eshop", "THERMALTAKE SWAFAN EX12 120ΜΜ ARGB SYNC PC COOLING FAN TT PREMIUM EDITION BLACK 3-PACK",
         "https://www.e-shop.gr/thermaltake-swafan-ex12-120mm-argb-sync-pc-cooling-fan-tt-premium-edition-black-3-pack-p-PER.645761",
         "ΑΝΕΜΙΣΤΗΡΑΣ ΚΟΥΤΙΟΥ")
-expect("e-shop 'SWAFAN EX12 120ΜΜ … 3-PACK': key unchanged, 120 mm, pack 3",
+expect("e-shop 'SWAFAN EX12 120ΜΜ … 3-PACK': the size once in the key, 120 mm, pack 3",
        (names.model_key(l.chip), l.size, l.pack) if hasattr(l, "chip") else l,
-       ("thermaltakeswafanex12120syncpccoolingttpremiumedition120mm3", 120, 3))
+       ("thermaltakeswafanex12syncpccoolingttpremiumedition120mm3", 120, 3))
 
 # --- 14. Greek "ο" in "Duο"
 expect("BestPrice 'NZXT F120 RGB Duο' = 'NZXT F120 RGB Duo' (nzxtf120duo120mm)",

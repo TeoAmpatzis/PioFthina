@@ -7,7 +7,9 @@ only one site includes, so "Arctic Liquid Freezer III Pro 360 Black" (BestPrice)
 "Arctic Liquid Freezer III Pro 360 A-RGB" (Skroutz) reduce to the same name.
 """
 
+import json
 import re
+from pathlib import Path
 
 VENDORS = [
     "Lian Li", "be quiet!", "Fractal Design", "Cooler Master", "Corsair", "NZXT", "Phanteks", "Thermaltake",
@@ -169,6 +171,37 @@ def model_key(chip: str) -> str:
     """Grouping key: letters and digits only, so "MC-PMAX" == "MCPMAX" and "NZXT" == "Nzxt".
     Same as `productKey` in src/lib/categories.tsx."""
     return re.sub(r"[^a-z0-9]", "", chip.lower())
+
+
+# Names that look like one product but are not proven to be one (scraper/keep_apart.json): [name, name] pairs per category.
+APART = {cat: frozenset(model_key(n) for pair in pairs for n in pair) for cat, pairs in
+         json.loads(Path(__file__).with_name("keep_apart.json").read_text(encoding="utf-8")).items()}
+
+
+# One product under two names no parser rule can bring together (scraper/model_merges.json, read by hand): name -> the kept name.
+# The kept name is fixed there, so the page's address does not change with the listings.
+MERGED = {cat: {model_key(old): kept for old, kept in pairs.items()} for cat, pairs in
+          json.loads(Path(__file__).with_name("model_merges.json").read_text(encoding="utf-8")).items()}
+
+
+def merge_models(cat: str, listings: list[dict], key_of) -> None:
+    """Gives the listings of a merged model the kept name; before anything is stored or shared under a model key."""
+    for l in listings:
+        if kept := MERGED.get(cat, {}).get(key_of(l)):
+            l["chip"] = kept
+
+
+def unless_apart(cat: str, chip: str, tidied: str) -> str:
+    """The tidied name, or the name as it was when tidying it could join two products of keep_apart.json."""
+    return chip if model_key(chip) in APART.get(cat, ()) else tidied
+
+
+# A shop's short colour, left out of a name like the full word ("AG620 BK" = "AG620"); not inside a code ("CH.BK.S").
+_SHORT_COLOUR = re.compile(r"(?<![\w.-])(?:BK|WH)(?![\w.-])", re.I)
+
+
+def drop_short_colour(name: str) -> str:
+    return " ".join(_SHORT_COLOUR.sub(" ", name).split())
 
 
 # Greek words that say nothing about the product once the title around them is cut.

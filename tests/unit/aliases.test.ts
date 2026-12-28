@@ -237,4 +237,21 @@ describe('product-page addresses follow renames (modelData.resolveModel)', () =>
     expect(requests.filter((u) => u.startsWith('/data/aliases.json'))).toEqual([`/data/aliases.json?v=${BUILT}`]);
     expect(await md.resolveModel('cooler', 'never-existed')).toEqual({ kind: 'gone' });
   });
+
+  it('a saved product is found in the category it moved to, one renamed in place in its own (loadSaved)', async () => {
+    const fan = { key: 'acmex1', slug: 'acme-x1' };
+    vi.stubGlobal('fetch', async (url: string) => {
+      const body = url.startsWith('/data/manifest.json')
+        ? { builtAt: BUILT }
+        : url.startsWith('/data/aliases.json')
+          ? { ...aliasFile({}, BUILT, (_c, k) => k), moves: { '/cooler/acme-fan-x1': '/fan/acme-x1', '/fan/acme-x1-x1': '/fan/acme-x1' } }
+          : { builtAt: BUILT, models: url.startsWith('/data/fan/') ? { acmex1: fan } : {}, sources: {} };
+      return { ok: true, status: 200, json: async () => body };
+    });
+    vi.resetModules();
+    const md = await import('../../src/lib/modelData');
+    expect(await md.loadSaved({ cat: 'cooler', slug: 'acme-fan-x1' }, BUILT)).toEqual({ cat: 'fan', entry: fan });
+    expect(await md.loadSaved({ cat: 'fan', slug: 'acme-x1-x1' }, BUILT)).toEqual({ cat: 'fan', entry: fan });
+    expect(await md.loadSaved({ cat: 'cooler', slug: 'never-existed' }, BUILT)).toEqual({ cat: 'cooler', entry: null });
+  });
 });

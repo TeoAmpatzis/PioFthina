@@ -1,0 +1,82 @@
+{
+ "case": {
+  "Corsair Frame 5000D Workstation": "Corsair 5000D FRAME WORKSTATION",
+  "Deepcool CC560 Mesh V2": "Deepcool CC560 V2 Mesh",
+  "NZXT H5 Flow 2024": "NZXT H5 (2024) Flow",
+  "Thermalright TR-A70 Vision": "Thermalright Vision TR-A70"
+ },
+ "cooler": {
+  "ASRock Steel Legend LCD 360": "ASRock Steel Legend 360 LCD",
+  "Asus TUF LC II 240": "Asus TUF LC 240 II",
+  "Corsair iCUE Link Titan 240 RX LCD": "Corsair iCUE Link Titan RX LCD 240",
+  "Corsair iCUE Link Titan RX LCD 360": "Corsair ICUE LINK TITAN 360 RX LCD",
+  "Corsair Nautilus II RS 240": "Corsair NAUTILUS II 240 RS",
+  "Corsair Nautilus II RS 360": "Corsair Nautilus II 360 RS",
+  "Deepcool LE360 V2 Zero Dark": "Deepcool LE360 Zero Dark v2",
+  "Lian Li Galahad II 360 Trinity Performance": "Lian Li Galahad II Trinity Performance 360",
+  "NZXT Kraken Elite 240": "NZXT Kraken 240 Elite",
+  "NZXT Kraken Plus v2 240": "NZXT Kraken Plus 240 v2",
+  "NZXT Kraken Plus v2 360": "NZXT Kraken Plus 360 V2",
+  "Thermaltake TH240 Sync V2": "Thermaltake TH240 V2 Sync"
+ },
+ "fan": {
+  "Lian Li UNI SL-Infinity Reverse 120mm ×3": "Lian Li Uni Infinity SL Reverse 120mm ×3",
+  "Lian Li UNI TL Wireless LCD 120mm ×3": "Lian Li UNI TL-LCD Wireless 120mm ×3",
+  "Noctua NF-A4X10 FLX 5V 40mm": "Noctua NF-A4X10 5V FLX 40mm"
+ },
+ "headphones": {
+  "Dell Alienware Pro Over Ear Gaming Lunar Light": "Dell Alienware Pro Gaming Over Ear Lunar Light",
+  "Esperanza EH163 Libero": "Esperanza Libero EH163",
+  "Gembird MHS-BOS Boston": "Gembird Boston MHS-BOS",
+  "Hoco ES53 Coolway": "Hoco Coolway Es53",
+  "Hoco W13 Fanmusic": "Hoco Fanmusic W13",
+  "Lexibook HP015D Disney Stitch": "Lexibook Disney Stitch HP015D",
+  "Pioneer DJ HDJ-X10": "Pioneer HDJ-X10 DJ",
+  "Pioneer DJ HDJ-X7": "Pioneer HDJ-X7 DJ",
+  "Pioneer HDJ-CUE1 DJ": "Pioneer DJ HDJ-CUE1",
+  "Pioneer HDJ-CX DJ": "Pioneer DJ HDJ-CX",
+  "Pioneer HDJ-S7 DJ": "Pioneer DJ HDJ-S7",
+  "Pioneer HDJ-X5BT DJ": "Pioneer DJ HDJ-X5BT",
+  "Pioneer HRM-7 DJ": "Pioneer DJ HRM-7",
+  "Remax Alloybuds M6": "Remax M6 Alloybuds",
+  "Remax W3 COZYBUDS": "Remax Cozybuds W3",
+  "Remax W33 Cozybuds": "Remax Cozybuds W33"
+ },
+ "mobo": {
+  "ASRock B860 Challenger White WiFi": "ASRock B860 Challenger WiFi White",
+  "ASRock X870 STEEL LEGEND WiFi": "ASRock Steel Legend WiFi X870",
+  "Asus TUF GAMING B760M-PLUS WiFi II": "Asus TUF B760M-PLUS GAMING WiFi II",
+  "Gigabyte Aorus B550I Pro AX": "Gigabyte B550I Aorus Pro AX",
+  "Gigabyte Aorus B550M Elite": "Gigabyte B550M Aorus Elite",
+  "Gigabyte Z890 AORUS ELITE WiFi 7 ICE": "Gigabyte Aorus Elite WiFi 7 ICE Z890",
+  "Maxsun B550M Terminator": "Maxsun Terminator B550M",
+  "Maxsun B760M-N Challenger": "Maxsun Challenger B760M-N"
+ },
+ "mouse": {
+  "A4Tech FG12S Fstyler Wireless": "A4Tech Fstyler FG12S Wireless",
+  "A4Tech FM12S Fstyler Wired": "A4Tech Fstyler FM12S Wired",
+  "A4Tech Fstyler FG10 Wireless": "A4Tech FG10 Fstyler Wireless",
+  "A4Tech Fstyler FG30 Wireless": "A4Tech FG30 Fstyler Wireless",
+  "A4Tech FSTYLER FG35 Wireless": "A4Tech FG35 Fstyler Wireless",
+  "BakkerElkhuizen Evoluent D Large Vertical Wireless": "BakkerElkhuizen Evoluent D Vertical Large Wireless",
+  "BakkerElkhuizen Evoluent D Vertical Large Wired": "BakkerElkhuizen Evoluent D Large Vertical Wired",
+  "Bloody R73 PRO A4TECH CYPHER GHOST Wireless": "A4Tech Bloody R73 Pro Cypher Ghost Wireless",
+  "Defender Optimum MB-270 Wired": "Defender Mb-270 Optimum Wired",
+  "Gembird SILENT MUSW-4BS-01 Wireless": "Gembird MUSW-4BS-01 Silent Wireless",
+  "Logitech ERGO M575 TRACKBALL FOR BUSINESS Wireless": "Logitech Ergo M575 for Business TrackBall Wireless",
+  "Logitech M705 Marathon Wireless": "Logitech Marathon M705 Wireless",
+  "Rapoo Silent M100 Wireless": "Rapoo M100 Silent Wireless",
+  "Wacom XC-400 INTUOS2 4D Wireless": "Wacom Intuos2 4D XC-400 Wireless"
+ },
+ "mousepad": {
+  "Logitech G240 Cloth Medium": "Logitech Cloth G240 Medium",
+  "Logitech G640 Cloth Large": "Logitech Cloth G640 Large"
+ },
+ "storage": {
+  "Western Digital SA510 Blue 2TB SSD": "Western Digital Blue SA510 2TB",
+  "Western Digital SA510 Blue 500GB SSD": "Western Digital Blue SA510 500GB",
+  "Western Digital SN700 RED 4TB SSD": "Western Digital Red SN700 4TB",
+  "Western Digital SN850P Black 2TB SSD": "Western Digital Black SN850P 2TB",
+  "Western Digital SN850X BLACK 1TB SSD": "Western Digital Black SN850X 1TB"
+ }
+}

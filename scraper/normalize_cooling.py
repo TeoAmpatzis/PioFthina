@@ -102,6 +102,13 @@ def title_connector(title: str) -> str | None:
     return "3-pin" if "3-pin" in said else None
 
 
+def fan_chip(vendor: str, name: str, size: int, pack: int) -> str:
+    """The model name. The size is written once ("Fluctus 120 120mm" = "Fluctus 120mm"), unless the name has no other word."""
+    tail = f" {size}mm" + (f" ×{pack}" if pack > 1 else "")
+    short = " ".join(re.sub(rf"(?<![\w.+-]){size}(?![\w.+-])", " ", names.drop_short_colour(name)).split())
+    return names.unless_apart("fan", f"{vendor} {name}{tail}", f"{vendor} {short if re.search(r'[^\W\d_]{2}', short) else name}{tail}")
+
+
 def make_fan_listing(
     *, source: str, native_id: str, title: str, url: str, price: float,
     shop_count: int | None, scraped_at: str, specs: str = "",
@@ -147,7 +154,7 @@ def make_fan_listing(
         price=round(price, 2),
         shopCount=shop_count,
         brand=names.maker_of(parsed),
-        chip=f"{vendor} {name} {size}mm" + (f" ×{pack}" if pack > 1 else ""),
+        chip=fan_chip(vendor, name, size, pack),
         size=int(box.group(1)) if box else size,
         pack=pack,
         rgb=bool(RGB.search(text)) and not NO_LED.search(text),
@@ -265,7 +272,7 @@ def make_cooler_listing(
         price=round(price, 2),
         shopCount=shop_count,
         brand=names.maker_of(parsed),
-        chip=names.tidy_label(f"{vendor} {name}"),
+        chip=names.tidy_label(names.unless_apart("cooler", f"{vendor} {name}", f"{vendor} {names.drop_short_colour(name)}")),
         type="AIO" if radiator else "Air",
         radiator=radiator,
         rgb=bool(RGB.search(text)) and not NO_LED.search(text),

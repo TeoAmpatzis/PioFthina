@@ -39,22 +39,22 @@ const ROW = 'ui-card flex min-h-[9.5rem] items-start gap-3 p-3';
 function nameOf(item: Pick<ListItem, 'cat' | 'slug'>, saved: ListItem | undefined, loaded: Loaded | undefined, loading: string) {
   const known = loaded?.status === 'ok' ? loaded.entry.chip : saved?.name;
   const name = known ?? item.slug.replace(/-/g, ' ');
-  return { name, shown: known ?? (loaded ? name : loading) };
+  return { name, shown: known ?? (loaded ? name : loading), cat: loaded?.status === 'ok' ? loaded.cat : item.cat }; // cat: where the product is now
 }
 
 /** Also the home page's "Your list" rows (shell/HomeSections.tsx). */
 export function Row({ item, saved, loaded, onRemove }: { item: Pick<ListItem, 'cat' | 'slug'>; saved?: ListItem; loaded?: Loaded; onRemove?: () => void }) {
   const lang = useLang();
   const entry = loaded?.status === 'ok' ? loaded.entry : null;
-  const { name, shown } = nameOf(item, saved, loaded, tr(lang, T.loading));
+  const { name, shown, cat } = nameOf(item, saved, loaded, tr(lang, T.loading));
   const change = saved && loaded?.status === 'ok' ? fall(saved, loaded.price) : null;
   const diff = fill(tr(lang, (change ?? 0) > 0 ? LIST.down : LIST.up), { price: formatPrice(Math.abs(change ?? 0) / 100, lang) });
   return (
     <li className={ROW} data-list-item={`${item.cat}/${item.slug}`}>
-      <Photo image={entry ? productImage(item.cat, entry.key, entry.photo) : null} size="md" icon={CATS[item.cat].icon} alt="" />
+      <Photo image={entry ? productImage(cat, entry.key, entry.photo) : null} size="md" icon={CATS[cat].icon} alt="" />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="text-xs font-semibold uppercase tracking-wide text-muted">{tr(lang, CATS[item.cat].one ?? CATS[item.cat].name)}</span>
-        <a href={href.model(item.cat, entry?.slug ?? item.slug)} className="line-clamp-2 min-h-10 font-semibold leading-5 text-fg [overflow-wrap:anywhere] hover:text-accent">
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted">{tr(lang, CATS[cat].one ?? CATS[cat].name)}</span>
+        <a href={href.model(cat, entry?.slug ?? item.slug)} className="line-clamp-2 min-h-10 font-semibold leading-5 text-fg [overflow-wrap:anywhere] hover:text-accent">
           {shown}
         </a>
         {!loaded && <span className="ui-skeleton h-6 w-24" aria-hidden="true" />}
@@ -82,12 +82,12 @@ function Item({ item, saved, loaded, onRemove, mine, pick }: { item: Pick<ListIt
   // Removing fades the row out first (180 ms), then removes it; Undo cannot start before it is gone.
   const { leaving, close: remove } = useLeave(() => onRemove?.());
   const entry = loaded?.status === 'ok' ? loaded.entry : null;
-  const { name, shown } = nameOf(item, saved, loaded, tr(lang, T.loading));
+  const { name, shown, cat } = nameOf(item, saved, loaded, tr(lang, T.loading));
   const change = saved && loaded?.status === 'ok' ? fall(saved, loaded.price) : null;
   const pct = change && saved ? Math.round((Math.abs(change) / Math.round(saved.savedPrice * 100)) * 100) : 0;
   const since = saved && saved.savedPrice > 0 && loaded?.status === 'ok' ? [saved.savedPrice, ...loaded.entry.history.filter((p) => p.d > saved.savedAt).map((p) => p.min), loaded.price] : null;
   const date = saved ? new Date(saved.savedAt).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-IE', { day: 'numeric', month: 'short' }) : '';
-  const link = href.model(item.cat, entry?.slug ?? item.slug);
+  const link = href.model(cat, entry?.slug ?? item.slug);
   return (
     <li className={`ui-gt list-item${pick ? ' list-item--pick' : ''}${leaving ? ' ui-leave-fade pointer-events-none' : ''}`} data-list-item={`${item.cat}/${item.slug}`}>
       {pick && (
@@ -95,9 +95,9 @@ function Item({ item, saved, loaded, onRemove, mine, pick }: { item: Pick<ListIt
           <input type="checkbox" className="ui-check" checked={pick.checked} disabled={!entry} onChange={pick.onToggle} aria-label={fill(tr(lang, PAGE_LIST.selLabel), { name })} />
         </label>
       )}
-      <span className="list-photo"><Photo image={entry ? productImage(item.cat, entry.key, entry.photo) : null} size="md" icon={CATS[item.cat].icon} alt="" /></span>
+      <span className="list-photo"><Photo image={entry ? productImage(cat, entry.key, entry.photo) : null} size="md" icon={CATS[cat].icon} alt="" /></span>
       <span className="list-head">
-        <span className="list-cat">{tr(lang, CATS[item.cat].one ?? CATS[item.cat].name)}</span>
+        <span className="list-cat">{tr(lang, CATS[cat].one ?? CATS[cat].name)}</span>
         <a className="list-name" href={link}>{shown}</a>
         {mine && <span className="list-note">{tr(lang, PAGE_LIST.inYours)}</span>}
         {saved && (
@@ -272,7 +272,7 @@ export default function MyListPage() {
   const loading = (shared ?? []).some((r) => !get(r));
   const resolved = (shared ?? []).flatMap((r) => {
     const l = get(r);
-    return l?.status === 'ok' ? [{ cat: r.cat, slug: l.entry.slug, savedPrice: l.price, name: l.entry.chip }] : [];
+    return l?.status === 'ok' ? [{ cat: l.cat, slug: l.entry.slug, savedPrice: l.price, name: l.entry.chip }] : [];
   });
   const missing = resolved.filter((r, i) => !has(r.cat, r.slug) && resolved.findIndex((x) => x.cat === r.cat && x.slug === r.slug) === i);
   // Pressed before the prices are in: the click is kept (for this link) and runs when they arrive.
@@ -307,7 +307,7 @@ export default function MyListPage() {
   const picked = items
     .flatMap((i) => {
       const l = get(i);
-      return ticked.has(keyOf(i)) && l?.status === 'ok' ? [{ cat: i.cat, slug: l.entry.slug, bKey: builderKey(i.cat, l.entry), name: l.entry.chip }] : [];
+      return ticked.has(keyOf(i)) && l?.status === 'ok' ? [{ cat: l.cat, slug: l.entry.slug, bKey: builderKey(l.cat, l.entry), name: l.entry.chip }] : [];
     })
     .filter((p, n, all) => all.findIndex((q) => q.cat === p.cat && q.slug === p.slug) === n);
   const verdict = listCompare(picked.map((p) => p.cat));
@@ -447,7 +447,7 @@ export default function MyListPage() {
                   <ul className="list-items">
                     {shown.map((r) => {
                       const saved = shared ? undefined : items.find((i) => i.cat === r.cat && i.slug === r.slug);
-                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} mine={!!shared && (has(r.cat, r.slug) || has(r.cat, (() => { const l = get(r); return l?.status === 'ok' ? l.entry.slug : r.slug; })()))} pick={saved ? { checked: ticked.has(keyOf(r)), onToggle: () => toggle(r) } : undefined} onRemove={saved ? () => { const l = get(r); const { name } = nameOf(r, saved, l, ''); showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved)); } : undefined} />;
+                      return <Item key={`${r.cat}/${r.slug}`} item={r} saved={saved} loaded={get(r)} mine={!!shared && (has(r.cat, r.slug) || (() => { const l = get(r); return l?.status === 'ok' && has(l.cat, l.entry.slug); })())} pick={saved ? { checked: ticked.has(keyOf(r)), onToggle: () => toggle(r) } : undefined} onRemove={saved ? () => { const l = get(r); const { name } = nameOf(r, saved, l, ''); showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved)); } : undefined} />;
                     })}
                   </ul>
                 </section>

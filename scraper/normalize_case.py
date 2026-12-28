@@ -160,7 +160,7 @@ def make_listing(
         price=round(price, 2),
         shopCount=shop_count,
         brand=names.maker_of(parsed),
-        chip=names.tidy_label(f"{vendor} {name}"),
+        chip=names.tidy_label(names.unless_apart("case", f"{vendor} {name}", f"{vendor} {names.drop_short_colour(name)}")),
         size=size,
         window=bool(WINDOW.search(text)),
         rgb=bool(RGB.search(text)),

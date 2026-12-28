@@ -425,6 +425,7 @@ def scrape_category(cat: Category, only: list[str] | None, with_shipping: bool =
         finish(cat, out_dir, listings)
     elif cat.settle:  # before any model key is used (photos, specs sharing, history)
         cat.settle(listings)
+    names.merge_models(cat.name, listings, cat.model_key)
     if cat.rejects:
         stage(out_dir, listings, sources_meta, run_at)
         for name, meta in sources_meta.items():  # a fresh source's count = the listings kept, as the check compares

@@ -8,10 +8,12 @@ one part number, the number is a family code and each tuple stands (measured 202
 incomplete tuple and no part number is `no-identity` (unknown never bridges). OS, layout and colour are specs.
 """
 import html
+import json
 import math
 import re
 import unicodedata
 from collections import defaultdict
+from pathlib import Path
 
 import names
 from models import LaptopListing
@@ -369,6 +371,17 @@ def _fix_sizes(rows: list[dict]) -> None:
             r["ramGB"], r["ssdGB"] = r["ramGB"] or ssd, int(m.group(1)) * 1000
 
 
+# Laptops the shops describe in different words, one by the maker's part number (read by hand): (brand, part number and the
+# specs it stands for) -> the one name. The specs are asked too, so a wrong title cannot pull another laptop's page in.
+ONE_LAPTOP = {(m["brand"], part, m["cpu"], m["ramGB"], m["ssdGB"], m["gpu"]): m["name"]
+              for m in json.loads(Path(__file__).with_name("laptop_merges.json").read_text(encoding="utf-8")) for part in m["parts"]}
+# 14" and 14.2" in one group: the size of the first shop here that states one goes in the name, whatever the listings' order.
+NAMED_BY = ("skroutz", "bestprice")
+# Addresses that lead to another laptop now: not given to a different one, or its visitors and history would mix.
+RETIRED = {names.model_key(a.split("/")[2]) for a in json.loads(Path(__file__).with_name("category_moves.json").read_text(encoding="utf-8"))
+           if a.startswith("/laptops/")}
+
+
 def settle(listings: list[dict]) -> None:
     """Rebuild identities from the original titles before sharing, history and photo keys; repeat safely."""
     parsed: dict[str, dict] = {}
@@ -439,9 +452,10 @@ def settle(listings: list[dict]) -> None:
         buckets[(t["brand"], names.model_key(t["family"] or ""), t["cpu"], t["ramGB"], t["ssdGB"], gpu)].append(row)
     # Titles of one tuple that state different screen sizes are different laptops; a title that states none cannot be placed then.
     groups: list[tuple[str, list[dict]]] = []
+    merged_groups: dict[str, list[dict]] = defaultdict(list)
     for key, rows in sorted(buckets.items(), key=lambda kv: str(kv[0])):
         if key[0] == "part":
-            sample = parsed[rows[0]["id"]]
+            sample = min((parsed[r["id"]] for r in rows), key=lambda p: (len(p["family"]), p["family"], p["part"]))  # not the first row: names must not follow the listings' order
             groups.append((f"{sample['brand']} {sample['family']} {sample['part']}", rows))
             continue
         sizes = {int(parsed[r["id"]]["screenInch"]) for r in rows if parsed[r["id"]]["screenInch"]}
@@ -451,10 +465,20 @@ def settle(listings: list[dict]) -> None:
                 if not parsed[r["id"]]["screenInch"]:
                     r["reject"] = "no-identity"
         for s, sub in subs.items():
+            specs = (*key[2:5], key[5].replace("igpu", ""))
+            one = {name for r in sub if (name := ONE_LAPTOP.get((key[0], names.model_key(parsed[r["id"]]["part"] or ""), *specs)))}
+            if one:
+                merged_groups[min(one)] += sub
+                continue
             t = tuples.get(sub[0]["id"]) or parsed[sub[0]["id"]]
-            shown = next((parsed[r["id"]]["screenInch"] for r in sub if parsed[r["id"]]["screenInch"]), None)
+            stated = [(NAMED_BY.index(r["source"]) if r["source"] in NAMED_BY else len(NAMED_BY), -size) for r in sub if (size := parsed[r["id"]]["screenInch"])]
+            shown = -min(stated)[1] if stated else None
             groups.append((_label(key[0], min((parsed[r["id"]]["family"] or "" for r in sub), key=lambda f: (len(f), f)), {**t, "screenInch": shown}), sub))
-    taken = set()
+    for name, rows in merged_groups.items():
+        for r in rows:
+            if not r.get("reject"):
+                r["chip"] = name
+    taken = RETIRED | {names.model_key(name) for name in merged_groups}
     for label, rows in sorted(groups, key=lambda g: g[0]):
         rows = [r for r in rows if not r.get("reject")]
         if not rows:

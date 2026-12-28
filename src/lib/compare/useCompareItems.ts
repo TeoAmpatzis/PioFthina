@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { loadManifest, sourceUpdatedAt } from '../manifest';
-import { loadModel, resolveModel } from '../modelData';
+import { loadSaved } from '../modelData';
 import { resolveProductSelection } from '../productSelection';
 import { productImage, type ProductImage } from '../images';
 import { encodeRef, type CompareRef } from './refs';
@@ -44,12 +44,7 @@ export function useCompareItems(refs: CompareRef[]) {
       await Promise.all(
         list.map(async (ref) => {
           try {
-            let entry = await loadModel(ref.cat, ref.slug, builtAt);
-            if (!entry) {
-              // Renamed since it was added: follow the alias, inside the same build.
-              const moved = await resolveModel(ref.cat, ref.slug);
-              if (moved.kind === 'moved') entry = await loadModel(ref.cat, moved.slug, builtAt);
-            }
+            const { cat, entry } = await loadSaved(ref, builtAt);
             const exact = entry && ref.selection ? resolveProductSelection(entry.listings, ref.selection) : null;
             if (!entry || (ref.selection && !exact)) return put({ ref, status: 'gone' });
             const listings = exact ? [exact] : entry.listings;
@@ -60,11 +55,11 @@ export function useCompareItems(refs: CompareRef[]) {
               entry,
               builtAt,
               // the product page's rule: each offer's source, in this category; the table is as old as its oldest
-              updatedAt: listings.flatMap((l) => sourceUpdatedAt(manifest, l.source, ref.cat) ?? []).sort()[0] ?? null,
+              updatedAt: listings.flatMap((l) => sourceUpdatedAt(manifest, l.source, cat) ?? []).sort()[0] ?? null,
               title: exact?.title ?? entry.chip,
               family: !exact,
-              image: productImage(ref.cat, entry.key, entry.photo),
-              href: `/${ref.cat}/${entry.slug}${exact ? `?${new URLSearchParams({ source: exact.source, offer: exact.id })}` : ''}`,
+              image: productImage(cat, entry.key, entry.photo),
+              href: `/${cat}/${entry.slug}${exact ? `?${new URLSearchParams({ source: exact.source, offer: exact.id })}` : ''}`,
             });
           } catch (e) {
             put({ ref, status: 'error', message: e instanceof Error ? e.message : String(e) });
