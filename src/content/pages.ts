@@ -219,6 +219,10 @@ export const HOW_PRICES: InfoPageContent = {
       mark: 'dot',
       bullets: [
         {
+          el: `2026-12-28: η ετικέτα «${DEAL.low.el}» βγαίνει με τον ίδιο κανόνα σε όλες τις σελίδες, και στη σελίδα προϊόντος. Το φίλτρο και ο ρυθμιστής τιμής μετρούν το ίδιο ποσό με την κάρτα, με τα μεταφορικά όπου είναι γνωστά.`,
+          en: `2026-12-28: the "${DEAL.low.en}" label follows one rule on every page, the product page included. The price filter and slider count the same amount as the card, with shipping where it is known.`,
+        },
+        {
           el: `2026-12-27: μια πτώση με «${DEAL_NAME.alone.el}» μένει στις «Προσφορές» και όταν η επόμενη τιμή ξεπερνά το διπλάσιο. Οι ύποπτες τιμές, που πριν παραλείπονταν, εμφανίζονται στη σελίδα του προϊόντος με την ένδειξη «${DEAL.unusual.el}».`,
           en: `2026-12-27: a drop marked "${DEAL_NAME.alone.en}" stays on the Deals page also when the next price is more than double. Suspect prices, left out before, are shown on the product page marked "${DEAL.unusual.en}".`,
         },
