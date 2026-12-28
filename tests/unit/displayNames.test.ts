@@ -32,6 +32,10 @@ describe('names as shown (C2, C6, C12, B2)', () => {
     const ls = [listing('Apple NANO-TEXTURE', { code: 'NANO-TEXTURE' }), listing('Apple NANOTEXTURE #2', { code: 'NANOTEXTURE', panel: 'IPS' })];
     expect(shown('monitor', ls)).toEqual(['Apple NANO-TEXTURE', 'Apple NANOTEXTURE IPS']);
   });
+  it('the one that states no difference keeps its number', () => {
+    const ls = [listing('Msi C 16GB', { panel: 'IPS' }), listing('Msi C 16GB #2')];
+    expect(shown('laptops', ls)).toEqual(['Msi C 16GB IPS', 'Msi C 16GB #2']);
+  });
   it('a number stays when nothing tells them apart, and goes when there is no sibling', () => {
     expect(shown('laptops', [listing('Acer A 16GB', { panel: 'IPS' }), listing('Acer A 16GB #2', { panel: 'IPS' })])).toEqual(['Acer A 16GB', 'Acer A 16GB #2']);
     expect(shown('headphones', [listing('JBL Zone #2')])).toEqual(['JBL Zone']);

@@ -118,6 +118,8 @@ function tellApart(models: Model[]): void {
     groups.set(k, [...(groups.get(k) ?? []), m]);
   }
   for (const group of groups.values()) {
+    // A number with no sibling to be numbered against goes.
+    if (group.length === 1) group[0].name = group[0].name.replace(NUMBER, '');
     if (group.length < 2 || !group.some((m) => NUMBER.test(m.was))) continue;
     // Judged by the names it gives: a value the name already has tells nothing apart.
     const told = DIFFERENCES.map((get) => {
@@ -130,7 +132,8 @@ function tellApart(models: Model[]): void {
       return { values, names };
     }).filter((t) => new Set(t.names.map(form)).size === group.length);
     const best = told.find((t) => !t.values.includes(undefined)) ?? told[0];
-    if (best) group.forEach((m, i) => (m.name = best.names[i]));
+    // One that states nothing keeps its name, number and all: the bare name would read as the original.
+    if (best) group.forEach((m, i) => best.values[i] !== undefined && (m.name = best.names[i]));
   }
 }
 
@@ -161,10 +164,6 @@ export function withDisplayNames<L extends BaseListing>(cat: string, listings: L
     return { key, listings: ls as unknown as Row[], was: chip, name: tidy(chip, brand, as) };
   });
   tellApart(models);
-  // A number with nothing left to be numbered against goes.
-  const bare = new Map<string, number>();
-  for (const m of models) bare.set(form(m.name.replace(NUMBER, '')), (bare.get(form(m.name.replace(NUMBER, ''))) ?? 0) + 1);
-  for (const m of models) if (NUMBER.test(m.name) && bare.get(form(m.name.replace(NUMBER, ''))) === 1) m.name = m.name.replace(NUMBER, '');
   // Two products never read the same: a change that would is taken back (again, as a restored name can meet another).
   for (let again = true; again; ) {
     again = false;
