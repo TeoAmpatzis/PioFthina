@@ -7,6 +7,7 @@
 // leaving the page, then /builder restores the part; graphics cards per offer; a stale saved part refreshed first.
 import { expect, test, type Page } from '@playwright/test';
 import { unpackChunk } from '../../src/lib/modelData';
+import { medianSummary } from '../../src/lib/priceSummary';
 
 interface Listing {
   url: string;
@@ -827,4 +828,111 @@ test.describe('V3 product page', () => {
       });
     });
   }
+});
+
+test.describe('QA section 6: prices that must agree', () => {
+  const known = (l: Listing) => l.total != null && l.shipping != null;
+  const minPrice = (m: Entry) => Math.min(...m.listings.map((l) => l.price));
+  const cell = (row: ReturnType<Page['locator']>, name: 'price' | 'total') =>
+    row.locator(`[data-cell=${name}]`).evaluate((e) => {
+      const c = e.cloneNode(true) as Element;
+      c.querySelectorAll('.badge').forEach((b) => b.remove()); // the shop's «−N%» sits in the price cell
+      return c.textContent ?? '';
+    });
+
+  // Test 12 (A9).
+  test("each version's «From» is its first offer, with shipping on and off; the header price does not move", async ({ page }) => {
+    // Two card makers or more, one of whose cheapest offer has a known shipping cost: there the switch has to change the figure.
+    const m = await aModel(page, (x) => {
+      const by = new Map<string, Listing[]>();
+      for (const l of x.listings) {
+        const k = (l as Listing & { partner?: string }).partner ?? '';
+        by.set(k, [...(by.get(k) ?? []), l]);
+      }
+      return by.size > 1 && by.size <= SHOWN_GROUPS && [...by.values()].some((ls) => {
+        const low = Math.min(...ls.map((l) => l.price));
+        return ls.filter((l) => l.price === low).every((l) => known(l) && l.shipping! > 0);
+      });
+    });
+    await page.goto(`/gpu/${m.slug}`);
+    const header = page.locator('[data-product-header] [data-lowest] [role=group] > span').first();
+    await expect(header).toHaveText(/\d/, { timeout: 20_000 });
+    const headline = await header.textContent();
+    const groups = page.locator('[data-group]');
+    expect(await groups.count()).toBeGreaterThan(1);
+    for (const g of await groups.all()) {
+      const button = g.locator('button[aria-expanded]');
+      if ((await button.getAttribute('aria-expanded')) === 'false') await button.click();
+      await expect(g.locator('[data-offer]').first()).toBeVisible();
+    }
+    const ship = page.getByRole('switch', { name: /Με μεταφορικά|With shipping/ });
+    const read = async (name: 'price' | 'total') => {
+      const out: [number, number][] = [];
+      for (const g of await groups.all()) out.push([cents((await g.locator('.product-gbest .disp').textContent())!), cents(await cell(g.locator('[data-offer]').first(), name))]);
+      return out;
+    };
+    await expect(ship).toHaveAttribute('aria-checked', 'true');
+    const on = await read('total');
+    for (const [from, first] of on) expect(from).toBe(first);
+    expect(cents(headline!)).toBe(on[0][0]);
+    await ship.click();
+    await expect(ship).toHaveAttribute('aria-checked', 'false');
+    const off = await read('price');
+    for (const [from, first] of off) expect(from).toBe(first);
+    expect(off.some(([from], i) => from !== on[i][0])).toBe(true);
+    expect(await header.textContent()).toBe(headline);
+  });
+
+  // Test 15 (A13), every product of the build: the plugin puts the listed price on the newest day (derive.withCurrentToday).
+  test("the newest history point of every product, and its usual-price sentence, are the cheapest price it lists", async ({ page }) => {
+    test.setTimeout(180_000);
+    const { builtAt, cats } = (await (await page.request.get('/data/manifest.json')).json()) as { builtAt: string; cats: Record<string, unknown> };
+    const wrong: string[] = [];
+    let checked = 0;
+    for (const cat of Object.keys(cats)) {
+      const entries: Entry[] = [];
+      for (let n = 0; n < 256; n += 16) {
+        const chunks = Array.from({ length: 16 }, async (_, i) => {
+          const r = await page.request.get(`/data/${cat}/model/${String(n + i).padStart(3, '0')}.json?v=${builtAt}`);
+          return Object.values(unpackChunk(await r.json()).models as unknown as Record<string, Entry>);
+        });
+        entries.push(...(await Promise.all(chunks)).flat());
+      }
+      const newest = entries.reduce((d, e) => e.history.reduce((m, p) => (p.d > m ? p.d : m), d), '');
+      for (const e of entries) {
+        const today = e.history.find((p) => p.d === newest && !e.dips.includes(p.d));
+        if (!today || !e.listings.length) continue;
+        const low = Math.min(...e.listings.map((l) => l.price));
+        const usual = medianSummary(e.history, e.listings.find((l) => l.price === low));
+        if (today.min !== low || (usual.kind === 'ok' && usual.price !== low)) wrong.push(`${cat} ${e.key}: ${today.min} / ${usual.kind === 'ok' ? usual.price : '-'}, listed ${low}`);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(1000);
+    expect(wrong.slice(0, 20)).toEqual([]);
+  });
+
+  test('the «Today» figure and the usual-price percent are those of the cheapest price on the page', async ({ page }) => {
+    // The usual price as lib/priceSummary.medianSummary: a Confirmed deal's own reference, else the median of the 30 days before the last day.
+    const usual = (m: Entry) => {
+      const cheapest = m.listings.find((l) => l.price === minPrice(m))!;
+      if (cheapest.dealRef) return cheapest.dealRef;
+      const line = m.history.filter((p) => !m.dips.includes(p.d));
+      const last = line.reduce((d, p) => (p.d > d ? p.d : d), '');
+      const from = new Date(Date.parse(`${last}T00:00:00Z`) - 30 * 864e5).toISOString().slice(0, 10);
+      const w = line.filter((p) => p.d >= from && p.d < last).map((p) => p.min).sort((a, b) => a - b);
+      const mid = w.length >> 1;
+      return w.length < 10 ? null : w.length % 2 ? w[mid] : (w[mid - 1] + w[mid]) / 2;
+    };
+    const pctBelow = (m: Entry) => Math.round(((usual(m)! - minPrice(m)) / usual(m)!) * 100);
+    const m = await aModel(page, (x) => x.listings.length >= 2 && x.history.length > 30 && usual(x) != null && pctBelow(x) >= 2);
+    // «Today» is said only when the last point's day is the visitor's day: the clock is put on it (the data's day is not the runner's).
+    const day = m.history.reduce((d, p) => (p.d > d ? p.d : d), '');
+    await page.clock.setFixedTime(new Date(`${day}T12:00:00Z`));
+    await page.goto(`/gpu/${m.slug}`);
+    const stats = page.locator('[data-price-history] .product-stat');
+    await expect(stats.first().locator('.product-stat-k')).toHaveText(/^(Σήμερα|Today)$/, { timeout: 20_000 });
+    expect(cents((await stats.first().locator('.product-stat-v').textContent())!)).toBe(Math.round(minPrice(m) * 100) / 100);
+    await expect(page.locator('[data-product-header] [data-usual]')).toContainText(new RegExp(`(^|\\D)${pctBelow(m)}% (κάτω|below)`));
+  });
 });

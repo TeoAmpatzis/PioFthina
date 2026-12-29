@@ -2,6 +2,7 @@
 // match is either a KNOWN GAP below (with the engine's and the scenario's answer and why), or a failure. A
 // scenario "note" listed in EXPECTED_UNKNOWN must be the engine's unknown (data missing), not any note.
 import { describe, expect, it } from 'vitest';
+import { RULES } from '../../src/engine';
 import { compare } from './engine-adapter';
 import { loadScenarios, type Level } from './scenario';
 
@@ -70,6 +71,12 @@ describe('engine × Phase 0 scenarios', () => {
         expect(row.matches, `${id} R${row.rule}: expected ${row.expected}, engine ${row.engine} — ${row.message}`).toBe(true);
       }
     }
+  });
+
+  // QA test 5, "all the Builder's rules": a new rule without a scenario that trips it fails here.
+  it('every engine rule has a scenario that expects it to speak up', () => {
+    const flagged = new Set(all.flatMap((s) => s.expected.filter((e) => e.level !== 'pass').map((e) => e.rule)));
+    expect(Object.keys(RULES).map(Number).filter((r) => !flagged.has(r))).toEqual([]);
   });
 
   it('every known gap is a real expectation of a scenario', () => {

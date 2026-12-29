@@ -30,6 +30,7 @@ import type {
   Manifest,
   MoboListing,
   ModelChunk,
+  RamListing,
 } from '../../src/types';
 
 const read = <T>(cat: string, f: string, fb: T): T => {
@@ -236,6 +237,26 @@ describe('model chunks over today\'s data', () => {
       const withVariants = entries.filter((e) => e.variants.length).length;
       if (cat === 'gpu' || cat === 'ram' || cat === 'psu' || cat === 'storage') expect(withVariants).toBeGreaterThan(0);
       else expect(withVariants).toBe(0);
+    });
+
+    // QA test 16 (C10): a server or laptop kit is never offered as part of a Desktop one, nor the other way round.
+    it.runIf(cat === 'ram')(`${cat}: variants and alternatives have the model's form factor; no server or laptop code is a Desktop offer`, () => {
+      const forms = (key: string) => [...new Set(byKey.get(key)!.listings.map((l) => (l as RamListing).formFactor))];
+      let checked = 0;
+      for (const e of entries) {
+        const own = forms(e.key);
+        expect(own, e.key).toHaveLength(1);
+        for (const o of [...e.variants, ...e.alternatives]) {
+          expect(forms(o.key), `${e.key} (${own[0]}) offers ${o.key}`).toEqual(own);
+          checked++;
+        }
+      }
+      expect(checked).toBeGreaterThan(0);
+      // The owner's C10 kits and the words only server and laptop memory carries, against the data as published.
+      const wrong = entries
+        .flatMap((e) => byKey.get(e.key)!.listings)
+        .filter((l) => (l as RamListing).formFactor === 'Desktop' && /4X77A(77030|88512|99751|99752)|KT[DHL]-(PE|PL|TS)\d|RDIMM|SO-?DIMM|PowerEdge|ThinkSystem|ProLiant/i.test(l.title));
+      expect(wrong.map((l) => l.title)).toEqual([]);
     });
 
     it(`${cat}: alternatives (R2) — up to 4 cheaper / similar / stronger, from the same kind, never its own variants`, () => {
