@@ -141,7 +141,9 @@ export function PriceHistory({ cat, entry }: { cat: Category; entry: ModelEntry 
             </div>
           ) : chartReady ? (
             <Suspense fallback={<div className="product-chart" />}>
-              <PriceChart points={h} range={range} split={split} />
+              <div key={range} className="ui-swap">
+                <PriceChart points={h} range={range} split={split} />
+              </div>
             </Suspense>
           ) : (
             <div className="product-chart" />

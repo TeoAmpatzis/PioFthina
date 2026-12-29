@@ -1,17 +1,20 @@
 import { Moon, Settings, Sun } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { setLang, tr, useLang } from '../lib/i18n';
+import { crossFade } from '../lib/router';
 import { Button } from '../ui/Button';
 import { UI } from '../ui/strings';
 import { useLeave } from '../ui/useLeave';
 import { SHELL } from './texts';
 
-/** Run a language change with every transition off for one frame (plan A4, rule 3). */
+/**
+ * Run a theme or language change with every element's own transition off (plan A4, rule 3): the whole page cross-fades
+ * to the new look at once instead (QA M13).
+ */
 export function withoutTransitions(change: () => void) {
   const html = document.documentElement;
   html.setAttribute('data-switching', '');
-  change();
-  requestAnimationFrame(() => requestAnimationFrame(() => html.removeAttribute('data-switching')));
+  void crossFade(change).then(() => requestAnimationFrame(() => requestAnimationFrame(() => html.removeAttribute('data-switching'))));
 }
 
 /** Switches the whole site's language. Header: one 40 px square showing the current one ("EL" / "EN"); `wide` (the parts page): the other language's name. */

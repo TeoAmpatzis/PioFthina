@@ -182,6 +182,7 @@ type Tab = 'all' | keyof typeof TAB_NAME;
 function Deals({ deals, now, t }: { deals: HomeDeal[] | undefined; now: number; t: T }) {
   const lang = useLang();
   const [tab, setTab] = useState<Tab>('all');
+  const [switched, setSwitched] = useState(false); // a picked tab fades in; only the first cards draw their lines
   const fresh = (deals ?? []).filter((d) => dealIsFresh(d, now));
   const tabs = (Object.keys(TAB_NAME) as (keyof typeof TAB_NAME)[]).filter((c) => fresh.some((d) => d.cat === c));
   const shown = fresh.filter((d) => tab === 'all' || d.cat === tab).slice(0, 6);
@@ -190,10 +191,10 @@ function Deals({ deals, now, t }: { deals: HomeDeal[] | undefined; now: number; 
     <section className="home-wrap" aria-labelledby="home-drops" aria-busy={!deals}>
       <div className="home-head">
         <div><h2 id="home-drops" className="disp home-h2">{t('dropsA')}<span className="ui-grad-text">{t('dropsB')}</span></h2><p className="home-lead">{t('dropsP')}</p></div>
-        {tabs.length > 1 && <PillTabs label={t('dealFilter')} value={tab} onChange={setTab} options={[{ v: 'all', label: t('all') }, ...tabs.map((c) => ({ v: c, label: tr(lang, TAB_NAME[c]) }))]} />}
+        {tabs.length > 1 && <PillTabs label={t('dealFilter')} value={tab} onChange={(v) => { setTab(v); setSwitched(true); }} options={[{ v: 'all', label: t('all') }, ...tabs.map((c) => ({ v: c, label: tr(lang, TAB_NAME[c]) }))]} />}
       </div>
       {!deals ? <div className="home-deals home-deals--room" /> : shown.length ? (
-        <ul className="home-deals">
+        <ul key={tab} className={`home-deals ui-swap${switched ? ' home-deals--still' : ''}`}>
           {shown.map((d) => (
             <li key={d.href} className="home-deal" data-home-deal>
               <div className="home-deal-top">

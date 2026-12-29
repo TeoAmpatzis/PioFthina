@@ -1185,6 +1185,13 @@ html[data-switching] *::after {
   transition: none !important;
   animation: none !important;
 }
+/* Theme and language: the header fades with the page, and the old look stays solid under the new one (no dip). */
+html[data-switching] .shell-header {
+  view-transition-name: none;
+}
+html[data-switching]::view-transition-old(root) {
+  animation: none;
+}
 
 /* A change of page (lib/router.ts): the old page fades out under the new one fading in. The header has its own name
    (shell.css), so it stays as it is; on a page without one (the guide's questions) it fades with the page. */

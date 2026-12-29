@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowRight, PcCase, RefreshCw } from 'lucide-react';
 import { tr, useLang } from '../lib/i18n';
 import { formatWhole, timeAgo } from '../lib/format';
@@ -7,6 +7,7 @@ import { BUDGET_PRESETS, guideHref } from '../lib/guideAddress';
 import { USE_ICON, USE_LABEL } from '../lib/uses';
 import { loadHome, type HomeFile } from '../lib/homeData';
 import { Segmented } from '../ui/Segmented';
+import { motionMs } from '../ui/useLeave';
 import { SOURCES } from '../lib/sources';
 import type { BuilderUseKey, SourceName } from '../types';
 import { NAV } from './navLinks';
@@ -57,6 +58,13 @@ export function Home() {
     const cancel = afterFirstPaint(() => loadHome().then((file) => { if (live) { setData(file); setError(false); } }, () => { if (live) setError(true); }));
     return () => { live = false; cancel(); };
   }, [attempt]);
+  const stage = useRef<HTMLDivElement>(null);
+  // A picked use or amount: the stage's tags and price card fade to the new build (QA M21). The slider does not, or
+  // it would blink while dragged.
+  const swap = () => {
+    const ms = motionMs('--motion-base');
+    if (ms) stage.current?.querySelectorAll<HTMLElement>('.pcstage-card, .pcstage-tag').forEach((el) => el.animate?.([{ opacity: 0.3 }, { opacity: 1 }], ms));
+  };
   const prices = data?.categories.reduce((n, c) => n + c.count, 0);
   const fill = `${(((budget - MIN) / (MAX - MIN)) * 100).toFixed(1)}%`;
   return (
@@ -87,7 +95,7 @@ export function Home() {
               </div>
               <div className="home-field">
                 <span className="home-q" aria-hidden="true">{t('useQ')}</span>
-                <Segmented bare className="home-uses" label={t('useQ')} value={use} onChange={setUse} options={USES.map((u) => { const Icon = USE_ICON[u]; return { v: u, label: <><Icon size={24} strokeWidth={1.9} aria-hidden="true" />{tr(lang, USE_LABEL[u])}</> }; })} />
+                <Segmented bare className="home-uses" label={t('useQ')} value={use} onChange={(v) => { setUse(v); swap(); }} options={USES.map((u) => { const Icon = USE_ICON[u]; return { v: u, label: <><Icon size={24} strokeWidth={1.9} aria-hidden="true" />{tr(lang, USE_LABEL[u])}</> }; })} />
               </div>
               <div className="home-field home-budget">
                 <div className="home-budget-head">
@@ -96,7 +104,7 @@ export function Home() {
                 </div>
                 <input id="home-budget" type="range" min={MIN} max={MAX} step={50} value={budget} aria-valuetext={formatWhole(budget, lang)} onChange={(e) => setBudget(Number(e.target.value))} style={{ '--fill': fill } as CSSProperties} />
                 <div role="group" aria-label={t('presets')} className="home-presets">
-                  {BUDGET_PRESETS.map((v) => <button key={v} type="button" className="num" aria-pressed={budget === v} onClick={() => setBudget(v)}>{formatWhole(v, lang)}</button>)}
+                  {BUDGET_PRESETS.map((v) => <button key={v} type="button" className="num" aria-pressed={budget === v} onClick={() => { setBudget(v); swap(); }}>{formatWhole(v, lang)}</button>)}
                 </div>
               </div>
               <div className="home-actions">
@@ -105,7 +113,7 @@ export function Home() {
               </div>
             </div>
           </div>
-          <div className="home-stage">{ready && <Suspense fallback={null}><Stage use={stageUse(use, budget)} budget={budget} data={data} label={t('stage')} onRaise={(n) => setBudget(Math.min(MAX, Math.max(MIN, Math.ceil(n / 50) * 50)))} /></Suspense>}</div>
+          <div ref={stage} className="home-stage">{ready && <Suspense fallback={null}><Stage use={stageUse(use, budget)} budget={budget} data={data} label={t('stage')} onRaise={(n) => setBudget(Math.min(MAX, Math.max(MIN, Math.ceil(n / 50) * 50)))} /></Suspense>}</div>
         </div>
       </section>
       {ready ? (

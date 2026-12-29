@@ -176,6 +176,42 @@ const CASES: Record<string, (page: Page, check: Check) => Promise<void>> = {
     // The click rebuilds the three builds first, so the fade starts that much later than elsewhere.
     await check(page, '[data-tier-card] ul', () => res.click(), 250);
   },
+  'M11 the menu changes group': async (page, check) => {
+    await open(page, '/gpu', rows);
+    await page.locator('.shell-header button', { hasText: /Κατηγορίες/ }).click();
+    await page.locator('.shell-mega__group').first().waitFor();
+    await page.waitForTimeout(400);
+    await check(page, '.shell-mega__main', () => page.locator('.shell-mega__group').nth(1).click());
+  },
+  'M13 theme and language cross-fade': async (page, check) => {
+    await open(page, '/gpu', rows);
+    await check(page, 'view', () => page.locator('.shell-header button.shell-ib.shell-wide').click());
+    await expect(page.locator('html[data-switching]')).toHaveCount(0);
+    await check(page, 'view', () => page.locator('.shell-header button.shell-ib', { hasText: /^EL/ }).click());
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  },
+  'M14 the chart range': async (page, check) => {
+    await open(page, '/gpu', rows);
+    await page.locator('a[data-product-link]').first().click();
+    const range = page.locator('[data-price-history] [data-range="30"]');
+    await range.waitFor({ timeout: 20_000 });
+    await range.scrollIntoViewIfNeeded();
+    await page.locator('[data-price-history] svg').first().waitFor({ timeout: 20_000 });
+    await check(page, '.product-chart-room', () => range.click());
+  },
+  'M21 a use and an amount on the home page': async (page, check) => {
+    await open(page, '/', '.pcstage-card');
+    await page.locator('[data-home-stage="build"]').waitFor({ timeout: 20_000 });
+    await check(page, '.pcstage-card', () => page.locator('.home-presets button').last().click());
+    await check(page, '.pcstage-card', () => page.locator('.home-uses button').nth(1).click());
+  },
+  'M22 the falling-now tabs': async (page, check) => {
+    await open(page, '/', '.home-hero');
+    const tab = page.locator('section[aria-labelledby="home-drops"] [role="tab"], section[aria-labelledby="home-drops"] .home-head button').nth(1);
+    await tab.waitFor({ timeout: 20_000 });
+    await tab.scrollIntoViewIfNeeded();
+    await check(page, '.home-deals', () => tab.click());
+  },
   'M7 page 2': async (page, check) => {
     await open(page, '/gpu', rows);
     await check(page, '.catalogue-results', () => page.locator('.cv-pager__step').last().click());

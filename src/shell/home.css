@@ -669,6 +669,7 @@ main.site-main:has(> .home-page) {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
   gap: 18px;
 }
+.home-deals--still .ui-draw { animation: none; }
 .home-deals--room {
   min-height: 606px;
 }
