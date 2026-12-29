@@ -31,7 +31,7 @@ import { photoId } from './src/lib/images';
 import { SOURCE_NAMES } from './src/lib/sources';
 import { aliasFile, type AliasSource, type SlugOf } from './src/data/modelAliases';
 import { nameSlug } from './src/lib/slug';
-import { modelChunkPath } from './src/lib/modelData';
+import { modelChunkPath, packChunk, unpackChunk } from './src/lib/modelData';
 import { homeFile } from './src/lib/homeFile';
 import { dealRows } from './src/lib/dealsFile';
 
@@ -212,7 +212,7 @@ export function derive(
     files[`data/${cat}/list.v2.json`] = JSON.stringify(listFile(cat, shown, builtAt, image));
     files[`data/${cat}/detail.json`] = JSON.stringify(detailFile(checked));
     const chunks = modelChunks(cat, { ...shown, suspects: withMakers.listings.filter((l) => suspects.has(listingKey(l))) }, builtAt, image);
-    chunks.forEach((chunk, n) => (files[modelChunkPath(cat, n)] = JSON.stringify(chunk)));
+    chunks.forEach((chunk, n) => (files[modelChunkPath(cat, n)] = JSON.stringify(packChunk(chunk))));
     models[cat] = chunks;
   }
   console.log(`[data] validation (${VALIDATION_MODE}): ${rejectedTotal ? `${rejectedTotal} value(s) out of range — ${rejected.join(', ')}` : 'none'}`);
@@ -390,7 +390,7 @@ export default function dataFiles(): Plugin {
       }
       for (const [fileName, source] of Object.entries(sitemaps(models, builtAt))) this.emitFile({ type: 'asset', fileName, source });
       generated = new Set(Object.keys(files));
-      chunksOf = Object.entries(models).map(([cat, c]) => [cat as Category, c.map((_, n) => JSON.parse(files[modelChunkPath(cat as Category, n)]) as ModelChunk)]);
+      chunksOf = Object.entries(models).map(([cat, c]) => [cat as Category, c.map((_, n) => unpackChunk(JSON.parse(files[modelChunkPath(cat as Category, n)])))]);
       for (const [fileName, source] of Object.entries(files)) this.emitFile({ type: 'asset', fileName, source });
       const sizes = Object.entries(files)
         .filter(([p]) => !p.endsWith('detail.json') && !p.startsWith('data/compat/') && !p.includes('/model/'))

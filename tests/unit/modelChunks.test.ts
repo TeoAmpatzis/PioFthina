@@ -12,7 +12,7 @@ import { checkData, listFile, manifest, modelChunks, sameKind, searchFile, searc
 import { importGlitches, sharedImportedDays, sharedImportedLows, untrustedPoints } from '../../src/lib/dips';
 import { fitOf, fits } from '../../src/lib/altFit';
 import { photoId } from '../../src/lib/images';
-import { MODEL_CHUNKS, loadModel, modelChunkOf, modelChunkPath } from '../../src/lib/modelData';
+import { MODEL_CHUNKS, loadModel, modelChunkOf, modelChunkPath, packChunk, unpackChunk } from '../../src/lib/modelData';
 import { SLOT_OF, slotOf, toPart } from '../../src/lib/pick';
 import { recommendedScores } from '../../src/lib/ranking';
 import { modelSlug, nameSlug, slugLookup } from '../../src/lib/slug';
@@ -290,9 +290,14 @@ describe('model chunks over today\'s data', () => {
       if (cat === 'gpu' || cat === 'cpu') expect(entries.some((e) => e.alternatives.some((a) => a.kind === 'stronger'))).toBe(true);
     });
 
-    it(`${cat}: largest chunk ≤ 40 KiB gzip`, () => {
-      const gz = cs.map((c) => gzipSync(JSON.stringify(c)).length);
-      const raw = cs.map((c) => JSON.stringify(c).length);
+    it(`${cat}: a packed chunk file unpacks to the same chunk`, () => {
+      for (const c of cs) expect(unpackChunk(JSON.parse(JSON.stringify(packChunk(c))))).toEqual(JSON.parse(JSON.stringify(c)));
+    });
+
+    it(`${cat}: largest chunk file ≤ 40 KiB gzip`, () => {
+      const files = cs.map((c) => JSON.stringify(packChunk(c)));
+      const gz = files.map((f) => gzipSync(f).length);
+      const raw = files.map((f) => f.length);
       const max = Math.max(...gz);
       sizes.push(`${cat}: largest ${(max / KIB).toFixed(1)} KiB gzip (${(Math.max(...raw) / KIB).toFixed(0)} KiB raw), mean ${(gz.reduce((a, b) => a + b, 0) / gz.length / KIB).toFixed(1)} KiB`);
       console.log(sizes.at(-1));

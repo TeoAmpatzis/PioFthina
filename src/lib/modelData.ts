@@ -21,6 +21,33 @@ export const modelChunkOf = (slug: string): number => fnv1a(slug) % MODEL_CHUNKS
 /** Three-digit file names: data/gpu/model/000.json … 255.json. */
 export const modelChunkPath = (cat: Category | string, n: number) => `data/${cat}/model/${String(n).padStart(3, '0')}.json`;
 
+// In the files a day like the one before it (same price, shop and marks) is not repeated: `n` = how many days from `d`.
+// Stored day by day, a chunk grew daily until it broke its 40 KiB gzip budget.
+type Run = HistoryPoint & { n?: number };
+const dayAfter = (d: string, days: number) => new Date(Date.parse(`${d}T00:00:00Z`) + days * 864e5).toISOString().slice(0, 10);
+
+function packHistory(points: HistoryPoint[]): Run[] {
+  const runs: Run[] = [];
+  for (const p of points) {
+    const r = runs[runs.length - 1];
+    if (r && p.d === dayAfter(r.d, r.n ?? 1) && JSON.stringify({ ...r, n: undefined }) === JSON.stringify({ ...p, d: r.d })) r.n = (r.n ?? 1) + 1;
+    else runs.push({ ...p });
+  }
+  return runs;
+}
+
+const unpackHistory = (runs: Run[]): HistoryPoint[] =>
+  runs.flatMap(({ n = 1, ...p }) => Array.from({ length: n }, (_, i) => (i ? { ...p, d: dayAfter(p.d, i) } : p)));
+
+const withHistory = (chunk: ModelChunk, f: (h: HistoryPoint[]) => HistoryPoint[]): ModelChunk => ({
+  ...chunk,
+  models: Object.fromEntries(Object.entries(chunk.models).map(([k, e]) => [k, e.history ? { ...e, history: f(e.history) } : e])),
+});
+
+/** A chunk as its file stores it, and back (a chunk that was never packed comes back as it is). */
+export const packChunk = (chunk: ModelChunk) => withHistory(chunk, packHistory);
+export const unpackChunk = (chunk: ModelChunk) => withHistory(chunk, unpackHistory);
+
 const loadChunk = (() => {
   const cache = new Map<string, Promise<ModelChunk>>();
   return (url: string): Promise<ModelChunk> => {
@@ -29,7 +56,7 @@ const loadChunk = (() => {
       const once = (): Promise<ModelChunk> =>
         fetch(url).then((r) => {
           if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-          return r.json() as Promise<ModelChunk>;
+          return r.json().then(unpackChunk);
         });
       // One retry after half a second: a phone's connection drops a request now and then.
       p = once().catch(() => new Promise((go) => setTimeout(go, 500)).then(once));

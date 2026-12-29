@@ -6,6 +6,7 @@
 // Fit with the saved build (task 8): no build, no section; a verdict against a preset build; add / replace without
 // leaving the page, then /builder restores the part; graphics cards per offer; a stale saved part refreshed first.
 import { expect, test, type Page } from '@playwright/test';
+import { unpackChunk } from '../../src/lib/modelData';
 
 interface Listing {
   url: string;
@@ -35,7 +36,7 @@ async function aModel(page: Page, wanted: (m: Entry) => boolean = () => true, ca
   const { builtAt } = await (await page.request.get('/data/manifest.json')).json();
   for (let n = 0; n < 256; n++) {
     const r = await page.request.get(`/data/${cat}/model/${String(n).padStart(3, '0')}.json?v=${builtAt}`);
-    const found = Object.values((await r.json()).models as Record<string, Entry>).find(wanted);
+    const found = Object.values(unpackChunk(await r.json()).models as unknown as Record<string, Entry>).find(wanted);
     if (found) return found;
   }
   throw new Error(`no such ${cat} model in any chunk`);
@@ -88,7 +89,7 @@ async function anEntry(page: Page, cat: string, name: string, wanted: (m: PartEn
   const builtAt = await manifestBuiltAt(page);
   for (let n = 0; n < 256; n++) {
     const r = await page.request.get(`/data/${cat}/model/${String(n).padStart(3, '0')}.json?v=${builtAt}`);
-    const hit = Object.values((await r.json()).models as Record<string, PartEntry>).find(wanted);
+    const hit = Object.values(unpackChunk(await r.json()).models as unknown as Record<string, PartEntry>).find(wanted);
     if (hit) {
       found.set(name, hit);
       return hit;
