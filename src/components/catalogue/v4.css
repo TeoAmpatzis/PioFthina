@@ -175,6 +175,13 @@
     }
   }
 }
+/* Hover and press change colour softly on the small controls (QA 4.5). */
+.cv-opt,
+.cv-sec__head,
+.cv-more,
+.cv-switch {
+  transition: background-color var(--motion-base), color var(--motion-base), box-shadow var(--motion-base);
+}
 /* List motion (listMotion.ts): a leaving row is an absolute copy inside its old container. */
 .catalogue-results,
 .catalogue-rows,
@@ -543,7 +550,7 @@
 .cv-item .cv-art > img,
 .cv-item .cv-art > span:first-child {
   position: relative;
-  transition: transform var(--motion-slow, 320ms) var(--ease-lift);
+  transition: transform var(--motion-slow) var(--ease-lift);
 }
 .catalogue-cards .cv-item:hover .cv-art > img,
 .catalogue-cards .cv-item:hover .cv-art > span:first-child {
@@ -1497,7 +1504,7 @@
   border-radius: 999px;
   background: var(--key-face);
   box-shadow: var(--key-shadow);
-  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring);
+  transition: transform calc(var(--motion-slow) * 1.5) var(--ease-spring), box-shadow var(--motion-base), background-color var(--motion-base), color var(--motion-base);
 }
 .cv-clear:not([aria-disabled='true']):hover {
   box-shadow: var(--key-shadow-hover);

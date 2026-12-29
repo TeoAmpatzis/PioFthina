@@ -1031,7 +1031,7 @@
   }
   @keyframes ui-float {
     50% {
-      transform: translateY(-12px);
+      transform: translateY(var(--float-by, -12px));
     }
   }
   @keyframes ui-float2 {
@@ -1174,6 +1174,14 @@
     block-size: auto;
     opacity: 1;
     transition-duration: var(--motion-slow);
+  }
+}
+
+/* Hover and press change colour softly on the shared small controls (QA 4.5); tests/unit/motion.test.ts lists this
+   rule. Tokens are 0 with «reduce motion». */
+@layer components {
+  .ui-field, .ui-check, .ui-seg__opt {
+    transition: background-color var(--motion-base), border-color var(--motion-base), color var(--motion-base), box-shadow var(--motion-base);
   }
 }
 

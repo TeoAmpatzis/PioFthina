@@ -86,7 +86,7 @@ main.site-main:has(> .home-page) {
   box-shadow: 0 18px 40px -18px rgb(var(--p-glow) / var(--p-glow-a));
 }
 .home-page .art {
-  transition: transform 0.4s var(--ease-lift);
+  transition: transform var(--motion-slow) var(--ease-lift);
 }
 @media (prefers-reduced-motion: no-preference) {
   .home-tool:hover,

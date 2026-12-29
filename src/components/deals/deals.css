@@ -355,6 +355,7 @@
   color: rgb(var(--fg));
   overflow-wrap: anywhere;
 }
+a.deals-name { transition: color var(--motion-base); }
 a.deals-name:hover {
   color: rgb(var(--p-text));
 }

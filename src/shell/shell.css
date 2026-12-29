@@ -570,7 +570,7 @@ html {
   border-radius: 8px;
 }
 .shell-mega__item svg {
-  transition: transform 0.4s var(--ease-lift);
+  transition: transform var(--motion-slow) var(--ease-lift);
 }
 @media (prefers-reduced-motion: no-preference) {
   .shell-mega__row:hover {

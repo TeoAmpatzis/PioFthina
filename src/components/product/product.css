@@ -147,7 +147,7 @@
   object-fit: contain;
   border-radius: 24px;
   box-shadow: var(--shadow-float);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform var(--motion-slow) var(--ease-lift);
 }
 .product-stage:hover > img { transform: translateY(-4px) scale(1.015); }
 /* With a photo: the board's warm-white stage (Product.dc.html), the photo's white square melted into it (multiply),
@@ -494,6 +494,11 @@
 .product-stat[data-tone='warn'] .product-stat-v { color: rgb(var(--warning-fg)); }
 .product-stat-d { font-size: 13px; color: rgb(var(--fg-soft)); }
 
+/* Hover and press change colour softly on the small controls (QA 4.5). */
+.product-grow,
+.product-spec-group > summary,
+.product-nav-bar > a { transition: background-color var(--motion-base), color var(--motion-base); }
+
 /* ---- Specs, FAQ, alternatives (R2: glass cards, icons, gradients, transform-only hover) ---- */
 .product-specs,
 .product-faq,
@@ -613,7 +618,7 @@
   place-items: center;
   overflow: hidden;
 }
-.product-alt-photo > img { width: auto !important; height: 116px !important; max-width: 92%; object-fit: contain; box-shadow: none; mix-blend-mode: multiply; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.product-alt-photo > img { width: auto !important; height: 116px !important; max-width: 92%; object-fit: contain; box-shadow: none; mix-blend-mode: multiply; transition: transform var(--motion-slow) var(--ease-lift); }
 .product-alt-photo > span { width: 100% !important; height: 100% !important; background: none !important; box-shadow: none !important; color: rgb(var(--on-brand) / 0.55); }
 .product-alt:hover .product-alt-photo > img { transform: scale(1.05); }
 .product-alt-name { font-size: 15px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }

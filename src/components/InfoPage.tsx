@@ -27,7 +27,7 @@ function inline(text: string): ReactNode[] {
         <a
           key={key}
           href={m[2]}
-          className="font-medium text-accent underline decoration-accent/40 underline-offset-2 transition-colors duration-150 hover:decoration-accent"
+          className="font-medium text-accent underline decoration-accent/40 underline-offset-2 transition-colors duration-[var(--motion-base)] hover:decoration-accent"
           {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
           {m[1]}

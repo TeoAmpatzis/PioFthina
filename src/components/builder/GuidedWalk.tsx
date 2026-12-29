@@ -145,7 +145,7 @@ export default function GuidedWalk({ state, header, onStep }: { state: BuilderSt
                     {fill(t(B.stepOf), { n: index + 1, total: STEPS.length })} · {t(STEP_NAME[step])}
                     {opt.optional && <span className="text-sm font-normal text-faint"> · {t(G.optional)}</span>}
                   </span>
-                  <ChevronDown className={`hidden h-4 w-4 shrink-0 text-muted sm:block transition-transform duration-150 ${list ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  <ChevronDown className={`hidden h-4 w-4 shrink-0 text-muted sm:block transition-transform duration-[var(--motion-base)] ${list ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
               </h2>
               {guide && (

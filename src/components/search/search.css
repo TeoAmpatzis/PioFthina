@@ -346,6 +346,10 @@
   color: rgb(var(--fg));
   overflow-wrap: anywhere;
 }
+/* Hover and press change colour softly on the small controls (QA 4.5). */
+.search-filters label,
+.search-clear,
+.search-result-name { transition: background-color var(--motion-base), color var(--motion-base); }
 .search-result-name:hover {
   color: rgb(var(--p-text));
 }

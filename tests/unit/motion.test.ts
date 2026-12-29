@@ -28,9 +28,11 @@ const code = (src: string) =>
 
 const ALLOWED = /^(none|transform|opacity)\b/;
 
-// The one exception to rule 1 (QA M15, M20): a <details> opening grows its height (::details-content). Listed by
-// selector, so a height or colour transition anywhere else still fails.
+// The exceptions to rule 1, listed by selector so a height or colour transition anywhere else still fails:
+// a <details> opening grows its height (QA M15, M20), and the small controls fade their colours on hover (QA 4.5).
 const EXCEPT: { selector: string; props: RegExp }[] = [
+  // The hover and press colours of the shared small controls (QA 4.5).
+  { selector: '.ui-field, .ui-check, .ui-seg__opt', props: /^(none|transform|opacity|background-color|border-color|color|box-shadow)\b/ },
   { selector: ':is(.product-spec-group, .bld-passes, .bld-power__more, .builder-purchase)::details-content', props: /^(none|transform|opacity|block-size|content-visibility)\b/ },
 ];
 

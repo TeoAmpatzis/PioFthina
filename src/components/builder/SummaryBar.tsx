@@ -155,7 +155,7 @@ export default function Summary({ state, onSlot, back, next }: Props) {
                 <AlertTriangle className="h-4 w-4 text-warn" /> {errors}
               </span>
             <span className={next ? 'sr-only' : undefined}>{t(S.details)}</span>
-            <ChevronUp className={`h-4 w-4 transition-transform duration-150 ${open ? '' : 'rotate-180'}`} />
+            <ChevronUp className={`h-4 w-4 transition-transform duration-[var(--motion-base)] ${open ? '' : 'rotate-180'}`} />
           </span>
         </button>
         {next}

@@ -91,7 +91,7 @@
   height: 100%;
   border-radius: 4px;
   background: linear-gradient(90deg, rgb(var(--brand-grad-from)), rgb(var(--brand-grad-to)));
-  transition: width 0.35s var(--ease-lift);
+  transition: width var(--motion-slow) var(--ease-lift);
 }
 .guide-prog__n {
   font-size: 14px;

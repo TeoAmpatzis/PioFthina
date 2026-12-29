@@ -372,9 +372,10 @@ test.describe('theme', () => {
     await expect(group.getByRole('radio', { name: 'Συσκευή' })).toBeFocused();
     await page.keyboard.press('ArrowLeft'); // Φωτεινό
     await expect(group.getByRole('radio', { name: 'Φωτεινό' })).toBeFocused();
-    expect(await themeOf(page)).toBe('light');
+    // The page cross-fades to the new theme, so it is painted a frame after the key.
+    await expect.poll(() => themeOf(page)).toBe('light');
     await page.keyboard.press('ArrowLeft'); // Σκούρο
-    expect(await themeOf(page)).toBe('dark');
+    await expect.poll(() => themeOf(page)).toBe('dark');
     expect(await stored(page)).toBe('dark');
     await page.keyboard.press('Escape');
     await expect(btn).toHaveAttribute('aria-expanded', 'false');

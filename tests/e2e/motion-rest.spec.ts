@@ -274,6 +274,31 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(record);
 });
 
+// The small controls that changed colour in one frame on hover (QA 4.5): each has a colour or shadow transition.
+const SOFT: [string, string[]][] = [
+  ['/gpu?brand=amd', ['.cv-opt', '.cv-filters input.ui-check', '.cv-sec__head', '.cv-more', '.cv-clear', '.cv-switch']],
+  ['/deals', ['a.deals-name', '.deals-seg .ui-seg__opt']],
+  ['/search?q=rtx', ['.search-filters input.ui-check', '.search-filters input.ui-field', '.search-clear']],
+  ['product', ['.product-grow[aria-expanded]', '.product-spec-group > summary', '.product-nav-bar > a']],
+];
+test('the small controls change colour softly', async ({ page }) => {
+  for (const [path, list] of SOFT) {
+    if (path === 'product') {
+      await open(page, '/gpu', rows);
+      await page.locator('a[data-product-link]').first().click();
+    } else await page.goto(path);
+    for (const sel of list) {
+      const el = page.locator(sel).first();
+      await el.waitFor({ state: 'attached', timeout: 20_000 });
+      const soft = await el.evaluate((node) => {
+        const c = getComputedStyle(node);
+        return /color|box-shadow/.test(c.transitionProperty) && parseFloat(c.transitionDuration) + c.transitionDuration.split(',').reduce((a, x) => a + parseFloat(x), 0) > 0;
+      });
+      expect(soft, `${path} ${sel}`).toBe(true);
+    }
+  }
+});
+
 for (const [name, run] of Object.entries(CASES)) {
   test(name, ({ page }) => run(page, moves));
   test(`${name}: still with reduced motion`, async ({ page }) => {
