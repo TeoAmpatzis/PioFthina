@@ -331,8 +331,10 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None]:
             colours.add((shade + "-" if shade else "") + COLOUR_NAMES[name.casefold()])
     text = COLOUR_PATTERN.sub(" ", text)
     # Apple names the version that has noise cancelling as its own product ("AirPods 4" and "AirPods 4 with Active
-    # Noise Cancellation"); for it the feature is part of the model. EarPods differ by their plug.
-    apple_anc = bool(re.search(r"airpods\s*(?:4|5)\b", text, re.I) and re.search(r"noise\s*cancel|\banc\b", text, re.I))
+    # Noise Cancellation"); for it the feature is part of the model. So does V-MODA: the M-200 ANC is wireless, the M-200
+    # wired, and BestPrice writes "Noise Cancelling" on the wired one too. EarPods differ by their plug.
+    own_anc = bool(re.search(r"\banc\b", text, re.I) if brand == "V-MODA"
+                   else re.search(r"airpods\s*(?:4|5)\b", text, re.I) and re.search(r"noise\s*cancel|\banc\b", text, re.I))
     plug = None
     if re.search(r"earpods", text, re.I):
         found = re.search(r"usb[- ]?c|lightning|3[.,]5\s*mm", text, re.I)
@@ -363,7 +365,7 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None]:
     elif not names.model_key(model):
         # "Bluetooth Handsfree In-ear με Noise Cancellation": no maker and no name, and the page these have always had.
         model = part_number or ("Noise Cancellation" if unknown and re.search(r"noise\s+cancellation", title, re.I) else "")
-    if model and apple_anc:
+    if model and own_anc:
         model += " ANC"
     if model and plug:
         model += f" {plug}"
