@@ -17,10 +17,10 @@ export function perTb<L extends BaseListing>(m: Model<L>, cfg: CategoryConfig<L>
 
 /** Results per page an address may ask for (`?per=`, older links). */
 export const PER_PAGE = [20, 50, 100] as const;
-/** 0 = the page decides (V4 R2: 24 cards or 30 rows per numbered page, `pageSize`). */
+/** 0 = the page decides (`pageSize`). */
 export const DEFAULT_PER = 0;
-/** Models per numbered page: an address's own `per`, else 24 cards (8 rows of 3) or 30 table rows. */
-export const pageSize = (per: number, cards: boolean) => per || (cards ? 24 : 30);
+/** Models per numbered page: an address's own `per`, else 24 in every view and on every screen, so a shared «page 2» shows the same models. */
+export const pageSize = (per: number) => per || 24;
 
 /** The defaults; in pick mode the sort is "Price ↑" (step2-plan section 2) and stays in pick mode. */
 export function defaultFilters(_groups: string[], pick = false): Filters {

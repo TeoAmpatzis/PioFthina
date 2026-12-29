@@ -45,10 +45,9 @@ describe('defaults: nothing pre-selected on entry', () => {
 });
 
 describe('numbered pages', () => {
-  it('24 cards or 30 rows a page; an address that names its own size keeps it', () => {
-    expect(pageSize(0, true)).toBe(24);
-    expect(pageSize(0, false)).toBe(30);
-    expect(pageSize(100, true)).toBe(100);
+  it('24 a page in every view; an address that names its own size keeps it', () => {
+    expect(pageSize(0)).toBe(24);
+    expect(pageSize(100)).toBe(100);
   });
   it('the page number round-trips, page 1 is not written', () => {
     const cfg = cfgOf('gpu');

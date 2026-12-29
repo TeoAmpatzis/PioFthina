@@ -289,9 +289,9 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
   }, [waiting, cfg.id, countFilters, data, hidden]);
   const counts = facets && facets.filters === countFilters && facets.hidden === hidden && facets.data === data ? facets.counts : undefined;
   const active = activeFilterCount(filters, cfg.groups);
-  // Numbered pages (V4 R2): `?page=N`, 24 cards or 30 rows a page (an address's own `per` wins); a page past the end shows
+  // Numbered pages (V4 R2): `?page=N`, 24 a page (an address's own `per` wins); a page past the end shows
   // the last one, and the address follows once the list is known.
-  const per = pageSize(filters.per, cards);
+  const per = pageSize(filters.per);
   const pages = Math.max(1, Math.ceil(rows.length / per));
   const page = Math.min(Math.max(1, filters.page), pages);
   const first = (page - 1) * per;

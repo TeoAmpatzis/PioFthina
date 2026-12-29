@@ -311,13 +311,13 @@ test('numbered pages: page 2 in the address, Back returns to page 1, a filter re
   await expect(nav.getByRole('button', { name: 'Next' })).toBeDisabled();
 });
 
-test('numbered pages on a phone: «Page x of N» between the arrows, 30 rows a page, no overflow', async ({ page }) => {
+test('numbered pages on a phone: «Page x of N» between the arrows, 24 rows a page, no overflow', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('lang', 'en'));
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto('/ram');
   const nav = page.getByRole('navigation', { name: 'Result pages' });
   await expect(nav).toBeVisible({ timeout: 20_000 });
-  await expect(page.locator(products)).toHaveCount(30);
+  await expect(page.locator(products)).toHaveCount(24);
   await expect(nav.getByText(/^Page 1 of \d+$/)).toBeVisible();
   await nav.getByRole('link', { name: 'Next' }).click();
   await expect(page).toHaveURL(/\/ram\?page=2$/);
