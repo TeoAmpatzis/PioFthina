@@ -160,6 +160,8 @@ FLAGS = {
     "foldable": r"foldable|πτυσσομεν\w*|collapsible",
     "gaming": r"\bgaming\b|\bgamer\b",
 }
+# BestPrice writes "Noise Cancelling" on wired pairs that only shut the ear (Beyerdynamic DT 770, Sennheiser HD-280 Pro).
+WIRED_ANC = re.compile(r"\banc(?![a-z])|\bactive\b|ενεργη\s*απαλοιφη", re.I)
 DERIVED_REJECTS = {"no-identity", "identity-conflict", "below-floor"}
 
 # Words that describe the product rather than name it (accent-stripped, case-insensitive). NOISE goes anywhere in the
@@ -394,6 +396,9 @@ def make_listing(*, source: str, native_id: str, title: str, url: str, price: fl
         connection = "wireless"
     if connection == "wired" or (true_wireless is None and re.search(r"\bopenrun\b", text, re.I)):  # two sides on one band
         true_wireless = False
+    flags = {field: _flag(text, pattern) for field, pattern in FLAGS.items()}
+    if connection == "wired" and flags["anc"] and not WIRED_ANC.search(text):
+        flags["anc"] = None
     reason = (rejection_reason(title) or ("below-floor" if price < PRICE_FLOOR else None)
               or ("no-identity" if not model else None))
     return HeadphonesListing(
@@ -405,7 +410,7 @@ def make_listing(*, source: str, native_id: str, title: str, url: str, price: fl
         batteryHours=_battery(text), driverMm=_driver(text),
         waterResistance=(m.group().upper() if (m := re.search(r"\bipx?\d{1,2}\b", text, re.I)) else None),
         colour=colour, partNumber=part, reject=reason,
-        **{field: _flag(text, pattern) for field, pattern in FLAGS.items()},
+        **flags,
     )
 
 

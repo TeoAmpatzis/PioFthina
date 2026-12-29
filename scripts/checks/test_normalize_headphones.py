@@ -112,6 +112,18 @@ class SpecTests(unittest.TestCase):
                          ("over-ear", "both", True, True, 76))
         self.assertIsNone(listing.trueWireless)
 
+    def test_a_wired_pair_has_anc_only_when_its_title_says_so(self):  # BestPrice writes "Noise Cancelling" on wired pairs too
+        for title, anc in (("Beyerdynamic DT 770 M 80 Ohm Ενσύρματα Ακουστικά Studio Over Ear με Noise Cancelling Μαύρα", None),
+                           ("Koss UR 20 Ενσύρματα Ακουστικά DJ Over Ear με Noise Canceling Μαύρα", None),
+                           ("A4TECH FH150U HEADPHONES WITH MICROPHONE USB NOISE CANCELLING BLACK", None),
+                           ("Motorola Escape 500 ANC Ενσύρματα Ακουστικά Over Ear με Noise Canceling Μαύρα", True),
+                           ("Audio Technica ATH-ANC9 Ενσύρματα Ακουστικά Over Ear με Noise Canceling Μαύρα", True),
+                           ("Bose QuietComfort 25 Ενσύρματα Ακουστικά με Active Noise Cancelling", True),
+                           ("Sony WH-1000XM5 Ασύρματα Bluetooth Ακουστικά Over Ear με Noise Cancelling Μαύρα", True),
+                           ("Kokoon Relax Ενσύρματα & Ασύρματα Bluetooth Ακουστικά Over Ear με Noise Canceling Μαύρα", True)):
+            with self.subTest(title=title):
+                self.assertEqual(row(title).anc, anc)
+
     def test_wired_is_never_true_wireless(self):
         listing = row("JBL Tune 500 3.5mm", specs="On Ear")
         self.assertEqual(listing.connection, "wired")
