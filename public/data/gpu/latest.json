@@ -330,7 +330,7 @@
    "total": 336.67,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": null
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2159082228",
@@ -499,9 +499,9 @@
    "scrapedAt": "2026-12-28T23:34:19+00:00",
    "lengthMm": 249.0,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 617.07,
+   "merchant": "Dwyn"
   },
   {
    "id": "bestprice:2155326250",
@@ -7004,7 +7004,7 @@
    "total": 900.0,
    "lengthMm": 294.0,
    "minPsu": null,
-   "merchant": null
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2158675626",
@@ -16403,9 +16403,9 @@
    "scrapedAt": "2026-12-28T23:34:19+00:00",
    "lengthMm": 342.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1674.14,
+   "merchant": "evomag"
   },
   {
    "id": "skroutz:58880287",
@@ -26236,7 +26236,7 @@
    "total": 1119.9,
    "lengthMm": 340.0,
    "minPsu": 750,
-   "merchant": null
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-10783101",

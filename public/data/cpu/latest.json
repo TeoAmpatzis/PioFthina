@@ -305,9 +305,9 @@
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "coolerIncluded": true,
    "tdp": 46,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 78.33,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-04569358",
@@ -764,10 +764,10 @@
    "igpu": true,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 298.91,
+   "total": 298.63,
    "coolerIncluded": false,
    "tdp": 121,
-   "merchant": null
+   "merchant": "PIC Computer"
   },
   {
    "id": "plaisio:4692667",
@@ -2384,10 +2384,10 @@
    "igpu": true,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 553.12,
+   "total": 553.11,
    "coolerIncluded": null,
    "tdp": 125,
-   "merchant": null
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "eshop:PER.608642",
@@ -2927,7 +2927,7 @@
    "coolerIncluded": false,
    "tdp": 58,
    "shipping": 0.0,
-   "total": 131.5,
+   "total": 132.69,
    "merchant": "hardware-hub.gr"
   },
   {
@@ -6775,10 +6775,10 @@
    "igpu": true,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 286.44,
+   "total": 264.44,
    "coolerIncluded": false,
    "tdp": 125,
-   "merchant": "Smartcell"
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-12583339",
@@ -8420,7 +8420,7 @@
    "total": 606.6,
    "coolerIncluded": null,
    "tdp": null,
-   "merchant": null
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2158211392",
@@ -8597,10 +8597,10 @@
    "igpu": false,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 426.29,
+   "total": 437.74,
    "coolerIncluded": false,
    "tdp": null,
-   "merchant": "evomag"
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-12583361",
@@ -9077,10 +9077,10 @@
    "igpu": false,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 440.8,
+   "total": 440.74,
    "coolerIncluded": false,
    "tdp": 125,
-   "merchant": null
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-15434804",
@@ -10279,9 +10279,9 @@
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "coolerIncluded": false,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1792.57,
+   "merchant": "Dwyn"
   },
   {
    "id": "bestprice:2157871726",
@@ -11059,10 +11059,10 @@
    "igpu": false,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 4569.19,
+   "total": 4747.05,
    "coolerIncluded": false,
    "tdp": null,
-   "merchant": "Dwyn"
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-106036200",
@@ -11341,7 +11341,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 2349.1,
+   "total": 2362.6,
    "coolerIncluded": false,
    "tdp": null,
    "merchant": "Techhive"
@@ -11724,7 +11724,7 @@
    "total": 3300.88,
    "coolerIncluded": false,
    "tdp": null,
-   "merchant": null
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2159010564",
@@ -12707,7 +12707,7 @@
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "drop": 41,
    "shipping": 0.0,
-   "total": 2267.9,
+   "total": 2280.9,
    "coolerIncluded": false,
    "tdp": null,
    "merchant": "Techhive"
@@ -12847,10 +12847,10 @@
    "igpu": false,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 9224.83,
+   "total": 9221.31,
    "coolerIncluded": false,
    "tdp": null,
-   "merchant": "Techstores"
+   "merchant": "Vexio"
   },
   {
    "id": "bestprice:2160918665",
@@ -13691,7 +13691,7 @@
    "total": 12373.88,
    "coolerIncluded": false,
    "tdp": null,
-   "merchant": null
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2164310560",
@@ -13849,9 +13849,9 @@
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "coolerIncluded": null,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 71.1,
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2156126026",
@@ -13929,9 +13929,9 @@
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "coolerIncluded": false,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 103.52,
+   "merchant": "DiogeniStore"
   },
   {
    "id": "skroutz:27758901",
@@ -15892,9 +15892,9 @@
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "coolerIncluded": false,
    "tdp": 65,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 122.7,
+   "merchant": "Techhive"
   },
   {
    "id": "eshop:PER.274022",
@@ -16133,8 +16133,8 @@
    "coolerIncluded": true,
    "tdp": 65,
    "shipping": 0.0,
-   "total": 147.73,
-   "merchant": "hardware-hub.gr"
+   "total": 146.81,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-200775252",
@@ -16631,10 +16631,10 @@
    "igpu": true,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 197.89,
+   "total": 197.9,
    "coolerIncluded": true,
    "tdp": 65,
-   "merchant": "Megavison"
+   "merchant": "you.gr"
   },
   {
    "id": "eshop:PER.607252",
@@ -20213,10 +20213,10 @@
    "igpu": true,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 419.79,
+   "total": 418.0,
    "coolerIncluded": false,
    "tdp": 120,
-   "merchant": "Agorase.Online"
+   "merchant": "Mad Mobile"
   },
   {
    "id": "bestprice:2163503067",
@@ -20776,7 +20776,7 @@
    "total": 371.58,
    "coolerIncluded": false,
    "tdp": 65,
-   "merchant": null
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-10795320",
@@ -21516,7 +21516,7 @@
    "total": 499.99,
    "coolerIncluded": null,
    "tdp": null,
-   "merchant": null
+   "merchant": "Agorase.Online"
   },
   {
    "id": "skroutz:55671806",
@@ -21673,10 +21673,10 @@
    "igpu": true,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 618.89,
+   "total": 618.9,
    "coolerIncluded": false,
    "tdp": 170,
-   "merchant": "Megavison"
+   "merchant": "TechLamb"
   },
   {
    "id": "bestprice:2160528670",
@@ -22015,9 +22015,9 @@
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "coolerIncluded": false,
    "tdp": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 471.2,
+   "merchant": "PIC Computer"
   },
   {
    "id": "skroutz:40624160",
@@ -22118,7 +22118,7 @@
    "total": 8840.29,
    "coolerIncluded": false,
    "tdp": 280,
-   "merchant": null
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2159228613",
@@ -23236,7 +23236,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 7786.75,
+   "total": 7786.22,
    "coolerIncluded": false,
    "tdp": null,
    "merchant": "Techstores"
@@ -23419,7 +23419,7 @@
    "total": 2942.93,
    "coolerIncluded": false,
    "tdp": 350,
-   "merchant": null
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-100422388",
@@ -24217,10 +24217,10 @@
    "igpu": false,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
-   "total": 582.15,
+   "total": 577.55,
    "coolerIncluded": false,
    "tdp": null,
-   "merchant": null
+   "merchant": "TerraShop"
   },
   {
    "id": "bestprice:2162728771",
@@ -24581,7 +24581,7 @@
    "total": 1445.99,
    "coolerIncluded": false,
    "tdp": null,
-   "merchant": null
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2163612168",
@@ -24779,7 +24779,7 @@
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "drop": 13,
    "shipping": 0.0,
-   "total": 4629.14,
+   "total": 4628.13,
    "coolerIncluded": false,
    "tdp": null,
    "merchant": "TerraShop"
@@ -25083,7 +25083,7 @@
    "total": 623.7,
    "coolerIncluded": false,
    "tdp": null,
-   "merchant": null
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-203674413",
@@ -28654,7 +28654,7 @@
    "coolerIncluded": false,
    "tdp": null,
    "shipping": 0.0,
-   "total": 1125.62,
+   "total": 1125.74,
    "merchant": "evomag"
   },
   {
@@ -28855,7 +28855,7 @@
    "total": 3134.0,
    "coolerIncluded": false,
    "tdp": null,
-   "merchant": null
+   "merchant": "TerraShop"
   },
   {
    "id": "shopflix:SF-105661103",
