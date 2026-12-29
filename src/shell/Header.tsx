@@ -121,7 +121,7 @@ export function Header({
         {tr(lang, UI.skip)}
       </a>
       {/* Below the bar, above the page: the page dims while the menu is open (Cats line 231). */}
-      {menu && <div className={`shell-scrim${menuLeaving ? ' ui-leave-fade' : ''}`} aria-hidden="true" />}
+      {menu && <div className={`shell-scrim ${menuLeaving ? 'ui-leave-fade' : 'ui-enter-fade'}`} aria-hidden="true" />}
       <div ref={boxRef} className="shell-wrap">
         <div className="shell-bar">
           <a href={href.home} aria-label={tr(lang, UI.homeLink)} className="shell-logo">

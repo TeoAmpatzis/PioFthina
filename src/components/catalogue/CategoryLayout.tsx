@@ -303,7 +303,8 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
     if (n === page || n < 1 || n > pages) return;
     setFilters({ ...filters, page: n }, true);
     // The list's top under the sticky header (scroll-margin-top in v4.css); the focus goes to the first product.
-    top.current?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // At once: a smooth scroll over a whole page of cards outlasts the fade that shows the new ones (ListMotion).
+    top.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
     requestAnimationFrame(() => top.current?.querySelector<HTMLElement>('a[data-product-link]')?.focus({ preventScroll: true }));
   };
   // The pager is real links, so a crawler can follow the pages (Google does not click buttons); a plain click stays here.
@@ -540,7 +541,7 @@ export function CategoryLayout<L extends BaseListing>({ cfg, data, filters, setF
         </Suspense>
       )}
       <div ref={top} className="catalogue-results" id={`results-${cfg.id}`}>
-        <ListMotion root={top} rows={rows} view={cards ? 'cards' : medium ? 'table' : 'list'} />
+        <ListMotion root={top} rows={rows} view={cards ? 'cards' : medium ? 'table' : 'list'} page={page} picked={filters.view} />
         {pick?.bar}
         {!wide && (
           <div className="cv-xbar">

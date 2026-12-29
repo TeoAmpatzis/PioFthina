@@ -46,8 +46,13 @@ interface Props {
   root: RefObject<HTMLElement>;
   /** A new array = the list changed. */
   rows: unknown;
-  /** Cards, list or table: switching between them is not a list change. */
-  view: string;
+  /** Cards, list or table: a change by itself (a resize) is not a list change. */
+  view?: string;
+  /** The page shown and the visitor's own cards / table choice (QA M7, M6): when one changes the new list fades in whole. */
+  page?: number;
+  picked?: string | null;
+  /** Which elements move, when the rows are not a category's results (keeps `.cv-ghost` out of it). */
+  items?: string;
 }
 interface Snapshot {
   items: Map<HTMLElement, Box>;
@@ -59,14 +64,19 @@ export class ListMotion extends Component<Props> {
 
   getSnapshotBeforeUpdate(prev: Props): Snapshot | null {
     const root = this.props.root.current;
-    if (!root || prev.rows === this.props.rows || prev.view !== this.props.view) return null;
+    if (!root || prev.rows === this.props.rows || prev.view !== this.props.view || prev.page !== this.props.page) return null;
     // Measured with any glide still running, so a second click carries on from where things are.
-    const items = new Map([...root.querySelectorAll<HTMLElement>(ITEMS)].map((el) => [el, measure(el)]));
+    const items = new Map([...root.querySelectorAll<HTMLElement>(this.props.items ?? ITEMS)].map((el) => [el, measure(el)]));
     return { items, focus: root.contains(document.activeElement) ? document.activeElement : null };
   }
 
-  componentDidUpdate(_: Props, __: unknown, before: Snapshot | null) {
+  componentDidUpdate(prev: Props, __: unknown, before: Snapshot | null) {
     const root = this.props.root.current;
+    if (root && (prev.page !== this.props.page || prev.picked !== this.props.picked)) {
+      // The whole list, not its rows: after a page change the scroll has not moved yet, so no row counts as seen.
+      const duration = motionMs('--motion-base');
+      if (duration) root.querySelectorAll(':scope > ul, :scope > table').forEach((list) => list.animate([{ opacity: 0.2, offset: 0 }], { duration, easing: easing('--ease-out') }));
+    }
     if (!before || !root) return;
     // A removed chip or "Clear" had the focus: it goes to the chips that are left, else to the results.
     if (before.focus && !before.focus.isConnected) {
@@ -79,7 +89,7 @@ export class ListMotion extends Component<Props> {
     if (!duration) return; // reduced motion: the tokens are 0
     const out = easing('--ease-out');
     const height = window.innerHeight;
-    const after = [...root.querySelectorAll<HTMLElement>(ITEMS)].map((el) => [el, measure(el)] as const);
+    const after = [...root.querySelectorAll<HTMLElement>(this.props.items ?? ITEMS)].map((el) => [el, measure(el)] as const);
     const fresh = new Set<Element>();
     for (const [el, to] of after) {
       const from = before.items.get(el);
