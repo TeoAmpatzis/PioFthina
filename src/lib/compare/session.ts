@@ -79,6 +79,16 @@ export function compareClearUndoable(cat: Category, name: Text) {
     () => commit(restoreGroup(state, cat, refs)),
   );
 }
+/** «Clear all»: every category's group, with one Undo that brings them all back. */
+export function compareClearAllUndoable() {
+  const before = state;
+  const cats = Object.keys(before.groups) as Category[];
+  commit(cats.reduce(clearGroup, state));
+  showToast({ el: 'Καθαρίστηκαν όλες οι συγκρίσεις', en: 'All comparisons cleared' }, () => {
+    const restored = cats.reduce((s, c) => restoreGroup(s, c, before.groups[c]!), state);
+    commit(before.active ? setActive(restored, before.active) : restored);
+  });
+}
 export const compareActivate = (cat: Category) => commit(setActive(state, cat));
 export const dismissNotice = () => say(null);
 

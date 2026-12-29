@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 're
 import { flushSync } from 'react-dom';
 import { tr, useLang } from '../../lib/i18n';
 import { COMPARE_ENABLED } from '../../lib/compare/flag';
-import { compareActivate, compareClearUndoable, dismissNotice, useCompare, useNotice } from '../../lib/compare/session';
+import { compareActivate, compareClearAllUndoable, compareClearUndoable, dismissNotice, useCompare, useNotice } from '../../lib/compare/session';
 import { MAX_ITEMS } from '../../lib/compare/refs';
 import type { CompareState } from '../../lib/compare/store';
 import { CMP } from '../../lib/compare/strings';
@@ -110,7 +110,7 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
           className="ui-tray sticky bottom-0 z-30 border-t border-edge bg-panel pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(0_0_0/0.25)]"
         >
           <div className="site-container flex flex-col gap-2 py-2">
-            <div className="flex flex-wrap items-center justify-between gap-2 max-[767px]:flex-nowrap">
+            <div className={`flex flex-wrap items-center justify-between gap-2 ${cats.length > 1 ? '' : 'max-[767px]:flex-nowrap'}`}>
               <div className="flex min-w-0 flex-wrap items-center gap-2 max-[767px]:flex-nowrap max-[767px]:overflow-x-auto">
                 <GitCompareArrows className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 <span className="text-sm font-semibold max-[767px]:hidden">{tr(lang, CMP.trayLabel)}</span>
@@ -127,10 +127,15 @@ export function CompareTray({ hidden }: { hidden: boolean }) {
                   </button>
                 ))}
               </div>
-              <div className="flex shrink-0 items-center gap-2">
+              <div className={`ml-auto flex items-center gap-2 ${cats.length > 1 ? 'flex-wrap justify-end' : 'shrink-0'}`}>
                 <Button size="sm" variant="ghost" onClick={() => compareClearUndoable(active, CATS[active].name)}>
                   {tr(lang, CMP.clear)}
                 </Button>
+                {cats.length > 1 && (
+                  <Button size="sm" variant="ghost" onClick={compareClearAllUndoable}>
+                    {tr(lang, CMP.clearAll)}
+                  </Button>
+                )}
                 <LinkButton size="sm" variant="primary" href="/compare" data-compare-open>
                   {tr(lang, CMP.open)} ({count})
                 </LinkButton>

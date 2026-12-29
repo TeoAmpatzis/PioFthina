@@ -184,7 +184,7 @@ test('another tab sees the change at once (storage event)', async ({ page, conte
   await expect(other.locator(tray)).toHaveCount(0);
   await add(page, 0);
   await expect(other.locator(tray)).toContainText('Graphics cards', { timeout: 5_000 });
-  await page.locator('[data-compare-tray] button', { hasText: 'Clear' }).click();
+  await page.locator(tray).getByRole('button', { name: 'Clear', exact: true }).click();
   await expect(other.locator(tray)).toHaveCount(0, { timeout: 5_000 });
 });
 
@@ -242,3 +242,19 @@ for (const cat of ['gpu', 'cpu', 'mobo', 'ram', 'storage', 'psu', 'case', 'fan',
     });
   }
 }
+
+test('two categories: «Clear all» empties both, Undo brings both back', async ({ page }) => {
+  for (const cat of ['gpu', 'cpu']) {
+    await page.goto(`/${cat}`);
+    await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
+    await add(page, 0);
+    await add(page, 1);
+  }
+  const before = await stored(page);
+  await page.locator(tray).getByRole('button', { name: 'Clear all' }).click();
+  await expect(page.locator(tray)).toHaveCount(0);
+  expect(JSON.parse((await stored(page))!).groups).toEqual({});
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.locator(tray)).toContainText('(2)');
+  expect(JSON.parse((await stored(page))!)).toEqual(JSON.parse(before!));
+});
