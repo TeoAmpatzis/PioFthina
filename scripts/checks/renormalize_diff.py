@@ -126,6 +126,9 @@ def main(argv):
     with tempfile.TemporaryDirectory() as temp:
         old_path = Path(temp) / f"old_normalize_{args.module}.py"
         old_path.write_text(git_show(args.ref, src), encoding="utf-8")
+        for path in subprocess.run(["git", "ls-tree", "--name-only", args.ref, "scraper/"], capture_output=True, text=True, check=True).stdout.split():
+            if path.endswith(".json"):  # tables the modules read from beside themselves (keep_apart, model_merges, ...)
+                (Path(temp) / Path(path).name).write_text(git_show(args.ref, path), encoding="utf-8")
         names_path = Path(temp) / "old_names.py"
         names_path.write_text(git_show(args.ref, "scraper/names.py"), encoding="utf-8")
         sys.modules["names"] = load("names", names_path)
