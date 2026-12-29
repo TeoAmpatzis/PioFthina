@@ -21,9 +21,9 @@ sys.path.insert(0, str(ROOT / "scraper"))
 import categories
 
 KEYED = ("gpu", "cpu", "ram", "psu")  # src/lib/slug.ts: the address of these is their key's
-READ = {"laptops": "a laptop's name comes and goes with the shops, and a name in the table is never given again (normalize_laptop.RETIRED): "
-                   "add it only if the shop itself changed the title",
-        **dict.fromkeys(KEYED, "a group of products, not one: check that all it ever had is there")}
+# A laptop's name comes and goes with the shops that list it, and a name in the table is never given again (normalize_laptop.RETIRED).
+READ = {"laptops": "add a line only if the shop changed the title",
+        **dict.fromkeys(KEYED, "a group of products, add a line only if all it ever had went there")}
 
 
 def slug(name: str) -> str:
@@ -67,7 +67,7 @@ def moved(before: dict[str, set[str]], now: dict[str, set[str]], table: dict[str
         elif end == form(old):
             notes.append(f"{old} went back to {new}: the table has the opposite line, take that out first")
         elif why := READ.get(old.split("/")[1]):
-            notes.append(f"{old} went to {new}, {why}")
+            notes.append(f"{old} went to {new}: {why}")
         else:
             lines[old] = new
     return lines, notes
