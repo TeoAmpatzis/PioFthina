@@ -8580,7 +8580,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-29T16:55:40+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -8602,7 +8602,7 @@
    "shipping": 0.0,
    "total": 437.74,
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 125,
    "merchant": "E-gate"
   },
   {
@@ -8620,7 +8620,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-29T16:55:40+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -8641,8 +8641,8 @@
    "scrapedAt": "2026-12-29T17:11:52+00:00",
    "shipping": 0.0,
    "total": 815.9,
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": false,
+   "tdp": 125,
    "merchant": null
   },
   {
@@ -8660,7 +8660,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-29T16:55:40+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 125,
    "shipping": null,
    "total": null,
    "merchant": null

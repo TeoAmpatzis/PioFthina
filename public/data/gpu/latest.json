@@ -25512,7 +25512,7 @@
    "memType": "GDDR5",
    "scrapedAt": "2026-12-29T17:11:32+00:00",
    "lengthMm": null,
-   "minPsu": null,
+   "minPsu": 450,
    "shipping": null,
    "total": null,
    "merchant": null
