@@ -1,12 +1,16 @@
 // The automatic build per budget and the Recommended order on today's real data (step 5 task 10). Run `npm run build`
-// first (it reads dist/data/builder/*.json), then from the repo root: npx tsx scripts/checks/auto-build.test.mts
+// first (it reads dist/data/builder/*.json), then from the repo root: npx vite-node scripts/checks/auto-build.test.mts
+// (ci.yml runs it after `npm run check`). Also: every cooler is stated for the CPU's limit (none only for a box cooler up
+// to 65 W), and a bigger budget never lowers the card, the CPU or the memory (D15).
 // Checks every grid point of every use: within the budget, no engine error or warning, gaming ≥ the use's cores,
 // PSU ≥ the recommended (rule 14's two figures), rule 27's band holds, under the minimum = no build, above the
 // range = the message; no part is an unusual offer (H7); Recommended's CPU on top differs between everyday 500 € and
 // gaming 1440p 3,500 €, and everyday's top card is the cheapest. Prints the samples of the task report.
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { biosSupport, evaluate, powerEstimate } from '../../src/engine';
+import { biosSupport, evaluate, powerEstimate, tierOf } from '../../src/engine';
+import { coolerWatts } from '../../src/engine/data/coolerPower';
+import { coolingNeed, cpuPowerRow } from '../../src/engine/data/cpuPower';
 import { partOf } from '../../src/lib/builderEngine';
 import { slotModels } from '../../src/lib/builderData';
 import { CATEGORIES, type CategoryConfig } from '../../src/lib/categories';
@@ -18,7 +22,7 @@ import { psuPower } from '../../src/lib/psuPower';
 import { autoFor, recommend, stepTarget, type AutoChoice } from '../../src/lib/recommend';
 import { SLOTS, type Slot } from '../../src/lib/slots';
 import { USE_KEYS, USE_MINIMUMS, engineUseOf, type UseKey } from '../../src/lib/useMinimums';
-import type { AutoFile, BaseListing, BuilderIndex, Category, Latest } from '../../src/types';
+import type { AutoFile, BaseListing, BuilderIndex, Category, CpuListing, GpuListing, Latest, RamListing } from '../../src/types';
 
 const read = <T,>(f: string): T => JSON.parse(readFileSync(f, 'utf8').trimStart()) as T;
 const index = read<BuilderIndex>('dist/data/builder/index.json');
@@ -46,8 +50,12 @@ const topCards: string[] = [];
 const ctxOf = (use: UseKey) => ({ bios: biosSupport, chipLengths: index.chipLengths, use: engineUseOf(use === 'unsure' ? 'gaming-1080p' : use) });
 const partsOf = (b: AutoChoice) => SLOTS.filter((s) => b.parts[s]).map((s) => partOf(s, byKey[s].get(b.parts[s]!)!, s === 'fan' ? b.fanQty : 1));
 
+if (file.grid.from > 400) fail(`the grid starts at ${file.grid.from} (owner: from 400)`);
 for (const use of USE_KEYS) {
   const min = index.minimum[use];
+  // Without a minimum every "no build" below would pass: each use has a PC on real data.
+  if (!min) fail(`${use}: nothing can be built at any budget`);
+  let kept: number[] | null = null;
   for (let budget = file.grid.from; budget <= file.grid.to; budget += file.grid.step) {
     const r = autoFor(file, use, budget);
     if (r.kind !== 'build') {
@@ -61,7 +69,22 @@ for (const use of USE_KEYS) {
     const parts = partsOf(b);
     const f = evaluate(parts, ctxOf(use));
     for (const x of f) if (x.status === 'error' || x.status === 'warning') fail(`${use} ${budget}: rule ${x.rule} ${x.status}: ${x.message.en}`);
-    const cpu = byKey.cpu.get(b.parts.cpu!)!.cheapest as unknown as { cores: number | null };
+    const cpu = byKey.cpu.get(b.parts.cpu!)!.cheapest as unknown as CpuListing;
+    if (b.parts.cooler) {
+      const need = coolingNeed(cpu.chip);
+      if (need == null || coolerWatts(b.parts.cooler) < need) fail(`${use} ${budget}: cooler ${b.parts.cooler} (${coolerWatts(b.parts.cooler)} W) under ${cpu.chip} (${need} W)`);
+    } else {
+      const watts65 = (cpu.brand === 'AMD' ? cpuPowerRow(cpu.chip)?.watts : null) ?? cpu.tdp ?? Infinity;
+      if (cpu.coolerIncluded !== true || watts65 > 65) fail(`${use} ${budget}: no cooler for ${cpu.chip} (box cooler: ${cpu.coolerIncluded}, ${watts65} W)`);
+    }
+    const res = USE_MINIMUMS[use].res;
+    const card = b.parts.gpu ? (byKey.gpu.get(b.parts.gpu)!.cheapest as unknown as GpuListing) : null;
+    const ram = byKey.ram.get(b.parts.ram!)!.cheapest as unknown as RamListing;
+    const now = [card ? tierOf('gpu', card.chip, res, card.vram)!.tier : 0, tierOf('cpu', cpu.chip, res)!.tier, ram.type === 'DDR5' ? 5 : 4, ram.capacity];
+    ['card tier', 'CPU tier', 'DDR', 'RAM GB'].forEach((what, i) => {
+      if (kept && now[i] < kept[i]) fail(`${use} ${budget}: ${what} ${now[i]}, ${kept[i]} with a smaller budget`);
+    });
+    kept = now;
     if ((cpu.cores ?? 0) < USE_MINIMUMS[use].cores) fail(`${use} ${budget}: ${cpu.cores} cores`);
     const e = powerEstimate(parts);
     const watts = (byKey.psu.get(b.parts.psu!)!.cheapest as unknown as { watts: number }).watts;

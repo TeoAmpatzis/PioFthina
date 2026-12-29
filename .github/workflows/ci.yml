@@ -70,6 +70,8 @@ jobs:
         if: github.event_name != 'schedule' && !inputs.live
       - run: npm run check
       - run: node --test scripts/checks/js-budget.test.mjs scripts/checks/freshness.test.mjs && node scripts/checks/js-budget.mjs
+      # Every ready and automatic PC (every use and budget of the built auto.json) against the engine, its cooler and its supply.
+      - run: npx vite-node scripts/checks/auto-build.test.mts
 
   # The same tests as one job, split over 6 machines; builder-gate is the slowest spec and gets its own.
   e2e:
