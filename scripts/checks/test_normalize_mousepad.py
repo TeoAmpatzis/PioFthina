@@ -178,6 +178,9 @@ class SettleTests(unittest.TestCase):
                             ("Ango Tree of Life XL 780mm Tree Of Life", "Ango Tree of Life XL"),
                             ("CSL Titanwolf Antique Flag United Kingdom XXL 900mm Antique Flag United Kingdom",  # over 8 words as written
                              "CSL Titanwolf Antique Flag United Kingdom XXL"),
+                            ("Pyramid International Sanrio: Hello Kitty And Friends - Kuromi Punk XXL 800mm Kuromi (punky)",
+                             "Pyramid International Sanrio: Hello Kitty And Friends Kuromi Punk XXL"),
+                            ("SpeedLink SL-620000-BEACH Beach", "Speedlink SL-620000-BEACH"),
                             ("White Shark Shark Black Large", "White Shark Shark Large"),  # the maker's word is no repeat
                             ("Ducky Sou Sou Blue XXL", "Ducky Sou Sou XXL")):  # a name
             self.assertEqual(settled(("skroutz", title))[0]["chip"], name)
