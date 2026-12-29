@@ -2385,7 +2385,7 @@
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
    "total": 553.11,
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 125,
    "merchant": "hardware-hub.gr"
   },
@@ -8418,8 +8418,8 @@
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
    "total": 606.6,
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": true,
+   "tdp": 65,
    "merchant": "EasyOffers"
   },
   {
@@ -8437,7 +8437,7 @@
    "igpu": false,
    "scrapedAt": "2026-12-29T04:09:40+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 65,
    "shipping": 0.0,
    "total": 606.6,
    "merchant": "EasyOffers"
@@ -13847,8 +13847,8 @@
    "packaging": null,
    "igpu": true,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": true,
+   "tdp": 58,
    "shipping": 2.5,
    "total": 71.1,
    "merchant": "EasyOffers"
@@ -13868,7 +13868,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-29T04:09:40+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 58,
    "shipping": 5.0,
    "total": 73.6,
    "merchant": "EasyOffers"
@@ -21493,7 +21493,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-29T04:09:40+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 170,
    "shipping": 0.0,
    "total": 499.93,
    "merchant": "Digital Master"
@@ -21514,8 +21514,8 @@
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "shipping": 0.0,
    "total": 499.99,
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": false,
+   "tdp": 170,
    "merchant": "Agorase.Online"
   },
   {
@@ -21533,7 +21533,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-28T23:34:42+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 170,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -21553,7 +21553,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-29T04:09:40+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 170,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -21573,7 +21573,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-29T04:09:40+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 170,
    "shipping": 0.0,
    "total": 545.0,
    "merchant": "e-shop.gr"
@@ -21593,7 +21593,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-29T04:09:40+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 170,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -21613,7 +21613,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-29T04:09:40+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 170,
    "merchant": null,
    "shipping": 0.0,
    "total": 599.0
@@ -21633,7 +21633,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-29T04:09:40+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 170,
    "shipping": null,
    "total": null,
    "merchant": null

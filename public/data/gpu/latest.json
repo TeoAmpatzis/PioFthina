@@ -328,8 +328,8 @@
    "scrapedAt": "2026-12-28T23:34:19+00:00",
    "shipping": 0.0,
    "total": 336.67,
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 222.0,
+   "minPsu": 550,
    "merchant": "EasyOffers"
   },
   {
@@ -345,8 +345,8 @@
    "partner": "Sparkle",
    "memType": "GDDR6",
    "scrapedAt": "2026-12-29T04:08:32+00:00",
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 222.0,
+   "minPsu": 550,
    "shipping": 0.0,
    "total": 336.67,
    "merchant": "EasyOffers"
@@ -1067,8 +1067,8 @@
    "partner": "Zotac",
    "memType": "GDDR5",
    "scrapedAt": "2026-12-28T23:34:19+00:00",
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 172.5,
+   "minPsu": 300,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -5975,8 +5975,8 @@
    "scrapedAt": "2026-12-28T23:34:19+00:00",
    "shipping": 0.0,
    "total": 598.71,
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 200.0,
+   "minPsu": 650,
    "merchant": null
   },
   {
