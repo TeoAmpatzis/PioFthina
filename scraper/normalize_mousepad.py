@@ -72,6 +72,11 @@ PAD_ORIGINAL = (rf"(?:{PAD_EN}|(?:β[άα]ση|β[άα]σεις|μαξιλαρ[�
 NOISE = re.compile(
     r"(?<![\w-])(?:gaming|gamer|rgb|argb|led|extended|edition|πολ[υύ]χρωμο|(?:gel\s+)?(?:with|με)\s+wrist\s*(?:support|rest)|"
     r"wrist\s*(?:support|rest)|στ[ήη]ριγμα\s+καρπο[ύυ]|στ[ήη]ριξη\s+καρπο[ύυ]|σε|χρ[ωώ]μα|με|φωτισμ[όο]ς?|φωτιζ[όο]μεν\w*|\+)(?![\w-])", re.I)
+# The key keeps Latin letters only, so a print named in Greek alone would share its page with every other one of the maker.
+PRINTS = [(re.compile(greek, re.I), english) for greek, english in (
+    (r"Μικρ[όο]ς\s+Πρ[ίι]γκιπας", "Little Prince"), (r"Χ[όο]μπιτ", "Hobbit"), (r"Γαλαξ[ίι]ας?", "Galaxy"),
+    (r"Παγκ[όο]σμιος\s+Χ[άα]ρτης|Χ[άα]ρτης?\s+του\s+κ[όο]σμου", "World Map"))]
+PRINT_MAKERS = {"Grupo Erik", "Lexip"}
 DERIVED_REJECTS = {"no-identity", "identity-conflict"}
 # Things that are not a mousepad: a pad for a notebook, mouse skates, a presenter (Plaisio lists them with the pads), a mat for the
 # floor under a chair, a wrist rest on its own (checked without a pad word).
@@ -194,10 +199,10 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None, str | None]
     rest = NOISE.sub(" ", re.sub(PAD_ORIGINAL, " ", rest, flags=re.I))
     rest = re.sub(r"\(\s*\)|(?<!\S)[-/&,+|:]+(?!\S)", " ", rest)
     model = re.sub(r"\s+", " ", rest).strip(" ,;-/&:")
-    if len(model.split()) > 8:
-        model = ""
+    if len(model.split()) > 8:  # too long to be a name, but it tells the prints of one maker apart
+        model = " ".join(dict.fromkeys(model.split()[:8])) if brand in PRINT_MAKERS else ""
     elif not names.model_key(model):
-        model = part_number or ""
+        model = part_number or next((english for greek, english in PRINTS if greek.search(model)), "")
     # "Gembird Mouse Pad Blue 220x250mm", "Trust Mouse Pad Large": the pad itself is the model; size or dimensions tell them apart.
     if brand != "Other" and not model and (size or PAIR.search(text)):
         model = "Mouse Pad"

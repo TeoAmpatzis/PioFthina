@@ -160,5 +160,8 @@ for title in ("Asus ProArt PA401 Mesh Panel Midi Tower", "Darkflash DK431 Midi T
               "LIAN LI O11 VISION COMPACT BLACK EATX/ATX 2 TOP PANELS 360AIO TOWER PC CASE"):
     expect(f"'{title}' is a case", chip("eshop", title, "https://www.e-shop.gr/x-p-PER.1", ESHOP) is not None, True)
 
+# --- C7: "FULL ATX (GAMING) PC CASE" before the name: six cases shared the page "Armaggeddon FULL ATX"
+expect("full ATX lead is no name", chip("eshop", "ARMAGGEDDON GAMING FULL ATX PC CASE AQUARON XTREME X10 BLACK", "https://www.e-shop.gr/x-p-PER.1", ESHOP), "Armaggeddon AQUARON XTREME X10")
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

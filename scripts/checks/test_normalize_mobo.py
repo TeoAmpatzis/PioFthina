@@ -97,5 +97,11 @@ m = normalize_mobo.make_listing(source="skroutz", native_id="1", title="Asus Pri
                                 shop_count=None, scraped_at="", specs="ATX, Socket: Intel 1851, Τύπος Μνήμης: DDR4")
 expect("LGA1851 is DDR5 whatever a spec line says", (m.socket, m.memory), ("LGA1851", "DDR5"))
 
+# --- C7: a title that lists processors and names no board: an H610 and a B760 shared one page
+cpus = "Asus Celeron Dual Core / Core i3 / Core i5 Micro ATX με Intel {} 1700 Socket"
+expect("boards named by their processors differ by chipset",
+       [socket("shopflix", cpus.format(c), f"https://shopflix.gr/p/SF-1/x-intel-{c.lower()}-1700-socket")[1] for c in ("H610", "B760")], ["H610", "B760"])
+expect("and in the name", board("shopflix", cpus.format("H610"), "https://shopflix.gr/p/SF-1/x")[0], "Asus Celeron Dual Core / Core i3 / Core i5 H610")
+
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

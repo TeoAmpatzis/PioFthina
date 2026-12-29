@@ -130,6 +130,9 @@ EXCLUDE = re.compile(
 )
 
 
+CPU_LIST = re.compile(r"(?:Celeron|Pentium|Core\s+i\d)\b.*/", re.I)
+
+
 def _socket(text: str) -> str | None:
     m = SOCKET.search(text)
     if not m:
@@ -170,6 +173,9 @@ def make_listing(
     if not name or re.fullmatch(r"WiFi(?: \d)?", name) or not re.search(r"\d|\b[IVX]{2,}\b", name):
         return None
 
+    # A title that names the processors and no board ("Asus Celeron Dual Core / Core i3 … με Intel H610"): the chipset tells them apart.
+    if CPU_LIST.match(name) and (found := CHIPSET.search(title)):
+        name += f" {found.group(1).upper()}"
     chip_m = CHIPSET.search(name)
     chipset = chip_m.group(1).upper() if chip_m else None
     socket = ONE_SOCKET.get(chipset) or _socket(f"{specs} {title} {slug}")

@@ -46,8 +46,7 @@ FAN_TRANSLATE = [
 GREEK_MM = re.compile(r"(?<=\d)ΜΜ(?![\w-])")
 FAN_SIZE = re.compile(r"(?<!\d)(\d{2,3})\s*mm\b", re.I)
 FAN_SIZE_CM = re.compile(r"(?<!\d)(\d{1,2})\s*cm\b", re.I)  # e-shop: "12CM"
-# "120x120x25mm", "40X28MM": the last number is the thickness. The name keeps the number it was built with (its address),
-# the size field takes the face.
+# "120x120x25mm", "40X28MM": the last number is the thickness, the first the face.
 FAN_BOX = re.compile(r"(?<![\d.])(\d{2,3})\s*[x×]\s*(?:\1\s*[x×]\s*)?(?:10|15|20|25|28|38)\s*mm\b", re.I)
 # Fallback: the size in the model name ("NZXT F140Q", "Corsair RS140", "Endorfy Zephyr 120").
 NAME_SIZE = re.compile(r"(?<!\d)(40|50|60|70|80|92|120|140|180|200|230)(?!\d)")
@@ -133,8 +132,15 @@ def make_fan_listing(
     pack_m = PACK.search(title) or PACK.search(slug)
     words_m = PACK_WORDS.search(title)
     pack = int(pack_m.group(1)) if pack_m else PACK_WORD[words_m.group(1).lower()] if words_m else frame_pack
+    box = FAN_BOX.search(title)
+    plain = title
+    if box:  # the face names the fan, not the thickness; the box itself is no name, unless the title has no other
+        size = int(box.group(1))
+        plain = re.sub(r"\s+", " ", FAN_BOX.sub(" ", title)).strip(" ,-")
+        if len(plain.split()) < 2:
+            plain = title
     # The name is read from the title with look-alike capitals made Latin ("Uni Ιnfinity", "Duο", "120ΜΜ").
-    parsed = FAN_PREFIX.sub("", names.prepare(GREEK_MM.sub("", title)))
+    parsed = FAN_PREFIX.sub("", names.prepare(GREEK_MM.sub("", plain)))
     vendor, rest = names.split_vendor(parsed)
     for pattern, english in FAN_TRANSLATE:
         rest = pattern.sub(english, rest)
@@ -145,7 +151,6 @@ def make_fan_listing(
     if not name or not names.valid_vendor(vendor) or FAN_EXCLUDE.search(name):
         return None
     text = f"{title} {slug} {specs}"
-    box = FAN_BOX.search(title)
     return FanListing(
         id=f"{source}:{native_id}",
         source=source,
@@ -155,7 +160,7 @@ def make_fan_listing(
         shopCount=shop_count,
         brand=names.maker_of(parsed),
         chip=fan_chip(vendor, name, size, pack),
-        size=int(box.group(1)) if box else size,
+        size=size,
         pack=pack,
         rgb=bool(RGB.search(text)) and not NO_LED.search(text),
         pwm=bool(re.search(r"PWM", text, re.I)),
@@ -199,6 +204,9 @@ GREEK_COUNT = {"μονού": 1, "διπλού": 2, "τριπλού": 3, "τετ�
 # Descriptors right after the vendor (e-shop.gr): "FORCE CPU COOLER G6", "… CPU AIR COOLER …",
 # "DARKFLASH ΣΥΣΤΗΜΑ ΥΔΡΟΨΥΞΗΣ DN360".
 COOLER_LEADING = re.compile(r"^\s*(?:(?:CPU\s+)?(?:Air\s+)?Cooler|ΣΥΣΤΗΜΑ\s+ΥΔΡΟΨΥΞΗΣ)\s+", re.I)
+# Plaisio puts the category between the series and the model: "Turbo-X Nemesis CPU Cooler N120 ARGB", "Arctic Cooling CPU
+# Cooler ARCTIC Alpine 17 95W Soc 1700"; cut there, every one of them would be "Nemesis" or "Cooling" ("Arctic Cooling" is Arctic).
+COOLER_SERIES = re.compile(r"^\s*(?:(Nemesis)\s+CPU\s+Cooler|Cooling(?:\s+CPU\s+Cooler)?(?:\s+Arctic)?)\s+(?=\w)", re.I)
 FAN_LEADING = re.compile(r"^\s*(?:PC\s+)?(?:Case\s+|Cooling\s+)?Fan\s+", re.I)
 COOLER_NOISE = names.noise_regex([
     "RGB", "ARGB", "A-RGB", "chromax.black", "chromax", "Chromax Black", "Edition", "Gaming",
@@ -233,6 +241,8 @@ def make_cooler_listing(
         return None
     parsed = names.prepare(title)  # "Hydroshift Ιι" -> II; the stored title stays
     vendor, rest = names.split_vendor(parsed)
+    if vendor in ("Arctic", "Turbo-X"):
+        rest = re.sub(r"\s\d+W\s+Soc\b.*$", "", COOLER_SERIES.sub(lambda m: f"{m.group(1)} " if m.group(1) else "", rest))
     rest = GREEK_CUT.sub("", COOLER_LEADING.sub("", rest))
     name = names.clean_name(COOLER_CUT.sub("", " " + rest), COOLER_NOISE)
     # Parts are checked on the model name only: "… AIO GPU LIQUID COOLER" is still a CPU AIO.

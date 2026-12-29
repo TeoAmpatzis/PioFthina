@@ -230,11 +230,22 @@ expect("a graphics card's cooler is no CPU cooler",
 expect("e-shop's 'AIO GPU LIQUID COOLER' on a CPU AIO stays",
        cooler("eshop", "LIAN LI GALAHAD II LCD 360 BLACK - AIO GPU LIQUID COOLER WITH ARGB FANS", "https://www.e-shop.gr/x") is not None, True)
 
-# --- C8: with full dimensions the size field is the face, not the thickness; the name (and address) stays as it was
+# --- C8: with full dimensions the size is the face, not the thickness, in the field and in the name
 for title, want in (("NOCTUA NF-A12X15-PWM CHROMAX BLACK SWAP, 120X120X15MM", 120),
                     ("ARCTIC S4028-15K 40X28MM DC FAN FOR SERVER APPLICATION", 40),
                     ("Darkflash S31 Case Fan 25mm με ARGB Φωτισμό", 25)):
     expect(f"size of {title[:40]!r}", fan("eshop", title, "https://www.e-shop.gr/x").size, want)
+for title, chip in (("NOCTUA NF-A12X25-FLX, 120X120X25MM", "Noctua NF-A12X25-FLX 120mm"),
+                    ("Evercool Ball Bearubg EC8025M12CA Case Fan 80x80x25mm 2500RPM Μαύρο", "Evercool Ball Bearubg EC8025M12CA 80mm"),
+                    ("StarTech 60x25mm", "StarTech 60x25mm 60mm")):
+    expect(f"name of {title[:40]!r}", fan("eshop", title, "https://www.e-shop.gr/x").chip, chip)
+
+# --- C7: Plaisio writes the category before the model; cut there, three coolers shared the page "Turbo-X Nemesis"
+for title, chip in (("Turbo-X Nemesis CPU Cooler NW240 ARGB", "Turbo-X Nemesis NW240"), ("Turbo-X Nemesis CPU Cooler N120 ARGB", "Turbo-X Nemesis N120"),
+                    ("Arctic Cooling CPU Cooler Alpine 23", "Arctic Alpine 23"),
+                    ("Arctic Cooling Cpu Cooler ARCTIC Alpine 17 95W Soc 1700", "Arctic Alpine 17"),
+                    ("Arctic Cooling CPU Cooler Arctic Liquid Freezer III Pro 360 A-RGB Black", "Arctic Liquid Freezer III Pro 360")):
+    expect(f"Plaisio {title[:45]!r}", cooler("plaisio", title, "https://www.plaisio.gr/x/1")[0], chip)
 
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

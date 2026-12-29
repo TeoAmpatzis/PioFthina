@@ -217,5 +217,29 @@ class ShopCategoryWordingTests(unittest.TestCase):  # C8, 2026-12-28
         self.assertEqual(rows[0]["chip"], rows[1]["chip"])
 
 
+class LostMakerTests(unittest.TestCase):  # C7: a word of the title taken for the maker put different products on one page
+    def test_the_real_maker_wins_over_a_word_like_one(self):
+        for title, want in (
+                ("KEF Mu7 Ασύρματα Bluetooth Ακουστικά Over Ear με Noise Cancelling Μαύρα", ("KEF", "Mu7")),
+                ("Loewe Leo Ασύρματα Bluetooth Ακουστικά Over Ear με Noise Cancelling Ασημί", ("Loewe", "Leo")),
+                ("Forcell F-Audio Pulse Air In-ear / Earbud", ("Forcell", "F-Audio Pulse Air")),
+                ("Gewa HP Four 3.5mm / 6.3mm Καφέ", ("Alpha Audio", "HP Four")),
+                ("Noise Buds N1 Pro Ακουστικά Bluetooth In Ear Beige", ("Noise", "Buds N1 Pro")),
+                ("Noise TWS55 Ακουστικά Bluetooth In Ear Black", ("Noise", "TWS55"))):
+            self.assertEqual(identity(title)[:2], want, title)
+
+    def test_a_noise_cancelling_title_without_a_known_maker_stays_on_the_site(self):
+        rows = settled(("bestprice", "L550 Ασύρματα Bluetooth Παιδικά Ακουστικά Over Ear με Noise Canceling Λευκά"),
+                       ("shopflix", "Bluetooth Handsfree In-ear με Noise Cancellation & Θήκη Φόρτισης Λευκό"),
+                       ("skroutz", "Noise Cancelling Bluetooth με 75 ώρες Λειτουργίας Ασημί"))
+        self.assertEqual([(r["chip"], r["reject"]) for r in rows], [("L550", None), ("Noise Cancellation", None), ("", "no-identity")])
+
+    def test_different_products_get_different_pages(self):
+        rows = settled(("bestprice", "Dyson OnTrac CNC Ασύρματα Bluetooth Ακουστικά On Ear με Noise Cancelling Ασημί"),
+                       ("bestprice", "WEOFLY Nova Ασύρματα Bluetooth Ακουστικά On Ear με Noise Cancelling Μπεζ"),
+                       ("eshop", "OTL - HELLO KITTY TWS EARPODS"), ("eshop", "OTL - SUPERMAN TWS EARPODS"))
+        self.assertEqual(len({r["chip"] for r in rows}), 4)
+
+
 if __name__ == "__main__":
     unittest.main()

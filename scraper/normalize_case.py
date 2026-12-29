@@ -28,7 +28,7 @@ CUT = re.compile(
 # "ARMAGGEDDON GAMING PC CASE TEARAXX APEX 13", "DARKFLASH COMPUTER CASE TH285 4 FANS",
 # "DARKFLASH ΚΟΥΤΙ ΥΠΟΛΟΓΙΣΤΗ C285". Those are removed instead of cut at (cutting would leave no name).
 LEADING = re.compile(
-    rf"^\s*(?:{SIZE_PHRASE}|(?:Gaming\s+)?(?:(?:Computer|PC)\s+)?Case(?:\s+with\s+PSU)?|Gaming|"
+    rf"^\s*(?:{SIZE_PHRASE}|Full\s+ATX\s+(?:Gaming\s+)?(?:PC\s+)?Case|(?:Gaming\s+)?(?:(?:Computer|PC)\s+)?Case(?:\s+with\s+PSU)?|Gaming|"
     rf"ΚΟΥΤΙ\s+ΥΠΟΛΟΓΙΣΤΗ|Κουτί\s+Υπολογιστή)\s+",
     re.I,
 )

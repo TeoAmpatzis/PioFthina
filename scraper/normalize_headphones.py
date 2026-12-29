@@ -53,6 +53,12 @@ SEEN_BRANDS = (
     "Power Dynamics", "Manhattan", "Kaku", "BuddyPhones", "Hileo", "Intenso", "Mozos", "Lexon", "Aqirys", "Rampage",
     "Jazwares", "Somostel", "SmartSound", "KNG", "Neumann", "Onanoff", "Audio Master", "Avantone", "Spirit of Gamer",
     "Inpods", "JH Audio", "Sonic Gear", "Crystal Audio", "Volte-Tel", "Zagg", "Mingge",
+    # Read off the titles that were filed under a word of theirs taken for the maker ("Noise", "Pulse", "HP", "Astro").
+    "Aspor", "Audizio", "BMW", "Berlinger Haus", "Bosboom", "DD Audio", "Dyson", "Earldom", "Esdras", "Forcell", "ForHome",
+    "Happy Plugs", "Igoodlo", "Kali Audio", "Karl Lagerfeld", "KEF", "Kelima", "Kokoon", "Kreafunk", "Lamax", "Loewe",
+    "Mark Levinson", "Meter Music", "Montblanc", "Obal:Me", "PreSonus", "Recci", "Redwave", "SACKit", "Sol Republic", "Tranyoo",
+    "Turbo-X", "V-MODA", "Valco", "Vipfan", "WEOFLY", "Zildjian", "Alpha Audio", "Garett", "Gatt Audio", "Fun Generation",
+    "LD Systems", "Liocat", "E'nod",
 )
 _BRANDS = {v.casefold(): v for v in names.VENDORS}
 _BRANDS.update({v.casefold(): v for v in BRAND_LIST + SEEN_BRANDS})
@@ -64,8 +70,12 @@ BRAND_NAMES = {**_BRANDS, **names.VENDOR_ALIASES,
                "marshall": "Marshall",
                "cellular line": "Cellularline", "fresh 'n rebel": "Fresh n Rebel", "sonicgear": "Sonic Gear", "big ben interactive": "Bigben",
                "bigben interactive": "Bigben", "otl technologies": "OTL", "xtrike-me": "Xtrike Me", "kotion each": "Kotion", "kruger & matz": "Kruger&Matz",
-               "3mk": "3mk", "plantronics": "Poly", "hp poly": "Poly", "jabra jabra": "Jabra"}
-BRAND_PATTERN = re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(k) for k in sorted(BRAND_NAMES, key=len, reverse=True)) + r")(?![\w-])", re.I)
+               "3mk": "3mk", "plantronics": "Poly", "hp poly": "Poly", "jabra jabra": "Jabra",
+               "lamax-electronics": "Lamax", "gambridge audio": "Cambridge Audio", "armmaggeddon": "Armaggeddon", "tbone": "T.Bone",
+               "gewa": "Alpha Audio", "gewa alpha audio": "Alpha Audio", "gewa aplha audio": "Alpha Audio"}
+# "Noise" is a maker ("Noise Buds N1 Pro"), but not in "Noise Cancelling" or "Zero Noise".
+_NOT_A_MAKER = {"noise": r"(?<!zero noise)(?!\s+(?:cancel|reduc|isolat))"}
+BRAND_PATTERN = re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(k) + _NOT_A_MAKER.get(k, "") for k in sorted(BRAND_NAMES, key=len, reverse=True)) + r")(?![\w-])", re.I)
 
 # Colour tables: the mouse ones plus Greek plurals and the shade names audio makers use.
 _COLOURS = {**_mouse.COLOURS}
@@ -114,6 +124,7 @@ HEADPHONE_WORD = re.compile(r"headphones?|headset|earphones?|earbuds?|ακουσ
 CABLE_ONLY = re.compile(r"(?:^|\s)(?:cable|καλωδιο)\b", re.I)
 # A part of a headphone names the headphone too: "WHITE SHARK HEADSET CABLE", "ΑΝΤΑΛΛΑΚΤΙΚΟ ΚΑΛΩΔΙΟ ΑΚΟΥΣΤΙΚΩΝ", "ΑΝΤΑΛΛΑΚΤΙΚΟ HEADBAND …".
 SPARE_PART = re.compile(r"\b(?:headset|headphones?|earphones?)\s+cable\b|καλωδιο\s+(?:για\s+)?ακουστικ|^\s*ανταλλακτικ", re.I)
+NOISE_CANCELLING = re.compile(r"\bnoise\s+(?:cancel|reduc)", re.I)
 # The maker a title names after "for" is the phone's, not the headphone's: "MINGGE 910 … Ακουστικά για το Samsung Iphone 7 Plus".
 FOR_DEVICE = re.compile(r"(?<!\w)(?:για|for)\s+(?:(?:το|τα|την|the)\s+)?$", re.I)
 
@@ -290,10 +301,12 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None]:
     # Several makers: only the one that opens the title is the maker ("Soundcore by Anker ...", "Logitech G Pro X");
     # a title that opens with a non-maker prefix ("Ακουστικά Sony MDRE9LP", "Headset H111 Logitech 981-000593") still
     # takes its first maker when only one maker is named.
-    if not makers or (len(brands) > 1 and makers[0].start() > 12):
+    unknown = not makers and NOISE_CANCELLING.search(text)
+    if not unknown and (not makers or (len(brands) > 1 and makers[0].start() > 12)):
         return "Other", "", None, None
-    brand = BRAND_NAMES[makers[0].group().casefold()]
-    before, text = text[:makers[0].start()], text[makers[0].start():]
+    # "L550 … με Noise Cancelling": no maker we know, and always on the site (as "Noise L550 Cancelling"); the title names it.
+    brand = "Other" if unknown else BRAND_NAMES[makers[0].group().casefold()]
+    before, text = ("", text) if unknown else (text[:makers[0].start()], text[makers[0].start():])
     text = BRAND_PATTERN.sub(lambda m: " " if BRAND_NAMES[m.group().casefold()] == brand else m.group(), text)
     if brand == "Sharkoon":  # Skroutz "Sharkoon Shark Zone H10" = BestPrice "Sharkoon Zone H10"
         text = re.sub(r"(?<![\w-])Shark\s+(?=Zone\b)", "", text, flags=re.I)
@@ -343,12 +356,13 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None]:
     # Ear Moonstone"); the name is what comes before the phrase. Longer tails stay: they may be an edition.
     model = re.sub(r"^(\S.*?\S)\s+(?:over|on|in)[- ]?ear\s+[A-Za-z\u0370-\u03ff']+$", r"\1", model, flags=re.I)
     model = _strip_form_words(model)
-    if re.search(r"\bearpods\b", model, re.I):
+    if brand != "OTL" and re.search(r"\bearpods\b", model, re.I):  # OTL's are one per character: Hello Kitty, Superman
         model = "EarPods"  # one product per plug; the part number (MTJY3, MYQY3) and year only repeat it
     if len(model.split()) > MAX_MODEL_WORDS:
         model = ""
     elif not names.model_key(model):
-        model = part_number or ""
+        # "Bluetooth Handsfree In-ear με Noise Cancellation": no maker and no name, and the page these have always had.
+        model = part_number or ("Noise Cancellation" if unknown and re.search(r"noise\s+cancellation", title, re.I) else "")
     if model and apple_anc:
         model += " ANC"
     if model and plug:
@@ -377,7 +391,7 @@ def make_listing(*, source: str, native_id: str, title: str, url: str, price: fl
     if connection == "wired" or (true_wireless is None and re.search(r"\bopenrun\b", text, re.I)):  # two sides on one band
         true_wireless = False
     reason = (rejection_reason(title) or ("below-floor" if price < PRICE_FLOOR else None)
-              or ("no-identity" if brand == "Other" or not model else None))
+              or ("no-identity" if not model else None))
     return HeadphonesListing(
         id=f"{source}:{native_id}", source=source, title=title, url=url, price=price, shopCount=shop_count,
         brand=brand, chip="", scrapedAt=scraped_at, formFactor=form,
@@ -421,7 +435,7 @@ def settle(listings: list[dict]) -> None:
             row["connection"] = "wireless"
         if row["reject"]:
             continue
-        if brand == "Other" or not model:
+        if not model:
             row["reject"] = "no-identity"
             continue
         if part:
@@ -473,7 +487,7 @@ def settle(listings: list[dict]) -> None:
             model = min(((r["source"] == "eshop", parsed[r["id"]][1]) for r in family),
                         key=lambda p: (p[0], len(p[1]), p[1].casefold(), p[1]))[1]
             qualifier = {"wired": " Wired", "wireless": " Wireless", "both": " Wired + Wireless", None: ""}[connection]
-            groups.append((f"{brand} {model}{qualifier}{' ' + form.title() if form else ''}", family))
+            groups.append((f"{'' if brand == 'Other' else brand + ' '}{model}{qualifier}{' ' + form.title() if form else ''}", family))
 
     taken = set()
     for name, family in sorted(groups, key=lambda pair: pair[0]):

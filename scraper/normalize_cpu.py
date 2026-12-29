@@ -9,7 +9,7 @@ CHIPS: list[tuple[re.Pattern, str, callable]] = [
     (re.compile(r"\bRyzen\s+Threadripper\s+(PRO\s+)?(\d{4}[A-Z0-9]*)", re.I), "AMD",
      lambda m: f"Threadripper {'PRO ' if m[1] else ''}{m[2].upper()}"),
     (re.compile(r"\bRyzen\s+(\d)\s+(PRO\s+)?(\d{3,4}[A-Z0-9]*)", re.I), "AMD",
-     lambda m: f"Ryzen {m[1]} {'PRO ' if m[2] else ''}{m[3].upper()}"),
+     lambda m: f"Ryzen {m[1]} {'PRO ' if m[2] else ''}{re.sub('X3$', 'X3D', m[3].upper())}"),  # e-shop: "9850X3"
     (re.compile(r"\bAthlon\s+(?:Gold\s+|Silver\s+|PRO\s+)?(\d{3,4}[A-Z0-9]*)", re.I), "AMD",
      lambda m: f"Athlon {m[1].upper()}"),
     # Some titles repeat words: "Epyc AMD 9124", "Epyc EPYC GENOA 9275F".

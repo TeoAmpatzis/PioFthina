@@ -172,6 +172,13 @@ class SettleTests(unittest.TestCase):
         r = settled(("eshop", "CORSAIR MOUSEPAD MM EXTENDED 3XL ANTI-FRAY (1220X590X2, BLACK)"))[0]
         self.assertNotIn("(", r["chip"])
 
+    def test_prints_of_one_maker_are_different_pads(self):  # C7
+        rows = settled(("skroutz", "Lexip Xxl XXL 900mm Χόμπιτ"), ("shopflix", "Lexip Xxl Mouse Pad XXL 900mm Μαύρο"),
+                       ("skroutz", "Lexip Sp Game Thrones Wolf Stark Xxl Mousepad Lexip X Tsume Pc Accessory"),
+                       ("skroutz", "Grupo Erik Μικρός Πρίγκιπας XXL 800mm"))
+        self.assertEqual([r["chip"] for r in rows], ["Lexip Hobbit XXL", "Lexip Mouse Pad XXL", "Lexip Sp Game Thrones Wolf Stark X Tsume Pc XXL",
+                                                     "Grupo Erik Little Prince XXL"])
+
 
 if __name__ == "__main__":
     unittest.main()
