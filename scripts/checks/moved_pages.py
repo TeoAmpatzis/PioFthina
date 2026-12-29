@@ -5,7 +5,8 @@
 
 It only reports, in the log and in the run's summary: a line also joins the old page's price history to the new one, so a
 person reads it first. Listings that went to several pages get no line; a category ("/psu") may take their address.
-shortcut: a listing one scrape misses and the next one renames is seen only by --since; run that before a release.
+shortcut: a listing one scrape misses and the next one renames is seen only by --since. Run that after a full scrape with the
+code of today: on data that still has the names of older code it calls the newest lines "the opposite".
 """
 import argparse
 import json
