@@ -237,6 +237,13 @@ class LostMakerTests(unittest.TestCase):  # C7: a word of the title taken for th
                        ("skroutz", "Noise Cancelling Bluetooth με 75 ώρες Λειτουργίας Ασημί"))
         self.assertEqual([(r["chip"], r["reject"]) for r in rows], [("L550", None), ("Noise Cancellation", None), ("", "no-identity")])
 
+    def test_the_black_and_red_p15_keeps_its_own_page(self):  # owner 2026-12-29
+        rows = settled(*(("bestprice", t) for t in ("P15 Ενσύρματα & Ασύρματα Bluetooth Ακουστικά Over Ear με Noise Canceling Μαύρα",
+                                                    "P15 Ασύρματα Bluetooth Ακουστικά Over Ear με Noise Canceling Lime",
+                                                    "P15 Ασύρματα Bluetooth Ακουστικά On Ear με Noise Cancelling Μαύρα Χρυσά",
+                                                    "P15 Ασύρματα Bluetooth Ακουστικά Over Ear με Noise Cancelling Μαύρα Κόκκινα")))
+        self.assertEqual([r["chip"] for r in rows], ["P15 Over-Ear", "P15 Over-Ear", "P15 On-Ear", "Noise P15 Cancelling Over-Ear"])
+
     def test_different_products_get_different_pages(self):
         rows = settled(("bestprice", "Dyson OnTrac CNC Ασύρματα Bluetooth Ακουστικά On Ear με Noise Cancelling Ασημί"),
                        ("bestprice", "WEOFLY Nova Ασύρματα Bluetooth Ακουστικά On Ear με Noise Cancelling Μπεζ"),

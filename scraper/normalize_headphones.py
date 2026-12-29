@@ -370,6 +370,8 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None]:
     if model and plug:
         model += f" {plug}"
     colour = "-".join(sorted(colours)) if colours else None
+    if unknown and model == "P15" and colour == "black-red":  # not proven to be the "P15 Over-Ear" (keep_apart.json): keeps its page
+        model = "Noise P15 Cancelling Over-Ear"
     return brand, model, colour, part_number
 
 
