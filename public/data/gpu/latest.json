@@ -44,7 +44,7 @@
    "lengthMm": 169.0,
    "minPsu": 450,
    "shipping": 2.5,
-   "total": 289.36,
+   "total": 290.14,
    "merchant": "Ovolt"
   },
   {
@@ -178,7 +178,7 @@
    "total": 335.1,
    "lengthMm": 152.0,
    "minPsu": 500,
-   "merchant": null
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-105186851",
@@ -575,9 +575,9 @@
    "scrapedAt": "2026-12-29T08:35:11+00:00",
    "lengthMm": 167.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 102.9,
+   "merchant": "T support"
   },
   {
    "id": "bestprice:2156609503",
@@ -709,7 +709,7 @@
    "lengthMm": 230.0,
    "minPsu": 300,
    "shipping": 0.0,
-   "total": 113.17,
+   "total": 112.08,
    "merchant": "Best-offer"
   },
   {
@@ -2402,8 +2402,8 @@
    "lengthMm": 145.0,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 57.3,
-   "merchant": "Techhive"
+   "total": 64.98,
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-10782842",
@@ -3525,7 +3525,7 @@
    "lengthMm": 206.0,
    "minPsu": 450,
    "shipping": 0.0,
-   "total": 533.99,
+   "total": 534.05,
    "merchant": "evomag"
   },
   {
@@ -3999,10 +3999,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2026-12-29T08:35:11+00:00",
    "shipping": 0.0,
-   "total": 387.7,
+   "total": 382.6,
    "lengthMm": null,
    "minPsu": 550,
-   "merchant": null
+   "merchant": "Gplay"
   },
   {
    "id": "shopflix:SF-13934085",
@@ -7292,7 +7292,7 @@
    "total": 5817.0,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": null
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-203714471",
@@ -7843,7 +7843,7 @@
    "total": 588.79,
    "lengthMm": 220.5,
    "minPsu": 550,
-   "merchant": null
+   "merchant": "Agorase.Online"
   },
   {
    "id": "bestprice:2164037233",
@@ -10219,7 +10219,7 @@
    "total": 612.79,
    "lengthMm": 262.1,
    "minPsu": 600,
-   "merchant": null
+   "merchant": "Agorase.Online"
   },
   {
    "id": "bestprice:2160603375",
@@ -24327,7 +24327,7 @@
    "memType": "GDDR7",
    "scrapedAt": "2026-12-29T08:35:11+00:00",
    "shipping": 0.0,
-   "total": 10038.07,
+   "total": 10040.69,
    "lengthMm": null,
    "minPsu": null,
    "merchant": "Visionstudio"
@@ -24633,7 +24633,7 @@
    "scrapedAt": "2026-12-29T08:35:11+00:00",
    "drop": 15,
    "shipping": 0.0,
-   "total": 19023.93,
+   "total": 19023.78,
    "lengthMm": null,
    "minPsu": null,
    "merchant": "Wise Choice"
