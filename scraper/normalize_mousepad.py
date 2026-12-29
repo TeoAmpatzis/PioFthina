@@ -77,6 +77,8 @@ PRINTS = [(re.compile(greek, re.I), english) for greek, english in (
     (r"Μικρ[όο]ς\s+Πρ[ίι]γκιπας", "Little Prince"), (r"Χ[όο]μπιτ", "Hobbit"), (r"Γαλαξ[ίι]ας?", "Galaxy"),
     (r"Παγκ[όο]σμιος\s+Χ[άα]ρτης|Χ[άα]ρτης?\s+του\s+κ[όο]σμου", "World Map"))]
 PRINT_MAKERS = {"Grupo Erik", "Lexip"}
+# Skroutz writes the design again after the size since 2026-12-28 ("Gruis XXL 900mm Gruis"). "Sou Sou" is a name.
+REPEATED = re.compile(r"(?<!\S)((?!sou\s)\S.*?)\s+\1(?![\w-])", re.I)
 DERIVED_REJECTS = {"no-identity", "identity-conflict"}
 # Things that are not a mousepad: a pad for a notebook, mouse skates, a presenter (Plaisio lists them with the pads), a mat for the
 # floor under a chair, a wrist rest on its own (checked without a pad word).
@@ -198,7 +200,7 @@ def _identity(title: str) -> tuple[str, str, str | None, str | None, str | None]
         rest = re.sub(r"(?<![\w-])[SML]\s*$", " ", rest.rstrip())
     rest = NOISE.sub(" ", re.sub(PAD_ORIGINAL, " ", rest, flags=re.I))
     rest = re.sub(r"\(\s*\)|(?<!\S)[-/&,+|:]+(?!\S)", " ", rest)
-    model = re.sub(r"\s+", " ", rest).strip(" ,;-/&:")
+    model = REPEATED.sub(r"\1", re.sub(r"\s+", " ", rest).strip(" ,;-/&:"))
     if len(model.split()) > 8:  # too long to be a name, but it tells the prints of one maker apart
         model = " ".join(dict.fromkeys(model.split()[:8])) if brand in PRINT_MAKERS else ""
     elif not names.model_key(model):

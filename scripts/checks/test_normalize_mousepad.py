@@ -172,6 +172,18 @@ class SettleTests(unittest.TestCase):
         r = settled(("eshop", "CORSAIR MOUSEPAD MM EXTENDED 3XL ANTI-FRAY (1220X590X2, BLACK)"))[0]
         self.assertNotIn("(", r["chip"])
 
+    def test_a_design_written_twice_is_in_the_name_once(self):  # Skroutz titles since 2026-12-28
+        for title, name in (("Aqirys Gruis XXL 900mm Gruis White", "Aqirys Gruis XXL"),
+                            ("A4Tech BP-45 Naraka Large 450mm Naraka: Bladepoint", "A4Tech BP-45 Naraka: Bladepoint Large"),
+                            ("Ango Tree of Life XL 780mm Tree Of Life", "Ango Tree of Life XL"),
+                            ("CSL Titanwolf Antique Flag United Kingdom XXL 900mm Antique Flag United Kingdom",  # over 8 words as written
+                             "CSL Titanwolf Antique Flag United Kingdom XXL"),
+                            ("White Shark Shark Black Large", "White Shark Shark Large"),  # the maker's word is no repeat
+                            ("Ducky Sou Sou Blue XXL", "Ducky Sou Sou XXL")):  # a name
+            self.assertEqual(settled(("skroutz", title))[0]["chip"], name)
+        a, b = settled(("skroutz", "Subsonic Harry Potter XXL 900mm Harry Potter"), ("bestprice", "Subsonic Harry Potter XXL"))
+        self.assertEqual(a["chip"], b["chip"])
+
     def test_prints_of_one_maker_are_different_pads(self):  # C7
         rows = settled(("skroutz", "Lexip Xxl XXL 900mm Χόμπιτ"), ("shopflix", "Lexip Xxl Mouse Pad XXL 900mm Μαύρο"),
                        ("skroutz", "Lexip Sp Game Thrones Wolf Stark Xxl Mousepad Lexip X Tsume Pc Accessory"),
