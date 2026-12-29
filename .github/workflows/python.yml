@@ -1,0 +1,51 @@
+name: Python tests
+
+# The offline tests of the scraper and the checks (scripts/checks/test_*.py): no test reaches a shop (test_http_stats and
+# the like talk to a server they start on 127.0.0.1). Its own workflow, so that a normalizer change doesn't start the
+# browser suite of ci.yml. It shares nothing with the data workflows: its own concurrency group, a read-only token, and
+# data commits (public/data) don't start it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scraper/**"
+      - "scripts/**"
+      - ".github/**" # test_workflows.py reads the workflows and the commit action
+      - ".ci-data-ref"
+  pull_request:
+    paths:
+      - "scraper/**"
+      - "scripts/**"
+      - ".github/**"
+      - ".ci-data-ref"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r scraper/requirements.txt
+      # The same pinned data as ci.yml (test_history_git reads real history), and the one commit test_refresh_aliases reads.
+      - run: node scripts/checks/pin-data.mjs --apply
+      - run: git fetch --depth=1 origin 3d08e64bb0cc296fb2d21ae81e5ad60330cef5d1
+      - name: Every scripts/checks/test_*.py
+        run: |
+          failed=""
+          for f in scripts/checks/test_*.py; do
+            echo "::group::$f"
+            python "$f" || failed="$failed $f"
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then echo "::error::failed:$failed"; exit 1; fi
