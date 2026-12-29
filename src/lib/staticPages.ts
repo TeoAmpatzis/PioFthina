@@ -108,12 +108,20 @@ const lookupForm = (address: string) => {
 export const renamedAddresses = (cats: AliasFile['cats']): Record<string, string> =>
   Object.fromEntries(Object.entries(cats).flatMap(([cat, records]) => records.map((r) => [`/${cat}/${r.oldSlug}`, `/${cat}/${r.newSlug}`])));
 
+/** The moves that end at a product: the others have no history to join and no product to open (/data/aliases.json). */
+export const productMoves = (moves: Record<string, string>): Record<string, string> =>
+  Object.fromEntries(Object.entries(moves).filter(([, to]) => to.split('/').length === 3));
+
 /** The moves (scraper/category_moves.json: old address -> new, any number of old ones to one new) to redirect in this build,
  * each straight to its last address (moves and `renames` followed to the end). Only those that end at an existing page and
- * whose old page does not exist: Cloudflare follows a redirect even when the old page's file is there. */
+ * whose old page does not exist: Cloudflare follows a redirect even when the old page's file is there. The end may also be
+ * a category ("/headphones"): the old page held several products that now have their own. Only for _redirects: see productMoves. */
 export function activeMoves(raw: unknown, pages: ReadonlySet<string>, renames: Record<string, string> = {}): Record<string, string> {
   const address = /^\/[\w-]+\/[\w.-]+$/; // nothing that could break a line of _redirects
-  const moves = Object.entries((raw ?? {}) as Record<string, unknown>).filter((m): m is [string, string] => address.test(m[0]) && typeof m[1] === 'string' && address.test(m[1]));
+  const categories = new Set(CATEGORY_LIST.map((c) => `/${c}`));
+  const moves = Object.entries((raw ?? {}) as Record<string, unknown>).filter(
+    (m): m is [string, string] => address.test(m[0]) && typeof m[1] === 'string' && (address.test(m[1]) || categories.has(m[1])),
+  );
   const page = new Map([...pages].map((p) => [lookupForm(p), p]));
   const next = new Map([...Object.entries(renames), ...moves].map(([from, to]) => [lookupForm(from), to]));
   const last = (from: string): string | undefined => {
@@ -121,7 +129,7 @@ export function activeMoves(raw: unknown, pages: ReadonlySet<string>, renames: R
     for (let at = lookupForm(from); !seen.has(at); ) {
       seen.add(at);
       const to = next.get(at);
-      if (to === undefined) return undefined;
+      if (to === undefined || categories.has(to)) return to;
       at = lookupForm(to);
       if (page.has(at)) return pages.has(to) ? to : page.get(at);
     }

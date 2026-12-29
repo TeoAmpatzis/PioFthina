@@ -1,13 +1,14 @@
 // scraper/category_moves.json is the one table of changed addresses: a product filed in another category, renamed, or merged
 // into another one (any number of old addresses to one new). The price history stored under the old address joins the new
 // one's here, when the build reads it: the scraper's files stay as they are, so taking a line out of the table undoes it.
+// An address that leads to a category held several products: its days are nobody's, so they stay in the file, not shown.
 // model_aliases.json (older renames) is different: the scraper moves those points for good (scraper/aliases.py).
 import type { AliasFile, Category, HistoryPoint, Imported } from '../types';
 import { CATEGORIES } from './categories';
 import type { CategoryInput } from './derive';
 import type { AliasSource } from '../data/modelAliases';
 import { nameSlug, slugLookup } from './slug';
-import { activeMoves, renamedAddresses } from './staticPages';
+import { activeMoves, productMoves, renamedAddresses } from './staticPages';
 
 /** scraper/merge_history.py KEEP: the most days a model has. */
 const KEEP = 365;
@@ -53,7 +54,7 @@ export function joinMovedHistory(inputs: Partial<Record<Category, CategoryInput>
     for (const key of Object.keys(input.history)) stored.set(`/${cat}/${keyForm(cat, key)}`, key);
   }
   const joined: Joined[] = [];
-  for (const [from, to] of Object.entries(activeMoves(rawMoves, new Set(live.keys()), renamedAddresses(aliases)))) {
+  for (const [from, to] of Object.entries(productMoves(activeMoves(rawMoves, new Set(live.keys()), renamedAddresses(aliases))))) {
     const [, oldCat, oldSlug] = from.split('/') as [string, Category, string];
     const newCat = to.split('/')[1] as Category;
     const old = slugLookup(oldCat, oldSlug);

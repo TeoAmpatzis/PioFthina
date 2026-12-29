@@ -12,7 +12,7 @@
 // - `vite` (dev): serves the same files from memory, re-derived when the scraper's files change.
 
 import { sitemaps } from './src/lib/sitemap';
-import { activeMoves, PAGE_GROUPS, productPages, renamedAddresses, staticPages } from './src/lib/staticPages';
+import { activeMoves, PAGE_GROUPS, productMoves, productPages, renamedAddresses, staticPages } from './src/lib/staticPages';
 import { joinMovedHistory, withJoinedKeys } from './src/lib/historyJoin';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
@@ -228,7 +228,7 @@ export function derive(
   for (const [path, chunk] of Object.entries(compatFiles(latest, builtAt))) files[path] = JSON.stringify(chunk);
   const aliases = JSON.parse(aliasesJson(models, builtAt, aliasSource)) as AliasFile;
   const moves = categoryMoves(moveList, models, aliases.cats);
-  files['data/aliases.json'] = JSON.stringify({ ...aliases, moves });
+  files['data/aliases.json'] = JSON.stringify({ ...aliases, moves: productMoves(moves) });
   files['data/search.json'] = JSON.stringify(searchFile(latest, builtAt));
   files['data/search-offers.json'] = JSON.stringify(searchOffersFile(latest, builtAt));
   for (const [cat, f] of Object.entries(searchPhotosFile(latest, builtAt, image))) files[`data/search-photos/${cat}.json`] = JSON.stringify(f);

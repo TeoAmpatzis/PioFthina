@@ -31,4 +31,11 @@ describe('joined history of moved models', () => {
     const inputs = { fan: input(['Acme A 120mm', 'Acme B 120mm'], { acmea120mm: [p('2026-12-01', 1)], acmeb120mm: [p('2026-12-02', 2)] }) };
     expect(joinMovedHistory(inputs, { '/fan/acme-a-120mm': '/fan/acme-b-120mm' }, none)).toEqual([]);
   });
+  it('a page that was split joins no product; the other moves still do', () => {
+    const history = { mixed: [p('2026-12-01', 1)], acmea120mm: [p('2026-12-02', 2)] };
+    const inputs = { fan: input(['Acme B 120mm'], history) };
+    const joined = joinMovedHistory(inputs, { '/fan/mixed': '/fan', '/fan/acme-a-120mm': '/fan/acme-b-120mm' }, none);
+    expect(joined.map((j) => j.oldKey)).toEqual(['acmea120mm']);
+    expect(history).toEqual({ mixed: [p('2026-12-01', 1)], acmea120mm: [p('2026-12-02', 2)], acmeb120mm: [p('2026-12-02', 2)] });
+  });
 });

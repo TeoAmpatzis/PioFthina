@@ -672,5 +672,14 @@
  "/mobo/asus-celeron-dual-core-core-i3-core-i5-core-i7-pentium-dual-core": "/mobo/asus-celeron-dual-core-core-i3-core-i5-core-i7-pentium-dual-core-b760",
  "/mobo/asus-core-i3-core-i5-core-i7-core-i9": "/mobo/asus-core-i3-core-i5-core-i7-core-i9-w680",
  "/mobo/msi-celeron-dual-core-core-i3-core-i5-core-i7-core-i9-pentium-dual-core": "/mobo/msi-celeron-dual-core-core-i3-core-i5-core-i7-core-i9-pentium-dual-core-b760",
- "/mousepad/arrango-mouse-pad": "/mousepad/arrango-world-map"
+ "/mousepad/arrango-mouse-pad": "/mousepad/arrango-world-map",
+ "/headphones/noise-cancelling-wireless-over-ear": "/headphones",
+ "/headphones/noise-canceling": "/headphones",
+ "/headphones/noise-cancelling-wireless-on-ear": "/headphones",
+ "/headphones/otl-earpods": "/headphones",
+ "/mobo/asus-celeron-dual-core-core-i3-core-i5-core-i7-core-i9-pentium-dual-core": "/mobo",
+ "/case/armaggeddon-full-atx": "/case",
+ "/cooler/arctic-cooling": "/cooler",
+ "/cooler/turbo-x-nemesis": "/cooler",
+ "/mousepad/grupo-erik-mouse-pad-xxl": "/mousepad"
 }

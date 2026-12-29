@@ -45,7 +45,7 @@ for a, b in [("Asus H810M PRIME A WiFi", "Asus Prime H810M-A WiFi"), ("Deepcool 
 
 # No chain of merge lines may join a pair of the keep-apart list.
 moves = json.loads((ROOT / "scraper/category_moves.json").read_text(encoding="utf-8"))
-form = lambda address: (address.split("/")[1], key(address.split("/")[2]))  # noqa: E731
+form = lambda address: (address.split("/")[1], key("".join(address.split("/")[2:])))  # noqa: E731  "/fan", where a split page leads: ("fan", "")
 model = lambda cat, name: (cat, key(name.replace("×", "x")))  # noqa: E731  as in an address: "120mm ×3" -> "120mm-x3"
 to = {form(a): form(v) for a, v in moves.items()}
 

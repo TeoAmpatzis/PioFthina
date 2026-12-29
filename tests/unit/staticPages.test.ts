@@ -1,7 +1,7 @@
 // Audit P3-009: every address gets its own title, description, canonical and preview tags without JavaScript.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { activeMoves, PAGE_GROUPS, productPages, staticPages, withMeta } from '../../src/lib/staticPages';
+import { activeMoves, PAGE_GROUPS, productMoves, productPages, staticPages, withMeta } from '../../src/lib/staticPages';
 import { CATEGORY_LIST } from '../../src/lib/routes';
 import { sitemaps } from '../../src/lib/sitemap';
 import type { ModelChunk } from '../../src/types';
@@ -74,6 +74,12 @@ describe('category moves', () => {
     const renames = { '/fan/b2': '/fan/c-120mm', '/fan/old': '/gpu/x' };
     const to = '/fan/c-120mm';
     expect(activeMoves(moves, live, renames)).toEqual({ '/cooler/a': to, '/cooler/a2': to, '/fan/b': to, '/cooler/z': '/gpu/x', '/fan/old': '/gpu/x' });
+  });
+  it('a page that was split leads to its category, only in the redirects: the app and the history take products', () => {
+    const moves = { '/fan/mixed': '/fan', '/cooler/a': '/fan/mixed', '/cooler/b': '/fan/b', '/fan/x': '/nothing', '/fan/b': '/fan' };
+    const active = activeMoves(moves, new Set(['/fan/b']));
+    expect(active).toEqual({ '/fan/mixed': '/fan', '/cooler/a': '/fan', '/cooler/b': '/fan/b' });
+    expect(productMoves(active)).toEqual({ '/cooler/b': '/fan/b' });
   });
 });
 
