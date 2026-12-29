@@ -340,8 +340,9 @@ CHASSIS = {"Lenovo": re.compile(r"(?<![\w-])(1[1-8][A-Z]{3}\d{1,2}[A-Z]?)(?!\w)|
            "HP": re.compile(r"(?<![\w-])(1[3-8]-[A-Za-z]{2})\d{4}[A-Za-z]{2,3}(?!\w)")}
 
 
-# _part_number() also returns these: the name of a processor or graphics chip, which different laptops share.
-CHIP_NAME = re.compile(r"celeron|pentium|athlon|series|^amd|^core[a-z]\d|^x1[ep]\d|core$")
+# _part_number() also returns these, which different laptops share: the name of a processor or graphics chip, and Lenovo's
+# chassis code ("16IAX10H").
+NOT_A_PART = re.compile(r"celeron|pentium|athlon|series|^amd|^core[a-z]\d|^x\d[ep]\d|^xx1\d|^pro\d{4}|^r[3579]\d{4}h|hx3d$|^spark|core$|^1[1-8][a-z]{3}\d{1,2}[a-z]?$")
 
 
 def _fill_screens(rows: list[dict], parsed: dict[str, dict]) -> None:
@@ -350,7 +351,7 @@ def _fill_screens(rows: list[dict], parsed: dict[str, dict]) -> None:
     names and addresses stay."""
     def part(r: dict) -> tuple[str, str] | None:
         code = names.model_key(parsed[r["id"]]["part"] or "")
-        return (parsed[r["id"]]["brand"], code) if code and not CHIP_NAME.search(code) else None
+        return (parsed[r["id"]]["brand"], code) if code and not NOT_A_PART.search(code) else None
 
     def chassis(r: dict) -> tuple[str, str] | None:
         brand = parsed[r["id"]]["brand"]

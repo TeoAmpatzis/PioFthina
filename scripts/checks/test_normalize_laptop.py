@@ -248,9 +248,11 @@ class LabelTests(unittest.TestCase):  # 2026-12-27
         # A field only: the name, so the address, stays without it.
         self.assertEqual([(r["screenInch"], '18"' in r["chip"]) for r in settled(("skroutz", bare), ("skroutz", stated.format(18).replace("/16GB", "/32GB")))],
                          [(18, False), (18, True)])
-        # A processor's name is no part number: other laptops have it too.
-        self.assertEqual(sizes("Microsoft Surface 7 Copilot+ Touch (Snapdragon X Plus X1P-64-100/16GB/512GB SSD/Adreno/Windows 11)",
-                               'Microsoft Surface Copilot+ 13" Touch (Snapdragon X Plus X1P-64-100/16GB/512GB SSD/Adreno/Windows 11)')[0], None)
+        # A processor's name or a chassis code is no part number: other laptops have it too.
+        for one, other in [("Microsoft Surface 7 Copilot+ Touch (Snapdragon X Plus X1P-64-100/16GB/512GB SSD)", 'Microsoft Surface Copilot+ 13" Touch (Snapdragon X Plus X1P-64-100/16GB/512GB SSD)'),
+                           ("Asus Zenbook A16 (Snapdragon X2 Elite X2E-88-100/16GB/512GB SSD)", 'Asus Zenbook A14 14" (Snapdragon X2 Elite X2E-88-100/16GB/1TB SSD)'),
+                           ("Lenovo Legion Pro 5 16IAX10H (Ultra 7 255HX/16GB/1TB/RTX 5070)", 'Lenovo Legion Pro 5 16IAX10H 16" (Ultra 7 255HX/32GB/1TB/RTX 5070)')]:
+            self.assertEqual(sizes(one, other)[0], None, one)
 
     def test_names_keep_the_makers_capitals(self):
         rows = settled(("skroutz", 'ASUS PROART P16 16" (Ryzen AI 9 HX 370/64GB/2TB/RTX 5070 Ti)'), ("eshop", 'LENOVO THINKBOOK G9 16" ULTRA 5 325 16GB 512GB SSD'))
