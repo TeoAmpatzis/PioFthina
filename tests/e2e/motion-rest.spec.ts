@@ -5,6 +5,8 @@ import { expect, test, type Page } from '@playwright/test';
 
 interface Rec {
   node: Element | null;
+  /** The node and its ancestors as they were then: a fading copy (.cv-ghost) may be gone by the time we look. */
+  path: Element[];
   kind: 'animate' | 'animation' | 'transition' | 'view';
   at: number;
   ms: number;
@@ -17,13 +19,28 @@ const record = () => {
   w.__act = 0;
   // The click (or key, or typed letter) the next records are measured from.
   for (const type of ['click', 'input', 'keydown']) window.addEventListener(type, () => (w.__act = performance.now()), true);
-  const add = (node: Element | null, kind: Rec['kind'], ms: number) => w.__motion.push({ node, kind, at: performance.now(), ms });
+  const add = (node: Element | null, kind: Rec['kind'], ms: number, delay = 0) => {
+    const path: Element[] = [];
+    for (let n = node; n; n = n.parentElement) path.push(n);
+    w.__motion.push({ node, path, kind, at: performance.now() + delay, ms });
+  };
   const animate = Element.prototype.animate;
   Element.prototype.animate = function (frames, options) {
     add(this, 'animate', Number(typeof options === 'number' ? options : (options?.duration ?? 0)));
     return animate.call(this, frames, options);
   };
   const ms = (list: string) => Math.max(...list.split(',').map((s) => (s.trim().endsWith('ms') ? parseFloat(s) : parseFloat(s) * 1000)));
+  // A CSS animation is also noted as the change creates it, like an element.animate call: `animationstart` comes a frame
+  // or more later, and on a runner without a GPU one frame of a full page can take longer than the whole 100 ms.
+  const made = new WeakSet<Animation>();
+  new MutationObserver(() => {
+    for (const a of document.getAnimations()) {
+      if (made.has(a) || !(a instanceof CSSAnimation)) continue;
+      made.add(a);
+      const t = a.effect!.getTiming();
+      if (a.pending && t.iterations !== Infinity) add((a.effect as KeyframeEffect).target, 'animation', Number(t.duration), t.delay);
+    }
+  }).observe(document, { childList: true, subtree: true, attributes: true });
   document.addEventListener('animationstart', (e) => {
     const s = getComputedStyle(e.target as Element, e.pseudoElement || null);
     if (s.animationIterationCount !== 'infinite') add(e.target as Element, 'animation', ms(s.animationDuration));
@@ -41,7 +58,7 @@ async function moves(page: Page, target: string, act: () => Promise<unknown>, st
     page.evaluate((sel) => {
       const w = window as unknown as W;
       return w.__motion
-        .filter((r) => (sel === 'view' ? r.kind === 'view' : !!r.node?.closest(sel)) && r.ms > 0 && r.at >= w.__act)
+        .filter((r) => (sel === 'view' ? r.kind === 'view' : r.path.some((n) => n.matches(sel))) && r.ms > 0 && r.at >= w.__act)
         .map((r) => ({ after: r.at - w.__act, ms: r.ms }));
     }, target);
   await expect.poll(async () => (await found()).length, { message: `${target} moves` }).toBeGreaterThan(0);
@@ -55,7 +72,7 @@ async function still(page: Page, target: string, act: () => Promise<unknown>) {
   await page.evaluate(() => ((window as unknown as W).__motion = []));
   await act();
   await page.waitForTimeout(400);
-  const n = await page.evaluate((sel) => (window as unknown as W).__motion.filter((r) => (sel === 'view' ? r.kind === 'view' : !!r.node?.closest(sel)) && r.ms > 1).length, target);
+  const n = await page.evaluate((sel) => (window as unknown as W).__motion.filter((r) => (sel === 'view' ? r.kind === 'view' : r.path.some((n) => n.matches(sel))) && r.ms > 1).length, target);
   expect(n, `${target} stays still`).toBe(0);
 }
 
@@ -99,6 +116,13 @@ const open = async (page: Page, url: string, ready: string) => {
   await page.goto(url);
   await page.locator(ready).first().waitFor({ timeout: 20_000 });
 };
+
+/** Drops checked a minute ago, in two categories (so the tabs show): the pinned CI data is too old for any (dealIsFresh). */
+async function freshDrops(page: Page) {
+  const checkedAt = new Date(Date.now() - 60_000).toISOString();
+  const deals = ['gpu', 'cpu'].map((cat) => ({ href: `/${cat}/test`, cat, name: `Test ${cat}`, source: 'skroutz', date: checkedAt.slice(0, 10), checkedAt, price: 80, median: 100, percent: 20, n: 20, pts: [100, 80], img: null }));
+  await page.route('**/data/home.json*', async (route) => route.fulfill({ json: { ...(await (await route.fetch()).json()), deals } }));
+}
 
 const CASES: Record<string, (page: Page, check: Check) => Promise<void>> = {
   'M12 the menu backdrop fades in': async (page, check) => {
@@ -236,6 +260,7 @@ const CASES: Record<string, (page: Page, check: Check) => Promise<void>> = {
     await check(page, '.pcstage-card', () => page.locator('.home-uses button').nth(1).click());
   },
   'M22 the falling-now tabs': async (page, check) => {
+    await freshDrops(page);
     await open(page, '/', '.home-hero');
     const tab = page.locator('section[aria-labelledby="home-drops"] [role="tab"], section[aria-labelledby="home-drops"] .home-head button').nth(1);
     await tab.waitFor({ timeout: 20_000 });
@@ -270,12 +295,14 @@ const CASES: Record<string, (page: Page, check: Check) => Promise<void>> = {
     await check(page, '[role="listbox"]', () => box.fill('rx'));
   },
   'M26 deals filters fade without a gap': async (page, check) => {
-    await open(page, '/deals', '.deals-grid .deals-name');
+    await open(page, '/deals', '.deals-grid a.deals-name'); // the skeleton has .deals-name too
     await page.locator('.deals-count').scrollIntoViewIfNeeded();
     // Another order: the cards on screen are others, or elsewhere.
     await check(page, '.deals-grid', () => page.locator('.deals-sort:not(.deals-kind) select').selectOption('cheap'));
     await expect(page.locator('.deals-grid .cv-ghost')).toHaveCount(0);
-    await check(page, '.deals-grid', () => page.locator('.deals-seg button').last().click());
+    // A filter that changes the cards on any data: ours come first, so «declared by the shop» leaves none of those on screen.
+    // (A higher minimum drop can keep the same first cards, and then nothing should move.)
+    await check(page, '.deals-grid', () => page.locator('.deals-kind select').selectOption('declared'));
   },
   'M30 «Add to build» grows the check section': async (page, check) => {
     // A part other than a card: a card is picked on an offer, not from the header.
