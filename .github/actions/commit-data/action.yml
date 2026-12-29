@@ -33,6 +33,8 @@ runs:
         git config user.email "189219701+TeoAmpatzis@users.noreply.github.com"
         # History files merge point by point (.gitattributes); other data files: this run wins.
         git config merge.history.driver "python scraper/merge_history.py driver %O %A %B %P"
+        # Pages this run moved without a redirect: a report only, it never stops the data.
+        python scripts/checks/moved_pages.py || echo "::warning::moved_pages.py failed"
         git add public/data
         if git diff --cached --quiet; then
           echo "No changes"

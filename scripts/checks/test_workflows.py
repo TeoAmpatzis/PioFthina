@@ -79,6 +79,9 @@ for line in (
     "git push origin HEAD:main",
 ):
     expect(f"the action keeps: {line[:48]}", line in action)
+MOVED = 'python scripts/checks/moved_pages.py || echo "::warning::moved_pages.py failed"\n'  # a failed report must not stop the data
+expect("both commit steps report the pages that moved, before the commit",
+       all(0 <= text.find(MOVED) < text.find("git add public/data") for text in (action, read(".github/workflows/scrape.yml"))))
 expect("the action reports the data commit", action.count('echo "data_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"') == 2)
 expect("no co-author line in data commits", "Co-Authored-By" not in action)
 
