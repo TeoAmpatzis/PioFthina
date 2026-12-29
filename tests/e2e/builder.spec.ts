@@ -342,10 +342,13 @@ for (const width of [360, 1366]) {
       await page.locator('[data-line=storage2]').getByRole('button', { name: /^Choose/ }).click();
       await page.getByRole('dialog').getByRole('button', { name: 'Choose', exact: true }).first().click();
       await expect(page.locator('[data-line=storage2] .font-semibold').first()).toBeVisible({ timeout: 20_000 });
+      // The drawer closes a moment later and the focus goes back to its line, which scrolls the page: a click made across that is lost.
+      await expect(page.getByRole('dialog')).toHaveCount(0);
       const fanChoose = page.locator('[data-line=fan]').getByRole('button', { name: /^Choose/ });
       if (await fanChoose.count()) {
         await fanChoose.click();
         await page.getByRole('dialog').locator('[data-picker=fan]').getByRole('button', { name: 'Choose', exact: true }).first().click();
+        await expect(page.getByRole('dialog')).toHaveCount(0);
       }
       for (let i = 0; i < 12 && (await stored(page)).fanQty !== 3; i++) {
         const more = ((await stored(page)).fanQty ?? 1) < 3;
