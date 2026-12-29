@@ -35,8 +35,10 @@ export default function ShopChoice({ state, line, model, lang }: { state: Builde
   };
   return <div className="flex min-h-11 min-w-0 flex-col text-sm" data-shop-choice={line}>
     <button type="button" className="tap self-start px-2 text-accent hover:underline" aria-expanded={open} onClick={() => open ? setOpen(false) : load()}>{tr(lang, B.otherShop)}</button>
-    <Fold open={open}>{open && <div className="flex flex-col gap-1">
-      {failed ? <button type="button" className="tap text-accent" onClick={() => retryOrReload(load)}>{tr(lang, B.offersRetry)}</button> : rows === null ? <p role="status">{tr(lang, T.loading)}</p> : rows.length === 0 ? <p>{tr(lang, B.noOffers)}</p> : rows.map((row) => {
+    {open && rows === null && !failed && <p role="status" className="ui-swap">{tr(lang, T.loading)}</p>}
+    {/* Folds open once the offers are there: opened on the loading line, the height would jump when they arrive. */}
+    <Fold open={open && (failed || rows !== null)}>{open && (failed || rows !== null) && <div className="flex flex-col gap-1">
+      {failed || rows === null ? <button type="button" className="tap text-accent" onClick={() => retryOrReload(load)}>{tr(lang, B.offersRetry)}</button> : rows.length === 0 ? <p>{tr(lang, B.noOffers)}</p> : rows.map((row) => {
         const choice = encodeOfferChoice(row);
         const resolved = resolveLine(line, model, line === 'fan' ? state.fanQty : 1, choice, rows);
         return <div key={choice} className="flex min-w-0 flex-wrap items-center gap-2 border-t border-line py-1">

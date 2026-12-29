@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowRight, PcCase, RefreshCw } from 'lucide-react';
 import { tr, useLang } from '../lib/i18n';
 import { formatWhole, timeAgo } from '../lib/format';
@@ -61,10 +61,13 @@ export function Home() {
   const stage = useRef<HTMLDivElement>(null);
   // A picked use or amount: the stage's tags and price card fade to the new build (QA M21). The slider does not, or
   // it would blink while dragged.
-  const swap = () => {
-    const ms = motionMs('--motion-base');
+  const [picks, setPicks] = useState(0);
+  const swap = () => setPicks((n) => n + 1);
+  // After the commit: a tag for another part is a new element.
+  useLayoutEffect(() => {
+    const ms = picks ? motionMs('--motion-base') : 0;
     if (ms) stage.current?.querySelectorAll<HTMLElement>('.pcstage-card, .pcstage-tag').forEach((el) => el.animate?.([{ opacity: 0.3 }, { opacity: 1 }], ms));
-  };
+  }, [picks]);
   const prices = data?.categories.reduce((n, c) => n + c.count, 0);
   const fill = `${(((budget - MIN) / (MAX - MIN)) * 100).toFixed(1)}%`;
   return (

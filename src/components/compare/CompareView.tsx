@@ -559,7 +559,7 @@ function One({ cat, s, rows, shared }: { cat: Category; s: OkState; rows: Compar
   }, [cat, cfg, s.entry.key, shared, head?.amount]); // eslint-disable-line react-hooks/exhaustive-deps -- `head` is rebuilt every render; its amount is the input
 
   return (
-    <section className="cmp-one" aria-labelledby="cmp-one-h">
+    <section className="cmp-one ui-swap" aria-labelledby="cmp-one-h">
       <div className="cmp-one__card">
         <span className="cmp-thumb cmp-thumb--lg">
           <Photo image={s.image} size="lg" icon={cfg.icon} alt="" />

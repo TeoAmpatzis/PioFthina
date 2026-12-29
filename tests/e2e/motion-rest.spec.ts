@@ -148,6 +148,36 @@ const CASES: Record<string, (page: Page, check: Check) => Promise<void>> = {
     await check(page, '.ui-fold', () => page.locator('.bld-use').first().click());
     await check(page, '.ui-fold', () => page.locator('#budget').fill('1200'));
   },
+  'M18 «Build it for me» cross-fades': async (page, check) => {
+    await open(page, '/builder', '.bld-use');
+    await page.locator('.bld-use').first().click();
+    await page.locator('#budget').fill('1200');
+    await page.waitForTimeout(800);
+    await check(page, 'view', () => page.locator('.bld-act--cta').click());
+  },
+  'M13 a theme switch replays no entry animation': async (page) => {
+    await open(page, '/gpu', rows);
+    await page.locator('a[data-product-link]').first().click();
+    const history = page.locator('[data-price-history]');
+    await history.scrollIntoViewIfNeeded({ timeout: 20_000 });
+    await history.locator('[data-range]').first().click();
+    await history.locator('.ui-swap svg').first().waitFor({ timeout: 20_000 });
+    await page.waitForTimeout(600);
+    await page.evaluate(() => ((window as unknown as W).__motion = []));
+    await page.locator('.shell-header button.shell-ib.shell-wide').click();
+    await page.waitForTimeout(900);
+    await expect(page.locator('html[data-switching]')).toHaveCount(0);
+    const replayed = await page.evaluate(() => (window as unknown as W).__motion.filter((r) => r.kind === 'animation' && r.node !== document.documentElement /* the fade itself */).map((r) => r.node?.getAttribute('class')));
+    expect(replayed).toEqual([]);
+  },
+  'M23 compare: down to one product': async (page, check) => {
+    await open(page, '/gpu', rows);
+    for (let i = 0; i < 2; i++) await page.locator('[data-compare-ref]').nth(i).click();
+    await page.locator('[data-compare-open]').click();
+    await expect(page.locator('[data-compare-table]')).toHaveAttribute('data-n', '2', { timeout: 20_000 });
+    await page.waitForTimeout(600);
+    await check(page, '.cmp-one', () => page.locator('.cmp-x').first().click());
+  },
   'M18 builder screens cross-fade': async (page, check) => {
     await open(page, '/builder', '.bld-use');
     await check(page, 'view', () => page.locator('button.bld-act', { hasText: /Λίστα/ }).click());
@@ -241,7 +271,11 @@ const CASES: Record<string, (page: Page, check: Check) => Promise<void>> = {
   },
   'M26 deals filters fade without a gap': async (page, check) => {
     await open(page, '/deals', '.deals-grid .deals-name');
-    await check(page, '.deals-grid', () => page.locator('.deals-seg button').nth(1).click());
+    await page.locator('.deals-count').scrollIntoViewIfNeeded();
+    // Another order: the cards on screen are others, or elsewhere.
+    await check(page, '.deals-grid', () => page.locator('.deals-sort:not(.deals-kind) select').selectOption('cheap'));
+    await expect(page.locator('.deals-grid .cv-ghost')).toHaveCount(0);
+    await check(page, '.deals-grid', () => page.locator('.deals-seg button').last().click());
   },
   'M30 «Add to build» grows the check section': async (page, check) => {
     // A part other than a card: a card is picked on an offer, not from the header.

@@ -2,7 +2,8 @@
 // build from /data/deals.json, filtered by category, drop, all-time low, sources and server parts; the filters live in the
 // address (/deals?cat=gpu&min=15). Confirmed deals (our own rule) always come before the ones a shop declares.
 import { ChevronDown } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { ListMotion } from '../catalogue/listMotion';
 import { formatPrice, shortAgo } from '../../lib/format';
 import { fill, T, tr, useLang, type Text } from '../../lib/i18n';
 import { storedImage } from '../../lib/images';
@@ -105,11 +106,17 @@ function Skeleton() {
   );
 }
 
+/** The cards' section. After a change by the visitor a new one (from the empty state) fades in; never on the first load. */
+function Listing({ fade, box, label, children }: { fade: boolean; box: RefObject<HTMLElement>; label: string; children: ReactNode }) {
+  const [className] = useState(fade ? 'ui-swap' : undefined);
+  return <section ref={box} className={className} aria-label={label}>{children}</section>;
+}
+
 export default function DealsPage() {
   const lang = useLang();
   const query = useQuery();
   const f = useMemo(() => parseDealsQuery(query), [query]);
-  // The cards fade in after a change the visitor made (a tab, a chip, a switch, a page), never on the first load.
+  // The cards move after a change the visitor made (a tab, a chip, a switch, a page), never on the first load.
   const [changed, setChanged] = useState(false);
   // Every filter change starts again at page 1; only the pager passes a page.
   const set = (next: Partial<DealsQuery>) => {
@@ -126,6 +133,7 @@ export default function DealsPage() {
   const [checked, setChecked] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const list = useRef<HTMLElement>(null);
   const [more, setMore] = useState(false); // phones: the switches and the sort sit behind the «Filters» button (deals.css)
   useEffect(() => {
     let live = true;
@@ -151,7 +159,8 @@ export default function DealsPage() {
   // changes when the data arrives, so the row does not move.
   const cats = CATEGORY_LIST;
   const inCat = (list: DealRow[]) => (f.cat ? list.filter((r) => r.cat === f.cat) : list);
-  const ordered = confirmedFirst(inCat(filtered));
+  // Memoised: a new array is how ListMotion knows the list changed.
+  const ordered = useMemo(() => confirmedFirst(f.cat ? filtered.filter((r) => r.cat === f.cat) : filtered), [filtered, f.cat]);
   const pages = Math.max(1, Math.ceil(ordered.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const first = (current - 1) * PAGE_SIZE;
@@ -261,9 +270,10 @@ export default function DealsPage() {
       ) : (
         <>
           <p className="deals-count" aria-live="polite">{countLine}</p>
-          <section aria-label={tr(lang, DEALS.crumb)}>
-            <ul key={`${f.cat}|${f.min}|${f.lowOnly}|${f.twoSources}|${f.noPro}|${f.kind}|${f.sort}|${current}`} className={`deals-grid${changed ? ' ui-swap' : ''}`}>{visible.map((r) => <Card key={`${r.cat}/${r.slug}`} row={r} />)}</ul>
-          </section>
+          <Listing fade={changed} box={list} label={tr(lang, DEALS.crumb)}>
+            <ul className="deals-grid">{visible.map((r) => <Card key={`${r.cat}/${r.slug}`} row={r} />)}</ul>
+          </Listing>
+          <ListMotion root={list} rows={ordered} page={current} items=":scope > ul > li:not(.cv-ghost)" />
           <PageNav page={current} pages={pages} onPage={goPage} />
         </>
       )}

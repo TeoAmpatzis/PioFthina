@@ -1185,13 +1185,13 @@
   }
 }
 
-/* Language switches never animate (plan A4 rule 3): for one frame nothing transitions, so
-   colour transitions anywhere on the page (v1's included) don't all run at once (O-02). */
+/* A theme or language switch (plan A4 rule 3): nothing transitions, so colour transitions anywhere on the page (v1's
+   included) don't all run at once (O-02); the page cross-fades instead. Animations are left alone: switching them off
+   and on again would replay every entry animation after the fade. */
 html[data-switching] *,
 html[data-switching] *::before,
 html[data-switching] *::after {
   transition: none !important;
-  animation: none !important;
 }
 /* Theme and language: the header fades with the page, and the old look stays solid under the new one (no dip). */
 html[data-switching] .shell-header {

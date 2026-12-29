@@ -13,9 +13,12 @@ import { SHELL } from './texts';
  */
 export function withoutTransitions(change: () => void) {
   const html = document.documentElement;
+  const mine = ++switching;
   html.setAttribute('data-switching', '');
-  void crossFade(change).then(() => requestAnimationFrame(() => requestAnimationFrame(() => html.removeAttribute('data-switching'))));
+  // A second switch skips the first one's fade: only the latest one lifts the guard.
+  void crossFade(change).then(() => requestAnimationFrame(() => requestAnimationFrame(() => mine === switching && html.removeAttribute('data-switching'))));
 }
+let switching = 0;
 
 /** Switches the whole site's language. Header: one 40 px square showing the current one ("EL" / "EN"); `wide` (the parts page): the other language's name. */
 export function LangSwitch({ wide = false }: { wide?: boolean }) {

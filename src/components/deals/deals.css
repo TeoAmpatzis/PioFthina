@@ -355,6 +355,8 @@
   color: rgb(var(--fg));
   overflow-wrap: anywhere;
 }
+/* A leaving card (listMotion.ts) is placed inside the grid. */
+.deals-grid { position: relative; }
 a.deals-name { transition: color var(--motion-base); }
 a.deals-name:hover {
   color: rgb(var(--p-text));
