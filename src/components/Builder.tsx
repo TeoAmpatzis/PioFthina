@@ -6,6 +6,7 @@
 import { Suspense, lazy, useCallback, useState } from 'react';
 import { builderParams, firstView, viewParams, writeBuilderParams, type View } from '../lib/builderView';
 import { readBuild } from '../lib/buildStore';
+import { crossFade } from '../lib/router';
 import { SkeletonCards } from '../ui/states';
 import Start from './builder/Start';
 
@@ -14,11 +15,12 @@ const Workbench = lazy(loadWorkbench);
 
 export default function Builder() {
   const [view, setView] = useState<View>(() => builderParams().has('v') ? 'quick' : firstView(builderParams(), Object.keys(readBuild().parts).length > 0));
-  const go = (v: View) => {
-    setView(v);
-    writeBuilderParams((p) => viewParams(p, v, v === 'guided' ? 'cpu' : undefined));
-    window.scrollTo({ top: 0 });
-  };
+  const go = (v: View) =>
+    void crossFade(() => {
+      setView(v);
+      writeBuilderParams((p) => viewParams(p, v, v === 'guided' ? 'cpu' : undefined));
+      window.scrollTo({ top: 0 });
+    });
   const intent = useCallback(() => void loadWorkbench().catch(() => {}), []);
   if (view === 'start') return <Start onGo={go} onIntent={intent} />;
   return (

@@ -143,6 +143,31 @@ const CASES: Record<string, (page: Page, check: Check) => Promise<void>> = {
     await check(page, '.product-faq', () => q.click());
     await expect(page.locator('.product-faq-a')).toHaveCount(1);
   },
+  'M17 the resolution and the cost line grow in': async (page, check) => {
+    await open(page, '/builder', '.bld-use');
+    await check(page, '.ui-fold', () => page.locator('.bld-use').first().click());
+    await check(page, '.ui-fold', () => page.locator('#budget').fill('1200'));
+  },
+  'M18 builder screens cross-fade': async (page, check) => {
+    await open(page, '/builder', '.bld-use');
+    await check(page, 'view', () => page.locator('button.bld-act', { hasText: /Λίστα/ }).click());
+    await check(page, 'view', () => page.locator('.bld-tool').filter({ hasText: /budget/ }).click());
+  },
+  'M19 steps, the guide line and another shop': async (page, check) => {
+    await open(page, '/builder?step=cpu', '#step-title button');
+    await check(page, '.ui-fold', () => page.locator('#step-title button').click());
+    await check(page, '.ui-fold', () => page.locator('#step-title button').click());
+    await check(page, '.ui-fold', () => page.locator('.bld-tip').click());
+    await autoBuild(page);
+    const other = page.locator('[data-shop-choice] > button').first();
+    await other.scrollIntoViewIfNeeded();
+    await check(page, '.ui-fold', () => other.click());
+  },
+  'M27 the picker changes its cards': async (page, check) => {
+    await open(page, '/builder?step=cpu', '[data-picker] > ul > li');
+    await check(page, '[data-picker] ul', () => page.locator('[data-picker] select').selectOption({ index: 1 }));
+    await expect(page.locator('[data-picker] .cv-ghost')).toHaveCount(0);
+  },
   'M20 builder details and the resolution': async (page, check) => {
     await autoBuild(page);
     for (const sel of ['.bld-power__more', '.builder-purchase', '.bld-passes']) await rolls(page, sel, check);

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Fold } from '../../ui/Fold';
 import type { BaseListing } from '../../types';
 import type { AnyModel, BuilderState } from '../../lib/builderState';
 import type { Line } from '../../lib/buildStore';
@@ -34,7 +35,7 @@ export default function ShopChoice({ state, line, model, lang }: { state: Builde
   };
   return <div className="flex min-h-11 min-w-0 flex-col text-sm" data-shop-choice={line}>
     <button type="button" className="tap self-start px-2 text-accent hover:underline" aria-expanded={open} onClick={() => open ? setOpen(false) : load()}>{tr(lang, B.otherShop)}</button>
-    {open && <div className="flex flex-col gap-1">
+    <Fold open={open}>{open && <div className="flex flex-col gap-1">
       {failed ? <button type="button" className="tap text-accent" onClick={() => retryOrReload(load)}>{tr(lang, B.offersRetry)}</button> : rows === null ? <p role="status">{tr(lang, T.loading)}</p> : rows.length === 0 ? <p>{tr(lang, B.noOffers)}</p> : rows.map((row) => {
         const choice = encodeOfferChoice(row);
         const resolved = resolveLine(line, model, line === 'fan' ? state.fanQty : 1, choice, rows);
@@ -45,6 +46,6 @@ export default function ShopChoice({ state, line, model, lang }: { state: Builde
           <a className="tap px-2 text-accent hover:underline" href={row.url} target="_blank" rel="noopener noreferrer">{tr(lang, B.shopLink)}</a>
         </div>;
       })}
-    </div>}
+    </div>}</Fold>
   </div>;
 }

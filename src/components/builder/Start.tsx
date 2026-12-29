@@ -23,6 +23,7 @@ import type { Res } from '../../engine/data/tiers';
 import { BUILDER as B, PC_FOR, USE_TEXT, fill } from '../../ui/builderStrings';
 import { UI } from '../../ui/strings';
 import { Button } from '../../ui/Button';
+import { Fold } from '../../ui/Fold';
 import './builder.css';
 
 // Only when "Build it for me" would replace an open named build: kept out of the first paint (rule 11).
@@ -172,7 +173,7 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
           })}
         </div>
       </fieldset>
-      {prefs.use === 'gaming' && (
+      <Fold open={prefs.use === 'gaming'}>
         <fieldset>
           <legend className="mb-2 text-sm font-semibold">{t(B.resQ)}</legend>
           <div className="flex flex-wrap gap-2">
@@ -183,7 +184,7 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
             ))}
           </div>
         </fieldset>
-      )}
+      </Fold>
       <fieldset>
         <legend className="mb-2 text-sm font-semibold">{t(B.budgetQ)}</legend>
         {/* The guide's row (owner 2026-11-17): the four amounts, then "2.500 € +", which moves to the free field below. */}
@@ -219,7 +220,9 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
       </fieldset>
 
       {/* "Costs at least X € today" (Review Focus 2) and the range's top, as soon as use and budget are set. */}
-      <div aria-live="polite" className="flex flex-col gap-2 empty:hidden">
+      <div aria-live="polite" className="empty:hidden">
+      <Fold open={Boolean((key && prefs.budget && minimum) || pick?.kind === 'above' || autoFailed || (pick?.kind === 'build' && key && auto && isStrongest(auto, key, pick.build)))}>
+      <div className="flex flex-col gap-2">
         {key && prefs.budget && minimum && (
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" data-minimum>
             <span className={prefs.budget < minimum.total ? 'font-medium text-fg' : 'text-muted'}>
@@ -240,6 +243,8 @@ export default function Start({ onGo, onIntent }: { onGo: (v: Exclude<View, 'sta
             </button>
           </p>
         )}
+      </div>
+      </Fold>
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">

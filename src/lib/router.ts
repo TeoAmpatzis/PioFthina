@@ -67,10 +67,21 @@ export function navigate(to: string, { replace = false, state = null }: { replac
   };
   // A new page cross-fades in (ui.css ::view-transition). The same page's query changes (typing, filters) and
   // Back/Forward (the browser restores the scroll and may animate by itself) stay immediate.
-  if (page() === fromPage || replace || !canFade()) return show();
-  const t = document.startViewTransition(() => flushSync(show));
+  if (page() === fromPage || replace) return show();
+  void crossFade(show);
+}
+
+/**
+ * `change` (a state update) behind the page's cross-fade (ui.css ::view-transition): another screen at the same address
+ * (the builder), theme and language. At once where there is no View Transitions API or with «reduce motion».
+ * Resolves when the fade is over.
+ */
+export function crossFade(change: () => void): Promise<unknown> {
+  if (!canFade()) return Promise.resolve(change());
+  const t = document.startViewTransition(() => flushSync(change));
   // A transition skipped by a newer one rejects; the page has still changed.
-  for (const p of [t.ready, t.finished, t.updateCallbackDone]) p.catch(() => {});
+  for (const p of [t.ready, t.updateCallbackDone]) p.catch(() => {});
+  return t.finished.catch(() => {});
 }
 
 const canFade = () => typeof document !== 'undefined' && 'startViewTransition' in document && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -18,6 +18,7 @@ import Summary from './SummaryBar';
 import LivePc from './LivePc';
 import Picker from './Picker';
 import FanPlanPanel from './FanPlanPanel';
+import { Fold } from '../../ui/Fold';
 import { BUILDER as B, fill } from '../../ui/builderStrings';
 
 const G = {
@@ -159,7 +160,7 @@ export default function GuidedWalk({ state, header, onStep }: { state: BuilderSt
                 <li key={s} data-done={isDone(s, build) ? '' : undefined} data-current={s === step ? '' : undefined} />
               ))}
             </ol>
-            {list && (
+            <Fold open={list}>
               <ol id="step-list" aria-label={t(B.steps)} className="mt-2 grid gap-1 sm:grid-cols-3">
                 {STEPS.map((s, i) => (
                   <li key={s}>
@@ -181,9 +182,9 @@ export default function GuidedWalk({ state, header, onStep }: { state: BuilderSt
                   </li>
                 ))}
               </ol>
-            )}
+            </Fold>
             {/* The buying guide: only behind the (i) button (it was a line of text on every step). */}
-            {guide && more && <p className="bld-tip-text mt-2 text-sm text-muted">{t(guide)}</p>}
+            <Fold open={!!guide && more}>{guide && <p className="bld-tip-text mt-2 text-sm text-muted">{t(guide)}</p>}</Fold>
             {opt.why && <p className="mt-1 text-sm font-medium">{t(opt.why)}</p>}
           </div>
 

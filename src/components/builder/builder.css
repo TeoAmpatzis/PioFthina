@@ -228,7 +228,7 @@
 .bld-start__guide:hover { text-decoration: underline; }
 .bld-start__form { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .bld-start__form legend { font-size: 14px; font-weight: 800; }
-.bld-start__form fieldset:first-of-type > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bld-start__form > fieldset:first-of-type > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .bld-use { display: flex; align-items: flex-start; gap: 12px; padding: 14px; text-align: left; }
 .bld-use[aria-pressed='true'] { border-color: rgb(var(--p)); background: rgb(var(--p) / .08); }
 .bld-use .block:last-child { color: rgb(var(--muted)); font-size: 13px; }
@@ -277,7 +277,7 @@
   .bld-peri__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bld-start { padding: 18px; }
   .bld-start__intro h2 { font-size: 26px; }
-  .bld-start__form fieldset:first-of-type > div { grid-template-columns: minmax(0, 1fr); }
+  .bld-start__form > fieldset:first-of-type > div { grid-template-columns: minmax(0, 1fr); }
   .builder-review { padding: 14px; }
 }
 /* Below 560 px the three actions are 46 px icons (title + the hidden label name them); wider phones keep the words. */
@@ -343,6 +343,8 @@
 .bld-reason > summary { display: flex; align-items: center; min-height: 44px; padding: 0 12px; cursor: pointer; color: rgb(var(--muted)); font-weight: 700; }
 .bld-reason > summary::marker { color: rgb(var(--accent)); }
 .bld-reason > p { padding: 0 12px 10px; color: rgb(var(--muted)); }
+/* A leaving card (listMotion.ts) is a copy: its rise must not start again. */
+[data-picker] > ul > li.cv-ghost { animation: none; }
 [data-picker] > ul > li { transition: transform var(--motion-base) cubic-bezier(.2, .8, .2, 1), box-shadow var(--motion-base); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   [data-picker] > ul > li:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -22px rgb(var(--p-glow) / var(--p-glow-a)); }

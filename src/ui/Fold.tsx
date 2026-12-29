@@ -31,7 +31,10 @@ export function Fold({ open, className, children }: { open: boolean; className?:
     const ms = motionMs(open ? '--motion-slow' : '--motion-base'); // 0 with "reduce motion"
     if (!el || !ms || !el.animate) return done();
     el.setAttribute('data-folding', '');
-    const parent = el.parentElement && getComputedStyle(el.parentElement);
+    // A wrapper with nothing else in it takes the gap of its own parent with it.
+    let box: HTMLElement = el;
+    while (box.parentElement?.childElementCount === 1) box = box.parentElement;
+    const parent = box.parentElement && getComputedStyle(box.parentElement);
     const gap = parent ? parseFloat(parent.rowGap) || 0 : 0;
     const full = el.offsetHeight;
     const shut = { height: '0px', opacity: 0, marginTop: `${-gap}px` };

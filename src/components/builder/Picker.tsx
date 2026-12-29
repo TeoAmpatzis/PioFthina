@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ListMotion } from '../catalogue/listMotion';
 import { Check, Loader2, Search } from 'lucide-react';
 import type { AutoFile, BaseListing, CaseListing, Category, CpuListing, FanListing, StorageListing } from '../../types';
 import { CATEGORIES } from '../../lib/categories';
@@ -167,6 +168,7 @@ export default function Picker({ slot, state, auto = null, lang, line = slot, on
   const filterKey = JSON.stringify([query, sort, onlyCompatible, verifiedOnly, withinBudget, sizes, fanType, picked]);
   const [paged, setPaged] = useState({ key: filterKey, page: 1 });
   const cardsTop = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   // CPUs are paged by card (one chip, its versions inside), not by version.
   const cpuGroups = useMemo(() => (slot === 'cpu' ? cpuCards(shown.map((r) => r.m) as Model<CpuListing>[]) : null), [slot, shown]);
   const cardCount = cpuGroups ? cpuGroups.length : shown.length;
@@ -211,7 +213,9 @@ export default function Picker({ slot, state, auto = null, lang, line = slot, on
   );
 
   return (
-    <div className="flex flex-col gap-3" data-picker={line}>
+    <div ref={root} className="flex flex-col gap-3" data-picker={line}>
+      {/* The cards that stay glide, new ones rise, the ones that go fade out as copies (QA M27). */}
+      <ListMotion root={root} rows={shown} page={page} items=":scope > ul > li:not(.cv-ghost)" />
       {state.checkerFailed && <p className="notice-warn p-2.5 text-sm">{t(ENGINE_TEXT.checkerFailed)}</p>}
       <div className="flex items-center gap-2">
         <label className="relative block min-w-0 flex-1">
@@ -288,7 +292,7 @@ export default function Picker({ slot, state, auto = null, lang, line = slot, on
       ) : (
         <>
           <div ref={cardsTop} className="scroll-mt-24" />
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="relative grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {cpuGroups ? cpuGroups.slice(from, from + PAGE).map((group) => (
               <CpuCard key={group.chip} chip={group.chip}>{group.versions.map((m) => renderCard(shown.find((r) => r.m.key === m.key)!))}</CpuCard>
             )) : shown.slice(from, from + PAGE).map(renderCard)}
