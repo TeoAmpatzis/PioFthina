@@ -340,21 +340,31 @@ CHASSIS = {"Lenovo": re.compile(r"(?<![\w-])(1[1-8][A-Z]{3}\d{1,2}[A-Z]?)(?!\w)|
            "HP": re.compile(r"(?<![\w-])(1[3-8]-[A-Za-z]{2})\d{4}[A-Za-z]{2,3}(?!\w)")}
 
 
+# _part_number() also returns these: the name of a processor or graphics chip, which different laptops share.
+CHIP_NAME = re.compile(r"celeron|pentium|athlon|series|^amd|^core[a-z]\d|^x1[ep]\d|core$")
+
+
 def _fill_screens(rows: list[dict], parsed: dict[str, dict]) -> None:
-    """A listing without a screen size takes the one that at least two others of its chassis state, when none states another.
-    The code's own number is not enough ("15" is 15.1, 15.3 or 15.6). A field only: names and addresses stay."""
+    """A listing without a screen size takes the one stated for its part number, else the one that at least two others of its
+    chassis state, when none states another. The code's own number is not enough ("15" is 15.1, 15.3 or 15.6). A field only:
+    names and addresses stay."""
+    def part(r: dict) -> tuple[str, str] | None:
+        code = names.model_key(parsed[r["id"]]["part"] or "")
+        return (parsed[r["id"]]["brand"], code) if code and not CHIP_NAME.search(code) else None
+
     def chassis(r: dict) -> tuple[str, str] | None:
         brand = parsed[r["id"]]["brand"]
         m = CHASSIS[brand].search(r.get("identityTitle") or r["title"]) if brand in CHASSIS else None
         return (brand, m.group(m.lastindex).casefold()) if m else None
 
-    stated: dict[tuple[str, str], list[float]] = defaultdict(list)
-    for r in rows:
-        if parsed[r["id"]]["screenInch"] and (code := chassis(r)):
-            stated[code].append(parsed[r["id"]]["screenInch"])
-    for r in rows:
-        if not parsed[r["id"]]["screenInch"] and (sizes := stated.get(chassis(r))) and len(sizes) > 1 and len(set(sizes)) == 1:
-            r["screenInch"] = sizes[0]
+    for code_of, enough in ((chassis, 2), (part, 1)):  # the part number last: it wins
+        stated: dict[tuple[str, str], list[float]] = defaultdict(list)
+        for r in rows:
+            if parsed[r["id"]]["screenInch"] and (code := code_of(r)):
+                stated[code].append(parsed[r["id"]]["screenInch"])
+        for r in rows:
+            if not parsed[r["id"]]["screenInch"] and (sizes := stated.get(code_of(r))) and len(sizes) >= enough and len(set(sizes)) == 1:
+                r["screenInch"] = sizes[0]
 
 
 # e-shop.gr writes "VIVOBOOK 15.6 INTEL" with no inch mark; only sizes laptops come in, never before a unit.

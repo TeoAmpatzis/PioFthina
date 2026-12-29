@@ -239,6 +239,19 @@ class LabelTests(unittest.TestCase):  # 2026-12-27
         self.assertEqual(sizes(legion.format("", 24), legion.format('15.1" ', 16), legion.format('15.6" ', 32)), [None, 15.1, 15.6])
         self.assertEqual(sizes("Acer Nitro V15 Core 7 240H/16GB/RTX5050", 'Acer Nitro V18 18.5" Core 7 240H/16GB/RTX5050', 'Acer Nitro V18 18.5" Core 7 240H/32GB/RTX5050')[0], None)
 
+    def test_a_missing_screen_size_comes_from_the_same_part_number(self):  # 2026-12-29
+        def sizes(*titles):
+            return [r["screenInch"] for r in settled(*(("skroutz", t) for t in titles))]
+        bare, stated = "Asus TUF A18 FA808UM-S9058 (Ryzen 7-260/16GB/512GB SSD/RTX 5060/FreeDos)", 'Asus TUF A18 FA808UM-S9058 {}" (Ryzen 7-260/16GB/512GB/RTX 5060)'
+        self.assertEqual(sizes(bare, stated.format(18)), [18, 18])  # one shop's word is enough: it is the same laptop
+        self.assertEqual(sizes(bare, stated.format(18), stated.format(16))[0], None)
+        # A field only: the name, so the address, stays without it.
+        self.assertEqual([(r["screenInch"], '18"' in r["chip"]) for r in settled(("skroutz", bare), ("skroutz", stated.format(18).replace("/16GB", "/32GB")))],
+                         [(18, False), (18, True)])
+        # A processor's name is no part number: other laptops have it too.
+        self.assertEqual(sizes("Microsoft Surface 7 Copilot+ Touch (Snapdragon X Plus X1P-64-100/16GB/512GB SSD/Adreno/Windows 11)",
+                               'Microsoft Surface Copilot+ 13" Touch (Snapdragon X Plus X1P-64-100/16GB/512GB SSD/Adreno/Windows 11)')[0], None)
+
     def test_names_keep_the_makers_capitals(self):
         rows = settled(("skroutz", 'ASUS PROART P16 16" (Ryzen AI 9 HX 370/64GB/2TB/RTX 5070 Ti)'), ("eshop", 'LENOVO THINKBOOK G9 16" ULTRA 5 325 16GB 512GB SSD'))
         self.assertEqual([r["chip"] for r in rows], ['Asus ProArt P16 16" Ryzen AI HX 370 64GB 2TB RTX 5070 Ti',
