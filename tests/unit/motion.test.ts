@@ -28,9 +28,24 @@ const code = (src: string) =>
 
 const ALLOWED = /^(none|transform|opacity)\b/;
 
+// The one exception to rule 1 (QA M15, M20): a <details> opening grows its height (::details-content). Listed by
+// selector, so a height or colour transition anywhere else still fails.
+const EXCEPT: { selector: string; props: RegExp }[] = [
+  { selector: ':is(.product-spec-group, .bld-passes, .bld-power__more, .builder-purchase)::details-content', props: /^(none|transform|opacity|block-size|content-visibility)\b/ },
+];
+
+/** The source without the rules listed in EXCEPT, when all they transition is what the list allows. */
+const withoutExcepted = (css: string) =>
+  css.replace(/([^{};]+)\{([^{}]*)\}/g, (rule, selector: string, body: string) => {
+    const found = EXCEPT.find((x) => x.selector === selector.trim());
+    if (!found) return rule;
+    const props = [...body.matchAll(/(?<![\w-])transition(?:-property)?\s*:\s*([^;}]+)/g)].flatMap((m) => m[1].split(',').map((s) => s.trim()));
+    return props.every((x) => found.props.test(x)) ? '' : rule;
+  });
+
 function problems(src: string): string[] {
   const out: string[] = [];
-  const c = code(src);
+  const c = withoutExcepted(code(src));
   // Utility classes (in class strings and @apply): transition, transition-colors/-all/-shadow.
   for (const m of c.matchAll(/(?<![\w-])transition(-colors|-all|-shadow)?(?![\w-]|\s*:)/g)) out.push(m[0]);
   // CSS declarations.
@@ -59,5 +74,7 @@ describe('motion: only transform and opacity animate (plan A4 rule 1)', () => {
     expect(problems('* { transition: none !important; }')).toEqual([]);
     expect(problems('className="transition-transform duration-[var(--motion-fast)]"')).toEqual([]);
     expect(problems('/* every transition off */')).toEqual([]);
+    expect(problems('.x::details-content { transition: block-size 200ms; }')).toHaveLength(1);
+    expect(problems(':is(.product-spec-group, .bld-passes, .bld-power__more, .builder-purchase)::details-content { transition: color 1s; }')).toHaveLength(1);
   });
 });

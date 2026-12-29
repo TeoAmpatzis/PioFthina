@@ -14,6 +14,7 @@ import { contradictsMark, medianSummary } from '../../lib/priceSummary';
 import { SOURCES } from '../../lib/sources';
 import type { BaseListing, Category, ModelEntry } from '../../types';
 import { DEAL_NAME } from '../../ui/dealStrings';
+import { Fold } from '../../ui/Fold';
 import { sellerLine } from '../../ui/PriceCell';
 
 type Pair = { el: string; en: string };
@@ -200,11 +201,11 @@ export function Faq({ cat, entry }: { cat: Category; entry: ModelEntry }) {
                   <Plus className="size-4" />
                 </span>
               </button>
-              {on && (
-                <p id={`${id}-${i}`} className="product-faq-a ui-enter-fade">
+              <Fold open={on}>
+                <p id={`${id}-${i}`} className="product-faq-a">
                   {tr(lang, a)}
                 </p>
-              )}
+              </Fold>
             </div>
           );
         })}

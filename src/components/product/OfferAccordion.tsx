@@ -20,6 +20,7 @@ import { DIRECT_SHOPS, SOURCES } from '../../lib/sources';
 import { shortTitles, titleOptions } from '../../lib/titles';
 import { useMedia } from '../../lib/useMedia';
 import type { BaseListing, Category, Latest, PsuListing } from '../../types';
+import { Fold } from '../../ui/Fold';
 import { isStale } from '../../ui/PriceCell';
 import { SwitchRow } from '../../ui/SwitchRow';
 import { seeOn } from '../../ui/sourceStrings';
@@ -182,7 +183,8 @@ export function OfferGroups({
                   <ChevronDown className="product-chev" aria-hidden="true" />
                 </button>
               )}
-              {isOpen && (
+              <Fold open={isOpen}>
+                {isOpen && (
                 <ul id={panel} className="product-olist">
                   {rows.map((l, j) => {
                     const t = offerTotal(l);
@@ -243,7 +245,8 @@ export function OfferGroups({
                     </li>
                   )}
                 </ul>
-              )}
+                )}
+              </Fold>
             </div>
           );
         })}

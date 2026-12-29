@@ -34,7 +34,7 @@ const record = () => {
 };
 
 /** Runs `act`, then waits for motion on `target` (a selector: the element or an ancestor; 'view' = a page cross-fade). */
-async function moves(page: Page, target: string, act: () => Promise<unknown>) {
+async function moves(page: Page, target: string, act: () => Promise<unknown>, starts = 100) {
   await page.evaluate(() => ((window as unknown as W).__motion = []));
   await act();
   const found = () =>
@@ -46,7 +46,7 @@ async function moves(page: Page, target: string, act: () => Promise<unknown>) {
     }, target);
   await expect.poll(async () => (await found()).length, { message: `${target} moves` }).toBeGreaterThan(0);
   const all = await found();
-  expect(Math.min(...all.map((r) => r.after)), `${target} starts`).toBeLessThan(100);
+  expect(Math.min(...all.map((r) => r.after)), `${target} starts`).toBeLessThan(starts);
   expect(Math.max(...all.map((r) => r.ms)), `${target} lasts`).toBeLessThanOrEqual(400);
 }
 
@@ -59,7 +59,41 @@ async function still(page: Page, target: string, act: () => Promise<unknown>) {
   expect(n, `${target} stays still`).toBe(0);
 }
 
+/**
+ * A native <details> (Chromium sends no transition events for ::details-content): its height passes through values
+ * between the start and the end. With «reduce motion» it jumps.
+ */
+async function rolls(page: Page, sel: string, check: Check) {
+  const target = page.locator(sel).first();
+  await target.locator('summary').first().scrollIntoViewIfNeeded();
+  await target.evaluate((el) => {
+    const seen = [el.getBoundingClientRect().height];
+    (window as unknown as { __heights: number[] }).__heights = seen;
+    const from = performance.now();
+    const tick = () => {
+      seen.push(el.getBoundingClientRect().height);
+      if (performance.now() - from < 2000) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await target.locator('summary').first().click();
+  await page.waitForTimeout(600);
+  const h = await page.evaluate(() => (window as unknown as { __heights: number[] }).__heights);
+  const between = h.filter((x) => Math.abs(x - h[0]) > 2 && Math.abs(x - h[h.length - 1]) > 2).length;
+  expect(Math.abs(h[h.length - 1] - h[0]), `${sel} opened or closed`).toBeGreaterThan(10);
+  if (check === moves) expect(between, `${sel} rolls`).toBeGreaterThan(0);
+  else expect(between, `${sel} jumps`).toBe(0);
+}
+
 type Check = typeof moves;
+/** Gaming, 1.200 € on the start screen, then «Build it for me»: the part list with its checks and cards. */
+const autoBuild = async (page: Page) => {
+  await page.goto('/builder');
+  await page.locator('.bld-use').first().click();
+  await page.locator('#budget').fill('1200');
+  await page.locator('.bld-act--cta').click();
+  await page.locator('.bld-passes summary').waitFor({ timeout: 30_000 });
+};
 const rows = '[data-product-key]';
 const open = async (page: Page, url: string, ready: string) => {
   await page.goto(url);
@@ -74,6 +108,48 @@ const CASES: Record<string, (page: Page, check: Check) => Promise<void>> = {
   'M6 cards to table': async (page, check) => {
     await open(page, '/gpu', rows);
     await check(page, '.catalogue-results', () => page.locator('.cv-view [role=radio]').nth(1).click());
+  },
+  'M9 see more filter values': async (page, check) => {
+    await open(page, '/gpu', rows);
+    const more = page.locator('.catalogue-sidebar .cv-sec__body:not([hidden]) .cv-more').first();
+    await check(page, '.cv-fold', () => more.click());
+    await check(page, '.cv-fold', () => more.click());
+  },
+  'M15 a version of offers opens and closes': async (page, check) => {
+    await open(page, '/gpu', rows);
+    await page.locator('a[data-product-link]').first().click();
+    const row = page.locator('.product-grow[aria-expanded="false"]').first();
+    await row.waitFor({ timeout: 20_000 });
+    const panel = await page.locator('.product-group button.product-grow').evaluateAll((all) => all.findIndex((b) => b.getAttribute('aria-expanded') === 'false'));
+    const button = page.locator('.product-group button.product-grow').nth(panel);
+    await check(page, '.ui-fold', () => button.click());
+    await check(page, '.ui-fold', () => button.click());
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.product-group button.product-grow[aria-expanded="false"] + .ui-fold')).toHaveCount(0);
+  },
+  'M15 a spec group closes': async (page, check) => {
+    await open(page, '/gpu', rows);
+    await page.locator('a[data-product-link]').first().click();
+    await page.locator('.product-spec-group summary').first().waitFor({ timeout: 20_000 });
+    await rolls(page, '.product-spec-group', check);
+  },
+  'M16 a question opens and closes': async (page, check) => {
+    await open(page, '/gpu', rows);
+    await page.locator('a[data-product-link]').first().click();
+    const q = page.locator('.product-faq-item button').nth(1);
+    await q.waitFor({ timeout: 20_000 });
+    await q.scrollIntoViewIfNeeded();
+    await check(page, '.product-faq', () => q.click());
+    await check(page, '.product-faq', () => q.click());
+    await expect(page.locator('.product-faq-a')).toHaveCount(1);
+  },
+  'M20 builder details and the resolution': async (page, check) => {
+    await autoBuild(page);
+    for (const sel of ['.bld-power__more', '.builder-purchase', '.bld-passes']) await rolls(page, sel, check);
+    const res = page.locator('[data-tier-card] .bld-seg__opt[aria-pressed="false"]').first();
+    await res.scrollIntoViewIfNeeded();
+    // The click rebuilds the three builds first, so the fade starts that much later than elsewhere.
+    await check(page, '[data-tier-card] ul', () => res.click(), 250);
   },
   'M7 page 2': async (page, check) => {
     await open(page, '/gpu', rows);

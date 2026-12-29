@@ -1138,6 +1138,45 @@
   }
 }
 
+/* Content that replaces other content in place (a tab, a range, a menu group): it fades up from dim, so there is no
+   empty frame (QA M26). Put a `key` on the element so it is mounted again. */
+@layer components {
+  .ui-swap {
+    animation: ui-swap-in var(--motion-base) var(--ease-out);
+  }
+  @keyframes ui-swap-in {
+    from { opacity: 0.2; }
+  }
+  /* A folding block (Fold.tsx): its children's margins stay inside, and it clips while it moves. */
+  .ui-fold {
+    display: flow-root;
+    min-width: 0;
+  }
+  .ui-fold[data-folding] {
+    overflow: clip;
+  }
+}
+
+/* Native <details> (QA M15, M20): the content opens and closes with its height. Chromium has this today; elsewhere it
+   opens at once, as before. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.product-spec-group, .bld-passes, .bld-power__more, .builder-purchase) {
+    interpolate-size: allow-keywords;
+  }
+  :is(.product-spec-group, .bld-passes, .bld-power__more, .builder-purchase)::details-content {
+    block-size: 0;
+    min-height: 0; /* the purchase card is a flex column */
+    overflow-y: clip;
+    opacity: 0;
+    transition: block-size var(--motion-base) var(--ease-lift), opacity var(--motion-base) var(--ease-out), content-visibility var(--motion-base) allow-discrete;
+  }
+  :is(.product-spec-group, .bld-passes, .bld-power__more, .builder-purchase)[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+    transition-duration: var(--motion-slow);
+  }
+}
+
 /* Language switches never animate (plan A4 rule 3): for one frame nothing transitions, so
    colour transitions anywhere on the page (v1's included) don't all run at once (O-02). */
 html[data-switching] *,

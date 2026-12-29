@@ -154,6 +154,27 @@
     display: block;
   }
 }
+/* «See N more» / «Fewer» (QA M9): each folded row grows from nothing and shrinks back; a browser without
+   interpolate-size shows and hides them at once, as before. */
+@media (prefers-reduced-motion: no-preference) {
+  .cv-fold {
+    interpolate-size: allow-keywords;
+    block-size: auto;
+    overflow-y: clip;
+    transition: block-size var(--motion-slow) var(--ease-lift), opacity var(--motion-slow) var(--ease-out), display var(--motion-slow) allow-discrete;
+  }
+  .cv-fold[hidden] {
+    block-size: 0;
+    opacity: 0;
+    transition-duration: var(--motion-base);
+  }
+  @starting-style {
+    .cv-fold:not([hidden]) {
+      block-size: 0;
+      opacity: 0;
+    }
+  }
+}
 /* List motion (listMotion.ts): a leaving row is an absolute copy inside its old container. */
 .catalogue-results,
 .catalogue-rows,

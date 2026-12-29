@@ -31,7 +31,7 @@ export default function TierCard({ state, lang }: { state: BuilderState; lang: L
           ))}
         </div>
       </div>
-      <ul className="flex flex-col gap-2 text-[15px]">
+      <ul key={res} className="ui-swap flex flex-col gap-2 text-[15px]">
         {!card && wait('gpu') && <li className="ui-skeleton min-h-6" />}
         {!cpu && wait('cpu') && <li className="ui-skeleton min-h-6" />}
         {card && (

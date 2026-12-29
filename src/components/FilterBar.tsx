@@ -102,7 +102,7 @@ function More({ rows, label, less, search }: { rows: { id: string; name: string;
         </div>
       )}
       {rows.map((r) => (
-        <div key={r.id} hidden={q ? !fold(r.name).includes(q) : r.folded && !all}>
+        <div key={r.id} className={r.folded ? 'cv-fold' : undefined} hidden={q ? !fold(r.name).includes(q) : r.folded && !all}>
           {r.node}
         </div>
       ))}
