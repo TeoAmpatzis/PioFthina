@@ -98,6 +98,7 @@ for (const size of SIZES) {
       await page.goBack();
       await expect(title(page)).toHaveText(BUDGET_Q);
       await expect(page.getByRole('radio', { name: 'έως 1.300 €', exact: true })).toBeChecked();
+      await expect(page.getByLabel('Άλλο ποσό')).toHaveValue('1300'); // the field shows the chosen amount
     });
 
     test('(δ) 300 € is not enough: the minimum, what to leave out, and «Δες με N €» shows builds within it', async ({ page }) => {

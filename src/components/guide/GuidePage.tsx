@@ -746,8 +746,7 @@ function Budget({
   panel: ReactNode;
 }) {
   const t = (x: Text) => tr(lang, x);
-  const preset = presets.includes(a.budget ?? 0);
-  const [text, setText] = useState(a.budget && !preset ? String(a.budget) : '');
+  const [text, setText] = useState(a.budget ? String(a.budget) : '') // the field shows what applies, tile or typed;
   const field = useRef<HTMLInputElement>(null);
   return (
     <div className="guide-budget">
@@ -760,7 +759,7 @@ function Budget({
                 name="gbudget"
                 checked={a.budget === b}
                 onChange={() => {
-                  setText('');
+                  setText(String(b));
                   onChange(b);
                 }}
                 className="guide-tile__input"
@@ -770,7 +769,7 @@ function Budget({
           ))}
         </div>
         {/* Not a radio: it only moves to the free amount, so it stays outside the group. */}
-        <button type="button" data-guide-option onClick={() => field.current?.focus()} className="ui-gt guide-btile">
+        <button type="button" data-guide-option onClick={() => { setText(''); onChange(undefined); field.current?.focus(); }} className="ui-gt guide-btile">
           <strong className="disp num">{formatWhole(presets[presets.length - 1], lang)} +</strong>
         </button>
       </div>
@@ -786,7 +785,7 @@ function Budget({
               setText(e.target.value);
               onChange(parseBudget(e.target.value) ?? undefined);
             }}
-            placeholder={presets[1].toLocaleString(lang === 'el' ? 'el-GR' : 'en-GB')}
+            placeholder={`${lang === 'el' ? 'π.χ.' : 'e.g.'} ${formatWhole(Math.round((presets[1] + presets[2]) / 20) * 10, lang).replace(/\s*€\s*/, '')}`}
             className={`ui-field tabular-nums ${lang === 'en' ? 'pl-8' : 'pr-8'}`}
           />
           <span className={`pointer-events-none absolute ${lang === 'en' ? 'left-3' : 'right-3'} top-1/2 -translate-y-1/2 text-sm text-muted`}>€</span>
