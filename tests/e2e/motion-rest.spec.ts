@@ -212,6 +212,56 @@ const CASES: Record<string, (page: Page, check: Check) => Promise<void>> = {
     await tab.scrollIntoViewIfNeeded();
     await check(page, '.home-deals', () => tab.click());
   },
+  'M23 compare: only differences, a column goes': async (page, check) => {
+    await open(page, '/gpu', rows);
+    for (let i = 0; i < 3; i++) await page.locator('[data-compare-ref]').nth(i).click();
+    await page.locator('[data-compare-open]').click();
+    const table = page.locator('[data-compare-table]');
+    await expect(table).toHaveAttribute('data-n', '3', { timeout: 20_000 });
+    await page.waitForTimeout(600);
+    await check(page, '[data-compare-table]', () => page.getByRole('button', { name: /διαφορές/ }).or(page.getByRole('switch', { name: /διαφορές/ })).first().click());
+    await check(page, '[data-compare-table]', () => page.locator('.cmp-x').first().click());
+  },
+  'M24 the list tabs': async (page, check) => {
+    await open(page, '/gpu', rows);
+    await page.locator('a[data-product-link]').first().click();
+    await page.locator('.product-heart button').click({ timeout: 20_000 });
+    await page.goto('/list');
+    const tab = page.locator('.list-tabs button').nth(1);
+    await tab.waitFor({ timeout: 20_000 });
+    await check(page, '.list-main', () => tab.click());
+  },
+  'M25 suggestions while typing': async (page, check) => {
+    await open(page, '/gpu', rows);
+    const box = page.locator('.shell-header [role="combobox"]');
+    await box.fill('rtx');
+    await page.locator('[role="option"]').first().waitFor({ timeout: 20_000 });
+    await page.waitForTimeout(400);
+    await check(page, '[role="listbox"]', () => box.fill('rx'));
+  },
+  'M26 deals filters fade without a gap': async (page, check) => {
+    await open(page, '/deals', '.deals-grid .deals-name');
+    await check(page, '.deals-grid', () => page.locator('.deals-seg button').nth(1).click());
+  },
+  'M30 «Add to build» grows the check section': async (page, check) => {
+    // A part other than a card: a card is picked on an offer, not from the header.
+    await open(page, '/cpu', rows);
+    await page.locator('a[data-product-link]').first().click();
+    const add = page.locator('[data-fit-header="add"]');
+    await add.waitFor({ timeout: 20_000 });
+    await page.waitForTimeout(1500); // the check's chunk
+    await check(page, '.ui-fold', () => add.click());
+  },
+  'M31 the heart pops on and off': async (page, check) => {
+    await open(page, '/gpu', rows);
+    await page.locator('a[data-product-link]').first().click();
+    const heart = page.locator('.product-heart button');
+    await heart.waitFor({ timeout: 20_000 });
+    await check(page, '.product-heart', () => heart.click());
+    await page.waitForTimeout(400);
+    await check(page, '.product-heart', () => heart.click());
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+  },
   'M7 page 2': async (page, check) => {
     await open(page, '/gpu', rows);
     await check(page, '.catalogue-results', () => page.locator('.cv-pager__step').last().click());

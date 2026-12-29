@@ -18,6 +18,7 @@ import type { ModelEntry } from '../../types';
 import { Badge, CompatBadge } from '../../ui/Badge';
 import { Button } from '../../ui/Button';
 import { FIT } from '../../ui/fitStrings';
+import { Fold } from '../../ui/Fold';
 import { PICK } from '../../ui/pickStrings';
 import { plural, UI } from '../../ui/strings';
 import { Action, FIT_TITLE_ID, FitBadge, Findings, InBuild, OFFERS_TITLE_ID, WORD, type FitCtx, type ModelFit } from './fitUi';
@@ -107,7 +108,8 @@ export default function FitRunner({
 }) {
   const fit = useModelFit(slot, entry, builtAt, selection);
   useEffect(() => onFit(fit), [fit, onFit]);
-  return show ? <BuildFitSection fit={fit} slot={slot} add={add} selection={selection} /> : null;
+  // Grows in when the build gets its first part (QA M30); a page opened with a saved build shows it at once.
+  return <Fold open={show}>{show && <BuildFitSection fit={fit} slot={slot} add={add} selection={selection} />}</Fold>;
 }
 
 /** Part 4: the verdict against the saved build and the add / replace button. */

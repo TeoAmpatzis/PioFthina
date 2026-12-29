@@ -4,6 +4,7 @@
 // "lowest price"; equal rows fade («Τόνισε τις διαφορές») or go («Μόνο διαφορές»).
 import { Check, GitCompareArrows, Plus, RotateCw, Scale, Search, Tag, X } from 'lucide-react';
 import { Fragment, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import { useSwapFade } from '../../ui/useSwapFade';
 import type { Res } from '../../engine/data/tiers';
 import { CATEGORIES } from '../../lib/categories';
 import { staleSuggestion } from '../../lib/categoryRules';
@@ -143,6 +144,8 @@ function Body({ cat, refs, shared }: { cat: Category; refs: CompareRef[]; shared
   const groups = Object.keys(saved.groups) as Category[];
   const icon = CATEGORIES[cat].icon;
   const loading = states.some((s) => s.status === 'loading');
+  // Columns and rows that come or go (QA M23): the table fades to its new shape; rows of a real table cannot glide.
+  const table = useSwapFade<HTMLTableElement>(`${only}|${states.map((s) => s.ref.slug).join()}`);
 
   if (changed) return <ErrorState detail={tr(lang, P.changed)} onRetry={() => location.reload()} />;
 
@@ -303,7 +306,7 @@ function Body({ cat, refs, shared }: { cat: Category; refs: CompareRef[]; shared
       {failed}
 
       <div data-compare-scroll className="cmp-wrap">
-        <table className="cmp-table" data-compare-table data-n={states.length}>
+        <table ref={table} className="cmp-table ui-swap" data-compare-table data-n={states.length}>
           <caption className="sr-only">{tr(lang, P.caption)}</caption>
           <thead>
             <tr>

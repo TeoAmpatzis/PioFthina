@@ -21,6 +21,7 @@ import { Breadcrumbs } from '../../ui/nav';
 import { Photo } from '../../ui/Photo';
 import { PriceBlock } from '../../ui/PriceBlock';
 import { PillTabs } from '../../ui/Segmented';
+import { useSwapFade } from '../../ui/useSwapFade';
 import { Sparkline } from '../../ui/Sparkline';
 import { UI } from '../../ui/strings';
 import { useLeave } from '../../ui/useLeave';
@@ -356,6 +357,7 @@ export default function MyListPage() {
   ] as { v: Tab; label: string; n: number }[]).filter((t) => t.v === 'all' || t.n > 0);
   const shownTab: Tab = tabs.some((t) => t.v === tab) ? tab : 'all';
   const show = (t: Tab) => shownTab === 'all' || shownTab === t;
+  const main = useSwapFade<HTMLDivElement>(`${shownTab}|${order}|${onlyFell}`); // another tab or order fades in (QA M24)
 
   return (
     <div className="list-page">
@@ -407,7 +409,7 @@ export default function MyListPage() {
       )}
 
       {empty ? (
-        <section className="list-empty ui-gt" aria-labelledby="list-empty-t">
+        <section className="list-empty ui-gt ui-swap" aria-labelledby="list-empty-t">
           <span className="list-empty-icon" aria-hidden="true"><Heart /></span>
           <h2 id="list-empty-t" className="disp">{tr(lang, LIST.empty)}</h2>
           <p>{tr(lang, PAGE_LIST.emptyText)}</p>
@@ -439,7 +441,7 @@ export default function MyListPage() {
             </div>
           )}
           <div className="list-layout">
-            <div className="list-main">
+            <div ref={main} className="list-main">
               {show('products') && rows.length > 0 && (
                 <section aria-labelledby="list-products-t">
                   <div className="list-sec-head"><h2 id="list-products-t" className="disp">{tr(lang, PAGE_LIST.products)}</h2>{!shared && <span className="list-muted num">{fill(tr(lang, LIST.count), { n: items.length })}</span>}</div>

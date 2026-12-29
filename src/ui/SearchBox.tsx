@@ -278,14 +278,14 @@ export function SearchBox({
                     const isActive = i === active;
                     return (
                       <li
-                        key={o.id}
+                        key={o.kind === 'all' ? o.id : o.href}
                         id={`${listId}-${o.id}`}
                         role="option"
                         aria-selected={isActive}
                         onPointerEnter={() => setActive(i)}
                         onPointerDown={(e) => e.preventDefault()}
                         onClick={() => choose(o)}
-                        className={`tap flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm ${isActive ? 'bg-brand-subtle text-accent' : 'text-fg'}`}
+                        className={`ui-swap tap flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm ${isActive ? 'bg-brand-subtle text-accent' : 'text-fg'}`}
                       >
                         {o.icon && <o.icon className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />}
                         <span className={`min-w-0 flex-1 ${o.kind === 'all' ? 'font-medium text-accent' : 'truncate'}`}>

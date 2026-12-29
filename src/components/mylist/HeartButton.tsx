@@ -4,6 +4,7 @@ import { Heart } from 'lucide-react';
 import { useEffect } from 'react';
 import { fill, tr, useLang, type Text } from '../../lib/i18n';
 import { useMyList } from '../../lib/myList';
+import { motionMs } from '../../ui/useLeave';
 import { showToast } from '../../lib/toast';
 import { preloadToast } from '../../shell/ToastSlot';
 import type { Category } from '../../types';
@@ -30,7 +31,10 @@ export function HeartButton({ cat, slug, price, name, labels }: { cat: Category;
       onPointerDown={() => void preloadToast().catch(() => {})}
       onFocus={() => void preloadToast().catch(() => {})}
       className={labels ? 'ui-btn ui-btn--secondary tap' : `ui-btn ui-btn--ghost ui-btn--icon tap-square h-11 min-h-11 w-11 min-w-11 shrink-0 ${on ? 'text-heart' : ''}`}
-      onClick={() => {
+      onClick={(e) => {
+        // The heart pops both ways, on and off (QA M31).
+        const ms = motionMs('--motion-slow');
+        if (ms) e.currentTarget.querySelector('svg')?.animate?.([{ transform: 'scale(0.6)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: ms, easing: 'ease-out' });
         const saved = items.find((i) => i.cat === cat && i.slug === slug);
         // Removing says so (replacing «Saved to your list»); Undo keeps the item's own date and price.
         if (saved) return showToast({ el: fill(LIST.removed.el, { name }), en: fill(LIST.removed.en, { name }) }, remove(saved));

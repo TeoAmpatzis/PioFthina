@@ -233,7 +233,7 @@ export default function DealsPage() {
       ) : !rows ? (
         <Skeleton />
       ) : !ordered.length ? (
-        <section className="deals-empty" aria-labelledby="deals-empty-t">
+        <section className="deals-empty ui-swap" aria-labelledby="deals-empty-t">
           <div className="deals-empty-main">
             <h2 id="deals-empty-t" className="disp">{tr(lang, DEALS.empty)}</h2>
             <p>{tr(lang, DEALS.emptyText)}</p>
@@ -262,7 +262,7 @@ export default function DealsPage() {
         <>
           <p className="deals-count" aria-live="polite">{countLine}</p>
           <section aria-label={tr(lang, DEALS.crumb)}>
-            <ul key={`${f.cat}|${f.min}|${f.lowOnly}|${f.twoSources}|${f.noPro}|${f.kind}|${f.sort}|${current}`} className={`deals-grid${changed ? ' ui-enter-fade' : ''}`}>{visible.map((r) => <Card key={`${r.cat}/${r.slug}`} row={r} />)}</ul>
+            <ul key={`${f.cat}|${f.min}|${f.lowOnly}|${f.twoSources}|${f.noPro}|${f.kind}|${f.sort}|${current}`} className={`deals-grid${changed ? ' ui-swap' : ''}`}>{visible.map((r) => <Card key={`${r.cat}/${r.slug}`} row={r} />)}</ul>
           </section>
           <PageNav page={current} pages={pages} onPage={goPage} />
         </>
