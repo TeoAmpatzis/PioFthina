@@ -1924,9 +1924,9 @@
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "lengthMm": 157.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 70.91,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-12777183",
@@ -2228,9 +2228,9 @@
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 84.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-203714474",
@@ -2534,9 +2534,9 @@
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "lengthMm": null,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 80.59,
+   "merchant": "Freeender"
   },
   {
    "id": "bestprice:2156840876",
@@ -3351,10 +3351,10 @@
    "memType": "GDDR5",
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "shipping": 0.0,
-   "total": 182.22,
+   "total": 181.97,
    "lengthMm": 195.0,
    "minPsu": 250,
-   "merchant": null
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-102762149",
@@ -3430,7 +3430,7 @@
    "lengthMm": null,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 240.86,
+   "total": 240.93,
    "merchant": "Ovolt"
   },
   {
@@ -6797,7 +6797,7 @@
    "total": 1685.4,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": null
+   "merchant": "OC Tech"
   },
   {
    "id": "bestprice:2159202536",
@@ -7596,7 +7596,7 @@
    "total": 517.05,
    "lengthMm": 182.5,
    "minPsu": 550,
-   "merchant": null
+   "merchant": "Quickshop"
   },
   {
    "id": "skroutz:61786481",
@@ -13602,7 +13602,7 @@
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "drop": 8,
    "shipping": 0.0,
-   "total": 989.79,
+   "total": 989.7,
    "lengthMm": 291.9,
    "minPsu": 650,
    "merchant": "Agorase.Online"
@@ -16290,10 +16290,10 @@
    "memType": "GDDR7",
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "shipping": 0.0,
-   "total": 1712.92,
+   "total": 1712.56,
    "lengthMm": 299.7,
    "minPsu": 300,
-   "merchant": null
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-106640643",
@@ -23227,11 +23227,11 @@
    "partner": "HP",
    "memType": "GDDR7",
    "scrapedAt": "2026-12-29T17:59:42+00:00",
-   "shipping": 0.0,
-   "total": 1541.22,
+   "shipping": 2.5,
+   "total": 1541.28,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": "Techstores"
+   "merchant": "Ovolt"
   },
   {
    "id": "bestprice:2163763119",
@@ -25133,9 +25133,9 @@
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 132.35,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-00894641",
@@ -25398,7 +25398,7 @@
    "memType": "GDDR5",
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "shipping": 0.0,
-   "total": 194.6,
+   "total": 194.91,
    "lengthMm": null,
    "minPsu": 400,
    "merchant": "Techstores"
@@ -25493,10 +25493,10 @@
    "memType": "GDDR5",
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "shipping": 0.0,
-   "total": 192.95,
+   "total": 192.94,
    "lengthMm": null,
    "minPsu": 450,
-   "merchant": null
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "skroutz:69821762",
@@ -25742,10 +25742,10 @@
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "drop": 10,
    "shipping": 0.0,
-   "total": 257.89,
+   "total": 257.96,
    "lengthMm": 155.0,
    "minPsu": 400,
-   "merchant": null
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-12777587",
@@ -25914,9 +25914,9 @@
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "lengthMm": 269.2,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 513.19,
+   "merchant": "OC Tech"
   },
   {
    "id": "bestprice:2158697772",
@@ -26502,7 +26502,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2026-12-29T17:59:42+00:00",
    "shipping": 0.0,
-   "total": 924.9,
+   "total": 929.9,
    "lengthMm": null,
    "minPsu": 550,
    "merchant": "Getters"

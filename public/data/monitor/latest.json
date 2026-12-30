@@ -307,9 +307,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 741.0,
+   "merchant": "t-Support"
   },
   {
    "id": "shopflix:SF-106045270",
@@ -522,9 +522,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 239.5,
+   "merchant": "t-Support"
   },
   {
    "id": "skroutz:58723161",
@@ -690,9 +690,9 @@
     "Ενσωματωμένα Ηχεία"
    ],
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 255.0,
+   "merchant": "t-Support"
   },
   {
    "id": "skroutz:42893761",
@@ -1044,9 +1044,9 @@
     "Ενσωματωμένα Ηχεία"
    ],
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 449.0,
+   "merchant": "t-Support"
   },
   {
    "id": "skroutz:54207568",
@@ -1132,9 +1132,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 493.5,
+   "merchant": "t-Support"
   },
   {
    "id": "skroutz:54207792",
@@ -1369,9 +1369,9 @@
     "Ενσωματωμένα Ηχεία"
    ],
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 770.06,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2159832897",
@@ -1787,9 +1787,9 @@
     "USB Hub"
    ],
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 517.0,
+   "merchant": "t-Support"
   },
   {
    "id": "shopflix:SF-14946004",
@@ -1896,9 +1896,9 @@
     "Touchscreen"
    ],
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 624.0,
+   "merchant": "t-Support"
   },
   {
    "id": "shopflix:SF-105947530",
@@ -2445,9 +2445,9 @@
     "Ενσωματωμένα Ηχεία"
    ],
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 496.0,
+   "merchant": "t-Support"
   },
   {
    "id": "skroutz:53029172",
@@ -28556,9 +28556,9 @@
    "revision": null,
    "scrapedAt": "2026-12-29T16:44:17+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 26.0,
+   "total": 157.26,
+   "merchant": "MobileHub",
    "gtin": "4711474645708",
    "pgSize": 27.0,
    "pgWidth": 2560,
@@ -30235,9 +30235,9 @@
    "revision": null,
    "scrapedAt": "2026-12-29T16:44:17+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 0.0,
+   "total": 125.0,
+   "merchant": "Adaptoras",
    "gtin": "6920233488885",
    "pgSize": 15.6,
    "pgWidth": 1920,
@@ -30423,9 +30423,9 @@
    "revision": null,
    "scrapedAt": "2026-12-29T16:44:17+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 3.0,
+   "total": 107.15,
+   "merchant": "CosmoMarket",
    "gtin": "6920233416987",
    "pgSize": 16.0,
    "pgWidth": 1920,
@@ -30616,9 +30616,9 @@
    "revision": null,
    "scrapedAt": "2026-12-29T16:44:17+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 0.0,
+   "total": 146.3,
+   "merchant": "Adaptoras",
    "gtin": "6920233416000",
    "pgSize": 16.0,
    "pgWidth": 2560,
@@ -30701,9 +30701,9 @@
    "revision": null,
    "scrapedAt": "2026-12-29T16:44:17+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 0.0,
+   "total": 148.1,
+   "merchant": "Adaptoras",
    "gtin": "6920233401402",
    "pgSize": 18.5,
    "pgWidth": 1920,
@@ -35963,9 +35963,9 @@
    "revision": null,
    "scrapedAt": "2026-12-29T16:44:17+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 3.0,
+   "total": 175.0,
+   "merchant": "Public",
    "gtin": "6975114120248",
    "pgSize": 16.1,
    "pgWidth": 2560,
@@ -44217,9 +44217,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 35.0,
+   "total": 859.03,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:70528558",
@@ -45789,9 +45789,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1149.0,
+   "merchant": "Plaisio"
   },
   {
    "id": "plaisio:5315255",
@@ -95301,9 +95301,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.99,
+   "total": 129.98,
+   "merchant": "Κωτσόβολος"
   },
   {
    "id": "eshop:PER.299959",
@@ -95541,9 +95541,9 @@
    "revision": null,
    "scrapedAt": "2026-12-29T16:44:17+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 9.92,
+   "total": 144.88,
+   "merchant": "ThinkScreen",
    "gtin": "4719331854324",
    "pgSize": 27.0,
    "pgWidth": 1920,
@@ -138989,9 +138989,9 @@
    "pgPanel": "VA",
    "pgHdr": true,
    "pgCurved": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 26.0,
+   "total": 263.96,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-203714315",
@@ -140427,9 +140427,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 8.2,
+   "total": 374.91,
+   "merchant": "e-Gate"
   },
   {
    "id": "bestprice:2163498189",
@@ -141625,9 +141625,9 @@
     "FreeSync"
    ],
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 35.0,
+   "total": 407.57,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:70875277",

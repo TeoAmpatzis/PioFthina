@@ -1650,9 +1650,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": null,
-   "shipping": 3.5,
-   "total": 93.96,
-   "merchant": "Laptop.bg"
+   "shipping": 5.5,
+   "total": 78.69,
+   "merchant": null
   },
   {
    "id": "skroutz:65782263",
@@ -6249,9 +6249,9 @@
    "bays35": 2,
    "bays25": 4,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 43.56,
+   "merchant": "E-gate"
   },
   {
    "id": "skroutz:36303256",
@@ -9141,9 +9141,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 65.5,
+   "merchant": "Tetrabyte"
   },
   {
    "id": "bestprice:2165482687",
@@ -9331,7 +9331,7 @@
    "bays25": 3,
    "usbCFront": true,
    "shipping": 3.5,
-   "total": 79.83,
+   "total": 79.58,
    "merchant": null
   },
   {
@@ -16021,9 +16021,9 @@
    "bays35": null,
    "bays25": null,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 135.18,
+   "merchant": "evomag"
   },
   {
    "id": "skroutz:56765539",
@@ -16713,9 +16713,9 @@
    "bays35": null,
    "bays25": null,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 107.73,
+   "merchant": "Vexio"
   },
   {
    "id": "skroutz:57633991",
@@ -21618,9 +21618,9 @@
    "bays35": 1,
    "bays25": 1,
    "usbCFront": null,
-   "shipping": 4.5,
-   "total": 52.6,
-   "merchant": "The Console Club"
+   "shipping": 22.0,
+   "total": 57.42,
+   "merchant": "MS Electronics"
   },
   {
    "id": "skroutz:46885526",
@@ -28830,9 +28830,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 61.85,
+   "merchant": "Smart PC"
   },
   {
    "id": "skroutz:64222373",
@@ -32620,8 +32620,8 @@
    "scrapedAt": "2026-12-29T18:02:47+00:00",
    "fansIncluded": null,
    "hasFans": null,
-   "shipping": 0.0,
-   "total": 188.73,
+   "shipping": 10.0,
+   "total": 198.73,
    "gpuMaxMm": 400.0,
    "coolerMaxMm": 163.0,
    "fanSlots": 4,
@@ -32629,7 +32629,7 @@
    "bays35": 4,
    "bays25": 4,
    "usbCFront": true,
-   "merchant": null
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-105703685",
@@ -40314,9 +40314,9 @@
    "bays35": 2,
    "bays25": 6,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 66.46,
+   "merchant": "Gplay"
   },
   {
    "id": "skroutz:63390795",
@@ -43124,7 +43124,7 @@
    "bays35": 2,
    "bays25": 3,
    "usbCFront": true,
-   "merchant": null
+   "merchant": "Ca-Microland"
   },
   {
    "id": "shopflix:SF-200082641",
@@ -53392,9 +53392,9 @@
    "bays35": 2,
    "bays25": 3,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 63.0,
+   "merchant": "Techsupport"
   },
   {
    "id": "bestprice:2163086455",
@@ -55608,9 +55608,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 53.5,
+   "merchant": "Intecs"
   },
   {
    "id": "shopflix:SF-200973050",
@@ -58568,9 +58568,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 66.4,
+   "merchant": "The Rabbit"
   },
   {
    "id": "bestprice:2159231859",
@@ -60545,9 +60545,9 @@
    "bays35": 1,
    "bays25": 3,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 40.5,
+   "merchant": "Restjewellery"
   },
   {
    "id": "bestprice:2157730722",
@@ -63093,9 +63093,9 @@
    "bays35": 2,
    "bays25": 1,
    "usbCFront": true,
-   "shipping": 5.5,
-   "total": 90.69,
-   "merchant": "ForIT"
+   "shipping": 3.5,
+   "total": 97.69,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-202597843",
@@ -63286,7 +63286,7 @@
    "bays25": 1,
    "usbCFront": true,
    "shipping": 5.5,
-   "total": 101.85,
+   "total": 101.96,
    "merchant": null
   },
   {
@@ -64727,9 +64727,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.5,
+   "total": 32.59,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2162782291",
@@ -64781,9 +64781,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.5,
+   "total": 27.47,
+   "merchant": "Cosmo-market"
   },
   {
    "id": "bestprice:2162782290",
@@ -74142,9 +74142,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 65.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-202394857",
@@ -81999,7 +81999,7 @@
    "bays35": 6,
    "bays25": 2,
    "usbCFront": true,
-   "merchant": null
+   "merchant": "MG Manager"
   },
   {
    "id": "skroutz:37099447",
@@ -94737,9 +94737,9 @@
    "bays35": null,
    "bays25": null,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 90.9,
+   "merchant": "Getters"
   },
   {
    "id": "skroutz:66915003",
@@ -99122,8 +99122,8 @@
    "scrapedAt": "2026-12-29T18:02:47+00:00",
    "fansIncluded": null,
    "hasFans": true,
-   "shipping": 0.0,
-   "total": 180.8,
+   "shipping": 10.0,
+   "total": 190.79,
    "gpuMaxMm": 410.0,
    "coolerMaxMm": 195.0,
    "fanSlots": 5,
@@ -110140,9 +110140,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": null,
-   "shipping": 3.5,
-   "total": 55.0,
-   "merchant": "Techsupport"
+   "shipping": 5.5,
+   "total": 58.3,
+   "merchant": "Computer-data"
   },
   {
    "id": "shopflix:SF-18337940",
@@ -115054,9 +115054,9 @@
    "bays35": null,
    "bays25": null,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 53.99,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-203411966",
@@ -115108,9 +115108,9 @@
    "bays35": null,
    "bays25": null,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 45.96,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-203421841",
@@ -129457,7 +129457,7 @@
    "usbCFront": true,
    "shipping": 13.0,
    "total": 76.5,
-   "merchant": "Msystems"
+   "merchant": "Gaming Parts"
   },
   {
    "id": "skroutz:61572979",
@@ -134494,9 +134494,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 143.9,
+   "merchant": "Getters"
   },
   {
    "id": "skroutz:54836494",
@@ -141014,9 +141014,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 66.46,
+   "merchant": "Gplay"
   },
   {
    "id": "skroutz:60760369",
@@ -142596,9 +142596,9 @@
    "bays35": 2,
    "bays25": 4,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 142.7,
+   "merchant": "Computer-data"
   },
   {
    "id": "skroutz:55360744",
@@ -146570,7 +146570,7 @@
    "bays35": 1,
    "bays25": 1,
    "usbCFront": true,
-   "merchant": null
+   "merchant": "Visionstudio"
   },
   {
    "id": "bestprice:2165476442",
@@ -150323,9 +150323,9 @@
    "bays35": 1,
    "bays25": 3,
    "usbCFront": false,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 61.94,
+   "merchant": "CompIT"
   },
   {
    "id": "skroutz:59061433",
@@ -157805,9 +157805,9 @@
    "bays35": 1,
    "bays25": 3,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 72.84,
+   "merchant": "Theneworld"
   },
   {
    "id": "bestprice:2157334770",
@@ -158075,9 +158075,9 @@
    "bays35": 3,
    "bays25": 5,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 88.5,
+   "merchant": "Techsupport"
   },
   {
    "id": "shopflix:SF-00894697",
@@ -161086,9 +161086,9 @@
    "bays35": 2,
    "bays25": 2,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 75.09,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-08053464",
@@ -161788,9 +161788,9 @@
    "bays35": 2,
    "bays25": 6,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.5,
+   "total": 60.37,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-17500607",
@@ -191964,8 +191964,8 @@
    "bays25": null,
    "usbCFront": null,
    "shipping": 0.0,
-   "total": 104.67,
-   "merchant": "Dragtek"
+   "total": 107.9,
+   "merchant": "Getters"
   },
   {
    "id": "skroutz:60851376",
@@ -199385,7 +199385,7 @@
    "fansIncluded": null,
    "hasFans": null,
    "shipping": 0.0,
-   "total": 168.93,
+   "total": 168.0,
    "gpuMaxMm": 430.0,
    "coolerMaxMm": 185.0,
    "fanSlots": 8,
@@ -199393,7 +199393,7 @@
    "bays35": 5,
    "bays25": 3,
    "usbCFront": true,
-   "merchant": null
+   "merchant": "Techsupport"
   },
   {
    "id": "bestprice:2159207120",
@@ -199580,9 +199580,9 @@
    "bays35": 7,
    "bays25": 16,
    "usbCFront": true,
-   "shipping": 10.0,
-   "total": 320.61,
-   "merchant": "Visionstudio"
+   "shipping": 0.0,
+   "total": 311.0,
+   "merchant": "Techsupport"
   },
   {
    "id": "skroutz:50857662",
@@ -200120,9 +200120,9 @@
    "bays35": 1,
    "bays25": 2,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 144.42,
+   "merchant": "Best-offer"
   },
   {
    "id": "skroutz:64070581",
@@ -200384,7 +200384,7 @@
    "fansIncluded": null,
    "hasFans": null,
    "shipping": 10.0,
-   "total": 171.96,
+   "total": 173.12,
    "gpuMaxMm": 400.0,
    "coolerMaxMm": 170.0,
    "fanSlots": 8,
@@ -200633,9 +200633,9 @@
    "bays35": 2,
    "bays25": 6,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 161.5,
+   "merchant": "Techsupport"
   },
   {
    "id": "skroutz:56766861",
@@ -200768,9 +200768,9 @@
    "bays35": 2,
    "bays25": 6,
    "usbCFront": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 15.0,
+   "total": 212.52,
+   "merchant": "Visionstudio"
   },
   {
    "id": "skroutz:56764553",
@@ -202125,8 +202125,8 @@
    "bays25": 5,
    "usbCFront": true,
    "shipping": 3.5,
-   "total": 104.96,
-   "merchant": "MG Manager"
+   "total": 108.96,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-105381514",
@@ -202286,9 +202286,9 @@
    "bays35": 2,
    "bays25": 5,
    "usbCFront": true,
-   "shipping": 0.0,
-   "total": 108.7,
-   "merchant": "Techsupport"
+   "shipping": 3.5,
+   "total": 112.3,
+   "merchant": "MG Manager"
   },
   {
    "id": "bestprice:2154998381",
@@ -203114,7 +203114,7 @@
    "fansIncluded": null,
    "hasFans": null,
    "shipping": 0.0,
-   "total": 193.56,
+   "total": 197.0,
    "gpuMaxMm": 430.0,
    "coolerMaxMm": 180.0,
    "fanSlots": 8,
@@ -203122,7 +203122,7 @@
    "bays35": 2,
    "bays25": 8,
    "usbCFront": true,
-   "merchant": null
+   "merchant": "Techsupport"
   },
   {
    "id": "shopflix:SF-100098645",
@@ -203228,9 +203228,9 @@
    "bays35": 3,
    "bays25": 6,
    "usbCFront": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 124.76,
+   "merchant": "PC1"
   },
   {
    "id": "shopflix:SF-04228392",
@@ -203438,7 +203438,7 @@
    "fansIncluded": null,
    "hasFans": null,
    "shipping": 0.0,
-   "total": 177.9,
+   "total": 177.0,
    "gpuMaxMm": 432.0,
    "coolerMaxMm": 185.0,
    "fanSlots": 7,
@@ -203446,7 +203446,7 @@
    "bays35": 7,
    "bays25": 15,
    "usbCFront": true,
-   "merchant": null
+   "merchant": "Techsupport"
   },
   {
    "id": "skroutz:25745466",

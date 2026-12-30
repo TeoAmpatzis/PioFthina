@@ -1671,9 +1671,9 @@
    "cas": 9,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 74.95,
+   "merchant": "T support"
   },
   {
    "id": "bestprice:2154362754",
@@ -2214,9 +2214,9 @@
    "cas": 10,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": 2.5,
-   "total": 64.7,
-   "merchant": "Techhive"
+   "shipping": 3.0,
+   "total": 64.61,
+   "merchant": "My24shop"
   },
   {
    "id": "shopflix:SF-10795774",
@@ -2638,8 +2638,8 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
-   "total": 117.5,
-   "merchant": "Techsupport"
+   "total": 122.0,
+   "merchant": "Shoplando"
   },
   {
    "id": "bestprice:2152829185",
@@ -3598,7 +3598,7 @@
    "formFactor": "Server",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 2.5,
-   "total": 321.28,
+   "total": 320.55,
    "merchant": "Ovolt"
   },
   {
@@ -11379,9 +11379,9 @@
    "cas": 9,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 57.55,
+   "merchant": "OC Tech"
   },
   {
    "id": "bestprice:2153523194",
@@ -14379,9 +14379,9 @@
    "cas": 19,
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 100.2,
+   "merchant": "Techhive"
   },
   {
    "id": "eshop:PER.340972",
@@ -16042,8 +16042,8 @@
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "drop": 15,
    "shipping": 0.0,
-   "total": 297.85,
-   "merchant": null
+   "total": 296.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-09285426",
@@ -17766,9 +17766,9 @@
    "cas": null,
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 109.1,
+   "merchant": "Techhive"
   },
   {
    "id": "bestprice:2156273970",
@@ -18207,9 +18207,9 @@
    "cas": 16,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 125.1,
+   "merchant": "Pcloot"
   },
   {
    "id": "bestprice:2157049867",
@@ -26268,8 +26268,8 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
-   "total": 143.23,
-   "merchant": "Best-offer"
+   "total": 143.5,
+   "merchant": "Techhive"
   },
   {
    "id": "eshop:PER.577668",
@@ -27312,7 +27312,7 @@
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
-   "total": 418.9,
+   "total": 419.9,
    "merchant": "Getters"
   },
   {
@@ -30498,9 +30498,9 @@
    "cas": 18,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 139.38,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "bestprice:2156015504",
@@ -43557,7 +43557,7 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 2.5,
-   "total": 516.03,
+   "total": 516.16,
    "merchant": "Ovolt"
   },
   {
@@ -44477,9 +44477,9 @@
    "cas": 19,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": 2.5,
+   "shipping": 3.0,
    "total": 34.5,
-   "merchant": "Techhive"
+   "merchant": "My24shop"
   },
   {
    "id": "bestprice:2155466273",
@@ -45178,9 +45178,9 @@
    "cas": 22,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": 2.5,
+   "shipping": 3.0,
    "total": 37.6,
-   "merchant": "Techhive"
+   "merchant": "My24shop"
   },
   {
    "id": "shopflix:SF-107112885",
@@ -45518,9 +45518,9 @@
    "cas": 19,
    "formFactor": "Server",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 491.76,
+   "merchant": "Ovolt"
   },
   {
    "id": "skroutz:67046105",
@@ -46740,7 +46740,7 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 2.5,
-   "total": 1251.47,
+   "total": 1248.42,
    "merchant": "Ovolt"
   },
   {
@@ -49107,7 +49107,7 @@
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
    "total": 244.78,
-   "merchant": null
+   "merchant": "TerraShop"
   },
   {
    "id": "shopflix:SF-202313480",
@@ -49586,8 +49586,8 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
-   "total": 132.98,
-   "merchant": "Best-offer"
+   "total": 132.95,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-00034707",
@@ -50486,8 +50486,8 @@
    "cas": 17,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
+   "shipping": 2.5,
+   "total": 78.68,
    "merchant": null
   },
   {
@@ -51986,9 +51986,9 @@
    "cas": 17,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": 2.5,
-   "total": 66.9,
-   "merchant": "Techhive"
+   "shipping": 3.0,
+   "total": 66.55,
+   "merchant": "My24shop"
   },
   {
    "id": "skroutz:38942213",
@@ -55185,9 +55185,9 @@
    "cas": 22,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 66.35,
+   "merchant": "My24shop"
   },
   {
    "id": "bestprice:2156378379",
@@ -56009,7 +56009,7 @@
    "formFactor": "Server",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 2.5,
-   "total": 73.03,
+   "total": 73.04,
    "merchant": "Techstores"
   },
   {
@@ -64571,7 +64571,7 @@
    "formFactor": "Server",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
-   "total": 7056.63,
+   "total": 7057.42,
    "merchant": "evomag"
   },
   {
@@ -66985,9 +66985,9 @@
    "cas": 40,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 319.04,
+   "merchant": "OC Tech"
   },
   {
    "id": "skroutz:32192479",
@@ -77270,7 +77270,7 @@
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
    "total": 517.9,
-   "merchant": null
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-203452488",
@@ -78188,9 +78188,9 @@
    "cas": 40,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 349.9,
+   "merchant": "Msystems"
   },
   {
    "id": "bestprice:2157405211",
@@ -80012,8 +80012,8 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
-   "total": 542.47,
-   "merchant": "Best-offer"
+   "total": 542.4,
+   "merchant": "evomag"
   },
   {
    "id": "shopflix:SF-201273046",
@@ -83028,9 +83028,9 @@
    "cas": 46,
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 597.8,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-103226664",
@@ -91109,9 +91109,9 @@
    "cas": 40,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 625.46,
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-09182353",
@@ -103701,8 +103701,8 @@
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
-   "total": 866.26,
-   "merchant": "evomag"
+   "total": 907.57,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-105216771",
@@ -110916,7 +110916,7 @@
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
    "total": 2989.38,
-   "merchant": null
+   "merchant": "Freeender"
   },
   {
    "id": "bestprice:2160426533",
@@ -112117,8 +112117,8 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
-   "total": 1494.22,
-   "merchant": "Tech-Machine"
+   "total": 1488.42,
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-106006139",
@@ -112878,7 +112878,7 @@
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
-   "total": 1531.62,
+   "total": 1531.79,
    "merchant": "evomag"
   },
   {
@@ -113577,9 +113577,9 @@
    "cas": 40,
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1155.54,
+   "merchant": "Visionstudio"
   },
   {
    "id": "shopflix:SF-105165123",
@@ -121963,9 +121963,9 @@
    "cas": 46,
    "formFactor": "Laptop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 143.09,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-106013876",
@@ -124264,9 +124264,9 @@
    "cas": 46,
    "formFactor": "Server",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
-   "shipping": 0.0,
-   "total": 3093.83,
-   "merchant": "Tech-Machine"
+   "shipping": 3.0,
+   "total": 2939.92,
+   "merchant": "My24shop"
   },
   {
    "id": "shopflix:SF-202909724",
@@ -124405,7 +124405,7 @@
    "formFactor": "Desktop",
    "scrapedAt": "2026-12-29T18:00:53+00:00",
    "shipping": 0.0,
-   "total": 1913.21,
+   "total": 1903.96,
    "merchant": "Wise Choice"
   },
   {
