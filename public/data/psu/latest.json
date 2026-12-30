@@ -329,8 +329,8 @@
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 201.12,
-   "merchant": null
+   "total": 201.05,
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-201029021",
@@ -16682,9 +16682,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 577.73,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-105866855",
@@ -18050,9 +18050,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 993.0,
+   "merchant": "Intecs"
   },
   {
    "id": "eshop:PER.666356",
@@ -18526,7 +18526,7 @@
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 59.71,
+   "total": 59.61,
    "merchant": "Ovolt"
   },
   {
@@ -20008,7 +20008,7 @@
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 43.97,
+   "total": 43.92,
    "merchant": "Globi"
   },
   {
@@ -23164,8 +23164,8 @@
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 60.4,
-   "merchant": "Getters"
+   "total": 62.26,
+   "merchant": "Dwyn"
   },
   {
    "id": "skroutz:58043643",
@@ -24836,9 +24836,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 27.57,
+   "merchant": "Theneworld"
   },
   {
    "id": "eshop:PER.286218",
@@ -26700,9 +26700,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 25.4,
+   "merchant": "Infoworld"
   },
   {
    "id": "skroutz:50946804",
@@ -33334,9 +33334,9 @@
    "formFactor": "SFX",
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 138.9,
+   "merchant": "PriveShop"
   },
   {
    "id": "shopflix:SF-00033704",
@@ -38639,9 +38639,9 @@
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
    "drop": 11,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 41.39,
+   "merchant": "PxlCity"
   },
   {
    "id": "bestprice:2160793914",
@@ -41549,8 +41549,8 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
+   "shipping": 2.5,
+   "total": 58.24,
    "merchant": null
   },
   {
@@ -44100,9 +44100,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 65.34,
+   "merchant": "PxlCity"
   },
   {
    "id": "bestprice:2160785144",
@@ -45145,9 +45145,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 59.0,
+   "merchant": "Vexio"
   },
   {
    "id": "bestprice:2154682491",
@@ -54388,9 +54388,9 @@
    "formFactor": "SFX",
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 115.84,
+   "merchant": "Shop13"
   },
   {
    "id": "shopflix:SF-100433998",
@@ -57584,9 +57584,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 55.53,
+   "merchant": "PxlCity"
   },
   {
    "id": "bestprice:2160537641",
@@ -58441,7 +58441,7 @@
    "scrapedAt": "2026-12-30T08:05:53+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 64.09,
+   "total": 64.02,
    "merchant": "Globi"
   },
   {

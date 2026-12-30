@@ -15790,9 +15790,9 @@
    "colour": "purple",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 18.73,
+   "merchant": "Sykastech"
   },
   {
    "id": "bestprice:2162476031",
@@ -82516,9 +82516,9 @@
    "colour": "blue",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.2,
+   "total": 30.35,
+   "merchant": "Shop13"
   },
   {
    "id": "bestprice:2163721814",
@@ -82953,9 +82953,9 @@
    "colour": "orange",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.2,
+   "total": 32.51,
+   "merchant": "Shop13"
   },
   {
    "id": "shopflix:SF-201463883",
@@ -106216,9 +106216,9 @@
    "colour": "purple-white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 39.33,
+   "merchant": "e-Gate"
   },
   {
    "id": "bestprice:2164432422",
@@ -106854,9 +106854,9 @@
    "colour": "blue",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 58.06,
+   "merchant": "e-Gate"
   },
   {
    "id": "bestprice:2164831703",
@@ -150906,9 +150906,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.42,
+   "total": 27.32,
+   "merchant": "Public"
   },
   {
    "id": "bestprice:2160598255",
@@ -155256,9 +155256,9 @@
    "colour": "magenta",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.2,
+   "total": 13.7,
+   "merchant": "Shop13"
   },
   {
    "id": "bestprice:2160381050",
@@ -160680,9 +160680,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.42,
+   "total": 77.32,
+   "merchant": "Public"
   },
   {
    "id": "bestprice:2162871131",
@@ -199418,9 +199418,9 @@
    "colour": "grey",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.97,
+   "total": 18.87,
+   "merchant": "Save It"
   },
   {
    "id": "shopflix:SF-106517163",
@@ -214386,9 +214386,9 @@
    "colour": "black-green",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.6,
+   "total": 10.56,
+   "merchant": "Buychoice"
   },
   {
    "id": "bestprice:2155231457",
@@ -251048,9 +251048,9 @@
    "colour": "blue",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.3,
+   "total": 21.9,
+   "merchant": "Spott"
   },
   {
    "id": "bestprice:2164896040",
@@ -251281,9 +251281,9 @@
    "colour": "pink",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.3,
+   "total": 21.9,
+   "merchant": "Spott"
   },
   {
    "id": "bestprice:2165308025",
@@ -251858,9 +251858,9 @@
    "colour": "silver",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.3,
+   "total": 17.55,
+   "merchant": "Spott"
   },
   {
    "id": "bestprice:2164348755",
@@ -252158,9 +252158,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.3,
+   "total": 25.25,
+   "merchant": "Spott"
   },
   {
    "id": "bestprice:2165308305",
@@ -289346,9 +289346,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.2,
+   "total": 29.17,
+   "merchant": "Shop13"
   },
   {
    "id": "bestprice:2160145792",
@@ -325162,9 +325162,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.42,
+   "total": 19.41,
+   "merchant": "Public"
   },
   {
    "id": "bestprice:2164492313",
@@ -366657,9 +366657,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.7,
+   "total": 146.9,
+   "merchant": "Globalw"
   },
   {
    "id": "bestprice:2159150465",
@@ -400576,9 +400576,9 @@
    "colour": "pink",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 108.2,
+   "merchant": "Easytechnology"
   },
   {
    "id": "bestprice:2155738137",
@@ -412898,9 +412898,9 @@
    "colour": "purple",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 19.9,
+   "total": 89.9,
+   "merchant": "Thomann"
   },
   {
    "id": "bestprice:2163088741",
@@ -439011,9 +439011,9 @@
    "colour": "blue-white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 10.0,
+   "merchant": "Easytechnology"
   },
   {
    "id": "bestprice:2163870570",
@@ -439116,9 +439116,9 @@
    "colour": "light-blue-white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 10.0,
+   "merchant": "Easytechnology"
   },
   {
    "id": "bestprice:2163870568",
@@ -439256,9 +439256,9 @@
    "colour": "pink-purple",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 10.0,
+   "merchant": "Easytechnology"
   },
   {
    "id": "bestprice:2163870566",
@@ -446643,9 +446643,9 @@
    "colour": "black-red",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 19.9,
+   "merchant": "MobiBus"
   },
   {
    "id": "bestprice:2158204710",
@@ -479652,9 +479652,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 269.99,
+   "merchant": "Plaisio"
   },
   {
    "id": "bestprice:2164832402",
@@ -482575,9 +482575,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.85,
+   "total": 11.85,
+   "merchant": "Digitalfox"
   },
   {
    "id": "skroutz:438866",
@@ -484752,9 +484752,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 71.0,
+   "merchant": "MrCheap"
   },
   {
    "id": "bestprice:2159755746",
@@ -492157,9 +492157,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 179.0,
+   "merchant": "Germanos"
   },
   {
    "id": "bestprice:2165361322",
@@ -499538,9 +499538,9 @@
    "colour": "purple",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 24.0,
+   "merchant": "Easytechnology"
   },
   {
    "id": "bestprice:2155738889",
@@ -501761,9 +501761,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 14.49,
+   "merchant": "Desto"
   },
   {
    "id": "bestprice:2156166757",
@@ -521588,9 +521588,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 24.99,
+   "merchant": "MobiBus"
   },
   {
    "id": "bestprice:2157106005",
@@ -541811,9 +541811,9 @@
    "colour": "green",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 44.0,
+   "merchant": "Easytechnology"
   },
   {
    "id": "bestprice:2156166752",
@@ -547595,9 +547595,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 94.36,
+   "merchant": "Mg Manager"
   },
   {
    "id": "bestprice:2159558311",
@@ -549566,9 +549566,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 20.5,
+   "merchant": "GforGadget"
   },
   {
    "id": "bestprice:2164440014",
@@ -573023,9 +573023,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 15.91,
+   "merchant": "CosmoMarket"
   },
   {
    "id": "skroutz:66225859",
@@ -578520,9 +578520,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 19.5,
+   "merchant": "GforGadget"
   },
   {
    "id": "bestprice:2156819459",
@@ -581624,9 +581624,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 23.5,
+   "merchant": "GforGadget"
   },
   {
    "id": "bestprice:2165391416",
@@ -591337,9 +591337,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 23.23,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2163658412",
@@ -592363,9 +592363,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 37.9,
+   "merchant": "MobiCell"
   },
   {
    "id": "bestprice:2158367738",
@@ -600364,9 +600364,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.4,
+   "total": 23.39,
+   "merchant": "eToy.gr"
   },
   {
    "id": "bestprice:2155739049",
@@ -601805,9 +601805,9 @@
    "colour": "silver",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 21.5,
+   "merchant": "Easytechnology"
   },
   {
    "id": "bestprice:2156166373",
@@ -608968,9 +608968,9 @@
    "colour": "light-blue",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 27.61,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2160621377",
@@ -616230,9 +616230,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 15.8,
+   "merchant": "Praxi"
   },
   {
    "id": "bestprice:2160323184",
@@ -617486,9 +617486,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 14.2,
+   "merchant": "Praxi"
   },
   {
    "id": "bestprice:2162835073",
@@ -619872,9 +619872,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 58.8,
+   "merchant": "Praxi"
   },
   {
    "id": "bestprice:2165267304",
@@ -622231,9 +622231,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 76.5,
+   "merchant": "t-Support"
   },
   {
    "id": "bestprice:2164652827",
@@ -623064,9 +623064,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 30.9,
+   "merchant": "Praxi"
   },
   {
    "id": "bestprice:2164611793",
@@ -624713,9 +624713,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 17.4,
+   "merchant": "Praxi"
   },
   {
    "id": "bestprice:2163506479",
@@ -625712,9 +625712,9 @@
    "colour": "purple",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 21.4,
+   "merchant": "Praxi"
   },
   {
    "id": "bestprice:2160313057",
@@ -626010,9 +626010,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 48.5,
+   "merchant": "Praxi"
   },
   {
    "id": "bestprice:2163047756",
@@ -626211,9 +626211,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.4,
+   "total": 28.7,
+   "merchant": "ClickInside"
   },
   {
    "id": "bestprice:2160134302",
@@ -626511,9 +626511,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 37.3,
+   "merchant": "Praxi"
   },
   {
    "id": "bestprice:2163637771",
@@ -626616,9 +626616,9 @@
    "colour": null,
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 40.53,
+   "merchant": "e-Gate"
   },
   {
    "id": "bestprice:2164296566",
@@ -627490,9 +627490,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 17.8,
+   "merchant": "Praxi"
   },
   {
    "id": "bestprice:2159299714",
@@ -628338,9 +628338,9 @@
    "colour": "white",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 16.6,
+   "merchant": "Praxi"
   },
   {
    "id": "bestprice:2159197639",
@@ -635918,9 +635918,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 67.3,
+   "merchant": "Praxi"
   },
   {
    "id": "shopflix:SF-202334394",
@@ -638284,9 +638284,9 @@
    "colour": "pink",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 176.32,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:64245194",
@@ -640615,9 +640615,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.99,
+   "total": 73.89,
+   "merchant": "Nok-Shop"
   },
   {
    "id": "bestprice:2164052591",
@@ -650827,9 +650827,9 @@
    "colour": "black",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.99,
+   "total": 32.98,
+   "merchant": "Κωτσόβολος"
   },
   {
    "id": "bestprice:2164674549",
@@ -699248,9 +699248,9 @@
    "colour": null,
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 269.0,
+   "merchant": "TechnoSound"
   },
   {
    "id": "bestprice:2164393296",
@@ -864630,9 +864630,9 @@
    "colour": "beige",
    "partNumber": null,
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 68.99,
+   "merchant": "TechnoSound"
   },
   {
    "id": "bestprice:2158821961",
