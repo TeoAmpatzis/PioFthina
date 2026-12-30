@@ -23708,7 +23708,7 @@
    "rgb": false,
    "scrapedAt": "2026-12-30T08:08:57+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "heightMm": 164.0,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -24088,8 +24088,8 @@
    "radiator": null,
    "rgb": false,
    "scrapedAt": "2026-12-30T13:15:02+00:00",
-   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851,LGA2011,LGA2011-3,LGA2066",
+   "heightMm": 164.0,
    "shipping": null,
    "total": null,
    "merchant": null
