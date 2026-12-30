@@ -17390,7 +17390,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-30T20:54:27+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 65,
    "shipping": 0.0,
    "total": 206.17,
    "merchant": "Digital Master"
@@ -17410,7 +17410,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-30T20:54:27+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -17430,7 +17430,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-30T20:54:27+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -17451,8 +17451,8 @@
    "scrapedAt": "2026-12-30T17:21:06+00:00",
    "shipping": 0.0,
    "total": 224.37,
-   "coolerIncluded": null,
-   "tdp": null,
+   "coolerIncluded": false,
+   "tdp": 65,
    "merchant": "Best-offer"
   },
   {
@@ -17470,7 +17470,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-30T20:54:27+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 65,
    "shipping": 0.0,
    "total": 230.65,
    "merchant": "e-shop.gr"
@@ -17490,7 +17490,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-30T20:54:27+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -17510,7 +17510,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-30T20:54:27+00:00",
    "coolerIncluded": null,
-   "tdp": null,
+   "tdp": 65,
    "merchant": null,
    "shipping": 0.0,
    "total": 239.0
@@ -17530,7 +17530,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-30T20:54:27+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -17550,7 +17550,7 @@
    "igpu": true,
    "scrapedAt": "2026-12-30T17:21:06+00:00",
    "coolerIncluded": false,
-   "tdp": null,
+   "tdp": 65,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -22654,7 +22654,7 @@
    "scrapedAt": "2026-12-30T17:21:06+00:00",
    "shipping": 0.0,
    "total": 2784.93,
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 350,
    "merchant": "Best-offer"
   },
