@@ -108902,9 +108902,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 8.84,
+   "merchant": "Aplada"
   },
   {
    "id": "skroutz:55722392",
@@ -109037,9 +109037,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 17.0,
+   "merchant": "Vrepair"
   },
   {
    "id": "shopflix:SF-03555116",
@@ -109172,9 +109172,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.9,
+   "total": 15.9,
+   "merchant": "EasyBuy"
   },
   {
    "id": "skroutz:12064590",
@@ -109340,9 +109340,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.95,
+   "total": 7.85,
+   "merchant": "Booksite"
   },
   {
    "id": "bestprice:2156383544",
@@ -109376,9 +109376,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 8.6,
+   "merchant": "All About Office"
   },
   {
    "id": "shopflix:SF-09519753",
@@ -109479,9 +109479,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.9,
+   "total": 9.39,
+   "merchant": "Lichnaribooks"
   },
   {
    "id": "shopflix:SF-05712422",
@@ -109581,9 +109581,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 19.4,
+   "merchant": "Mythic Vault"
   },
   {
    "id": "shopflix:SF-101918195",
@@ -109716,9 +109716,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 19.4,
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2162774499",
@@ -109752,9 +109752,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 16.77,
+   "merchant": "e-Gate"
   },
   {
    "id": "eshop:PER.270339",
@@ -109857,9 +109857,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.8,
+   "total": 20.79,
+   "merchant": "Nordinary"
   },
   {
    "id": "eshop:PER.270350",
@@ -109962,9 +109962,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 16.77,
+   "merchant": "e-Gate"
   },
   {
    "id": "skroutz:33159144",
@@ -110064,9 +110064,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 20.49,
+   "merchant": "PerfecToys"
   },
   {
    "id": "bestprice:2157207168",
@@ -110100,9 +110100,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 25.76,
+   "merchant": "Lago"
   },
   {
    "id": "skroutz:54727213",
@@ -110304,9 +110304,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.4,
+   "total": 16.87,
+   "merchant": "Techbox"
   },
   {
    "id": "bestprice:2157946979",
@@ -110340,9 +110340,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.5,
+   "total": 17.3,
+   "merchant": "Astrongameclub"
   },
   {
    "id": "skroutz:37913717",
@@ -110709,9 +110709,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.8,
+   "total": 20.79,
+   "merchant": "Nordinary"
   },
   {
    "id": "bestprice:2159765403",
@@ -110745,9 +110745,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 19.39,
+   "merchant": "Super-Toys"
   },
   {
    "id": "bestprice:2159765400",
@@ -110781,9 +110781,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 19.0,
+   "merchant": "TetraByte"
   },
   {
    "id": "bestprice:2159765404",
@@ -110817,9 +110817,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 32.57,
+   "merchant": "3dMall"
   },
   {
    "id": "shopflix:SF-200074060",
@@ -110919,9 +110919,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 23.09,
+   "merchant": "BooksTime"
   },
   {
    "id": "bestprice:2158459136",
@@ -110955,9 +110955,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 41.5,
+   "merchant": "Retro Gaming Club"
   },
   {
    "id": "skroutz:30651622",
@@ -111024,9 +111024,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 40.78,
+   "merchant": "EasyOffers"
   },
   {
    "id": "skroutz:46987606",
@@ -111126,9 +111126,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 72.5,
+   "merchant": "Retro Gaming Club"
   },
   {
    "id": "skroutz:30941250",
@@ -111261,9 +111261,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 21.9,
+   "merchant": "KittyBookStore"
   },
   {
    "id": "shopflix:SF-16408236",
@@ -111330,9 +111330,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 17.9,
+   "merchant": "Ggalaxy"
   },
   {
    "id": "bestprice:2157928942",
@@ -111366,9 +111366,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 17.79,
+   "merchant": "BooksTime"
   },
   {
    "id": "skroutz:37913992",
@@ -111639,9 +111639,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 33.61,
+   "merchant": "4eshop.gr"
   },
   {
    "id": "bestprice:2155758496",
@@ -111675,9 +111675,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.6,
+   "total": 12.8,
+   "merchant": "Buychoice"
   },
   {
    "id": "shopflix:SF-09292454",
@@ -111744,9 +111744,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 15.26,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-106516712",
@@ -111879,9 +111879,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.9,
+   "total": 11.7,
+   "merchant": "Shop-All"
   },
   {
    "id": "skroutz:48414382",
@@ -112014,9 +112014,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 55.66,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:60675131",
@@ -112116,9 +112116,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 34.41,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:56691164",
@@ -112251,9 +112251,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 4.59,
+   "merchant": "4TECH"
   },
   {
    "id": "bestprice:2160270707",
@@ -112287,9 +112287,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 6.43,
+   "merchant": "Xsafe.gr"
   },
   {
    "id": "skroutz:56896839",
@@ -112455,9 +112455,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 4.81,
+   "merchant": "Sykastech"
   },
   {
    "id": "shopflix:SF-104218809",
@@ -112557,9 +112557,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 4.78,
+   "merchant": "Xsafe.gr"
   },
   {
    "id": "shopflix:SF-202544904",
@@ -112659,9 +112659,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 4.69,
+   "merchant": "Tool-Market"
   },
   {
    "id": "skroutz:69481616",
@@ -114147,9 +114147,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.2,
+   "total": 14.76,
+   "merchant": "Shop13"
   },
   {
    "id": "bestprice:2163565427",
@@ -114183,9 +114183,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.2,
+   "total": 25.82,
+   "merchant": "Shop13"
   },
   {
    "id": "shopflix:SF-201032312",
@@ -114318,9 +114318,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.2,
+   "total": 14.76,
+   "merchant": "Shop13"
   },
   {
    "id": "skroutz:58845599",
@@ -114521,9 +114521,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.4,
+   "total": 126.15,
+   "merchant": "Gamestory"
   },
   {
    "id": "bestprice:2165509351",
@@ -114557,9 +114557,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.4,
+   "total": 133.3,
+   "merchant": "Gamestory"
   },
   {
    "id": "bestprice:2165447361",
@@ -114593,9 +114593,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.4,
+   "total": 211.04,
+   "merchant": "Gamestory"
   },
   {
    "id": "bestprice:2165369295",
@@ -114629,9 +114629,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.4,
+   "total": 141.4,
+   "merchant": "Gamestory"
   },
   {
    "id": "shopflix:SF-203515400",
@@ -114797,9 +114797,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 7.98,
+   "merchant": "Jasper"
   },
   {
    "id": "bestprice:2164703954",
@@ -114833,9 +114833,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 21.9,
+   "merchant": "Ggalaxy"
   },
   {
    "id": "bestprice:2165431274",
@@ -115885,9 +115885,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 12.01,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:69649722",
@@ -115987,9 +115987,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 10.08,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:69649723",
@@ -116353,9 +116353,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 11.12,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2162768802",
@@ -116389,9 +116389,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.9,
+   "total": 6.81,
+   "merchant": "NetTop"
   },
   {
    "id": "skroutz:50557460",
@@ -117109,9 +117109,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 56.9,
+   "merchant": "Electrocrete"
   },
   {
    "id": "shopflix:SF-02838263",
@@ -117755,9 +117755,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 89.18,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-02915501",
@@ -117825,9 +117825,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 35.78,
+   "merchant": "4TECH"
   },
   {
    "id": "bestprice:2156133511",
@@ -118203,9 +118203,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 15.0,
+   "total": 47.9,
+   "merchant": "PcLoot"
   },
   {
    "id": "bestprice:2164681325",
@@ -118239,9 +118239,9 @@
    "panel": null,
    "osEdition": null,
    "laptopType": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 35.6,
+   "merchant": "Praxi"
   },
   {
    "id": "shopflix:SF-203149505",
