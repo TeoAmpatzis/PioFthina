@@ -1696,9 +1696,9 @@
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 41.21,
+   "merchant": "Freeender"
   },
   {
    "id": "eshop:PER.608492",
@@ -1848,9 +1848,9 @@
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "lengthMm": 167.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 67.57,
+   "merchant": "JAR Computers"
   },
   {
    "id": "bestprice:2156786159",
@@ -2000,9 +2000,9 @@
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "lengthMm": 235.0,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 71.26,
+   "merchant": "Freeender"
   },
   {
    "id": "bestprice:2155302790",
@@ -2610,9 +2610,9 @@
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 83.07,
+   "merchant": "PIC Computer"
   },
   {
    "id": "eshop:PER.516978",
@@ -2705,9 +2705,9 @@
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 88.9,
+   "merchant": "ForIT"
   },
   {
    "id": "bestprice:2157213716",
@@ -3295,8 +3295,8 @@
    "lengthMm": null,
    "minPsu": 250,
    "shipping": 0.0,
-   "total": 149.47,
-   "merchant": "Vexio"
+   "total": 152.15,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "eshop:PER.607575",
@@ -3392,7 +3392,7 @@
    "total": 177.88,
    "lengthMm": 195.0,
    "minPsu": 250,
-   "merchant": null
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "eshop:PER.607011",
@@ -3487,7 +3487,7 @@
    "lengthMm": null,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 240.93,
+   "total": 242.46,
    "merchant": "Ovolt"
   },
   {
@@ -3562,9 +3562,9 @@
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 306.9,
+   "merchant": "PIC Computer"
   },
   {
    "id": "bestprice:2158245098",
@@ -4094,10 +4094,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "shipping": 0.0,
-   "total": 373.95,
+   "total": 373.72,
    "lengthMm": null,
    "minPsu": 550,
-   "merchant": null
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-13934085",
@@ -6433,9 +6433,9 @@
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "lengthMm": 242.0,
    "minPsu": 600,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 562.13,
+   "merchant": "PIC Computer"
   },
   {
    "id": "shopflix:SF-105325393",
@@ -6699,9 +6699,9 @@
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "lengthMm": 330.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 790.5,
+   "merchant": "PIC Computer"
   },
   {
    "id": "bestprice:2158404529",
@@ -16289,10 +16289,10 @@
    "memType": "GDDR7",
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "shipping": 0.0,
-   "total": 1712.56,
+   "total": 1711.89,
    "lengthMm": 299.7,
    "minPsu": 300,
-   "merchant": "Tech-Machine"
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-106640643",
@@ -22087,10 +22087,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "shipping": 0.0,
-   "total": 618.35,
+   "total": 620.45,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": null
+   "merchant": "Tech-Machine"
   },
   {
    "id": "bestprice:2160156788",
@@ -24141,10 +24141,10 @@
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "drop": 5,
    "shipping": 0.0,
-   "total": 10291.47,
+   "total": 10291.55,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": null
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-201652957",
@@ -24962,9 +24962,9 @@
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 129.14,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "bestprice:2159144780",
@@ -25227,10 +25227,10 @@
    "memType": "GDDR5",
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "shipping": 0.0,
-   "total": 194.91,
+   "total": 192.4,
    "lengthMm": null,
    "minPsu": 400,
-   "merchant": "Techstores"
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-00894642",
@@ -25306,7 +25306,7 @@
    "total": 188.27,
    "lengthMm": null,
    "minPsu": 450,
-   "merchant": null
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "eshop:PER.275697",
@@ -25570,10 +25570,10 @@
    "scrapedAt": "2026-12-31T13:22:59+00:00",
    "drop": 10,
    "shipping": 0.0,
-   "total": 257.96,
+   "total": 257.89,
    "lengthMm": 155.0,
    "minPsu": 400,
-   "merchant": "OC Tech"
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-12777587",
@@ -25687,7 +25687,7 @@
    "total": 1024.9,
    "lengthMm": 260.0,
    "minPsu": 650,
-   "merchant": null
+   "merchant": "Getters"
   },
   {
    "id": "skroutz:33385428",
@@ -25706,7 +25706,7 @@
    "total": 1096.9,
    "lengthMm": 340.0,
    "minPsu": 750,
-   "merchant": null
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-10783101",
@@ -26352,7 +26352,7 @@
    "total": 642.39,
    "lengthMm": 249.0,
    "minPsu": 500,
-   "merchant": null
+   "merchant": "Freeender"
   },
   {
    "id": "eshop:PER.261087",
@@ -28670,7 +28670,7 @@
    "total": 822.41,
    "lengthMm": 288.0,
    "minPsu": 750,
-   "merchant": null
+   "merchant": "OC Tech"
   },
   {
    "id": "skroutz:67649138",
