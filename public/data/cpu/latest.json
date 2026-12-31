@@ -5914,7 +5914,7 @@
    "scrapedAt": "2026-12-30T23:00:34+00:00",
    "shipping": 0.0,
    "total": 261.68,
-   "coolerIncluded": null,
+   "coolerIncluded": true,
    "tdp": 154,
    "merchant": "hardware-hub.gr"
   },
@@ -6916,7 +6916,7 @@
    "scrapedAt": "2026-12-30T23:00:34+00:00",
    "shipping": 0.0,
    "total": 264.44,
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 125,
    "merchant": "EasyOffers"
   },
