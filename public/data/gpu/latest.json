@@ -100,9 +100,9 @@
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "lengthMm": 169.0,
    "minPsu": 450,
-   "shipping": 2.5,
-   "total": 293.66,
-   "merchant": "Ovolt"
+   "shipping": 0.0,
+   "total": 291.98,
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-105510266",
@@ -2572,9 +2572,9 @@
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 80.5,
+   "merchant": "Intecs"
   },
   {
    "id": "bestprice:2156840876",
@@ -2629,9 +2629,9 @@
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 84.5,
+   "merchant": "Intecs"
   },
   {
    "id": "eshop:PER.516978",
@@ -3296,7 +3296,7 @@
    "total": 152.15,
    "lengthMm": null,
    "minPsu": 250,
-   "merchant": null
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "eshop:PER.607575",
@@ -3562,9 +3562,9 @@
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 298.0,
+   "merchant": "Intecs"
   },
   {
    "id": "bestprice:2158245098",
@@ -3751,7 +3751,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "shipping": 0.0,
-   "total": 931.74,
+   "total": 930.13,
    "lengthMm": null,
    "minPsu": null,
    "merchant": "Best-offer"
@@ -4343,8 +4343,8 @@
    "lengthMm": 191.0,
    "minPsu": 300,
    "shipping": 0.0,
-   "total": 324.9,
-   "merchant": "TechLamb"
+   "total": 326.86,
+   "merchant": "EasyOffers"
   },
   {
    "id": "eshop:PER.296538",
@@ -4816,7 +4816,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "shipping": 0.0,
-   "total": 372.28,
+   "total": 369.21,
    "lengthMm": 150.8,
    "minPsu": 450,
    "merchant": "Tech-Machine"
@@ -6452,9 +6452,9 @@
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "lengthMm": 242.0,
    "minPsu": 600,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 534.0,
+   "merchant": "Intecs"
   },
   {
    "id": "shopflix:SF-105325393",
@@ -6718,9 +6718,9 @@
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "lengthMm": 330.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 752.0,
+   "merchant": "Intecs"
   },
   {
    "id": "bestprice:2158404529",
@@ -7273,7 +7273,7 @@
    "total": 2750.0,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": null
+   "merchant": "Best-offer"
   },
   {
    "id": "bestprice:2159388953",
@@ -7613,10 +7613,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "shipping": 0.0,
-   "total": 5789.7,
+   "total": 5689.24,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": "T support"
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-100297572",
@@ -16252,10 +16252,10 @@
    "memType": "GDDR7",
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "shipping": 0.0,
-   "total": 1675.05,
+   "total": 1674.4,
    "lengthMm": 300.0,
    "minPsu": 750,
-   "merchant": null
+   "merchant": "Wise Choice"
   },
   {
    "id": "bestprice:2160792332",
@@ -17621,10 +17621,10 @@
    "memType": "GDDR7",
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "shipping": 0.0,
-   "total": 2032.79,
+   "total": 2029.9,
    "lengthMm": 303.5,
    "minPsu": 850,
-   "merchant": "Agorase.Online"
+   "merchant": "TechLamb"
   },
   {
    "id": "skroutz:68122211",
@@ -22487,10 +22487,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "shipping": 0.0,
-   "total": 1458.94,
+   "total": 1457.93,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": "Techstores"
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-201926506",
@@ -22563,7 +22563,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "shipping": 0.0,
-   "total": 229.2,
+   "total": 227.59,
    "lengthMm": null,
    "minPsu": null,
    "merchant": "Best-offer"
@@ -25688,7 +25688,7 @@
    "total": 1113.9,
    "lengthMm": 340.0,
    "minPsu": 750,
-   "merchant": null
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-10783101",
