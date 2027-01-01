@@ -215,7 +215,7 @@
    "lengthMm": 152.0,
    "minPsu": 500,
    "shipping": 0.0,
-   "total": 285.47,
+   "total": 285.48,
    "merchant": "ForIT"
   },
   {
@@ -880,7 +880,7 @@
    "lengthMm": 230.0,
    "minPsu": 300,
    "shipping": 0.0,
-   "total": 118.53,
+   "total": 121.92,
    "merchant": "Best-offer"
   },
   {
@@ -2497,7 +2497,7 @@
    "lengthMm": 145.0,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 59.68,
+   "total": 59.66,
    "merchant": "Freeender"
   },
   {
@@ -4360,10 +4360,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-01T02:01:10+00:00",
    "shipping": 0.0,
-   "total": 332.01,
+   "total": 331.52,
    "lengthMm": 162.0,
    "minPsu": 300,
-   "merchant": null
+   "merchant": "Tech-Machine"
   },
   {
    "id": "skroutz:58056480",
@@ -5710,7 +5710,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-01T02:01:10+00:00",
    "shipping": 0.0,
-   "total": 510.86,
+   "total": 510.23,
    "lengthMm": 247.3,
    "minPsu": 550,
    "merchant": "Tech-Machine"
@@ -6529,8 +6529,8 @@
    "lengthMm": 270.0,
    "minPsu": 650,
    "shipping": 0.0,
-   "total": 567.21,
-   "merchant": "ElevenEleven"
+   "total": 567.3,
+   "merchant": "PIC Computer"
   },
   {
    "id": "shopflix:SF-13934081",
@@ -7501,7 +7501,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 5617.88,
+   "total": 5618.19,
    "merchant": "ForIT"
   },
   {
@@ -26483,7 +26483,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-01T02:01:10+00:00",
    "shipping": 0.0,
-   "total": 705.04,
+   "total": 707.05,
    "lengthMm": 244.0,
    "minPsu": 450,
    "merchant": "OC Tech"
@@ -27889,7 +27889,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-01T02:01:10+00:00",
    "shipping": 0.0,
-   "total": 980.15,
+   "total": 982.93,
    "lengthMm": 330.8,
    "minPsu": 650,
    "merchant": "OC Tech"

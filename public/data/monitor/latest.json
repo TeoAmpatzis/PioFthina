@@ -225,9 +225,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 15.0,
+   "total": 317.28,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-10692494",
@@ -441,9 +441,9 @@
    "pgHz": 100,
    "pgPanel": "IPS",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 154.56,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "skroutz:48894159",
@@ -1798,9 +1798,9 @@
    "pgNits": 250,
    "pgPanel": "TN",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 13.0,
+   "total": 797.96,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-202527065",
@@ -5533,9 +5533,9 @@
    "pgSize": 23.8,
    "pgPanel": "IPS",
    "pgColour": "Γκρι",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 248.4,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-105746111",
@@ -6891,9 +6891,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 159.86,
+   "merchant": "3dMall"
   },
   {
    "id": "bestprice:2157081933",
@@ -9053,9 +9053,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 450.56,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-105326723",
@@ -9257,9 +9257,9 @@
    "revision": null,
    "scrapedAt": "2027-01-01T08:17:13+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 719.29,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2159870573",
@@ -11528,9 +11528,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 16.0,
+   "total": 355.1,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-200995416",
@@ -11709,9 +11709,9 @@
     "USB Hub"
    ],
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 7.0,
+   "total": 285.0,
+   "merchant": "MrCheap"
   },
   {
    "id": "skroutz:21945498",
@@ -16421,9 +16421,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 13.0,
+   "total": 305.4,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-103993234",
@@ -16810,9 +16810,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 501.0,
+   "merchant": "UniMax"
   },
   {
    "id": "skroutz:25493453",
@@ -20777,9 +20777,9 @@
     "USB Hub"
    ],
    "pgEnergy": "F",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 332.99,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-200065384",
@@ -21642,9 +21642,9 @@
    ],
    "pgEnergy": "G",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 190.0,
+   "merchant": "UniMax"
   },
   {
    "id": "shopflix:SF-105163347",
@@ -22590,9 +22590,9 @@
    "pgFeatures": [
     "USB Hub"
    ],
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 359.77,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "skroutz:62888487",
@@ -22637,9 +22637,9 @@
    "reject": null,
    "pgSize": 23.6,
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 26.0,
+   "total": 146.07,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2163774568",
@@ -24235,9 +24235,9 @@
    "revision": null,
    "scrapedAt": "2027-01-01T08:17:13+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 267.23,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2163703890",
@@ -25019,9 +25019,9 @@
     "USB Hub"
    ],
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 1423.0,
+   "merchant": "UniMax"
   },
   {
    "id": "shopflix:SF-203150436",
@@ -27662,9 +27662,9 @@
    "revision": null,
    "scrapedAt": "2027-01-01T08:17:13+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 13.0,
+   "total": 606.17,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2163774297",
@@ -27820,9 +27820,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 681.1,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "skroutz:65647055",
@@ -34771,9 +34771,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Πράσινο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 252.2,
+   "merchant": "PcLoot"
   },
   {
    "id": "shopflix:SF-201238997",
@@ -39187,9 +39187,9 @@
    ],
    "pgEnergy": "C",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 299.9,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "skroutz:65271746",
@@ -43389,9 +43389,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 13.0,
+   "total": 467.25,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2158931438",
@@ -45900,9 +45900,9 @@
    "pgFeatures": [
     "Ενσωματωμένα Ηχεία"
    ],
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 14.0,
+   "total": 313.77,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-106045446",
@@ -47604,9 +47604,9 @@
     "USB"
    ],
    "pgEnergy": "F",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 13.0,
+   "total": 196.49,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-02946085",
@@ -48836,9 +48836,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 16.0,
+   "total": 471.09,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "skroutz:58307633",
@@ -53805,9 +53805,9 @@
     "FreeSync"
    ],
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 32.0,
+   "total": 514.59,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:71530473",
@@ -54174,9 +54174,9 @@
     "VGA"
    ],
    "pgEnergy": "F",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 172.67,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2155965992",
@@ -56575,9 +56575,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 479.31,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2164721440",
@@ -57454,9 +57454,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 343.0,
+   "merchant": "UniMax"
   },
   {
    "id": "bestprice:2163623774",
@@ -58850,9 +58850,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 445.14,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "skroutz:22310803",
@@ -59350,9 +59350,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 599.0,
+   "merchant": "Plaisio"
   },
   {
    "id": "plaisio:4911091",
@@ -60123,9 +60123,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 15.0,
+   "total": 911.83,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-200114874",
@@ -60592,9 +60592,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 174.0,
+   "merchant": "Easytechnology"
   },
   {
    "id": "bestprice:2160102063",
@@ -61033,9 +61033,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 29.0,
+   "total": 257.0,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-104279634",
@@ -70205,9 +70205,9 @@
    "revision": null,
    "scrapedAt": "2027-01-01T08:17:13+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 270.1,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-103993243",
@@ -70273,9 +70273,9 @@
    "pgResponseMs": 1.0,
    "pgPanel": "VA",
    "pgCurved": true,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 210.99,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2159265637",
@@ -71495,9 +71495,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 273.7,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-104605495",
@@ -73265,9 +73265,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 229.03,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:63175342",
@@ -77656,9 +77656,9 @@
    "revision": null,
    "scrapedAt": "2027-01-01T08:17:13+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null,
+   "shipping": 5.0,
+   "total": 91.11,
+   "merchant": "TowerShop",
    "gtin": "5397321042471",
    "pgSize": 27.0,
    "pgWidth": 1920,
@@ -77834,9 +77834,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 339.86,
+   "merchant": "3dMall"
   },
   {
    "id": "bestprice:2157532583",
@@ -77882,9 +77882,9 @@
    ],
    "pgEnergy": "G",
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 999.86,
+   "merchant": "3dMall"
   },
   {
    "id": "bestprice:232360246",
@@ -78418,9 +78418,9 @@
    ],
    "pgEnergy": "C",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 238.87,
+   "merchant": "3dMall"
   },
   {
    "id": "shopflix:SF-12987564",
@@ -78576,9 +78576,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 14.0,
+   "total": 456.23,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "shopflix:SF-06604560",
@@ -80339,9 +80339,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 264.86,
+   "merchant": "3dMall"
   },
   {
    "id": "skroutz:34614128",
@@ -82523,9 +82523,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 239.86,
+   "merchant": "3dMall"
   },
   {
    "id": "bestprice:2156170404",
@@ -82612,9 +82612,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 224.86,
+   "merchant": "3dMall"
   },
   {
    "id": "bestprice:2159550557",
@@ -83168,9 +83168,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 379.86,
+   "merchant": "3dMall"
   },
   {
    "id": "bestprice:2156253545",
@@ -83261,9 +83261,9 @@
    ],
    "pgEnergy": "D",
    "pgColour": "Άσπρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 239.86,
+   "merchant": "3dMall"
   },
   {
    "id": "bestprice:2156976516",
@@ -83448,9 +83448,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 534.86,
+   "merchant": "3dMall"
   },
   {
    "id": "bestprice:2163066787",
@@ -84474,9 +84474,9 @@
    ],
    "pgEnergy": "F",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 20.0,
+   "total": 876.44,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "skroutz:35992896",
@@ -85934,9 +85934,9 @@
    ],
    "pgEnergy": "C",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 7.0,
+   "total": 299.84,
+   "merchant": "Digital Master"
   },
   {
    "id": "shopflix:SF-03746547",
@@ -86341,9 +86341,9 @@
    ],
    "pgEnergy": "E",
    "pgColour": "Ασημί",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.87,
+   "total": 529.86,
+   "merchant": "3dMall"
   },
   {
    "id": "skroutz:28464082",
@@ -88283,9 +88283,9 @@
    "revision": null,
    "scrapedAt": "2027-01-01T08:17:13+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 640.21,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2164471548",
@@ -88459,9 +88459,9 @@
    "revision": null,
    "scrapedAt": "2027-01-01T08:17:13+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 565.62,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2160896350",
@@ -173129,9 +173129,9 @@
    "revision": null,
    "scrapedAt": "2027-01-01T08:17:13+00:00",
    "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 13.0,
+   "total": 296.34,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2163333728",
@@ -189200,9 +189200,9 @@
     "DisplayPort"
    ],
    "pgColour": "Μαύρο",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 142.55,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "skroutz:70558823",
