@@ -4133,7 +4133,7 @@
    "radiator": 280,
    "rgb": true,
    "scrapedAt": "2026-12-31T20:38:39+00:00",
-   "sockets": null,
+   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851,LGA2066",
    "heightMm": null,
    "shipping": 2.5,
    "total": 76.09,
@@ -43731,7 +43731,7 @@
    "rgb": true,
    "scrapedAt": "2027-01-01T01:05:08+00:00",
    "sockets": "AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "heightMm": 151.0,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -43749,8 +43749,8 @@
    "radiator": null,
    "rgb": true,
    "scrapedAt": "2026-12-31T20:38:39+00:00",
-   "sockets": "AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "sockets": "AM2,AM2+,AM3,AM3+,AM5,FM1,FM2,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851,LGA2011,LGA2066",
+   "heightMm": 151.0,
    "shipping": 2.5,
    "total": 86.4,
    "merchant": "Getters"
@@ -43769,7 +43769,7 @@
    "rgb": true,
    "scrapedAt": "2027-01-01T01:05:08+00:00",
    "sockets": "AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "heightMm": 151.0,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -43939,8 +43939,8 @@
    "radiator": null,
    "rgb": true,
    "scrapedAt": "2026-12-31T20:38:39+00:00",
-   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851,LGA2011,LGA2066",
+   "heightMm": 145.0,
    "shipping": 0.0,
    "total": 136.9,
    "merchant": "Getters"
@@ -43960,8 +43960,8 @@
    "scrapedAt": "2026-12-31T20:38:39+00:00",
    "shipping": 0.0,
    "total": 181.9,
-   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,LGA1150,LGA1151,LGA1155,LGA1156,LGA1700,LGA1851,LGA2011,LGA2066",
+   "heightMm": 155.0,
    "merchant": "Getters"
   },
   {
@@ -43980,7 +43980,7 @@
    "shipping": 0.0,
    "total": 191.9,
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "heightMm": 155.0,
    "merchant": null
   },
   {
@@ -43996,8 +43996,8 @@
    "radiator": null,
    "rgb": true,
    "scrapedAt": "2026-12-31T20:38:39+00:00",
-   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200",
-   "heightMm": null,
+   "sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA775",
+   "heightMm": 69.0,
    "shipping": 2.5,
    "total": 31.4,
    "merchant": "Getters"
@@ -44015,8 +44015,8 @@
    "radiator": null,
    "rgb": true,
    "scrapedAt": "2026-12-31T20:38:39+00:00",
-   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1366,LGA1700,LGA1851,LGA2011,LGA2066",
+   "heightMm": 133.0,
    "shipping": 2.5,
    "total": 63.4,
    "merchant": "Getters"
@@ -44034,8 +44034,8 @@
    "radiator": null,
    "rgb": true,
    "scrapedAt": "2026-12-31T20:38:39+00:00",
-   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "sockets": "AM2,AM2+,AM3,AM3+,AM4,AM5,FM1,FM2,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1366,LGA1700,LGA1851,LGA2011,LGA2066",
+   "heightMm": 102.0,
    "shipping": 2.5,
    "total": 81.4,
    "merchant": "Getters"
@@ -44054,7 +44054,7 @@
    "rgb": true,
    "scrapedAt": "2027-01-01T01:05:08+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "heightMm": 102.0,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -44167,8 +44167,8 @@
    "radiator": null,
    "rgb": false,
    "scrapedAt": "2026-12-31T20:38:39+00:00",
-   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200",
-   "heightMm": null,
+   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1356,LGA1366,LGA1851",
+   "heightMm": 98.0,
    "shipping": 2.5,
    "total": 88.4,
    "merchant": "Getters"
@@ -44187,7 +44187,7 @@
    "rgb": false,
    "scrapedAt": "2027-01-01T01:05:08+00:00",
    "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200",
-   "heightMm": null,
+   "heightMm": 98.0,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -62749,8 +62749,8 @@
    "radiator": null,
    "rgb": false,
    "scrapedAt": "2026-12-31T20:38:39+00:00",
-   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851",
-   "heightMm": null,
+   "sockets": "AM4,AM5,LGA1150,LGA1151,LGA1155,LGA1156,LGA1200,LGA1700,LGA1851,LGA2011,LGA2011-3,LGA2066",
+   "heightMm": 135.0,
    "shipping": 2.5,
    "total": 82.77,
    "merchant": "Gamestory"

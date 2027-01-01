@@ -1086,8 +1086,8 @@
    "partner": "MSI",
    "memType": "GDDR4",
    "scrapedAt": "2026-12-31T20:41:53+00:00",
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 147.0,
+   "minPsu": 300,
    "shipping": null,
    "total": null,
    "merchant": null
@@ -19377,8 +19377,8 @@
    "scrapedAt": "2026-12-31T20:41:53+00:00",
    "shipping": 0.0,
    "total": 2850.0,
-   "lengthMm": null,
-   "minPsu": null,
+   "lengthMm": 332.1,
+   "minPsu": 850,
    "merchant": null
   },
   {

@@ -6955,7 +6955,7 @@
    "scrapedAt": "2026-12-31T20:42:15+00:00",
    "shipping": 0.0,
    "total": 264.44,
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 125,
    "merchant": "EasyOffers"
   },
@@ -22836,7 +22836,7 @@
    "scrapedAt": "2026-12-31T20:42:15+00:00",
    "shipping": 0.0,
    "total": 2784.93,
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 350,
    "merchant": "Best-offer"
   },
