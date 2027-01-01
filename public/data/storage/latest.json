@@ -3332,9 +3332,9 @@
    "rpm": null,
    "cacheMB": null,
    "drop": 13,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 33.84,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-00033398",
@@ -10961,7 +10961,7 @@
    "cacheMB": null,
    "shipping": 0.0,
    "total": 156.79,
-   "merchant": null
+   "merchant": "Agorase.Online"
   },
   {
    "id": "eshop:PER.306350",
@@ -11122,8 +11122,8 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 2.5,
-   "total": 57.16,
-   "merchant": "Agorase.Online"
+   "total": 57.49,
+   "merchant": "Eshophellas"
   },
   {
    "id": "eshop:PER.306232",
@@ -11257,8 +11257,8 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 254.69,
-   "merchant": "Megavison"
+   "total": 254.7,
+   "merchant": "Agorase.Online"
   },
   {
    "id": "eshop:PER.306351",
@@ -11662,8 +11662,8 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 268.43,
-   "merchant": "Megavison"
+   "total": 268.44,
+   "merchant": "Smartcell"
   },
   {
    "id": "shopflix:SF-107125485",
@@ -12906,8 +12906,8 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 230.82,
-   "merchant": "hardware-hub.gr"
+   "total": 228.05,
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-106687790",
@@ -24124,9 +24124,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 115.82,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-104816138",
@@ -25476,9 +25476,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": 3.0,
-   "total": 27.07,
-   "merchant": "My24shop"
+   "shipping": 2.5,
+   "total": 28.32,
+   "merchant": "Quickshop"
   },
   {
    "id": "eshop:PER.340602",
@@ -25827,9 +25827,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 38.56,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-00325060",
@@ -26126,9 +26126,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 70.52,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-00325065",
@@ -32398,7 +32398,7 @@
    "rpm": 7200,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 562.73,
+   "total": 560.6,
    "merchant": "Techstores"
   },
   {
@@ -64579,9 +64579,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": 5.0,
-   "total": 81.73,
-   "merchant": "Dexter"
+   "shipping": 2.5,
+   "total": 87.2,
+   "merchant": "Hitechstore"
   },
   {
    "id": "eshop:PER.323242",
@@ -68532,8 +68532,8 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 116.22,
-   "merchant": "EasyOffers"
+   "total": 122.0,
+   "merchant": "Techsupport"
   },
   {
    "id": "shopflix:SF-104214934",
@@ -71717,9 +71717,9 @@
    "heatsink": true,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 308.5,
+   "merchant": "Techsupport"
   },
   {
    "id": "shopflix:SF-15205526",
@@ -71879,9 +71879,9 @@
    "heatsink": true,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 511.38,
+   "merchant": "Smart PC"
   },
   {
    "id": "shopflix:SF-15289575",
@@ -77186,8 +77186,8 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 617.29,
-   "merchant": null
+   "total": 617.24,
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-202564283",
@@ -81074,9 +81074,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 256,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 582.22,
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-202621469",
@@ -81967,8 +81967,8 @@
    "rpm": 7200,
    "cacheMB": 256,
    "shipping": 0.0,
-   "total": 431.2,
-   "merchant": "EasyOffers"
+   "total": 434.87,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-10837042",
@@ -82047,9 +82047,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 256,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 727.31,
+   "merchant": "evomag"
   },
   {
    "id": "skroutz:69435712",
@@ -85101,8 +85101,8 @@
    "rpm": 7200,
    "cacheMB": 256,
    "shipping": 0.0,
-   "total": 376.64,
-   "merchant": null
+   "total": 369.14,
+   "merchant": "Best-offer"
   },
   {
    "id": "skroutz:40903712",
@@ -103708,9 +103708,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 86.5,
+   "merchant": "Techsupport"
   },
   {
    "id": "bestprice:2156500071",
@@ -104708,9 +104708,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 84.4,
+   "merchant": "T support"
   },
   {
    "id": "bestprice:2157926356",
@@ -105194,9 +105194,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 65.69,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "skroutz:22699898",
@@ -105330,7 +105330,7 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 730.7,
+   "total": 728.4,
    "merchant": "Vexio"
   },
   {
@@ -105601,8 +105601,8 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 883.0,
-   "merchant": "Techsupport"
+   "total": 981.76,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-202360571",
@@ -106248,9 +106248,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 85.25,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-12528711",
@@ -106330,8 +106330,8 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 195.19,
-   "merchant": null
+   "total": 194.0,
+   "merchant": "Techsupport"
   },
   {
    "id": "skroutz:38764638",
@@ -106626,9 +106626,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 221.81,
+   "merchant": "Techstores"
   },
   {
    "id": "skroutz:14828970",
@@ -106707,9 +106707,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 90.17,
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-12497000",
@@ -106762,8 +106762,8 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 92.0,
-   "merchant": "Techsupport"
+   "total": 95.26,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-12528712",
@@ -106950,9 +106950,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 159.24,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-18045780",
@@ -108057,9 +108057,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 335.48,
+   "merchant": "T support"
   },
   {
    "id": "bestprice:2159503084",
@@ -108491,7 +108491,7 @@
    "cacheMB": null,
    "shipping": 0.0,
    "total": 1337.17,
-   "merchant": null
+   "merchant": "T support"
   },
   {
    "id": "bestprice:2154467284",
@@ -109111,8 +109111,8 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 427.91,
-   "merchant": null
+   "total": 427.44,
+   "merchant": "Best-offer"
   },
   {
    "id": "skroutz:40524924",
@@ -109137,9 +109137,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 113.61,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "skroutz:49728733",
@@ -109165,7 +109165,7 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 118.52,
+   "total": 120.36,
    "merchant": "Best-offer"
   },
   {
@@ -109193,7 +109193,7 @@
    "cacheMB": null,
    "shipping": 0.0,
    "total": 946.52,
-   "merchant": null
+   "merchant": "Visionstudio"
   },
   {
    "id": "skroutz:49728807",
@@ -109220,7 +109220,7 @@
    "cacheMB": null,
    "shipping": 0.0,
    "total": 657.3,
-   "merchant": null
+   "merchant": "T support"
   },
   {
    "id": "skroutz:43580409",
@@ -109300,7 +109300,7 @@
    "rpm": null,
    "cacheMB": null,
    "shipping": 0.0,
-   "total": 477.16,
+   "total": 477.28,
    "merchant": "Techstores"
   },
   {
@@ -113166,8 +113166,8 @@
    "rpm": 7200,
    "cacheMB": 256,
    "shipping": 0.0,
-   "total": 153.6,
-   "merchant": null
+   "total": 151.02,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-10045748",
@@ -116891,9 +116891,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 101.44,
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2160279640",
@@ -118079,9 +118079,9 @@
    "heatsink": null,
    "rpm": 5400,
    "cacheMB": 64,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 137.53,
+   "merchant": "Best-offer"
   },
   {
    "id": "bestprice:2153966323",
@@ -118349,9 +118349,9 @@
    "heatsink": null,
    "rpm": 5400,
    "cacheMB": 64,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 146.72,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-16904084",
@@ -119267,9 +119267,9 @@
    "heatsink": null,
    "rpm": 5400,
    "cacheMB": 256,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 298.78,
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-15458886",
@@ -119700,9 +119700,9 @@
    "heatsink": null,
    "rpm": 5400,
    "cacheMB": 256,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 406.1,
+   "merchant": "Techhive"
   },
   {
    "id": "shopflix:SF-102861301",
@@ -121134,7 +121134,7 @@
    "cacheMB": 512,
    "shipping": 0.0,
    "total": 475.65,
-   "merchant": null
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-106361334",
@@ -121618,9 +121618,9 @@
    "heatsink": null,
    "rpm": 5400,
    "cacheMB": 256,
-   "shipping": 5.0,
-   "total": 313.15,
-   "merchant": "Dexter"
+   "shipping": 0.0,
+   "total": 337.98,
+   "merchant": "hardware-hub.gr"
   },
   {
    "id": "shopflix:SF-08180099",
@@ -121727,8 +121727,8 @@
    "rpm": 5400,
    "cacheMB": 256,
    "shipping": 0.0,
-   "total": 404.99,
-   "merchant": null
+   "total": 404.74,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-101780035",
@@ -122943,7 +122943,7 @@
    "cacheMB": 256,
    "shipping": 0.0,
    "total": 417.4,
-   "merchant": null
+   "merchant": "OC Tech"
   },
   {
    "id": "bestprice:2159670737",
@@ -123238,9 +123238,9 @@
    "heatsink": false,
    "rpm": null,
    "cacheMB": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 522.75,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-16903940",
@@ -126806,7 +126806,7 @@
    "drop": 11,
    "shipping": 0.0,
    "total": 566.13,
-   "merchant": null
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-00073015",
@@ -127290,9 +127290,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": 12.68,
-   "total": 1029.23,
-   "merchant": "Senetic"
+   "shipping": 0.0,
+   "total": 1079.6,
+   "merchant": "Techhive"
   },
   {
    "id": "shopflix:SF-106145448",
@@ -127776,9 +127776,9 @@
    "heatsink": null,
    "rpm": 7200,
    "cacheMB": 512,
-   "shipping": 0.0,
-   "total": 1259.78,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 1252.7,
+   "merchant": "Ovolt"
   },
   {
    "id": "shopflix:SF-106978625",
@@ -127913,7 +127913,7 @@
    "cacheMB": 512,
    "shipping": 0.0,
    "total": 1513.05,
-   "merchant": null
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-101780040",
@@ -128533,7 +128533,7 @@
    "rpm": 7200,
    "cacheMB": 512,
    "shipping": 0.0,
-   "total": 712.05,
+   "total": 717.93,
    "merchant": "evomag"
   },
   {

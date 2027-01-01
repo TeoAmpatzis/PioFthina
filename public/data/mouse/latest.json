@@ -87900,9 +87900,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 51.75,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2164101334",
@@ -87993,9 +87993,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 82.94,
+   "merchant": "Easyprint"
   },
   {
    "id": "shopflix:SF-201153889",
@@ -88080,9 +88080,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 78.84,
+   "merchant": "e-Gate"
   },
   {
    "id": "shopflix:SF-200964412",
@@ -88195,9 +88195,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 89.06,
+   "merchant": "e-Avgoustis"
   },
   {
    "id": "skroutz:65881645",
@@ -88282,9 +88282,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.99,
+   "total": 104.89,
+   "merchant": "Stewehome"
   },
   {
    "id": "bestprice:2165475651",
@@ -88313,9 +88313,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.99,
+   "total": 104.89,
+   "merchant": "Stewehome"
   },
   {
    "id": "bestprice:2165475648",
@@ -88344,9 +88344,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.99,
+   "total": 104.89,
+   "merchant": "Stewehome"
   },
   {
    "id": "bestprice:2165475649",
@@ -88375,9 +88375,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.99,
+   "total": 104.89,
+   "merchant": "Stewehome"
   },
   {
    "id": "bestprice:2155690843",
@@ -88406,9 +88406,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 102.7,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2155690842",
@@ -88437,9 +88437,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 127.6,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:19112377",
@@ -90727,9 +90727,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 7.95,
+   "merchant": "GC-TECH"
   },
   {
    "id": "eshop:PER.295149",
@@ -90882,9 +90882,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 13.17,
+   "merchant": "4TECH"
   },
   {
    "id": "bestprice:2155559751",
@@ -90913,9 +90913,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 23.2,
+   "merchant": "Easytechnology"
   },
   {
    "id": "bestprice:2155559747",
@@ -90944,9 +90944,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 15.49,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:57762524",
@@ -91146,9 +91146,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 5.92,
+   "merchant": "4TECH"
   },
   {
    "id": "skroutz:49285665",
@@ -91815,9 +91815,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 8.49,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2155528335",
@@ -91846,9 +91846,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 9.76,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2155528333",
@@ -91877,9 +91877,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 5.63,
+   "merchant": "e-Gate"
   },
   {
    "id": "bestprice:2155528334",
@@ -92266,9 +92266,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 7.46,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-09167110",
@@ -92353,9 +92353,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 8.46,
+   "merchant": "Kyteas.gr"
   },
   {
    "id": "bestprice:2158003518",
@@ -92384,9 +92384,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 11.65,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-10657429",
@@ -92642,9 +92642,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 17.5,
+   "merchant": "Game Explorers"
   },
   {
    "id": "skroutz:36921514",
@@ -92757,9 +92757,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.5,
+   "total": 11.37,
+   "merchant": "Quickshop"
   },
   {
    "id": "shopflix:SF-00325292",
@@ -92904,9 +92904,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 15.9,
+   "merchant": "e-shop.gr"
   },
   {
    "id": "bestprice:2154050385",
@@ -93919,9 +93919,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.95,
+   "total": 8.85,
+   "merchant": "Booksite"
   },
   {
    "id": "skroutz:17847774",
@@ -94180,9 +94180,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 7.62,
+   "merchant": "e-Gate"
   },
   {
    "id": "bestprice:2155559755",
@@ -94211,9 +94211,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.5,
+   "total": 10.47,
+   "merchant": "Quickshop"
   },
   {
    "id": "bestprice:2156968242",
@@ -94242,9 +94242,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.5,
+   "total": 10.47,
+   "merchant": "Quickshop"
   },
   {
    "id": "skroutz:17847965",
@@ -94652,9 +94652,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 12.49,
+   "merchant": "ExpresShop"
   },
   {
    "id": "skroutz:37150012",
@@ -94767,9 +94767,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 7.26,
+   "merchant": "e-Gate"
   },
   {
    "id": "shopflix:SF-10657587",
@@ -94854,9 +94854,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 8.8,
+   "merchant": "Theconsoleclub"
   },
   {
    "id": "eshop:PER.665189",
@@ -94973,9 +94973,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 10.86,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-10696533",
@@ -95091,9 +95091,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.6,
+   "total": 8.4,
+   "merchant": "Buychoice"
   },
   {
    "id": "shopflix:SF-00067609",
@@ -95263,9 +95263,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 14.25,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-00067604",
@@ -95350,9 +95350,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 15.5,
+   "merchant": "t-Support"
   },
   {
    "id": "bestprice:2165034912",
@@ -95381,9 +95381,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 13.24,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2164334109",
@@ -95412,9 +95412,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 13.1,
+   "merchant": "Theconsoleclub"
   },
   {
    "id": "skroutz:68870240",
@@ -95499,9 +95499,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 16.97,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:68869915",
@@ -95645,9 +95645,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 13.8,
+   "merchant": "Theconsoleclub"
   },
   {
    "id": "skroutz:68870238",
@@ -95760,9 +95760,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 23.66,
+   "merchant": "MobileHub"
   },
   {
    "id": "shopflix:SF-202843498",
@@ -95850,9 +95850,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 1.9,
+   "total": 10.17,
+   "merchant": "e-Gate"
   },
   {
    "id": "shopflix:SF-00067603",
@@ -96021,9 +96021,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 22.9,
+   "merchant": "e-shop.gr"
   },
   {
    "id": "eshop:PER.584590",
@@ -97543,9 +97543,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 6.9,
+   "merchant": "e-shop.gr"
   },
   {
    "id": "eshop:PER.665712",
@@ -98171,9 +98171,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 9.5,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-13704308",
@@ -99188,9 +99188,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 16.0,
+   "merchant": "TetraByte"
   },
   {
    "id": "shopflix:SF-200069973",
@@ -99723,9 +99723,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 12.2,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-106766656",
@@ -99894,9 +99894,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 13.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-14882433",
@@ -100009,9 +100009,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 13.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "skroutz:65210375",
@@ -100292,9 +100292,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 12.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-200094501",
@@ -100407,9 +100407,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 14.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-200084096",
@@ -101091,9 +101091,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 14.9,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-106205525",
@@ -102565,9 +102565,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 9.39,
+   "merchant": "CosmoMarket"
   },
   {
    "id": "bestprice:2155825090",
@@ -102596,9 +102596,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 17.35,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-14882429",
@@ -102683,9 +102683,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 44.25,
+   "merchant": "Lago"
   },
   {
    "id": "shopflix:SF-00317824",
@@ -103022,9 +103022,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 29.79,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-100937841",
@@ -103109,9 +103109,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wireless",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.0,
+   "total": 65.86,
+   "merchant": "Diogenistore"
   },
   {
    "id": "shopflix:SF-14882488",
@@ -162266,9 +162266,9 @@
    "identityTitle": null,
    "facetConnection": null,
    "statedConnection": "wired",
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 6.44,
+   "merchant": "Etd"
   },
   {
    "id": "bestprice:2157364893",

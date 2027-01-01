@@ -13623,8 +13623,8 @@
    "scrapedAt": "2027-01-01T11:32:13+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 395.93,
-   "merchant": "Tech-Machine"
+   "total": 393.86,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-202518148",
@@ -19895,9 +19895,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2027-01-01T11:32:13+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 101.91,
+   "merchant": "Ovolt"
   },
   {
    "id": "bestprice:2160461964",
@@ -24078,7 +24078,7 @@
    "scrapedAt": "2027-01-01T11:32:13+00:00",
    "atx3": null,
    "shipping": 2.5,
-   "total": 61.95,
+   "total": 62.01,
    "merchant": "Ovolt"
   },
   {
@@ -26644,8 +26644,8 @@
    "scrapedAt": "2027-01-01T11:32:13+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 116.89,
-   "merchant": "MG Manager"
+   "total": 116.0,
+   "merchant": "Techsupport"
   },
   {
    "id": "skroutz:68954577",
@@ -34211,8 +34211,8 @@
    "scrapedAt": "2027-01-01T11:32:13+00:00",
    "atx3": null,
    "shipping": 0.0,
-   "total": 153.28,
-   "merchant": null
+   "total": 151.12,
+   "merchant": "Vexio"
   },
   {
    "id": "shopflix:SF-107000871",
@@ -34248,9 +34248,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2027-01-01T11:32:13+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 97.13,
+   "merchant": "PIC Computer"
   },
   {
    "id": "skroutz:36154514",
@@ -42596,9 +42596,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2027-01-01T11:32:13+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 45.45,
+   "merchant": "ForIT"
   },
   {
    "id": "skroutz:55542335",
@@ -59564,9 +59564,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2027-01-01T11:32:13+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 102.9,
+   "merchant": "Getters"
   },
   {
    "id": "skroutz:63014352",
@@ -59584,9 +59584,9 @@
    "scrapedAt": "2027-01-01T11:32:13+00:00",
    "atx3": null,
    "drop": 14,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 55.5,
+   "merchant": "Tetrabyte"
   },
   {
    "id": "skroutz:66043045",
@@ -71191,9 +71191,9 @@
    "formFactor": "ATX",
    "scrapedAt": "2027-01-01T11:32:13+00:00",
    "atx3": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 200.74,
+   "merchant": "E-gate"
   },
   {
    "id": "plaisio:5388066",
