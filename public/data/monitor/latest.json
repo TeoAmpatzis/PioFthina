@@ -7,7 +7,7 @@
    "updatedAt": "2027-01-01T11:50:45+00:00"
   },
   "bestprice": {
-   "count": 2449,
+   "count": 2448,
    "ok": true,
    "updatedAt": "2027-01-01T17:15:29+00:00"
   },
@@ -4993,7 +4993,32 @@
    "reject": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "gtin": "4038986140553",
+   "pgSize": 23.8,
+   "pgWidth": 1920,
+   "pgHeight": 1080,
+   "pgHz": 165,
+   "pgResponseMs": 4.0,
+   "pgNits": 300,
+   "pgPanel": "IPS",
+   "pgAspect": "16:9",
+   "pgHdr": false,
+   "pgUltrawide": false,
+   "pgCurved": false,
+   "pgVesa": "100x100",
+   "pgConnectors": [
+    "HDMI",
+    "VGA",
+    "DisplayPort"
+   ],
+   "pgFeatures": [
+    "FreeSync",
+    "G-Sync",
+    "Ενσωματωμένα Ηχεία"
+   ],
+   "pgEnergy": "F",
+   "pgColour": "Μαύρο"
   },
   {
    "id": "shopflix:SF-11987978",
@@ -69405,29 +69430,6 @@
    "total": 126.0
   },
   {
-   "id": "bestprice:2157598132",
-   "source": "bestprice",
-   "title": "Blitzwolf BW-PCM2",
-   "url": "https://www.bestprice.gr/item/2157598132/blitzwolf-bw-pcm2.html",
-   "price": 228.48,
-   "shopCount": 2,
-   "brand": "Blitzwolf",
-   "chip": "Blitzwolf BWPCM2",
-   "code": "BWPCM2",
-   "size": null,
-   "height": null,
-   "width": null,
-   "hz": null,
-   "panel": null,
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2027-01-01T17:15:29+00:00",
-   "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
-  },
-  {
    "id": "skroutz:48207384",
    "source": "skroutz",
    "title": "BlitzWolf BW-PCM9 Φορητό 16\" IPS HDR 1920x1200",
@@ -95098,7 +95100,12 @@
    "reject": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "pgSize": 31.5,
+   "pgHz": 240,
+   "pgResponseMs": 0.03,
+   "pgPanel": "WOLED",
+   "pgColour": "Μαύρο"
   },
   {
    "id": "bestprice:2159712592",
@@ -150343,7 +150350,12 @@
    "reject": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "pgSize": 27.0,
+   "pgHz": 144,
+   "pgResponseMs": 4.0,
+   "pgPanel": "IPS",
+   "pgColour": "Μαύρο"
   },
   {
    "id": "shopflix:SF-202027437",
@@ -204108,7 +204120,30 @@
    "reject": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "gtin": "4948570114344",
+   "pgSize": 23.6,
+   "pgWidth": 1920,
+   "pgHeight": 1080,
+   "pgHz": 75,
+   "pgResponseMs": 1.0,
+   "pgNits": 250,
+   "pgContrast": 1000,
+   "pgPanel": "TN",
+   "pgAspect": "16:9",
+   "pgHdr": false,
+   "pgUltrawide": false,
+   "pgCurved": false,
+   "pgConnectors": [
+    "HDMI",
+    "DVI",
+    "VGA"
+   ],
+   "pgFeatures": [
+    "Ενσωματωμένα Ηχεία"
+   ],
+   "pgEnergy": "A",
+   "pgColour": "Μαύρο"
   },
   {
    "id": "skroutz:32394015",
@@ -217005,7 +217040,30 @@
    "reject": null,
    "shipping": null,
    "total": null,
-   "merchant": null
+   "merchant": null,
+   "pgSize": 23.8,
+   "pgWidth": 1920,
+   "pgHeight": 1080,
+   "pgHz": 75,
+   "pgResponseMs": 4.0,
+   "pgNits": 250,
+   "pgContrast": 1000,
+   "pgPanel": "IPS",
+   "pgAspect": "16:9",
+   "pgHdr": false,
+   "pgUltrawide": false,
+   "pgCurved": false,
+   "pgConnectors": [
+    "HDMI",
+    "USB",
+    "USB-C",
+    "DisplayPort"
+   ],
+   "pgFeatures": [
+    "Ενσωματωμένα Ηχεία",
+    "USB Hub"
+   ],
+   "pgEnergy": "F"
   },
   {
    "id": "skroutz:48469608",
