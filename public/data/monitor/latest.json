@@ -7,7 +7,7 @@
    "updatedAt": "2026-12-31T20:47:42+00:00"
   },
   "bestprice": {
-   "count": 2445,
+   "count": 2444,
    "ok": true,
    "updatedAt": "2027-01-01T00:45:41+00:00"
   },
@@ -69455,29 +69455,6 @@
    "merchant": "e-shop.gr",
    "shipping": 0.0,
    "total": 126.0
-  },
-  {
-   "id": "bestprice:2157598132",
-   "source": "bestprice",
-   "title": "Blitzwolf BW-PCM2",
-   "url": "https://www.bestprice.gr/item/2157598132/blitzwolf-bw-pcm2.html",
-   "price": 228.48,
-   "shopCount": 2,
-   "brand": "Blitzwolf",
-   "chip": "Blitzwolf BWPCM2",
-   "code": "BWPCM2",
-   "size": null,
-   "height": null,
-   "width": null,
-   "hz": null,
-   "panel": null,
-   "colour": null,
-   "revision": null,
-   "scrapedAt": "2027-01-01T00:45:41+00:00",
-   "reject": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
   },
   {
    "id": "skroutz:48207384",
