@@ -2114,9 +2114,9 @@
    "connector": null,
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 12.5,
+   "merchant": "Tetrabyte"
   },
   {
    "id": "bestprice:2165357459",
@@ -18012,9 +18012,9 @@
    "connector": null,
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 77.96,
+   "merchant": "Gamestory"
   },
   {
    "id": "bestprice:2158464640",
@@ -26072,9 +26072,9 @@
    "connector": null,
    "airflowCfm": 73.97,
    "pressureMm": 2.2,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 26.73,
+   "merchant": "eFIRE"
   },
   {
    "id": "shopflix:SF-203195740",
@@ -28515,9 +28515,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 56.5,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 36.26,
+   "merchant": "Freeender"
   },
   {
    "id": "skroutz:19385773",
@@ -34922,7 +34922,7 @@
    "airflowCfm": 70.75,
    "pressureMm": 2.62,
    "shipping": 2.5,
-   "total": 17.66,
+   "total": 17.67,
    "merchant": "ForIT"
   },
   {
@@ -35032,7 +35032,7 @@
    "airflowCfm": 44.0,
    "pressureMm": 1.42,
    "shipping": 2.5,
-   "total": 32.19,
+   "total": 32.18,
    "merchant": "ForIT"
   },
   {
@@ -35273,9 +35273,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": 70.0,
    "pressureMm": 1.8,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 23.4,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-203389834",
@@ -36131,9 +36131,9 @@
    "connector": "3-pin",
    "airflowCfm": 24.8,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 6.9,
+   "merchant": "PowerUser"
   },
   {
    "id": "skroutz:17815208",
@@ -36307,9 +36307,9 @@
    "connector": null,
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 17.31,
+   "merchant": "evomag"
   },
   {
    "id": "shopflix:SF-203354876",
@@ -36770,9 +36770,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": 2.0,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 52.63,
+   "merchant": "Shop13"
   },
   {
    "id": "shopflix:SF-203426734",
@@ -36836,9 +36836,9 @@
    "connector": "4-pin PWM",
    "airflowCfm": null,
    "pressureMm": 2.63,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 52.63,
+   "merchant": "Shop13"
   },
   {
    "id": "shopflix:SF-203389824",
@@ -38113,7 +38113,7 @@
    "airflowCfm": 65.0,
    "pressureMm": null,
    "shipping": 2.5,
-   "total": 4.5,
+   "total": 4.51,
    "merchant": "Dealove"
   },
   {
@@ -38487,7 +38487,7 @@
    "airflowCfm": 78.0,
    "pressureMm": 2.68,
    "shipping": 2.5,
-   "total": 53.37,
+   "total": 53.79,
    "merchant": "ForIT"
   },
   {
@@ -38553,7 +38553,7 @@
    "airflowCfm": 56.5,
    "pressureMm": 1.99,
    "shipping": 2.5,
-   "total": 13.38,
+   "total": 13.46,
    "merchant": "ForIT"
   },
   {
@@ -38685,7 +38685,7 @@
    "airflowCfm": 55.2,
    "pressureMm": 2.13,
    "shipping": 2.5,
-   "total": 12.65,
+   "total": 12.71,
    "merchant": "ForIT"
   },
   {
@@ -39785,7 +39785,7 @@
    "airflowCfm": 35.0,
    "pressureMm": null,
    "shipping": 2.5,
-   "total": 39.78,
+   "total": 40.08,
    "merchant": "ForIT"
   },
   {
@@ -44057,7 +44057,7 @@
    "total": 166.9,
    "airflowCfm": 57.2,
    "pressureMm": null,
-   "merchant": null
+   "merchant": "Getters"
   },
   {
    "id": "bestprice:2159662299",
@@ -44561,9 +44561,9 @@
    "connector": null,
    "airflowCfm": 77.34,
    "pressureMm": 2.52,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 18.12,
+   "merchant": "Eurosupplies"
   },
   {
    "id": "eshop:PER.271486",
@@ -46765,9 +46765,9 @@
    "connector": "7-Pin",
    "airflowCfm": 103.9,
    "pressureMm": 2.9,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 32.02,
+   "merchant": "Eurosupplies"
   },
   {
    "id": "shopflix:SF-106971387",
@@ -48635,9 +48635,9 @@
    "connector": "3-pin",
    "airflowCfm": null,
    "pressureMm": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 51.5,
+   "merchant": "Websupplies"
   },
   {
    "id": "bestprice:2159707500",

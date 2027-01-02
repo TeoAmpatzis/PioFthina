@@ -518,9 +518,9 @@
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "lengthMm": 249.0,
    "minPsu": 600,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 433.0,
+   "merchant": "Intecs"
   },
   {
    "id": "shopflix:SF-105150954",
@@ -1829,9 +1829,9 @@
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "lengthMm": 167.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 67.57,
+   "merchant": "JAR Computers"
   },
   {
    "id": "bestprice:2156786159",
@@ -2000,9 +2000,9 @@
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "lengthMm": 146.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 73.9,
+   "merchant": "T support"
   },
   {
    "id": "skroutz:10129812",
@@ -3258,7 +3258,7 @@
    "total": 152.16,
    "lengthMm": null,
    "minPsu": 250,
-   "merchant": null
+   "merchant": "OC Tech"
   },
   {
    "id": "eshop:PER.607575",
@@ -3353,7 +3353,7 @@
    "total": 177.89,
    "lengthMm": 195.0,
    "minPsu": 250,
-   "merchant": null
+   "merchant": "OC Tech"
   },
   {
    "id": "eshop:PER.607011",
@@ -3447,7 +3447,7 @@
    "lengthMm": null,
    "minPsu": 300,
    "shipping": 2.5,
-   "total": 242.46,
+   "total": 242.55,
    "merchant": "Ovolt"
   },
   {
@@ -3540,10 +3540,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 297.99,
+   "total": 292.45,
    "lengthMm": null,
    "minPsu": 450,
-   "merchant": null
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-12777591",
@@ -3711,7 +3711,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 930.13,
+   "total": 933.38,
    "lengthMm": null,
    "minPsu": null,
    "merchant": "Best-offer"
@@ -4054,7 +4054,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 373.72,
+   "total": 373.96,
    "lengthMm": null,
    "minPsu": 550,
    "merchant": "Tech-Machine"
@@ -4321,9 +4321,9 @@
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "lengthMm": 191.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 326.86,
+   "merchant": "EasyOffers"
   },
   {
    "id": "skroutz:64195211",
@@ -4871,10 +4871,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 379.67,
+   "total": 380.58,
    "lengthMm": 150.8,
    "minPsu": 450,
-   "merchant": null
+   "merchant": "Tech-Machine"
   },
   {
    "id": "bestprice:2159284961",
@@ -6753,7 +6753,7 @@
    "memType": "GDDR6X",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 4194.03,
+   "total": 4194.01,
    "lengthMm": 267.0,
    "minPsu": 750,
    "merchant": "EasyOffers"
@@ -7535,7 +7535,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 5689.24,
+   "total": 5702.09,
    "lengthMm": null,
    "minPsu": null,
    "merchant": "ForIT"
@@ -10446,7 +10446,7 @@
    "total": 634.79,
    "lengthMm": 262.1,
    "minPsu": 600,
-   "merchant": null
+   "merchant": "Agorase.Online"
   },
   {
    "id": "bestprice:2160881037",
@@ -16251,10 +16251,10 @@
    "memType": "GDDR7",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 1674.4,
+   "total": 1676.25,
    "lengthMm": 300.0,
    "minPsu": 750,
-   "merchant": "Wise Choice"
+   "merchant": "Tech-Machine"
   },
   {
    "id": "skroutz:60937193",
@@ -17620,10 +17620,10 @@
    "memType": "GDDR7",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 2029.9,
+   "total": 2029.85,
    "lengthMm": 303.5,
    "minPsu": 850,
-   "merchant": "TechLamb"
+   "merchant": "Tech-Machine"
   },
   {
    "id": "skroutz:68122211",
@@ -19797,7 +19797,7 @@
    "total": 8109.0,
    "lengthMm": 342.0,
    "minPsu": 1000,
-   "merchant": null
+   "merchant": "you.gr"
   },
   {
    "id": "bestprice:2160340915",
@@ -22468,7 +22468,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 1457.93,
+   "total": 1457.4,
    "lengthMm": null,
    "minPsu": null,
    "merchant": "T support"
@@ -22544,10 +22544,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 239.12,
+   "total": 235.3,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": null
+   "merchant": "evomag"
   },
   {
    "id": "bestprice:2160591605",
@@ -24104,10 +24104,10 @@
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "drop": 5,
    "shipping": 0.0,
-   "total": 10291.55,
+   "total": 10291.62,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": "Wise Choice"
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-201652957",
@@ -24906,9 +24906,9 @@
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 129.15,
+   "merchant": "OC Tech"
   },
   {
    "id": "bestprice:2159144780",
@@ -25171,7 +25171,7 @@
    "memType": "GDDR5",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 192.4,
+   "total": 192.62,
    "lengthMm": null,
    "minPsu": 400,
    "merchant": "E-gate"
@@ -25286,9 +25286,9 @@
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 198.81,
+   "merchant": "EnderPC"
   },
   {
    "id": "eshop:PER.607666",
@@ -25515,10 +25515,10 @@
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "drop": 10,
    "shipping": 0.0,
-   "total": 257.89,
+   "total": 257.96,
    "lengthMm": 155.0,
    "minPsu": 400,
-   "merchant": "Best-offer"
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-12777587",
@@ -25648,7 +25648,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 1113.9,
+   "total": 1112.9,
    "lengthMm": 340.0,
    "minPsu": 750,
    "merchant": "Getters"
@@ -26294,7 +26294,7 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-02T10:45:02+00:00",
    "shipping": 0.0,
-   "total": 642.39,
+   "total": 643.33,
    "lengthMm": 249.0,
    "minPsu": 500,
    "merchant": "Freeender"
