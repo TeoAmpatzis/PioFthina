@@ -170,6 +170,7 @@ const CASES: Record<string, (page: Page, check: Check) => Promise<void>> = {
   'M17 the resolution and the cost line grow in': async (page, check) => {
     await open(page, '/builder', '.bld-use');
     await check(page, '.ui-fold', () => page.locator('.bld-use').first().click());
+    await page.locator('.bld-notice .tabular-nums').first().waitFor(); // shown once the index file is in: the cost line reads it
     await check(page, '.ui-fold', () => page.locator('#budget').fill('1200'));
   },
   'M18 «Build it for me» cross-fades': async (page, check) => {

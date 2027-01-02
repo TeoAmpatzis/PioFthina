@@ -9,7 +9,8 @@
 let interacted = false;
 // Browsers stop reporting largest paints after the first input (tap, click, key, scroll), so after it
 // there is nothing to wait for.
-for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const) {
+const INPUTS = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+for (const type of INPUTS) {
   window.addEventListener(type, () => (interacted = true), { capture: true, once: true, passive: true });
 }
 
@@ -54,8 +55,8 @@ export function afterFirstPaint(run: () => void): () => void {
 /**
  * Runs `run` after the next largest-contentful-paint entry, i.e. once what was just rendered is on screen,
  * if it is now the page's largest element. After the first input, or where the entry type is missing,
- * two animation frames; and at most `cap` ms in any case (the new content may not be the largest).
- * Returns a cleanup.
+ * two animation frames; an input during the wait ends it (no entry would come any more); and at most `cap` ms
+ * in any case (the new content may not be the largest). Returns a cleanup.
  */
 export function afterLargestPaint(run: () => void, cap = 500): () => void {
   const o = once(run);
@@ -69,8 +70,11 @@ export function afterLargestPaint(run: () => void, cap = 500): () => void {
   const fallback = window.setTimeout(o.go, cap);
   const observer = new PerformanceObserver(o.go);
   observer.observe({ type: 'largest-contentful-paint' });
+  const inputs = new AbortController();
+  for (const type of INPUTS) window.addEventListener(type, o.go, { capture: true, once: true, passive: true, signal: inputs.signal });
   return () => {
     o.cancel();
+    inputs.abort();
     clearTimeout(fallback);
     observer.disconnect();
   };
