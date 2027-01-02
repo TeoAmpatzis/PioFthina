@@ -7,7 +7,7 @@ const external = process.env.E2E_BASE_URL;
 // The comparison feature is off in production builds until approved (src/lib/compare/flag.ts): the e2e build turns it on.
 process.env.VITE_COMPARE ??= '1';
 const PORT = 4174;
-const MOBILE_SPECS = ['smoke', 'design-layout', 'shell', 'catalogue', 'home', 'deals', 'mylist', 'builder-presentation', 'mobile-safe-area'].map((s) => new RegExp(`${s}\\.spec\\.ts$`));
+const MOBILE_SPECS = ['smoke', 'design-layout', 'shell', 'catalogue', 'home', 'deals', 'mylist', 'builder-presentation', 'mobile-safe-area', 'compare'].map((s) => new RegExp(`${s}\\.spec\\.ts$`));
 
 // WebKit (the engine of Safari on iOS) has no CDP and no clipboard-read permission: the safe-area spec and the share-button copy test would fail on the harness, not on the site.
 const WEBKIT_SPECS = MOBILE_SPECS.filter((r) => !r.source.startsWith('mobile-safe-area'));

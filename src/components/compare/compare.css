@@ -731,7 +731,8 @@ button.cmp-sugg__i:hover {
   }
 }
 
-/* Below 1024 the box scrolls sideways (first column stays), the head no longer sticks to the window. */
+/* Below 1024 the box scrolls sideways (first column stays), the head no longer sticks to the window.
+   The table's width is spelled out from the number of products: WebKit ignores the cells' widths on a `max-content` table. */
 @media (max-width: 1023px) {
   .cmp-h1 {
     font-size: 38px;
@@ -746,9 +747,13 @@ button.cmp-sugg__i:hover {
     scrollbar-width: thin;
     scrollbar-color: rgb(var(--brand-grad-from) / 0.6) transparent;
   }
+  .cmp-wrap:has(.cmp-more) {
+    --more: 150px; /* the «add» column beside the table */
+  }
   .cmp-table {
-    flex: 1 0 auto;
-    width: max-content;
+    --lab: 150px;
+    flex: 0 0 auto;
+    width: max(calc(var(--lab) + 190px * var(--n)), calc(100% - var(--more, 0px)));
   }
   .cmp-table thead th {
     top: auto;
@@ -757,10 +762,10 @@ button.cmp-sugg__i:hover {
     position: static;
   }
   .cmp-lab {
-    width: 150px;
+    width: var(--lab);
   }
   .cmp-prod {
-    width: 190px;
+    width: auto; /* the products share what the label column leaves */
   }
   .cmp-more {
     width: 150px;
@@ -789,26 +794,43 @@ button.cmp-sugg__i:hover {
   .cmp-bar {
     padding: 8px;
   }
-  /* Narrow label column: about two products fit in a 360 px phone. */
+  /* Narrow label column and two products to a screen at any width; with three or four the next one peeks in. */
+  .cmp-table {
+    --lab: clamp(90px, 27vw, 98px); /* «Κατασκευαστής» on one line, also where nothing hyphenates */
+    --peek: 0px;
+    width: calc(var(--lab) + (100% - var(--lab) - var(--peek)) * var(--n) / 2);
+  }
+  .cmp-table:not([data-n='2']) {
+    --peek: 14px;
+  }
+  .cmp-lab,
+  .cmp-table thead .cmp-lab {
+    padding: 9px 4px 9px 6px;
+  }
   .cmp-lab {
-    width: 88px;
-    padding: 9px 6px;
     overflow-wrap: anywhere;
+    -webkit-hyphens: auto;
+    hyphens: auto;
   }
   .cmp-lab__t {
-    font-size: 12px;
+    font-size: clamp(10.5px, 3.2vw, 11.5px);
   }
   .cmp-prod {
-    width: 134px;
     padding: 10px 8px;
   }
   .cmp-cell {
-    padding: 9px 8px;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    padding: 9px 10px 9px 8px; /* 10: the tier «?» button's target stays inside the last column */
+  }
+  /* A narrow column: the tier's «?» goes under its text instead of squeezing it letter by letter. */
+  .cmp-cell > .inline-flex {
+    flex-wrap: wrap;
   }
   /* A 44 px box; the small square is drawn by ::before. */
   .cmp-x {
     top: -13px;
-    right: -11px;
+    right: -8px; /* inside the cell's padding: no stray sideways scroll */
     width: 44px;
     height: 44px;
     border: 0;
@@ -830,8 +852,23 @@ button.cmp-sugg__i:hover {
     height: 56px;
     margin-top: 22px;
   }
+  /* At 320 px «δηλώνεται» and «Χαμηλότερη» stay whole. */
+  .cmp-v {
+    font-size: min(15px, 4.3vw);
+  }
   .cmp-hprice strong {
-    font-size: 18px;
+    font-size: min(18px, 4.6vw);
+  }
+  .cmp-pricecell .text-xl {
+    font-size: min(16px, 4.6vw);
+  }
+  .cmp-best {
+    height: auto;
+    min-height: 20px;
+    margin: 0 -4px;
+    padding: 2px 5px;
+    font-size: min(12px, 3.4vw);
+    line-height: 1.3;
   }
   .cmp-more {
     display: none;

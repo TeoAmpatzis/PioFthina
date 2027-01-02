@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const rows = '[data-product-key]';
 const tray = '[data-compare-tray]';
@@ -44,7 +44,8 @@ test('the fifth-product message is the Greek one in Greek', async ({ page }) => 
   await expect(page.getByText('Συγκρίνεις έως 4 προϊόντα. Βγάλε ένα για να προσθέσεις άλλο.')).toBeVisible();
 });
 
-test('the model page has a Compare button that adds the family', async ({ page }) => {
+// @desktop below: on a phone the tray waits for a second product (CompareTray), and these add only one.
+test('the model page has a Compare button that adds the family', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/gpu');
   const href = await page.locator(`${rows} a[data-product-link]`).first().getAttribute('href');
   await page.goto(href!);
@@ -69,7 +70,7 @@ test('a share link shows its group and never overwrites the saved one', async ({
   await expect(page.getByText('not valid')).toBeVisible();
 });
 
-test('the tray is not shown in the PC builder', async ({ page }) => {
+test('the tray is not shown in the PC builder', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/gpu');
   await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
   await add(page, 0);
@@ -93,6 +94,19 @@ test('phone: /compare scrolls sideways inside the table, first column sticky, pa
   const x = (n: number) => page.locator('[data-compare-table] thead th').nth(n).evaluate((el) => el.getBoundingClientRect().left);
   expect(Math.abs((await x(0)) - (await box.evaluate((el) => el.getBoundingClientRect().left)))).toBeLessThan(2); // stays in view
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= 360)).toBe(true);
+});
+
+test('phone: two products fit side by side', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/gpu');
+  await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
+  for (let i = 0; i < 3; i++) await add(page, i);
+  await page.locator('[data-compare-open]').click();
+  const heads = page.locator('[data-compare-table] thead th');
+  await expect(heads).toHaveCount(4, { timeout: 20_000 });
+  const right = (l: Locator) => l.evaluate((el) => el.getBoundingClientRect().right);
+  expect(await right(heads.nth(2))).toBeLessThanOrEqual((await right(page.locator('[data-compare-scroll]'))) + 1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= 320)).toBe(true);
 });
 
 test('no word for "best" on the compare page, in either language', async ({ page }) => {
@@ -162,7 +176,7 @@ test('the lowest-price badge sits beside the smallest shown price, and the page 
   await expect(page.locator('[data-compare-row^="tier:"]')).toHaveCount(3);
 });
 
-test('works with blocked storage (this tab only)', async ({ page }) => {
+test('works with blocked storage (this tab only)', { tag: '@desktop' }, async ({ page }) => {
   await page.addInitScript(() => {
     Storage.prototype.setItem = function (k: string, v: string) {
       if (k === 'pfCompare:v1') throw new Error('blocked');
@@ -175,7 +189,7 @@ test('works with blocked storage (this tab only)', async ({ page }) => {
   await expect(page.locator(tray)).toContainText('(1)');
 });
 
-test('another tab sees the change at once (storage event)', async ({ page, context }) => {
+test('another tab sees the change at once (storage event)', { tag: '@desktop' }, async ({ page, context }) => {
   await page.goto('/gpu');
   await expect(page.locator(rows).first()).toBeVisible({ timeout: 20_000 });
   const other = await context.newPage();
@@ -222,7 +236,8 @@ test('saving a shared comparison puts it in the saved group', async ({ page }) =
 
 for (const cat of ['gpu', 'cpu', 'mobo', 'ram', 'storage', 'psu', 'case', 'fan', 'cooler']) {
   for (const lang of ['el', 'en']) {
-    test(`${cat} (${lang}): two products compare, no sideways scroll at 1440 and 360`, async ({ page }) => {
+    // @desktop: it sets its own widths (1440 and 360); under WebKit on Windows the page dies on these reloads, on the live site too.
+    test(`${cat} (${lang}): two products compare, no sideways scroll at 1440 and 360`, { tag: '@desktop' }, async ({ page }) => {
       await page.addInitScript((l) => localStorage.setItem('lang', l), lang);
       for (const width of [1440, 360]) {
         await page.setViewportSize({ width, height: 900 });

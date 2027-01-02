@@ -3,7 +3,7 @@
 // same-category suggestions. Rows are aligned by label (lib/compare/table). Nothing is ranked: only the price row may say
 // "lowest price"; equal rows fade («Τόνισε τις διαφορές») or go («Μόνο διαφορές»).
 import { Check, GitCompareArrows, Plus, RotateCw, Scale, Search, Tag, X } from 'lucide-react';
-import { Fragment, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { useSwapFade } from '../../ui/useSwapFade';
 import type { Res } from '../../engine/data/tiers';
 import { CATEGORIES } from '../../lib/categories';
@@ -306,7 +306,7 @@ function Body({ cat, refs, shared }: { cat: Category; refs: CompareRef[]; shared
       {failed}
 
       <div data-compare-scroll className="cmp-wrap">
-        <table ref={table} className="cmp-table ui-swap" data-compare-table data-n={states.length}>
+        <table ref={table} className="cmp-table ui-swap" data-compare-table data-n={states.length} style={{ '--n': states.length } as CSSProperties}>
           <caption className="sr-only">{tr(lang, P.caption)}</caption>
           <thead>
             <tr>
