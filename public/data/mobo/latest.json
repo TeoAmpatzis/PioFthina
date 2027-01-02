@@ -6132,9 +6132,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 124.9,
+   "merchant": "ExtraPc"
   },
   {
    "id": "shopflix:SF-100166105",
@@ -8220,7 +8220,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 167.64,
+   "total": 165.23,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -8244,7 +8244,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-105174049",
@@ -8932,7 +8932,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-105751043",
@@ -9575,9 +9575,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 180.44,
+   "merchant": "JAR Computers"
   },
   {
    "id": "shopflix:SF-105420430",
@@ -9706,7 +9706,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-105553980",
@@ -11687,9 +11687,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 139.72,
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-105154839",
@@ -11794,7 +11794,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 152.36,
+   "total": 153.83,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -12507,7 +12507,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "Best-offer"
   },
   {
    "id": "skroutz:67419606",
@@ -15521,9 +15521,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 55.4,
+   "merchant": "MG Manager"
   },
   {
    "id": "eshop:PER.608665",
@@ -16254,8 +16254,8 @@
    "rgbHeader": null,
    "clearCmos": null,
    "shipping": 0.0,
-   "total": 95.0,
-   "merchant": "Etimi"
+   "total": 94.59,
+   "merchant": "Multinet"
   },
   {
    "id": "eshop:PER.275998",
@@ -16597,9 +16597,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 74.4,
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-106832154",
@@ -17910,7 +17910,7 @@
    "ramSlots": null,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 381.62,
+   "total": 381.43,
    "m2Slots": null,
    "m2Gen": null,
    "sataPorts": null,
@@ -19675,7 +19675,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 1105.63,
+   "total": 1105.12,
    "m2Slots": 1,
    "m2Gen": null,
    "sataPorts": 4,
@@ -19699,7 +19699,7 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "T support"
   },
   {
    "id": "shopflix:SF-105872110",
@@ -21352,7 +21352,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 221.29,
+   "total": 221.22,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -21376,7 +21376,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": "Visionstudio"
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-106988726",
@@ -24669,7 +24669,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 253.67,
+   "total": 252.4,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -24693,7 +24693,7 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-106343757",
@@ -28415,7 +28415,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 152.64,
+   "total": 152.43,
    "m2Slots": 2,
    "m2Gen": null,
    "sataPorts": 4,
@@ -28439,7 +28439,7 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-106315573",
@@ -28501,7 +28501,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 204.09,
+   "total": 204.06,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -28525,7 +28525,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": "Smartcell"
+   "merchant": "EasyOffers"
   },
   {
    "id": "shopflix:SF-105583872",
@@ -28587,7 +28587,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 248.08,
+   "total": 246.81,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -28611,7 +28611,7 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-106320361",
@@ -28697,7 +28697,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-106644031",
@@ -28783,7 +28783,7 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-106631342",
@@ -33430,9 +33430,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 147.14,
+   "merchant": "evomag"
   },
   {
    "id": "bestprice:2160389163",
@@ -34268,7 +34268,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 178.92,
+   "total": 177.82,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -34292,7 +34292,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": "Globi"
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-10796689",
@@ -34397,7 +34397,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 161.13,
+   "total": 162.13,
    "m2Slots": 2,
    "m2Gen": null,
    "sataPorts": 4,
@@ -35799,9 +35799,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 126.98,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-100379953",
@@ -43199,7 +43199,7 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "EasyOffers"
   },
   {
    "id": "bestprice:2162830677",
@@ -44422,7 +44422,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 606.6,
+   "total": 606.56,
    "m2Slots": 4,
    "m2Gen": null,
    "sataPorts": 8,
@@ -47179,7 +47179,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 261.7,
+   "total": 261.64,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -47203,7 +47203,7 @@
    "boardRgb": true,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-14081739",
@@ -47695,7 +47695,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 296.79,
+   "total": 296.68,
    "m2Slots": 2,
    "m2Gen": null,
    "sataPorts": 4,
@@ -49485,7 +49485,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "merchant": null
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-106020845",
@@ -52541,7 +52541,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "merchant": null
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-106989123",
@@ -53619,7 +53619,7 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-102635705",
@@ -55145,7 +55145,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 231.81,
+   "total": 231.88,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -55169,7 +55169,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "merchant": null
+   "merchant": "ForIT"
   },
   {
    "id": "shopflix:SF-107085959",
@@ -55532,7 +55532,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 235.47,
+   "total": 241.61,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -55556,7 +55556,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "Best-offer"
   },
   {
    "id": "eshop:PER.608742",
@@ -62914,9 +62914,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 146.9,
+   "merchant": "Getters"
   },
   {
    "id": "shopflix:SF-106988732",
@@ -91547,7 +91547,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 219.75,
+   "total": 220.4,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -91571,7 +91571,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": "Best-offer"
+   "merchant": "Msystems"
   },
   {
    "id": "shopflix:SF-104762386",
@@ -99315,7 +99315,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-10517544",
@@ -101530,7 +101530,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 192.15,
+   "total": 190.5,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -101554,7 +101554,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "merchant": null
+   "merchant": "Techsupport"
   },
   {
    "id": "plaisio:4686195",
@@ -101702,7 +101702,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 190.9,
+   "total": 187.92,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -101726,7 +101726,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "merchant": null
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-100113717",
@@ -102218,7 +102218,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 192.9,
+   "total": 194.9,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -102242,7 +102242,7 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "merchant": "TWO DOTS"
+   "merchant": "Msystems"
   },
   {
    "id": "bestprice:2158207821",
@@ -103035,7 +103035,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 327.44,
+   "total": 324.83,
    "m2Slots": 4,
    "m2Gen": null,
    "sataPorts": 4,
@@ -104325,7 +104325,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 380.85,
+   "total": 384.12,
    "m2Slots": 4,
    "m2Gen": null,
    "sataPorts": 4,
@@ -104349,7 +104349,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "merchant": null
+   "merchant": "Wise Choice"
   },
   {
    "id": "eshop:PER.232262",
@@ -105572,7 +105572,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 285.8,
+   "total": 284.75,
    "m2Slots": 4,
    "m2Gen": null,
    "sataPorts": 4,
@@ -105596,7 +105596,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "merchant": null
+   "merchant": "Shop13"
   },
   {
    "id": "plaisio:4685636",
@@ -106110,9 +106110,9 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "shipping": 7.0,
-   "total": 492.76,
-   "merchant": "Dexter"
+   "shipping": 0.0,
+   "total": 497.14,
+   "merchant": "MG Manager"
   },
   {
    "id": "eshop:PER.608692",
@@ -106800,8 +106800,8 @@
    "rgbHeader": true,
    "clearCmos": true,
    "shipping": 0.0,
-   "total": 325.6,
-   "merchant": "hardware-hub.gr"
+   "total": 328.55,
+   "merchant": "Smart PC"
   },
   {
    "id": "shopflix:SF-104769902",
@@ -108652,7 +108652,7 @@
    "rgbHeader": true,
    "clearCmos": true,
    "shipping": 2.5,
-   "total": 88.31,
+   "total": 89.08,
    "merchant": "Smart PC"
   },
   {
@@ -109599,9 +109599,9 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 75.35,
+   "merchant": "MG Manager"
   },
   {
    "id": "shopflix:SF-14741832",
@@ -111625,7 +111625,7 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": null,
-   "merchant": null
+   "merchant": "Stechi"
   },
   {
    "id": "shopflix:SF-107056036",
@@ -112891,7 +112891,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 184.08,
+   "total": 184.09,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -112915,7 +112915,7 @@
    "boardRgb": null,
    "rgbHeader": null,
    "clearCmos": true,
-   "merchant": null
+   "merchant": "OC Tech"
   },
   {
    "id": "shopflix:SF-106654256",
@@ -113150,7 +113150,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 186.91,
+   "total": 185.42,
    "m2Slots": 3,
    "m2Gen": null,
    "sataPorts": 4,
@@ -113174,7 +113174,7 @@
    "boardRgb": null,
    "rgbHeader": true,
    "clearCmos": true,
-   "merchant": null
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-105156102",
@@ -114053,7 +114053,7 @@
    "ramSlots": 4,
    "scrapedAt": "2027-01-01T20:57:38+00:00",
    "shipping": 0.0,
-   "total": 247.0,
+   "total": 251.25,
    "m2Slots": 4,
    "m2Gen": null,
    "sataPorts": 4,

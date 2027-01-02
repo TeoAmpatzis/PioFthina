@@ -43,9 +43,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 156.0,
    "minPsu": 350,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 321.08,
+   "merchant": "Techstores"
   },
   {
    "id": "bestprice:2160466077",
@@ -233,9 +233,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 152.0,
    "minPsu": 500,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 338.58,
+   "merchant": "Techstores"
   },
   {
    "id": "shopflix:SF-105186851",
@@ -690,7 +690,7 @@
    "lengthMm": 230.0,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 103.5,
+   "total": 103.6,
    "merchant": "PcLoot"
   },
   {
@@ -879,9 +879,9 @@
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "lengthMm": 230.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 118.97,
+   "merchant": "Best-offer"
   },
   {
    "id": "skroutz:11978739",
@@ -1677,9 +1677,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 38.77,
+   "merchant": "MobileHub"
   },
   {
    "id": "eshop:PER.608492",
@@ -1734,9 +1734,9 @@
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "lengthMm": null,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 43.07,
+   "merchant": "E-gate"
   },
   {
    "id": "shopflix:SF-106021419",
@@ -1829,9 +1829,9 @@
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "lengthMm": 167.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 64.47,
+   "merchant": "PIC Computer"
   },
   {
    "id": "bestprice:2156786159",
@@ -1887,7 +1887,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 5.0,
-   "total": 64.92,
+   "total": 64.98,
    "merchant": "MobileHub"
   },
   {
@@ -1981,9 +1981,9 @@
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "lengthMm": 146.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 72.03,
+   "merchant": "Propaganda Channel"
   },
   {
    "id": "bestprice:2155302790",
@@ -2477,9 +2477,9 @@
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "lengthMm": 145.0,
    "minPsu": 300,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 2.5,
+   "total": 64.98,
+   "merchant": "T support"
   },
   {
    "id": "eshop:PER.942166",
@@ -3274,10 +3274,10 @@
    "memType": "GDDR5",
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "shipping": 0.0,
-   "total": 159.87,
+   "total": 159.88,
    "lengthMm": null,
    "minPsu": 250,
-   "merchant": null
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-105201010",
@@ -3370,10 +3370,10 @@
    "memType": "GDDR5",
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "shipping": 0.0,
-   "total": 186.89,
+   "total": 186.9,
    "lengthMm": 195.0,
    "minPsu": 250,
-   "merchant": null
+   "merchant": "Wise Choice"
   },
   {
    "id": "shopflix:SF-102762149",
@@ -3542,10 +3542,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "shipping": 0.0,
-   "total": 291.45,
+   "total": 292.6,
    "lengthMm": null,
    "minPsu": 450,
-   "merchant": null
+   "merchant": "Tech-Machine"
   },
   {
    "id": "shopflix:SF-12777591",
@@ -3601,7 +3601,7 @@
    "lengthMm": 206.0,
    "minPsu": 450,
    "shipping": 0.0,
-   "total": 533.92,
+   "total": 533.95,
    "merchant": "evomag"
   },
   {
@@ -3638,9 +3638,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.5,
+   "total": 1291.47,
+   "merchant": "Techstores"
   },
   {
    "id": "eshop:PER.608440",
@@ -4001,7 +4001,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 369.5,
+   "total": 369.9,
    "merchant": "PcLoot"
   },
   {
@@ -4114,8 +4114,8 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 174.0,
    "minPsu": null,
-   "shipping": 3.75,
-   "total": 281.58,
+   "shipping": 0.0,
+   "total": 277.83,
    "merchant": "AsisNet"
   },
   {
@@ -5425,9 +5425,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 247.3,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 476.28,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2164266703",
@@ -6129,9 +6129,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 198.0,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 618.92,
+   "merchant": "Mg Manager"
   },
   {
    "id": "shopflix:SF-16100678",
@@ -6376,9 +6376,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 242.0,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 537.71,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:50315092",
@@ -6433,9 +6433,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 270.0,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 522.64,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:40679824",
@@ -6490,9 +6490,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 305.0,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 799.0,
+   "merchant": "Plaisio"
   },
   {
    "id": "plaisio:5695864",
@@ -7137,9 +7137,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.0,
+   "total": 2754.0,
+   "merchant": "Best-Offer"
   },
   {
    "id": "bestprice:2160825229",
@@ -7348,9 +7348,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 10.0,
+   "total": 740.44,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2160617920",
@@ -7367,9 +7367,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 5294.91,
+   "merchant": "Zoro.gr"
   },
   {
    "id": "bestprice:2159155747",
@@ -7481,9 +7481,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 5176.64,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2162691170",
@@ -7844,7 +7844,7 @@
    "lengthMm": 262.1,
    "minPsu": 550,
    "shipping": 0.0,
-   "total": 581.9,
+   "total": 585.4,
    "merchant": "PcLoot"
   },
   {
@@ -10239,7 +10239,7 @@
    "lengthMm": 262.1,
    "minPsu": 600,
    "shipping": 0.0,
-   "total": 615.1,
+   "total": 618.9,
    "merchant": "PcLoot"
   },
   {
@@ -10409,9 +10409,9 @@
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "lengthMm": 220.5,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 633.79,
+   "merchant": "EasyOffers"
   },
   {
    "id": "skroutz:60160958",
@@ -11683,9 +11683,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 250.0,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 875.1,
+   "merchant": "PcLoot"
   },
   {
    "id": "bestprice:2160635493",
@@ -13490,9 +13490,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 304.4,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 984.8,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:59718277",
@@ -16084,9 +16084,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 300.0,
    "minPsu": 750,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 1503.26,
+   "merchant": "Dexter"
   },
   {
    "id": "bestprice:2160396060",
@@ -17529,9 +17529,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 303.0,
    "minPsu": 850,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 1999.0,
+   "merchant": "Info-world"
   },
   {
    "id": "bestprice:2160560079",
@@ -19779,9 +19779,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 359.0,
    "minPsu": 1000,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.1,
+   "total": 7525.1,
+   "merchant": "Syncom"
   },
   {
    "id": "skroutz:59428633",
@@ -22053,10 +22053,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "shipping": 0.0,
-   "total": 624.64,
+   "total": 628.36,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": "hardware-hub.gr"
+   "merchant": "Best-offer"
   },
   {
    "id": "skroutz:54656745",
@@ -22509,10 +22509,10 @@
    "memType": "GDDR6",
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "shipping": 0.0,
-   "total": 232.56,
+   "total": 232.5,
    "lengthMm": null,
    "minPsu": null,
-   "merchant": null
+   "merchant": "Best-offer"
   },
   {
    "id": "bestprice:2160591605",
@@ -23709,7 +23709,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 10.0,
-   "total": 4810.24,
+   "total": 4810.23,
    "merchant": "Zoro.gr"
   },
   {
@@ -24317,7 +24317,7 @@
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "drop": 15,
    "shipping": 0.0,
-   "total": 19023.78,
+   "total": 19022.43,
    "lengthMm": null,
    "minPsu": null,
    "merchant": "Wise Choice"
@@ -24834,7 +24834,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 0.0,
-   "total": 124.9,
+   "total": 125.1,
    "merchant": "PcLoot"
   },
   {
@@ -24890,9 +24890,9 @@
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "lengthMm": null,
    "minPsu": 450,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 136.54,
+   "merchant": "Best-offer"
   },
   {
    "id": "shopflix:SF-00894641",
@@ -25081,7 +25081,7 @@
    "lengthMm": null,
    "minPsu": null,
    "shipping": 5.0,
-   "total": 184.56,
+   "total": 185.22,
    "merchant": "MobileHub"
   },
   {
@@ -25234,7 +25234,7 @@
    "total": 194.0,
    "lengthMm": null,
    "minPsu": 450,
-   "merchant": null
+   "merchant": "EasyOffers"
   },
   {
    "id": "skroutz:69821762",
@@ -25634,9 +25634,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 229.0,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 445.0,
+   "merchant": "Lysishop"
   },
   {
    "id": "skroutz:66241257",
@@ -26223,9 +26223,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 249.0,
    "minPsu": 500,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 565.45,
+   "merchant": "MobileHub"
   },
   {
    "id": "skroutz:69094855",
@@ -26299,9 +26299,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 244.0,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 6.0,
+   "total": 606.58,
+   "merchant": "Dexter"
   },
   {
    "id": "bestprice:2160761938",
@@ -26470,9 +26470,9 @@
    "scrapedAt": "2027-01-01T21:05:13+00:00",
    "lengthMm": 202.0,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 0.0,
+   "total": 778.25,
+   "merchant": "evomag"
   },
   {
    "id": "skroutz:60935695",
@@ -26527,9 +26527,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 249.0,
    "minPsu": 550,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 4.5,
+   "total": 797.7,
+   "merchant": "Quickshop"
   },
   {
    "id": "bestprice:2160761939",
@@ -27819,9 +27819,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": 289.0,
    "minPsu": 650,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 5.0,
+   "total": 997.05,
+   "merchant": "MobileHub"
   },
   {
    "id": "bestprice:2160277853",
@@ -31334,9 +31334,9 @@
    "scrapedAt": "2027-01-02T01:12:20+00:00",
    "lengthMm": null,
    "minPsu": null,
-   "shipping": null,
-   "total": null,
-   "merchant": null
+   "shipping": 3.0,
+   "total": 1082.0,
+   "merchant": "t-Support"
   },
   {
    "id": "shopflix:SF-13934088",
