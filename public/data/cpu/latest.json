@@ -6955,7 +6955,7 @@
    "scrapedAt": "2027-01-01T21:05:31+00:00",
    "shipping": 0.0,
    "total": 264.44,
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 125,
    "merchant": null
   },
@@ -17611,7 +17611,7 @@
    "scrapedAt": "2027-01-01T21:05:31+00:00",
    "shipping": 0.0,
    "total": 224.39,
-   "coolerIncluded": null,
+   "coolerIncluded": false,
    "tdp": 65,
    "merchant": null
   },
